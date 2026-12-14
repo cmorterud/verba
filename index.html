@@ -132,7 +132,13 @@ td.hit{color:var(--red);font-weight:700}
 .enrow span{color:var(--mute)}
 .end{color:var(--red);font-weight:700}
 :root:not([data-theme=light]) .end{color:light-dark(var(--red),#f08a7e)}
-td.hit{background:var(--soft)}
+td.hit{background:var(--soft);box-shadow:inset 3px 0 0 var(--red)}
+table.ftab td{padding-left:9px}
+.cellw{background:none;border:0;padding:2px 0;color:inherit;font:inherit;cursor:pointer;min-height:28px;text-align:left}
+.cellw:hover{text-decoration:underline}
+td.hit .cellw{font-weight:700}
+.hitsum{margin:8px 0 4px;font-size:16px}
+.hitkey{display:inline-block;width:12px;height:12px;background:var(--soft);box-shadow:inset 3px 0 0 var(--red);border:1px solid var(--line);margin-right:8px;vertical-align:-1px}
 .decl{background:var(--soft);border-radius:10px;padding:10px 14px;margin:10px 0 6px;font-size:16px}
 .decl a,.lead a{color:var(--gold)}
 .vh{font-size:clamp(26px,4vw,34px);margin:4px 0 10px;color:var(--red)}
@@ -362,7 +368,11 @@ function cardHTML(word, g, gi) {
   const hw = headword(r);
   const f = r.u ? r.u.f : r.e.f;
   const mean = r.u ? r.u.mean : r.e.mean;
-  const canTable = !r.u && ["N", "ADJ", "V", "PRON", "PACK", "NUM"].includes(r.e.pos);
+  const canTable = !r.u && !r.e.derived && ["N", "ADJ", "V", "PRON", "PACK", "NUM"].includes(r.e.pos);
+  const nominalCard = canTable && r.e.pos !== "V";
+  // forms to highlight: the word without any attached ending (-que, -ne...)
+  const hitForms = [...new Set(g.items.filter((it) => it.x).map((it) => norm((it.stem || "") + (it.ending || "") + (it.pack || ""))))].join("|") || norm(word);
+  const openChart = nominalCard && gi === 0;
   const items = g.items.slice().sort((a, b) => b.score - a.score);
   const di = !r.u && (r.e.pos === "N" || r.e.pos === "ADJ") ? G.declInfo(en, r.e, r.x) : null;
   const declLine = di ? `<p class="decl"><b>${esc(di.name)}.</b> ${esc(di.text)}${di.link ? ` <a href="#${di.link}">See the chart</a>` : ""}</p>` : "";
@@ -370,20 +380,42 @@ function cardHTML(word, g, gi) {
     <div class="top"><h2 class="hw">${esc(hw.text)}</h2>${hw.note ? `<span class="posn">${esc(hw.note)}</span>` : ""}${badges(f)}</div>
     <p class="mean">${esc(cleanMean(mean))}</p>
     ${declLine}
+    ${openChart ? `<details class="forms" open data-done="1" data-e="${r.e.id}"><summary>All forms of ${esc(hw.text.split(",")[0])}</summary><div>${tableHTML(r.e, hitForms)}</div></details>` : ""}
     ${items.map((it, i) => parseHTML(word, it, i === 0 && gi < 2)).join("")}
-    ${canTable ? `<details class="forms" data-e="${r.e.id}" data-w="${esc(norm(word))}"><summary>Show all forms</summary><div></div></details>` : ""}
+    ${canTable && !openChart ? `<details class="forms" data-e="${r.e.id}" data-w="${esc(hitForms)}"><summary>Show all forms</summary><div></div></details>` : ""}
   </article>`;
 }
 
+const COLNAME = { "Masc.": "masculine", "Fem.": "feminine", "Neut.": "neuter", Singular: "singular", Plural: "plural" };
+// w: the form to highlight (normalized); may be a "|"-separated list of forms
 function tableHTML(e, w) {
   const secs = en.table(e);
   if (!secs.length) return `<p class="note">No table available for this word.</p>`;
-  const key = e.pos === "N" || e.pos === "ADJ" ? `<p class="note">The <span class="end">colored letters</span> are the endings; the rest is the stem.</p>` : `<p class="note">The <span class="end">colored letters</span> are the endings.</p>`;
-  const cell = (vs) => {
-    const hit = (vs || []).some((v) => norm(v.s + v.e + (v.t || "")) === w || norm(v.s + v.e) === w);
-    return `<td${hit ? ' class="hit"' : ""}>${splitHTML(vs)}</td>`;
-  };
-  return secs.map((s) => `<h4>${esc(s.title)}</h4><div class="scroll"><table><thead><tr>${s.cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.rows.map((row) => `<tr><th>${esc(CASES[row[0]] || row[0])}</th>${row.slice(1).map(cell).join("")}</tr>`).join("")}</tbody></table></div>`).join("") + key;
+  const targets = new Set(String(w || "").split("|").filter(Boolean));
+  const nominal = ["N", "ADJ", "PRON", "PACK", "NUM"].includes(e.pos);
+  const hits = [];
+  const html = secs.map((s) => {
+    const sec = /^(Singular|Plural)$/.test(s.title) ? s.title.toLowerCase() : "";
+    return `<h4>${esc(s.title)}</h4><div class="scroll"><table class="ftab"><thead><tr>${s.cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.rows.map((row) => {
+      const rowName = CASES[row[0]] || row[0];
+      return `<tr><th>${esc(rowName)}</th>${row.slice(1).map((vs, i) => {
+        const colName = s.cols[i + 1] || "";
+        const label = nominal
+          ? [rowName.toLowerCase(), sec || (COLNAME[colName] || colName.toLowerCase()), sec ? COLNAME[colName] || colName.toLowerCase() : ""].filter(Boolean).join(" ")
+          : [s.title.trim(), rowName, colName].filter(Boolean).join(", ");
+        const hit = (vs || []).some((v) => targets.has(norm(v.s + v.e + (v.t || ""))) || targets.has(norm(v.s + v.e)));
+        if (hit) hits.push(label);
+        const inner = vs && vs.length ? vs.map((v) => `<button type="button" class="cellw" data-w="${esc(v.s + v.e + (v.t || ""))}">${esc(v.s)}${v.e ? `<span class="end">${esc(v.e)}</span>` : ""}${esc(v.t || "")}</button>`).join(" / ") : "—";
+        return `<td${hit ? ' class="hit"' : ""} title="${esc(label)}">${inner}</td>`;
+      }).join("")}</tr>`;
+    }).join("")}</tbody></table></div>`;
+  }).join("");
+  const shown = [...targets][0] || "";
+  const sumLine = hits.length
+    ? `<p class="hitsum"><span class="hitkey"></span><b>${esc(shown)}</b> ${hits.length === 1 ? "is" : "can be"} ${esc(hits.length > 1 ? hits.slice(0, -1).join(", ") + " or " + hits[hits.length - 1] : hits[0])}.</p>`
+    : "";
+  const key = `<p class="note">Highlighted cells are your word. The <span class="end">colored letters</span> are the endings${nominal ? "; the rest is the stem" : ""}. Hover over a cell for its name, or tap a form to look it up.</p>`;
+  return sumLine + html + key;
 }
 
 function suggestHTML(word, strong) {
