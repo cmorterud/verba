@@ -1,0 +1,18 @@
+{
+  "about": "Corrections applied on top of Whitaker's WORDS data by tools/build_dictionary.py. Each entry matches dictionary lines by first stem and part of speech (and, optionally, the start of the original meaning) and replaces the fields given. freq is Whitaker's letter: A very common, B common, C fairly common, D uncommon, E rare, F very rare.",
+  "corrections": [
+    {
+      "match": { "stem": "quod", "pos": "CONJ" },
+      "set": {
+        "freq": "A",
+        "mean": "that (introducing what is said, known or thought, very common in the Vulgate and Church Latin: scio quod = I know that); because, since; as far as, insofar as; [quod si => but if];"
+      },
+      "why": "Whitaker omits the 'that' use and rates the conjunction D; e.g. James 1:3 scientes quod..."
+    },
+    {
+      "match": { "stem": "tantum", "pos": "ADV" },
+      "set": { "freq": "B", "mean": "only, merely; so much, so far; hardly;" },
+      "why": "'only' is the usual sense (James 1:22 non auditores tantum); Whitaker lists it last and rates the adverb D"
+    }
+  ]
+}

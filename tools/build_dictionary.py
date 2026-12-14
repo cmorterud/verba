@@ -38,6 +38,23 @@ for e in entries:
         if e[4].startswith("|"): e[4] = e[4].lstrip("|")
         merged.append(e)
 entries = merged
+# corrections kept in this repository (tools/corrections.json)
+import os
+corr_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "corrections.json")
+if os.path.exists(corr_path):
+    applied = 0
+    for c in json.load(open(corr_path, encoding="utf-8"))["corrections"]:
+        m, st = c["match"], c["set"]
+        hits = [e for e in entries if e[0][0] == m["stem"] and e[1] == m["pos"] and e[4].startswith(m.get("mean_starts", ""))]
+        if not hits:
+            print("warning: correction matched nothing:", m)
+        for e in hits:
+            if "freq" in st:
+                e[3] = e[3][:3] + st["freq"] + e[3][4:]
+            if "mean" in st:
+                e[4] = st["mean"]
+            applied += 1
+    print(applied, "corrections applied")
 # esse (added in code by Whitaker's makedict)
 entries.append([["s","","fu","fut"],"V",["5","1","TO_BE"],"XXXAX","be; exist; (also used to form some passive verb tenses)"])
 infl = []

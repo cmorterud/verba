@@ -56,6 +56,10 @@ python3 tools/convert_vulgate.py Clementine-Vulgate/src/utf8 bible
 node tools/check_vulgate.js Clementine-Vulgate/src/utf8
 ```
 
+### Fixing dictionary mistakes
+
+Whitaker's data is very good but not perfect (for example it left out the common "that" meaning of the conjunction *quod*). Corrections live in `tools/corrections.json`: each entry matches a dictionary line by stem and part of speech and replaces its meaning and/or frequency, with a note on why. After editing it, rerun `python3 tools/build_dictionary.py whitakers-words data.json`.
+
 To try the site locally, serve the folder (the page loads its data with `fetch`, so opening `index.html` directly will not work):
 
 ```sh
