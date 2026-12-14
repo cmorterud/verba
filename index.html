@@ -311,6 +311,11 @@ footer a{color:inherit}
   </div>
 </footer>
 
+<script>
+  // GoatCounter: count the view after "#" too (e.g. /verba/#bible-jo-1), since the whole site is one page
+  window.goatcounter = { path: function (p) { return p + location.hash; } };
+</script>
+<script data-goatcounter="https://cmorterud.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="engine.js"></script>
 <script src="english.js"></script>
 <script src="grammar.js"></script>
@@ -588,6 +593,17 @@ function showView(v, sub) {
 let lastRoute = location.hash;
 const slugWord = (q) => q.replace(/[æÆ]/g, "ae").replace(/[œŒ]/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const wordHref = (w) => "#" + slugWord(w);
+// Analytics: report in-page navigation to GoatCounter (if it loaded; blockers are fine)
+let lastCounted = location.pathname + location.hash, countTimer = null, fromTyping = false;
+function countView(delay) {
+  clearTimeout(countTimer);
+  countTimer = setTimeout(() => {
+    const path = location.pathname + location.hash;
+    if (path === lastCounted) return;
+    lastCounted = path;
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: document.title }); } catch (e) {}
+  }, delay || 0);
+}
 function saveScroll() {
   try { history.replaceState(Object.assign({}, history.state, { y: window.scrollY }), "", location.href); } catch (e) {}
 }
@@ -598,6 +614,7 @@ function setHash(name, push) {
   try {
     if (push) { saveScroll(); history.pushState({}, "", url); }
     else history.replaceState(history.state, "", url);
+    countView(push && !fromTyping ? 0 : 1500);
   } catch (e) { try { location.hash = name; } catch (_) {} }
 }
 
@@ -982,7 +999,7 @@ document.addEventListener("input", (ev) => { if (ev.target.id === "bq") { bShow 
 // so Back from a typed lookup returns to wherever you were before.
 let typingEntry = false;
 $("f").addEventListener("submit", (ev) => { ev.preventDefault(); clearTimeout(timer); run($("q").value, !typingEntry); typingEntry = false; });
-$("q").addEventListener("input", () => { readReturn = null; clearTimeout(timer); timer = setTimeout(() => { run($("q").value, !typingEntry); typingEntry = true; }, 260); });
+$("q").addEventListener("input", () => { readReturn = null; clearTimeout(timer); timer = setTimeout(() => { fromTyping = true; run($("q").value, !typingEntry); fromTyping = false; typingEntry = true; }, 260); });
 $("mLa").addEventListener("click", () => { setMode("la"); run($("q").value, true); typingEntry = false; });
 $("mEn").addEventListener("click", () => { setMode("en"); run($("q").value, true); typingEntry = false; });
 document.addEventListener("click", (ev) => {
@@ -1079,7 +1096,7 @@ function fromHash(force) {
   return true;
 }
 window.addEventListener("popstate", () => fromHash());
-window.addEventListener("hashchange", () => fromHash());
+window.addEventListener("hashchange", () => { fromHash(); countView(0); });
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 async function load() {
