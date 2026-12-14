@@ -370,8 +370,8 @@
       } else {
         const OBL = { i: "me", we: "us", he: "him", she: "her", they: "them", who: "whom" };
         let pg = gloss;
-        const k = pg.toLowerCase();
-        if (a.case && a.case !== "NOM" && a.case !== "VOC" && OBL[k]) pg = OBL[k];
+        if (a.gender === "N" && /^who\b/i.test(pg)) pg = /\?/.test(pg) ? "what?" : "which, what";
+        else if (a.case && a.case !== "NOM" && a.case !== "VOC" && OBL[pg.toLowerCase()]) pg = OBL[pg.toLowerCase()];
         english = pg;
         if (a.case === "GEN") english = "of " + pg;
         else if (a.case === "DAT") english = "to/for " + pg;

@@ -2,7 +2,7 @@
 
 A Latin-to-English dictionary that understands every form of a word, plus the complete Latin Bible with tap-to-look-up.
 
-Live site: https://cmorterud.github.io/verba/
+Live site: https://codymorterud.com/verba/
 
 ## What it does
 
@@ -18,11 +18,11 @@ Every view has its own link, so other sites (for example a rosary or prayer page
 
 | Link | Opens |
 | --- | --- |
-| `https://cmorterud.github.io/verba/#gratia` | Dictionary lookup of *gratia* |
-| `https://cmorterud.github.io/verba/#bible-lc-1` | Luke, chapter 1 |
-| `https://cmorterud.github.io/verba/#bible-lc-1-28` | Luke 1:28, highlighted |
-| `https://cmorterud.github.io/verba/#declensions-3` | 3rd declension chart |
-| `https://cmorterud.github.io/verba/#endings-ibus` | Ending finder for *-ibus* |
+| `https://codymorterud.com/verba/#gratia` | Dictionary lookup of *gratia* |
+| `https://codymorterud.com/verba/#bible-lc-1` | Luke, chapter 1 |
+| `https://codymorterud.com/verba/#bible-lc-1-28` | Luke 1:28, highlighted |
+| `https://codymorterud.com/verba/#declensions-3` | 3rd declension chart |
+| `https://codymorterud.com/verba/#endings-ibus` | Ending finder for *-ibus* |
 
 Book ids are the Vulgate abbreviations in lower case (`gn`, `ps`, `mt`, `jo`, `1cor`, `apc`); see `bible/books.json`. Psalms use the Vulgate numbering.
 

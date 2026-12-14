@@ -160,6 +160,40 @@
     });
     this.derived = new Map();
     this.nextId = this.entries.length + 1000;
+
+    // Pronoun families. Whitaker spreads one pronoun (qui, quae, quod / quis, quid) over many
+    // entries: one per variant group of endings and per use (relative, interrogative...).
+    // Entries sharing a stem become one family with the whole paradigm and all their senses.
+    const fam = new Map();
+    for (const e of this.entries) {
+      if (e.pos !== "PRON" || !e.ns[0] || e.ns[0] === "zzz" || e.needs) continue;
+      const k = e.a.which + "|" + e.ns[0];
+      if (!fam.has(k)) fam.set(k, []);
+      fam.get(k).push(e);
+    }
+    this.families = [];
+    for (const [k, members] of fam) {
+      if (new Set(members.map((m) => m.a.var)).size < 2) continue;
+      const best = members.find((m) => m.stems[1] && m.stems[1] !== "zzz") || members[0];
+      const rank = (m) => FREQ_RANK[m.f.freq] || 0;
+      const top = members.slice().sort((a, b) => rank(b) - rank(a))[0];
+      const senses = [];
+      for (const m of members) {
+        const mean = m.mean.replace(/\s+/g, " ").trim();
+        const same = senses.find((x) => x.kind === m.a.kind);
+        if (!same) senses.push({ kind: m.a.kind, mean, freq: m.f.freq });
+        else if (!same.mean.includes(mean)) same.mean = (same.mean.replace(/;?\s*$/, ";") + " " + mean).trim();
+      }
+      const varWeight = {};
+      for (const m of members) varWeight[m.a.var] = (varWeight[m.a.var] || 0) + 1;
+      const F = { varWeight, id: this.nextId++, stems: best.stems.slice(), ns: best.ns.slice(), pos: "PRON", a: { which: members[0].a.which, var: "*", kind: "FAMILY" }, f: top.f, mean: senses.map((x) => x.mean).join(" "), senses, members, isFamily: true };
+      for (const m of members) m.family = F;
+      // qui, quae, quod: the data lists qua and quae equally; textbooks give quae for the neuter plural
+      if (F.ns[0] === "qu") F.prefer = (y) => (y.a.num === "P" && y.a.gender === "N" && y.end === "ae" ? 1 : 0);
+      this.families.push(F);
+      this.familyById = this.familyById || new Map();
+      this.familyById.set(F.id, F);
+    }
     this.uniqIndex = new Map();
     for (const u of this.uniq) {
       let l = this.uniqIndex.get(u.form);
@@ -170,7 +204,7 @@
 
   const genderOk = (eg, ig) =>
     ig === "X" || eg === "X" || ig === eg || (ig === "C" && (eg === "M" || eg === "F")) || (eg === "C" && (ig === "M" || ig === "F"));
-  const declOk = (ew, ev, iw, iv) => (iw === "0" || iw === ew) && (iv === "0" || iv === ev);
+  const declOk = (ew, ev, iw, iv) => (iw === "0" || iw === ew) && (iv === "0" || iv === ev || ev === "*");
 
   Engine.prototype.matches = function (e, x, packMode) {
     const ip = x.pos;
@@ -498,7 +532,7 @@
     }
     return e._infl
       .filter(pred)
-      .sort((a, b) => adjRank(b) - adjRank(a));
+      .sort((a, b) => adjRank(b) - adjRank(a) || (e.prefer ? e.prefer(b) - e.prefer(a) : 0) || (e.varWeight ? (e.varWeight[b.a.var] || 0) - (e.varWeight[a.a.var] || 0) : 0));
   };
   Engine.prototype.keyStem = function (e, key) {
     let st;
@@ -583,6 +617,11 @@
       }
       case "PRON":
       case "PACK": {
+        if (e.isFamily) {
+          const nom = (gd) => this.forms(e, (y) => y.pos === "PRON" && y.a.case === "NOM" && y.a.num === "S" && (y.a.gender === gd || (gd === "M" && y.a.gender === "C")), 2);
+          const cols = ["M", "F", "N"].map((gd) => nom(gd).join(" / ")).filter(Boolean);
+          return { text: [...new Set(cols)].join(", ") || e.stems[0], note: "pronoun" };
+        }
         const t = e.tackon || "";
         for (const num of ["S", "P"]) {
           for (const gd of ["M", "F", "N"]) {
@@ -635,9 +674,11 @@
       const t = e.tackon || "";
       const extra = e.pos === "ADJ" ? { comp: e.a.comp === "X" ? "POS" : e.a.comp } : e.pos === "NUM" ? { sort: e.a.sort === "X" ? "CARD" : e.a.sort } : {};
       const cell = (c, n, g) => {
-        let r = this.formsSplit(e, eq(Object.assign({ pos, case: c, num: n, gender: g }, extra)), 1);
-        if (!r.length) r = this.formsSplit(e, eq(Object.assign({ pos, case: c, num: n, gender: g === "N" ? "N" : "C" }, extra)), 1);
-        if (!r.length) r = this.formsSplit(e, eq(Object.assign({ pos, case: c, num: n, gender: "X" }, extra)), 1);
+        const mx = e.isFamily ? 2 : 1;
+        let r = this.formsSplit(e, eq(Object.assign({ pos, case: c, num: n, gender: g }, extra)), mx);
+        if (e.isFamily && g !== "N") r = r.concat(this.formsSplit(e, eq(Object.assign({ pos, case: c, num: n, gender: "C" }, extra)), mx)).filter((v, i, arr) => arr.findIndex((w) => w.s + w.e === v.s + v.e) === i).slice(0, mx);
+        if (!r.length) r = this.formsSplit(e, eq(Object.assign({ pos, case: c, num: n, gender: g === "N" ? "N" : "C" }, extra)), mx);
+        if (!r.length) r = this.formsSplit(e, eq(Object.assign({ pos, case: c, num: n, gender: "X" }, extra)), mx);
         return r.map((x) => Object.assign({ t }, x));
       };
       const out = [];

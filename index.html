@@ -15,8 +15,8 @@
 <meta property="og:site_name" content="Verba">
 <meta property="og:title" content="Verba: Latin dictionary and Bible reader">
 <meta property="og:description" content="Look up any Latin word in any form, with plain-English grammar explanations, and read the Latin Bible word by word.">
-<meta property="og:url" content="https://cmorterud.github.io/verba/">
-<meta property="og:image" content="https://cmorterud.github.io/verba/assets/og.png">
+<meta property="og:url" content="https://codymorterud.com/verba/">
+<meta property="og:image" content="https://codymorterud.com/verba/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Verba: a Latin dictionary showing the forms of hic, haec, hoc with hoc highlighted">
@@ -102,6 +102,8 @@ main{padding:22px 16px 40px}
 .posn{color:var(--mute);font-style:italic}
 .badge{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
 .mean{margin:8px 0 6px}
+.senses{margin:8px 0 6px;padding-left:20px}
+.senses li{margin:0 0 3px}
 .parse{border-top:1px solid var(--line);padding:12px 0 6px}
 .tr{font-size:19px}
 .tr b{font-weight:700}
@@ -350,15 +352,20 @@ function badges(f) {
 function groupResults(res) {
   const groups = new Map();
   for (const r of res) {
-    const k = r.u ? "u|" + r.u.mean + r.u.pos : "e|" + r.e.id;
-    if (!groups.has(k)) groups.set(k, { key: k, best: r.score, items: [] });
-    groups.get(k).items.push(r);
+    const fam = r.e && r.e.family;
+    const k = r.u ? "u|" + r.u.mean + r.u.pos : fam ? "f|" + fam.id : "e|" + r.e.id;
+    if (!groups.has(k)) groups.set(k, { key: k, best: r.score, items: [], fam: fam || null });
+    const g = groups.get(k);
+    // family members (relative, interrogative...) give the same parse several times: keep one
+    const sig = (x) => (x.x ? x.x.pos + JSON.stringify(x.x.a) : JSON.stringify(x.direct || "")) + (x.enclitic ? x.enclitic.text : "");
+    if (fam && g.items.some((o) => sig(o) === sig(r))) continue;
+    g.items.push(r);
   }
   // merge duplicate dictionary entries that share headword and meaning
   const merged = new Map();
   for (const g of groups.values()) {
     const r = g.items[0];
-    const k2 = r.u ? g.key : headword(r).text + "|" + r.e.mean + "|" + r.e.pos;
+    const k2 = r.u || g.fam ? g.key : headword(r).text + "|" + r.e.mean + "|" + r.e.pos;
     if (!merged.has(k2)) merged.set(k2, g);
     else {
       const m = merged.get(k2);
@@ -391,13 +398,19 @@ function parseHTML(word, r, open) {
   </div>`;
 }
 
+const SENSE = { REL: "Relative (who, which, that)", INTERR: "Question (who? what?)", INDEF: "Indefinite (any, some, whoever)", ADJECT: "With a noun (which? what? any)", DEMONS: "Demonstrative (this, that)", PERS: "Personal", REFLEX: "Reflexive (himself, herself)", INTENS: "Intensive (-self)", X: "" };
+function sensesHTML(F) {
+  return `<ul class="senses">${F.senses.map((x) => `<li>${SENSE[x.kind] ? `<b>${esc(SENSE[x.kind])}:</b> ` : ""}${esc(x.mean)}</li>`).join("")}</ul>`;
+}
+const entryById = (id) => en.entries[id] || (en.familyById && en.familyById.get(id));
 function cardHTML(word, g, gi) {
   const r = g.items[0];
-  const hw = headword(r);
-  const f = r.u ? r.u.f : r.e.f;
-  const mean = r.u ? r.u.mean : r.e.mean;
-  const canTable = !r.u && !r.e.derived && ["N", "ADJ", "V", "PRON", "PACK", "NUM"].includes(r.e.pos);
-  const nominalCard = canTable && r.e.pos !== "V";
+  const E = g.fam || r.e;
+  const hw = g.fam ? en.dictionaryForm(g.fam) : headword(r);
+  const f = r.u ? r.u.f : E.f;
+  const mean = r.u ? r.u.mean : E.mean;
+  const canTable = !r.u && !E.derived && ["N", "ADJ", "V", "PRON", "PACK", "NUM"].includes(E.pos);
+  const nominalCard = canTable && E.pos !== "V";
   // forms to highlight: the word without any attached ending (-que, -ne...)
   const hitForms = [...new Set(g.items.filter((it) => it.x).map((it) => norm((it.stem || "") + (it.ending || "") + (it.pack || ""))))].join("|") || norm(word);
   const openChart = nominalCard && gi === 0;
@@ -406,11 +419,11 @@ function cardHTML(word, g, gi) {
   const declLine = di ? `<p class="decl"><b>${esc(di.name)}.</b> ${esc(di.text)}${di.link ? ` <a href="#${di.link}">See the chart</a>` : ""}</p>` : "";
   return `<article class="card">
     <div class="top"><h2 class="hw">${esc(hw.text)}</h2>${hw.note ? `<span class="posn">${esc(hw.note)}</span>` : ""}${badges(f)}</div>
-    <p class="mean">${esc(cleanMean(mean))}</p>
+    ${g.fam ? sensesHTML(g.fam) : `<p class="mean">${esc(cleanMean(mean))}</p>`}
     ${declLine}
-    ${openChart ? `<details class="forms" open data-done="1" data-e="${r.e.id}"><summary>All forms of ${esc(hw.text.split(",")[0])}</summary><div>${tableHTML(r.e, hitForms)}</div></details>` : ""}
+    ${openChart ? `<details class="forms" open data-done="1" data-e="${E.id}"><summary>All forms of ${esc(hw.text.split(",")[0])}</summary><div>${tableHTML(E, hitForms)}</div></details>` : ""}
     ${items.map((it, i) => parseHTML(word, it, i === 0 && gi < 2)).join("")}
-    ${canTable && !openChart ? `<details class="forms" data-e="${r.e.id}" data-w="${esc(hitForms)}"><summary>Show all forms</summary><div></div></details>` : ""}
+    ${canTable && !openChart ? `<details class="forms" data-e="${E.id}" data-w="${esc(hitForms)}"><summary>Show all forms</summary><div></div></details>` : ""}
   </article>`;
 }
 
@@ -880,8 +893,8 @@ function popHTML(word) {
     const show = groups.filter((g, i) => i === 0 || g.best >= top - 22).slice(0, 3);
     h += show.map((g) => {
       const r = g.items[0];
-      const hw = headword(r);
-      const mean = cleanMean(r.u ? r.u.mean : r.e.mean);
+      const hw = g.fam ? en.dictionaryForm(g.fam) : headword(r);
+      const mean = g.fam ? g.fam.senses.map((x) => x.mean.split(";")[0]).filter((v, i, a) => a.indexOf(v) === i).join("; ") : cleanMean(r.u ? r.u.mean : r.e.mean);
       const items = g.items.slice().sort((a, b) => b.score - a.score).slice(0, 3);
       return `<div class="pe"><div><b>${esc(hw.text)}</b> <span class="pg">${esc(hw.note || "")}</span></div><div class="pg">${esc(mean.length > 140 ? mean.slice(0, 140) + "…" : mean)}</div>` +
         items.map((it) => { const d = L.describe(it, en); const sm = L.summary(it); return `<div class="pt">= “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>${sm ? `<div class="pc ps">${esc(sm)}</div>` : ""}`; }).join("") +
@@ -1035,7 +1048,7 @@ document.addEventListener("toggle", (ev) => {
   const d = ev.target;
   if (d.classList && d.classList.contains("forms") && d.open && !d.dataset.done) {
     d.dataset.done = "1";
-    d.lastElementChild.innerHTML = tableHTML(en.entries[+d.dataset.e], d.dataset.w);
+    d.lastElementChild.innerHTML = tableHTML(entryById(+d.dataset.e), d.dataset.w);
   }
 }, true);
 
