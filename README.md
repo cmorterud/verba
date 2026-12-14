@@ -63,6 +63,10 @@ python3 -m http.server 8000
 # then open http://localhost:8000/
 ```
 
+## Link previews and GitHub social preview
+
+`assets/og.png` is the 1200x630 image shown when the site is shared (set by the `og:` tags in `index.html`). To use it for the repository too, upload it under the repository's Settings, General, Social preview.
+
 ## Sources and licences
 
 - **Code** in this repository: MIT licence (see `LICENSE`).
