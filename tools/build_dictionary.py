@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Build data.json (the dictionary the site loads) from William Whitaker's WORDS data files.
+
+Source: https://github.com/mk270/whitakers-words (DICTLINE.GEN, INFLECTS.LAT, UNIQUES.LAT, ADDONS.LAT).
+usage: python3 tools/build_dictionary.py <whitakers-words folder> [output, default data.json]
+"""
+import json, re, sys
+src = sys.argv[1]
+OUT = sys.argv[2] if len(sys.argv) > 2 else "data.json"
+def lines(fn):
+    with open(f"{src}/{fn}", encoding="latin-1") as f:
+        for l in f:
+            yield l.rstrip("\r\n")
+entries = []
+for l in lines("DICTLINE.GEN"):
+    if not l.strip() or l.startswith("--"): continue
+    stems = [l[i*19:(i+1)*19].strip() for i in range(4)]
+    rest = l[76:].split()
+    pos = rest[0]
+    # find flags: 5 single-char tokens followed by meaning
+    i = 1 + {"N":4,"PRON":3,"PACK":3,"ADJ":3,"NUM":4,"V":3,"ADV":1,"PREP":1}.get(pos,0)
+    # attrs between
+    attrs = rest[1:i]
+    flags = rest[i:i+5]
+    meaning = l[76:]
+    # meaning = text after the 5 flags
+    m = re.match(r"\s*\S+(\s+\S+){%d}\s+([A-Z]\s+){5}(.*)$" % (len(attrs)), l[76:])
+    if m: meaning = m.group(3).strip()
+    else: meaning = " ".join(rest[i+5:])
+    entries.append([[s for s in stems], pos, attrs, "".join(flags), meaning])
+# lines whose meaning starts with "|" continue the previous entry's meaning
+merged = []
+for e in entries:
+    if e[4].startswith("|") and merged and merged[-1][0] == e[0] and merged[-1][1] == e[1]:
+        merged[-1][4] = (merged[-1][4] + " " + e[4].lstrip("|")).strip()
+    else:
+        if e[4].startswith("|"): e[4] = e[4].lstrip("|")
+        merged.append(e)
+entries = merged
+# esse (added in code by Whitaker's makedict)
+entries.append([["s","","fu","fut"],"V",["5","1","TO_BE"],"XXXAX","be; exist; (also used to form some passive verb tenses)"])
+infl = []
+for l in lines("INFLECTS.LAT"):
+    l = l.split("--")[0].strip()
+    if not l: continue
+    t = l.split()
+    age, freq = t[-2], t[-1]
+    t = t[:-2]
+    # t ends with key len [ending]
+    if t[-1].isdigit() and t[-1]=="0":
+        key, ln, end = t[-2], 0, ""
+        attrs = t[1:-2]
+    else:
+        end = t[-1]; ln = int(t[-2]); key = t[-3]; attrs = t[1:-3]
+        assert len(end)==ln, l
+    infl.append([t[0], attrs, int(key), end, age+freq])
+uniq = []
+L = [l for l in lines("UNIQUES.LAT") if l.strip() and not l.startswith("--")]
+for i in range(0, len(L)-2, 3):
+    t = L[i+1].split()
+    uniq.append([L[i].strip(), t[0], t[1:-5], "".join(t[-5:]), L[i+2].strip()])
+# PREFIX / SUFFIX add-ons: header line, then attributes line, then meaning
+pre, suf = [], []
+A = [l for l in lines("ADDONS.LAT") if l.strip() and not l.startswith("--")]
+for i, l in enumerate(A):
+    t = l.split()
+    if t[0] in ("PREFIX", "SUFFIX") and i + 2 < len(A):
+        text = t[1]; conn = t[2] if len(t) > 2 else ""
+        attrs = A[i+1].split("--")[0].split()
+        mean = A[i+2].strip()
+        if t[0] == "PREFIX":
+            if attrs[0] == "PACK": continue
+            pre.append([text, conn, attrs[0], attrs[1], mean])
+        else:
+            suf.append([text, conn, attrs, mean])
+json.dump({"e":entries,"i":infl,"u":uniq,"pre":pre,"suf":suf}, open(OUT,"w"), separators=(",",":"), ensure_ascii=False)
+print(len(entries), "entries,", len(infl), "inflections,", len(uniq), "unique forms ->", OUT)

@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verba: Latin dictionary</title>
+<meta name="claude:search" content="A Latin to English dictionary that parses any inflected Latin word, such as estis or amavit, and explains its grammar in plain English with a rough literal translation. Type without macrons or a Latin keyboard; misspellings get did-you-mean suggestions, and an English-to-Latin search is included. A Declensions tab charts all five noun declensions and the adjective patterns with endings highlighted, an ending finder shows every case an ending like -ibus can be, a Bible reader shows the full Latin Vulgate where tapping any word opens an inline lookup, and a Bible check reports which words of the Latin Vulgate the dictionary recognizes. Pompeian red header with Roman capitals over white cards, like a study grammar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141010);--ink:light-dark(#1f1a19,#efe9e6);--mute:light-dark(#6b605d,#a99d99);--line:light-dark(#e8e1de,#352b29);--card:light-dark(#ffffff,#1c1615);--red:light-dark(#9b1c1a,#6e1513);--gold:light-dark(#b27a12,#e8b84a);--soft:light-dark(#f7f1ee,#241c1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,"Times New Roman",serif;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff;padding:28px 16px 34px}
+.wrap{max-width:880px;margin:0 auto}
+header h1{font-size:clamp(34px,6vw,52px);letter-spacing:.04em}
+header p{margin:6px 0 20px;color:#f6dcd8;max-width:60ch}
+form{display:flex;gap:8px;flex-wrap:wrap}
+#q{flex:1 1 260px;font-size:20px;padding:14px 16px;border-radius:10px;border:0;background:#fff;color:#1f1a19;min-height:54px}
+#q::placeholder{color:#8a7f7c}
+#go{min-height:54px;padding:0 22px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700}
+#go:hover{background:#ffffff1f}
+.modes{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap;align-items:center}
+.modes button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #ffffff80;background:transparent;color:#fff}
+.modes button[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff;font-weight:700}
+.hint{font-size:14px;color:#f6dcd8;margin-top:12px}
+.ex{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center;font-size:14px;color:#f6dcd8}
+.ex button{background:#ffffff1a;border:0;color:#fff;border-radius:6px;padding:6px 10px;min-height:36px;font-style:italic}
+.ex button:hover{background:#ffffff33}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid #ffffff40}
+.tabs button{background:none;border:0;color:#f6dcd8;padding:10px 14px;min-height:44px;border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:600}
+.tabs button[aria-current=page]{color:#fff;border-bottom-color:#fff}
+.tabs button:hover{color:#fff}
+@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px}.tabs button{flex:none;padding:10px 10px}}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Verba</h1>
+    <p>Look up any Latin word in any form, or read the Latin Bible and tap any word. See what it means, what form it is, and what that form means in plain English.</p>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" data-view="dict" aria-current="page">Dictionary</button>
+      <button type="button" data-view="read">Read the Bible</button>
+      <button type="button" data-view="decl">Declensions</button>
+      <button type="button" data-view="end">Ending finder</button>
+      <button type="button" data-view="bible">Bible check</button>
+    </nav>
+    <div id="dictCtl">
+    <form id="f" autocomplete="off">
+      <input id="q" type="search" placeholder="Type a Latin word, e.g. estis" aria-label="Word to look up" spellcheck="false" autocapitalize="off" enterkeyhint="search">
+      <button id="go" type="submit">Look up</button>
+    </form>
+    <div class="modes" role="group" aria-label="Direction">
+      <button type="button" id="mLa" aria-pressed="true">Latin → English</button>
+      <button type="button" id="mEn" aria-pressed="false">English → Latin</button>
+    </div>
+    <div class="hint">You do not need macrons or a Latin keyboard: type <i>a</i> for <i>ā</i>. Use either <i>i</i> or <i>j</i>, and either <i>u</i> or <i>v</i>. Typos get "did you mean" suggestions.</div>
+    <div class="ex" id="ex">Try:</div>
+    </div>
+  </div>
+</header>
+
+<style>
+main{padding:22px 16px 40px}
+#status{color:var(--mute);font-size:15px;margin:0 0 14px}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:8px;max-width:320px}
+.bar i{display:block;height:100%;width:0;background:var(--red)}
+.word{margin:0 0 30px}
+.word>h3{font-size:22px;margin:0 0 12px;color:var(--mute);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;margin:0 0 14px}
+.card .top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.hw{font-size:clamp(24px,4vw,30px);color:var(--red)}
+:root:not([data-theme=light]) .hw{color:light-dark(var(--red),#f08a7e)}
+.posn{color:var(--mute);font-style:italic}
+.badge{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.mean{margin:8px 0 6px}
+.parse{border-top:1px solid var(--line);padding:12px 0 6px}
+.tr{font-size:19px}
+.tr b{font-weight:700}
+.tr q{font-style:italic;quotes:"\201C" "\201D"}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.chip{font-size:14px;padding:3px 10px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
+details.ex2 summary{cursor:pointer;color:var(--gold);font-size:15px;min-height:32px;display:inline-flex;align-items:center}
+dl{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:4px 14px;margin:6px 0 6px;font-size:16px}
+dt{font-weight:600}
+dd{margin:0;color:var(--mute)}
+.note{font-size:15px;color:var(--mute);margin:6px 0}
+.more{background:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;color:var(--ink)}
+details.forms{margin:8px 0 4px}
+details.forms>summary{cursor:pointer;font-weight:600;color:var(--gold);min-height:40px;display:flex;align-items:center}
+.forms h4{margin:14px 0 6px;font-size:15px;color:var(--mute);font-weight:600}
+table{border-collapse:collapse;font-size:15px;width:100%}
+th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.hit{color:var(--red);font-weight:700}
+:root:not([data-theme=light]) td.hit{color:light-dark(var(--red),#f08a7e)}
+.dym{background:var(--soft);border-radius:14px;padding:16px 18px;margin:0 0 16px}
+.dym p{margin:0 0 10px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px}
+.sugg button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-height:44px;text-align:left}
+.sugg button:hover{border-color:var(--red)}
+.sugg i{color:var(--mute);font-style:normal;font-size:14px;display:block}
+.sugg b{font-size:18px}
+.link{background:none;border:0;color:var(--gold);text-decoration:underline;padding:6px 0;min-height:36px}
+.enrow{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px}
+.enrow:hover{border-color:var(--red)}
+.enrow b{font-family:Cinzel,serif;color:var(--red);font-size:18px}
+.enrow span{color:var(--mute)}
+.end{color:var(--red);font-weight:700}
+:root:not([data-theme=light]) .end{color:light-dark(var(--red),#f08a7e)}
+td.hit{background:var(--soft)}
+.decl{background:var(--soft);border-radius:10px;padding:10px 14px;margin:10px 0 6px;font-size:16px}
+.decl a,.lead a{color:var(--gold)}
+.vh{font-size:clamp(26px,4vw,34px);margin:4px 0 10px;color:var(--red)}
+:root:not([data-theme=light]) .vh{color:light-dark(var(--red),#f08a7e)}
+.lead{max-width:68ch;margin:0 0 16px}
+.genrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 22px}
+.genrow a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.genrow a:hover{border-color:var(--red)}
+.genrow b{display:block;font-family:Cinzel,serif;font-size:15px}
+.genrow span{font-size:26px;font-weight:700;color:var(--red)}
+.genrow i{display:block;color:var(--mute);font-size:14px}
+.dsec{border-top:2px solid var(--line);padding-top:18px;margin-top:26px}
+.dsec h3{font-size:24px;margin:0 0 8px}
+.dsec p{max-width:70ch}
+.dsec td,.dsec th{white-space:nowrap}
+.colh{font-weight:600;color:var(--ink)}
+.colh small{display:block;font-weight:400;color:var(--mute)}
+.wbtn{background:none;border:0;padding:0;color:var(--gold);font-weight:700;text-decoration:underline;min-height:0}
+.rules{padding-left:20px;max-width:72ch}
+.rules li{margin:0 0 8px}
+.ef{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+#eq{flex:0 1 260px;font-size:20px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);min-height:52px}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.chk input{width:20px;height:20px}
+.echips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.echips button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;min-height:40px;font-weight:600}
+.echips button:hover{border-color:var(--red)}
+.esum{font-size:19px;margin:0 0 14px}
+.erow{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;background:var(--card);display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 16px}
+.erow .who small{display:block;color:var(--mute)}
+.erow ul{margin:0;padding:0;list-style:none}
+.erow li{margin:0 0 2px}
+.erow .g{color:var(--mute);font-size:14px}
+.erow a{color:var(--gold)}
+@media(max-width:600px){.erow{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:34px;line-height:1.1;color:var(--red)}
+:root:not([data-theme=light]) .stat b{color:light-dark(var(--red),#f08a7e)}
+.stat span{color:var(--mute);font-size:15px}
+.bars{margin:6px 0 22px}
+.brow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:0 0 8px;font-size:15px}
+.btrack{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}
+.btrack i{display:block;height:100%;background:var(--red);min-width:2px}
+.btrack i.g{background:var(--gold)}
+.btrack i.m{background:var(--mute)}
+.brow em{font-style:normal;text-align:right;color:var(--mute)}
+@media(max-width:600px){.brow{grid-template-columns:minmax(0,1fr) 5em}.brow .btrack{grid-column:1/-1;order:3}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px}
+.filters button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#bq{font-size:16px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);min-height:44px;flex:0 1 220px}
+.mtab td{white-space:normal}
+.mtab td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+.ex3 summary{cursor:pointer;color:var(--gold);min-height:36px;display:inline-flex;align-items:center}
+.ex3 ul{columns:2 14em;font-size:15px;padding-left:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.rbar select{font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);max-width:100%}
+.rnav{display:flex;gap:6px}
+.rnav button,.rfoot button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.rnav button:hover,.rfoot button:hover{border-color:var(--red)}
+.rhint{color:var(--mute);font-size:15px;margin:0 0 14px}
+.unkkey{border-bottom:2px dotted var(--mute)}
+.rtext{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.75;max-width:40em}
+.rtext .v{margin:0 0 6px;scroll-margin-top:80px;border-radius:6px;padding:2px 4px;margin-left:-4px}
+.rtext .v.hl{background:var(--soft)}
+.rtext .vn{font-family:"Source Sans 3",sans-serif;font-size:13px;font-weight:700;color:var(--red);text-decoration:none;vertical-align:super;margin-right:4px}
+.rtext .poem{padding-left:1.4em}
+.rtext .pb{display:block;height:10px}
+.rtext .lbl{font-family:"Source Sans 3",sans-serif;font-size:14px;font-weight:700;color:var(--gold);display:block;margin-top:6px}
+.w{cursor:pointer;border-radius:3px}
+.w:hover{background:var(--soft)}
+.w.unk{border-bottom:2px dotted var(--mute)}
+.w.sel{background:var(--red);color:#fff}
+.rfoot{display:flex;justify-content:space-between;gap:8px;margin:20px 0 12px;max-width:40em}
+.pop{position:absolute;z-index:20;width:min(380px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0003;padding:14px 16px 12px;font-size:16px;max-height:min(70vh,520px);overflow:auto}
+.pop h3{font-size:20px;color:var(--red);margin:0 30px 2px 0}
+:root:not([data-theme=light]) .pop h3{color:light-dark(var(--red),#f08a7e)}
+.pop .px{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;font-size:22px;color:var(--mute);border-radius:8px}
+.pop .pe{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.pop .pe:first-of-type{border-top:0;margin-top:4px;padding-top:0}
+.pop .pg{color:var(--mute);font-size:15px}
+.pop .pt{font-style:italic;margin:2px 0}
+.pop .pc{font-size:14px;color:var(--mute)}
+.pop .pn{font-size:14px;color:var(--mute);margin:4px 0 0}
+.pop .pa{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pop .pa button{min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-weight:600}
+.backbar{margin:0 0 12px}
+.backbar button{background:none;border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 14px;color:var(--ink)}
+@media(max-width:600px){.pop{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:100%;border-radius:16px 16px 0 0;max-height:62vh;padding-bottom:calc(14px + env(safe-area-inset-bottom))}}
+</style>
+<main>
+  <div class="wrap">
+    <p id="status">Loading the dictionary…<span class="bar"><i id="prog"></i></span></p>
+    <div id="vDict"><div id="out" aria-live="polite"></div></div>
+    <div id="vDecl" hidden></div>
+    <div id="vRead" hidden>
+      <div class="rbar">
+        <label class="sr" for="rBook">Book</label><select id="rBook"></select>
+        <label class="sr" for="rCh">Chapter</label><select id="rCh"></select>
+        <span class="rnav"><button type="button" id="rPrev" aria-label="Previous chapter">‹ Prev</button><button type="button" id="rNext" aria-label="Next chapter">Next ›</button></span>
+      </div>
+      <p class="rhint">Tap any word to look it up. <span class="unkkey">Dotted words</span> are not in the dictionary.</p>
+      <h2 class="vh" id="rTitle"></h2>
+      <div id="rText" class="rtext" aria-live="polite"></div>
+      <div class="rfoot"><button type="button" id="rPrev2">‹ Previous chapter</button><button type="button" id="rNext2">Next chapter ›</button></div>
+      <p class="note">Text: Clementine Vulgate (Clementine Vulgate Project, public domain). Psalms follow the Vulgate's numbering, which is usually one lower than most English Bibles from Psalm 10 to 147.</p>
+    </div>
+    <div id="pop" class="pop" hidden role="dialog" aria-label="Word lookup"></div>
+    <div id="vBible" hidden><p class="note">Loading the Bible check…</p></div>
+    <div id="vEnd" hidden>
+      <h2 class="vh">Ending finder</h2>
+      <p class="lead">Type an ending to see every case, number and declension it can be. Many endings can mean more than one thing. The dictionary form of the word tells you which one applies.</p>
+      <form id="ef" autocomplete="off" class="ef">
+        <input id="eq" type="search" placeholder="e.g. -ibus" aria-label="Ending" spellcheck="false" autocapitalize="off" enterkeyhint="search">
+        <label class="chk"><input type="checkbox" id="erare"> Include rare and early forms</label>
+      </form>
+      <div class="echips" id="echips"></div>
+      <div id="eout" aria-live="polite"></div>
+    </div>
+  </div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:18px 16px 30px;color:var(--mute);font-size:14px}
+footer a{color:inherit}
+</style>
+<footer>
+  <div class="wrap">
+    Dictionary and grammar data come from William Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (about 39,000 entries), which he released freely for any use. The Bible check uses the public domain Latin text of the <a href="https://vulsearch.sourceforge.net/">Clementine Vulgate Project</a>. The English translations are rough, literal guides built from each entry's first meaning. Always read them in context.
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="english.js"></script>
+<script src="grammar.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = LatinEngine.norm;
+const L = LatinEnglish;
+const G = LatinGrammar;
+let view = "dict", declDone = false;
+const splitHTML = (vs) => (vs && vs.length ? vs.map((v) => esc(v.s) + (v.e ? `<span class="end">${esc(v.e)}</span>` : "") + esc(v.t || "")).join(" / ") : "—");
+let en = null, mode = "la", pending = null, timer = null;
+
+const EXAMPLES = ["estis", "amavit", "puellarum", "senatusque", "hortatur", "optimus", "veni vidi vici", "amikus"];
+$("ex").innerHTML = "Try:" + EXAMPLES.map((w) => `<button type="button" data-w="${esc(w)}">${esc(w)}</button>`).join("");
+
+const CASES = { NOM: "Nominative", VOC: "Vocative", GEN: "Genitive", DAT: "Dative", ACC: "Accusative", ABL: "Ablative", LOC: "Locative" };
+
+function displayForm(r) {
+  if (r.u) return r.u.orig;
+  if (r.direct) return r.e.stems[{ POS: 0, COMP: 1, SUPER: 2 }[r.direct.comp] || 0] || r.e.stems[0];
+  return (r.stem || "") + (r.ending || "") + (r.pack || "");
+}
+function headword(r) {
+  if (r.u) return { text: r.u.orig, note: { N: "noun", V: "verb", PRON: "pronoun", ADJ: "adjective" }[r.u.pos] || "" };
+  return en.dictionaryForm(r.e, r.x);
+}
+function cleanMean(m) {
+  return m.replace(/\s+/g, " ").trim();
+}
+function badges(f) {
+  const out = [];
+  if (f.freq && L.FREQ[f.freq]) out.push(L.FREQ[f.freq]);
+  if (f.age && f.age !== "X" && L.AGE[f.age]) out.push(L.AGE[f.age]);
+  return out.map((b) => `<span class="badge">${esc(b)}</span>`).join("");
+}
+
+function groupResults(res) {
+  const groups = new Map();
+  for (const r of res) {
+    const k = r.u ? "u|" + r.u.mean + r.u.pos : "e|" + r.e.id;
+    if (!groups.has(k)) groups.set(k, { key: k, best: r.score, items: [] });
+    groups.get(k).items.push(r);
+  }
+  // merge duplicate dictionary entries that share headword and meaning
+  const merged = new Map();
+  for (const g of groups.values()) {
+    const r = g.items[0];
+    const k2 = r.u ? g.key : headword(r).text + "|" + r.e.mean + "|" + r.e.pos;
+    if (!merged.has(k2)) merged.set(k2, g);
+    else {
+      const m = merged.get(k2);
+      for (const it of g.items) {
+        const sig = JSON.stringify(it.x ? it.x.a : it.direct) + (it.enclitic ? it.enclitic.text : "");
+        if (!m.items.some((o) => JSON.stringify(o.x ? o.x.a : o.direct) + (o.enclitic ? o.enclitic.text : "") === sig)) m.items.push(it);
+      }
+    }
+  }
+  return [...merged.values()].sort((a, b) => b.best - a.best);
+}
+
+function parseHTML(word, r, open) {
+  const d = L.describe(r, en);
+  const tags = d.tags.map((t) => `<span class="chip">${esc(t.label)}</span>`).join("");
+  const dl = d.tags.length ? `<dl>${d.tags.map((t) => `<dt>${esc(t.label)}</dt><dd>${esc(t.help)}</dd>`).join("")}</dl>` : "";
+  const expl = dl ? (open ? dl : `<details class="ex2"><summary>What does this mean?</summary>${dl}</details>`) : "";
+  return `<div class="parse">
+    <div class="tr"><b>${esc(word)}</b>${d.english ? ` = <q>${esc(d.english)}</q>` : ""}</div>
+    ${tags ? `<div class="chips">${tags}</div>` : ""}
+    ${expl}
+    ${d.notes.map((n) => `<p class="note">${esc(n)}</p>`).join("")}
+  </div>`;
+}
+
+function cardHTML(word, g, gi) {
+  const r = g.items[0];
+  const hw = headword(r);
+  const f = r.u ? r.u.f : r.e.f;
+  const mean = r.u ? r.u.mean : r.e.mean;
+  const canTable = !r.u && ["N", "ADJ", "V", "PRON", "PACK", "NUM"].includes(r.e.pos);
+  const items = g.items.slice().sort((a, b) => b.score - a.score);
+  const di = !r.u && (r.e.pos === "N" || r.e.pos === "ADJ") ? G.declInfo(en, r.e, r.x) : null;
+  const declLine = di ? `<p class="decl"><b>${esc(di.name)}.</b> ${esc(di.text)}${di.link ? ` <a href="#${di.link}">See the chart</a>` : ""}</p>` : "";
+  return `<article class="card">
+    <div class="top"><h2 class="hw">${esc(hw.text)}</h2>${hw.note ? `<span class="posn">${esc(hw.note)}</span>` : ""}${badges(f)}</div>
+    <p class="mean">${esc(cleanMean(mean))}</p>
+    ${declLine}
+    ${items.map((it, i) => parseHTML(word, it, i === 0 && gi < 2)).join("")}
+    ${canTable ? `<details class="forms" data-e="${r.e.id}" data-w="${esc(norm(word))}"><summary>Show all forms</summary><div></div></details>` : ""}
+  </article>`;
+}
+
+function tableHTML(e, w) {
+  const secs = en.table(e);
+  if (!secs.length) return `<p class="note">No table available for this word.</p>`;
+  const key = e.pos === "N" || e.pos === "ADJ" ? `<p class="note">The <span class="end">colored letters</span> are the endings; the rest is the stem.</p>` : `<p class="note">The <span class="end">colored letters</span> are the endings.</p>`;
+  const cell = (vs) => {
+    const hit = (vs || []).some((v) => norm(v.s + v.e + (v.t || "")) === w || norm(v.s + v.e) === w);
+    return `<td${hit ? ' class="hit"' : ""}>${splitHTML(vs)}</td>`;
+  };
+  return secs.map((s) => `<h4>${esc(s.title)}</h4><div class="scroll"><table><thead><tr>${s.cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.rows.map((row) => `<tr><th>${esc(CASES[row[0]] || row[0])}</th>${row.slice(1).map(cell).join("")}</tr>`).join("")}</tbody></table></div>`).join("") + key;
+}
+
+function suggestHTML(word, strong) {
+  const s = en.suggest(word, { max: 6 });
+  if (!s.length) return "";
+  const btns = s.map((x) => {
+    const r = x.best;
+    const gloss = L.firstGloss(r.u ? r.u.mean : r.e.mean);
+    const form = displayForm(r) || x.form;
+    return `<button type="button" data-w="${esc(form)}"><b>${esc(form)}</b><i>${esc(gloss)}</i></button>`;
+  }).join("");
+  return `<div class="dym"><p>${strong ? `No Latin word matches <b>${esc(word)}</b>. Did you mean:` : "Did you mean one of these instead?"}</p><div class="sugg">${btns}</div></div>`;
+}
+
+function wordHTML(word, multi) {
+  const res = en.analyze(word);
+  let h = multi ? `<section class="word"><h3>${esc(word)}</h3>` : `<section class="word">`;
+  if (!res.length) {
+    h += suggestHTML(word, true) || `<div class="dym"><p>No Latin word matches <b>${esc(word)}</b>, and nothing close was found.</p></div>`;
+    if (!multi) h += `<button type="button" class="link" data-en="${esc(word)}">Search the English meanings for "${esc(word)}" instead</button>`;
+    return h + `</section>`;
+  }
+  const groups = groupResults(res);
+  const top = groups[0].best;
+  const main = groups.filter((g, i) => i === 0 || g.best >= top - 22);
+  const rest = groups.filter((g) => !main.includes(g));
+  const weak = top < 62 || groups.every((g) => g.items.every((r) => r.enclitic));
+  if (weak) h += suggestHTML(word, false);
+  h += main.map((g, i) => cardHTML(word, g, i)).join("");
+  if (rest.length) {
+    h += `<div class="restbox" hidden>${rest.map((g, i) => cardHTML(word, g, 9 + i)).join("")}</div>`;
+    h += `<button type="button" class="more" data-more>Show ${rest.length} less likely ${rest.length === 1 ? "match" : "matches"}</button>`;
+  }
+  return h + `</section>`;
+}
+
+function englishHTML(q) {
+  const res = en.searchEnglish(q, 30);
+  if (!res.length) return `<div class="dym"><p>No dictionary meanings contain <b>${esc(q)}</b>. Try a simpler word, such as "love" rather than "loving".</p></div>`;
+  return `<p class="note">Latin words whose meaning includes "${esc(q)}". Tap one to see it in full.</p>` + res.map((r) => {
+    const hw = en.dictionaryForm(r.e);
+    const look = hw.text.split(",")[0].trim();
+    return `<button type="button" class="enrow" data-w="${esc(look)}"><b>${esc(hw.text)}</b> <span>${esc(hw.note)}</span><br>${esc(cleanMean(r.e.mean))}</button>`;
+  }).join("");
+}
+
+function showView(v, sub) {
+  view = v;
+  $("vDict").hidden = v !== "dict";
+  $("vDecl").hidden = v !== "decl";
+  $("vEnd").hidden = v !== "end";
+  $("vBible").hidden = v !== "bible";
+  $("vRead").hidden = v !== "read";
+  if (v !== "read") closePop();
+  $("dictCtl").hidden = v !== "dict";
+  $("status").hidden = v !== "dict";
+  document.querySelectorAll(".tabs button").forEach((b) => (b.dataset.view === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+  if (!en) return;
+  if (v === "decl") {
+    renderDecl();
+    const t = sub && document.getElementById("d-" + sub);
+    if (t) t.scrollIntoView({ block: "start" });
+    else window.scrollTo({ top: 0 });
+  }
+  if (v === "bible") renderBible();
+  if (v === "read") renderRead(sub);
+  if (v === "end") {
+    if (sub !== undefined) $("eq").value = sub ? "-" + sub : $("eq").value;
+    renderEnd();
+  }
+}
+function setHash(name) {
+  try { history.replaceState(null, "", "#" + name); } catch (e) { try { location.hash = name; } catch (_) {} }
+}
+
+const CHIPS = ["ae", "a", "am", "arum", "as", "i", "is", "o", "um", "us", "orum", "os", "e", "em", "es", "ibus", "ium", "ia", "ui", "uum", "ei", "erum", "ebus"];
+$("echips").innerHTML = CHIPS.map((c) => `<button type="button" data-end="${c}">-${c}</button>`).join("");
+
+function renderEnd() {
+  const q = $("eq").value.trim();
+  const out = $("eout");
+  if (!q) { out.innerHTML = `<p class="note">Pick an ending above or type one.</p>`; return; }
+  const r = G.findEnding(en, q, $("erare").checked);
+  setHash("endings-" + r.end);
+  if (!r.rows.length) {
+    out.innerHTML = `<div class="dym"><p>No ${$("erare").checked ? "" : "common "}noun or adjective ending is <b>-${esc(r.end)}</b>.${$("erare").checked ? "" : " Try ticking \"Include rare and early forms\"."} Is it a whole word? <button type="button" class="link" data-w="${esc(r.end)}">Look up "${esc(r.end)}" in the dictionary</button></p></div>`;
+    return;
+  }
+  const labels = [...new Set(r.rows.flatMap((x) => x.hits.map((h) => h.label)))];
+  const decls = [...new Set(r.rows.filter((x) => x.kind === "N").map((x) => x.decl.replace(/ \(.*\)/, "")))];
+  out.innerHTML = `<p class="esum"><b>-${esc(r.end)}</b> can be: ${esc(labels.join(", "))}.${decls.length ? ` <span class="note">On nouns it appears in the ${esc(decls.join(", "))}.</span>` : ""}</p>` +
+    r.rows.map((x) => `<div class="erow"><div class="who"><button type="button" class="wbtn" data-w="${esc(x.word)}">${esc(x.word)}</button> <span class="g">${esc(x.gloss)}</span><small>${esc(x.decl)}${x.link ? ` · <a href="#${x.link}">chart</a>` : ""}</small></div><ul>${x.hits.map((h) => `<li>${esc(h.s)}<span class="end">${esc(h.e)}</span> = ${esc(h.label)}${h.genders.size && h.genders.size < 3 ? ` <span class="g">(${esc([...h.genders].map((g) => ({ M: "masculine", F: "feminine", N: "neuter" }[g])).join(", "))})</span>` : ""}${h.common ? "" : ` <span class="g">(rare or early)</span>`}</li>`).join("")}</ul></div>`).join("") +
+    `<p class="note">These are model words for each pattern. Any noun or adjective in the same declension uses the same endings.</p>`;
+}
+
+function chartHTML(sec, caseCol) {
+  return `<h4>${esc(sec.title)}</h4><div class="scroll"><table><thead><tr><th>Case</th>${sec.cols.map((c) => `<th class="colh"><button type="button" class="wbtn" data-w="${esc(c.word)}">${esc(c.word)}</button><small>${esc(c.gloss)} · ${esc({ M: "masc.", F: "fem.", N: "neut.", C: "masc./fem." }[c.gender] || "")}</small></th>`).join("")}</tr></thead><tbody>${sec.rows.map((row) => `<tr><th>${esc(row.name)} <small class="g">${esc(row.short)}</small></th>${row.cells.map((c) => `<td>${splitHTML(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+function renderDecl() {
+  if (declDone) return;
+  declDone = true;
+  const sum = G.summary(en);
+  const D = [
+    [1, "rosa, rosae", "Mostly feminine nouns ending in -a."],
+    [2, "dominus, dominī", "Masculine -us and -er nouns, and neuter -um nouns."],
+    [3, "rēx, rēgis", "The biggest group. The nominative singular varies, so learn each word's genitive."],
+    [4, "manus, manūs", "Mostly masculine -us nouns, plus a few neuters in -ū."],
+    [5, "rēs, reī", "A small group of mostly feminine nouns ending in -ēs."],
+  ];
+  const sumTable = sum.map((t) => `<h4>${t.title}</h4><div class="scroll"><table><thead><tr><th>Case</th>${t.heads.map((h) => `<th>${G.ORD[h.d]}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr><th>${esc(r.name)}</th>${r.ends.map((x) => `<td>${x === "(varies)" ? `<span class="g">varies</span>` : `<span class="end">${esc(x)}</span>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("");
+  const extra = {
+    1: "",
+    2: `<p>Nouns ending in <b>-us</b> have a vocative in <b>-e</b> (<i>domine!</i>), and <i>fīlius</i>-type nouns have one in <b>-ī</b> (<i>fīlī!</i>). Some <b>-er</b> nouns keep the e (<i>puer, puerī</i>); others drop it (<i>ager, agrī</i>).</p>`,
+    3: `<p><b>i-stems</b> are a common 3rd-declension variety. They end in <b>-ium</b> in the genitive plural, and neuter i-stems also have <b>-ī</b> in the ablative singular and <b>-ia</b> in the plural. A noun is usually an i-stem if:</p><ul class="rules"><li>its nominative and genitive have the same number of syllables (<i>cīvis, cīvis</i>; <i>hostis, hostis</i>), or</li><li>its stem ends in two consonants (<i>urbs, urbis</i> → <i>urbium</i>; <i>mōns, montis</i> → <i>montium</i>), or</li><li>it is neuter and ends in -e, -al or -ar (<i>mare, animal, exemplar</i>).</li></ul>`,
+    4: `<p><i>domus</i> (house) mixes 2nd and 4th declension forms, and has a locative <i>domī</i> (at home).</p>`,
+    5: `<p>Apart from <i>rēs</i> (thing) and <i>diēs</i> (day), most 5th declension nouns have no plural.</p>`,
+  };
+  const secs = D.map(([n, df, blurb]) => {
+    const charts = G.nounChart(en, n).map((c) => chartHTML(c)).join("");
+    const istem = n === 3 ? `<h4 style="margin-top:20px">i-stems</h4>` + G.nounChart(en, "3i").map((c) => chartHTML(c)).join("") : "";
+    return `<section class="dsec" id="d-${n}"><h3>${G.ORD[n]} declension</h3>
+      <p><b>Genitive singular: <span class="end">${G.GEN_SHOW[n]}</span></b> (as in <i>${df}</i>). ${esc(blurb)} ${esc(G.GENDER_NOTE[n])}</p>
+      ${n === 3 ? extra[3].split("<p><b>i-stems")[0] : extra[n]}
+      ${charts}
+      ${n === 3 ? `<div style="margin-top:18px">${extra[3]}</div>` + istem : ""}
+    </section>`;
+  }).join("");
+  const adjs = G.adjEntries(en).map((x) => {
+    const t = en.table(x.e).filter((s) => s.title !== "Comparison");
+    const di = G.declInfo(en, x.e);
+    return `<h4 style="margin-top:22px"><button type="button" class="wbtn" data-w="${esc(x.word)}">${esc(en.dictionaryForm(x.e).text)}</button> <span class="g">${esc(x.gloss)} · ${esc(di.name)}</span></h4>` +
+      t.map((s) => `<div class="scroll"><table><thead><tr><th>${esc(s.title)}</th>${s.cols.slice(1).map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.rows.map((row) => `<tr><th>${esc(G.CASE_NAME[row[0]] || row[0])}</th>${row.slice(1).map((c) => `<td>${splitHTML(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("");
+  }).join("");
+  $("vDecl").innerHTML = `<h2 class="vh">Declensions</h2>
+    <p class="lead">Latin nouns change their endings to show their job in the sentence: subject, object, "of", "to/for", and so on. These jobs are called <b>cases</b>. Every noun belongs to one of five groups, called <b>declensions</b>, and each group has its own set of endings. To tell which group a noun is in, look at the <b>genitive singular</b>: the second word of its dictionary entry.</p>
+    <div class="genrow">${D.map(([n, df]) => `<a href="#declensions-${n}"><b>${G.ORD[n]} declension</b><span>${G.GEN_SHOW[n]}</span><i>${df}</i></a>`).join("")}</div>
+    <section class="dsec" id="d-summary" style="border-top:0;margin-top:0;padding-top:0"><h3>All the endings at a glance</h3>
+      <p>The model words are <i>rosa</i>, <i>dominus</i>, <i>rēx</i>, <i>manus</i> and <i>rēs</i>. The vocative is the same as the nominative except in the 2nd declension (<i>domine!</i>).</p>${sumTable}</section>
+    <section class="dsec" id="d-rules"><h3>Patterns that save memorizing</h3><ul class="rules">
+      <li><b>The dative plural and ablative plural are always the same.</b> Every declension, every word.</li>
+      <li><b>Neuters:</b> the nominative and accusative are always the same, and in the plural they always end in <span class="end">-a</span> (<i>bella, corpora, maria, cornua</i>).</li>
+      <li><b>The accusative singular</b> of masculine and feminine nouns always ends in <span class="end">-m</span> (<i>rosam, dominum, rēgem, manum, rem</i>).</li>
+      <li><b>The genitive plural</b> always ends in <span class="end">-um</span> (<i>rosārum, dominōrum, rēgum, manuum, rērum</i>).</li>
+      <li><b>One ending, several meanings:</b> <i>rosae</i> can be genitive singular, dative singular or nominative plural. Use the rest of the sentence (the verb's person and number, prepositions) to decide. The <a href="#endings">ending finder</a> lists every possibility.</li>
+      <li><b>The locative</b> (place where) is used only with names of towns and small islands, plus <i>domī</i> (at home), <i>rūrī</i> (in the country) and <i>humī</i> (on the ground).</li>
+    </ul></section>
+    ${secs}
+    <section class="dsec" id="d-adj"><h3>Adjectives</h3>
+      <p>Adjectives change their endings to match the noun they describe in <b>case, number and gender</b>. They do not have to rhyme with the noun: <i>vir bonus</i> (a good man) but <i>agricola bonus</i> (a good farmer). There are two main patterns:</p>
+      <ul class="rules"><li><b>1st/2nd declension</b> (<i>bonus, bona, bonum</i>): masculine like <i>dominus</i>, feminine like <i>rosa</i>, neuter like <i>bellum</i>.</li>
+      <li><b>3rd declension</b> (<i>fortis, forte</i>; <i>ingēns, ingentis</i>; <i>ācer, ācris, ācre</i>): mostly i-stem endings: ablative singular <span class="end">-ī</span>, genitive plural <span class="end">-ium</span>, neuter plural <span class="end">-ia</span>.</li>
+      <li><b>Comparatives</b> (<i>melior, melius</i>: better) use 3rd declension consonant endings (ablative <span class="end">-e</span>, genitive plural <span class="end">-um</span>). <b>Superlatives</b> (<i>optimus</i>: best) are 1st/2nd declension, like <i>bonus</i>.</li></ul>
+      ${adjs}
+    </section>`;
+}
+
+const BOOKS = { Gn: "Genesis", Ex: "Exodus", Lv: "Leviticus", Nm: "Numbers", Dt: "Deuteronomy", Jos: "Joshua", Jdc: "Judges", Rt: "Ruth", "1Rg": "1 Samuel", "2Rg": "2 Samuel", "3Rg": "1 Kings", "4Rg": "2 Kings", "1Par": "1 Chronicles", "2Par": "2 Chronicles", Esr: "Ezra", Neh: "Nehemiah", Tob: "Tobit", Jdt: "Judith", Est: "Esther", Job: "Job", Ps: "Psalms", Pr: "Proverbs", Ecl: "Ecclesiastes", Ct: "Song of Songs", Sap: "Wisdom", Sir: "Sirach", Is: "Isaiah", Jr: "Jeremiah", Lam: "Lamentations", Bar: "Baruch", Ez: "Ezekiel", Dn: "Daniel", Os: "Hosea", Joel: "Joel", Am: "Amos", Abd: "Obadiah", Jon: "Jonah", Mch: "Micah", Nah: "Nahum", Hab: "Habakkuk", Soph: "Zephaniah", Agg: "Haggai", Zach: "Zechariah", Mal: "Malachi", "1Mcc": "1 Maccabees", "2Mcc": "2 Maccabees", Mt: "Matthew", Mc: "Mark", Lc: "Luke", Jo: "John", Act: "Acts", Rom: "Romans", "1Cor": "1 Corinthians", "2Cor": "2 Corinthians", Gal: "Galatians", Eph: "Ephesians", Phlp: "Philippians", Col: "Colossians", "1Thes": "1 Thessalonians", "2Thes": "2 Thessalonians", "1Tim": "1 Timothy", "2Tim": "2 Timothy", Tit: "Titus", Phlm: "Philemon", Hbr: "Hebrews", Jac: "James", "1Ptr": "1 Peter", "2Ptr": "2 Peter", "1Jo": "1 John", "2Jo": "2 John", "3Jo": "3 John", Jud: "Jude", Apc: "Revelation" };
+const ref = (r) => { const [b, cv] = r.split(" "); return (BOOKS[b] || b) + " " + cv; };
+const nf = (n) => n.toLocaleString("en-US");
+const pct = (a, b) => (a > 0 && (100 * a) / b < 0.05 ? "<0.1%" : ((100 * a) / b).toFixed(1) + "%");
+const RULES = {
+  syncope: ["Shortened perfect forms", "audierunt = audiverunt, abiit = abivit, nosti = novisti"],
+  spelling: ["Spelling variants", "haeredes = heredes, thuribulum = turibulum, reperit = repperit"],
+  prefix: ["Assimilated prefixes", "assumpsit = adsumpsit"],
+  prefixed: ["Prefix + known word", "reaedificabo = re- + aedificabo"],
+  suffix: ["Built with a suffix", "ministratio = ministro + -io"],
+  compound: ["Two words written as one", "teipsum = te + ipsum"],
+  medieval: ["Later and Church spellings", "sexcenti = sescenti, vigesimus = vicesimus"],
+};
+let bible = null, bCat = "word", bShow = 100;
+async function renderBible() {
+  const box = $("vBible");
+  if (!bible) {
+    try {
+      const r = await fetch("vulgate-check.json");
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      bible = await r.json();
+    } catch (err) {
+      box.innerHTML = `<p class="note">The Bible check results could not load (${esc(err.message)}).</p>`;
+      return;
+    }
+  }
+  const S = bible.summary;
+  const ruleTok = Object.values(S.tricks).reduce((a, t) => a + t.tokens, 0);
+  const direct = S.tokens - S.tokensMissing - ruleTok;
+  const known = S.tokens - S.tokensMissing;
+  const rows = [
+    ["In the dictionary as written", direct, ""],
+    ["Found through a spelling or form rule", ruleTok, "g"],
+    ["Proper names not in the dictionary", S.name.tokens, "m"],
+    ["Other words not in the dictionary", S.word.tokens + S.spelling.tokens, ""],
+  ];
+  const kinds = Object.entries(S.tricks).sort((a, b) => b[1].tokens - a[1].tokens);
+  box.innerHTML = `<h2 class="vh">Bible check</h2>
+    <p class="lead">Every word of the Latin Bible (the <b>Clementine Vulgate</b>, ${nf(S.tokens)} words) run through this dictionary, checked ${esc(bible.checked)}. A word counts as found if the dictionary can identify it, including through the spelling and word-building rules that Whitaker's WORDS uses.</p>
+    <div class="stats">
+      <div class="stat"><b data-k="pct">${pct(known, S.tokens)}</b><span>of all words in the text are recognized</span></div>
+      <div class="stat"><b>${nf(S.word.unique + S.spelling.unique)}</b><span>distinct ordinary words not found (${nf(S.word.tokens + S.spelling.tokens)} occurrences)</span></div>
+      <div class="stat"><b>${nf(S.name.unique)}</b><span>proper names not found (${nf(S.name.tokens)} occurrences)</span></div>
+      <div class="stat"><b>${nf(S.unique)}</b><span>distinct word forms in the text</span></div>
+    </div>
+    <h3 style="font-size:20px;margin:0 0 8px">Where every word landed</h3>
+    <div class="bars">${rows.map(([l, n, c]) => `<div class="brow"><span>${esc(l)}</span><div class="btrack"><i class="${c}" style="width:${(100 * n) / S.tokens}%"></i></div><em>${pct(n, S.tokens)}</em></div>`).join("")}</div>
+    <h3 style="font-size:20px;margin:18px 0 8px">Words found through a rule</h3>
+    <p class="note" style="max-width:70ch">These forms are not spelled the way the dictionary lists them, but follow a regular pattern. Open a row to review the matches; a few may be look-alikes rather than true matches.</p>
+    ${kinds.map(([k, t]) => `<details class="ex3"><summary>${esc((RULES[k] || [k])[0])}: ${nf(t.unique)} forms, ${nf(t.tokens)} occurrences <span class="g">&nbsp;(${esc((RULES[k] || ["", ""])[1])})</span></summary><ul>${t.top.map((x) => `<li><button type="button" class="wbtn" data-w="${esc(x[0])}">${esc(x[0])}</button> → ${esc(x[1])} <span class="g">×${x[2]}</span></li>`).join("")}</ul></details>`).join("")}
+    <h3 style="font-size:20px;margin:22px 0 8px" id="bmissing">Words not found</h3>
+    <div class="filters" role="group" aria-label="Which words">
+      <button type="button" data-bcat="word" aria-pressed="${bCat === "word"}">Ordinary words (${nf(S.word.unique + S.spelling.unique)})</button>
+      <button type="button" data-bcat="name" aria-pressed="${bCat === "name"}">Proper names (${nf(S.name.unique)})</button>
+      <input id="bq" type="search" placeholder="Filter the list" aria-label="Filter the list">
+    </div>
+    <div id="blist"></div>
+    <p class="note" style="margin-top:18px">Text: the Clementine Vulgate Project's public domain edition. To rerun after the dictionary changes: <code>node tools/check_vulgate.js &lt;folder of .lat files&gt;</code>, which writes this page's <code>vulgate-check.json</code>.</p>`;
+  renderBList();
+}
+function renderBList() {
+  if (!bible) return;
+  const q = ($("bq") ? $("bq").value : "").trim().toLowerCase();
+  let m = bible.missing.filter((x) => (bCat === "name" ? x.cat === "name" : x.cat !== "name"));
+  if (q) m = m.filter((x) => x.w.toLowerCase().includes(q));
+  const shown = m.slice(0, bShow);
+  $("blist").innerHTML = m.length
+    ? `<div class="scroll"><table class="mtab stack"><thead><tr><th>Word</th><th>Times</th><th>Where (first 3)</th><th>Closest dictionary word</th></tr></thead><tbody>${shown.map((x) => `<tr><td><button type="button" class="wbtn" data-w="${esc(x.w)}">${esc(x.w)}</button></td><td>${nf(x.c)}</td><td>${esc(x.refs.map(ref).join("; "))}</td><td>${x.v ? `${esc(x.v.form)} <span class="g">${esc(L.firstGloss(x.v.mean))}</span>` : x.near ? `<span class="g">maybe ${esc(x.near.form)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` + (m.length > shown.length ? `<button type="button" class="more" data-bmore style="margin-top:10px">Show more (${nf(m.length - shown.length)} left)</button>` : "")
+    : `<p class="note">Nothing matches.</p>`;
+}
+
+// ---------- Bible reader ----------
+let books = null, rBook = "gn", rCh = 1, readReturn = null;
+const bookCache = new Map();
+let unknownSet = null, nameSet = null;
+try { const saved = JSON.parse(localStorage.getItem("verba-read") || "null"); if (saved && saved.b) { rBook = saved.b; rCh = saved.c; } } catch (e) {}
+async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
+async function loadBooks() {
+  if (books) return books;
+  books = await getJSON("bible/books.json");
+  const og = (t, label) => `<optgroup label="${label}">${books.filter((b) => b.testament === t).map((b) => `<option value="${b.id}">${esc(b.en)} (${esc(b.la)})</option>`).join("")}</optgroup>`;
+  $("rBook").innerHTML = og("OT", "Old Testament") + og("NT", "New Testament");
+  try {
+    if (!bible) bible = await getJSON("vulgate-check.json");
+    unknownSet = new Set(bible.missing.filter((x) => x.cat !== "name").map((x) => x.n));
+    nameSet = new Set(bible.missing.filter((x) => x.cat === "name").map((x) => x.n));
+  } catch (e) { unknownSet = new Set(); nameSet = new Set(); }
+  return books;
+}
+async function getBook(id) {
+  if (!bookCache.has(id)) bookCache.set(id, await getJSON("bible/" + id + ".json"));
+  return bookCache.get(id);
+}
+function verseHTML(text, inPoem) {
+  // returns [html, stillInPoem]
+  let out = "", poem = inPoem;
+  const re = /(<[^>]+>)|([\p{L}]+)|(\/)|(\\)|(\[)|(\])|([^\p{L}<\/\\\[\]]+)/gu;
+  let m;
+  while ((m = re.exec(text))) {
+    if (m[1]) out += `<span class="lbl">${esc(m[1].slice(1, -1))}</span>`;
+    else if (m[2]) {
+      const n = norm(m[2]);
+      const cls = unknownSet && unknownSet.has(n) ? " unk" : "";
+      out += `<span class="w${cls}">${esc(m[2])}</span>`;
+    } else if (m[3]) out += poem ? "<br>" : " ";
+    else if (m[4]) out += `<span class="pb"></span>`;
+    else if (m[5]) poem = true;
+    else if (m[6]) poem = false;
+    else out += esc(m[7]);
+  }
+  return [out, poem];
+}
+async function renderRead(verse) {
+  const bs = await loadBooks();
+  let b = bs.find((x) => x.id === rBook) || bs[0];
+  rBook = b.id;
+  rCh = Math.min(Math.max(1, rCh), b.chapters);
+  $("rBook").value = b.id;
+  $("rCh").innerHTML = Array.from({ length: b.chapters }, (_, i) => `<option value="${i + 1}">${b.id === "ps" ? "Psalm" : "Chapter"} ${i + 1}</option>`).join("");
+  $("rCh").value = String(rCh);
+  $("rTitle").textContent = (b.id === "ps" ? "Psalm " + rCh : b.en + " " + rCh);
+  $("rText").innerHTML = `<p class="note">Loading…</p>`;
+  let data;
+  try { data = await getBook(b.id); } catch (e) { $("rText").innerHTML = `<p class="note">This book could not load (${esc(e.message)}).</p>`; return; }
+  let poem = false;
+  $("rText").innerHTML = (data.ch[rCh - 1] || []).map(([v, t]) => {
+    const [h, p] = verseHTML(t, poem);
+    const cls = poem || /\[/.test(t) ? " poem" : "";
+    poem = p;
+    const lead = h.match(/^(<span class="lbl">[^<]*<\/span>)+/);
+    const lbl = lead ? lead[0] : "";
+    return `<p class="v${cls}" id="v${v}">${lbl}<a class="vn" href="#bible-${b.id}-${rCh}-${v}" title="Link to this verse">${v}</a>${h.slice(lbl.length)}</p>`;
+  }).join("");
+  const first = (data.ch[rCh - 1] || [])[0];
+  const isFirst = b.id === books[0].id && rCh === 1, isLast = b.id === books[books.length - 1].id && rCh === b.chapters;
+  ["rPrev", "rPrev2"].forEach((id) => ($(id).disabled = isFirst));
+  ["rNext", "rNext2"].forEach((id) => ($(id).disabled = isLast));
+  try { localStorage.setItem("verba-read", JSON.stringify({ b: rBook, c: rCh })); } catch (e) {}
+  closePop();
+  if (verse) {
+    const el = document.getElementById("v" + verse);
+    if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "center" }); }
+  }
+}
+function goChapter(delta) {
+  const i = books.findIndex((x) => x.id === rBook);
+  let c = rCh + delta;
+  if (c < 1) { if (i === 0) return; rBook = books[i - 1].id; c = books[i - 1].chapters; }
+  else if (c > books[i].chapters) { if (i === books.length - 1) return; rBook = books[i + 1].id; c = 1; }
+  rCh = c;
+  setHash("bible-" + rBook + "-" + rCh);
+  renderRead();
+  window.scrollTo({ top: 0 });
+}
+let selW = null;
+function closePop() { $("pop").hidden = true; if (selW) selW.classList.remove("sel"); selW = null; }
+function popHTML(word) {
+  const res = en.analyze(word);
+  const n = norm(word);
+  let h = `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3>${esc(word)}</h3>`;
+  if (!res.length) {
+    h += nameSet && nameSet.has(n) || /^[A-Z]/.test(word) ? `<p class="pg">Probably a proper name. It is not in the dictionary.</p>` : `<p class="pg">Not in the dictionary.</p>`;
+    const s = en.suggest(word, { max: 3, budgetMs: 150 });
+    if (s.length) h += `<p class="pn">Similar: ${s.map((x) => esc(displayForm(x.best) || x.form)).join(", ")}</p>`;
+  } else {
+    const groups = groupResults(res);
+    const top = groups[0].best;
+    const show = groups.filter((g, i) => i === 0 || g.best >= top - 22).slice(0, 3);
+    h += show.map((g) => {
+      const r = g.items[0];
+      const hw = headword(r);
+      const mean = cleanMean(r.u ? r.u.mean : r.e.mean);
+      const items = g.items.slice().sort((a, b) => b.score - a.score).slice(0, 3);
+      return `<div class="pe"><div><b>${esc(hw.text)}</b> <span class="pg">${esc(hw.note || "")}</span></div><div class="pg">${esc(mean.length > 140 ? mean.slice(0, 140) + "…" : mean)}</div>` +
+        items.map((it) => { const d = L.describe(it, en); return `<div class="pt">= “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>`; }).join("") +
+        (g.items[0].trick || g.items[0].enclitic ? `<p class="pn">${esc(L.describe(g.items[0], en).notes[0] || "")}</p>` : "") +
+        (g.items.length > 3 ? `<p class="pn">+ ${g.items.length - 3} more possible forms</p>` : "") + `</div>`;
+    }).join("");
+    if (groups.length > show.length) h += `<p class="pn">${groups.length - show.length} other possible ${groups.length - show.length === 1 ? "word" : "words"}</p>`;
+  }
+  h += `<div class="pa"><button type="button" data-full="${esc(word)}">Full entry and tables</button></div>`;
+  return h;
+}
+function openPop(span) {
+  if (selW) selW.classList.remove("sel");
+  selW = span;
+  span.classList.add("sel");
+  const pop = $("pop");
+  pop.innerHTML = popHTML(span.textContent);
+  pop.hidden = false;
+  if (window.matchMedia("(max-width:600px)").matches) return;
+  const r = span.getBoundingClientRect();
+  const host = pop.offsetParent ? pop.offsetParent.getBoundingClientRect() : { left: 0, top: 0 };
+  const w = pop.offsetWidth;
+  let left = r.left - host.left;
+  const maxLeft = (pop.offsetParent ? pop.offsetParent.clientWidth : window.innerWidth) - w - 8;
+  left = Math.max(0, Math.min(left, maxLeft));
+  let top = r.bottom - host.top + 8;
+  if (r.bottom + pop.offsetHeight + 16 > window.innerHeight && r.top - pop.offsetHeight - 16 > 0) top = r.top - host.top - pop.offsetHeight - 8;
+  pop.style.left = left + "px";
+  pop.style.top = top + "px";
+}
+
+function setMode(m) {
+  mode = m;
+  $("mLa").setAttribute("aria-pressed", m === "la");
+  $("mEn").setAttribute("aria-pressed", m === "en");
+  $("q").placeholder = m === "la" ? "Type a Latin word, e.g. estis" : "Type an English word, e.g. love";
+}
+
+function run(q, push) {
+  q = (q || "").trim();
+  if (!en) { pending = q; return; }
+  if (mode === "la" && /^-/.test(q)) { $("eq").value = q; showView("end"); return; }
+  const out = $("out");
+  if (!q) { out.innerHTML = ""; $("status").textContent = "Type a word above to begin."; return; }
+  $("status").textContent = "";
+  if (mode === "en") out.innerHTML = englishHTML(q);
+  else {
+    const words = q.split(/[\s,.;:!?]+/).filter(Boolean).slice(0, 10);
+    out.innerHTML = words.map((w) => wordHTML(w, words.length > 1)).join("");
+  }
+  if (readReturn && books) {
+    const b = books.find((x) => x.id === readReturn.b);
+    out.insertAdjacentHTML("afterbegin", `<div class="backbar"><button type="button" data-back>‹ Back to ${esc(b ? (b.id === "ps" ? "Psalm " : b.en + " ") : "")}${readReturn.c}${readReturn.v ? ":" + readReturn.v : ""}</button></div>`);
+  }
+  if (push) {
+    const name = (mode === "en" ? "en-" : "") + q.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    try { history.replaceState(null, "", "#" + name); } catch (e) { try { location.hash = name; } catch (_) {} }
+  }
+}
+
+function lookup(w) {
+  showView("dict");
+  setMode("la");
+  $("q").value = w;
+  run(w, true);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("ef").addEventListener("submit", (ev) => { ev.preventDefault(); renderEnd(); });
+$("rBook").addEventListener("change", () => { rBook = $("rBook").value; rCh = 1; setHash("bible-" + rBook + "-1"); renderRead(); });
+$("rCh").addEventListener("change", () => { rCh = +$("rCh").value; setHash("bible-" + rBook + "-" + rCh); renderRead(); window.scrollTo({ top: 0 }); });
+["rPrev", "rPrev2"].forEach((id) => $(id).addEventListener("click", () => goChapter(-1)));
+["rNext", "rNext2"].forEach((id) => $(id).addEventListener("click", () => goChapter(1)));
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape") closePop();
+  if (view === "read" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
+    if (ev.key === "ArrowLeft") goChapter(-1);
+    if (ev.key === "ArrowRight") goChapter(1);
+  }
+});
+$("eq").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(renderEnd, 200); });
+$("erare").addEventListener("change", renderEnd);
+document.addEventListener("input", (ev) => { if (ev.target.id === "bq") { bShow = 100; renderBList(); } });
+$("f").addEventListener("submit", (ev) => { ev.preventDefault(); clearTimeout(timer); run($("q").value, true); });
+$("q").addEventListener("input", () => { readReturn = null; clearTimeout(timer); timer = setTimeout(() => run($("q").value, true), 260); });
+$("mLa").addEventListener("click", () => { setMode("la"); run($("q").value, true); });
+$("mEn").addEventListener("click", () => { setMode("en"); run($("q").value, true); });
+document.addEventListener("click", (ev) => {
+  const tv = ev.target.closest("[data-view]");
+  if (tv) {
+    const v = tv.dataset.view;
+    showView(v);
+    if (v === "decl") setHash("declensions");
+    else if (v === "bible") setHash("bible-check");
+    else if (v === "read") setHash("bible-" + rBook + "-" + rCh);
+    else if (v === "end") { if (!$("eq").value) setHash("endings"); }
+    else run($("q").value, true);
+    return;
+  }
+  const wd = ev.target.closest("#rText .w");
+  if (wd) { ev.stopPropagation(); if (selW === wd) return closePop(); return openPop(wd); }
+  if (ev.target.closest("[data-popclose]")) return closePop();
+  const full = ev.target.closest("[data-full]");
+  if (full) {
+    const v = selW && selW.closest(".v");
+    readReturn = { b: rBook, c: rCh, v: v ? v.id.slice(1) : "" };
+    closePop();
+    return lookup(full.dataset.full);
+  }
+  if (ev.target.closest("[data-back]")) { const r = readReturn; readReturn = null; rBook = r.b; rCh = r.c; setHash("bible-" + r.b + "-" + r.c + (r.v ? "-" + r.v : "")); return showView("read", r.v ? +r.v : undefined); }
+  if (!$("pop").hidden && !ev.target.closest("#pop")) closePop();
+  const bc = ev.target.closest("[data-bcat]");
+  if (bc) { bCat = bc.dataset.bcat; bShow = 100; document.querySelectorAll("[data-bcat]").forEach((b) => b.setAttribute("aria-pressed", b === bc)); return renderBList(); }
+  if (ev.target.closest("[data-bmore]")) { bShow += 200; return renderBList(); }
+  const ec = ev.target.closest("[data-end]");
+  if (ec) { $("eq").value = "-" + ec.dataset.end; return renderEnd(); }
+  const b = ev.target.closest("[data-w]");
+  if (b && b.tagName === "BUTTON") return lookup(b.dataset.w);
+  const e2 = ev.target.closest("[data-en]");
+  if (e2) { setMode("en"); $("q").value = e2.dataset.en; return run(e2.dataset.en, true); }
+  const m = ev.target.closest("[data-more]");
+  if (m) { const box = m.previousElementSibling; box.hidden = !box.hidden; m.textContent = box.hidden ? m.textContent.replace("Hide", "Show") : m.textContent.replace("Show", "Hide"); }
+});
+document.addEventListener("toggle", (ev) => {
+  const d = ev.target;
+  if (d.classList && d.classList.contains("forms") && d.open && !d.dataset.done) {
+    d.dataset.done = "1";
+    d.lastElementChild.innerHTML = tableHTML(en.entries[+d.dataset.e], d.dataset.w);
+  }
+}, true);
+
+function fromHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h) return false;
+  if (h === "declensions" || h.startsWith("declensions-")) { showView("decl", h.slice(12)); return true; }
+  if (h === "endings" || h.startsWith("endings-")) { showView("end", h.slice(8)); return true; }
+  if (h === "bible-check") { showView("bible"); return true; }
+  if (h === "bible" || h.startsWith("bible-")) {
+    const [, b, c, v] = h.split("-");
+    if (b) rBook = b;
+    if (c) rCh = +c || 1;
+    showView("read", v ? +v : undefined);
+    return true;
+  }
+  showView("dict");
+  if (h.startsWith("en-")) { setMode("en"); $("q").value = h.slice(3).replace(/-/g, " "); }
+  else { setMode("la"); $("q").value = h.replace(/-/g, " "); }
+  run($("q").value, false);
+  return true;
+}
+window.addEventListener("hashchange", fromHash);
+
+async function load() {
+  try {
+    const resp = await fetch("data.json");
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const total = +resp.headers.get("Content-Length") || 4300000;
+    const reader = resp.body.getReader();
+    const chunks = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      got += value.length;
+      $("prog").style.width = Math.min(100, (got / total) * 100) + "%";
+    }
+    const text = new TextDecoder().decode(await new Blob(chunks).arrayBuffer());
+    en = new LatinEngine(JSON.parse(text));
+    $("status").textContent = "Type a word above to begin.";
+    if (!fromHash()) {
+      if (pending) run(pending, true);
+      else { $("q").value = "estis"; run("estis", false); }
+    }
+    $("q").focus({ preventScroll: true });
+  } catch (err) {
+    $("status").textContent = "The dictionary could not load (" + err.message + "). Try reloading the page.";
+  }
+}
+load();
+}
+</script>
+</body>
+</html>

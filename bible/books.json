@@ -1,0 +1,586 @@
+[
+ {
+  "id": "gn",
+  "code": "Gn",
+  "la": "Genesis",
+  "en": "Genesis",
+  "chapters": 50,
+  "testament": "OT"
+ },
+ {
+  "id": "ex",
+  "code": "Ex",
+  "la": "Exodus",
+  "en": "Exodus",
+  "chapters": 40,
+  "testament": "OT"
+ },
+ {
+  "id": "lv",
+  "code": "Lv",
+  "la": "Leviticus",
+  "en": "Leviticus",
+  "chapters": 27,
+  "testament": "OT"
+ },
+ {
+  "id": "nm",
+  "code": "Nm",
+  "la": "Numeri",
+  "en": "Numbers",
+  "chapters": 36,
+  "testament": "OT"
+ },
+ {
+  "id": "dt",
+  "code": "Dt",
+  "la": "Deuteronomium",
+  "en": "Deuteronomy",
+  "chapters": 34,
+  "testament": "OT"
+ },
+ {
+  "id": "jos",
+  "code": "Jos",
+  "la": "Josue",
+  "en": "Joshua",
+  "chapters": 24,
+  "testament": "OT"
+ },
+ {
+  "id": "jdc",
+  "code": "Jdc",
+  "la": "Judicum",
+  "en": "Judges",
+  "chapters": 21,
+  "testament": "OT"
+ },
+ {
+  "id": "rt",
+  "code": "Rt",
+  "la": "Ruth",
+  "en": "Ruth",
+  "chapters": 4,
+  "testament": "OT"
+ },
+ {
+  "id": "1rg",
+  "code": "1Rg",
+  "la": "Regum I",
+  "en": "1 Samuel",
+  "chapters": 31,
+  "testament": "OT"
+ },
+ {
+  "id": "2rg",
+  "code": "2Rg",
+  "la": "Regum II",
+  "en": "2 Samuel",
+  "chapters": 24,
+  "testament": "OT"
+ },
+ {
+  "id": "3rg",
+  "code": "3Rg",
+  "la": "Regum III",
+  "en": "1 Kings",
+  "chapters": 22,
+  "testament": "OT"
+ },
+ {
+  "id": "4rg",
+  "code": "4Rg",
+  "la": "Regum IV",
+  "en": "2 Kings",
+  "chapters": 25,
+  "testament": "OT"
+ },
+ {
+  "id": "1par",
+  "code": "1Par",
+  "la": "Paralipomenon I",
+  "en": "1 Chronicles",
+  "chapters": 29,
+  "testament": "OT"
+ },
+ {
+  "id": "2par",
+  "code": "2Par",
+  "la": "Paralipomenon II",
+  "en": "2 Chronicles",
+  "chapters": 36,
+  "testament": "OT"
+ },
+ {
+  "id": "esr",
+  "code": "Esr",
+  "la": "Esdrae",
+  "en": "Ezra",
+  "chapters": 10,
+  "testament": "OT"
+ },
+ {
+  "id": "neh",
+  "code": "Neh",
+  "la": "Nehemiae",
+  "en": "Nehemiah",
+  "chapters": 13,
+  "testament": "OT"
+ },
+ {
+  "id": "tob",
+  "code": "Tob",
+  "la": "Tobiae",
+  "en": "Tobit",
+  "chapters": 14,
+  "testament": "OT"
+ },
+ {
+  "id": "jdt",
+  "code": "Jdt",
+  "la": "Judith",
+  "en": "Judith",
+  "chapters": 16,
+  "testament": "OT"
+ },
+ {
+  "id": "est",
+  "code": "Est",
+  "la": "Esther",
+  "en": "Esther",
+  "chapters": 16,
+  "testament": "OT"
+ },
+ {
+  "id": "job",
+  "code": "Job",
+  "la": "Job",
+  "en": "Job",
+  "chapters": 42,
+  "testament": "OT"
+ },
+ {
+  "id": "ps",
+  "code": "Ps",
+  "la": "Psalmi",
+  "en": "Psalms",
+  "chapters": 150,
+  "testament": "OT"
+ },
+ {
+  "id": "pr",
+  "code": "Pr",
+  "la": "Proverbia",
+  "en": "Proverbs",
+  "chapters": 31,
+  "testament": "OT"
+ },
+ {
+  "id": "ecl",
+  "code": "Ecl",
+  "la": "Ecclesiastes",
+  "en": "Ecclesiastes",
+  "chapters": 12,
+  "testament": "OT"
+ },
+ {
+  "id": "ct",
+  "code": "Ct",
+  "la": "Canticum Canticorum",
+  "en": "Song of Songs",
+  "chapters": 8,
+  "testament": "OT"
+ },
+ {
+  "id": "sap",
+  "code": "Sap",
+  "la": "Sapientia",
+  "en": "Wisdom",
+  "chapters": 19,
+  "testament": "OT"
+ },
+ {
+  "id": "sir",
+  "code": "Sir",
+  "la": "Ecclesiasticus",
+  "en": "Sirach",
+  "chapters": 51,
+  "testament": "OT"
+ },
+ {
+  "id": "is",
+  "code": "Is",
+  "la": "Isaias",
+  "en": "Isaiah",
+  "chapters": 66,
+  "testament": "OT"
+ },
+ {
+  "id": "jr",
+  "code": "Jr",
+  "la": "Jeremias",
+  "en": "Jeremiah",
+  "chapters": 52,
+  "testament": "OT"
+ },
+ {
+  "id": "lam",
+  "code": "Lam",
+  "la": "Lamentationes",
+  "en": "Lamentations",
+  "chapters": 5,
+  "testament": "OT"
+ },
+ {
+  "id": "bar",
+  "code": "Bar",
+  "la": "Baruch",
+  "en": "Baruch",
+  "chapters": 6,
+  "testament": "OT"
+ },
+ {
+  "id": "ez",
+  "code": "Ez",
+  "la": "Ezechiel",
+  "en": "Ezekiel",
+  "chapters": 48,
+  "testament": "OT"
+ },
+ {
+  "id": "dn",
+  "code": "Dn",
+  "la": "Daniel",
+  "en": "Daniel",
+  "chapters": 14,
+  "testament": "OT"
+ },
+ {
+  "id": "os",
+  "code": "Os",
+  "la": "Osee",
+  "en": "Hosea",
+  "chapters": 14,
+  "testament": "OT"
+ },
+ {
+  "id": "joel",
+  "code": "Joel",
+  "la": "Joel",
+  "en": "Joel",
+  "chapters": 3,
+  "testament": "OT"
+ },
+ {
+  "id": "am",
+  "code": "Am",
+  "la": "Amos",
+  "en": "Amos",
+  "chapters": 9,
+  "testament": "OT"
+ },
+ {
+  "id": "abd",
+  "code": "Abd",
+  "la": "Abdias",
+  "en": "Obadiah",
+  "chapters": 1,
+  "testament": "OT"
+ },
+ {
+  "id": "jon",
+  "code": "Jon",
+  "la": "Jonas",
+  "en": "Jonah",
+  "chapters": 4,
+  "testament": "OT"
+ },
+ {
+  "id": "mch",
+  "code": "Mch",
+  "la": "Michaea",
+  "en": "Micah",
+  "chapters": 7,
+  "testament": "OT"
+ },
+ {
+  "id": "nah",
+  "code": "Nah",
+  "la": "Nahum",
+  "en": "Nahum",
+  "chapters": 3,
+  "testament": "OT"
+ },
+ {
+  "id": "hab",
+  "code": "Hab",
+  "la": "Habacuc",
+  "en": "Habakkuk",
+  "chapters": 3,
+  "testament": "OT"
+ },
+ {
+  "id": "soph",
+  "code": "Soph",
+  "la": "Sophonias",
+  "en": "Zephaniah",
+  "chapters": 3,
+  "testament": "OT"
+ },
+ {
+  "id": "agg",
+  "code": "Agg",
+  "la": "Aggaeus",
+  "en": "Haggai",
+  "chapters": 2,
+  "testament": "OT"
+ },
+ {
+  "id": "zach",
+  "code": "Zach",
+  "la": "Zacharias",
+  "en": "Zechariah",
+  "chapters": 14,
+  "testament": "OT"
+ },
+ {
+  "id": "mal",
+  "code": "Mal",
+  "la": "Malachias",
+  "en": "Malachi",
+  "chapters": 4,
+  "testament": "OT"
+ },
+ {
+  "id": "1mcc",
+  "code": "1Mcc",
+  "la": "Machabaeorum I",
+  "en": "1 Maccabees",
+  "chapters": 16,
+  "testament": "OT"
+ },
+ {
+  "id": "2mcc",
+  "code": "2Mcc",
+  "la": "Machabaeorum II",
+  "en": "2 Maccabees",
+  "chapters": 15,
+  "testament": "OT"
+ },
+ {
+  "id": "mt",
+  "code": "Mt",
+  "la": "Matthaeus",
+  "en": "Matthew",
+  "chapters": 28,
+  "testament": "NT"
+ },
+ {
+  "id": "mc",
+  "code": "Mc",
+  "la": "Marcus",
+  "en": "Mark",
+  "chapters": 16,
+  "testament": "NT"
+ },
+ {
+  "id": "lc",
+  "code": "Lc",
+  "la": "Lucas",
+  "en": "Luke",
+  "chapters": 24,
+  "testament": "NT"
+ },
+ {
+  "id": "jo",
+  "code": "Jo",
+  "la": "Joannes",
+  "en": "John",
+  "chapters": 21,
+  "testament": "NT"
+ },
+ {
+  "id": "act",
+  "code": "Act",
+  "la": "Actus Apostolorum",
+  "en": "Acts",
+  "chapters": 28,
+  "testament": "NT"
+ },
+ {
+  "id": "rom",
+  "code": "Rom",
+  "la": "ad Romanos",
+  "en": "Romans",
+  "chapters": 16,
+  "testament": "NT"
+ },
+ {
+  "id": "1cor",
+  "code": "1Cor",
+  "la": "ad Corinthios I",
+  "en": "1 Corinthians",
+  "chapters": 16,
+  "testament": "NT"
+ },
+ {
+  "id": "2cor",
+  "code": "2Cor",
+  "la": "ad Corinthios II",
+  "en": "2 Corinthians",
+  "chapters": 13,
+  "testament": "NT"
+ },
+ {
+  "id": "gal",
+  "code": "Gal",
+  "la": "ad Galatas",
+  "en": "Galatians",
+  "chapters": 6,
+  "testament": "NT"
+ },
+ {
+  "id": "eph",
+  "code": "Eph",
+  "la": "ad Ephesios",
+  "en": "Ephesians",
+  "chapters": 6,
+  "testament": "NT"
+ },
+ {
+  "id": "phlp",
+  "code": "Phlp",
+  "la": "ad Philippenses",
+  "en": "Philippians",
+  "chapters": 4,
+  "testament": "NT"
+ },
+ {
+  "id": "col",
+  "code": "Col",
+  "la": "ad Colossenses",
+  "en": "Colossians",
+  "chapters": 4,
+  "testament": "NT"
+ },
+ {
+  "id": "1thes",
+  "code": "1Thes",
+  "la": "ad Thessalonicenses I",
+  "en": "1 Thessalonians",
+  "chapters": 5,
+  "testament": "NT"
+ },
+ {
+  "id": "2thes",
+  "code": "2Thes",
+  "la": "ad Thessalonicenses II",
+  "en": "2 Thessalonians",
+  "chapters": 3,
+  "testament": "NT"
+ },
+ {
+  "id": "1tim",
+  "code": "1Tim",
+  "la": "ad Timotheum I",
+  "en": "1 Timothy",
+  "chapters": 6,
+  "testament": "NT"
+ },
+ {
+  "id": "2tim",
+  "code": "2Tim",
+  "la": "ad Timotheum II",
+  "en": "2 Timothy",
+  "chapters": 4,
+  "testament": "NT"
+ },
+ {
+  "id": "tit",
+  "code": "Tit",
+  "la": "ad Titum",
+  "en": "Titus",
+  "chapters": 3,
+  "testament": "NT"
+ },
+ {
+  "id": "phlm",
+  "code": "Phlm",
+  "la": "ad Philemonem",
+  "en": "Philemon",
+  "chapters": 1,
+  "testament": "NT"
+ },
+ {
+  "id": "hbr",
+  "code": "Hbr",
+  "la": "ad Hebraeos",
+  "en": "Hebrews",
+  "chapters": 13,
+  "testament": "NT"
+ },
+ {
+  "id": "jac",
+  "code": "Jac",
+  "la": "Jacobi",
+  "en": "James",
+  "chapters": 5,
+  "testament": "NT"
+ },
+ {
+  "id": "1ptr",
+  "code": "1Ptr",
+  "la": "Petri I",
+  "en": "1 Peter",
+  "chapters": 5,
+  "testament": "NT"
+ },
+ {
+  "id": "2ptr",
+  "code": "2Ptr",
+  "la": "Petri II",
+  "en": "2 Peter",
+  "chapters": 3,
+  "testament": "NT"
+ },
+ {
+  "id": "1jo",
+  "code": "1Jo",
+  "la": "Joannis I",
+  "en": "1 John",
+  "chapters": 5,
+  "testament": "NT"
+ },
+ {
+  "id": "2jo",
+  "code": "2Jo",
+  "la": "Joannis II",
+  "en": "2 John",
+  "chapters": 1,
+  "testament": "NT"
+ },
+ {
+  "id": "3jo",
+  "code": "3Jo",
+  "la": "Joannis III",
+  "en": "3 John",
+  "chapters": 1,
+  "testament": "NT"
+ },
+ {
+  "id": "jud",
+  "code": "Jud",
+  "la": "Judae",
+  "en": "Jude",
+  "chapters": 1,
+  "testament": "NT"
+ },
+ {
+  "id": "apc",
+  "code": "Apc",
+  "la": "Apocalypsis",
+  "en": "Revelation",
+  "chapters": 22,
+  "testament": "NT"
+ }
+]

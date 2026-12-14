@@ -1,0 +1,352 @@
+// Plain-English explanations and rough literal translations for parsed Latin forms.
+(function (root) {
+  "use strict";
+
+  // ---- English verb morphology ----
+  const IRR = {}; // base -> [past, pastParticiple]
+  `arise arose arisen|awake awoke awoken|be was been|bear bore borne|beat beat beaten|become became become|begin began begun|behold beheld beheld|bend bent bent|beseech besought besought|bet bet bet|bid bade bidden|bind bound bound|bite bit bitten|bleed bled bled|blow blew blown|break broke broken|breed bred bred|bring brought brought|build built built|burn burned burned|burst burst burst|buy bought bought|cast cast cast|catch caught caught|choose chose chosen|cling clung clung|come came come|cost cost cost|creep crept crept|cut cut cut|deal dealt dealt|dig dug dug|do did done|draw drew drawn|drink drank drunk|drive drove driven|dwell dwelt dwelt|eat ate eaten|fall fell fallen|feed fed fed|feel felt felt|fight fought fought|find found found|flee fled fled|fling flung flung|fly flew flown|forbid forbade forbidden|forget forgot forgotten|forgive forgave forgiven|forsake forsook forsaken|freeze froze frozen|get got gotten|give gave given|go went gone|grind ground ground|grow grew grown|hang hung hung|have had had|hear heard heard|hew hewed hewn|hide hid hidden|hit hit hit|hold held held|hurt hurt hurt|keep kept kept|kneel knelt knelt|know knew known|lay laid laid|lead led led|lean leaned leaned|leap leapt leapt|learn learned learned|leave left left|lend lent lent|let let let|lie lay lain|light lit lit|lose lost lost|make made made|mean meant meant|meet met met|mistake mistook mistaken|overcome overcame overcome|pay paid paid|put put put|quit quit quit|read read read|rend rent rent|rid rid rid|ride rode ridden|ring rang rung|rise rose risen|run ran run|say said said|see saw seen|seek sought sought|sell sold sold|send sent sent|set set set|sew sewed sewn|shake shook shaken|shear sheared shorn|shed shed shed|shine shone shone|shoot shot shot|show showed shown|shrink shrank shrunk|shut shut shut|sing sang sung|sink sank sunk|sit sat sat|slay slew slain|sleep slept slept|slide slid slid|sling slung slung|smite smote smitten|sow sowed sown|speak spoke spoken|speed sped sped|spend spent spent|spill spilled spilled|spin spun spun|spit spat spat|split split split|spread spread spread|spring sprang sprung|stand stood stood|steal stole stolen|stick stuck stuck|sting stung stung|stink stank stunk|strew strewed strewn|stride strode stridden|strike struck struck|string strung strung|strive strove striven|swear swore sworn|sweep swept swept|swell swelled swollen|swim swam swum|swing swung swung|take took taken|teach taught taught|tear tore torn|tell told told|think thought thought|throw threw thrown|thrust thrust thrust|tread trod trodden|understand understood understood|undertake undertook undertaken|wake woke woken|wear wore worn|weave wove woven|weep wept wept|win won won|wind wound wound|withdraw withdrew withdrawn|withhold withheld withheld|withstand withstood withstood|wring wrung wrung|write wrote written|foretell foretold foretold|foresee foresaw foreseen|undergo underwent undergone|uphold upheld upheld|befall befell befallen|beget begot begotten|outdo outdid outdone|overthrow overthrew overthrown|mislead misled misled|forego forewent foregone|can could could`
+    .split("|")
+    .forEach((l) => {
+      const [b, p, pp] = l.split(" ");
+      IRR[b] = [p, pp];
+    });
+  const isV = (c) => "aeiou".includes(c);
+  function doubles(w) {
+    // short one-syllable CVC words double their final consonant (stop -> stopped)
+    if (w.length < 3 || w.length > 4) return false;
+    const [a, b, c] = w.slice(-3);
+    const syl = (w.match(/[aeiou]+/g) || []).length;
+    return syl === 1 && !isV(a) && isV(b) && !isV(c) && !"wxy".includes(c);
+  }
+  function past(v) {
+    if (IRR[v]) return IRR[v][0];
+    if (v.endsWith("e")) return v + "d";
+    if (/[^aeiou]y$/.test(v)) return v.slice(0, -1) + "ied";
+    if (doubles(v)) return v + v.slice(-1) + "ed";
+    return v + "ed";
+  }
+  function pp(v) {
+    if (IRR[v]) return IRR[v][1];
+    return past(v);
+  }
+  function ing(v) {
+    if (v === "be") return "being";
+    if (v.endsWith("ie")) return v.slice(0, -2) + "ying";
+    if (v.endsWith("e") && !v.endsWith("ee") && v !== "be") return v.slice(0, -1) + "ing";
+    if (doubles(v)) return v + v.slice(-1) + "ing";
+    return v + "ing";
+  }
+  function s3(v) {
+    if (v === "have") return "has";
+    if (v === "do") return "does";
+    if (v === "go") return "goes";
+    if (/(s|x|z|ch|sh|o)$/.test(v)) return v + "es";
+    if (/[^aeiou]y$/.test(v)) return v.slice(0, -1) + "ies";
+    return v + "s";
+  }
+
+  // ---- gloss extraction ----
+  function firstGloss(mean) {
+    let m = (mean || "")
+      .replace(/\[[^\]]*\]/g, "")
+      .replace(/\([^)]*\)/g, "")
+      .replace(/\bw\/\w+/g, "")
+      .replace(/~/g, "");
+    let parts = m.split(/[;,]/).map((s) => s.trim()).filter(Boolean);
+    let g = parts[0] || "";
+    // "be away/absent" -> "be away"; "love/like" -> "love"
+    while (/\//.test(g)) g = g.replace(/([^\s/]+)\/[^\s/]*/g, "$1");
+    g = g.replace(/\s+/g, " ").trim();
+    g = g.replace(/^(to|a|an|the)\s+/i, "");
+    return g;
+  }
+  function splitVerb(g) {
+    const w = g.split(" ");
+    return { verb: (w[0] || "").toLowerCase(), rest: w.slice(1).join(" ") };
+  }
+
+  const SUBJ = { "1S": "I", "2S": "you", "3S": "he/she/it", "1P": "we", "2P": "you all", "3P": "they" };
+  function beForm(tense, pn) {
+    if (tense === "PRES") return { "1S": "am", "3S": "is" }[pn] || "are";
+    if (tense === "PAST") return pn === "1S" || pn === "3S" ? "was" : "were";
+  }
+
+  function verbPhrase(gloss, a, deponent) {
+    const { verb, rest } = splitVerb(gloss);
+    if (!verb) return "";
+    const R = rest ? " " + rest : "";
+    const pn = a.person + a.num;
+    const subj = SUBJ[pn] || "";
+    let voice = a.voice;
+    if (deponent) voice = "ACTIVE";
+    const be = verb === "be";
+    const t = a.tense;
+    let p = "";
+    if (a.mood === "IND" && voice === "ACTIVE") {
+      if (t === "PRES") p = be ? beForm("PRES", pn) : pn === "3S" ? s3(verb) : verb;
+      else if (t === "IMPF") p = be ? beForm("PAST", pn) : beForm("PAST", pn) + " " + ing(verb);
+      else if (t === "FUT") p = "will " + verb;
+      else if (t === "PERF") p = be ? beForm("PAST", pn) : past(verb);
+      else if (t === "PLUP") p = "had " + pp(verb);
+      else if (t === "FUTP") p = "will have " + pp(verb);
+      return subj + " " + p + R;
+    }
+    if (a.mood === "IND" && voice === "PASSIVE") {
+      if (t === "PRES") p = beForm("PRES", pn) + " (being) " + pp(verb);
+      else if (t === "IMPF") p = beForm("PAST", pn) + " being " + pp(verb);
+      else if (t === "FUT") p = "will be " + pp(verb);
+      else p = "have been " + pp(verb);
+      return subj + " " + p + R;
+    }
+    if (a.mood === "SUB") {
+      const act = voice === "ACTIVE";
+      if (t === "PRES") p = act ? "may " + verb : "may be " + pp(verb);
+      else if (t === "IMPF") p = act ? "would " + verb : "would be " + pp(verb);
+      else if (t === "PERF") p = act ? "may have " + pp(verb) : "may have been " + pp(verb);
+      else if (t === "PLUP") p = act ? "would have " + pp(verb) : "would have been " + pp(verb);
+      return subj + " " + p + R;
+    }
+    if (a.mood === "IMP") {
+      const who = a.person === "2" ? (a.num === "P" ? "you all" : "you") : a.num === "P" ? "them" : "him/her/it";
+      const v = voice === "ACTIVE" ? verb : "be " + pp(verb);
+      if (a.person === "3") return "let " + who + " " + v + R + "!";
+      if (t === "FUT") return "(" + who + ") " + v + R + "! (in future / as a rule)";
+      return "(" + who + ") " + v + R + "!";
+    }
+    if (a.mood === "INF") {
+      if (voice === "ACTIVE") {
+        if (t === "PRES") return "to " + verb + R;
+        if (t === "PERF") return "to have " + pp(verb) + R;
+        if (t === "FUT") return "to be about to " + verb + R;
+      } else {
+        if (t === "PRES") return "to be " + pp(verb) + R;
+        if (t === "PERF") return "to have been " + pp(verb) + R;
+        if (t === "FUT") return "to be about to be " + pp(verb) + R;
+      }
+    }
+    return "";
+  }
+
+  function participlePhrase(gloss, a, deponent) {
+    const { verb, rest } = splitVerb(gloss);
+    const R = rest ? " " + rest : "";
+    if (a.tense === "PRES") return ing(verb) + R;
+    if (a.tense === "PERF") return deponent ? "having " + pp(verb) + R : "(having been) " + pp(verb) + R;
+    if (a.tense === "FUT" && a.voice === "ACTIVE") return "about to " + verb + R;
+    if (a.tense === "FUT") return "(needing) to be " + pp(verb) + R;
+    return "";
+  }
+
+  const IRR_PL = { man: "men", woman: "women", child: "children", foot: "feet", tooth: "teeth", mouse: "mice", person: "people", ox: "oxen", goose: "geese", wife: "wives", life: "lives", knife: "knives", wolf: "wolves", leaf: "leaves", thief: "thieves", half: "halves", sheep: "sheep", deer: "deer", fish: "fish" };
+  function plural(n) {
+    const w = n.split(" ");
+    let h = w[0];
+    if (IRR_PL[h]) h = IRR_PL[h];
+    else if (/(s|x|z|ch|sh)$/.test(h)) h += "es";
+    else if (/[^aeiou]y$/.test(h)) h = h.slice(0, -1) + "ies";
+    else h += "s";
+    w[0] = h;
+    return w.join(" ");
+  }
+  function nounPhrase(gloss, a, proper) {
+    let n = gloss;
+    if (a.num === "P" && !proper) n = plural(n);
+    const the = proper ? "" : "the ";
+    switch (a.case) {
+      case "NOM": return the + n + " (as the subject)";
+      case "VOC": return "O " + n + "! (speaking to)";
+      case "GEN": return "of " + the + n;
+      case "DAT": return "to/for " + the + n;
+      case "ACC": return the + n + " (as the object)";
+      case "ABL": return "by/with/from " + the + n;
+      case "LOC": return "at/in " + n;
+    }
+    return n;
+  }
+
+  // ---- term explanations ----
+  const T = {
+    PRES: ["present tense", "happening now (or generally true)"],
+    IMPF: ["imperfect tense", "was happening, used to happen, or kept happening in the past"],
+    FUT: ["future tense", "will happen"],
+    PERF: ["perfect tense", "a completed action: did it, or has done it"],
+    PLUP: ["pluperfect tense", "had already happened before some other past event"],
+    FUTP: ["future perfect tense", "will have happened by some point in the future"],
+    ACTIVE: ["active voice", "the subject does the action"],
+    PASSIVE: ["passive voice", "the subject receives the action (is ___ed)"],
+    IND: ["indicative mood", "a plain statement or question of fact"],
+    SUB: ["subjunctive mood", "a possibility, wish, purpose or hypothetical; the exact English depends on the sentence"],
+    IMP: ["imperative mood", "a command"],
+    INF: ["infinitive", "the \"to ___\" form of a verb"],
+    "1S": ["1st person singular", "I"],
+    "2S": ["2nd person singular", "you (one person)"],
+    "3S": ["3rd person singular", "he, she or it"],
+    "1P": ["1st person plural", "we"],
+    "2P": ["2nd person plural", "you all (more than one person)"],
+    "3P": ["3rd person plural", "they"],
+    NOM: ["nominative case", "the subject of the sentence, or what something is (\"the girl sings\")"],
+    VOC: ["vocative case", "the person or thing being spoken to (\"O Marcus!\")"],
+    GEN: ["genitive case", "possession or \"of\" (\"the girl's\", \"of the girl\")"],
+    DAT: ["dative case", "the indirect object: to or for someone (\"I give it to the girl\")"],
+    ACC: ["accusative case", "the direct object (\"I see the girl\"), or after certain prepositions"],
+    ABL: ["ablative case", "by, with, from, in or on; also after certain prepositions"],
+    LOC: ["locative case", "place where (\"at home\", \"in Rome\"); only for towns and a few words"],
+    S: ["singular", "one"],
+    P: ["plural", "more than one"],
+    M: ["masculine", "grammatically masculine"],
+    F: ["feminine", "grammatically feminine"],
+    N: ["neuter", "grammatically neither masculine nor feminine"],
+    C: ["masculine or feminine", "can be masculine or feminine"],
+    POS: ["positive degree", "the plain form (\"good\")"],
+    COMP: ["comparative degree", "more ___, or rather ___ (\"better\")"],
+    SUPER: ["superlative degree", "most ___, or very ___ (\"best\", \"very good\")"],
+    PPL: ["participle", "a verb used as an adjective; it changes its ending to match a noun"],
+    GERUNDIVE: ["gerundive", "a verb-adjective meaning \"needing to be ___ed\"; also used for purpose (\"for ___ing\")"],
+    SUPINE: ["supine", "a rare verb-noun; the -um form shows purpose after verbs of motion (\"went to ___\"), the -u form means \"to ___\" after adjectives (\"easy to say\")"],
+    DEP: ["deponent verb", "looks passive, but means active (\"hortatur\" = \"he encourages\")"],
+  };
+  const term = (k) => (T[k] ? { label: T[k][0], help: T[k][1] } : null);
+
+  function describe(r, engine) {
+    // returns {tags:[{label,help}], english: string, note: string}
+    const tags = [];
+    let english = "";
+    const notes = [];
+    const e = r.e;
+    const meanSrc = r.u ? r.u.mean : e.mean;
+    let gloss = firstGloss(meanSrc);
+    if (e && e.derived) {
+      const bg = firstGloss(e.derived.from.mean);
+      const { verb, rest } = splitVerb(bg);
+      const sm = e.derived.suffix.mean.toLowerCase();
+      const R = rest ? " " + rest : "";
+      if (e.derived.from.pos === "V" && e.pos === "N") gloss = /doer|one who/.test(sm) ? (verb.endsWith("e") ? verb + "r" : doubles(verb) ? verb + verb.slice(-1) + "er" : verb + "er") + R : ing(verb) + R;
+      else if (e.derived.from.pos === "V" && e.pos === "ADJ") gloss = ing(verb) + R;
+      else if (e.derived.from.pos === "ADJ" && e.pos === "N") gloss = bg.replace(/y$/, "i") + "ness";
+      else if (e.pos === "ADV") gloss = bg + "ly";
+      else gloss = bg;
+    }
+    const pos = r.u ? r.u.pos : r.x ? r.x.pos : e.pos;
+    const a = r.u ? r.u.a : r.x ? r.x.a : {};
+    const kind = r.u ? r.u.a.kind : e && e.a.kind;
+    const deponent = kind === "DEP";
+    const push = (k) => {
+      const t = term(k);
+      if (t) tags.push(t);
+    };
+
+    if (pos === "V") {
+      if (a.mood === "INF") {
+        push(a.tense);
+        if (!deponent) push(a.voice);
+        push("INF");
+      } else {
+        push(a.tense);
+        if (!deponent) push(a.voice);
+        push(a.mood);
+        push(a.person + a.num);
+      }
+      if (deponent) {
+        tags.push(term("DEP"));
+        notes.push("Deponent verb: the form is passive, but the meaning is active.");
+      }
+      if (kind === "IMPERS") notes.push("Impersonal verb: normally used with \"it\" as the subject.");
+      english = verbPhrase(gloss, a, deponent);
+      if (a.mood === "IND" && a.tense === "PERF") {
+        const { verb, rest } = splitVerb(gloss);
+        if (verb && verb !== "be") english += "  (or: " + (SUBJ[a.person + a.num] || "") + " " + (a.person + a.num === "3S" ? "has" : "have") + " " + pp(verb) + (rest ? " " + rest : "") + ")";
+      }
+      if (a.mood === "SUB") notes.push("The subjunctive has no single English equivalent; \"may/would\" is only a rough guide.");
+    } else if (pos === "VPAR") {
+      const isGerundive = a.tense === "FUT" && a.voice === "PASSIVE";
+      if (isGerundive) push("GERUNDIVE");
+      else {
+        push(a.tense);
+        if (!deponent) push(a.voice);
+        push("PPL");
+      }
+      push(a.case);
+      push(a.num);
+      if (a.gender && a.gender !== "X") push(a.gender);
+      english = participlePhrase(gloss, a, deponent);
+      const formTxt = (r.stem || "") + (r.ending || "");
+      if (a.tense === "PERF" && a.case === "NOM") {
+        const pl = a.num === "P";
+        const who = pl ? "they" : { F: "she", N: "it" }[a.gender] || "he";
+        const aux = pl ? "sunt" : "est";
+        const vb = splitVerb(gloss).verb;
+        notes.push("With a form of \"sum\" it makes the perfect " + (deponent ? "tense" : "passive") + ": \"" + formTxt + " " + aux + "\" = \"" + who + " " + (deponent ? past(vb) : (pl ? "were" : "was") + " " + pp(vb)) + "\".");
+      }
+      if (isGerundive && /nd/.test(formTxt)) notes.push("The related gerund (verbal noun) looks similar: \"" + formTxt.replace(/nd[a-z]*$/, "ndi") + "\" = \"of " + ing(splitVerb(gloss).verb) + "\".");
+    } else if (pos === "SUPINE") {
+      push("SUPINE");
+      push(a.case);
+      english = "to " + splitVerb(gloss).verb;
+    } else if (pos === "N" || pos === "PRON" || pos === "NUM" || pos === "ADJ") {
+      if (pos === "ADJ" && a.comp && a.comp !== "POS") push(a.comp);
+      if (a.case && a.case !== "X") push(a.case);
+      if (a.num && a.num !== "X") push(a.num);
+      if (a.gender && a.gender !== "X" && pos !== "N" && !(pos === "PRON" && a.gender === "C")) push(a.gender);
+      if (pos === "N" && e && e.a.gender) push(e.a.gender === "X" ? null : e.a.gender);
+      if (a.case === "X") notes.push("This word does not change its ending (indeclinable).");
+      if (pos === "N") {
+        const proper = e ? /^[A-Z]/.test(e.stems[0]) : /^[A-Z]/.test(r.u.orig);
+        english = nounPhrase(gloss, a, proper);
+      } else if (pos === "ADJ") {
+        const adj = gloss;
+        const IC = { good: ["better", "best"], bad: ["worse", "worst"], great: ["greater", "greatest"], big: ["bigger", "biggest"], large: ["larger", "largest"], small: ["smaller", "smallest"], little: ["less", "least"], many: ["more", "most"], much: ["more", "most"] };
+        const ic = IC[adj.toLowerCase()];
+        english = a.comp === "COMP" ? (ic ? ic[0] : "more " + adj) + " / rather " + adj : a.comp === "SUPER" ? (ic ? ic[1] : "most " + adj) + " / very " + adj : adj;
+        const caseLbl = (term(a.case) || {}).label;
+        if (caseLbl) notes.push("Adjectives match the noun they describe. This form goes with a " + ((term(a.gender) || {}).label || "") + " " + ((term(a.num) || {}).label || "") + " noun in the " + caseLbl + ".");
+      } else {
+        const OBL = { i: "me", we: "us", he: "him", she: "her", they: "them", who: "whom" };
+        let pg = gloss;
+        const k = pg.toLowerCase();
+        if (a.case && a.case !== "NOM" && a.case !== "VOC" && OBL[k]) pg = OBL[k];
+        english = pg;
+        if (a.case === "GEN") english = "of " + pg;
+        else if (a.case === "DAT") english = "to/for " + pg;
+        else if (a.case === "ABL") english = "by/with/from " + pg;
+      }
+    } else if (r.direct) {
+      if (e.pos === "ADV") {
+        push(r.direct.comp === "X" ? "POS" : r.direct.comp);
+        const g = gloss;
+        english = r.direct.comp === "COMP" ? "more " + g : r.direct.comp === "SUPER" ? "most / very " + g : g;
+        notes.push("Adverbs never change their ending.");
+      } else if (e.pos === "PREP") {
+        push(e.a.case);
+        english = gloss;
+        notes.push("A preposition: the noun after it goes in the " + ((term(e.a.case) || {}).label || e.a.case) + ".");
+      } else {
+        english = gloss;
+        notes.push(e.pos === "CONJ" ? "A conjunction: it joins words or clauses. It never changes form." : "An interjection: an exclamation. It never changes form.");
+      }
+    }
+    const T2 = r.trick;
+    if (T2) {
+      const f = (x) => (x || "").replace(/u(?=[aeio])/g, (m, i, str) => (i === 0 || "aeio".includes(str[i - 1]) ? "v" : m));
+      if (T2.kind === "syncope") notes.unshift("Shortened (syncopated) form of " + f(T2.form) + ". Latin often drops the -v- (and sometimes a vowel) in perfect-tense forms.");
+      else if (T2.kind === "spelling") notes.unshift("Spelling variant of " + f(T2.form) + ".");
+      else if (T2.kind === "medieval") notes.unshift("Probably a later or Church Latin spelling of " + f(T2.form) + ". Check the context.");
+      else if (T2.kind === "prefix") notes.unshift("Same word as " + f(T2.form) + ": the prefix's last letter changes to match the next one (ad + s → ass).");
+      else if (T2.kind === "prefixed") notes.unshift("Compound word: " + T2.prefix + "- (" + T2.mean.replace(/;\s*$/, "") + ") + " + f(T2.rest) + ".");
+      else if (T2.kind === "suffix") notes.unshift("Not listed in the dictionary itself. It is built from " + (e && e.derived ? engine.dictionaryForm(e.derived.from).text + " (" + firstGloss(e.derived.from.mean) + ")" : "another word") + " + the ending -" + T2.suffix + " (" + (e && e.derived ? e.derived.suffix.mean.split(";")[0] : "") + "). The translation is a best guess from that pattern.");
+      else if (T2.kind === "compound") notes.unshift("Two words written as one: " + T2.parts.map(f).join(" + ") + ".");
+    }
+    if (r.genComp) notes.unshift("A regular " + (a.comp === "COMP" ? "comparative" : "superlative") + " formed from the adjective's stem.");
+    if (r.enclitic) notes.unshift("Ends in \"-" + (r.enclitic.text === "ue" ? "ve" : r.enclitic.text) + "\" (" + r.enclitic.meaning + "), which is attached to the end of the word.");
+    if (r.enclitic && r.enclitic.text === "que") english = "and " + english;
+    if (r.enclitic && r.enclitic.text === "ue") english = "or " + english;
+    if (r.enclitic && r.enclitic.text === "cum") english = "with " + english.replace(/^by\/with\/from /, "");
+    if (r.enclitic && r.enclitic.text === "ne") english += "?";
+    return { tags: tags.filter(Boolean), english: english.replace(/\s+/g, " ").trim(), notes };
+  }
+
+  const AGE = { A: "archaic", B: "early Latin", C: "classical", D: "late Latin", E: "later Latin", F: "medieval", G: "scholarly/Renaissance", H: "modern" };
+  const FREQ = { A: "very common", B: "common", C: "fairly common", D: "uncommon", E: "rare", F: "very rare", I: "inscriptions only", M: "graffiti only", N: "Pliny only" };
+
+  root.LatinEnglish = { describe, firstGloss, AGE, FREQ, term, _v: { past, pp, ing, s3, plural } };
+  if (typeof module !== "undefined") module.exports = root.LatinEnglish;
+})(typeof window !== "undefined" ? window : globalThis);
