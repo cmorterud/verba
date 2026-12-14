@@ -205,7 +205,75 @@
     SUPINE: ["supine", "a rare verb-noun; the -um form shows purpose after verbs of motion (\"went to ___\"), the -u form means \"to ___\" after adjectives (\"easy to say\")"],
     DEP: ["deponent verb", "looks passive, but means active (\"hortatur\" = \"he encourages\")"],
   };
-  const term = (k) => (T[k] ? { label: T[k][0], help: T[k][1] } : null);
+  // Which question each label answers, shown beside its explanation
+  const CAT = {
+    PRES: "When?", IMPF: "When?", FUT: "When?", PERF: "When?", PLUP: "When?", FUTP: "When?",
+    ACTIVE: "Who acts?", PASSIVE: "Who acts?", DEP: "Who acts?",
+    IND: "What kind of statement?", SUB: "What kind of statement?", IMP: "What kind of statement?", INF: "What kind of form?",
+    "1S": "Who is the subject?", "2S": "Who is the subject?", "3S": "Who is the subject?", "1P": "Who is the subject?", "2P": "Who is the subject?", "3P": "Who is the subject?",
+    NOM: "Its job in the sentence", VOC: "Its job in the sentence", GEN: "Its job in the sentence", DAT: "Its job in the sentence", ACC: "Its job in the sentence", ABL: "Its job in the sentence", LOC: "Its job in the sentence",
+    S: "How many?", P: "How many?", M: "Gender", F: "Gender", N: "Gender", C: "Gender",
+    POS: "How much?", COMP: "How much?", SUPER: "How much?", PPL: "What kind of form?", GERUNDIVE: "What kind of form?", SUPINE: "What kind of form?",
+  };
+  const term = (k) => (T[k] ? { key: k, label: T[k][0], help: T[k][1], cat: CAT[k] || "" } : null);
+
+  // One plain-English sentence that says what the whole label means
+  const TENSE_S = { PRES: "an action happening now", IMPF: "an ongoing or repeated action in the past", FUT: "an action that will happen", PERF: "a finished action", PLUP: "an action that was already finished before another past event", FUTP: "an action that will be finished by some point in the future" };
+  const VOICE_S = { ACTIVE: "done by the subject", PASSIVE: "done to the subject" };
+  const MOOD_S = { IND: "stated as a plain fact", SUB: "expressed as a possibility, wish or what-if (not a plain fact)", IMP: "given as a command" };
+  const WHO_S = { "1S": "I", "2S": "you (one person)", "3S": "he, she or it", "1P": "we", "2P": "you all", "3P": "they" };
+  const CASE_S = { NOM: "the subject (the one doing the action), or what something is", VOC: "the person or thing being spoken to", GEN: "\"of\" or possession (whose?)", DAT: "\"to\" or \"for\" someone (the indirect object)", ACC: "the direct object (what receives the action), or after a preposition", ABL: "\"by\", \"with\", \"from\", \"in\" or \"on\", or after a preposition", LOC: "place where (at, in)" };
+  const NUM_S = { S: "one", P: "more than one" };
+  const GEN_S = { M: "masculine", F: "feminine", N: "neuter", C: "masculine or feminine" };
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  function summary(r) {
+    const pos = r.u ? r.u.pos : r.x ? r.x.pos : r.e && r.e.pos;
+    const a = r.u ? r.u.a : r.x ? r.x.a : {};
+    const kind = r.u ? r.u.a.kind : r.e && r.e.a.kind;
+    const dep = kind === "DEP";
+    const voice = dep ? "done by the subject (it looks passive, but this verb always means active)" : VOICE_S[a.voice];
+    if (pos === "V") {
+      if (a.mood === "INF") return cap("the \"to ___\" form of the verb, " + ({ PRES: "for an action at the same time", PERF: "for an action already finished", FUT: "for an action still to come" }[a.tense] || "") + ", " + voice + ".");
+      if (a.mood === "IMP") return (a.voice === "PASSIVE" && !dep ? "A command to be ___ed (passive)" : "A command") + ", given to " + (a.person === "3" ? "a third person (\"let him/her/them ___\")" : a.num === "P" ? "more than one person" : "one person") + ".";
+      return cap((TENSE_S[a.tense] || "an action") + ", " + voice + ", " + (MOOD_S[a.mood] || "") + ". The subject is " + (WHO_S[a.person + a.num] || "") + ".");
+    }
+    if (pos === "VPAR") {
+      const what = a.tense === "FUT" && a.voice === "PASSIVE" ? "A verb used as an adjective meaning \"needing to be ___ed\"" : "A verb used as an adjective (" + ({ PRES: "\"___ing\"", PERF: dep ? "\"having ___ed\"" : "\"having been ___ed\"", FUT: "\"about to ___\"" }[a.tense] || "") + ")";
+      return what + ". It describes " + (a.gender && GEN_S[a.gender] ? "a " + GEN_S[a.gender] + " " : "a ") + (a.num === "P" ? "plural" : "singular") + " noun whose job is " + (CASE_S[a.case] || "") + ".";
+    }
+    if (pos === "ADJ") {
+      const deg = a.comp === "COMP" ? "The \"more ___\" form. " : a.comp === "SUPER" ? "The \"most ___\" or \"very ___\" form. " : "";
+      if (a.case === "X") return deg + "It never changes its ending.";
+      return deg + "It describes " + (a.gender && GEN_S[a.gender] ? "a " + GEN_S[a.gender] + " " : "a ") + (a.num === "P" ? "plural" : "singular") + " noun whose job is " + (CASE_S[a.case] || "") + ".";
+    }
+    if (pos === "N" || pos === "PRON" || pos === "NUM") {
+      if (!a.case || a.case === "X") return "It never changes its ending.";
+      return "Its job in the sentence: " + (CASE_S[a.case] || "") + ". It is " + (a.num === "P" ? "plural (more than one)" : a.num === "S" ? "singular (just one)" : "singular or plural") + ".";
+    }
+    return "";
+  }
+
+  // The same verb in the other tenses, to show what the tense label changes
+  function compare(r, engine) {
+    if (!r.x || r.x.pos !== "V" || !["IND", "SUB"].includes(r.x.a.mood) || !r.e) return null;
+    const a = r.x.a, e = r.e, dep = e.a.kind === "DEP";
+    const gloss = firstGloss(e.mean);
+    const tenses = a.mood === "IND" ? ["PRES", "IMPF", "FUT", "PERF", "PLUP", "FUTP"] : ["PRES", "IMPF", "PERF", "PLUP"];
+    const rows = [];
+    for (const t of tenses) {
+      const f = engine.formsSplit(e, (x) => x.pos === "V" && x.a.tense === t && x.a.voice === a.voice && x.a.mood === a.mood && x.a.person === a.person && x.a.num === a.num, 1)[0];
+      if (!f) continue;
+      rows.push({ tense: T[t][0], form: f.s + f.e, s: f.s, e: f.e, english: verbPhrase(gloss, Object.assign({}, a, { tense: t }), dep).replace(/\s+/g, " ").trim(), current: t === a.tense });
+    }
+    if (rows.length < 2) return null;
+    let other = null;
+    if (!dep && e.a.kind !== "TO_BE") {
+      const ov = a.voice === "ACTIVE" ? "PASSIVE" : "ACTIVE";
+      const f = engine.formsSplit(e, (x) => x.pos === "V" && x.a.tense === a.tense && x.a.voice === ov && x.a.mood === a.mood && x.a.person === a.person && x.a.num === a.num, 1)[0];
+      if (f) other = { voice: T[ov][0], form: f.s + f.e, s: f.s, e: f.e, english: verbPhrase(gloss, Object.assign({}, a, { voice: ov }), false).replace(/\s+/g, " ").trim() };
+    }
+    return { rows, other };
+  }
 
   function describe(r, engine) {
     // returns {tags:[{label,help}], english: string, note: string}
@@ -347,6 +415,6 @@
   const AGE = { A: "archaic", B: "early Latin", C: "classical", D: "late Latin", E: "later Latin", F: "medieval", G: "scholarly/Renaissance", H: "modern" };
   const FREQ = { A: "very common", B: "common", C: "fairly common", D: "uncommon", E: "rare", F: "very rare", I: "inscriptions only", M: "graffiti only", N: "Pliny only" };
 
-  root.LatinEnglish = { describe, firstGloss, AGE, FREQ, term, _v: { past, pp, ing, s3, plural } };
+  root.LatinEnglish = { describe, summary, compare, verbPhrase, firstGloss, AGE, FREQ, term, T, CAT, _v: { past, pp, ing, s3, plural } };
   if (typeof module !== "undefined") module.exports = root.LatinEnglish;
 })(typeof window !== "undefined" ? window : globalThis);

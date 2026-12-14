@@ -53,7 +53,7 @@ form{display:flex;gap:8px;flex-wrap:wrap}
     <nav class="tabs" aria-label="Sections">
       <button type="button" data-view="dict" aria-current="page">Dictionary</button>
       <button type="button" data-view="read">Read the Bible</button>
-      <button type="button" data-view="decl">Declensions</button>
+      <button type="button" data-view="decl">Grammar</button>
       <button type="button" data-view="end">Ending finder</button>
       <button type="button" data-view="bible">Bible check</button>
     </nav>
@@ -96,6 +96,18 @@ details.ex2 summary{cursor:pointer;color:var(--gold);font-size:15px;min-height:3
 dl{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:4px 14px;margin:6px 0 6px;font-size:16px}
 dt{font-weight:600}
 dd{margin:0;color:var(--mute)}
+dl.terms dt{font-weight:400;color:var(--mute);font-size:14px;padding-top:2px}
+dl.terms dd{color:var(--ink)}
+dl.terms dd b{font-weight:600}
+@media(max-width:600px){dl.terms{grid-template-columns:minmax(0,1fr)}dl.terms dt{padding-top:6px}}
+.plain{margin:6px 0 4px;font-size:16px}
+.plain span{font-weight:700;color:var(--red)}
+:root:not([data-theme=light]) .plain span{color:light-dark(var(--red),#f08a7e)}
+.terms-box{background:var(--soft);border-radius:10px;padding:8px 14px 10px;margin:6px 0}
+.learn{color:var(--gold);font-size:15px}
+table.cmp{width:auto;min-width:min(100%,520px)}
+table.cmp th{white-space:nowrap;padding-right:16px}
+table.cmp tr.cur td,table.cmp tr.cur th{background:var(--soft);font-weight:700}
 .note{font-size:15px;color:var(--mute);margin:6px 0}
 .more{background:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;color:var(--ink)}
 details.forms{margin:8px 0 4px}
@@ -140,6 +152,13 @@ td.hit{background:var(--soft)}
 .colh small{display:block;font-weight:400;color:var(--mute)}
 .wbtn{background:none;border:0;padding:0;color:var(--gold);font-weight:700;text-decoration:underline;min-height:0}
 .rules{padding-left:20px;max-width:72ch}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0 14px}
+.qgrid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--mute)}
+.qgrid span{display:block;font-size:13px;color:var(--mute)}
+.qgrid b{display:block;color:var(--red);font-size:18px}
+:root:not([data-theme=light]) .qgrid b{color:light-dark(var(--red),#f08a7e)}
+table.guide td,table.guide th{white-space:normal}
+.dsec h4{margin:18px 0 6px;font-size:16px}
 .rules li{margin:0 0 8px}
 .ef{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
 #eq{flex:0 1 260px;font-size:20px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);min-height:52px}
@@ -207,6 +226,7 @@ td.hit{background:var(--soft)}
 .pop .pt{font-style:italic;margin:2px 0}
 .pop .pc{font-size:14px;color:var(--mute)}
 .pop .pn{font-size:14px;color:var(--mute);margin:4px 0 0}
+.pop .ps{color:var(--ink);margin:2px 0 4px}
 .pop .pa{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .pop .pa button{min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-weight:600}
 .backbar{margin:0 0 12px}
@@ -319,13 +339,20 @@ function groupResults(res) {
 
 function parseHTML(word, r, open) {
   const d = L.describe(r, en);
-  const tags = d.tags.map((t) => `<span class="chip">${esc(t.label)}</span>`).join("");
-  const dl = d.tags.length ? `<dl>${d.tags.map((t) => `<dt>${esc(t.label)}</dt><dd>${esc(t.help)}</dd>`).join("")}</dl>` : "";
-  const expl = dl ? (open ? dl : `<details class="ex2"><summary>What does this mean?</summary>${dl}</details>`) : "";
+  const sum = L.summary(r);
+  const isVerb = r.x ? ["V", "VPAR", "SUPINE"].includes(r.x.pos) : r.u ? r.u.pos === "V" : false;
+  const tags = d.tags.map((t) => `<span class="chip" title="${esc(t.help)}">${esc(t.label)}</span>`).join("");
+  const learn = `<a class="learn" href="#declensions-${isVerb ? "verbs" : "nouns"}">How to read these labels</a>`;
+  const dl = d.tags.length ? `<dl class="terms">${d.tags.map((t) => `<dt>${esc(t.cat)}</dt><dd><b>${esc(t.label)}</b>: ${esc(t.help)}</dd>`).join("")}</dl>${learn}` : "";
+  const cmp = L.compare(r, en);
+  const cmpHTML = cmp ? `<details class="ex2"><summary>Compare with the other tenses</summary><div class="scroll"><table class="cmp"><tbody>${cmp.rows.map((x) => `<tr${x.current ? ' class="cur"' : ""}><th>${esc(x.tense)}</th><td>${esc(x.s)}<span class="end">${esc(x.e)}</span></td><td><q>${esc(x.english)}</q></td></tr>`).join("")}</tbody></table></div>${cmp.other ? `<p class="note">Same tense, ${esc(cmp.other.voice)}: ${esc(cmp.other.s)}<span class="end">${esc(cmp.other.e)}</span> = <q>${esc(cmp.other.english)}</q></p>` : ""}</details>` : "";
+  const expl = dl ? (open ? `<div class="terms-box">${dl}</div>` : `<details class="ex2"><summary>What do these labels mean?</summary>${dl}</details>`) : "";
   return `<div class="parse">
     <div class="tr"><b>${esc(word)}</b>${d.english ? ` = <q>${esc(d.english)}</q>` : ""}</div>
     ${tags ? `<div class="chips">${tags}</div>` : ""}
+    ${sum ? `<p class="plain"><span>In plain English:</span> ${esc(sum)}</p>` : ""}
     ${expl}
+    ${cmpHTML}
     ${d.notes.map((n) => `<p class="note">${esc(n)}</p>`).join("")}
   </div>`;
 }
@@ -491,7 +518,47 @@ function renderDecl() {
     return `<h4 style="margin-top:22px"><button type="button" class="wbtn" data-w="${esc(x.word)}">${esc(en.dictionaryForm(x.e).text)}</button> <span class="g">${esc(x.gloss)} · ${esc(di.name)}</span></h4>` +
       t.map((s) => `<div class="scroll"><table><thead><tr><th>${esc(s.title)}</th>${s.cols.slice(1).map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.rows.map((row) => `<tr><th>${esc(G.CASE_NAME[row[0]] || row[0])}</th>${row.slice(1).map((c) => `<td>${splitHTML(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("");
   }).join("");
-  $("vDecl").innerHTML = `<h2 class="vh">Declensions</h2>
+  // ---- how to read the labels ----
+  const amo = en.analyze("amo").find((r) => r.e && r.e.pos === "V" && r.e.a.which === "1");
+  const puella = en.analyze("puella").find((r) => r.e && r.e.pos === "N");
+  let verbGuide = "", nounGuide = "";
+  if (amo) {
+    const e = amo.e, gl = "love";
+    const vf = (o) => { const f = en.formsSplit(e, (x) => x.pos === "V" && Object.keys(o).every((k) => x.a[k] === o[k]), 1)[0]; return f ? esc(f.s) + `<span class="end">${esc(f.e)}</span>` : "—"; };
+    const vp = (o) => esc(L.verbPhrase(gl, Object.assign({ voice: "ACTIVE", mood: "IND", person: "3", num: "S", tense: "PRES" }, o), false).replace(/\s+/g, " ").trim());
+    const row = (label, help, o) => `<tr><th>${esc(label)}</th><td>${vf(Object.assign({ voice: "ACTIVE", mood: "IND", person: "3", num: "S", tense: "PRES" }, o))}</td><td><q>${vp(o)}</q></td><td class="g">${esc(help)}</td></tr>`;
+    const T = L.T;
+    const tbl = (rows) => `<div class="scroll"><table class="guide stack"><thead><tr><th>Label</th><th>Latin</th><th>English</th><th>What it means</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+    verbGuide = `<section class="dsec" id="d-verbs" style="border-top:0;margin-top:0;padding-top:0"><h3>How to read a verb's labels</h3>
+      <p>Every verb form answers four questions, and each label is the answer to one of them. Take <b>amāvit</b>, labeled <i>perfect tense, active voice, indicative mood, 3rd person singular</i>:</p>
+      <div class="qgrid">
+        <div><span>When?</span><b>Perfect tense</b>a finished action</div>
+        <div><span>Who acts?</span><b>Active voice</b>the subject does it</div>
+        <div><span>What kind of statement?</span><b>Indicative mood</b>a plain fact</div>
+        <div><span>Who is the subject?</span><b>3rd person singular</b>he, she or it</div>
+      </div>
+      <p>Put together: <b>amāvit</b> = <q>he (or she) loved</q>. Changing any one answer changes the ending. Here is <i>amō</i> (love) with one answer changed at a time:</p>
+      <h4>When? Tense</h4>${tbl(["PRES", "IMPF", "FUT", "PERF", "PLUP", "FUTP"].map((t) => row(T[t][0], T[t][1], { tense: t })))}
+      <h4>Who acts? Voice</h4>${tbl([row("active voice", T.ACTIVE[1], {}), row("passive voice", T.PASSIVE[1], { voice: "PASSIVE" })])}
+      <h4>What kind of statement? Mood</h4>${tbl([row("indicative mood", T.IND[1], {}), row("subjunctive mood", "a possibility, wish or purpose; the English depends on the sentence", { mood: "SUB" }), `<tr><th>imperative mood</th><td>${vf({ voice: "ACTIVE", mood: "IMP", person: "2", num: "S", tense: "PRES" })}</td><td><q>love!</q></td><td class="g">a command</td></tr>`, `<tr><th>infinitive</th><td>${vf({ voice: "ACTIVE", mood: "INF", tense: "PRES" })}</td><td><q>to love</q></td><td class="g">the "to ___" form; no person</td></tr>`])}
+      <h4>Who is the subject? Person and number</h4>${tbl([["1", "S"], ["2", "S"], ["3", "S"], ["1", "P"], ["2", "P"], ["3", "P"]].map(([pp, n]) => row(T[pp + n][0], T[pp + n][1], { person: pp, num: n })))}
+      <p class="note">Latin often leaves out the subject pronoun because the ending already says who it is: <i>amat</i> alone means "he loves" or "she loves".</p>
+    </section>`;
+  }
+  if (puella) {
+    const e = puella.e;
+    const nf2 = (c, n) => { const f = en.formsSplit(e, (x) => x.pos === "N" && x.a.case === c && x.a.num === n, 1)[0]; return f ? esc(f.s) + `<span class="end">${esc(f.e)}</span>` : "—"; };
+    const EX = { NOM: "The girl sings.", GEN: "the girl's book (the book of the girl)", DAT: "I give it to the girl.", ACC: "I see the girl.", ABL: "with the girl, by the girl, from the girl", VOC: "Girl, come here!" };
+    nounGuide = `<section class="dsec" id="d-nouns"><h3>How to read a noun's labels</h3>
+      <p>A noun's labels answer three questions: <b>what job it does in the sentence</b> (its <b>case</b>), <b>how many</b> (singular or plural) and its <b>gender</b>. Gender is grammatical and fixed for each noun; the case and number show in the ending. Here is <i>puella</i> (girl) in each case:</p>
+      <div class="scroll"><table class="guide stack"><thead><tr><th>Case</th><th>Singular</th><th>Plural</th><th>Its job</th><th>Example in English</th></tr></thead><tbody>${["NOM", "GEN", "DAT", "ACC", "ABL", "VOC"].map((c) => `<tr><th>${esc(L.T[c][0])}</th><td>${nf2(c, "S")}</td><td>${nf2(c, "P")}</td><td class="g">${esc(L.T[c][1])}</td><td>${esc(EX[c])}</td></tr>`).join("")}</tbody></table></div>
+      <p class="note">Because the ending shows the job, Latin word order is free: <i>puella rosam amat</i> and <i>rosam puella amat</i> both mean "the girl loves the rose."</p>
+    </section>`;
+  }
+  $("vDecl").innerHTML = `<h2 class="vh">Grammar guide</h2>
+    <p class="lead">What Verba's labels mean, and how Latin endings work. Jump to: <a href="#declensions-verbs">verb labels</a> · <a href="#declensions-nouns">noun labels</a> · <a href="#declensions-summary">declension charts</a> · <a href="#declensions-adj">adjectives</a></p>
+    ${verbGuide}${nounGuide}
+    <h2 class="vh" style="margin-top:34px">Declensions</h2>
     <p class="lead">Latin nouns change their endings to show their job in the sentence: subject, object, "of", "to/for", and so on. These jobs are called <b>cases</b>. Every noun belongs to one of five groups, called <b>declensions</b>, and each group has its own set of endings. To tell which group a noun is in, look at the <b>genitive singular</b>: the second word of its dictionary entry.</p>
     <div class="genrow">${D.map(([n, df]) => `<a href="#declensions-${n}"><b>${G.ORD[n]} declension</b><span>${G.GEN_SHOW[n]}</span><i>${df}</i></a>`).join("")}</div>
     <section class="dsec" id="d-summary" style="border-top:0;margin-top:0;padding-top:0"><h3>All the endings at a glance</h3>
@@ -688,7 +755,7 @@ function popHTML(word) {
       const mean = cleanMean(r.u ? r.u.mean : r.e.mean);
       const items = g.items.slice().sort((a, b) => b.score - a.score).slice(0, 3);
       return `<div class="pe"><div><b>${esc(hw.text)}</b> <span class="pg">${esc(hw.note || "")}</span></div><div class="pg">${esc(mean.length > 140 ? mean.slice(0, 140) + "…" : mean)}</div>` +
-        items.map((it) => { const d = L.describe(it, en); return `<div class="pt">= “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>`; }).join("") +
+        items.map((it) => { const d = L.describe(it, en); const sm = L.summary(it); return `<div class="pt">= “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>${sm ? `<div class="pc ps">${esc(sm)}</div>` : ""}`; }).join("") +
         (g.items[0].trick || g.items[0].enclitic ? `<p class="pn">${esc(L.describe(g.items[0], en).notes[0] || "")}</p>` : "") +
         (g.items.length > 3 ? `<p class="pn">+ ${g.items.length - 3} more possible forms</p>` : "") + `</div>`;
     }).join("");
