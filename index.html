@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verba: Latin dictionary</title>
-<meta name="claude:search" content="A Latin to English dictionary that parses any inflected Latin word, such as estis or amavit, and explains its grammar in plain English with a rough literal translation. Type without macrons or a Latin keyboard; misspellings get did-you-mean suggestions, and an English-to-Latin search is included. A Declensions tab charts all five noun declensions and the adjective patterns with endings highlighted, an ending finder shows every case an ending like -ibus can be, a Bible reader shows the full Latin Vulgate where tapping any word opens an inline lookup, and a Bible check reports which words of the Latin Vulgate the dictionary recognizes. Pompeian red header with Roman capitals over white cards, like a study grammar.">
-<meta name="description" content="Look up any Latin word in any form and see what it means, what form it is, and what that form means in plain English. Read the full Latin Bible (Clementine Vulgate) and tap any word for an instant lookup.">
+<meta name="claude:search" content="A Latin to English dictionary that parses any inflected Latin word, such as estis or amavit, and explains its grammar in plain English with a rough literal translation. Type without macrons or a Latin keyboard; misspellings get did-you-mean suggestions, and an English-to-Latin search is included. A Declensions tab charts all five noun declensions and the adjective patterns with endings highlighted, an ending finder shows every case an ending like -ibus can be, a Bible reader shows the full Latin Vulgate where tapping any word opens an inline lookup, a Confessions reader presents St. Augustine's Confessiones with tap-to-look-up, and a Bible check reports which words of the Latin Vulgate the dictionary recognizes. Pompeian red header with Roman capitals over white cards, like a study grammar.">
+<meta name="description" content="Look up any Latin word in any form and see what it means, what form it is, and what that form means in plain English. Read the Latin Bible (Clementine Vulgate) and St. Augustine's Confessions word by word.">
 <meta name="theme-color" content="#9b1c1a">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -66,10 +66,11 @@ form{display:flex;gap:8px;flex-wrap:wrap}
 <header>
   <div class="wrap">
     <h1>Verba</h1>
-    <p>Look up any Latin word in any form, or read the Latin Bible and tap any word. See what it means, what form it is, and what that form means in plain English.</p>
+    <p>Look up any Latin word in any form, or read the Latin Bible and St. Augustine's Confessions and tap any word. See what it means, what form it is, and what that form means in plain English.</p>
     <nav class="tabs" aria-label="Sections">
       <button type="button" data-view="dict" aria-current="page">Dictionary</button>
       <button type="button" data-view="read">Read the Bible</button>
+      <button type="button" data-view="conf">Confessions</button>
       <button type="button" data-view="decl">Grammar</button>
       <button type="button" data-view="end">Ending finder</button>
       <button type="button" data-view="bible">Bible check</button>
@@ -247,6 +248,10 @@ table.guide td,table.guide th{white-space:normal}
 .rtext .poem{padding-left:1.4em}
 .rtext .pb{display:block;height:10px}
 .rtext .lbl{font-family:"Source Sans 3",sans-serif;font-size:14px;font-weight:700;color:var(--gold);display:block;margin-top:6px}
+.rtext .rsum{font-family:"Source Sans 3",sans-serif;font-size:15px;font-style:italic;color:var(--mute);margin:0 0 18px;line-height:1.5}
+.rtext .chhd{font-family:Cinzel,"Times New Roman",serif;font-size:18px;color:var(--red);margin:24px 0 4px;scroll-margin-top:80px}
+:root:not([data-theme=light]) .rtext .chhd{color:light-dark(var(--red),#f08a7e)}
+.rtext .chsub{font-family:"Source Sans 3",sans-serif;font-size:15px;font-style:italic;color:var(--mute);margin:0 0 10px;line-height:1.45}
 .w{cursor:pointer;border-radius:3px}
 .w:hover{background:var(--soft)}
 .w.unk{border-bottom:2px dotted var(--mute)}
@@ -286,6 +291,18 @@ table.guide td,table.guide th{white-space:normal}
       <div class="rfoot"><button type="button" id="rPrev2">‹ Previous chapter</button><button type="button" id="rNext2">Next chapter ›</button></div>
       <p class="note">Text: Clementine Vulgate (Clementine Vulgate Project, public domain). Psalms follow the Vulgate's numbering, which is usually one lower than most English Bibles from Psalm 10 to 147.</p>
     </div>
+    <div id="vConf" hidden>
+      <div class="rbar">
+        <label class="sr" for="cBook">Book</label><select id="cBook"></select>
+        <label class="sr" for="cCap">Chapter</label><select id="cCap"></select>
+        <span class="rnav"><button type="button" id="cPrev" aria-label="Previous book">‹ Prev</button><button type="button" id="cNext" aria-label="Next book">Next ›</button></span>
+      </div>
+      <p class="rhint">Tap any word to look it up.</p>
+      <h2 class="vh" id="cTitle"></h2>
+      <div id="cText" class="rtext" aria-live="polite"></div>
+      <div class="rfoot"><button type="button" id="cPrev2">‹ Previous book</button><button type="button" id="cNext2">Next book ›</button></div>
+      <p class="note">Text: St. Augustine, <i>Confessiones</i> (J.-P. Migne, <i>Patrologia Latina</i> Vol. 32, 1841, public domain), digitized by <a href="https://www.mlat.uzh.ch/">Corpus Corporum</a> (Ph. Roelli, 2013) via <a href="https://la.wikisource.org/wiki/Confessiones_(ed._Migne)">Latin Wikisource</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> / <a href="https://www.gnu.org/copyleft/fdl.html">GFDL</a>).</p>
+    </div>
     <div id="pop" class="pop" hidden role="dialog" aria-label="Word lookup"></div>
     <div id="tip" class="pop tip" hidden role="dialog" aria-label="What this label means"></div>
     <div id="vBible" hidden><p class="note">Loading the Bible check…</p></div>
@@ -309,8 +326,8 @@ footer .srcline{margin:10px 0 0}
 </style>
 <footer>
   <div class="wrap">
-    Dictionary and grammar data come from William Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (about 39,000 entries), which he released freely for any use. The Bible text is the public domain Latin text of the <a href="https://vulsearch.sourceforge.net/">Clementine Vulgate Project</a>. The English translations are rough, literal guides built from each entry's first meaning. Always read them in context.
-    <p class="srcline"><a href="https://github.com/cmorterud/verba">Source code on GitHub</a> · Code: <a href="https://github.com/cmorterud/verba/blob/main/LICENSE">GPLv3</a> · Dictionary: <a href="https://github.com/cmorterud/verba/blob/main/WHITAKER-LICENCE.txt">Whitaker's free-use licence</a> · Bible: public domain · Found a mistake? <a href="https://github.com/cmorterud/verba/issues">Report it</a></p>
+    Dictionary and grammar data come from William Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (about 39,000 entries), which he released freely for any use. The Bible text is the public domain Latin text of the <a href="https://vulsearch.sourceforge.net/">Clementine Vulgate Project</a>. St. Augustine's <i>Confessiones</i> comes from Migne's 1841 <i>Patrologia Latina</i> Vol. 32 (public domain) via <a href="https://www.mlat.uzh.ch/">Corpus Corporum</a> and <a href="https://la.wikisource.org/wiki/Confessiones_(ed._Migne)">Latin Wikisource</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> / <a href="https://www.gnu.org/copyleft/fdl.html">GFDL</a>). The English translations are rough, literal guides built from each entry's first meaning. Always read them in context.
+    <p class="srcline"><a href="https://github.com/cmorterud/verba">Source code on GitHub</a> · Code: <a href="https://github.com/cmorterud/verba/blob/main/LICENSE">GPLv3</a> · Dictionary: <a href="https://github.com/cmorterud/verba/blob/main/WHITAKER-LICENCE.txt">Whitaker's free-use licence</a> · Bible: public domain · Confessions: <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Found a mistake? <a href="https://github.com/cmorterud/verba/issues">Report it</a></p>
   </div>
 </footer>
 
@@ -589,7 +606,8 @@ function showView(v, sub) {
   $("vEnd").hidden = v !== "end";
   $("vBible").hidden = v !== "bible";
   $("vRead").hidden = v !== "read";
-  if (v !== "read") closePop();
+  $("vConf").hidden = v !== "conf";
+  if (v !== "read" && v !== "conf") closePop();
   $("dictCtl").hidden = v !== "dict";
   $("status").hidden = v !== "dict";
   document.querySelectorAll(".tabs button").forEach((b) => (b.dataset.view === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
@@ -602,6 +620,7 @@ function showView(v, sub) {
   }
   if (v === "bible") return renderBible();
   if (v === "read") return renderRead(sub);
+  if (v === "conf") return renderConf(sub);
   if (v === "end") {
     if (sub !== undefined) $("eq").value = sub ? "-" + sub : $("eq").value;
     renderEnd();
@@ -852,7 +871,7 @@ async function getBook(id) {
   if (!bookCache.has(id)) bookCache.set(id, await getJSON("bible/" + id + ".json"));
   return bookCache.get(id);
 }
-function verseHTML(text, inPoem) {
+function verseHTML(text, inPoem, markUnknown = true) {
   // returns [html, stillInPoem]
   let out = "", poem = inPoem;
   const re = /(<[^>]+>)|([\p{L}]+)|(\/)|(\\)|(\[)|(\])|([^\p{L}<\/\\\[\]]+)/gu;
@@ -861,7 +880,7 @@ function verseHTML(text, inPoem) {
     if (m[1]) out += `<span class="lbl">${esc(m[1].slice(1, -1))}</span>`;
     else if (m[2]) {
       const n = norm(m[2]);
-      const cls = unknownSet && unknownSet.has(n) ? " unk" : "";
+      const cls = markUnknown && unknownSet && unknownSet.has(n) ? " unk" : "";
       out += `<span class="w${cls}">${esc(m[2])}</span>`;
     } else if (m[3]) out += poem ? "<br>" : " ";
     else if (m[4]) out += `<span class="pb"></span>`;
@@ -911,6 +930,65 @@ function goChapter(delta) {
   rCh = c;
   setHash("bible-" + rBook + "-" + rCh, true);
   renderRead();
+  window.scrollTo({ top: 0 });
+}
+
+// ---------- Confessions reader ----------
+let confBooks = null, cBook = "1";
+const confCache = new Map();
+try { const saved = JSON.parse(localStorage.getItem("verba-conf") || "null"); if (saved && saved.b) cBook = saved.b; } catch (e) {}
+async function loadConfBooks() {
+  if (confBooks) return confBooks;
+  confBooks = await getJSON("confessions/books.json");
+  $("cBook").innerHTML = confBooks.map((b) => `<option value="${b.id}">${esc(b.en)} (${esc(b.la)})</option>`).join("");
+  return confBooks;
+}
+async function getConfBook(id) {
+  if (!confCache.has(id)) confCache.set(id, await getJSON("confessions/" + id + ".json"));
+  return confCache.get(id);
+}
+async function renderConf(section) {
+  const bs = await loadConfBooks();
+  const idx = Math.max(0, bs.findIndex((x) => x.id === cBook));
+  const b = bs[idx];
+  cBook = b.id;
+  $("cBook").value = b.id;
+  $("cTitle").textContent = "Confessions, " + b.en + " (" + b.la + ")";
+  $("cText").innerHTML = `<p class="note">Loading…</p>`;
+  let data;
+  try { data = await getConfBook(b.id); } catch (e) { $("cText").innerHTML = `<p class="note">This book could not load (${esc(e.message)}).</p>`; return; }
+  $("cCap").innerHTML = data.caps.map((cap) => {
+    const label = "Caput " + cap.rom + (cap.title ? " — " + (cap.title.length > 52 ? cap.title.slice(0, 52) + "…" : cap.title) : "");
+    return `<option value="${cap.n}">${esc(label)}</option>`;
+  }).join("");
+  const sumHTML = data.summary ? `<p class="rsum">${verseHTML(data.summary, false, false)[0]}</p>` : "";
+  $("cText").innerHTML = sumHTML + data.caps.map((cap) => {
+    const hd = `<h3 class="chhd" id="ccap-${cap.n}">Caput ${esc(cap.rom)}</h3>` + (cap.title ? `<p class="chsub">${verseHTML(cap.title, false, false)[0]}</p>` : "");
+    const body = cap.secs.map(([s, t]) => `<p class="v" id="cs${s}"><a class="vn" href="#conf-${b.id}-${s}" title="Link to this section">${s}</a>${verseHTML(t, false, false)[0]}</p>`).join("");
+    return hd + body;
+  }).join("");
+  ["cPrev", "cPrev2"].forEach((id) => ($(id).disabled = idx === 0));
+  ["cNext", "cNext2"].forEach((id) => ($(id).disabled = idx === bs.length - 1));
+  try { localStorage.setItem("verba-conf", JSON.stringify({ b: cBook })); } catch (e) {}
+  closePop();
+  if (section) {
+    const el = document.getElementById("cs" + section);
+    if (el) {
+      el.classList.add("hl");
+      el.scrollIntoView({ block: "center" });
+      const cap = data.caps.find((c) => c.secs.some(([s]) => s === section));
+      if (cap) $("cCap").value = String(cap.n);
+    }
+  }
+}
+function goConfBook(delta) {
+  if (!confBooks) return;
+  const i = confBooks.findIndex((x) => x.id === cBook);
+  const next = confBooks[i + delta];
+  if (!next) return;
+  cBook = next.id;
+  setHash("conf-" + cBook, true);
+  renderConf();
   window.scrollTo({ top: 0 });
 }
 let selW = null;
@@ -984,9 +1062,13 @@ function run(q, push, noHash) {
     const words = q.split(/[\s,.;:!?]+/).filter(Boolean).slice(0, 10);
     out.innerHTML = words.map((w) => wordHTML(w, words.length > 1)).join("");
   }
-  if (readReturn && books) {
-    const b = books.find((x) => x.id === readReturn.b);
-    out.insertAdjacentHTML("afterbegin", `<div class="backbar"><a class="backlink" data-back href="#bible-${esc(readReturn.b)}-${readReturn.c}${readReturn.v ? "-" + readReturn.v : ""}">‹ Back to ${esc(b ? (b.id === "ps" ? "Psalm " : b.en + " ") : "")}${readReturn.c}${readReturn.v ? ":" + readReturn.v : ""}</a></div>`);
+  if (readReturn) {
+    if (readReturn.view === "conf") {
+      out.insertAdjacentHTML("afterbegin", `<div class="backbar"><a class="backlink" data-back href="#conf-${esc(readReturn.b)}${readReturn.s ? "-" + readReturn.s : ""}">‹ Back to Confessions ${esc(readReturn.b)}${readReturn.s ? "." + readReturn.s : ""}</a></div>`);
+    } else if (books) {
+      const b = books.find((x) => x.id === readReturn.b);
+      out.insertAdjacentHTML("afterbegin", `<div class="backbar"><a class="backlink" data-back href="#bible-${esc(readReturn.b)}-${readReturn.c}${readReturn.v ? "-" + readReturn.v : ""}">‹ Back to ${esc(b ? (b.id === "ps" ? "Psalm " : b.en + " ") : "")}${readReturn.c}${readReturn.v ? ":" + readReturn.v : ""}</a></div>`);
+    }
   }
   if (!noHash) setHash((mode === "en" ? "en-" : "") + slugWord(q), push);
 }
@@ -1005,11 +1087,19 @@ $("rBook").addEventListener("change", () => { rBook = $("rBook").value; rCh = 1;
 $("rCh").addEventListener("change", () => { rCh = +$("rCh").value; setHash("bible-" + rBook + "-" + rCh, true); renderRead(); window.scrollTo({ top: 0 }); });
 ["rPrev", "rPrev2"].forEach((id) => $(id).addEventListener("click", () => goChapter(-1)));
 ["rNext", "rNext2"].forEach((id) => $(id).addEventListener("click", () => goChapter(1)));
+$("cBook").addEventListener("change", () => { cBook = $("cBook").value; setHash("conf-" + cBook, true); renderConf(); window.scrollTo({ top: 0 }); });
+$("cCap").addEventListener("change", () => { const el = document.getElementById("ccap-" + $("cCap").value); if (el) el.scrollIntoView({ block: "start" }); });
+["cPrev", "cPrev2"].forEach((id) => $(id).addEventListener("click", () => goConfBook(-1)));
+["cNext", "cNext2"].forEach((id) => $(id).addEventListener("click", () => goConfBook(1)));
 document.addEventListener("keydown", (ev) => {
   if (ev.key === "Escape") { closePop(); hideTip(true); }
   if (view === "read" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
     if (ev.key === "ArrowLeft") goChapter(-1);
     if (ev.key === "ArrowRight") goChapter(1);
+  }
+  if (view === "conf" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
+    if (ev.key === "ArrowLeft") goConfBook(-1);
+    if (ev.key === "ArrowRight") goConfBook(1);
   }
 });
 $("eq").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(renderEnd, 200); });
@@ -1031,6 +1121,7 @@ document.addEventListener("click", (ev) => {
     if (v === "decl") setHash("declensions", true);
     else if (v === "bible") setHash("bible-check", true);
     else if (v === "read") setHash("bible-" + rBook + "-" + rCh, true);
+    else if (v === "conf") setHash("conf-" + cBook, true);
     else if (v === "end") setHash($("eq").value ? "endings-" + slugWord($("eq").value) : "endings", true);
     showView(v);
     if (v === "dict") run($("q").value, true);
@@ -1041,7 +1132,7 @@ document.addEventListener("click", (ev) => {
   if (chipB) { if (tipChip === chipB && tipPinned) return hideTip(true); return showTip(chipB, true); }
   if (ev.target.closest("[data-tipclose]")) return hideTip(true);
   if (!$("tip").hidden && !ev.target.closest("#tip")) hideTip(true);
-  const wd = ev.target.closest("#rText .w");
+  const wd = ev.target.closest("#rText .w, #cText .w");
   if (wd) { ev.stopPropagation(); if (selW === wd) return closePop(); return openPop(wd); }
   if (ev.target.closest("[data-popclose]")) return closePop();
   const modified = ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button > 0;
@@ -1050,7 +1141,8 @@ document.addEventListener("click", (ev) => {
     if (modified) return; // opens in a new tab or window
     ev.preventDefault();
     const v = selW && selW.closest(".v");
-    readReturn = { b: rBook, c: rCh, v: v ? v.id.slice(1) : "", y: window.scrollY };
+    if (view === "conf") readReturn = { view: "conf", b: cBook, s: v ? v.id.slice(2) : "", y: window.scrollY };
+    else readReturn = { view: "read", b: rBook, c: rCh, v: v ? v.id.slice(1) : "", y: window.scrollY };
     closePop();
     return lookup(full.dataset.full);
   }
@@ -1061,6 +1153,11 @@ document.addEventListener("click", (ev) => {
     const r = readReturn;
     readReturn = null;
     if (!r) return;
+    if (r.view === "conf") {
+      cBook = r.b;
+      setHash("conf-" + r.b, true);
+      return Promise.resolve(showView("conf")).then(() => window.scrollTo({ top: r.y || 0 }));
+    }
     rBook = r.b; rCh = r.c;
     setHash("bible-" + r.b + "-" + r.c, true);
     return Promise.resolve(showView("read")).then(() => window.scrollTo({ top: r.y || 0 }));
@@ -1106,6 +1203,13 @@ function fromHash(force) {
     if (b) rBook = b;
     if (c) rCh = +c || 1;
     restore(showView("read", v && y === null ? +v : undefined));
+    return true;
+  }
+  if (h === "confessions" || h === "conf" || h.startsWith("conf-")) {
+    readReturn = null;
+    const [, b, s] = h.split("-");
+    if (b && /^(?:[1-9]|1[0-3])$/.test(b)) cBook = b;
+    restore(showView("conf", s && y === null ? +s : undefined));
     return true;
   }
   showView("dict");

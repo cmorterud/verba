@@ -1,0 +1,93 @@
+[
+ {
+  "id": "1",
+  "la": "Liber I",
+  "en": "Book 1",
+  "chapters": 20,
+  "sections": 31
+ },
+ {
+  "id": "2",
+  "la": "Liber II",
+  "en": "Book 2",
+  "chapters": 10,
+  "sections": 18
+ },
+ {
+  "id": "3",
+  "la": "Liber III",
+  "en": "Book 3",
+  "chapters": 12,
+  "sections": 21
+ },
+ {
+  "id": "4",
+  "la": "Liber IV",
+  "en": "Book 4",
+  "chapters": 16,
+  "sections": 31
+ },
+ {
+  "id": "5",
+  "la": "Liber V",
+  "en": "Book 5",
+  "chapters": 14,
+  "sections": 25
+ },
+ {
+  "id": "6",
+  "la": "Liber VI",
+  "en": "Book 6",
+  "chapters": 16,
+  "sections": 26
+ },
+ {
+  "id": "7",
+  "la": "Liber VII",
+  "en": "Book 7",
+  "chapters": 21,
+  "sections": 27
+ },
+ {
+  "id": "8",
+  "la": "Liber VIII",
+  "en": "Book 8",
+  "chapters": 12,
+  "sections": 30
+ },
+ {
+  "id": "9",
+  "la": "Liber IX",
+  "en": "Book 9",
+  "chapters": 13,
+  "sections": 37
+ },
+ {
+  "id": "10",
+  "la": "Liber X",
+  "en": "Book 10",
+  "chapters": 43,
+  "sections": 70
+ },
+ {
+  "id": "11",
+  "la": "Liber XI",
+  "en": "Book 11",
+  "chapters": 31,
+  "sections": 41
+ },
+ {
+  "id": "12",
+  "la": "Liber XII",
+  "en": "Book 12",
+  "chapters": 32,
+  "sections": 43
+ },
+ {
+  "id": "13",
+  "la": "Liber XIII",
+  "en": "Book 13",
+  "chapters": 38,
+  "sections": 53
+ }
+]
