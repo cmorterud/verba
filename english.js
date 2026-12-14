@@ -415,6 +415,84 @@
   const AGE = { A: "archaic", B: "early Latin", C: "classical", D: "late Latin", E: "later Latin", F: "medieval", G: "scholarly/Renaissance", H: "modern" };
   const FREQ = { A: "very common", B: "common", C: "fairly common", D: "uncommon", E: "rare", F: "very rare", I: "inscriptions only", M: "graffiti only", N: "Pliny only" };
 
-  root.LatinEnglish = { describe, summary, compare, verbPhrase, firstGloss, AGE, FREQ, term, T, CAT, _v: { past, pp, ing, s3, plural } };
+  // For a label on a parse: what it means, and the other choices in the same category,
+  // each with this word's form when it has one.
+  const GROUPS = {
+    tense: { title: "Tense: when it happens", keys: ["PRES", "IMPF", "FUT", "PERF", "PLUP", "FUTP"] },
+    voice: { title: "Voice: who does the action", keys: ["ACTIVE", "PASSIVE"] },
+    mood: { title: "Mood: what kind of statement", keys: ["IND", "SUB", "IMP", "INF"] },
+    person: { title: "Person and number: who the subject is", keys: ["1S", "2S", "3S", "1P", "2P", "3P"] },
+    case: { title: "Case: its job in the sentence", keys: ["NOM", "GEN", "DAT", "ACC", "ABL", "VOC", "LOC"] },
+    num: { title: "Number: how many", keys: ["S", "P"] },
+    gender: { title: "Gender", keys: ["M", "F", "N"] },
+    comp: { title: "Degree: how much", keys: ["POS", "COMP", "SUPER"] },
+  };
+  const groupOf = (k) => Object.keys(GROUPS).find((g) => GROUPS[g].keys.includes(k)) || (k === "C" ? "gender" : null);
+  function options(r, key, engine) {
+    const g = groupOf(key);
+    const t = term(key);
+    if (!g || !t) return t ? { title: t.label, help: t.help, items: [] } : null;
+    const e = r.e, x = r.x;
+    const a = x ? x.a : r.u ? r.u.a : {};
+    const pos = x ? x.pos : r.u ? r.u.pos : e && e.pos;
+    const dep = e && e.a.kind === "DEP";
+    let keys = GROUPS[g].keys;
+    if (g === "case" && !keys.some((k) => k === "LOC" && key === "LOC")) keys = keys.filter((k) => k !== "LOC");
+    if (g === "mood" && pos === "V" && a.mood !== "INF") keys = keys.filter((k) => k !== "INF").concat(["INF"]);
+    const form = (pred) => {
+      if (!e || !x || e.derived) return "";
+      const f = engine.formsSplit(e, pred, 1)[0];
+      return f ? { s: f.s, e: f.e } : "";
+    };
+    const items = keys.map((k) => {
+      let f = "";
+      if (pos === "V" && x) {
+        const base = { tense: a.tense, voice: a.voice, mood: a.mood, person: a.person, num: a.num };
+        let want = Object.assign({}, base);
+        if (g === "tense") want.tense = k;
+        if (g === "voice") want.voice = k;
+        if (g === "person") { want.person = k[0]; want.num = k[1]; }
+        if (g === "mood") {
+          const finite = a.mood === "IND" || a.mood === "SUB";
+          const pn = ["1", "2", "3"].includes(a.person) && ["S", "P"].includes(a.num) ? { person: a.person, num: a.num } : { person: "3", num: "S" };
+          if (k === "IND") want = Object.assign({ tense: finite ? a.tense : "PRES", voice: a.voice, mood: "IND" }, pn);
+          if (k === "SUB") want = Object.assign({ tense: finite && ["PRES", "IMPF", "PERF", "PLUP"].includes(a.tense) ? a.tense : "PRES", voice: a.voice, mood: "SUB" }, pn);
+          if (k === "IMP") want = { tense: "PRES", voice: a.voice, mood: "IMP", person: "2", num: a.person === "2" && ["S", "P"].includes(a.num) ? a.num : "S" };
+          if (k === "INF") want = { tense: a.mood === "INF" ? a.tense : ["PERF", "PLUP", "FUTP"].includes(a.tense) ? "PERF" : "PRES", voice: a.voice, mood: "INF" };
+        }
+        const perfSys = ["PERF", "PLUP", "FUTP"].includes(want.tense) && (want.mood === "IND" || want.mood === "SUB");
+        if (dep && g === "voice") f = "";
+        else if (perfSys && (want.voice === "PASSIVE" || dep)) {
+          // perfect-system passives (and deponents) are two words: participle + a form of sum
+          const pl = want.num === "P";
+          const ppp = form((y) => y.pos === "VPAR" && y.a.tense === "PERF" && y.a.voice === "PASSIVE" && y.a.case === "NOM" && y.a.num === (pl ? "P" : "S") && (y.a.gender === "M" || y.a.gender === "X" || y.a.gender === "C"));
+          const SUM = { IND: { PERF: ["sum", "es", "est", "sumus", "estis", "sunt"], PLUP: ["eram", "eras", "erat", "eramus", "eratis", "erant"], FUTP: ["ero", "eris", "erit", "erimus", "eritis", "erunt"] }, SUB: { PERF: ["sim", "sis", "sit", "simus", "sitis", "sint"], PLUP: ["essem", "esses", "esset", "essemus", "essetis", "essent"] } };
+          const idx = (+want.person - 1) + (pl ? 3 : 0);
+          const aux = (SUM[want.mood] && SUM[want.mood][want.tense] || [])[idx];
+          f = ppp && aux ? { s: ppp.s, e: ppp.e, t: " " + aux } : "";
+        } else f = form((y) => y.pos === "V" && Object.keys(want).every((kk) => want[kk] === undefined || y.a[kk] === want[kk]));
+      } else if (x && ["N", "ADJ", "PRON", "NUM", "VPAR"].includes(pos)) {
+        const want = { case: a.case, num: a.num, gender: a.gender };
+        if (g === "case") want.case = k;
+        if (g === "num") want.num = k;
+        if (g === "gender") want.gender = k;
+        const gOk = (y) => pos === "N" || g !== "gender" ? true : y.a.gender === want.gender || y.a.gender === "X" || (y.a.gender === "C" && want.gender !== "N");
+        const extra = (y) => (pos === "ADJ" ? (g === "comp" ? y.a.comp === k : y.a.comp === a.comp) : true) && (pos === "VPAR" ? y.a.tense === a.tense && y.a.voice === a.voice : true);
+        const ag = a.gender;
+        const gm = (yg) => pos === "N" || !ag || ag === "X" || yg === ag || yg === "X" || yg === "C" || (ag === "C" && (yg === "M" || yg === "F"));
+        if (pos === "N" && g === "gender") f = "";
+        else f = form((y) => y.pos === pos && y.a.case === want.case && y.a.num === want.num && (g === "gender" ? gOk(y) : gm(y.a.gender)) && extra(y));
+      }
+      const cur = k === key || (g === "gender" && key === "C" && (k === "M" || k === "F"));
+      return { key: k, label: T[k][0], help: T[k][1], form: f, current: cur };
+    });
+    let note = "";
+    if (pos === "N" && g === "gender") note = "A noun's gender is fixed: it does not change. Adjectives change their ending to match it.";
+    if (dep && g === "voice") note = "This is a deponent verb: it only has passive-looking forms, but they mean active.";
+    if (g === "mood" && pos === "V") note = "The subjunctive has no single English equivalent; its meaning depends on the sentence.";
+    return { title: GROUPS[g].title, label: t.label, help: t.help, items, note };
+  }
+
+  root.LatinEnglish = { options, describe, summary, compare, verbPhrase, firstGloss, AGE, FREQ, term, T, CAT, _v: { past, pp, ing, s3, plural } };
   if (typeof module !== "undefined") module.exports = root.LatinEnglish;
 })(typeof window !== "undefined" ? window : globalThis);
