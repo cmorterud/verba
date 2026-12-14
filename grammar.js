@@ -1,3 +1,4 @@
+// Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // Declension guidance, reference charts and the ending finder. Uses LatinEngine.
 (function (root) {
   "use strict";

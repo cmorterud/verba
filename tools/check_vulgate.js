@@ -1,3 +1,4 @@
+// Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 const fs = require("fs"), path = require("path");
 // Checks every word of the Clementine Vulgate against the Verba dictionary engine.
 // Text: https://github.com/BibleGet-I-O/Clementine-Vulgate (src/utf8), from the Clementine Vulgate Project (public domain).

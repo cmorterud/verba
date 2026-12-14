@@ -1,3 +1,4 @@
+// Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // Plain-English explanations and rough literal translations for parsed Latin forms.
 (function (root) {
   "use strict";

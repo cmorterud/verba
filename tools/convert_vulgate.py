@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 """Convert the Clementine Vulgate Project's .lat files into the JSON the Bible reader loads.
 
 Source text: https://github.com/BibleGet-I-O/Clementine-Vulgate (src/utf8), from the

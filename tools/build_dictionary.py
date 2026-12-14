@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 """Build data.json (the dictionary the site loads) from William Whitaker's WORDS data files.
 
 Source: https://github.com/mk270/whitakers-words (DICTLINE.GEN, INFLECTS.LAT, UNIQUES.LAT, ADDONS.LAT).

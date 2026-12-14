@@ -1,3 +1,4 @@
+// Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // Latin morphology engine built on William Whitaker's WORDS data.
 // Works in the browser (window.LatinEngine) and in Node (module.exports).
 (function (root) {
