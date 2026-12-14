@@ -161,7 +161,7 @@ td.hit{color:var(--red);font-weight:700}
 :root:not([data-theme=light]) .end{color:light-dark(var(--red),#f08a7e)}
 td.hit{background:var(--soft);box-shadow:inset 3px 0 0 var(--red)}
 table.ftab td{padding-left:9px}
-.cellw{background:none;border:0;padding:2px 0;color:inherit;font:inherit;cursor:pointer;min-height:28px;text-align:left}
+.cellw{background:none;border:0;padding:2px 0;color:inherit;font:inherit;cursor:pointer;min-height:28px;text-align:left;text-decoration:none;display:inline-block}
 .cellw:hover{text-decoration:underline}
 td.hit .cellw{font-weight:700}
 .hitsum{margin:8px 0 4px;font-size:16px}
@@ -261,9 +261,9 @@ table.guide td,table.guide th{white-space:normal}
 .pop .pn{font-size:14px;color:var(--mute);margin:4px 0 0}
 .pop .ps{color:var(--ink);margin:2px 0 4px}
 .pop .pa{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.pop .pa button{min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-weight:600}
+.pop .pa button,.pop .pa a{min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-weight:600;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
 .backbar{margin:0 0 12px}
-.backbar button{background:none;border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 14px;color:var(--ink)}
+.backbar a{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 14px;color:var(--ink);text-decoration:none}
 @media(max-width:600px){.pop{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:100%;border-radius:16px 16px 0 0;max-height:62vh;padding-bottom:calc(14px + env(safe-area-inset-bottom))}}
 </style>
 <main>
@@ -429,7 +429,7 @@ function placeFloat(el, anchor) {
 function tipHTML(c) {
   const o = L.options(c.r, c.key, en);
   if (!o) return "";
-  const rows = o.items.map((it) => `<tr${it.current ? ' class="cur"' : ""}><th>${esc(it.label)}${it.current ? ' <span class="this">this word</span>' : ""}</th><td>${it.form ? `<button type="button" class="cellw" data-w="${esc(it.form.s + it.form.e + (it.form.t || ""))}">${esc(it.form.s)}<span class="end">${esc(it.form.e)}</span>${esc(it.form.t || "")}</button>` : `<span class="g">—</span>`}</td><td class="g">${esc(it.help)}</td></tr>`).join("");
+  const rows = o.items.map((it) => `<tr${it.current ? ' class="cur"' : ""}><th>${esc(it.label)}${it.current ? ' <span class="this">this word</span>' : ""}</th><td>${it.form ? `<a class="cellw" href="${wordHref(it.form.s + it.form.e + (it.form.t || ""))}" data-w="${esc(it.form.s + it.form.e + (it.form.t || ""))}">${esc(it.form.s)}<span class="end">${esc(it.form.e)}</span>${esc(it.form.t || "")}</a>` : `<span class="g">—</span>`}</td><td class="g">${esc(it.help)}</td></tr>`).join("");
   return `<button type="button" class="px" data-tipclose aria-label="Close">×</button>
     <h3>${esc(o.label)}</h3><p class="tmean">${esc(o.help)}</p>
     ${rows ? `<p class="tsub">${esc(o.title)}. The choices, with this word's form:</p><div class="scroll"><table class="topts"><tbody>${rows}</tbody></table></div>` : ""}
@@ -488,7 +488,7 @@ function tableHTML(e, w) {
           : [s.title.trim(), rowName, colName].filter(Boolean).join(", ");
         const hit = (vs || []).some((v) => targets.has(norm(v.s + v.e + (v.t || ""))) || targets.has(norm(v.s + v.e)));
         if (hit) hits.push(label);
-        const inner = vs && vs.length ? vs.map((v) => `<button type="button" class="cellw" data-w="${esc(v.s + v.e + (v.t || ""))}">${esc(v.s)}${v.e ? `<span class="end">${esc(v.e)}</span>` : ""}${esc(v.t || "")}</button>`).join(" / ") : "—";
+        const inner = vs && vs.length ? vs.map((v) => `<a class="cellw" href="${wordHref(v.s + v.e + (v.t || ""))}" data-w="${esc(v.s + v.e + (v.t || ""))}">${esc(v.s)}${v.e ? `<span class="end">${esc(v.e)}</span>` : ""}${esc(v.t || "")}</a>`).join(" / ") : "—";
         return `<td${hit ? ' class="hit"' : ""} title="${esc(label)}">${inner}</td>`;
       }).join("")}</tr>`;
     }).join("")}</tbody></table></div>`;
@@ -563,15 +563,29 @@ function showView(v, sub) {
     if (t) t.scrollIntoView({ block: "start" });
     else window.scrollTo({ top: 0 });
   }
-  if (v === "bible") renderBible();
-  if (v === "read") renderRead(sub);
+  if (v === "bible") return renderBible();
+  if (v === "read") return renderRead(sub);
   if (v === "end") {
     if (sub !== undefined) $("eq").value = sub ? "-" + sub : $("eq").value;
     renderEnd();
   }
 }
-function setHash(name) {
-  try { history.replaceState(null, "", "#" + name); } catch (e) { try { location.hash = name; } catch (_) {} }
+// Address-bar handling. push = a new history entry (so Back returns here); otherwise the current entry is updated.
+// Before leaving a page, its scroll position is saved in its history entry, so Back can restore it.
+let lastRoute = location.hash;
+const slugWord = (q) => q.replace(/[æÆ]/g, "ae").replace(/[œŒ]/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const wordHref = (w) => "#" + slugWord(w);
+function saveScroll() {
+  try { history.replaceState(Object.assign({}, history.state, { y: window.scrollY }), "", location.href); } catch (e) {}
+}
+function setHash(name, push) {
+  const url = "#" + name;
+  lastRoute = url;
+  if (location.hash === url) return;
+  try {
+    if (push) { saveScroll(); history.pushState({}, "", url); }
+    else history.replaceState(history.state, "", url);
+  } catch (e) { try { location.hash = name; } catch (_) {} }
 }
 
 const CHIPS = ["ae", "a", "am", "arum", "as", "i", "is", "o", "um", "us", "orum", "os", "e", "em", "es", "ibus", "ium", "ia", "ui", "uum", "ei", "erum", "ebus"];
@@ -590,12 +604,12 @@ function renderEnd() {
   const labels = [...new Set(r.rows.flatMap((x) => x.hits.map((h) => h.label)))];
   const decls = [...new Set(r.rows.filter((x) => x.kind === "N").map((x) => x.decl.replace(/ \(.*\)/, "")))];
   out.innerHTML = `<p class="esum"><b>-${esc(r.end)}</b> can be: ${esc(labels.join(", "))}.${decls.length ? ` <span class="note">On nouns it appears in the ${esc(decls.join(", "))}.</span>` : ""}</p>` +
-    r.rows.map((x) => `<div class="erow"><div class="who"><button type="button" class="wbtn" data-w="${esc(x.word)}">${esc(x.word)}</button> <span class="g">${esc(x.gloss)}</span><small>${esc(x.decl)}${x.link ? ` · <a href="#${x.link}">chart</a>` : ""}</small></div><ul>${x.hits.map((h) => `<li>${esc(h.s)}<span class="end">${esc(h.e)}</span> = ${esc(h.label)}${h.genders.size && h.genders.size < 3 ? ` <span class="g">(${esc([...h.genders].map((g) => ({ M: "masculine", F: "feminine", N: "neuter" }[g])).join(", "))})</span>` : ""}${h.common ? "" : ` <span class="g">(rare or early)</span>`}</li>`).join("")}</ul></div>`).join("") +
+    r.rows.map((x) => `<div class="erow"><div class="who"><a class="wbtn" href="${wordHref(x.word)}" data-w="${esc(x.word)}">${esc(x.word)}</a> <span class="g">${esc(x.gloss)}</span><small>${esc(x.decl)}${x.link ? ` · <a href="#${x.link}">chart</a>` : ""}</small></div><ul>${x.hits.map((h) => `<li>${esc(h.s)}<span class="end">${esc(h.e)}</span> = ${esc(h.label)}${h.genders.size && h.genders.size < 3 ? ` <span class="g">(${esc([...h.genders].map((g) => ({ M: "masculine", F: "feminine", N: "neuter" }[g])).join(", "))})</span>` : ""}${h.common ? "" : ` <span class="g">(rare or early)</span>`}</li>`).join("")}</ul></div>`).join("") +
     `<p class="note">These are model words for each pattern. Any noun or adjective in the same declension uses the same endings.</p>`;
 }
 
 function chartHTML(sec, caseCol) {
-  return `<h4>${esc(sec.title)}</h4><div class="scroll"><table><thead><tr><th>Case</th>${sec.cols.map((c) => `<th class="colh"><button type="button" class="wbtn" data-w="${esc(c.word)}">${esc(c.word)}</button><small>${esc(c.gloss)} · ${esc({ M: "masc.", F: "fem.", N: "neut.", C: "masc./fem." }[c.gender] || "")}</small></th>`).join("")}</tr></thead><tbody>${sec.rows.map((row) => `<tr><th>${esc(row.name)} <small class="g">${esc(row.short)}</small></th>${row.cells.map((c) => `<td>${splitHTML(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<h4>${esc(sec.title)}</h4><div class="scroll"><table><thead><tr><th>Case</th>${sec.cols.map((c) => `<th class="colh"><a class="wbtn" href="${wordHref(c.word)}" data-w="${esc(c.word)}">${esc(c.word)}</a><small>${esc(c.gloss)} · ${esc({ M: "masc.", F: "fem.", N: "neut.", C: "masc./fem." }[c.gender] || "")}</small></th>`).join("")}</tr></thead><tbody>${sec.rows.map((row) => `<tr><th>${esc(row.name)} <small class="g">${esc(row.short)}</small></th>${row.cells.map((c) => `<td>${splitHTML(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
 function renderDecl() {
@@ -630,7 +644,7 @@ function renderDecl() {
   const adjs = G.adjEntries(en).map((x) => {
     const t = en.table(x.e).filter((s) => s.title !== "Comparison");
     const di = G.declInfo(en, x.e);
-    return `<h4 style="margin-top:22px"><button type="button" class="wbtn" data-w="${esc(x.word)}">${esc(en.dictionaryForm(x.e).text)}</button> <span class="g">${esc(x.gloss)} · ${esc(di.name)}</span></h4>` +
+    return `<h4 style="margin-top:22px"><a class="wbtn" href="${wordHref(x.word)}" data-w="${esc(x.word)}">${esc(en.dictionaryForm(x.e).text)}</a> <span class="g">${esc(x.gloss)} · ${esc(di.name)}</span></h4>` +
       t.map((s) => `<div class="scroll"><table><thead><tr><th>${esc(s.title)}</th>${s.cols.slice(1).map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.rows.map((row) => `<tr><th>${esc(G.CASE_NAME[row[0]] || row[0])}</th>${row.slice(1).map((c) => `<td>${splitHTML(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("");
   }).join("");
   // ---- how to read the labels ----
@@ -745,7 +759,7 @@ async function renderBible() {
     <div class="bars">${rows.map(([l, n, c]) => `<div class="brow"><span>${esc(l)}</span><div class="btrack"><i class="${c}" style="width:${(100 * n) / S.tokens}%"></i></div><em>${pct(n, S.tokens)}</em></div>`).join("")}</div>
     <h3 style="font-size:20px;margin:18px 0 8px">Words found through a rule</h3>
     <p class="note" style="max-width:70ch">These forms are not spelled the way the dictionary lists them, but follow a regular pattern. Open a row to review the matches; a few may be look-alikes rather than true matches.</p>
-    ${kinds.map(([k, t]) => `<details class="ex3"><summary>${esc((RULES[k] || [k])[0])}: ${nf(t.unique)} forms, ${nf(t.tokens)} occurrences <span class="g">&nbsp;(${esc((RULES[k] || ["", ""])[1])})</span></summary><ul>${t.top.map((x) => `<li><button type="button" class="wbtn" data-w="${esc(x[0])}">${esc(x[0])}</button> → ${esc(x[1])} <span class="g">×${x[2]}</span></li>`).join("")}</ul></details>`).join("")}
+    ${kinds.map(([k, t]) => `<details class="ex3"><summary>${esc((RULES[k] || [k])[0])}: ${nf(t.unique)} forms, ${nf(t.tokens)} occurrences <span class="g">&nbsp;(${esc((RULES[k] || ["", ""])[1])})</span></summary><ul>${t.top.map((x) => `<li><a class="wbtn" href="${wordHref(x[0])}" data-w="${esc(x[0])}">${esc(x[0])}</a> → ${esc(x[1])} <span class="g">×${x[2]}</span></li>`).join("")}</ul></details>`).join("")}
     <h3 style="font-size:20px;margin:22px 0 8px" id="bmissing">Words not found</h3>
     <div class="filters" role="group" aria-label="Which words">
       <button type="button" data-bcat="word" aria-pressed="${bCat === "word"}">Ordinary words (${nf(S.word.unique + S.spelling.unique)})</button>
@@ -763,7 +777,7 @@ function renderBList() {
   if (q) m = m.filter((x) => x.w.toLowerCase().includes(q));
   const shown = m.slice(0, bShow);
   $("blist").innerHTML = m.length
-    ? `<div class="scroll"><table class="mtab stack"><thead><tr><th>Word</th><th>Times</th><th>Where (first 3)</th><th>Closest dictionary word</th></tr></thead><tbody>${shown.map((x) => `<tr><td><button type="button" class="wbtn" data-w="${esc(x.w)}">${esc(x.w)}</button></td><td>${nf(x.c)}</td><td>${esc(x.refs.map(ref).join("; "))}</td><td>${x.v ? `${esc(x.v.form)} <span class="g">${esc(L.firstGloss(x.v.mean))}</span>` : x.near ? `<span class="g">maybe ${esc(x.near.form)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` + (m.length > shown.length ? `<button type="button" class="more" data-bmore style="margin-top:10px">Show more (${nf(m.length - shown.length)} left)</button>` : "")
+    ? `<div class="scroll"><table class="mtab stack"><thead><tr><th>Word</th><th>Times</th><th>Where (first 3)</th><th>Closest dictionary word</th></tr></thead><tbody>${shown.map((x) => `<tr><td><a class="wbtn" href="${wordHref(x.w)}" data-w="${esc(x.w)}">${esc(x.w)}</a></td><td>${nf(x.c)}</td><td>${esc(x.refs.map(ref).join("; "))}</td><td>${x.v ? `${esc(x.v.form)} <span class="g">${esc(L.firstGloss(x.v.mean))}</span>` : x.near ? `<span class="g">maybe ${esc(x.near.form)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` + (m.length > shown.length ? `<button type="button" class="more" data-bmore style="margin-top:10px">Show more (${nf(m.length - shown.length)} left)</button>` : "")
     : `<p class="note">Nothing matches.</p>`;
 }
 
@@ -846,7 +860,7 @@ function goChapter(delta) {
   if (c < 1) { if (i === 0) return; rBook = books[i - 1].id; c = books[i - 1].chapters; }
   else if (c > books[i].chapters) { if (i === books.length - 1) return; rBook = books[i + 1].id; c = 1; }
   rCh = c;
-  setHash("bible-" + rBook + "-" + rCh);
+  setHash("bible-" + rBook + "-" + rCh, true);
   renderRead();
   window.scrollTo({ top: 0 });
 }
@@ -876,7 +890,7 @@ function popHTML(word) {
     }).join("");
     if (groups.length > show.length) h += `<p class="pn">${groups.length - show.length} other possible ${groups.length - show.length === 1 ? "word" : "words"}</p>`;
   }
-  h += `<div class="pa"><button type="button" data-full="${esc(word)}">Full entry and tables</button></div>`;
+  h += `<div class="pa"><a class="btnlink" href="${wordHref(word)}" data-full="${esc(word)}">Full entry and tables</a></div>`;
   return h;
 }
 function openPop(span) {
@@ -906,7 +920,7 @@ function setMode(m) {
   $("q").placeholder = m === "la" ? "Type a Latin word, e.g. estis" : "Type an English word, e.g. love";
 }
 
-function run(q, push) {
+function run(q, push, noHash) {
   q = (q || "").trim();
   if (!en) { pending = q; return; }
   chipReg = [];
@@ -922,25 +936,23 @@ function run(q, push) {
   }
   if (readReturn && books) {
     const b = books.find((x) => x.id === readReturn.b);
-    out.insertAdjacentHTML("afterbegin", `<div class="backbar"><button type="button" data-back>‹ Back to ${esc(b ? (b.id === "ps" ? "Psalm " : b.en + " ") : "")}${readReturn.c}${readReturn.v ? ":" + readReturn.v : ""}</button></div>`);
+    out.insertAdjacentHTML("afterbegin", `<div class="backbar"><a class="backlink" data-back href="#bible-${esc(readReturn.b)}-${readReturn.c}${readReturn.v ? "-" + readReturn.v : ""}">‹ Back to ${esc(b ? (b.id === "ps" ? "Psalm " : b.en + " ") : "")}${readReturn.c}${readReturn.v ? ":" + readReturn.v : ""}</a></div>`);
   }
-  if (push) {
-    const name = (mode === "en" ? "en-" : "") + q.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    try { history.replaceState(null, "", "#" + name); } catch (e) { try { location.hash = name; } catch (_) {} }
-  }
+  if (!noHash) setHash((mode === "en" ? "en-" : "") + slugWord(q), push);
 }
 
 function lookup(w) {
+  saveScroll();
   showView("dict");
   setMode("la");
   $("q").value = w;
   run(w, true);
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0 });
 }
 
 $("ef").addEventListener("submit", (ev) => { ev.preventDefault(); renderEnd(); });
-$("rBook").addEventListener("change", () => { rBook = $("rBook").value; rCh = 1; setHash("bible-" + rBook + "-1"); renderRead(); });
-$("rCh").addEventListener("change", () => { rCh = +$("rCh").value; setHash("bible-" + rBook + "-" + rCh); renderRead(); window.scrollTo({ top: 0 }); });
+$("rBook").addEventListener("change", () => { rBook = $("rBook").value; rCh = 1; setHash("bible-" + rBook + "-1", true); renderRead(); window.scrollTo({ top: 0 }); });
+$("rCh").addEventListener("change", () => { rCh = +$("rCh").value; setHash("bible-" + rBook + "-" + rCh, true); renderRead(); window.scrollTo({ top: 0 }); });
 ["rPrev", "rPrev2"].forEach((id) => $(id).addEventListener("click", () => goChapter(-1)));
 ["rNext", "rNext2"].forEach((id) => $(id).addEventListener("click", () => goChapter(1)));
 document.addEventListener("keydown", (ev) => {
@@ -953,20 +965,26 @@ document.addEventListener("keydown", (ev) => {
 $("eq").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(renderEnd, 200); });
 $("erare").addEventListener("change", renderEnd);
 document.addEventListener("input", (ev) => { if (ev.target.id === "bq") { bShow = 100; renderBList(); } });
-$("f").addEventListener("submit", (ev) => { ev.preventDefault(); clearTimeout(timer); run($("q").value, true); });
-$("q").addEventListener("input", () => { readReturn = null; clearTimeout(timer); timer = setTimeout(() => run($("q").value, true), 260); });
-$("mLa").addEventListener("click", () => { setMode("la"); run($("q").value, true); });
-$("mEn").addEventListener("click", () => { setMode("en"); run($("q").value, true); });
+// Typing updates the current history entry; the first keystroke after arriving starts a new one,
+// so Back from a typed lookup returns to wherever you were before.
+let typingEntry = false;
+$("f").addEventListener("submit", (ev) => { ev.preventDefault(); clearTimeout(timer); run($("q").value, !typingEntry); typingEntry = false; });
+$("q").addEventListener("input", () => { readReturn = null; clearTimeout(timer); timer = setTimeout(() => { run($("q").value, !typingEntry); typingEntry = true; }, 260); });
+$("mLa").addEventListener("click", () => { setMode("la"); run($("q").value, true); typingEntry = false; });
+$("mEn").addEventListener("click", () => { setMode("en"); run($("q").value, true); typingEntry = false; });
 document.addEventListener("click", (ev) => {
   const tv = ev.target.closest("[data-view]");
   if (tv) {
     const v = tv.dataset.view;
+    typingEntry = false;
+    saveScroll();
+    if (v === "decl") setHash("declensions", true);
+    else if (v === "bible") setHash("bible-check", true);
+    else if (v === "read") setHash("bible-" + rBook + "-" + rCh, true);
+    else if (v === "end") setHash($("eq").value ? "endings-" + slugWord($("eq").value) : "endings", true);
     showView(v);
-    if (v === "decl") setHash("declensions");
-    else if (v === "bible") setHash("bible-check");
-    else if (v === "read") setHash("bible-" + rBook + "-" + rCh);
-    else if (v === "end") { if (!$("eq").value) setHash("endings"); }
-    else run($("q").value, true);
+    if (v === "dict") run($("q").value, true);
+    window.scrollTo({ top: 0 });
     return;
   }
   const chipB = ev.target.closest(".chip[data-chip]");
@@ -976,14 +994,27 @@ document.addEventListener("click", (ev) => {
   const wd = ev.target.closest("#rText .w");
   if (wd) { ev.stopPropagation(); if (selW === wd) return closePop(); return openPop(wd); }
   if (ev.target.closest("[data-popclose]")) return closePop();
+  const modified = ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button > 0;
   const full = ev.target.closest("[data-full]");
   if (full) {
+    if (modified) return; // opens in a new tab or window
+    ev.preventDefault();
     const v = selW && selW.closest(".v");
-    readReturn = { b: rBook, c: rCh, v: v ? v.id.slice(1) : "" };
+    readReturn = { b: rBook, c: rCh, v: v ? v.id.slice(1) : "", y: window.scrollY };
     closePop();
     return lookup(full.dataset.full);
   }
-  if (ev.target.closest("[data-back]")) { const r = readReturn; readReturn = null; rBook = r.b; rCh = r.c; setHash("bible-" + r.b + "-" + r.c + (r.v ? "-" + r.v : "")); return showView("read", r.v ? +r.v : undefined); }
+  const back = ev.target.closest("[data-back]");
+  if (back) {
+    if (modified) return;
+    ev.preventDefault();
+    const r = readReturn;
+    readReturn = null;
+    if (!r) return;
+    rBook = r.b; rCh = r.c;
+    setHash("bible-" + r.b + "-" + r.c, true);
+    return Promise.resolve(showView("read")).then(() => window.scrollTo({ top: r.y || 0 }));
+  }
   if (!$("pop").hidden && !ev.target.closest("#pop")) closePop();
   const bc = ev.target.closest("[data-bcat]");
   if (bc) { bCat = bc.dataset.bcat; bShow = 100; document.querySelectorAll("[data-bcat]").forEach((b) => b.setAttribute("aria-pressed", b === bc)); return renderBList(); }
@@ -991,7 +1022,10 @@ document.addEventListener("click", (ev) => {
   const ec = ev.target.closest("[data-end]");
   if (ec) { $("eq").value = "-" + ec.dataset.end; return renderEnd(); }
   const b = ev.target.closest("[data-w]");
-  if (b && b.tagName === "BUTTON") return lookup(b.dataset.w);
+  if (b && b.tagName === "A") { if (modified) return; ev.preventDefault(); typingEntry = false; return lookup(b.dataset.w); }
+  if (b && b.tagName === "BUTTON") { typingEntry = false; return lookup(b.dataset.w); }
+  const hl = ev.target.closest('a[href^="#"]');
+  if (hl && !modified) saveScroll();
   const e2 = ev.target.closest("[data-en]");
   if (e2) { setMode("en"); $("q").value = e2.dataset.en; return run(e2.dataset.en, true); }
   const m = ev.target.closest("[data-more]");
@@ -1005,26 +1039,35 @@ document.addEventListener("toggle", (ev) => {
   }
 }, true);
 
-function fromHash() {
+function fromHash(force) {
+  if (force !== true && location.hash === lastRoute) return true;
+  lastRoute = location.hash;
+  typingEntry = false;
+  const y = history.state && typeof history.state.y === "number" ? history.state.y : null;
+  const restore = (p) => Promise.resolve(p).then(() => { if (y !== null) window.scrollTo({ top: y }); });
   const h = decodeURIComponent(location.hash.slice(1));
-  if (!h) return false;
-  if (h === "declensions" || h.startsWith("declensions-")) { showView("decl", h.slice(12)); return true; }
-  if (h === "endings" || h.startsWith("endings-")) { showView("end", h.slice(8)); return true; }
-  if (h === "bible-check") { showView("bible"); return true; }
+  if (!h) { showView("dict"); return false; }
+  if (h === "declensions" || h.startsWith("declensions-")) { restore(showView("decl", y === null ? h.slice(12) : "")); return true; }
+  if (h === "endings" || h.startsWith("endings-")) { restore(showView("end", h.slice(8))); return true; }
+  if (h === "bible-check") { restore(showView("bible")); return true; }
   if (h === "bible" || h.startsWith("bible-")) {
+    readReturn = null;
     const [, b, c, v] = h.split("-");
     if (b) rBook = b;
     if (c) rCh = +c || 1;
-    showView("read", v ? +v : undefined);
+    restore(showView("read", v && y === null ? +v : undefined));
     return true;
   }
   showView("dict");
   if (h.startsWith("en-")) { setMode("en"); $("q").value = h.slice(3).replace(/-/g, " "); }
   else { setMode("la"); $("q").value = h.replace(/-/g, " "); }
-  run($("q").value, false);
+  run($("q").value, false, true);
+  restore();
   return true;
 }
-window.addEventListener("hashchange", fromHash);
+window.addEventListener("popstate", () => fromHash());
+window.addEventListener("hashchange", () => fromHash());
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 async function load() {
   try {
@@ -1044,7 +1087,7 @@ async function load() {
     const text = new TextDecoder().decode(await new Blob(chunks).arrayBuffer());
     en = new LatinEngine(JSON.parse(text));
     $("status").textContent = "Type a word above to begin.";
-    if (!fromHash()) {
+    if (!fromHash(true)) {
       if (pending) run(pending, true);
       else { $("q").value = "estis"; run("estis", false); }
     }
