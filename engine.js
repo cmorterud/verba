@@ -509,6 +509,10 @@
     let s = (FREQ_RANK[f.freq] || 1) * 10;
     if (r.x) s += (FREQ_RANK[r.x.freq] || 1) * 3 + (r.x.age === "X" ? 2 : 0);
     if (r.direct) s += 18;
+    // A noun's own dictionary form (nominative singular) is almost always what the reader means:
+    // patientia = "patience", not the neuter plural of the participle patiens.
+    if (r.x && r.x.pos === "N" && r.x.a.case === "NOM" && r.x.a.num === "S" && !r.enclitic) s += 15;
+    if (r.x && r.x.pos === "VPAR") s -= 3;
     if (r.u) s += 20;
     if ("FGH".includes(f.age)) s -= 15; // medieval / scholarly / modern
     if ("AB".includes(f.age)) s -= 5;
