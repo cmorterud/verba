@@ -2,7 +2,11 @@
  "id": "confessions",
  "edition": {
   "work": "Augustine, Confessiones",
-  "note": "Filled in from the scan chosen by discover_ia.py, then checked against its title page."
+  "title": "S. Aurelii Augustini Confessiones, ad fidem codicum Lipsiensium et editionum antiquiorum",
+  "place": "Leipzig (Tauchnitz)",
+  "year": 1886,
+  "note": "Title from the scan's title page (leaf 5, as read by the Archive's OCR) and the Archive's record; the preface names Carl Christian Tauchnitz as publisher. A reprint of the Leipzig edition first published in 1837.",
+  "public_domain": "Published 1886: public domain in the United States (published before 1931). The edition dates from 1837, so any editor's life plus 70 years has long passed."
  },
  "scan": {
   "repository": "Internet Archive",

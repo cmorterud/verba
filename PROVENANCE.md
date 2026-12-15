@@ -24,7 +24,7 @@ The whole chain runs in the "OCR from scans" GitHub Actions workflow
 
 | Text | Edition | Scans | OCR | Reviewed |
 | --- | --- | --- | --- | --- |
-| *Confessions*, Book 1 | any accurate public domain printing; the pipeline picks a scan and the manifest records which | Internet Archive | prototype | not yet |
+| *Confessions*, Book 1 | Leipzig: Tauchnitz, 1886 | Internet Archive `saureliiaugustin0000carh`, leaves 27-46 | done (89% word-for-word match with the current text) | not yet |
 | *Confessions*, Books 2-13 | same | | | |
 | Vulgate | to be chosen (Hetzenauer 1914 or Vercellone 1861) | | | |
 
