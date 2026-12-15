@@ -59,6 +59,11 @@ python3 tools/convert_vulgate.py Clementine-Vulgate/src/utf8 bible
 # Confessions text: from the Latin Wikisource EPUB export of Confessiones (ed. Migne)
 python3 tools/convert_confessions.py path/to/Confessiones_\(ed._Migne\).epub confessions
 
+# Texts from scans (OCR), for provenance: see PROVENANCE.md
+python3 tools/ocr/fetch_scans.py sources/pl32-confessions/manifest.json scans/pl32-confessions
+python3 tools/ocr/ocr_pages.py sources/pl32-confessions/manifest.json scans/pl32-confessions ocr/pl32-confessions
+python3 tools/ocr/compare_text.py sources/pl32-confessions/manifest.json ocr/pl32-confessions
+
 # Bible check: rerun after changing the dictionary or the engine (takes a few minutes)
 node tools/check_vulgate.js Clementine-Vulgate/src/utf8
 ```

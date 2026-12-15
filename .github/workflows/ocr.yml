@@ -1,0 +1,84 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+#
+# OCR Latin texts from public domain scans, so every word on the site can be traced
+# to a page image. Scans are downloaded onto the runner (and optionally mirrored to
+# Cloudflare R2); they are never committed. The run commits back only the manifest's
+# page hashes, the OCR results and the comparison report.
+name: OCR from scans
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Folder under sources/ to process"
+        default: pl32-confessions
+  push:
+    branches-ignore: [main]
+    paths:
+      - "sources/**/manifest.json"
+      - "tools/ocr/**"
+      - ".github/workflows/ocr.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ocr-${{ github.ref }}
+
+jobs:
+  ocr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      SOURCE: ${{ inputs.source || 'pl32-confessions' }}
+      R2_BUCKET: ${{ vars.R2_BUCKET }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Tesseract with its Latin model
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat
+          pip install -q -r tools/ocr/requirements.txt
+
+      - name: Restore downloaded scans
+        uses: actions/cache@v4
+        with:
+          path: scans/${{ env.SOURCE }}
+          key: scans-${{ env.SOURCE }}-${{ hashFiles(format('sources/{0}/manifest.json', env.SOURCE)) }}
+          restore-keys: scans-${{ env.SOURCE }}-
+
+      - name: Find the pages (first run only)
+        run: python3 tools/ocr/discover_ia.py sources/$SOURCE/manifest.json sources/$SOURCE/discovery.json
+
+      - name: Download scans and check their hashes
+        run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE --pin
+
+      - name: OCR
+        run: python3 tools/ocr/ocr_pages.py sources/$SOURCE/manifest.json scans/$SOURCE ocr/$SOURCE
+
+      - name: Compare with the current text
+        run: python3 tools/ocr/compare_text.py sources/$SOURCE/manifest.json ocr/$SOURCE
+
+      - name: Mirror scans to Cloudflare R2
+        if: env.R2_BUCKET != ''
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: >
+          aws s3 sync "scans/$SOURCE" "s3://$R2_BUCKET/$SOURCE"
+          --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" --size-only
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources ocr 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "OCR $SOURCE from scans" -m "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          git push

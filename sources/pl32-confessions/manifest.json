@@ -1,0 +1,25 @@
+{
+ "id": "pl32-confessions",
+ "edition": {
+  "work": "Augustine, Confessiones",
+  "printed_in": "J.-P. Migne, Patrologiae cursus completus, Series Latina, Tomus XXXII (Sancti Aurelii Augustini Opera Omnia, Tomus I)",
+  "place": "Paris",
+  "first_published": 1841,
+  "editor": "Jacques-Paul Migne (1800-1875), reprinting the Benedictine (Maurist) edition of 1679",
+  "public_domain": "Published 1841, editor died 1875: public domain in the United States (published before 1931) and in countries that protect works for the author's life plus 70 years."
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "identifier": "patrologiaecurs32unkngoog"
+ },
+ "mirror_base": null,
+ "find": {
+  "title_page": ["patrologiae", "cursus", "completus"],
+  "start": ["praemissa dei invocatione recolit", "magnus es domine et laudabilis valde"],
+  "end": ["recordari volo transactas foeditates"]
+ },
+ "pages": [],
+ "compare": [
+  {"text": "confessions/1.json", "out": "compare-book1"}
+ ]
+}
