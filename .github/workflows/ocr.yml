@@ -29,11 +29,16 @@ jobs:
   ocr:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
     env:
+      LOG: /tmp/ocr-run.log
+      PYTHONUNBUFFERED: "1"
       SOURCE: ${{ inputs.source || 'pl32-confessions' }}
       R2_BUCKET: ${{ vars.R2_BUCKET }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install Tesseract with its Latin model
         run: |
@@ -49,16 +54,19 @@ jobs:
           restore-keys: scans-${{ env.SOURCE }}-
 
       - name: Find the pages (first run only)
-        run: python3 tools/ocr/discover_ia.py sources/$SOURCE/manifest.json sources/$SOURCE/discovery.json
+        run: python3 tools/ocr/discover_ia.py sources/$SOURCE/manifest.json sources/$SOURCE/discovery.json 2>&1 | tee -a "$LOG"
 
       - name: Download scans and check their hashes
-        run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE --pin
+        run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE --pin 2>&1 | tee -a "$LOG"
 
       - name: OCR
-        run: python3 tools/ocr/ocr_pages.py sources/$SOURCE/manifest.json scans/$SOURCE ocr/$SOURCE
+        run: python3 tools/ocr/ocr_pages.py sources/$SOURCE/manifest.json scans/$SOURCE ocr/$SOURCE 2>&1 | tee -a "$LOG"
+
+      - name: Check every OCR word with the Verba engine
+        run: node tools/ocr/check_words.js sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
       - name: Compare with the current text
-        run: python3 tools/ocr/compare_text.py sources/$SOURCE/manifest.json ocr/$SOURCE
+        run: python3 tools/ocr/compare_text.py sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
       - name: Mirror scans to Cloudflare R2
         if: env.R2_BUCKET != ''
@@ -72,6 +80,13 @@ jobs:
         run: >
           aws s3 sync "scans/$SOURCE" "s3://$R2_BUCKET/$SOURCE"
           --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" --size-only
+
+      - name: Report the failure
+        if: failure()
+        run: |
+          # Shown as an annotation on the run, so the cause is visible without opening the log
+          msg=$(tail -n 25 "$LOG" 2>/dev/null | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=OCR run failed::${msg:-no output captured}"
 
       - name: Commit results
         if: always()

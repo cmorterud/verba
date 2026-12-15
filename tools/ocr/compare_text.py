@@ -75,9 +75,19 @@ def book_tokens(book):
     return out
 
 
+def unparsed_words(ocr_dir):
+    """Normalized words that check_words.js (the Verba engine) could not parse."""
+    path = os.path.join(ocr_dir, "word-check.json")
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding="utf-8") as f:
+        return {norm_token(w["word"]) for w in json.load(f)["flagged"] if w["kind"] != "abbreviation"}
+
+
 def compare(manifest, ocr_dir, book_path):
     with open(book_path, encoding="utf-8") as f:
         book = json.load(f)
+    unparsed = unparsed_words(ocr_dir)
     ref = book_tokens(book)
     ocr = ocr_tokens(manifest, ocr_dir)
     sm = difflib.SequenceMatcher(None, [t[0] for t in ref], [t[0] for t in ocr], autojunk=False)
@@ -116,6 +126,8 @@ def compare(manifest, ocr_dir, book_path):
                 None, "".join(t[0] for t in ref[i1:i2]), "".join(t[0] for t in ocr[j1:j2])).ratio(), 2),
             "leaf": anchor[2] if anchor else None,
             "bbox": anchor[3] if anchor else None,
+            # the scan's reading isn't a Latin form: almost certainly an OCR error
+            "scan_word_unparsed": any(t[0] in unparsed for t in ocr[j1:j2]),
             "ocr_confidence": min((t[4] for t in ocr[j1:j2] if t[4] is not None), default=None),
         })
         if len(diffs) > 5000:
@@ -151,11 +163,13 @@ def markdown(result, source_id):
         rate = s["matched"] / s["words"] if s["words"] else 0
         lines.append(f"| {loc} | {s['words']} | {rate:.0%} | {', '.join(map(str, s['pages']))} |")
     lines += ["", "### Differences (scan is the authority)", "",
-              "| Where | Current text | Scan OCR | Similarity | Leaf |", "| --- | --- | --- | ---: | ---: |"]
+              "| Where | Current text | Scan OCR | Similarity | Engine parses scan word? | Leaf |",
+              "| --- | --- | --- | ---: | --- | ---: |"]
     for d in result["differences"][:400]:
         cur = d["current_text"][:80].replace("|", "\\|")
         scan = d["scan_ocr"][:80].replace("|", "\\|")
-        lines.append(f"| {d['where']} | {cur} | {scan} | {d['similarity']} | {d['leaf']} |")
+        parses = "no, likely OCR error" if d["scan_word_unparsed"] else "yes"
+        lines.append(f"| {d['where']} | {cur} | {scan} | {d['similarity']} | {parses} | {d['leaf']} |")
     if len(result["differences"]) > 400:
         lines.append(f"\n...and {len(result['differences']) - 400} more in the JSON report.")
     return "\n".join(lines) + "\n"
