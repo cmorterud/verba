@@ -9,17 +9,32 @@
   "public_domain": "Published 1841, editor died 1875: public domain in the United States (published before 1931) and in countries that protect works for the author's life plus 70 years."
  },
  "scan": {
-  "repository": "Internet Archive",
-  "identifier": "patrologiaecurs32unkngoog"
+  "try": [
+   "patrologiaecursu32mign",
+   "patrologiaecur32mign",
+   "patrologiaecurs32unkngoog"
+  ]
  },
  "mirror_base": null,
  "find": {
-  "title_page": ["patrologiae", "cursus", "completus"],
-  "start": ["praemissa dei invocatione recolit", "magnus es domine et laudabilis valde"],
-  "end": ["recordari volo transactas foeditates"]
+  "title_page": [
+   "patrologiae",
+   "cursus",
+   "completus"
+  ],
+  "start": [
+   "praemissa dei invocatione recolit",
+   "magnus es domine et laudabilis valde"
+  ],
+  "end": [
+   "recordari volo transactas foeditates"
+  ]
  },
  "pages": [],
  "compare": [
-  {"text": "confessions/1.json", "out": "compare-book1"}
+  {
+   "text": "confessions/1.json",
+   "out": "compare-book1"
+  }
  ]
 }
