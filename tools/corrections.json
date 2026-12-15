@@ -32,6 +32,89 @@
         "mean": "testing, trial, proof; test, criterion; approval; inspection/passing; evidence;"
       },
       "why": "In Biblical and Church Latin the usual sense is testing/trial (James 1:3 probatio fidei, Romans 5:4); Whitaker lists 'approval' first, which became the one-line translation"
+    },
+    {
+      "match": {
+        "stem": "opus",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "work, deed, labor; work of art, creation; fortifications (pl.), works; need [opus est => there is need (of), it is useful, beneficial];"
+      },
+      "why": "Whitaker lists 'need' first (from the opus est idiom), so opus alone read 'the need'; James 1:4 opus perfectum habet = has its perfect work"
+    },
+    {
+      "match": {
+        "stem": "perfect",
+        "pos": "ADJ"
+      },
+      "set": {
+        "freq": "A",
+        "mean": "perfect, complete, finished; excellent;"
+      },
+      "why": "Whitaker rates the adjective D, so perfectum/perfecti read as forms of perficio ('to complete'); very common in the Vulgate (James 1:4 opus perfectum, ut sitis perfecti)"
+    },
+    {
+      "match": {
+        "stem": "oper",
+        "pos": "V",
+        "mean_starts": "labor"
+      },
+      "set": {
+        "mean": "work, produce, bring about, effect; labor, toil; perform (religious service), attend, serve; devote oneself;"
+      },
+      "why": "In Biblical Latin operor usually means to work or bring about (James 1:3 patientiam operatur); Whitaker leads with 'labor, toil'"
+    },
+    {
+      "match": {
+        "stem": "patienti",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "patience, endurance, steadfastness; forbearance, tolerance; hardiness, persistence; sufferance; hardship; submission, submissiveness; apathy;"
+      },
+      "why": "Whitaker leads with 'endurance/hardiness' and ranks 'apathy' above 'tolerance'; the Biblical sense is patience/steadfastness (James 1:3-4)"
+    },
+    {
+      "match": {
+        "stem": "incid",
+        "pos": "V",
+        "mean_starts": "happen"
+      },
+      "set": {
+        "mean": "fall into, fall in with, meet with; fall upon, assail; happen, occur;"
+      },
+      "why": "Leading with 'happen' made incideritis read 'you will have happened'; James 1:2 in tentationes incideritis = you fall into trials"
+    },
+    {
+      "match": {
+        "stem": "existim",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "consider, deem, judge; think/suppose; form/hold opinion/view; value/esteem; estimate;"
+      },
+      "why": "The usual Vulgate sense is consider/deem (James 1:2 omne gaudium existimate); Whitaker leads with 'value/esteem'"
+    },
+    {
+      "match": {
+        "stem": "integer",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "whole, entire, complete; untouched, unimpaired; sound, uninjured; upright, blameless; fresh (troops), vigorous;"
+      },
+      "why": "Whitaker leads with 'untouched'; James 1:4 perfecti et integri = perfect and whole/complete"
+    },
+    {
+      "match": {
+        "stem": "omn",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "all, every; the whole of; each, every one (of a number); all (pl.);"
+      },
+      "why": "Whitaker leads with 'each', so omne read 'each'; James 1:2 omne gaudium = all joy"
     }
   ]
 }

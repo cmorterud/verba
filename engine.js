@@ -514,6 +514,9 @@
     // patientia = "patience", not the neuter plural of the participle patiens.
     if (r.x && r.x.pos === "N" && r.x.a.case === "NOM" && r.x.a.num === "S" && !r.enclitic) s += 15;
     if (r.x && r.x.pos === "VPAR") s -= 3;
+    // Finite forms of esse are among the commonest words in Latin and must beat the bonus above
+    // when they collide with a noun: sitis = "you may be", not "thirst".
+    if (r.e && r.e.pos === "V" && r.e.a.kind === "TO_BE" && r.x && r.x.pos === "V") s += 10;
     if (r.u) s += 20;
     if ("FGH".includes(f.age)) s -= 15; // medieval / scholarly / modern
     if ("AB".includes(f.age)) s -= 5;
