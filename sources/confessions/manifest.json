@@ -8,9 +8,9 @@
   "search": "(title:(confessionum) OR title:(confessiones)) AND mediatype:texts AND date:[1600-01-01 TO 1925-12-31]",
   "max_tries": 15,
   "try": [
+   "a545544600auguuoft",
    "saureliiaugustin0000carh",
-   "saureliiaugustin00augu",
-   "a545544600auguuoft"
+   "saureliiaugustin00augu"
   ]
  },
  "mirror_base": null,
@@ -19,11 +19,13 @@
    "confession"
   ],
   "start": [
-   "praemissa dei invocatione recolit",
-   "magnus es domine et laudabilis valde"
+   "magnus es domine et laudabilis",
+   "magnus es domine"
   ],
   "end": [
-   "recordari volo transactas"
+   "recordari uolo transactas",
+   "transactas foeditates",
+   "liber secundus"
   ]
  },
  "pages": [],
