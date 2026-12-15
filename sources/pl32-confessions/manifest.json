@@ -10,8 +10,6 @@
  },
  "scan": {
   "try": [
-   "patrologiaecursu32mign",
-   "patrologiaecur32mign",
    "patrologiaecurs32unkngoog"
   ]
  },

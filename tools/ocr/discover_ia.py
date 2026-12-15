@@ -99,8 +99,10 @@ def try_item(ident, find, report):
     info["files"] = sorted(files)
 
     archive = next((n for n in files if re.search(r"_jp2\.(zip|tar)$", n)), None)
-    if not archive:
-        info["result"] = "no original page images (_jp2.zip or _jp2.tar)"
+    # Without original page images, fall back to the page images inside the scan's PDF.
+    pdf = None if archive else next((n for n in files if n == f"{ident}.pdf"), None)
+    if not archive and not pdf:
+        info["result"] = "no page images (_jp2.zip, _jp2.tar or PDF)"
         return None
     djvu = next((n for n in files if n.endswith("_djvu.xml")), None)
     searchtext = next((n for n in files if n.endswith("_hocr_searchtext.txt.gz")), None)
@@ -112,13 +114,19 @@ def try_item(ident, find, report):
     else:
         info["result"] = "no page text to search (_djvu.xml or _hocr_searchtext)"
         return None
-    members = archive_members(ident, archive)
     info["page_count"] = len(pages)
-    info["image_count"] = len(members)
     info["page_starts"] = [text[:80] for _, text in pages]
-    if len(members) != len(pages):
-        info["result"] = "page text and page images don't line up"
-        return None
+    if archive:
+        members = archive_members(ident, archive)
+        info["image_count"] = len(members)
+        if len(members) != len(pages):
+            info["result"] = "page text and page images don't line up"
+            return None
+    else:
+        info["image_count"] = int(md.get("imagecount") or 0) or None
+        if info["image_count"] and info["image_count"] != len(pages):
+            info["result"] = "page text and PDF pages don't line up"
+            return None
 
     start_phrases = [norm_text(p) for p in find["start"]]
     end_phrases = [norm_text(p) for p in find["end"]]
@@ -135,14 +143,12 @@ def try_item(ident, find, report):
     info["result"] = "ok"
 
     def entry(i, role):
-        member = members[i]
-        return {
-            "leaf": i,
-            "role": role,
-            "file": member.rsplit("/", 1)[-1],
-            "url": download_url(ident, archive, member),
-            "sha256": None,
-        }
+        if archive:
+            member = members[i]
+            return {"leaf": i, "role": role, "file": member.rsplit("/", 1)[-1],
+                    "url": download_url(ident, archive, member), "sha256": None}
+        # PDF page i + 1; fetch_scans.py extracts its image and names the file
+        return {"leaf": i, "role": role, "pdf_page": i + 1, "file": None, "sha256": None}
 
     out = ([entry(title, "title")] if title is not None else []) + [entry(i, "text") for i in range(start, end + 1)]
     scan = {
@@ -153,8 +159,13 @@ def try_item(ident, find, report):
         "volume": md.get("volume"),
         "date": md.get("date"),
         "digitized_by": md.get("contributor") or md.get("sponsor"),
-        "page_images": {k: files[archive].get(k) for k in ("md5", "sha1", "size")} | {"file": archive},
     }
+    source = archive or pdf
+    published = {k: files[source].get(k) for k in ("md5", "sha1", "size")}
+    if archive:
+        scan["page_images"] = {"file": archive} | published
+    else:
+        scan["pdf"] = {"file": pdf, "url": download_url(ident, pdf)} | published
     return scan, out
 
 
@@ -168,11 +179,12 @@ def main(manifest_path, report_path):
     tried = []
     idents = list(scan.get("try", []))
     try:
-        idents += [i for i in search_candidates() if i not in idents]
+        found_by_search = [i for i in search_candidates() if i not in idents]
     except Exception as e:  # the search only adds candidates
+        found_by_search = []
         report["search_error"] = str(e)
-    # Prefer a library's own scan to a Google-digitized copy.
-    idents.sort(key=lambda i: i.endswith("goog"))
+    # After the items named in the manifest, prefer a library's own scan to Google's.
+    idents += sorted(found_by_search, key=lambda i: i.endswith("goog"))
     for ident in idents:
         tried.append(ident)
         try:
