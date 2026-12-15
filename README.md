@@ -61,8 +61,10 @@ python3 tools/convert_confessions.py path/to/Confessiones_\(ed._Migne\).epub con
 
 # Texts from scans (OCR), for provenance: see PROVENANCE.md
 python3 tools/ocr/fetch_scans.py sources/confessions/manifest.json scans/confessions
+python3 tools/ocr/tune_ocr.py sources/confessions/manifest.json scans/confessions ocr/confessions
 python3 tools/ocr/ocr_pages.py sources/confessions/manifest.json scans/confessions ocr/confessions
-node tools/ocr/check_words.js sources/confessions/manifest.json ocr/confessions
+python3 tools/ocr/second_opinion.py sources/confessions/manifest.json ocr/confessions
+node tools/ocr/build_words.js sources/confessions/manifest.json ocr/confessions
 python3 tools/ocr/compare_text.py sources/confessions/manifest.json ocr/confessions
 
 # Bible check: rerun after changing the dictionary or the engine (takes a few minutes)

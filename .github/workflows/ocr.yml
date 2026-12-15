@@ -59,11 +59,17 @@ jobs:
       - name: Download scans and check their hashes
         run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE --pin 2>&1 | tee -a "$LOG"
 
+      - name: Pick OCR settings, scored by the Verba engine (first run only)
+        run: python3 tools/ocr/tune_ocr.py sources/$SOURCE/manifest.json scans/$SOURCE ocr/$SOURCE 2>&1 | tee -a "$LOG"
+
       - name: OCR
         run: python3 tools/ocr/ocr_pages.py sources/$SOURCE/manifest.json scans/$SOURCE ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
-      - name: Check every OCR word with the Verba engine
-        run: node tools/ocr/check_words.js sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
+      - name: Get the Internet Archive's own OCR as a second opinion
+        run: python3 tools/ocr/second_opinion.py sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
+
+      - name: Build the word list; check and fix words with the Verba engine
+        run: node tools/ocr/build_words.js sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
       - name: Compare with the current text
         run: python3 tools/ocr/compare_text.py sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"

@@ -15,6 +15,7 @@ person to look at the page image and record the reading in the corrections file.
 usage: python3 tools/ocr/compare_text.py <manifest.json> <ocr-dir>
 """
 import difflib
+from collections import Counter
 import json
 import os
 import re
@@ -23,36 +24,19 @@ import sys
 from common import load_manifest, norm_token, save_json
 
 
-def ocr_tokens(manifest, ocr_dir):
-    """Words from the OCR pages in order, with hyphenated words at line ends joined up."""
-    out = []  # (normalized, original, leaf, bbox, conf)
-    carry = None  # (word, leaf) split at a line end; joins the next line, even on the next page
-
-    def emit(word, leaf):
-        n = norm_token(word[0])
-        if n:
-            out.append((n, word[0], leaf, word[1:5], word[5]))
-
-    for page in manifest["pages"]:
-        if page["role"] != "text":
-            continue
-        leaf = page["leaf"]
-        with open(os.path.join(ocr_dir, f"{leaf:04d}.json"), encoding="utf-8") as f:
-            data = json.load(f)
-        for line in data["lines"]:
-            words = list(line["words"])
-            if not words:
-                continue
-            if carry:
-                (cw, cleaf), first = carry, words.pop(0)
-                emit([cw[0][:-1] + first[0], *cw[1:5], min(cw[5] or 0, first[5] or 0)], cleaf)
-                carry = None
-            if words and len(words[-1][0]) > 1 and re.search(r"[-¬]$", words[-1][0]):
-                carry = (words.pop(), leaf)
-            for w in words:
-                emit(w, leaf)
-    if carry:
-        emit(*carry)
+def ocr_tokens(ocr_dir):
+    """Words read from the scans (after logged fixes), from build_words.js's words.json."""
+    with open(os.path.join(ocr_dir, "words.json"), encoding="utf-8") as f:
+        data = json.load(f)
+    out = []  # (normalized, reading, leaf, bbox, conf, word record)
+    for w in data["words"]:
+        if w.get("heading"):
+            continue  # running heads and chapter numbers
+        text = w.get("text", w["ocr"])
+        for part in text.split():
+            n = norm_token(part)
+            if n:
+                out.append((n, part, w["leaf"], w["bbox"], w.get("conf"), w))
     return out
 
 
@@ -75,21 +59,11 @@ def book_tokens(book):
     return out
 
 
-def unparsed_words(ocr_dir):
-    """Normalized words that check_words.js (the Verba engine) could not parse."""
-    path = os.path.join(ocr_dir, "word-check.json")
-    if not os.path.exists(path):
-        return set()
-    with open(path, encoding="utf-8") as f:
-        return {norm_token(w["word"]) for w in json.load(f)["flagged"] if w["kind"] != "abbreviation"}
-
-
 def compare(manifest, ocr_dir, book_path):
     with open(book_path, encoding="utf-8") as f:
         book = json.load(f)
-    unparsed = unparsed_words(ocr_dir)
     ref = book_tokens(book)
-    ocr = ocr_tokens(manifest, ocr_dir)
+    ocr = ocr_tokens(ocr_dir)
     sm = difflib.SequenceMatcher(None, [t[0] for t in ref], [t[0] for t in ocr], autojunk=False)
 
     sections = {}
@@ -126,10 +100,22 @@ def compare(manifest, ocr_dir, book_path):
                 None, "".join(t[0] for t in ref[i1:i2]), "".join(t[0] for t in ocr[j1:j2])).ratio(), 2),
             "leaf": anchor[2] if anchor else None,
             "bbox": anchor[3] if anchor else None,
-            # the scan's reading isn't a Latin form: almost certainly an OCR error
-            "scan_word_unparsed": any(t[0] in unparsed for t in ocr[j1:j2]),
+            # what build_words.js made of these words: automatic fixes and review flags
+            "fixes": sorted({t[5]["rule"] for t in ocr[j1:j2] if t[5].get("rule")}),
+            "flags": sorted({f for t in ocr[j1:j2] for f in t[5].get("flags", [])}),
             "ocr_confidence": min((t[4] for t in ocr[j1:j2] if t[4] is not None), default=None),
         })
+        d = diffs[-1]
+        if not ocr_part:
+            d["kind"] = "not in this printing"      # e.g. Bible references, chapter titles
+        elif d["similarity"] == 1.0:
+            d["kind"] = "spacing"
+        elif "not Latin" in d["flags"] or "unusual form" in d["flags"]:
+            d["kind"] = "OCR error (flagged)"
+        elif d["similarity"] >= 0.75 and not d["flags"]:
+            d["kind"] = "spelling of this edition?"  # numquam / nunquam
+        else:
+            d["kind"] = "check"
         if len(diffs) > 5000:
             break
 
@@ -142,6 +128,7 @@ def compare(manifest, ocr_dir, book_path):
         "match_rate": round(matched / len(ref), 4) if ref else 0,
         "scan_only_words": extra,
         "sections": sections,
+        "difference_kinds": dict(sorted(Counter(d["kind"] for d in diffs).items())),
         "differences": diffs,
     }
 
@@ -153,7 +140,8 @@ def markdown(result, source_id):
         f"- Words in current text: {result['current_words']}",
         f"- Words read from the scans: {result['scan_words']}",
         f"- Matched word for word: {result['matched_words']} ({result['match_rate']:.1%})",
-        f"- Places that differ: {len(result['differences'])}",
+        f"- Places that differ: {len(result['differences'])} ("
+        + ", ".join(f"{k}: {v}" for k, v in result["difference_kinds"].items()) + ")",
         f"- Words only in the scans (running heads, column numbers, notes): {result['scan_only_words']}",
         "",
         "| Section | Words | Matched | Scan pages |",
@@ -163,13 +151,12 @@ def markdown(result, source_id):
         rate = s["matched"] / s["words"] if s["words"] else 0
         lines.append(f"| {loc} | {s['words']} | {rate:.0%} | {', '.join(map(str, s['pages']))} |")
     lines += ["", "### Differences (scan is the authority)", "",
-              "| Where | Current text | Scan OCR | Similarity | Engine parses scan word? | Leaf |",
-              "| --- | --- | --- | ---: | --- | ---: |"]
+              "| Where | Current text | Scan OCR | Kind | Flagged | Leaf |",
+              "| --- | --- | --- | --- | --- | ---: |"]
     for d in result["differences"][:400]:
         cur = d["current_text"][:80].replace("|", "\\|")
         scan = d["scan_ocr"][:80].replace("|", "\\|")
-        parses = "no, likely OCR error" if d["scan_word_unparsed"] else "yes"
-        lines.append(f"| {d['where']} | {cur} | {scan} | {d['similarity']} | {parses} | {d['leaf']} |")
+        lines.append(f"| {d['where']} | {cur} | {scan} | {d['kind']} | {', '.join(d['flags'])} | {d['leaf']} |")
     if len(result["differences"]) > 400:
         lines.append(f"\n...and {len(result['differences']) - 400} more in the JSON report.")
     return "\n".join(lines) + "\n"

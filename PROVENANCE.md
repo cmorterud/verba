@@ -9,13 +9,29 @@ printed edition. Each text is traced back to page images of that edition:
    (and our mirror, if any) and its sha256 hash. The images are not stored in this
    repository. `tools/ocr/fetch_scans.py` downloads them and stops if any image no
    longer matches its hash, so anyone can fetch exactly the pages that were read.
-3. **The OCR.** `ocr/<id>/` holds what Tesseract read from each page, word by word with
-   its position on the page, and `run.json` records the Tesseract version, a hash of
-   the Latin model it used and the GitHub Actions run that produced it.
-4. **The review.** `ocr/<id>/compare-*.md` lists every place where the scan and the
-   current text disagree. A person checks each one against the page image and records
-   the reading in `sources/<id>/corrections.json`. The scan is the authority: readings
-   are never taken from a modern edition, whose editorial choices may be protected.
+3. **The OCR.** `ocr/<id>/` holds what Tesseract read from each page (the title page
+   included), word by word with its position on the page. `settings.json` records the
+   image settings, chosen by trying several and keeping the one whose output the
+   Verba engine parses best, and `run.json` the Tesseract version, a hash of the Latin
+   model it used and the GitHub Actions run that produced it.
+4. **The word list.** `ocr/<id>/words.json` keeps, for every word, what the OCR read
+   (`ocr`), the final reading (`text`) and, where they differ, why (`rule`):
+   - `split` / `joined`: words the OCR ran together or broke apart ("ethomo" to "et homo")
+   - `letter-swap`: the only common Latin word one typical OCR confusion away
+     ("invocahunt" to "invocabunt"), checked with the Verba engine and the forms that
+     occur in the Vulgate
+   - `second-opinion`: the Internet Archive's own OCR of the same spot, when it parses
+     and is within two letters of ours (that OCR is only ever a second opinion;
+     `ocr/<id>/ia/source.json` names the file)
+   - `review`: a person's reading, from `sources/<id>/corrections.json`
+   Anything doubtful is flagged rather than changed: words that don't parse, words the
+   two OCRs read differently, and words Tesseract was unsure of. The text can always
+   be rebuilt from the page images, the settings and these rules.
+5. **The review.** `ocr/<id>/word-check.md` lists every automatic fix and every flag, and
+   `ocr/<id>/compare-*.md` every place where the scan and the site's current text
+   disagree. A person checks the flagged words against the page image and records the
+   reading in `sources/<id>/corrections.json`. The scan is the authority: readings are
+   never taken from a modern edition, whose editorial choices may be protected.
 
 The whole chain runs in the "OCR from scans" GitHub Actions workflow
 (`.github/workflows/ocr.yml`), so the step from image to text is public and repeatable.
