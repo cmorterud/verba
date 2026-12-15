@@ -13,7 +13,7 @@
 | invocahunt, | inuocabunt | 91 | 27 |  |
 | "ine | fine | 47 | 27 |  |
 | nim | nix | 76 | 27 |  |
-| inipirasti | inspirati | 64 | 27 |  |
+| inipirasti |  | 64 | 27 |  |
 | ministeium | ministerium | 92 | 27 |  |
 | CoNFEss. | confers | 90 | 27 |  |
 | AURELII | aurei | 89 | 28 |  |
@@ -82,7 +82,7 @@
 | discessitilla; |  | 92 | 34 |  |
 | Nonenim | nouerim | 92 | 34 | maybe |
 | [ta | da | 69 | 34 |  |
-| perhaec | persae | 91 | 34 |  |
+| perhaec | perae | 91 | 34 |  |
 | CONF | cond | 0 | 35 |  |
 | LIB. | lis | 88 | 35 |  |
 | cogzebamurmultiplicato |  | 51 | 35 |  |
@@ -171,7 +171,7 @@
 | Oceat, | coeat | 79 | 43 | maybe |
 | adpiratione | admiratione | 90 | 43 |  |
 | displieat | displiceat | 93 | 43 |  |
-| AucGUsT, | auctus | 63 | 43 |  |
+| AucGUsT, | auguste | 63 | 43 |  |
 | CONFESS- | confers | 88 | 43 |  |
 | B | i | 96 | 43 |  |
 | AURELII | aurei | 91 | 44 |  |
