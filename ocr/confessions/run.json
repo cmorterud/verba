@@ -1,0 +1,11 @@
+{
+ "engine": "tesseract 5.3.4",
+ "language_model": "lat.traineddata",
+ "language_model_sha256": "3859d8ba60404f4b79830622625bbc76fb4ee2808eac1ad360ffa77f0a533328",
+ "page_segmentation_mode": "3",
+ "min_width": 2400,
+ "source": "confessions",
+ "date": "2026-12-15T21:29:59Z",
+ "github_run": "https://github.com/cmorterud/verba/actions/runs/49651708963",
+ "commit": "d9d2f252c16b4835be659d6fc4765c23eb5aeae4"
+}
