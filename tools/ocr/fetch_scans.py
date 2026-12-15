@@ -19,22 +19,33 @@ usage: python3 tools/ocr/fetch_scans.py <manifest.json> <scan-dir> [--pin]
 """
 import glob
 import hashlib
+import http.client
 import os
 import subprocess
 import sys
 import tempfile
+import time
 
 from PIL import Image
 
 from common import http_get, load_manifest, save_json, sha256_file
 
 
-def download(url, dest):
+def download(url, dest, tries=5):
+    """Download to dest, retrying when the connection drops partway through."""
     tmp = dest + ".part"
-    with http_get(url, timeout=300) as r, open(tmp, "wb") as f:
-        while chunk := r.read(1 << 20):
-            f.write(chunk)
-    os.replace(tmp, dest)
+    for attempt in range(1, tries + 1):
+        try:
+            with http_get(url, timeout=300) as r, open(tmp, "wb") as f:
+                while chunk := r.read(1 << 20):
+                    f.write(chunk)
+            os.replace(tmp, dest)
+            return
+        except (http.client.IncompleteRead, ConnectionError, TimeoutError, OSError) as e:
+            if attempt == tries:
+                raise
+            print(f"  retrying {url} after: {e!r}", file=sys.stderr)
+            time.sleep(2 ** attempt)
 
 
 def fetch_pdf(pdf, scan_dir):
@@ -77,7 +88,7 @@ def main(manifest_path, scan_dir, pin):
     manifest = load_manifest(manifest_path)
     os.makedirs(scan_dir, exist_ok=True)
     mirror = manifest.get("mirror_base")
-    pdf = manifest["scan"].get("pdf")
+    pdf = manifest.get("scan", {}).get("pdf")
     pdf_path = None
     pinned = 0
     for page in manifest["pages"]:
