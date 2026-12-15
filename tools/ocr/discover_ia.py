@@ -125,7 +125,16 @@ def try_item(ident, find, report):
     if archive:
         members = archive_members(ident, archive)
         info["image_count"] = len(members)
-        if len(members) != len(pages):
+        by_leaf = {}
+        for m in members:
+            n = re.search(r"_(\d+)\.jp2$", m)
+            if n:
+                by_leaf[int(n.group(1))] = m
+        if all(leaf is not None and leaf in by_leaf for leaf, _ in pages):
+            # The page text skips leaves such as covers and color charts; the DjVu
+            # XML names each page's leaf, so match images by leaf number.
+            members = [by_leaf[leaf] for leaf, _ in pages]
+        elif len(members) != len(pages):
             info["result"] = "page text and page images don't line up"
             return None
     else:
@@ -151,7 +160,8 @@ def try_item(ident, find, report):
     def entry(i, role):
         if archive:
             member = members[i]
-            return {"leaf": i, "role": role, "file": member.rsplit("/", 1)[-1],
+            leaf = pages[i][0] if pages[i][0] is not None else i
+            return {"leaf": leaf, "role": role, "file": member.rsplit("/", 1)[-1],
                     "url": download_url(ident, archive, member), "sha256": None}
         # PDF page i + 1; fetch_scans.py extracts its image and names the file
         return {"leaf": i, "role": role, "pdf_page": i + 1, "file": None, "sha256": None}

@@ -6,7 +6,12 @@
  },
  "scan": {
   "search": "(title:(confessionum) OR title:(confessiones)) AND mediatype:texts AND date:[1600-01-01 TO 1925-12-31]",
-  "max_tries": 15
+  "max_tries": 15,
+  "try": [
+   "saureliiaugustin0000carh",
+   "saureliiaugustin00augu",
+   "a545544600auguuoft"
+  ]
  },
  "mirror_base": null,
  "find": {
