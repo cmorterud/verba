@@ -24,7 +24,7 @@ The whole chain runs in the "OCR from scans" GitHub Actions workflow
 
 | Text | Edition | Scans | OCR | Reviewed |
 | --- | --- | --- | --- | --- |
-| *Confessions*, Book 1 | Migne, *Patrologia Latina* 32 (1841) | Internet Archive | prototype | not yet |
+| *Confessions*, Book 1 | any accurate public domain printing; the pipeline picks a scan and the manifest records which | Internet Archive | prototype | not yet |
 | *Confessions*, Books 2-13 | same | | | |
 | Vulgate | to be chosen (Hetzenauer 1914 or Vercellone 1861) | | | |
 

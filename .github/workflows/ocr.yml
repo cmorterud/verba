@@ -11,7 +11,7 @@ on:
     inputs:
       source:
         description: "Folder under sources/ to process"
-        default: pl32-confessions
+        default: confessions
   push:
     branches-ignore: [main]
     paths:
@@ -35,7 +35,7 @@ jobs:
     env:
       LOG: /tmp/ocr-run.log
       PYTHONUNBUFFERED: "1"
-      SOURCE: ${{ inputs.source || 'pl32-confessions' }}
+      SOURCE: ${{ inputs.source || 'confessions' }}
       R2_BUCKET: ${{ vars.R2_BUCKET }}
     steps:
       - uses: actions/checkout@v5

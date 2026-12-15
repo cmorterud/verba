@@ -2,9 +2,10 @@
 # Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 """Find which scanned pages of an Internet Archive book hold a given passage.
 
-Tries the Internet Archive items in the manifest's "scan.try" list, plus any the
-Archive's search turns up for the volume, preferring a library's own scan to a
-Google-digitized copy. Uses "find" (phrases that mark where the passage starts and
+Tries the Internet Archive items in the manifest's "scan.try" list, then those the
+Archive's search finds for "scan.search", preferring a library's own scan to a
+Google-digitized copy. Item metadata is often wrong (a "volume 32" can hold another
+volume entirely), so an item is only used if its own page text contains the passage. Uses "find" (phrases that mark where the passage starts and
 where the next one begins) to locate the pages. Uses the Archive's own
 page text only to locate pages; the text we publish comes from our own OCR.
 
@@ -73,15 +74,20 @@ def archive_members(identifier, archive):
     return sorted(names)
 
 
-def search_candidates():
-    """Internet Archive items that look like volume 32 of the Patrologia Latina."""
+def search_candidates(query, rows=60):
+    """Internet Archive items matching the manifest's search, best candidates first:
+    a library's own scan before a Google-digitized copy, then shorter books first
+    (an edition of the work alone is easier to OCR than a volume of collected works)."""
     q = urllib.parse.urlencode([
-        ("q", "identifier:patrolog*32* AND mediatype:texts"),
-        ("fl[]", "identifier"), ("fl[]", "volume"), ("fl[]", "date"),
-        ("rows", "200"), ("output", "json"),
+        ("q", query),
+        ("fl[]", "identifier"), ("fl[]", "imagecount"), ("fl[]", "date"),
+        ("rows", str(rows)), ("output", "json"),
     ])
     docs = json.loads(http_get_bytes(f"{IA}/advancedsearch.php?{q}"))["response"]["docs"]
-    return [d["identifier"] for d in docs if re.search(r"(?<!\d)32(?!\d)", d["identifier"])]
+
+    def key(d):
+        return (d["identifier"].endswith("goog"), int(d.get("imagecount") or 10**6))
+    return [d["identifier"] for d in sorted(docs, key=key)]
 
 
 def try_item(ident, find, report):
@@ -178,14 +184,12 @@ def main(manifest_path, report_path):
     report = {"candidates": []}
     tried = []
     idents = list(scan.get("try", []))
-    try:
-        found_by_search = [i for i in search_candidates() if i not in idents]
-    except Exception as e:  # the search only adds candidates
-        found_by_search = []
-        report["search_error"] = str(e)
-    # After the items named in the manifest, prefer a library's own scan to Google's.
-    idents += sorted(found_by_search, key=lambda i: i.endswith("goog"))
-    for ident in idents:
+    if scan.get("search"):
+        try:
+            idents += [i for i in search_candidates(scan["search"]) if i not in idents]
+        except Exception as e:  # the search only adds candidates
+            report["search_error"] = str(e)
+    for ident in idents[: scan.get("max_tries", 15)]:
         tried.append(ident)
         try:
             found = try_item(ident, manifest["find"], report)
