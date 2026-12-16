@@ -1,7 +1,7 @@
 ## confessions: OCR checked with the Verba engine
 
 - Words: 5258. Parse as Latin: 5207 (99.0%).
-- Automatic fixes: 39 split, 9 letter-swap, 17 second-opinion, 1 joined. Reviewed by a person: 178.
+- Automatic fixes: 39 split, 9 letter-swap, 17 second-opinion, 1 joined. Reviewed against the page image: 178 (see corrections.json for who read each).
 - Flagged for review: 138 (not Latin 33, unusual form 18, Archive OCR differs 43, low confidence 54).
 
 
