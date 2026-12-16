@@ -66,11 +66,13 @@ jobs:
           sudo cp "/tmp/model/$M_ASSET" "$(dirname "$(find /usr/share/tesseract-ocr -name lat.traineddata | head -1)")/"
           echo "OCR_LANG=$M_LANG" >> "$GITHUB_ENV"
 
+      # Scans are cached between runs and saved right after downloading, even when the
+      # download or a later step fails, so nothing already fetched is fetched again.
       - name: Restore downloaded scans
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: scans/${{ env.SOURCE }}
-          key: scans-${{ env.SOURCE }}-${{ hashFiles(format('sources/{0}/manifest.json', env.SOURCE)) }}
+          key: scans-${{ env.SOURCE }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: scans-${{ env.SOURCE }}-
 
       - name: Find the pages (first run only)
@@ -81,6 +83,13 @@ jobs:
 
       - name: Download scans and check their hashes
         run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE --pin 2>&1 | tee -a "$LOG"
+
+      - name: Save downloaded scans (also after a failed download)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: scans/${{ env.SOURCE }}
+          key: scans-${{ env.SOURCE }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Pick OCR settings, scored by the Verba engine (first run only)
         timeout-minutes: 40

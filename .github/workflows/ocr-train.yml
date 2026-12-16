@@ -53,10 +53,10 @@ jobs:
           tesseract --version | head -1
 
       - name: Restore downloaded scans
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: scans/${{ env.SOURCE }}
-          key: scans-${{ env.SOURCE }}-${{ hashFiles(format('sources/{0}/manifest.json', env.SOURCE)) }}
+          key: scans-${{ env.SOURCE }}-${{ github.run_id }}
           restore-keys: scans-${{ env.SOURCE }}-
 
       - name: Download scans and check their hashes
