@@ -4,78 +4,78 @@
 
 | Book | Words matched | Likely edition differences |
 |---|---|---|
-| Genesis | 97.8% | 96 |
-| Exodus | 97.4% | 101 |
-| Leviticus | 98.6% | 27 |
-| Numeri | 94.9% | 94 |
-| Deuteronomium | 98.1% | 90 |
-| Josue | 96.4% | 52 |
-| Judicum | 98.7% | 44 |
-| Ruth | 98.7% | 10 |
-| Regum I | 98.9% | 76 |
-| Regum II | 98.7% | 76 |
-| Regum III | 98.3% | 77 |
-| Regum IV | 98.4% | 91 |
-| Paralipomenon I | 98.1% | 64 |
-| Paralipomenon II | 98.4% | 58 |
-| Esdrae | 97.2% | 21 |
-| Nehemiae | 97.5% | 28 |
-| Tobiae | 98.0% | 36 |
-| Judith | 98.8% | 27 |
-| Esther | 98.6% | 37 |
-| Job | 96.1% | 59 |
-| Psalmi | 94.4% | 330 |
-| Proverbia | 97.4% | 44 |
-| Ecclesiastes | 99.0% | 19 |
-| Canticum Canticorum | 95.1% | 35 |
-| Sapientia | 97.1% | 28 |
-| Ecclesiasticus | 97.3% | 100 |
-| Isaias | 97.1% | 145 |
-| Jeremias | 98.4% | 109 |
-| Lamentationes | 83.7% | 103 |
-| Baruch | 98.8% | 13 |
-| Ezechiel | 98.5% | 143 |
-| Daniel | 98.1% | 31 |
-| Osee | 97.1% | 22 |
-| Joel | 96.4% | 12 |
-| Amos | 96.2% | 23 |
-| Abdias | 98.4% | 3 |
-| Jonas | 98.5% | 4 |
-| Michaea | 96.9% | 12 |
-| Nahum | 97.0% | 11 |
+| Genesis | 97.9% | 97 |
+| Exodus | 97.3% | 102 |
+| Leviticus | 98.6% | 24 |
+| Numeri | 94.8% | 94 |
+| Deuteronomium | 98.1% | 94 |
+| Josue | 98.2% | 54 |
+| Judicum | 98.6% | 42 |
+| Ruth | 98.6% | 10 |
+| Regum I | 98.9% | 78 |
+| Regum II | 98.6% | 76 |
+| Regum III | 98.3% | 75 |
+| Regum IV | 98.2% | 81 |
+| Paralipomenon I | 98.3% | 61 |
+| Paralipomenon II | 98.3% | 61 |
+| Esdrae | 97.1% | 20 |
+| Nehemiae | 97.7% | 24 |
+| Tobiae | 98.0% | 35 |
+| Judith | 98.6% | 28 |
+| Esther | 98.5% | 38 |
+| Job | 98.0% | 51 |
+| Psalmi | 95.2% | 319 |
+| Proverbia | 97.3% | 45 |
+| Ecclesiastes | 98.9% | 19 |
+| Canticum Canticorum | 95.2% | 35 |
+| Sapientia | 97.3% | 31 |
+| Ecclesiasticus | 97.4% | 109 |
+| Isaias | 97.1% | 149 |
+| Jeremias | 98.5% | 114 |
+| Lamentationes | 87.3% | 101 |
+| Baruch | 98.6% | 12 |
+| Ezechiel | 97.8% | 140 |
+| Daniel | 96.3% | 22 |
+| Osee | 97.2% | 21 |
+| Joel | 96.5% | 11 |
+| Amos | 96.6% | 24 |
+| Abdias | 98.1% | 1 |
+| Jonas | 98.5% | 3 |
+| Michaea | 97.1% | 14 |
+| Nahum | 97.5% | 10 |
 | Habacuc | 96.8% | 6 |
-| Sophonias | 97.9% | 2 |
-| Aggaeus | 98.9% | 5 |
-| Zacharias | 98.7% | 28 |
+| Sophonias | 98.2% | 3 |
+| Aggaeus | 98.6% | 5 |
+| Zacharias | 98.5% | 32 |
 | Malachias | 98.4% | 6 |
-| Machabaeorum I | 98.9% | 68 |
-| Machabaeorum II | 98.5% | 55 |
-| Matthaeus | 97.0% | 79 |
-| Marcus | 97.1% | 64 |
-| Lucas | 97.6% | 97 |
-| Joannes | 98.2% | 57 |
-| Actus Apostolorum | 97.7% | 105 |
-| ad Romanos | 97.6% | 49 |
-| ad Corinthios I | 97.5% | 50 |
-| ad Corinthios II | 97.8% | 42 |
-| ad Galatas | 97.0% | 19 |
-| ad Ephesios | 96.7% | 21 |
-| ad Philippenses | 97.4% | 15 |
-| ad Colossenses | 96.7% | 15 |
-| ad Thessalonicenses I | 97.5% | 14 |
-| ad Thessalonicenses II | 97.6% | 5 |
-| ad Timotheum I | 97.5% | 13 |
-| ad Timotheum II | 97.6% | 10 |
-| ad Titum | 97.7% | 8 |
-| ad Philemonem | 97.8% | 5 |
-| ad Hebraeos | 96.1% | 41 |
-| Jacobi | 97.5% | 11 |
-| Petri I | 95.6% | 20 |
-| Petri II | 97.7% | 13 |
-| Joannis I | 97.0% | 33 |
-| Joannis II | 97.7% | 6 |
-| Joannis III | 97.6% | 4 |
-| Judae | 96.1% | 14 |
-| Apocalypsis | 98.1% | 69 |
+| Machabaeorum I | 98.8% | 69 |
+| Machabaeorum II | 98.6% | 60 |
+| Matthaeus | 96.9% | 82 |
+| Marcus | 96.9% | 61 |
+| Lucas | 97.6% | 100 |
+| Joannes | 98.0% | 59 |
+| Actus Apostolorum | 97.7% | 101 |
+| ad Romanos | 97.5% | 48 |
+| ad Corinthios I | 97.6% | 47 |
+| ad Corinthios II | 97.7% | 44 |
+| ad Galatas | 97.2% | 18 |
+| ad Ephesios | 96.7% | 22 |
+| ad Philippenses | 97.8% | 17 |
+| ad Colossenses | 97.0% | 14 |
+| ad Thessalonicenses I | 97.5% | 16 |
+| ad Thessalonicenses II | 96.9% | 4 |
+| ad Timotheum I | 96.9% | 10 |
+| ad Timotheum II | 97.5% | 12 |
+| ad Titum | 97.6% | 6 |
+| ad Philemonem | 97.5% | 5 |
+| ad Hebraeos | 96.2% | 42 |
+| Jacobi | 97.6% | 11 |
+| Petri I | 96.0% | 18 |
+| Petri II | 97.5% | 11 |
+| Joannis I | 96.8% | 31 |
+| Joannis II | 97.2% | 4 |
+| Joannis III | 98.1% | 5 |
+| Judae | 96.0% | 12 |
+| Apocalypsis | 98.0% | 66 |
 
 Pages not located (front matter, prefaces, appendices, or OCR failure): 976
