@@ -1,0 +1,2844 @@
+[
+ {
+  "leaf": 27,
+  "bbox": [
+   0,
+   1296,
+   60,
+   1327
+  ],
+  "ocr": "\"ine",
+  "reading": "sine",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   0,
+   1377,
+   79,
+   1408
+  ],
+  "ocr": "nim",
+  "reading": "enim",
+  "note": "first letter cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   0,
+   1458,
+   130,
+   1488
+  ],
+  "ocr": "'redens",
+  "reading": "credens",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   0,
+   1505,
+   39,
+   1534
+  ],
+  "ocr": "e,",
+  "reading": "te,",
+  "note": "first letter cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   904,
+   1506,
+   948,
+   1535
+  ],
+  "ocr": "inipirasti",
+  "reading": "inspirasti",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   804,
+   1545,
+   947,
+   1574
+  ],
+  "ocr": "ministeium",
+  "reading": "ministerium",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   31,
+   1620,
+   189,
+   1649
+  ],
+  "ocr": "Avausm.",
+  "reading": "AUGUST.",
+  "note": "signature line at the foot of the page",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   210,
+   1625,
+   383,
+   1650
+  ],
+  "ocr": "CoNFEss.",
+  "reading": "CONFESS.",
+  "note": "signature line at the foot of the page",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   451,
+   131,
+   539,
+   160
+  ],
+  "ocr": "C.M.",
+  "reading": "C. II.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   1044,
+   332,
+   1116,
+   371
+  ],
+  "ocr": "mdlf",
+  "reading": "me,",
+  "note": "ink spot over the comma",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   196,
+   619,
+   213,
+   636
+  ],
+  "ocr": "P",
+  "reading": "",
+  "note": "ink spot, not text",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   1030,
+   656,
+   1078,
+   684
+  ],
+  "ocr": "Ar",
+  "reading": "An",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   751,
+   890,
+   827,
+   925
+  ],
+  "ocr": "(ler.",
+  "reading": "(Ier.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   1256,
+   1177,
+   1344,
+   1207
+  ],
+  "ocr": "fransantur,",
+  "reading": "frangantur,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   1247,
+   1257,
+   1344,
+   1286
+  ],
+  "ocr": "dissi|",
+  "reading": "dissiparis,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   381,
+   1283,
+   488,
+   1320
+  ],
+  "ocr": "paris,",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   439,
+   1563,
+   474,
+   1593
+  ],
+  "ocr": "C,",
+  "reading": "C.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   597,
+   1567,
+   731,
+   1603
+  ],
+  "ocr": "Quides",
+  "reading": "Quid es",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   854,
+   1571,
+   944,
+   1603
+  ],
+  "ocr": "l'eus",
+  "reading": "Deus",
+  "note": "the D is damaged in the print",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   869,
+   613,
+   973,
+   641
+  ],
+  "ocr": "consi-",
+  "reading": "consilium;",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   12,
+   641,
+   108,
+   680
+  ],
+  "ocr": "lium;",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   0,
+   1319,
+   61,
+   1352
+  ],
+  "ocr": "Sie",
+  "reading": "Sic",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   784,
+   1406,
+   962,
+   1445
+  ],
+  "ocr": "apprehenam",
+  "reading": "apprehendam",
+  "note": "the d is cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   895,
+   1488,
+   961,
+   1515
+  ],
+  "ocr": "aniae",
+  "reading": "animae",
+  "note": "the m is cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   10,
+   1490,
+   42,
+   1511
+  ],
+  "ocr": "1e",
+  "reading": "ne",
+  "note": "first letter partly cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   28,
+   1563,
+   146,
+   1594
+  ],
+  "ocr": "uinosa",
+  "reading": "Ruinosa",
+  "note": "first letter partly cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   527,
+   1566,
+   622,
+   1595
+  ],
+  "ocr": "emn",
+  "reading": "Habet,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   692,
+   1570,
+   767,
+   1635
+  ],
+  "ocr": "\"is",
+  "reading": "quae",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 30,
+  "bbox": [
+   1092,
+   348,
+   1173,
+   373
+  ],
+  "ocr": "ettu",
+  "reading": "et tu",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 30,
+  "bbox": [
+   698,
+   1136,
+   990,
+   1179
+  ],
+  "ocr": "divitiasusquead",
+  "reading": "divitias usque ad",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 30,
+  "bbox": [
+   1253,
+   1587,
+   1328,
+   1617
+  ],
+  "ocr": "dein",
+  "reading": "deinde",
+  "note": "the end of the word is split over the page break",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   132,
+   45,
+   162
+  ],
+  "ocr": "de",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   494,
+   203,
+   524
+  ],
+  "ocr": "'erisimilia.",
+  "reading": "verisimilia.",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   543,
+   62,
+   562
+  ],
+  "ocr": "10n",
+  "reading": "non",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   888,
+   547,
+   961,
+   575
+  ],
+  "ocr": "sublitis",
+  "reading": "subditis",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   608,
+   63,
+   644
+  ],
+  "ocr": "lis",
+  "reading": "illis",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   660,
+   80,
+   691
+  ],
+  "ocr": "juos",
+  "reading": "quos",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   823,
+   706,
+   959,
+   734
+  ],
+  "ocr": "nutrito'es",
+  "reading": "nutritores",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   780,
+   76,
+   842
+  ],
+  "ocr": "hil",
+  "reading": "nihil",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   8,
+   781,
+   58,
+   811
+  ],
+  "ocr": "go",
+  "reading": "ego",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   846,
+   833,
+   958,
+   854
+  ],
+  "ocr": "saecuorum,",
+  "reading": "saeculorum,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   896,
+   25,
+   922
+  ],
+  "ocr": "it",
+  "reading": "et",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   932,
+   95,
+   971
+  ],
+  "ocr": "pud",
+  "reading": "apud",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   978,
+   150,
+   1011
+  ],
+  "ocr": "iausae;",
+  "reading": "causae;",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   566,
+   982,
+   955,
+   1012
+  ],
+  "ocr": "mutabiliumimmuabiles",
+  "reading": "mutabilium immutabiles",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   796,
+   1023,
+   952,
+   1052
+  ],
+  "ocr": "irratio'abilium",
+  "reading": "irrationabilium",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   191,
+   1059,
+   808,
+   1100
+  ],
+  "ocr": "ettemporaliumsempiternae",
+  "reading": "et temporalium sempiternae",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   1092,
+   182,
+   1124
+  ],
+  "ocr": "ationes.",
+  "reading": "rationes.",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   859,
+   1104,
+   954,
+   1132
+  ],
+  "ocr": "miseicors",
+  "reading": "misericors",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   348,
+   1137,
+   401,
+   1167
+  ],
+  "ocr": "die",
+  "reading": "dic",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   1219,
+   83,
+   1245
+  ],
+  "ocr": "iuam",
+  "reading": "quam",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   1248,
+   66,
+   1282
+  ],
+  "ocr": "tihi",
+  "reading": "mihi",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   1294,
+   137,
+   1324
+  ],
+  "ocr": "eminas.",
+  "reading": "feminas.",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   1332,
+   98,
+   1367
+  ],
+  "ocr": "1eus?",
+  "reading": "meus?",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   1370,
+   74,
+   1447
+  ],
+  "ocr": "Bos",
+  "reading": "dicat",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   9,
+   1422,
+   48,
+   1442
+  ],
+  "ocr": "ec",
+  "reading": "nec",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   1453,
+   103,
+   1486
+  ],
+  "ocr": "\"rides",
+  "reading": "irrides",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   1490,
+   113,
+   1525
+  ],
+  "ocr": "iudari",
+  "reading": "laudari",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   135,
+   1505,
+   155,
+   1524
+  ],
+  "ocr": "à",
+  "reading": "a",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   1528,
+   60,
+   1572
+  ],
+  "ocr": "Ibi,",
+  "reading": "tibi,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   0,
+   1574,
+   173,
+   1617
+  ],
+  "ocr": "rimordiis",
+  "reading": "primordiis",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   893,
+   1582,
+   941,
+   1612
+  ],
+  "ocr": "de",
+  "reading": "dedisti",
+  "note": "the word continues on the next page",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   334,
+   125,
+   410,
+   153
+  ],
+  "ocr": "disti",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   587,
+   565,
+   768,
+   603
+  ],
+  "ocr": "peragitnr,",
+  "reading": "peragitur,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   864,
+   767,
+   1041,
+   800
+  ],
+  "ocr": "uteumque",
+  "reading": "utcumque",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   1036,
+   806,
+   1215,
+   839
+  ],
+  "ocr": "uteumque",
+  "reading": "utcumque",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   824,
+   1080,
+   1246,
+   1119
+  ],
+  "ocr": "Vaepeccatishominum!",
+  "reading": "Vae peccatis hominum!",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   1213,
+   1171,
+   1287,
+   1191
+  ],
+  "ocr": "com",
+  "reading": "commemorat",
+  "note": "the word continues on the next line",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   335,
+   1205,
+   495,
+   1230
+  ],
+  "ocr": "memorat",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   1075,
+   1452,
+   1301,
+   1522
+  ],
+  "ocr": "veptelbdtm",
+  "reading": "reprehendar",
+  "note": "the OCR box also took in the line above, which it read separately",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   107,
+   805,
+   370,
+   843
+  ],
+  "ocr": "egentissinium,",
+  "reading": "egentissimum,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   136,
+   885,
+   445,
+   924
+  ],
+  "ocr": "nonquianullavel",
+  "reading": "non quia nulla vel",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   676,
+   924,
+   896,
+   964
+  ],
+  "ocr": "cum[tamen",
+  "reading": "cum [tamen]",
+  "note": "the edition prints [tamen] in brackets",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   446,
+   925,
+   664,
+   963
+  ],
+  "ocr": "licetprobes,",
+  "reading": "licet probes,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   906,
+   925,
+   984,
+   953
+  ],
+  "ocr": "]ferri",
+  "reading": "ferri",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   637,
+   1005,
+   829,
+   1043
+  ],
+  "ocr": "'Tuitaque,",
+  "reading": "Tu itaque,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   257,
+   1573,
+   354,
+   1603
+  ],
+  "ocr": "quain",
+  "reading": "quam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   423,
+   397,
+   508,
+   427
+  ],
+  "ocr": "VHI.",
+  "reading": "VIII.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   548,
+   398,
+   1294,
+   438
+  ],
+  "ocr": "Nonneabinfantiahucpergens",
+  "reading": "Nonne ab infantia huc pergens",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   568,
+   524,
+   995,
+   563
+  ],
+  "ocr": "cogzebamurmultiplicato",
+  "reading": "cogebamur multiplicato",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   767,
+   724,
+   995,
+   762
+  ],
+  "ocr": "coepirogare",
+  "reading": "coepi rogare",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   503,
+   1413,
+   522,
+   1433
+  ],
+  "ocr": "à",
+  "reading": "a",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   746,
+   615,
+   819,
+   635
+  ],
+  "ocr": "cunt",
+  "reading": "cum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   907,
+   767,
+   1051,
+   795
+  ],
+  "ocr": "Domiue",
+  "reading": "Domine",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   1183,
+   1007,
+   1276,
+   1038
+  ],
+  "ocr": "fabel",
+  "reading": "fabellis,",
+  "note": "the hyphen is cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   316,
+   1045,
+   372,
+   1079
+  ],
+  "ocr": "lis,",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   732,
+   1206,
+   1103,
+   1245
+  ],
+  "ocr": "libenterpatiuntur,si",
+  "reading": "libenter patiuntur, si",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   416,
+   1210,
+   616,
+   1243
+  ],
+  "ocr": "quostamen",
+  "reading": "quos tamen",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   508,
+   1245,
+   885,
+   1283
+  ],
+  "ocr": "impedianturastudio,",
+  "reading": "impediantur a studio,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   408,
+   131,
+   478,
+   159
+  ],
+  "ocr": "XH.",
+  "reading": "XII.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   389,
+   290,
+   793,
+   329
+  ],
+  "ocr": "discerem,nisicogerer.",
+  "reading": "discerem, nisi cogerer.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   294,
+   329,
+   1171,
+   371
+  ],
+  "ocr": "benefacit,etiamsibonumest,quodfacit.",
+  "reading": "bene facit, etiam si bonum est, quod facit.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   907,
+   372,
+   1144,
+   402
+  ],
+  "ocr": "sedbenemihi",
+  "reading": "sed bene mihi",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   295,
+   489,
+   508,
+   517
+  ],
+  "ocr": "adsatiandas",
+  "reading": "ad satiandas",
+  "note": "the space is very narrow in the print",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   627,
+   728,
+   724,
+   757
+  ],
+  "ocr": "ltade",
+  "reading": "Ita de",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   297,
+   767,
+   439,
+   795
+  ],
+  "ocr": "[aciebas",
+  "reading": "faciebas",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   499,
+   807,
+   661,
+   836
+  ],
+  "ocr": "lussisti",
+  "reading": "Iussisti",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   407,
+   885,
+   495,
+   914
+  ],
+  "ocr": "XII.",
+  "reading": "XIII.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   49,
+   1365,
+   302,
+   1403
+  ],
+  "ocr": "Atsiquaeram,",
+  "reading": "At si quaeram,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   617,
+   1483,
+   696,
+   1511
+  ],
+  "ocr": "ltem",
+  "reading": "Item",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   842,
+   1563,
+   1010,
+   1601
+  ],
+  "ocr": "firmenta:",
+  "reading": "figmenta:",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 40,
+  "bbox": [
+   947,
+   214,
+   1013,
+   241
+  ],
+  "ocr": "lam",
+  "reading": "Iam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 40,
+  "bbox": [
+   946,
+   1382,
+   1010,
+   1408
+  ],
+  "ocr": "tea",
+  "reading": "te a",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   722,
+   707,
+   992,
+   736
+  ],
+  "ocr": "zonscenderint?",
+  "reading": "conscenderint?",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   292,
+   1026,
+   396,
+   1055
+  ],
+  "ocr": "nos?**",
+  "reading": "nos?“",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   261,
+   1303,
+   324,
+   1333
+  ],
+  "ocr": "hoec",
+  "reading": "hoc",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   357,
+   203,
+   464,
+   231
+  ],
+  "ocr": "lovem",
+  "reading": "Iovem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   358,
+   284,
+   466,
+   311
+  ],
+  "ocr": "lovem",
+  "reading": "Iovem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   1154,
+   318,
+   1325,
+   348
+  ],
+  "ocr": "mulieri.*",
+  "reading": "mulieri.“",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   1190,
+   438,
+   1326,
+   467
+  ],
+  "ocr": "homun:",
+  "reading": "homuncio",
+  "note": "the hyphen is cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   358,
+   482,
+   409,
+   509
+  ],
+  "ocr": "cio",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   668,
+   442,
+   912,
+   470
+  ],
+  "ocr": "summasonitu",
+  "reading": "summa sonitu",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   1171,
+   479,
+   1326,
+   508
+  ],
+  "ocr": "lubens.**",
+  "reading": "lubens.“",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   1241,
+   517,
+   1326,
+   547
+  ],
+  "ocr": "hane",
+  "reading": "hanc",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   481,
+   957,
+   583,
+   987
+  ],
+  "ocr": "XVI.",
+  "reading": "XVII.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   362,
+   1158,
+   496,
+   1187
+  ],
+  "ocr": "lunonis",
+  "reading": "Iunonis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   1001,
+   1239,
+   1210,
+   1277
+  ],
+  "ocr": "poéticorum",
+  "reading": "poëticorum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   262,
+   85,
+   291
+  ],
+  "ocr": "mél1,",
+  "reading": "mei,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   122,
+   377,
+   240,
+   408
+  ],
+  "ocr": "XVII.",
+  "reading": "XVIII.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   556,
+   385,
+   658,
+   415
+  ],
+  "ocr": "miru",
+  "reading": "mirum,",
+  "note": "the OCR split the word in two",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   671,
+   395,
+   716,
+   423
+  ],
+  "ocr": "m,",
+  "reading": "",
+  "note": "second half of mirum, (see the word before)",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   508,
+   428,
+   591,
+   460
+  ],
+  "ocr": "ate,",
+  "reading": "a te,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   455,
+   122,
+   494
+  ],
+  "ocr": "l'oras,",
+  "reading": "foras,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   688,
+   631,
+   971,
+   668
+  ],
+  "ocr": "consequentious",
+  "reading": "consequentibus",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   698,
+   154,
+   728
+  ],
+  "ocr": "'audati",
+  "reading": "laudati",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   746,
+   108,
+   774
+  ],
+  "ocr": "aces,",
+  "reading": "taces,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   820,
+   234,
+   850
+  ],
+  "ocr": "mmanissimo",
+  "reading": "immanissimo",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   859,
+   165,
+   889
+  ],
+  "ocr": "jitientem",
+  "reading": "sitientem",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   900,
+   139,
+   938
+  ],
+  "ocr": "[uaesivi",
+  "reading": "quaesivi",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   868,
+   911,
+   969,
+   949
+  ],
+  "ocr": "requi\"am!",
+  "reading": "requiram!",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   981,
+   184,
+   1012
+  ],
+  "ocr": "enebroso.",
+  "reading": "tenebroso.",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   1025,
+   59,
+   1050
+  ],
+  "ocr": "tur",
+  "reading": "itur",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   891,
+   1081,
+   966,
+   1101
+  ],
+  "ocr": "avoavit",
+  "reading": "avolavit",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   1142,
+   175,
+   1182
+  ],
+  "ocr": "onginqua",
+  "reading": "longinqua",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   1182,
+   133,
+   1212
+  ],
+  "ocr": "lederas",
+  "reading": "dederas",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   1320,
+   1195,
+   1348,
+   1209
+  ],
+  "ocr": "es",
+  "reading": "",
+  "note": "ink spot in the margin, not text",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   1231,
+   98,
+   1261
+  ],
+  "ocr": "'geno",
+  "reading": "egeno",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   1261,
+   24,
+   1292
+  ],
+  "ocr": "d",
+  "reading": "Id",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   891,
+   1352,
+   963,
+   1381
+  ],
+  "ocr": "litearum",
+  "reading": "literarum",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "confirmed_by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   803,
+   1392,
+   960,
+   1421
+  ],
+  "ocr": "locutori'us,",
+  "reading": "locutoribus,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   1465,
+   170,
+   1506
+  ],
+  "ocr": "egligant,",
+  "reading": "negligant,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   190,
+   1467,
+   522,
+   1505
+  ],
+  "ocr": "utquiillasonorum",
+  "reading": "ut qui illa sonorum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   657,
+   1470,
+   962,
+   1509
+  ],
+  "ocr": "placitateneataut",
+  "reading": "placita teneat aut",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   0,
+   1511,
+   124,
+   1544
+  ],
+  "ocr": "Oceat,",
+  "reading": "doceat,",
+  "note": "first letter cut off at the scan's edge (only 'oceat' is visible); 'd' supplied from the sense ('teneat aut doceat'). Claude first guessed 'noceat'; Cody marked it can't tell from the scan",
+  "by": "Claude (read from the page image)",
+  "supplied": true
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   906,
+   1512,
+   960,
+   1541
+  ],
+  "ocr": "adpiratione",
+  "reading": "adspiratione",
+  "note": "printed 'ad-' / 'piratione' with the 's' cut off at the scan's edge; 's' supplied (this edition spells adspiratione-type forms with ad-). Cody marked it can't tell from the scan",
+  "by": "Claude (read from the page image)",
+  "supplied": true
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   847,
+   1552,
+   959,
+   1591
+  ],
+  "ocr": "displieat",
+  "reading": "displiceat",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   495,
+   1558,
+   500,
+   1579
+  ],
+  "ocr": "o",
+  "reading": "ominem",
+  "note": "letter-spaced in the print (Augustine's example of a dropped h)",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   509,
+   1550,
+   652,
+   1580
+  ],
+  "ocr": "minem",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   738,
+   457,
+   838,
+   516
+  ],
+  "ocr": "de",
+  "reading": "homo",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   1258,
+   607,
+   1318,
+   637
+  ],
+  "ocr": "linuae",
+  "reading": "linguae",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   1082,
+   649,
+   1318,
+   687
+  ],
+  "ocr": "nepermentis",
+  "reading": "ne per mentis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   344,
+   657,
+   490,
+   716
+  ],
+  "ocr": "filotéio",
+  "reading": "furorem",
+  "note": "smudged print; OCR ran two lines together",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   1261,
+   1220,
+   1318,
+   1280
+  ],
+  "ocr": "e",
+  "reading": "haberem",
+  "note": "hyphenated across lines",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   344,
+   1289,
+   457,
+   1317
+  ],
+  "ocr": "berem",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   887,
+   297,
+   960,
+   328
+  ],
+  "ocr": "feru",
+  "reading": "ferulis",
+  "note": "hyphenated across lines",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   0,
+   326,
+   44,
+   355
+  ],
+  "ocr": "lis",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   815,
+   618,
+   965,
+   647
+  ],
+  "ocr": "secretis.",
+  "reading": "secretissimae",
+  "note": "hyphenated across lines",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   0,
+   648,
+   105,
+   677
+  ],
+  "ocr": "simae",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   859,
+   662,
+   968,
+   686
+  ],
+  "ocr": "cusfo.",
+  "reading": "custodiebam",
+  "note": "hyphenated across lines",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   0,
+   685,
+   132,
+   716
+  ],
+  "ocr": "diebam",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   880,
+   707,
+   968,
+   726
+  ],
+  "ocr": "m»o0rum,",
+  "reading": "meorum,",
+  "note": "hyphenated across lines",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   157,
+   768,
+   512,
+   801
+  ],
+  "ocr": "veritate.delectabar.",
+  "reading": "veritate delectabar.",
+  "note": "OCR ran two words together",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   0,
+   847,
+   167,
+   887
+  ],
+  "ocr": "\"ugiebam",
+  "reading": "fugiebam",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   652,
+   894,
+   838,
+   925
+  ],
+  "ocr": "laudadile?",
+  "reading": "laudabile?",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   0,
+   970,
+   31,
+   997
+  ],
+  "ocr": "»t",
+  "reading": "et",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   0,
+   1007,
+   77,
+   1038
+  ],
+  "ocr": "'ecit",
+  "reading": "fecit",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   0,
+   1048,
+   90,
+   1078
+  ],
+  "ocr": "»onis",
+  "reading": "bonis",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   0,
+   1089,
+   189,
+   1126
+  ],
+  "ocr": "»eccabam,",
+  "reading": "peccabam,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   0,
+   1137,
+   45,
+   1158
+  ],
+  "ocr": "ue",
+  "reading": "me",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   0,
+   1169,
+   209,
+   1207
+  ],
+  "ocr": "juaerebam;",
+  "reading": "quaerebam;",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   794,
+   1177,
+   946,
+   1207
+  ],
+  "ocr": "confusio",
+  "reading": "confusiones,",
+  "note": "split across lines; the start of the next line is cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   3,
+   1217,
+   68,
+   1246
+  ],
+  "ocr": "($3,",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   0,
+   1290,
+   87,
+   1320
+  ],
+  "ocr": "lonis",
+  "reading": "donis",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   0,
+   1338,
+   58,
+   1366
+  ],
+  "ocr": "ne;",
+  "reading": "me;",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   0,
+   1373,
+   24,
+   1398
+  ],
+  "ocr": "'t",
+  "reading": "et",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 46,
+  "bbox": [
+   961,
+   703,
+   1126,
+   732
+  ],
+  "ocr": "umhrosis",
+  "reading": "umbrosis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 46,
+  "bbox": [
+   1193,
+   985,
+   1331,
+   1014
+  ],
+  "ocr": "obnubiVbant",
+  "reading": "obnubilabant",
+  "note": "the l is printed faintly",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 46,
+  "bbox": [
+   407,
+   1343,
+   612,
+   1379
+  ],
+  "ocr": "difluebam,",
+  "reading": "diffluebam,",
+  "note": "ff ligature",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   934,
+   1302,
+   1017,
+   1331
+  ],
+  "ocr": "quae",
+  "reading": "quae",
+  "note": "the print's own spelling; differs from the site's current text (qui)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   12,
+   691,
+   190,
+   721
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   14,
+   371,
+   188,
+   401
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   525,
+   968,
+   741,
+   1006
+  ],
+  "ocr": "adquiescere",
+  "reading": "adquiescere",
+  "note": "the print's own spelling; differs from the site's current text (acquiescere)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   619,
+   659,
+   794,
+   688
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   656,
+   700,
+   830,
+   728
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   684,
+   341,
+   858,
+   371
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 30,
+  "bbox": [
+   974,
+   1504,
+   1238,
+   1542
+  ],
+  "ocr": "etadquiescere",
+  "reading": "et adquiescere",
+  "note": "the print's own spelling; differs from the site's current text (acquiescere)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   1057,
+   762,
+   1254,
+   797
+  ],
+  "ocr": "extiterunt,",
+  "reading": "extiterunt,",
+  "note": "the print's own spelling; differs from the site's current text (exstiterunt)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   147,
+   645,
+   307,
+   684
+  ],
+  "ocr": "adspectu",
+  "reading": "adspectu",
+  "note": "the print's own spelling; differs from the site's current text (aspectu)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   694,
+   1491,
+   889,
+   1521
+  ],
+  "ocr": "quamquam",
+  "reading": "quamquam",
+  "note": "the print's own spelling; differs from the site's current text (quanquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   1076,
+   680,
+   1207,
+   709
+  ],
+  "ocr": "literas:",
+  "reading": "literas:",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   424,
+   118,
+   549,
+   146
+  ],
+  "ocr": "adtinet",
+  "reading": "adtinet",
+  "note": "the print's own spelling; differs from the site's current text (attinet)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   485,
+   1397,
+   710,
+   1428
+  ],
+  "ocr": "enunciabam.",
+  "reading": "enunciabam.",
+  "note": "the print's own spelling; differs from the site's current text (enuntiabam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   549,
+   1439,
+   830,
+   1469
+  ],
+  "ocr": "enunciandarum",
+  "reading": "enunciandarum",
+  "note": "the print's own spelling; differs from the site's current text (enuntiandarum)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   878,
+   1084,
+   1047,
+   1119
+  ],
+  "ocr": "tamquam",
+  "reading": "tamquam",
+  "note": "the print's own spelling; differs from the site's current text (tanquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   110,
+   361,
+   237,
+   397
+  ],
+  "ocr": "literas,",
+  "reading": "literas,",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   388,
+   683,
+   550,
+   721
+  ],
+  "ocr": "adparens",
+  "reading": "adparens",
+  "note": "the print's own spelling; differs from the site's current text (apparens)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   423,
+   1204,
+   557,
+   1233
+  ],
+  "ocr": "eculeos",
+  "reading": "eculeos",
+  "note": "the print's own spelling; differs from the site's current text (equuleos)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   916,
+   1526,
+   988,
+   1555
+  ],
+  "ocr": "literis,",
+  "reading": "literis,",
+  "note": "the print's own spelling; differs from the site's current text (litteris); reviewer: \"lite-\" but the full word is \"literis\" so I think this parsed correctly",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   1211,
+   617,
+   1287,
+   636
+  ],
+  "ocr": "conlusore",
+  "reading": "conlusore",
+  "note": "the print's own spelling; differs from the site's current text (collusore)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   313,
+   367,
+   475,
+   406
+  ],
+  "ocr": "adprobat",
+  "reading": "adprobat",
+  "note": "the print's own spelling; differs from the site's current text (approbet)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   390,
+   885,
+   512,
+   921
+  ],
+  "ocr": "literis,",
+  "reading": "literis,",
+  "note": "the print's own spelling; differs from the site's current text (litteris)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   774,
+   1175,
+   878,
+   1205
+  ],
+  "ocr": "paene",
+  "reading": "paene",
+  "note": "the print's own spelling; differs from the site's current text (pene)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   884,
+   447,
+   1016,
+   482
+  ],
+  "ocr": "literas,",
+  "reading": "literas,",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 37,
+  "bbox": [
+   46,
+   216,
+   151,
+   245
+  ],
+  "ocr": "paene",
+  "reading": "paene",
+  "note": "the print's own spelling; differs from the site's current text (pene)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 37,
+  "bbox": [
+   733,
+   414,
+   842,
+   442
+  ],
+  "ocr": "carius",
+  "reading": "carius",
+  "note": "the print's own spelling; differs from the site's current text (charius)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   294,
+   211,
+   423,
+   245
+  ],
+  "ocr": "literas,",
+  "reading": "literas,",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   296,
+   924,
+   409,
+   953
+  ],
+  "ocr": "literas",
+  "reading": "literas",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   636,
+   1286,
+   753,
+   1316
+  ],
+  "ocr": "literae",
+  "reading": "literae",
+  "note": "the print's own spelling; differs from the site's current text (litterae)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   116,
+   1208,
+   275,
+   1242
+  ],
+  "ocr": "emtores;",
+  "reading": "emtores;",
+  "note": "the print's own spelling; differs from the site's current text (emptores)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   179,
+   687,
+   297,
+   715
+  ],
+  "ocr": "literae",
+  "reading": "literae",
+  "note": "the print's own spelling; differs from the site's current text (litterae)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   437,
+   1085,
+   616,
+   1124
+  ],
+  "ocr": "adquiesco",
+  "reading": "adquiesco",
+  "note": "the print's own spelling; differs from the site's current text (acquiesco)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   441,
+   1365,
+   548,
+   1393
+  ],
+  "ocr": "literis",
+  "reading": "literis",
+  "note": "the print's own spelling; differs from the site's current text (litteris)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 40,
+  "bbox": [
+   1022,
+   1379,
+   1232,
+   1409
+  ],
+  "ocr": "iocunditate",
+  "reading": "iocunditate",
+  "note": "the print's own spelling; differs from the site's current text (jucunditate)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 40,
+  "bbox": [
+   1157,
+   654,
+   1291,
+   693
+  ],
+  "ocr": "adspergebat",
+  "reading": "adspergebat",
+  "note": "the print's own spelling; differs from the site's current text (aspergebat); reviewer: \"adsper-\" but the full word is \"adspergebat\"",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   206,
+   1423,
+   391,
+   1461
+  ],
+  "ocr": "adquiritur",
+  "reading": "adquiritur",
+  "note": "the print's own spelling; differs from the site's current text (acquiritur)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   874,
+   876,
+   990,
+   905
+  ],
+  "ocr": "paenulatorum",
+  "reading": "paenulatorum",
+  "note": "the print's own spelling; differs from the site's current text (penulatorum)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   494,
+   1038,
+   716,
+   1067
+  ],
+  "ocr": "adterebatur.",
+  "reading": "adterebatur.",
+  "note": "the print's own spelling; differs from the site's current text (atterebatur)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   587,
+   760,
+   756,
+   798
+  ],
+  "ocr": "adpellare",
+  "reading": "adpellare",
+  "note": "the print's own spelling; differs from the site's current text (appellare)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   975,
+   1208,
+   1151,
+   1237
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   993,
+   1397,
+   1144,
+   1428
+  ],
+  "ocr": "adfectus",
+  "reading": "adfectus",
+  "note": "the print's own spelling; differs from the site's current text (effectus)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   527,
+   1229,
+   663,
+   1259
+  ],
+  "ocr": "adfectu",
+  "reading": "adfectu",
+  "note": "the print's own spelling; differs from the site's current text (affectu)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   835,
+   951,
+   966,
+   981
+  ],
+  "ocr": "adfectu",
+  "reading": "adfectu",
+  "note": "the print's own spelling; differs from the site's current text (affectu)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   1203,
+   286,
+   1318,
+   315
+  ],
+  "ocr": "literarum",
+  "reading": "literarum",
+  "note": "the print's own spelling; differs from the site's current text (litterarum); reviewer: \"litera-\" but full word is \"literarum\"",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   433,
+   527,
+   568,
+   556
+  ],
+  "ocr": "adstans",
+  "reading": "adstans",
+  "note": "the print's own spelling; differs from the site's current text (astans)",
+  "by": "Cody (checked on the review page)"
+ }
+]

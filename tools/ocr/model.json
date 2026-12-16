@@ -1,0 +1,11 @@
+{
+ "about": "The OCR model ocr.yml uses. Trained by ocr-train.yml; scored in ocr/confessions/train/eval.json. Adopted by Cody on 2026-12-15 after it beat the stock model on held-out pages.",
+ "lang": "lat_verba",
+ "asset": "lat_verba.traineddata",
+ "sha256": "b7af57c6b291f5afd349332f91b69fe77d0268f555c1db3b28f93548d0210cb0",
+ "release_tag": "ocr-model-lat-verba-1",
+ "trained_by_run": "https://github.com/cmorterud/verba/actions/runs/49686561724",
+ "run_id": 49686561724,
+ "artifact": "lat_verba-confessions",
+ "report": "ocr/confessions/train/"
+}

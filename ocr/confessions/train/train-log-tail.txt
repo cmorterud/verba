@@ -1,0 +1,3 @@
+At iteration 363/5800/5800, mean rms=0.122%, delta=0.040%, BCER train=0.111%, BWER train=0.421%, skip ratio=0.000%, New worst BCER = 0.111 wrote checkpoint.
+At iteration 363/5900/5900, mean rms=0.117%, delta=0.029%, BCER train=0.096%, BWER train=0.399%, skip ratio=0.000%, New worst BCER = 0.096 wrote checkpoint.
+At iteration 363/6000/6000, mean rms=0.113%, delta=0.024%, BCER train=0.080%, BWER train=0.332%, skip ratio=0.000%, New best BCER = 0.080 wrote best model:data/lat_verba/checkpoints/lat_verba_0.080_363_6000.checkpoint wrote checkpoint.

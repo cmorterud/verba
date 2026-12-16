@@ -1,0 +1,196 @@
+{
+ "id": "confessions",
+ "edition": {
+  "work": "Augustine, Confessiones",
+  "title": "S. Aurelii Augustini Confessiones, ad fidem codicum Lipsiensium et editionum antiquiorum",
+  "place": "Leipzig (Tauchnitz)",
+  "year": 1886,
+  "note": "Title from the scan's title page (leaf 5, as read by the Archive's OCR) and the Archive's record; the preface names Carl Christian Tauchnitz as publisher. A reprint of the Leipzig edition first published in 1837.",
+  "public_domain": "Published 1886: public domain in the United States (published before 1931). The edition dates from 1837, so any editor's life plus 70 years has long passed."
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "identifier": "saureliiaugustin0000carh",
+  "item_url": "https://archive.org/details/saureliiaugustin0000carh",
+  "title": "S. Aurelii Augustini Confessiones",
+  "volume": null,
+  "date": "1886",
+  "digitized_by": "Internet Archive",
+  "page_images": {
+   "file": "saureliiaugustin0000carh_jp2.zip",
+   "md5": "eb05865c3630e5c41468cfea71384e7f",
+   "sha1": "9a836110196bc74f9b9fe2ce6770a1bd850154f2",
+   "size": "73340461"
+  }
+ },
+ "mirror_base": null,
+ "find": {
+  "title_page": [
+   "confession"
+  ],
+  "start": [
+   "magnus es domine et laudabilis",
+   "magnus es domine"
+  ],
+  "end": [
+   "recordari uolo transactas",
+   "transactas foeditates",
+   "liber secundus"
+  ]
+ },
+ "pages": [
+  {
+   "leaf": 5,
+   "role": "title",
+   "file": "saureliiaugustin0000carh_0005.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0005.jp2",
+   "sha256": "36ad979190e8cb5760c99ca980d1ac18bc2e2c160c5a9eec5352952db6b83e7c"
+  },
+  {
+   "leaf": 27,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0027.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0027.jp2",
+   "sha256": "ef54231ba6b5507534fa72abbd9d56c48fda4fc6092724495ae7c7810f057fab"
+  },
+  {
+   "leaf": 28,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0028.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0028.jp2",
+   "sha256": "c3ac495bf88ae24447a562ea8061a7538dbc581507acba5e106f2ac5bf9c1551"
+  },
+  {
+   "leaf": 29,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0029.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0029.jp2",
+   "sha256": "685c8889772d4e39f30eaba075ddd99ad24d81b5836b16eb8dfc6fe02aa69122"
+  },
+  {
+   "leaf": 30,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0030.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0030.jp2",
+   "sha256": "5cb47310c99a583c6aef8c498b2f96c4ba61d56f3230f6fd3327f85979acc58b"
+  },
+  {
+   "leaf": 31,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0031.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0031.jp2",
+   "sha256": "93988d944f37fd7650f86d6f3ebc341eb0631e0ac38ff25656bfe25f5818a458"
+  },
+  {
+   "leaf": 32,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0032.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0032.jp2",
+   "sha256": "373f65417884bd72c159aaed0a192f83df557ac8cb8c7596280f1d7da38d676c"
+  },
+  {
+   "leaf": 33,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0033.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0033.jp2",
+   "sha256": "9fdece25257e574d1156cdcab8ffb5f7f4c93cff40803b90b221a351899aff81"
+  },
+  {
+   "leaf": 34,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0034.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0034.jp2",
+   "sha256": "0548cf80df27a74a373df37927b1f202e90addb20334c675a31c861ba07d9e44"
+  },
+  {
+   "leaf": 35,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0035.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0035.jp2",
+   "sha256": "8f804127c89fb147baa63ab3b22aae9104eb31af9312ea200ffa04c5e1b5c57f"
+  },
+  {
+   "leaf": 36,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0036.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0036.jp2",
+   "sha256": "145479193c62e23e814ed8f367961144c3a8e2d6d3495daf68cb273805e192a9"
+  },
+  {
+   "leaf": 37,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0037.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0037.jp2",
+   "sha256": "22ad5ba8547b0db2b2456dd86915c3759d7ae67d4ce9e975320b9b00562a884e"
+  },
+  {
+   "leaf": 38,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0038.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0038.jp2",
+   "sha256": "205ed20a565bbbcf0307d5cfdc1bfdac9d093ee18f61c0597e1fb044f776f5e9"
+  },
+  {
+   "leaf": 39,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0039.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0039.jp2",
+   "sha256": "7225381ecb4a89af1c2a1e619239ecfdcfbab2ce04ca7dddedb213e6704a1b23"
+  },
+  {
+   "leaf": 40,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0040.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0040.jp2",
+   "sha256": "aa4c5776ca76b2067d3ff53601fed65378ae609553850efa9dd3d32f0aa97bdd"
+  },
+  {
+   "leaf": 41,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0041.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0041.jp2",
+   "sha256": "c4f45a6e5e3ce02b2ca7ddb39c7ead743119f3d39402ac2fea960736cd230f71"
+  },
+  {
+   "leaf": 42,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0042.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0042.jp2",
+   "sha256": "aad2940dd05e42eb9682fb886ad4bc352b228216409e1e2379c6a27ef0df022b"
+  },
+  {
+   "leaf": 43,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0043.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0043.jp2",
+   "sha256": "dbb258d7cd17522ef60c16cfe92ae99cdc1473dd125c473f419ddf6efc2469fd"
+  },
+  {
+   "leaf": 44,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0044.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0044.jp2",
+   "sha256": "43f875f95d124d120248f5a04fc12c11dd6862cc87b7d5bdb093a9435556b41a"
+  },
+  {
+   "leaf": 45,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0045.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0045.jp2",
+   "sha256": "1045ae01cd49138aa17e890aa3582f40466ef8abc910a4d971836656d5eebc5f"
+  },
+  {
+   "leaf": 46,
+   "role": "text",
+   "file": "saureliiaugustin0000carh_0046.jp2",
+   "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_jp2.zip/saureliiaugustin0000carh_jp2/saureliiaugustin0000carh_0046.jp2",
+   "sha256": "197967f741d1055b4e92dcb240621a09210ef0f8f4f57c3947902347661c514e"
+  }
+ ],
+ "compare": [
+  {
+   "text": "confessions/1.json",
+   "out": "compare-book1"
+  }
+ ]
+}

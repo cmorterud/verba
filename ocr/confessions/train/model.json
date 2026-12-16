@@ -1,0 +1,16 @@
+{
+ "model": "lat_verba.traineddata",
+ "sha256": "b7af57c6b291f5afd349332f91b69fe77d0268f555c1db3b28f93548d0210cb0",
+ "size": 7488276,
+ "start_model": {
+  "name": "tessdata_best lat",
+  "sha256": "60054dd32ac03ebd9b4f87d0665bd491a7ffe0d3ee99ceb91aefaf348b65e94f"
+ },
+ "tesstrain_commit": "405346a3a67d8e4e049341d1da6a4b752e0b8351",
+ "iterations": 6000,
+ "trained_on": "ocr/confessions/train/lines.json (set: train)",
+ "scored_on": "ocr/confessions/train/lines.json (set: eval), see eval.json",
+ "run": "https://github.com/cmorterud/verba/actions/runs/49686561724",
+ "commit": "027a9c9eace154d51503d2cd6e95b7afb27f6d16",
+ "date": "2026-12-16"
+}
