@@ -1,0 +1,70 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Move per-word OCR data that is still committed (page files, words.json, cross-check and
+# grammar files) out of git: upload it to each source's GitHub Release, commit the sha256
+# pointers (*.ref.json) and untrack the files (tools/ocr/bulk.py). ocr.yml does this itself
+# after every run; this workflow is for data committed before that, e.g. a branch that
+# predates bulk.py after merging main. Running it again finds nothing left to move.
+name: Move OCR data out of git
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - ".github/workflows/ocr-bulk.yml"
+      - "ocr/bulk-move.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ocr-bulk-${{ github.ref }}
+
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
+
+jobs:
+  move:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Upload, write pointers, untrack
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          # gzipped word lists from before bulk.py: unpack, so they're stored the same way
+          for gz in ocr/*/words.json.gz ocr/*/crosscheck*.json.gz; do
+            [ -f "$gz" ] || continue
+            gunzip -kf "$gz"; git rm -q --cached "$gz"; rm "$gz"
+          done
+          for d in ocr/*/; do
+            d=${d%/}
+            tracked=$(git ls-files "$d" | grep -E '^ocr/[^/]+/([0-9]{4,}|words|words-raw|grammar|crosscheck(-[a-z0-9-]+)?)\.json$' || true)
+            [ -n "$tracked" ] || continue
+            python3 tools/ocr/bulk.py push "$d"
+            echo "$tracked" | xargs git rm -q --cached
+            echo "$tracked" >> /tmp/moved.txt
+            git add "$d"/*.ref.json
+            python3 tools/ocr/bulk.py check "$d"
+          done
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --cached --quiet; then echo "nothing left in git to move"; exit 0; fi
+          git diff --cached --stat | tail -3
+          # the moved files are uploaded and pinned: remove the local copies, so a rebase onto
+          # newer commits (which may still track them) doesn't trip over them
+          xargs rm -f < /tmp/moved.txt
+          git commit -q -m "Move per-word OCR data out of git, pinned by sha256 (tools/ocr/bulk.py)" \
+            -m "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          for i in 1 2 3 4 5; do
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git pull -q --rebase origin "$GITHUB_REF_NAME" || exit 1
+          done
+          exit 1

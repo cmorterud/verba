@@ -22,12 +22,13 @@ import re
 import sys
 
 from common import load_manifest, norm_token, save_json
+from bulk import ensure_local  # noqa: E402
 
 
 def ocr_tokens(ocr_dir, leaves=None):
     """Words read from the scans (after logged fixes), from build_words.js's words.json.
     leaves: optional [first, last] range, so one book is compared only with its own pages."""
-    with open(os.path.join(ocr_dir, "words.json"), encoding="utf-8") as f:
+    with open(ensure_local(os.path.join(ocr_dir, "words.json")), encoding="utf-8") as f:
         data = json.load(f)
     out = []  # (normalized, reading, leaf, bbox, conf, word record)
     for w in data["words"]:

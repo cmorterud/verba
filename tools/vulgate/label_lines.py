@@ -39,6 +39,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ocr"))
 from common import load_manifest, norm_token, save_json  # noqa: E402
+from bulk import ensure_local  # noqa: E402
 
 N = 5
 PAD = 6
@@ -128,7 +129,7 @@ def main():
         leaf = page["leaf"]
         if page["role"] != "text" or not lo <= leaf <= hi:
             continue
-        data = load_manifest(os.path.join(a.ocr_dir, f"{leaf:04d}.json"))
+        data = load_manifest(ensure_local(os.path.join(a.ocr_dir, f"{leaf:04d}.json")))
         # flatten: (line no, word no, text, conf, normalized)
         flat = [(n, k, w[0], w[5], norm_token(w[0]))
                 for n, line in enumerate(data["lines"]) for k, w in enumerate(line["words"])]

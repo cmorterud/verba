@@ -35,6 +35,7 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import norm_token, save_json  # noqa: E402
+from bulk import ensure_local  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
@@ -79,7 +80,7 @@ def to_roman(n):
 
 
 def load(path):
-    with open(path, encoding="utf-8") as f:
+    with open(ensure_local(path), encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -380,7 +381,7 @@ def cross_readings(src):
     """For each word of `src`, the final reading of the same word on the other printing
     (ocr/<src>/crosscheck-words.json lines the two scans up word for word)."""
     path = os.path.join(ROOT, "ocr", src, "crosscheck-words.json")
-    if not os.path.exists(path):
+    if not os.path.exists(path) and not os.path.exists(path + ".ref.json"):
         return {}
     cc = load(path)
     a, b = (cc["first"], cc["second"]) if cc["second"] == src else (cc["second"], cc["first"])

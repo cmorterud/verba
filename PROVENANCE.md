@@ -14,7 +14,7 @@ printed edition. Each text is traced back to page images of that edition:
    image settings, chosen by trying several and keeping the one whose output the
    Verba engine parses best, and `run.json` the Tesseract version, a hash of the Latin
    model it used and the GitHub Actions run that produced it.
-4. **The word list.** `ocr/<id>/words.json` keeps, for every word, what the OCR read
+4. **The word list.** `ocr/<id>/words.json` (kept out of git, see below) keeps, for every word, what the OCR read
    (`ocr`), the final reading (`text`) and, where they differ, why (`rule`):
    - `split` / `joined`: words the OCR ran together or broke apart ("ethomo" to "et homo")
    - `letter-swap`: the only common Latin word one typical OCR confusion away
@@ -41,6 +41,23 @@ the size). Each job downloads, checks and reads only its own pages, and one coll
 per source merges them, runs the word and grammar checks, writes the comparison and
 commits to `ocr/<id>/`. Run it by hand with a list of sources (for example
 `confessions-1837 vulgate`); a push runs the sources whose manifest changed.
+
+## Where the per-word data is kept
+
+The page files (`ocr/<id>/NNNN.json`), the word list (`words.json`) and the cross-check and
+grammar files (`crosscheck*.json`, `grammar.json`) hold data about every single word: for
+the Vulgate about 100 MB a run, for Aquinas's opera omnia several GB, and git would keep
+every run forever. To keep the repository within GitHub's limits (about 1 GB), they are
+stored as assets of a GitHub Release, one per source (tag `ocr-data-<id>`), and git keeps a
+pointer next to where each file would be: `words.json.ref.json`, `pages.ref.json` (with the
+sha256 of every page file), and so on. Each pointer names the asset and its sha256; assets
+are named by the hash of what they hold and never replaced, so every commit still names
+exactly the data it was built from, and `tools/ocr/bulk.py` refuses a download whose hash
+doesn't match. `python3 tools/ocr/bulk.py fetch ocr/<id>` downloads them (the Python tools
+and `build_words.js` do this by themselves when a file is missing); `ocr.yml` uploads a
+run's data and commits the pointers. The text (`ocr/<id>/text/`), corrections, manifests,
+reports and the reader's scan maps stay in git. Files committed before this (up to commit
+4d135034) are still in the git history.
 
 ## Status
 

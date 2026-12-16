@@ -26,6 +26,10 @@ const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const RAW = process.argv.includes("--raw");
 const [manifestPath, ocrDir] = args;
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+// page files and grammar.json are kept out of git (tools/ocr/bulk.py): fetch any that a
+// pointer names and that aren't here yet; files already here are never replaced
+if (fs.readdirSync(ocrDir).some((n) => n.endsWith(".ref.json")))
+  require("child_process").execFileSync("python3", [path.join(__dirname, "bulk.py"), "fetch", ocrDir], { stdio: "inherit" });
 const LOW_CONFIDENCE = 60;
 
 // ---- normalizing and parsing --------------------------------------------------------

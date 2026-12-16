@@ -22,6 +22,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 from common import load_manifest, save_json
+from bulk import ensure_local  # noqa: E402
 
 PER_SHEET = 12
 WIDTH = 1300
@@ -36,7 +37,7 @@ def find_image(image_dir, page):
 
 
 def items_to_review(ocr_dir):
-    with open(os.path.join(ocr_dir, "words.json"), encoding="utf-8") as f:
+    with open(ensure_local(os.path.join(ocr_dir, "words.json")), encoding="utf-8") as f:
         words = json.load(f)["words"]
     key = lambda w: (w["leaf"], tuple(w["bbox"]))
     chosen = {}

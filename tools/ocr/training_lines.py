@@ -25,6 +25,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import load_manifest, save_json  # noqa: E402
+from bulk import ensure_local  # noqa: E402
 
 PAD = 6  # pixels around the line, in the original image
 
@@ -47,7 +48,7 @@ def main():
     holdout = {int(x) for x in a.holdout.split(",") if x}
 
     manifest = load_manifest(a.manifest)
-    words = json.load(open(os.path.join(a.ocr_dir, "words.json")))["words"]
+    words = json.load(open(ensure_local(os.path.join(a.ocr_dir, "words.json"))))["words"]
     settings = {"min_width": 2400}
     sp = os.path.join(a.ocr_dir, "settings.json")
     if os.path.exists(sp):
@@ -85,7 +86,7 @@ def main():
         if page.get("role") != "text":
             continue
         leaf = page["leaf"]
-        data = json.load(open(os.path.join(a.ocr_dir, f"{leaf:04d}.json")))
+        data = json.load(open(ensure_local(os.path.join(a.ocr_dir, f"{leaf:04d}.json"))))
         path = image_for(a.scans_dir, page)
         if not path:
             print(f"leaf {leaf}: no image, skipped")
