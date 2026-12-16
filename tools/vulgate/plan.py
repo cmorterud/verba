@@ -25,7 +25,6 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ocr"))
 from common import load_manifest, norm_text, save_json  # noqa: E402
 from discover_ia import archive_members, djvu_pages, download_url, item_metadata, IA  # noqa: E402
-from fetch_scans import download  # noqa: E402
 
 CACHE = os.environ.get("PLAN_CACHE", "/tmp/plan-cache")
 
@@ -33,6 +32,7 @@ CACHE = os.environ.get("PLAN_CACHE", "/tmp/plan-cache")
 def fetch_djvu(ident):
     """Download a volume's DjVu XML to the cache (resuming a dropped connection) and return
     its path. Streaming a large file straight into the parser timed out on the Archive."""
+    from fetch_scans import download  # imported here: it needs Pillow, which only this step uses
     meta = item_metadata(ident)
     djvu = next(f["name"] for f in meta["files"] if f["name"].endswith("_djvu.xml"))
     os.makedirs(CACHE, exist_ok=True)
