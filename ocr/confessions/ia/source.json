@@ -4,5 +4,10 @@
  "url": "https://archive.org/download/saureliiaugustin0000carh/saureliiaugustin0000carh_djvu.xml",
  "md5": "c3294cff959f91487abe6e1fa4bc821c",
  "sha1": "68b1436aa5978d7b37c3c8d5a1374b9ad6854c1e",
- "size": "6946176"
+ "size": "6946176",
+ "engine": {
+  "ocr": "tesseract 5.3.0-6-g76ae",
+  "ocr_module_version": "0.0.21",
+  "ocr_detected_lang": "la"
+ }
 }
