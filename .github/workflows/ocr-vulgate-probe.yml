@@ -1,0 +1,26 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+# List Internet Archive candidates for a public domain Vulgate scan (the workspace
+# can't reach archive.org; Actions can). Commits sources/vulgate/candidates.json.
+name: Vulgate scan candidates
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ["tools/vulgate/probe_ia.py", ".github/workflows/ocr-vulgate-probe.yml"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: mkdir -p sources/vulgate && python3 tools/vulgate/probe_ia.py sources/vulgate/candidates.json
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources/vulgate || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Vulgate scan candidates" && git pull -q --rebase && git push
