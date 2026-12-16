@@ -3961,5 +3961,7176 @@
    "ocr": "adstans"
   },
   "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   1248,
+   1502,
+   1394,
+   1535
+  ],
+  "ocr": "utrun:",
+  "reading": "utrum",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'utrum' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   526,
+   1830,
+   671,
+   1880
+  ],
+  "ocr": "(om.",
+  "reading": "(Rom.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads '(Rom.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   972,
+   525,
+   1064,
+   560
+  ],
+  "ocr": "me,",
+  "reading": "me,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   790,
+   1122,
+   876,
+   1160
+  ],
+  "ocr": "3iut",
+  "reading": "Aut",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Aut' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   240,
+   1343,
+   314,
+   1383
+  ],
+  "ocr": "III.",
+  "reading": "III.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   436,
+   1729,
+   695,
+   1770
+  ],
+  "ocr": "eifunderis.",
+  "reading": "effunderis.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'effunderis.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   1175,
+   1787,
+   1223,
+   1822
+  ],
+  "ocr": "íu",
+  "reading": "tu",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'tu' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   1219,
+   248,
+   1417,
+   297
+  ],
+  "ocr": "Sunme,",
+  "reading": "Summe,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Summe,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   760,
+   751,
+   865,
+   792
+  ],
+  "ocr": "tibi!",
+  "reading": "tibi!",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   636,
+   1869,
+   756,
+   1909
+  ],
+  "ocr": "Ecce",
+  "reading": "Ecce",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 30,
+  "bbox": [
+   305,
+   1679,
+   376,
+   1716
+  ],
+  "ocr": "Tu",
+  "reading": "Tu",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 30,
+  "bbox": [
+   1021,
+   1782,
+   1232,
+   1822
+  ],
+  "ocr": "atfectum",
+  "reading": "affectum",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'affectum' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 30,
+  "bbox": [
+   1333,
+   2067,
+   1372,
+   2094
+  ],
+  "ocr": "e",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'et' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 30,
+  "bbox": [
+   1269,
+   2166,
+   1378,
+   2206
+  ],
+  "ocr": "aihil",
+  "reading": "nihil",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'nihil' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   960,
+   572,
+   1118,
+   626
+  ],
+  "ocr": "JItaque",
+  "reading": "Itaque",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Itaque' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   361,
+   639,
+   522,
+   677
+  ],
+  "ocr": "voccs,",
+  "reading": "voces,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'voces,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   51,
+   694,
+   196,
+   734
+  ],
+  "ocr": "pauca",
+  "reading": "pauca",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   867,
+   796,
+   1142,
+   850
+  ],
+  "ocr": "indigoabar",
+  "reading": "indignabar",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'indignabar' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   50,
+   1183,
+   167,
+   1224
+  ],
+  "ocr": "nihil",
+  "reading": "nihil",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   49,
+   1700,
+   179,
+   1728
+  ],
+  "ocr": "meae",
+  "reading": "meae",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   1173,
+   1755,
+   1219,
+   1789
+  ],
+  "ocr": "ct",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'et' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   42,
+   663,
+   141,
+   700
+  ],
+  "ocr": "10s,",
+  "reading": "nos,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'nos,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   211,
+   1265,
+   280,
+   1303
+  ],
+  "ocr": "TTu",
+  "reading": "Tu",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Tu' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   814,
+   252,
+   947,
+   301
+  ],
+  "ocr": "Quod",
+  "reading": "Quod",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   1100,
+   1203,
+   1269,
+   1254
+  ],
+  "ocr": "omnia,",
+  "reading": "omnia,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   156,
+   1958,
+   408,
+   1998
+  ],
+  "ocr": "nondumte",
+  "reading": "nondumte",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 37,
+  "bbox": [
+   1312,
+   1186,
+   1391,
+   1225
+  ],
+  "ocr": "ilie",
+  "reading": "ille",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'ille' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 37,
+  "bbox": [
+   50,
+   1466,
+   183,
+   1521
+  ],
+  "ocr": "BRogo",
+  "reading": "Rogo",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Rogo' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   700,
+   2080,
+   923,
+   2119
+  ],
+  "ocr": "meoruni;",
+  "reading": "meorum;",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'meorum;' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 40,
+  "bbox": [
+   943,
+   724,
+   1171,
+   763
+  ],
+  "ocr": "Homcerus",
+  "reading": "Homerus",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Homerus' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   1296,
+   2084,
+   1365,
+   2123
+  ],
+  "ocr": "Ita",
+  "reading": "Ita",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   991,
+   797,
+   1171,
+   835
+  ],
+  "ocr": "ommnino",
+  "reading": "omnino",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'omnino' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   70,
+   886,
+   341,
+   928
+  ],
+  "ocr": "libidines",
+  "reading": "libidines",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   73,
+   1507,
+   224,
+   1549
+  ],
+  "ocr": "minor",
+  "reading": "minor",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   769,
+   1572,
+   965,
+   1678
+  ],
+  "ocr": "prodise",
+  "reading": "prodige",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'prodige' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   79,
+   1676,
+   273,
+   1717
+  ],
+  "ocr": "dederas",
+  "reading": "dederas",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   539,
+   2184,
+   748,
+   2238
+  ],
+  "ocr": "syliabae",
+  "reading": "syllabae",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'syllabae' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   237,
+   882,
+   484,
+   931
+  ],
+  "ocr": "üinsectans,",
+  "reading": "insectans,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'insectans,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   1232,
+   928,
+   1384,
+   962
+  ],
+  "ocr": "custo.",
+  "reading": "custo.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   46,
+   1265,
+   93,
+   1305
+  ],
+  "ocr": "in",
+  "reading": "in",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   49,
+   1782,
+   200,
+   1820
+  ],
+  "ocr": "meus,",
+  "reading": "meus,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   1016,
+   1767,
+   1199,
+   1809
+  ],
+  "ocr": "CGratias",
+  "reading": "Gratias",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Gratias' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 46,
+  "bbox": [
+   258,
+   1171,
+   312,
+   1211
+  ],
+  "ocr": "II.",
+  "reading": "II.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   65,
+   950,
+   141,
+   994
+  ],
+  "ocr": "est,",
+  "reading": "est,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   66,
+   1224,
+   246,
+   1265
+  ],
+  "ocr": "excessi",
+  "reading": "excessi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   69,
+   1280,
+   180,
+   1329
+  ],
+  "ocr": "Quis",
+  "reading": "Quis",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   66,
+   1338,
+   431,
+   1378
+  ],
+  "ocr": "misericorditer",
+  "reading": "misericorditer",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   66,
+   1392,
+   400,
+   1434
+  ],
+  "ocr": "offensionibus",
+  "reading": "offensionibus",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   64,
+   1450,
+   129,
+   1489
+  ],
+  "ocr": "ita",
+  "reading": "ita",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   63,
+   1517,
+   245,
+   1558
+  ],
+  "ocr": "possem,",
+  "reading": "possem,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   60,
+   1673,
+   149,
+   1713
+  ],
+  "ocr": "Ubi",
+  "reading": "Ubi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   61,
+   1734,
+   190,
+   1779
+  ],
+  "ocr": "tuae,",
+  "reading": "tuae,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   65,
+   1798,
+   165,
+   1825
+  ],
+  "ocr": "cum",
+  "reading": "cum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   64,
+   1842,
+   252,
+   1881
+  ],
+  "ocr": "vesania",
+  "reading": "vesania",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   63,
+   2015,
+   259,
+   2060
+  ],
+  "ocr": "tantum,",
+  "reading": "tantum,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   58,
+   2174,
+   214,
+   2216
+  ],
+  "ocr": "studia",
+  "reading": "studia",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 48,
+  "bbox": [
+   64,
+   508,
+   224,
+   561
+  ],
+  "ocr": "generi",
+  "reading": "generi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 48,
+  "bbox": [
+   1274,
+   627,
+   1390,
+   680
+  ],
+  "ocr": "Iegit",
+  "reading": "legit",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'legit' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 48,
+  "bbox": [
+   862,
+   680,
+   1144,
+   721
+  ],
+  "ocr": "clamandum",
+  "reading": "clamandum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 49,
+  "bbox": [
+   581,
+   661,
+   655,
+   701
+  ],
+  "ocr": "Illi",
+  "reading": "Illi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 49,
+  "bbox": [
+   406,
+   1726,
+   511,
+   1768
+  ],
+  "ocr": "Non",
+  "reading": "Non",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 50,
+  "bbox": [
+   1160,
+   2177,
+   1387,
+   2220
+  ],
+  "ocr": "dedecore",
+  "reading": "dedecore",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   68,
+   486,
+   203,
+   535
+  ],
+  "ocr": "atque",
+  "reading": "atque",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   71,
+   661,
+   218,
+   703
+  ],
+  "ocr": "neque",
+  "reading": "neque",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   71,
+   873,
+   194,
+   914
+  ],
+  "ocr": "nodo",
+  "reading": "nodo",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   73,
+   928,
+   271,
+   983
+  ],
+  "ocr": "Propter",
+  "reading": "Propter",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   73,
+   985,
+   344,
+   1035
+  ],
+  "ocr": "admittitur,",
+  "reading": "admittitur,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   72,
+   1097,
+   271,
+   1138
+  ],
+  "ocr": "Domine",
+  "reading": "Domine",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   72,
+   1209,
+   200,
+   1251
+  ],
+  "ocr": "Deus",
+  "reading": "Deus",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   76,
+   1489,
+   357,
+   1543
+  ],
+  "ocr": "adparuerit,",
+  "reading": "adparuerit,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   77,
+   1551,
+   125,
+   1587
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   75,
+   1714,
+   226,
+   1755
+  ],
+  "ocr": "voluit",
+  "reading": "voluit",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   77,
+   1770,
+   253,
+   1825
+  ],
+  "ocr": "aliquid",
+  "reading": "aliquid",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   79,
+   1826,
+   377,
+   1869
+  ],
+  "ocr": "homicidium",
+  "reading": "homicidium",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   80,
+   1941,
+   273,
+   1983
+  ],
+  "ocr": "vecordi",
+  "reading": "vecordi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   86,
+   2066,
+   240,
+   2105
+  ],
+  "ocr": "causa,",
+  "reading": "causa,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   85,
+   2223,
+   224,
+   2278
+  ],
+  "ocr": "urbe,",
+  "reading": "urbe,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 52,
+  "bbox": [
+   1215,
+   220,
+   1401,
+   269
+  ],
+  "ocr": "proptez",
+  "reading": "propter",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'propter' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 52,
+  "bbox": [
+   68,
+   658,
+   269,
+   699
+  ],
+  "ocr": "Puichra",
+  "reading": "Pulchra",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Pulchra' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 52,
+  "bbox": [
+   892,
+   1393,
+   937,
+   1426
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 54,
+  "bbox": [
+   626,
+   1277,
+   855,
+   1329
+  ],
+  "ocr": "amplius",
+  "reading": "amplius",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 54,
+  "bbox": [
+   224,
+   1498,
+   342,
+   1540
+  ],
+  "ocr": "VIII.",
+  "reading": "VIII.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 55,
+  "bbox": [
+   850,
+   1779,
+   918,
+   1818
+  ],
+  "ocr": "\"e",
+  "reading": "Te",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Te' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 57,
+  "bbox": [
+   733,
+   488,
+   888,
+   515
+  ],
+  "ocr": "earum",
+  "reading": "earum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 57,
+  "bbox": [
+   1221,
+   1986,
+   1372,
+   2027
+  ],
+  "ocr": "officio",
+  "reading": "officio",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 58,
+  "bbox": [
+   551,
+   1682,
+   724,
+   1731
+  ],
+  "ocr": "fruetus",
+  "reading": "fructus",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'fructus' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 58,
+  "bbox": [
+   111,
+   2233,
+   424,
+   2291
+  ],
+  "ocr": "gloriaptium!",
+  "reading": "gloriantium!",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'gloriantium!' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 59,
+  "bbox": [
+   1295,
+   308,
+   1403,
+   359
+  ],
+  "ocr": "(hoc",
+  "reading": "(hoc",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 59,
+  "bbox": [
+   91,
+   2051,
+   149,
+   2090
+  ],
+  "ocr": "ad",
+  "reading": "ad",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 59,
+  "bbox": [
+   93,
+   2218,
+   311,
+   2264
+  ],
+  "ocr": "ardebam",
+  "reading": "ardebam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   955,
+   673,
+   1125,
+   725
+  ],
+  "ocr": "Vdete,",
+  "reading": "Videte,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Videte,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   81,
+   887,
+   302,
+   928
+  ],
+  "ocr": "inhobitat",
+  "reading": "inhabitat",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'inhabitat' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   756,
+   1006,
+   870,
+   1046
+  ],
+  "ocr": "mihi",
+  "reading": "mihi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   342,
+   1837,
+   498,
+   1891
+  ],
+  "ocr": "Ttaque",
+  "reading": "Itaque",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Itaque' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   963,
+   2009,
+   1238,
+   2060
+  ],
+  "ocr": "humilem,",
+  "reading": "humilem,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 61,
+  "bbox": [
+   1022,
+   759,
+   1191,
+   801
+  ],
+  "ocr": "Sancti.",
+  "reading": "Sancti.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 61,
+  "bbox": [
+   1292,
+   1102,
+   1384,
+   1141
+  ],
+  "ocr": "tue,",
+  "reading": "tua,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'tua,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 61,
+  "bbox": [
+   754,
+   1888,
+   848,
+   1928
+  ],
+  "ocr": "iliis",
+  "reading": "illis",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'illis' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 62,
+  "bbox": [
+   997,
+   1501,
+   1325,
+   1557
+  ],
+  "ocr": "peregrinabar",
+  "reading": "peregrinabar",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 62,
+  "bbox": [
+   1083,
+   1904,
+   1261,
+   1932
+  ],
+  "ocr": "carmep",
+  "reading": "carmen",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'carmen' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 63,
+  "bbox": [
+   1102,
+   311,
+   1178,
+   349
+  ],
+  "ocr": "Tu",
+  "reading": "Tu",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 63,
+  "bbox": [
+   340,
+   420,
+   525,
+   461
+  ],
+  "ocr": "Offendi",
+  "reading": "Offendi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 64,
+  "bbox": [
+   91,
+   593,
+   355,
+   632
+  ],
+  "ocr": "cohveniat:",
+  "reading": "conveniat:",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'conveniat:' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 64,
+  "bbox": [
+   92,
+   2205,
+   341,
+   2256
+  ],
+  "ocr": "quemiibet",
+  "reading": "quemlibet",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'quemlibet' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 65,
+  "bbox": [
+   1276,
+   403,
+   1410,
+   442
+  ],
+  "ocr": "simui",
+  "reading": "simul",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'simul' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 65,
+  "bbox": [
+   240,
+   793,
+   358,
+   834
+  ],
+  "ocr": "VHI.",
+  "reading": "VIII.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'VIII.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 65,
+  "bbox": [
+   73,
+   1352,
+   277,
+   1394
+  ],
+  "ocr": "libidinis",
+  "reading": "libidinis",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 69,
+  "bbox": [
+   194,
+   1278,
+   291,
+   1318
+  ],
+  "ocr": "XIl.",
+  "reading": "XII.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'XII.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 70,
+  "bbox": [
+   1020,
+   1626,
+   1127,
+   1666
+  ],
+  "ocr": "illac",
+  "reading": "illac",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 71,
+  "bbox": [
+   218,
+   463,
+   272,
+   503
+  ],
+  "ocr": "II.",
+  "reading": "II.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 71,
+  "bbox": [
+   1059,
+   1697,
+   1382,
+   1738
+  ],
+  "ocr": "immortaliter",
+  "reading": "immortaliter",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 71,
+  "bbox": [
+   55,
+   2211,
+   98,
+   2242
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 72,
+  "bbox": [
+   100,
+   301,
+   248,
+   336
+  ],
+  "ocr": "ventos",
+  "reading": "ventos",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 72,
+  "bbox": [
+   1281,
+   1635,
+   1414,
+   1688
+  ],
+  "ocr": "capiü",
+  "reading": "capiti",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'capiti' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   17,
+   289,
+   175,
+   343
+  ],
+  "ocr": "primis",
+  "reading": "primis",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   18,
+   458,
+   155,
+   496
+  ],
+  "ocr": "aliam",
+  "reading": "aliam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   15,
+   679,
+   295,
+   720
+  ],
+  "ocr": "rhetoricam",
+  "reading": "rhetoricam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   428,
+   1129,
+   566,
+   1183
+  ],
+  "ocr": "longe",
+  "reading": "longe",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   19,
+   1519,
+   144,
+   1561
+  ],
+  "ocr": "mihi.",
+  "reading": "mihi.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   20,
+   1578,
+   67,
+   1617
+  ],
+  "ocr": "in",
+  "reading": "in",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   21,
+   1645,
+   105,
+   1673
+  ],
+  "ocr": "nec",
+  "reading": "nec",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   20,
+   1689,
+   168,
+   1728
+  ],
+  "ocr": "bonus",
+  "reading": "bonus",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   72,
+   311,
+   153,
+   350
+  ],
+  "ocr": "ille",
+  "reading": "ille",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   75,
+   367,
+   385,
+   409
+  ],
+  "ocr": "consolationi",
+  "reading": "consolationi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   73,
+   548,
+   196,
+   575
+  ],
+  "ocr": "mors",
+  "reading": "mors",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   76,
+   827,
+   201,
+   866
+  ],
+  "ocr": "eum;",
+  "reading": "eum;",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   74,
+   871,
+   193,
+   912
+  ],
+  "ocr": "sicut",
+  "reading": "sicut",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   72,
+   1039,
+   228,
+   1091
+  ],
+  "ocr": "valde;",
+  "reading": "valde;",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   74,
+   1152,
+   228,
+   1191
+  ],
+  "ocr": "verior",
+  "reading": "verior",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   70,
+   1332,
+   171,
+   1360
+  ],
+  "ocr": "meo",
+  "reading": "meo",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   69,
+   1436,
+   276,
+   1484
+  ],
+  "ocr": "tempore",
+  "reading": "tempore",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   71,
+   1487,
+   150,
+   1527
+  ],
+  "ocr": "abs",
+  "reading": "abs",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   73,
+   1543,
+   140,
+   1582
+  ],
+  "ocr": "ori",
+  "reading": "ori",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   69,
+   1599,
+   136,
+   1638
+  ],
+  "ocr": "An",
+  "reading": "An",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   66,
+   1766,
+   367,
+   1820
+  ],
+  "ocr": "ploraremus,",
+  "reading": "ploraremus,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   67,
+   1823,
+   210,
+   1876
+  ],
+  "ocr": "igitur",
+  "reading": "igitur",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   67,
+   1891,
+   250,
+   1932
+  ],
+  "ocr": "gemere",
+  "reading": "gemere",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   66,
+   1934,
+   197,
+   1978
+  ],
+  "ocr": "dulce",
+  "reading": "dulce",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   1053,
+   1946,
+   1195,
+   1987
+  ],
+  "ocr": "Recte",
+  "reading": "Recte",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   63,
+   1995,
+   292,
+   2045
+  ],
+  "ocr": "precibus,",
+  "reading": "precibus,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   63,
+   2162,
+   274,
+   2210
+  ],
+  "ocr": "petebam",
+  "reading": "petebam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 76,
+  "bbox": [
+   1299,
+   1820,
+   1361,
+   1859
+  ],
+  "ocr": "de",
+  "reading": "de",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 76,
+  "bbox": [
+   1234,
+   2040,
+   1355,
+   2081
+  ],
+  "ocr": "forte",
+  "reading": "forte",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 76,
+  "bbox": [
+   190,
+   2208,
+   286,
+   2249
+  ],
+  "ocr": "Vil.",
+  "reading": "VII.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'VII.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   125,
+   381,
+   209,
+   409
+  ],
+  "ocr": "nec",
+  "reading": "nec",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   125,
+   481,
+   201,
+   521
+  ],
+  "ocr": "ubi",
+  "reading": "ubi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   122,
+   538,
+   406,
+   589
+  ],
+  "ocr": "nemoribus,",
+  "reading": "nemoribus,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   543,
+   610,
+   629,
+   638
+  ],
+  "ocr": "nec",
+  "reading": "nec",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   119,
+   649,
+   355,
+   702
+  ],
+  "ocr": "voluptate",
+  "reading": "voluptate",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   819,
+   713,
+   1087,
+   756
+  ],
+  "ocr": "Horrebant",
+  "reading": "Horrebant",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   120,
+   761,
+   221,
+   812
+  ],
+  "ocr": "lux;",
+  "reading": "lux;",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   123,
+   824,
+   168,
+   858
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   121,
+   875,
+   167,
+   913
+  ],
+  "ocr": "in",
+  "reading": "in",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   120,
+   987,
+   350,
+   1028
+  ],
+  "ocr": "miseriae.",
+  "reading": "miseriae.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   121,
+   1043,
+   345,
+   1094
+  ],
+  "ocr": "sciebam,",
+  "reading": "sciebam,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 78,
+  "bbox": [
+   58,
+   1216,
+   211,
+   1252
+  ],
+  "ocr": "otus",
+  "reading": "motus",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'motus' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 78,
+  "bbox": [
+   62,
+   1379,
+   128,
+   1417
+  ],
+  "ocr": "sic",
+  "reading": "sic",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 78,
+  "bbox": [
+   485,
+   1547,
+   606,
+   1586
+  ],
+  "ocr": "Hinc",
+  "reading": "Hinc",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   95,
+   381,
+   203,
+   420
+  ],
+  "ocr": "alibi",
+  "reading": "alibi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   93,
+   548,
+   222,
+   601
+  ],
+  "ocr": "quasi",
+  "reading": "quasi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   91,
+   602,
+   297,
+   658
+  ],
+  "ocr": "perfecta",
+  "reading": "perfecta",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   89,
+   716,
+   283,
+   757
+  ],
+  "ocr": "tendunt",
+  "reading": "tendunt",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   93,
+   784,
+   148,
+   813
+  ],
+  "ocr": "eo",
+  "reading": "eo",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   92,
+   890,
+   197,
+   926
+  ],
+  "ocr": "sunt",
+  "reading": "sunt",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   92,
+   998,
+   331,
+   1052
+  ],
+  "ocr": "peragitur",
+  "reading": "peragitur",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   91,
+   1171,
+   137,
+   1207
+  ],
+  "ocr": "te",
+  "reading": "te",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   95,
+   1347,
+   195,
+   1375
+  ],
+  "ocr": "eam",
+  "reading": "eam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   95,
+   1396,
+   141,
+   1431
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   93,
+   1459,
+   185,
+   1487
+  ],
+  "ocr": "non",
+  "reading": "non",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   95,
+   1572,
+   195,
+   1599
+  ],
+  "ocr": "cum",
+  "reading": "cum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   921,
+   2123,
+   1043,
+   2164
+  ],
+  "ocr": "Ecce",
+  "reading": "Ecce",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 80,
+  "bbox": [
+   618,
+   680,
+   678,
+   720
+  ],
+  "ocr": "Ut",
+  "reading": "Ut",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 81,
+  "bbox": [
+   36,
+   246,
+   121,
+   286
+  ],
+  "ocr": "quo",
+  "reading": "quo",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 81,
+  "bbox": [
+   40,
+   347,
+   123,
+   386
+  ],
+  "ocr": "erit",
+  "reading": "erit",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 81,
+  "bbox": [
+   42,
+   401,
+   94,
+   441
+  ],
+  "ocr": "ab",
+  "reading": "ab",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 81,
+  "bbox": [
+   42,
+   793,
+   317,
+   834
+  ],
+  "ocr": "abundantia",
+  "reading": "abundantia",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 81,
+  "bbox": [
+   996,
+   1407,
+   1236,
+   1456
+  ],
+  "ocr": "absceessit,",
+  "reading": "abscessit,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'abscessit,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 81,
+  "bbox": [
+   45,
+   1480,
+   287,
+   1522
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 81,
+  "bbox": [
+   214,
+   1973,
+   302,
+   2015
+  ],
+  "ocr": "Dic",
+  "reading": "Dic",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 82,
+  "bbox": [
+   904,
+   318,
+   1122,
+   359
+  ],
+  "ocr": "conciliat",
+  "reading": "conciliat",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 82,
+  "bbox": [
+   395,
+   538,
+   654,
+   591
+  ],
+  "ocr": "pulchrum;",
+  "reading": "pulchrum;",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 82,
+  "bbox": [
+   1208,
+   819,
+   1274,
+   857
+  ],
+  "ocr": "Tuv",
+  "reading": "Tu",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Tu' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 82,
+  "bbox": [
+   1081,
+   874,
+   1293,
+   914
+  ],
+  "ocr": "habemmns",
+  "reading": "habemus",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'habemus' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 83,
+  "bbox": [
+   965,
+   588,
+   1065,
+   615
+  ],
+  "ocr": "amo",
+  "reading": "amo",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 83,
+  "bbox": [
+   79,
+   1589,
+   388,
+   1642
+  ],
+  "ocr": "pectoribus",
+  "reading": "pectoribus",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 83,
+  "bbox": [
+   395,
+   2207,
+   710,
+   2261
+  ],
+  "ocr": "Omnipotens,",
+  "reading": "Omnipotens,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 84,
+  "bbox": [
+   318,
+   1925,
+   443,
+   1964
+  ],
+  "ocr": "illam",
+  "reading": "illam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 84,
+  "bbox": [
+   131,
+   2036,
+   393,
+   2076
+  ],
+  "ocr": "slluminabis",
+  "reading": "illuminabis",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'illuminabis' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   0,
+   284,
+   226,
+   325
+  ],
+  "ocr": "|:onabar",
+  "reading": "conabar",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'conabar' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   0,
+   404,
+   141,
+   437
+  ],
+  "ocr": "iutem",
+  "reading": "autem",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'autem' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   0,
+   465,
+   58,
+   493
+  ],
+  "ocr": "ne",
+  "reading": "me",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'me' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   0,
+   521,
+   140,
+   549
+  ],
+  "ocr": "issem",
+  "reading": "essem",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'essem' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   0,
+   565,
+   93,
+   605
+  ],
+  "ocr": "deo",
+  "reading": "deo",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   0,
+   620,
+   153,
+   660
+  ],
+  "ocr": "nelior",
+  "reading": "melior",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'melior' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   0,
+   732,
+   269,
+   786
+  ],
+  "ocr": "cepellebar,",
+  "reading": "repellebar,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'repellebar,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   0,
+   907,
+   58,
+   951
+  ],
+  "ocr": "ie;",
+  "reading": "te;",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'te;' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   0,
+   1011,
+   103,
+   1052
+  ],
+  "ocr": "nihi",
+  "reading": "mihi",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'mihi' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   0,
+   1068,
+   282,
+   1122
+  ],
+  "ocr": "ingebantur",
+  "reading": "fingebantur",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'fingebantur' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   0,
+   1180,
+   201,
+   1221
+  ],
+  "ocr": "licebam",
+  "reading": "dicebam",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'dicebam' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 86,
+  "bbox": [
+   881,
+   1190,
+   1049,
+   1231
+  ],
+  "ocr": "genere",
+  "reading": "genere",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 86,
+  "bbox": [
+   109,
+   1689,
+   199,
+   1716
+  ],
+  "ocr": "non",
+  "reading": "non",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 86,
+  "bbox": [
+   326,
+   2066,
+   386,
+   2107
+  ],
+  "ocr": "Ekt",
+  "reading": "Et",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Et' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 86,
+  "bbox": [
+   566,
+   2235,
+   722,
+   2290
+  ],
+  "ocr": "legere",
+  "reading": "legere",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 87,
+  "bbox": [
+   1143,
+   1668,
+   1364,
+   1721
+  ],
+  "ocr": "proderat",
+  "reading": "proderat",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 88,
+  "bbox": [
+   552,
+   978,
+   704,
+   1015
+  ],
+  "ocr": "meae,",
+  "reading": "meae,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 88,
+  "bbox": [
+   1202,
+   967,
+   1430,
+   1015
+  ],
+  "ocr": "excitasti,",
+  "reading": "excitasti,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 89,
+  "bbox": [
+   201,
+   242,
+   307,
+   296
+  ],
+  "ocr": "quia",
+  "reading": "quia",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 89,
+  "bbox": [
+   180,
+   298,
+   468,
+   339
+  ],
+  "ocr": "offenderent",
+  "reading": "offenderent",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 89,
+  "bbox": [
+   830,
+   692,
+   924,
+   745
+  ],
+  "ocr": "Ipsi",
+  "reading": "Ipsi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 89,
+  "bbox": [
+   40,
+   971,
+   243,
+   1025
+  ],
+  "ocr": "gaudent",
+  "reading": "gaudent",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 89,
+  "bbox": [
+   39,
+   1026,
+   199,
+   1075
+  ],
+  "ocr": "homo,",
+  "reading": "homo,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 89,
+  "bbox": [
+   759,
+   2039,
+   912,
+   2093
+  ],
+  "ocr": "longis",
+  "reading": "longis",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 90,
+  "bbox": [
+   1355,
+   2041,
+   1400,
+   2074
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 91,
+  "bbox": [
+   637,
+   783,
+   918,
+   825
+  ],
+  "ocr": "àÀmmutantes",
+  "reading": "immutantes",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'immutantes' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 91,
+  "bbox": [
+   1143,
+   784,
+   1396,
+   839
+  ],
+  "ocr": "incorrupii",
+  "reading": "incorrupti",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'incorrupti' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 91,
+  "bbox": [
+   63,
+   893,
+   287,
+   934
+  ],
+  "ocr": "volucrum",
+  "reading": "volucrum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 91,
+  "bbox": [
+   60,
+   2028,
+   153,
+   2055
+  ],
+  "ocr": "non",
+  "reading": "non",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 92,
+  "bbox": [
+   1178,
+   559,
+   1323,
+   599
+  ],
+  "ocr": "omaia",
+  "reading": "omnia",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'omnia' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 92,
+  "bbox": [
+   542,
+   627,
+   583,
+   661
+  ],
+  "ocr": "el",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'et' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 92,
+  "bbox": [
+   315,
+   1235,
+   509,
+   1275
+  ],
+  "ocr": "cacteris",
+  "reading": "caeteris",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'caeteris' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 92,
+  "bbox": [
+   548,
+   1524,
+   600,
+   1551
+  ],
+  "ocr": "ae",
+  "reading": "ac",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'ac' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 92,
+  "bbox": [
+   1302,
+   1559,
+   1389,
+   1597
+  ],
+  "ocr": "isia",
+  "reading": "ista",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'ista' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 93,
+  "bbox": [
+   1037,
+   531,
+   1255,
+   584
+  ],
+  "ocr": "Spiritum",
+  "reading": "Spiritum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 93,
+  "bbox": [
+   267,
+   1036,
+   379,
+   1077
+  ],
+  "ocr": "mihi",
+  "reading": "mihi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 93,
+  "bbox": [
+   1262,
+   1428,
+   1390,
+   1467
+  ],
+  "ocr": "ilium",
+  "reading": "illum",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'illum' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 93,
+  "bbox": [
+   759,
+   1485,
+   957,
+   1525
+  ],
+  "ocr": "adventu",
+  "reading": "adventu",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 93,
+  "bbox": [
+   1295,
+   1821,
+   1389,
+   1859
+  ],
+  "ocr": "lam",
+  "reading": "Iam",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Iam' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 95,
+  "bbox": [
+   35,
+   732,
+   222,
+   785
+  ],
+  "ocr": "ignarus",
+  "reading": "ignarus",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 95,
+  "bbox": [
+   45,
+   1415,
+   207,
+   1496
+  ],
+  "ocr": "p",
+  "reading": "passus",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'passus' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 95,
+  "bbox": [
+   344,
+   1848,
+   678,
+   1888
+  ],
+  "ocr": "diflicilioribus",
+  "reading": "difficilioribus",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'difficilioribus' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   81,
+   581,
+   298,
+   621
+  ],
+  "ocr": "cluceret.",
+  "reading": "eluceret.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'eluceret.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   289,
+   649,
+   437,
+   676
+  ],
+  "ocr": "meum",
+  "reading": "meum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   878,
+   983,
+   904,
+   1010
+  ],
+  "ocr": "e",
+  "reading": "a",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'a' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   232,
+   1192,
+   348,
+   1232
+  ],
+  "ocr": "Viil.",
+  "reading": "VIII.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'VIII.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 97,
+  "bbox": [
+   1158,
+   1230,
+   1322,
+   1270
+  ],
+  "ocr": "falsam",
+  "reading": "falsam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 98,
+  "bbox": [
+   627,
+   1018,
+   741,
+   1058
+  ],
+  "ocr": "abítit",
+  "reading": "abiit",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'abiit' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 99,
+  "bbox": [
+   276,
+   2069,
+   432,
+   2109
+  ],
+  "ocr": "fecisti",
+  "reading": "fecisti",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   57,
+   1302,
+   355,
+   1355
+  ],
+  "ocr": "aniquitatem,",
+  "reading": "iniquitatem,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'iniquitatem,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   51,
+   1968,
+   278,
+   2024
+  ],
+  "ocr": "liospitem",
+  "reading": "hospitem",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'hospitem' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 101,
+  "bbox": [
+   1202,
+   2056,
+   1371,
+   2098
+  ],
+  "ocr": "subtile",
+  "reading": "subtile",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 103,
+  "bbox": [
+   61,
+   606,
+   250,
+   652
+  ],
+  "ocr": "Iuteum,",
+  "reading": "luteum,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'luteum,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 104,
+  "bbox": [
+   64,
+   559,
+   274,
+   598
+  ],
+  "ocr": "faliacias",
+  "reading": "fallacias",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'fallacias' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 104,
+  "bbox": [
+   1343,
+   677,
+   1388,
+   710
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 104,
+  "bbox": [
+   258,
+   2173,
+   511,
+   2226
+  ],
+  "ocr": "adpoareret.",
+  "reading": "adpareret.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'adpareret.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 105,
+  "bbox": [
+   195,
+   1553,
+   227,
+   1593
+  ],
+  "ocr": "L",
+  "reading": "I.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'I.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 105,
+  "bbox": [
+   1204,
+   2055,
+   1365,
+   2090
+  ],
+  "ocr": "naufas",
+  "reading": "nautas",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'nautas' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 106,
+  "bbox": [
+   423,
+   304,
+   515,
+   331
+  ],
+  "ocr": "non",
+  "reading": "non",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 108,
+  "bbox": [
+   478,
+   1365,
+   713,
+   1417
+  ],
+  "ocr": "quisquam",
+  "reading": "quisquam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 110,
+  "bbox": [
+   79,
+   2232,
+   227,
+   2272
+  ],
+  "ocr": "curori",
+  "reading": "curari",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'curari' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 111,
+  "bbox": [
+   729,
+   1779,
+   1107,
+   1835
+  ],
+  "ocr": "philosophorum",
+  "reading": "philosophorum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   65,
+   713,
+   152,
+   754
+  ],
+  "ocr": "quo",
+  "reading": "quo",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   63,
+   757,
+   264,
+   797
+  ],
+  "ocr": "fortasse",
+  "reading": "fortasse",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   1126,
+   864,
+   1395,
+   913
+  ],
+  "ocr": "ambieban,",
+  "reading": "ambiebam,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'ambiebam,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   1166,
+   1203,
+   1339,
+   1243
+  ],
+  "ocr": "Rursus",
+  "reading": "Rursus",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   1163,
+   1427,
+   1398,
+   1475
+  ],
+  "ocr": "lebebam,",
+  "reading": "debebam,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'debebam,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   747,
+   1765,
+   983,
+   1806
+  ],
+  "ocr": "mend;cus",
+  "reading": "mendicus",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'mendicus' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 114,
+  "bbox": [
+   1110,
+   1461,
+   1324,
+   1502
+  ],
+  "ocr": "auciebat",
+  "reading": "audiebat",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'audiebat' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 115,
+  "bbox": [
+   205,
+   1556,
+   381,
+   1596
+  ],
+  "ocr": "Taceat",
+  "reading": "Taceat",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 115,
+  "bbox": [
+   728,
+   1556,
+   804,
+   1600
+  ],
+  "ocr": "qui",
+  "reading": "qui",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 116,
+  "bbox": [
+   82,
+   1236,
+   165,
+   1276
+  ],
+  "ocr": "llle",
+  "reading": "Ille",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Ille' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 117,
+  "bbox": [
+   347,
+   1429,
+   579,
+   1482
+  ],
+  "ocr": "plumbum",
+  "reading": "plumbum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 118,
+  "bbox": [
+   703,
+   229,
+   879,
+   269
+  ],
+  "ocr": "obviam",
+  "reading": "obviam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 118,
+  "bbox": [
+   1201,
+   1401,
+   1399,
+   1441
+  ],
+  "ocr": "eccelesia",
+  "reading": "ecclesia",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'ecclesia' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 118,
+  "bbox": [
+   824,
+   1570,
+   1101,
+   1618
+  ],
+  "ocr": "inveneram,",
+  "reading": "inveneram,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 119,
+  "bbox": [
+   254,
+   1236,
+   292,
+   1275
+  ],
+  "ocr": "s?",
+  "reading": "si",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'si' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 119,
+  "bbox": [
+   61,
+   1306,
+   207,
+   1333
+  ],
+  "ocr": "verum",
+  "reading": "verum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 119,
+  "bbox": [
+   591,
+   1294,
+   741,
+   1334
+  ],
+  "ocr": "volis?",
+  "reading": "vobis?",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'vobis?' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 121,
+  "bbox": [
+   885,
+   287,
+   959,
+   328
+  ],
+  "ocr": "hic",
+  "reading": "hic",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 121,
+  "bbox": [
+   488,
+   1578,
+   759,
+   1620
+  ],
+  "ocr": "differebam",
+  "reading": "differebam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 122,
+  "bbox": [
+   1246,
+   773,
+   1281,
+   811
+  ],
+  "ocr": "A",
+  "reading": "A",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 123,
+  "bbox": [
+   864,
+   1371,
+   1067,
+   1411
+  ],
+  "ocr": "voluisti.",
+  "reading": "voluisti.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 123,
+  "bbox": [
+   720,
+   1539,
+   918,
+   1588
+  ],
+  "ocr": "solebat,",
+  "reading": "solebat,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 124,
+  "bbox": [
+   948,
+   1476,
+   1381,
+   1529
+  ],
+  "ocr": "multüplicabantur,",
+  "reading": "multiplicabantur,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'multiplicabantur,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 125,
+  "bbox": [
+   1388,
+   1738,
+   1442,
+   1778
+  ],
+  "ocr": "ab",
+  "reading": "ab",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 125,
+  "bbox": [
+   1332,
+   1794,
+   1442,
+   1835
+  ],
+  "ocr": "Vae",
+  "reading": "Vae",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   90,
+   283,
+   185,
+   337
+  ],
+  "ocr": "Ezo",
+  "reading": "Ego",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Ego' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   1338,
+   569,
+   1419,
+   595
+  ],
+  "ocr": "ccc",
+  "reading": "cor",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'cor' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   1188,
+   1794,
+   1426,
+   1848
+  ],
+  "ocr": "grandius,",
+  "reading": "grandius,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 128,
+  "bbox": [
+   208,
+   1519,
+   282,
+   1558
+  ],
+  "ocr": "III.",
+  "reading": "III.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 129,
+  "bbox": [
+   824,
+   363,
+   999,
+   397
+  ],
+  "ocr": "retCtum",
+  "reading": "rectum",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'rectum' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 129,
+  "bbox": [
+   587,
+   1213,
+   761,
+   1254
+  ],
+  "ocr": "poenas",
+  "reading": "poenas",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 131,
+  "bbox": [
+   547,
+   982,
+   655,
+   1035
+  ],
+  "ocr": "quia",
+  "reading": "quia",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 131,
+  "bbox": [
+   42,
+   1947,
+   265,
+   1975
+  ],
+  "ocr": "summum",
+  "reading": "summum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 132,
+  "bbox": [
+   93,
+   223,
+   226,
+   263
+  ],
+  "ocr": "Taflla",
+  "reading": "Talia",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Talia' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 133,
+  "bbox": [
+   1066,
+   552,
+   1116,
+   587
+  ],
+  "ocr": "u£",
+  "reading": "ut",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'ut' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 134,
+  "bbox": [
+   372,
+   500,
+   820,
+   551
+  ],
+  "ocr": "constellationibus,",
+  "reading": "constellationibus,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 134,
+  "bbox": [
+   98,
+   779,
+   257,
+   819
+  ],
+  "ocr": "cadem",
+  "reading": "eadem",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'eadem' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 135,
+  "bbox": [
+   195,
+   333,
+   293,
+   375
+  ],
+  "ocr": "Vil.",
+  "reading": "VII.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'VII.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 136,
+  "bbox": [
+   1103,
+   541,
+   1262,
+   583
+  ],
+  "ocr": "inilata",
+  "reading": "inflata",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'inflata' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 136,
+  "bbox": [
+   259,
+   652,
+   378,
+   693
+  ],
+  "ocr": "VIII.",
+  "reading": "VIII.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 136,
+  "bbox": [
+   526,
+   1322,
+   647,
+   1375
+  ],
+  "ocr": "quod",
+  "reading": "quod",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 136,
+  "bbox": [
+   367,
+   1601,
+   548,
+   1640
+  ],
+  "ocr": "omnino",
+  "reading": "omnino",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 136,
+  "bbox": [
+   357,
+   2101,
+   507,
+   2141
+  ],
+  "ocr": "lumen",
+  "reading": "lumen",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 137,
+  "bbox": [
+   675,
+   1138,
+   933,
+   1179
+  ],
+  "ocr": "ohediens",
+  "reading": "obediens",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'obediens' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 137,
+  "bbox": [
+   1077,
+   1196,
+   1215,
+   1250
+  ],
+  "ocr": "quoód",
+  "reading": "quod",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'quod' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 137,
+  "bbox": [
+   683,
+   1474,
+   831,
+   1515
+  ],
+  "ocr": "Iesus",
+  "reading": "Iesus",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 137,
+  "bbox": [
+   331,
+   1927,
+   430,
+   1973
+  ],
+  "ocr": "cest;",
+  "reading": "est;",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'est;' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 137,
+  "bbox": [
+   453,
+   2152,
+   497,
+   2186
+  ],
+  "ocr": "ct",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'et' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 138,
+  "bbox": [
+   481,
+   347,
+   595,
+   387
+  ],
+  "ocr": "milis",
+  "reading": "mitis",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'mitis' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 138,
+  "bbox": [
+   1371,
+   1518,
+   1411,
+   1550
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 139,
+  "bbox": [
+   649,
+   238,
+   948,
+   288
+  ],
+  "ocr": "claresceret,",
+  "reading": "clarescer et,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 139,
+  "bbox": [
+   761,
+   294,
+   843,
+   335
+  ],
+  "ocr": "ilia",
+  "reading": "illa",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'illa' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 139,
+  "bbox": [
+   653,
+   858,
+   711,
+   898
+  ],
+  "ocr": "Eií",
+  "reading": "Et",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Et' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 139,
+  "bbox": [
+   39,
+   2095,
+   220,
+   2142
+  ],
+  "ocr": "potero.",
+  "reading": "potero.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 139,
+  "bbox": [
+   39,
+   2144,
+   265,
+   2188
+  ],
+  "ocr": "Dominus",
+  "reading": "Dominus",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 140,
+  "bbox": [
+   229,
+   1659,
+   347,
+   1698
+  ],
+  "ocr": "XIIl.",
+  "reading": "XIII.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'XIII.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 141,
+  "bbox": [
+   285,
+   858,
+   453,
+   907
+  ],
+  "ocr": "lumen,",
+  "reading": "lumen,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 141,
+  "bbox": [
+   963,
+   911,
+   1067,
+   954
+  ],
+  "ocr": "Non",
+  "reading": "Non",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 142,
+  "bbox": [
+   210,
+   384,
+   405,
+   437
+  ],
+  "ocr": "coepisti",
+  "reading": "coepisti",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 142,
+  "bbox": [
+   1132,
+   392,
+   1402,
+   439
+  ],
+  "ocr": "temporum,",
+  "reading": "temporum,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 142,
+  "bbox": [
+   251,
+   1220,
+   390,
+   1261
+  ],
+  "ocr": "XVil.",
+  "reading": "XVII.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'XVII.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 142,
+  "bbox": [
+   1070,
+   1222,
+   1293,
+   1271
+  ],
+  "ocr": "amabam,",
+  "reading": "amabam,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 142,
+  "bbox": [
+   891,
+   1613,
+   1109,
+   1666
+  ],
+  "ocr": "adgravat",
+  "reading": "adgravat",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 142,
+  "bbox": [
+   1025,
+   2119,
+   1125,
+   2154
+  ],
+  "ocr": "eum",
+  "reading": "cum",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'cum' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 143,
+  "bbox": [
+   533,
+   1519,
+   701,
+   1570
+  ],
+  "ocr": "Iesum,",
+  "reading": "Iesum,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 143,
+  "bbox": [
+   593,
+   1630,
+   708,
+   1681
+  ],
+  "ocr": "(Ioh.",
+  "reading": "(Ioh.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 143,
+  "bbox": [
+   867,
+   1801,
+   1035,
+   1841
+  ],
+  "ocr": "creasti",
+  "reading": "creasti",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 144,
+  "bbox": [
+   802,
+   1001,
+   996,
+   1039
+  ],
+  "ocr": "\"CTantum",
+  "reading": "Tantum",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Tantum' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 145,
+  "bbox": [
+   1101,
+   1890,
+   1259,
+   1931
+  ],
+  "ocr": "Iesus?",
+  "reading": "Iesus?",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 145,
+  "bbox": [
+   50,
+   2165,
+   180,
+   2206
+  ],
+  "ocr": "libris",
+  "reading": "libris",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 147,
+  "bbox": [
+   943,
+   364,
+   1008,
+   405
+  ],
+  "ocr": "JEt",
+  "reading": "Et",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Et' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 147,
+  "bbox": [
+   207,
+   872,
+   250,
+   906
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 147,
+  "bbox": [
+   868,
+   924,
+   1032,
+   976
+  ],
+  "ocr": "LXX.)",
+  "reading": "LXX.)",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 147,
+  "bbox": [
+   447,
+   977,
+   598,
+   1020
+  ],
+  "ocr": "Penite",
+  "reading": "Venite",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Venite' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 147,
+  "bbox": [
+   842,
+   1989,
+   1026,
+   2048
+  ],
+  "ocr": "VIII.",
+  "reading": "VIII.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 148,
+  "bbox": [
+   773,
+   525,
+   843,
+   566
+  ],
+  "ocr": "Doe",
+  "reading": "De",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'De' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 149,
+  "bbox": [
+   394,
+   1160,
+   507,
+   1208
+  ],
+  "ocr": "(Yob.",
+  "reading": "(Iob.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads '(Iob.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 149,
+  "bbox": [
+   234,
+   1440,
+   287,
+   1480
+  ],
+  "ocr": "H.",
+  "reading": "II.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'II.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 151,
+  "bbox": [
+   922,
+   992,
+   1123,
+   1033
+  ],
+  "ocr": "insanias",
+  "reading": "insanias",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 151,
+  "bbox": [
+   78,
+   1548,
+   275,
+   1590
+  ],
+  "ocr": "docebat",
+  "reading": "docebat",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 151,
+  "bbox": [
+   77,
+   2232,
+   234,
+   2274
+  ],
+  "ocr": "capere",
+  "reading": "rapere",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'rapere' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 152,
+  "bbox": [
+   230,
+   224,
+   305,
+   264
+  ],
+  "ocr": "III.",
+  "reading": "III.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 154,
+  "bbox": [
+   705,
+   306,
+   917,
+   360
+  ],
+  "ocr": "ignobilia",
+  "reading": "ignobilia",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 154,
+  "bbox": [
+   103,
+   364,
+   143,
+   399
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 154,
+  "bbox": [
+   1359,
+   371,
+   1408,
+   405
+  ],
+  "ocr": "ut",
+  "reading": "ut",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 154,
+  "bbox": [
+   1131,
+   587,
+   1235,
+   628
+  ],
+  "ocr": "lene",
+  "reading": "lene",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 154,
+  "bbox": [
+   630,
+   1311,
+   757,
+   1348
+  ],
+  "ocr": "tuum,",
+  "reading": "tuum,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 156,
+  "bbox": [
+   1191,
+   226,
+   1267,
+   281
+  ],
+  "ocr": "qu?",
+  "reading": "qui",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'qui' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 156,
+  "bbox": [
+   73,
+   840,
+   284,
+   893
+  ],
+  "ocr": "peccati",
+  "reading": "peccati",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 158,
+  "bbox": [
+   732,
+   878,
+   776,
+   917
+  ],
+  "ocr": "in",
+  "reading": "in",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 158,
+  "bbox": [
+   536,
+   1602,
+   640,
+   1642
+  ],
+  "ocr": "dum",
+  "reading": "dum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 158,
+  "bbox": [
+   219,
+   1881,
+   315,
+   1920
+  ],
+  "ocr": "noli",
+  "reading": "noli",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 159,
+  "bbox": [
+   75,
+   282,
+   254,
+   324
+  ],
+  "ocr": "quoque",
+  "reading": "quoque",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 159,
+  "bbox": [
+   76,
+   327,
+   267,
+   377
+  ],
+  "ocr": "firmata,",
+  "reading": "firmata,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 160,
+  "bbox": [
+   644,
+   843,
+   724,
+   883
+  ],
+  "ocr": "illa",
+  "reading": "illa",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 160,
+  "bbox": [
+   210,
+   1622,
+   325,
+   1663
+  ],
+  "ocr": "VIII.",
+  "reading": "VIII.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 160,
+  "bbox": [
+   1050,
+   1843,
+   1275,
+   1892
+  ],
+  "ocr": "indocti,",
+  "reading": "indocti,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 161,
+  "bbox": [
+   496,
+   350,
+   610,
+   390
+  ],
+  "ocr": "lIlluc",
+  "reading": "Illuc",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Illuc' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 162,
+  "bbox": [
+   1098,
+   1922,
+   1276,
+   1970
+  ],
+  "ocr": "bonam,",
+  "reading": "bonam,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 163,
+  "bbox": [
+   595,
+   921,
+   654,
+   960
+  ],
+  "ocr": "Et",
+  "reading": "Et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 164,
+  "bbox": [
+   973,
+   1810,
+   1173,
+   1850
+  ],
+  "ocr": "deiectat",
+  "reading": "delectat",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'delectat' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 165,
+  "bbox": [
+   1112,
+   600,
+   1362,
+   642
+  ],
+  "ocr": "faciebam:",
+  "reading": "faciebam:",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 165,
+  "bbox": [
+   136,
+   661,
+   378,
+   702
+  ],
+  "ocr": "relabebar",
+  "reading": "relabebar",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 166,
+  "bbox": [
+   107,
+   1758,
+   162,
+   1796
+  ],
+  "ocr": "it",
+  "reading": "Et",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Et' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 167,
+  "bbox": [
+   1220,
+   1395,
+   1379,
+   1448
+  ],
+  "ocr": "Itaque",
+  "reading": "Itaque",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 167,
+  "bbox": [
+   1018,
+   1675,
+   1226,
+   1716
+  ],
+  "ocr": "culilibus",
+  "reading": "cubilibus",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'cubilibus' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 168,
+  "bbox": [
+   1127,
+   339,
+   1420,
+   390
+  ],
+  "ocr": "(Rom.14,1.)",
+  "reading": "(Rom.14,1.)",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 168,
+  "bbox": [
+   107,
+   615,
+   370,
+   655
+  ],
+  "ocr": "turbulenta",
+  "reading": "turbulenta",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 168,
+  "bbox": [
+   268,
+   1626,
+   300,
+   1666
+  ],
+  "ocr": "I.",
+  "reading": "I.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 169,
+  "bbox": [
+   497,
+   459,
+   729,
+   499
+  ],
+  "ocr": "redemtor",
+  "reading": "redemtor",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 169,
+  "bbox": [
+   327,
+   1133,
+   386,
+   1172
+  ],
+  "ocr": "Et",
+  "reading": "Et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 169,
+  "bbox": [
+   56,
+   1753,
+   266,
+   1805
+  ],
+  "ocr": "cuiquam",
+  "reading": "cuiquam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 169,
+  "bbox": [
+   58,
+   2199,
+   264,
+   2250
+  ],
+  "ocr": "Iucidos,",
+  "reading": "lucidos,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'lucidos,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 171,
+  "bbox": [
+   255,
+   352,
+   329,
+   392
+  ],
+  "ocr": "III.",
+  "reading": "III.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 172,
+  "bbox": [
+   1128,
+   625,
+   1214,
+   664
+  ],
+  "ocr": "fine",
+  "reading": "fine",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 172,
+  "bbox": [
+   1267,
+   1177,
+   1370,
+   1218
+  ],
+  "ocr": "Tib",
+  "reading": "Tibi",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Tibi' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 173,
+  "bbox": [
+   1154,
+   2222,
+   1267,
+   2262
+  ],
+  "ocr": "haec",
+  "reading": "haec",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 174,
+  "bbox": [
+   816,
+   817,
+   941,
+   858
+  ],
+  "ocr": "Iesus",
+  "reading": "Iesus",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 174,
+  "bbox": [
+   66,
+   1374,
+   267,
+   1427
+  ],
+  "ocr": "graviter",
+  "reading": "graviter",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 174,
+  "bbox": [
+   60,
+   2155,
+   259,
+   2205
+  ],
+  "ocr": "zaudere",
+  "reading": "gaudere",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'gaudere' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 175,
+  "bbox": [
+   735,
+   304,
+   969,
+   359
+  ],
+  "ocr": "Szgnatum",
+  "reading": "Signatum",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Signatum' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 175,
+  "bbox": [
+   1286,
+   1255,
+   1333,
+   1294
+  ],
+  "ocr": "n",
+  "reading": "in",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'in' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 175,
+  "bbox": [
+   1363,
+   1652,
+   1425,
+   1694
+  ],
+  "ocr": "ftu,",
+  "reading": "tu,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'tu,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 177,
+  "bbox": [
+   77,
+   1875,
+   308,
+   1915
+  ],
+  "ocr": "homiruem",
+  "reading": "hominem",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'hominem' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 178,
+  "bbox": [
+   499,
+   1312,
+   620,
+   1351
+  ],
+  "ocr": "civit.",
+  "reading": "civit.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 178,
+  "bbox": [
+   320,
+   1420,
+   574,
+   1475
+  ],
+  "ocr": "[Iustinae]",
+  "reading": "[Iustinae]",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 178,
+  "bbox": [
+   767,
+   1533,
+   892,
+   1574
+  ],
+  "ocr": "Deus",
+  "reading": "Deus",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 178,
+  "bbox": [
+   542,
+   1870,
+   755,
+   1919
+  ],
+  "ocr": "quantum",
+  "reading": "quantum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 179,
+  "bbox": [
+   487,
+   735,
+   557,
+   774
+  ],
+  "ocr": "Tu",
+  "reading": "Tu",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 181,
+  "bbox": [
+   141,
+   684,
+   357,
+   725
+  ],
+  "ocr": "toleravit",
+  "reading": "toleravit",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 181,
+  "bbox": [
+   19,
+   752,
+   117,
+   782
+  ],
+  "ocr": "cum",
+  "reading": "cum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 184,
+  "bbox": [
+   150,
+   974,
+   218,
+   1023
+  ],
+  "ocr": "lit,",
+  "reading": "fit,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'fit,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 185,
+  "bbox": [
+   300,
+   912,
+   462,
+   949
+  ],
+  "ocr": "meunm,",
+  "reading": "meum,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'meum,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 186,
+  "bbox": [
+   245,
+   1409,
+   412,
+   1450
+  ],
+  "ocr": "efflavit",
+  "reading": "efflavit",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 188,
+  "bbox": [
+   1070,
+   328,
+   1154,
+   355
+  ],
+  "ocr": "quae",
+  "reading": "quae",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 188,
+  "bbox": [
+   486,
+   534,
+   606,
+   574
+  ],
+  "ocr": "Excce",
+  "reading": "Ecce",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Ecce' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 189,
+  "bbox": [
+   397,
+   382,
+   485,
+   423
+  ],
+  "ocr": "quo",
+  "reading": "quo",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 189,
+  "bbox": [
+   238,
+   478,
+   525,
+   522
+  ],
+  "ocr": "lacrinarum",
+  "reading": "lacrimarum",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'lacrimarum' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 189,
+  "bbox": [
+   220,
+   928,
+   269,
+   968
+  ],
+  "ocr": "S",
+  "reading": "Si",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Si' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 189,
+  "bbox": [
+   83,
+   1543,
+   286,
+   1598
+  ],
+  "ocr": "gaudens",
+  "reading": "gaudens",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 189,
+  "bbox": [
+   934,
+   1999,
+   1166,
+   2049
+  ],
+  "ocr": "iudicium,",
+  "reading": "iudicium,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 190,
+  "bbox": [
+   1006,
+   900,
+   1116,
+   949
+  ],
+  "ocr": "Quis",
+  "reading": "Quis",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 190,
+  "bbox": [
+   1039,
+   1512,
+   1291,
+   1552
+  ],
+  "ocr": "Iucraretur",
+  "reading": "lucraretur",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'lucraretur' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 190,
+  "bbox": [
+   170,
+   1567,
+   360,
+   1620
+  ],
+  "ocr": "inspira,",
+  "reading": "inspira,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 190,
+  "bbox": [
+   94,
+   2066,
+   356,
+   2115
+  ],
+  "ocr": "lerusalem,",
+  "reading": "Ierusalem,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Ierusalem,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 191,
+  "bbox": [
+   237,
+   973,
+   292,
+   1014
+  ],
+  "ocr": "II.",
+  "reading": "II.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 191,
+  "bbox": [
+   347,
+   1813,
+   472,
+   1867
+  ],
+  "ocr": "prius",
+  "reading": "prius",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 193,
+  "bbox": [
+   1083,
+   1207,
+   1382,
+   1247
+  ],
+  "ocr": "contristatur",
+  "reading": "contristatur",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 193,
+  "bbox": [
+   929,
+   1485,
+   1174,
+   1539
+  ],
+  "ocr": "Respirent",
+  "reading": "Respirent",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 194,
+  "bbox": [
+   101,
+   1382,
+   302,
+   1433
+  ],
+  "ocr": "quamris",
+  "reading": "quamvis",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'quamvis' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 194,
+  "bbox": [
+   596,
+   1771,
+   768,
+   1810
+  ],
+  "ocr": "nescio.",
+  "reading": "nescio.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 195,
+  "bbox": [
+   869,
+   645,
+   1006,
+   696
+  ],
+  "ocr": "lucis,",
+  "reading": "lucis,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 197,
+  "bbox": [
+   232,
+   263,
+   321,
+   304
+  ],
+  "ocr": "qua",
+  "reading": "qua",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 197,
+  "bbox": [
+   1046,
+   1144,
+   1360,
+   1187
+  ],
+  "ocr": "cuiuscemodi",
+  "reading": "cuiuscemodi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 198,
+  "bbox": [
+   839,
+   2107,
+   1017,
+   2149
+  ],
+  "ocr": "quoque",
+  "reading": "quoque",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 199,
+  "bbox": [
+   947,
+   1920,
+   1169,
+   1960
+  ],
+  "ocr": "immensa",
+  "reading": "immensa",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 200,
+  "bbox": [
+   422,
+   623,
+   551,
+   677
+  ],
+  "ocr": "quasi",
+  "reading": "quasi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 200,
+  "bbox": [
+   785,
+   1739,
+   953,
+   1777
+  ],
+  "ocr": "\"actus",
+  "reading": "Tactus",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Tactus' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 200,
+  "bbox": [
+   107,
+   2021,
+   151,
+   2055
+  ],
+  "ocr": "ct",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'et' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 200,
+  "bbox": [
+   109,
+   2195,
+   196,
+   2222
+  ],
+  "ocr": "non",
+  "reading": "non",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 203,
+  "bbox": [
+   158,
+   1830,
+   470,
+   1884
+  ],
+  "ocr": "loqueremur,",
+  "reading": "loqueremur,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 203,
+  "bbox": [
+   78,
+   2178,
+   167,
+   2205
+  ],
+  "ocr": "noón",
+  "reading": "non",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'non' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 205,
+  "bbox": [
+   768,
+   979,
+   881,
+   1021
+  ],
+  "ocr": "sumi,",
+  "reading": "sum,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'sum,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 206,
+  "bbox": [
+   750,
+   427,
+   978,
+   480
+  ],
+  "ocr": "profunda",
+  "reading": "profunda",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 206,
+  "bbox": [
+   1200,
+   982,
+   1419,
+   1037
+  ],
+  "ocr": "quidquid",
+  "reading": "quidquid",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 206,
+  "bbox": [
+   396,
+   1986,
+   621,
+   2026
+  ],
+  "ocr": "\"Iransibo",
+  "reading": "Transibo",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Transibo' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 206,
+  "bbox": [
+   267,
+   2152,
+   426,
+   2194
+  ],
+  "ocr": "XVIII.",
+  "reading": "XVIII.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 208,
+  "bbox": [
+   607,
+   2191,
+   695,
+   2218
+  ],
+  "ocr": "uon",
+  "reading": "non",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'non' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 210,
+  "bbox": [
+   544,
+   577,
+   622,
+   612
+  ],
+  "ocr": "aut",
+  "reading": "aut",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 210,
+  "bbox": [
+   250,
+   1571,
+   392,
+   1610
+  ],
+  "ocr": "XXII.",
+  "reading": "XXII.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 211,
+  "bbox": [
+   929,
+   1505,
+   1207,
+   1547
+  ],
+  "ocr": "hominibus,",
+  "reading": "hominibus,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 211,
+  "bbox": [
+   1259,
+   1729,
+   1366,
+   1782
+  ],
+  "ocr": "quia",
+  "reading": "quia",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 211,
+  "bbox": [
+   43,
+   2184,
+   238,
+   2224
+  ],
+  "ocr": "oderunt",
+  "reading": "oderunt",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 213,
+  "bbox": [
+   588,
+   626,
+   743,
+   665
+  ],
+  "ocr": "inveni",
+  "reading": "inveni",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 214,
+  "bbox": [
+   777,
+   989,
+   1040,
+   1032
+  ],
+  "ocr": "tolerantia!",
+  "reading": "tolerantia!",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 214,
+  "bbox": [
+   636,
+   1375,
+   774,
+   1428
+  ],
+  "ocr": "ipsum",
+  "reading": "ipsum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 214,
+  "bbox": [
+   324,
+   1926,
+   498,
+   1966
+  ],
+  "ocr": "lussisti",
+  "reading": "lussisti",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 217,
+  "bbox": [
+   26,
+   990,
+   137,
+   1031
+  ],
+  "ocr": "Post",
+  "reading": "Post",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 217,
+  "bbox": [
+   148,
+   1116,
+   281,
+   1157
+  ],
+  "ocr": "quam",
+  "reading": "quam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 217,
+  "bbox": [
+   873,
+   1103,
+   912,
+   1145
+  ],
+  "ocr": "s?",
+  "reading": "si",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'si' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 217,
+  "bbox": [
+   163,
+   2227,
+   398,
+   2269
+  ],
+  "ocr": "nanducat",
+  "reading": "manducat",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'manducat' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 218,
+  "bbox": [
+   476,
+   266,
+   723,
+   320
+  ],
+  "ocr": "percipitur",
+  "reading": "percipitur",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 218,
+  "bbox": [
+   1194,
+   261,
+   1295,
+   317
+  ],
+  "ocr": "quia",
+  "reading": "quia",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 218,
+  "bbox": [
+   1260,
+   777,
+   1418,
+   819
+  ],
+  "ocr": "genus,",
+  "reading": "genus,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 218,
+  "bbox": [
+   400,
+   2165,
+   579,
+   2215
+  ],
+  "ocr": "ebsunt,",
+  "reading": "absunt,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'absunt,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 220,
+  "bbox": [
+   99,
+   420,
+   322,
+   460
+  ],
+  "ocr": "ecclesiae",
+  "reading": "ecclesiae",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 220,
+  "bbox": [
+   599,
+   1089,
+   718,
+   1129
+  ],
+  "ocr": "Ecce",
+  "reading": "Ecce",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 223,
+  "bbox": [
+   890,
+   1007,
+   1161,
+   1049
+  ],
+  "ocr": "exhibentur",
+  "reading": "exhibentur",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 223,
+  "bbox": [
+   1267,
+   1176,
+   1390,
+   1215
+  ],
+  "ocr": "Hinc",
+  "reading": "Hinc",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 223,
+  "bbox": [
+   1077,
+   1568,
+   1204,
+   1621
+  ],
+  "ocr": "Deug",
+  "reading": "Deus",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Deus' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 223,
+  "bbox": [
+   491,
+   1904,
+   708,
+   1946
+  ],
+  "ocr": "íransitus",
+  "reading": "transitus",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'transitus' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 224,
+  "bbox": [
+   1316,
+   1595,
+   1406,
+   1638
+  ],
+  "ocr": "tug.",
+  "reading": "tua.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'tua.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 225,
+  "bbox": [
+   414,
+   1055,
+   535,
+   1095
+  ],
+  "ocr": "Hinc",
+  "reading": "Hinc",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 227,
+  "bbox": [
+   258,
+   2158,
+   368,
+   2198
+  ],
+  "ocr": "mihi",
+  "reading": "mihi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 229,
+  "bbox": [
+   47,
+   1559,
+   207,
+   1602
+  ],
+  "ocr": "sparsa",
+  "reading": "sparsa",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 231,
+  "bbox": [
+   1244,
+   248,
+   1389,
+   298
+  ],
+  "ocr": "Iesus,",
+  "reading": "Iesus,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 231,
+  "bbox": [
+   893,
+   1709,
+   1031,
+   1749
+  ],
+  "ocr": "Muiti",
+  "reading": "Multi",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Multi' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 232,
+  "bbox": [
+   121,
+   222,
+   241,
+   260
+  ],
+  "ocr": "lacto",
+  "reading": "iacto",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'iacto' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 234,
+  "bbox": [
+   269,
+   2058,
+   344,
+   2098
+  ],
+  "ocr": "HI.",
+  "reading": "III.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'III.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 235,
+  "bbox": [
+   63,
+   533,
+   156,
+   574
+  ],
+  "ocr": "Sed",
+  "reading": "Sed",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 235,
+  "bbox": [
+   244,
+   1605,
+   322,
+   1658
+  ],
+  "ocr": "qui",
+  "reading": "qui",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 236,
+  "bbox": [
+   1234,
+   655,
+   1300,
+   694
+  ],
+  "ocr": "\"e",
+  "reading": "Te",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Te' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 237,
+  "bbox": [
+   229,
+   1267,
+   364,
+   1317
+  ],
+  "ocr": "Nowi,",
+  "reading": "Novi,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Novi,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 238,
+  "bbox": [
+   1232,
+   788,
+   1290,
+   828
+  ],
+  "ocr": "Et",
+  "reading": "Et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 238,
+  "bbox": [
+   1004,
+   1067,
+   1161,
+   1107
+  ],
+  "ocr": "fecisti",
+  "reading": "fecisti",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 240,
+  "bbox": [
+   246,
+   1311,
+   366,
+   1352
+  ],
+  "ocr": "XIII.",
+  "reading": "XIII.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 240,
+  "bbox": [
+   93,
+   1927,
+   361,
+   1974
+  ],
+  "ocr": "temporunm,",
+  "reading": "temporum,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'temporum,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 242,
+  "bbox": [
+   1284,
+   2089,
+   1427,
+   2129
+  ],
+  "ocr": "futuri",
+  "reading": "futuri",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 243,
+  "bbox": [
+   66,
+   1882,
+   366,
+   1933
+  ],
+  "ocr": "praeteritum",
+  "reading": "praeteritum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 244,
+  "bbox": [
+   589,
+   688,
+   762,
+   723
+  ],
+  "ocr": "tantum",
+  "reading": "tantum",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 244,
+  "bbox": [
+   613,
+   2186,
+   739,
+   2231
+  ],
+  "ocr": "sunt,",
+  "reading": "sunt,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 246,
+  "bbox": [
+   732,
+   1514,
+   836,
+   1550
+  ],
+  "ocr": "sunít",
+  "reading": "sunt",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'sunt' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 248,
+  "bbox": [
+   355,
+   1287,
+   396,
+   1322
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 249,
+  "bbox": [
+   1262,
+   1343,
+   1373,
+   1397
+  ],
+  "ocr": "[Ios.",
+  "reading": "[Ios.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 250,
+  "bbox": [
+   1034,
+   247,
+   1081,
+   289
+  ],
+  "ocr": "$i",
+  "reading": "Si",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Si' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 252,
+  "bbox": [
+   853,
+   1145,
+   1064,
+   1184
+  ],
+  "ocr": "metimur",
+  "reading": "metimur",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 253,
+  "bbox": [
+   65,
+   1514,
+   205,
+   1568
+  ],
+  "ocr": "Ionga",
+  "reading": "longa",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'longa' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 253,
+  "bbox": [
+   215,
+   2017,
+   422,
+   2058
+  ],
+  "ocr": "XXViil.",
+  "reading": "XXVIII.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'XXVIII.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 255,
+  "bbox": [
+   416,
+   783,
+   476,
+   823
+  ],
+  "ocr": "Et",
+  "reading": "Et",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 255,
+  "bbox": [
+   356,
+   1621,
+   508,
+   1675
+  ],
+  "ocr": "aliqua",
+  "reading": "aliqua",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 256,
+  "bbox": [
+   312,
+   1726,
+   538,
+   1763
+  ],
+  "ocr": "\"CTenemus",
+  "reading": "Tenemus",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Tenemus' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 257,
+  "bbox": [
+   236,
+   751,
+   312,
+   792
+  ],
+  "ocr": "II.",
+  "reading": "III.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'III.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 257,
+  "bbox": [
+   851,
+   761,
+   970,
+   794
+  ],
+  "ocr": "fterra",
+  "reading": "terra",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'terra' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 258,
+  "bbox": [
+   835,
+   1665,
+   962,
+   1708
+  ],
+  "ocr": "nihil.",
+  "reading": "nihil.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 259,
+  "bbox": [
+   194,
+   320,
+   375,
+   361
+  ],
+  "ocr": "suflicit.",
+  "reading": "sufficit.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'sufficit.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 260,
+  "bbox": [
+   884,
+   421,
+   954,
+   459
+  ],
+  "ocr": "TTu",
+  "reading": "Tu",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Tu' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 260,
+  "bbox": [
+   126,
+   753,
+   253,
+   805
+  ],
+  "ocr": "V'iat;",
+  "reading": "Fiat;",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Fiat;' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 260,
+  "bbox": [
+   126,
+   976,
+   220,
+   1015
+  ],
+  "ocr": "lam",
+  "reading": "Iam",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Iam' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 260,
+  "bbox": [
+   715,
+   1476,
+   1042,
+   1518
+  ],
+  "ocr": "mutationibus",
+  "reading": "mutationibus",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 261,
+  "bbox": [
+   67,
+   1872,
+   171,
+   1913
+  ],
+  "ocr": "Hoc",
+  "reading": "Hoc",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 262,
+  "bbox": [
+   882,
+   390,
+   1037,
+   441
+  ],
+  "ocr": "Leata,",
+  "reading": "beata,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'beata,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 262,
+  "bbox": [
+   1329,
+   501,
+   1436,
+   555
+  ],
+  "ocr": "quid",
+  "reading": "quid",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 262,
+  "bbox": [
+   276,
+   944,
+   340,
+   984
+  ],
+  "ocr": "vam",
+  "reading": "iam",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'iam' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 262,
+  "bbox": [
+   125,
+   1056,
+   164,
+   1096
+  ],
+  "ocr": "s",
+  "reading": "si",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'si' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 263,
+  "bbox": [
+   212,
+   1581,
+   334,
+   1622
+  ],
+  "ocr": "XII.",
+  "reading": "XIII.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'XIII.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 264,
+  "bbox": [
+   431,
+   1553,
+   547,
+   1594
+  ],
+  "ocr": "Num",
+  "reading": "Num",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 265,
+  "bbox": [
+   764,
+   905,
+   1086,
+   946
+  ],
+  "ocr": "cohaerentem",
+  "reading": "cohaerentem",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 265,
+  "bbox": [
+   208,
+   1463,
+   415,
+   1503
+  ],
+  "ocr": "Statuisti",
+  "reading": "Statuisti",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 265,
+  "bbox": [
+   226,
+   1528,
+   509,
+   1573
+  ],
+  "ocr": "praecepium",
+  "reading": "praeceptum",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'praeceptum' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 266,
+  "bbox": [
+   970,
+   565,
+   1152,
+   617
+  ],
+  "ocr": "(quibus",
+  "reading": "(quibus",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 267,
+  "bbox": [
+   1199,
+   930,
+   1334,
+   981
+  ],
+  "ocr": "Quod",
+  "reading": "Quod",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 267,
+  "bbox": [
+   401,
+   1332,
+   673,
+   1381
+  ],
+  "ocr": "lIerusalem,",
+  "reading": "Ierusalem,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Ierusalem,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 268,
+  "bbox": [
+   572,
+   328,
+   618,
+   369
+  ],
+  "ocr": "n",
+  "reading": "in",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'in' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 268,
+  "bbox": [
+   602,
+   722,
+   726,
+   773
+  ],
+  "ocr": "prius",
+  "reading": "prius",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 270,
+  "bbox": [
+   715,
+   2044,
+   850,
+   2102
+  ],
+  "ocr": "afque",
+  "reading": "atque",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'atque' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 271,
+  "bbox": [
+   356,
+   2014,
+   479,
+   2049
+  ],
+  "ocr": "terra",
+  "reading": "terra",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 272,
+  "bbox": [
+   766,
+   367,
+   887,
+   402
+  ],
+  "ocr": "terra",
+  "reading": "terra",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 272,
+  "bbox": [
+   725,
+   986,
+   822,
+   1014
+  ],
+  "ocr": "erat",
+  "reading": "erat",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 273,
+  "bbox": [
+   1214,
+   2154,
+   1434,
+   2193
+  ],
+  "ocr": "lectorem",
+  "reading": "lectorem",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 274,
+  "bbox": [
+   669,
+   1532,
+   716,
+   1573
+  ],
+  "ocr": "2n",
+  "reading": "in",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'in' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 275,
+  "bbox": [
+   1175,
+   411,
+   1267,
+   439
+  ],
+  "ocr": "non",
+  "reading": "non",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 278,
+  "bbox": [
+   585,
+   1763,
+   632,
+   1804
+  ],
+  "ocr": "?n",
+  "reading": "in",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'in' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 278,
+  "bbox": [
+   693,
+   2038,
+   739,
+   2079
+  ],
+  "ocr": "2n",
+  "reading": "in",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'in' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 279,
+  "bbox": [
+   1188,
+   982,
+   1234,
+   1024
+  ],
+  "ocr": "2n",
+  "reading": "in",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'in' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 280,
+  "bbox": [
+   930,
+   334,
+   1086,
+   382
+  ],
+  "ocr": "eflicit,",
+  "reading": "efficit,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'efficit,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 280,
+  "bbox": [
+   1324,
+   1893,
+   1405,
+   1932
+  ],
+  "ocr": "1lla",
+  "reading": "illa",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'illa' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 281,
+  "bbox": [
+   428,
+   2134,
+   502,
+   2175
+  ],
+  "ocr": "hic",
+  "reading": "hic",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 283,
+  "bbox": [
+   540,
+   1532,
+   672,
+   1573
+  ],
+  "ocr": "quam",
+  "reading": "quam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 283,
+  "bbox": [
+   336,
+   1749,
+   381,
+   1783
+  ],
+  "ocr": "ei",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'et' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 284,
+  "bbox": [
+   1225,
+   689,
+   1338,
+   730
+  ],
+  "ocr": "Nam",
+  "reading": "Nam",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 284,
+  "bbox": [
+   490,
+   1136,
+   626,
+   1192
+  ],
+  "ocr": "fucta",
+  "reading": "facta",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'facta' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 284,
+  "bbox": [
+   973,
+   2021,
+   1226,
+   2072
+  ],
+  "ocr": "indigentia",
+  "reading": "indigentia",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 285,
+  "bbox": [
+   1024,
+   1009,
+   1072,
+   1049
+  ],
+  "ocr": "2n",
+  "reading": "in",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'in' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 285,
+  "bbox": [
+   1237,
+   1115,
+   1398,
+   1181
+  ],
+  "ocr": "fecist?",
+  "reading": "fecisti",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'fecisti' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 285,
+  "bbox": [
+   144,
+   1240,
+   265,
+   1275
+  ],
+  "ocr": "terra",
+  "reading": "terra",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 285,
+  "bbox": [
+   1308,
+   1510,
+   1399,
+   1552
+  ],
+  "ocr": "De",
+  "reading": "Dei",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Dei' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 285,
+  "bbox": [
+   1184,
+   1792,
+   1329,
+   1833
+  ],
+  "ocr": "l'ilius",
+  "reading": "Filius",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Filius' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 286,
+  "bbox": [
+   1149,
+   242,
+   1405,
+   299
+  ],
+  "ocr": "superferri,",
+  "reading": "superferri,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 286,
+  "bbox": [
+   252,
+   748,
+   349,
+   788
+  ],
+  "ocr": "VII.",
+  "reading": "VII.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 286,
+  "bbox": [
+   1277,
+   1353,
+   1414,
+   1395
+  ],
+  "ocr": "modo",
+  "reading": "modo",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 286,
+  "bbox": [
+   871,
+   1861,
+   976,
+   1896
+  ],
+  "ocr": "sunft",
+  "reading": "sunt",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'sunt' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 286,
+  "bbox": [
+   258,
+   1914,
+   375,
+   1954
+  ],
+  "ocr": "VIII.",
+  "reading": "VIII.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 288,
+  "bbox": [
+   205,
+   597,
+   474,
+   646
+  ],
+  "ocr": "Ierusalem,",
+  "reading": "Ierusalem,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 288,
+  "bbox": [
+   299,
+   1042,
+   393,
+   1090
+  ],
+  "ocr": "lux,",
+  "reading": "lux,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 289,
+  "bbox": [
+   507,
+   1192,
+   627,
+   1233
+  ],
+  "ocr": "Deus",
+  "reading": "Deus",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 289,
+  "bbox": [
+   756,
+   1807,
+   987,
+   1858
+  ],
+  "ocr": "lordanis,",
+  "reading": "Iordanis,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Iordanis,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 289,
+  "bbox": [
+   655,
+   1976,
+   743,
+   2016
+  ],
+  "ocr": "lux.",
+  "reading": "lux.",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 290,
+  "bbox": [
+   1230,
+   252,
+   1339,
+   306
+  ],
+  "ocr": "potu?",
+  "reading": "potui",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'potui' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 290,
+  "bbox": [
+   333,
+   308,
+   457,
+   363
+  ],
+  "ocr": "quasi",
+  "reading": "quasi",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 291,
+  "bbox": [
+   80,
+   532,
+   249,
+   572
+  ],
+  "ocr": "fuimus",
+  "reading": "fuimus",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 291,
+  "bbox": [
+   950,
+   1262,
+   1123,
+   1311
+  ],
+  "ocr": "d?vidis,",
+  "reading": "dividis,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'dividis,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 291,
+  "bbox": [
+   163,
+   1654,
+   503,
+   1710
+  ],
+  "ocr": "firimamentum",
+  "reading": "firmamentum",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'firmamentum' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 292,
+  "bbox": [
+   773,
+   1538,
+   963,
+   1591
+  ],
+  "ocr": "syllabis",
+  "reading": "syllabis",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 294,
+  "bbox": [
+   985,
+   705,
+   1145,
+   745
+  ],
+  "ocr": "Aabens",
+  "reading": "habens",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'habens' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 294,
+  "bbox": [
+   1179,
+   1984,
+   1294,
+   2024
+  ],
+  "ocr": "znter",
+  "reading": "inter",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'inter' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   308,
+   316,
+   504,
+   358
+  ],
+  "ocr": "dividunt",
+  "reading": "dividant",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'dividant' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   1203,
+   1115,
+   1359,
+   1164
+  ],
+  "ocr": "maus,",
+  "reading": "maius,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'maius,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   1205,
+   1845,
+   1354,
+   1885
+  ],
+  "ocr": "stellae",
+  "reading": "stellae",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 296,
+  "bbox": [
+   721,
+   553,
+   767,
+   593
+  ],
+  "ocr": "2n",
+  "reading": "in",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'in' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 296,
+  "bbox": [
+   1259,
+   944,
+   1365,
+   992
+  ],
+  "ocr": "(Ies.",
+  "reading": "(les.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads '(les.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 296,
+  "bbox": [
+   553,
+   1723,
+   722,
+   1775
+  ],
+  "ocr": "enplere",
+  "reading": "implere",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'implere' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 296,
+  "bbox": [
+   1186,
+   1888,
+   1272,
+   1928
+  ],
+  "ocr": "die?",
+  "reading": "diei",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'diei' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 296,
+  "bbox": [
+   1280,
+   2004,
+   1425,
+   2050
+  ],
+  "ocr": "taum;",
+  "reading": "tuum;",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'tuum;' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 297,
+  "bbox": [
+   180,
+   2010,
+   411,
+   2051
+  ],
+  "ocr": "colitantes",
+  "reading": "volitantes",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'volitantes' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 298,
+  "bbox": [
+   1193,
+   384,
+   1240,
+   424
+  ],
+  "ocr": "Zn",
+  "reading": "in",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'in' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 298,
+  "bbox": [
+   559,
+   610,
+   722,
+   651
+  ],
+  "ocr": "lumana",
+  "reading": "lumina",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'lumina' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 298,
+  "bbox": [
+   1092,
+   1954,
+   1211,
+   1987
+  ],
+  "ocr": "terra",
+  "reading": "terra",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 299,
+  "bbox": [
+   431,
+   1899,
+   559,
+   1940
+  ],
+  "ocr": "CTalis",
+  "reading": "Talis",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Talis' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 300,
+  "bbox": [
+   846,
+   1399,
+   1005,
+   1439
+  ],
+  "ocr": "bestzae",
+  "reading": "bestiae",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'bestiae' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 300,
+  "bbox": [
+   308,
+   1732,
+   445,
+   1771
+  ],
+  "ocr": "astutz",
+  "reading": "astuti",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'astuti' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 300,
+  "bbox": [
+   895,
+   1786,
+   1080,
+   1835
+  ],
+  "ocr": "sufflicit,",
+  "reading": "sufficit,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'sufficit,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 300,
+  "bbox": [
+   428,
+   2174,
+   575,
+   2214
+  ],
+  "ocr": "anina",
+  "reading": "anima",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'anima' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 301,
+  "bbox": [
+   1186,
+   1442,
+   1426,
+   1495
+  ],
+  "ocr": "piuraliter",
+  "reading": "pluraliter",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'pluraliter' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 301,
+  "bbox": [
+   96,
+   1611,
+   338,
+   1667
+  ],
+  "ocr": "inaginem",
+  "reading": "imaginem",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'imaginem' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 301,
+  "bbox": [
+   256,
+   1946,
+   420,
+   1986
+  ],
+  "ocr": "XXIil.",
+  "reading": "XXIII.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'XXIII.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 301,
+  "bbox": [
+   249,
+   2065,
+   291,
+   2099
+  ],
+  "ocr": "e",
+  "reading": "et",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'et' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 301,
+  "bbox": [
+   1106,
+   2057,
+   1241,
+   2098
+  ],
+  "ocr": "omnis",
+  "reading": "omnis",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 301,
+  "bbox": [
+   1321,
+   2113,
+   1422,
+   2151
+  ],
+  "ocr": "iloc",
+  "reading": "Hoc",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Hoc' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 303,
+  "bbox": [
+   119,
+   274,
+   215,
+   300
+  ],
+  "ocr": "omnium",
+  "reading": "omnium",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 303,
+  "bbox": [
+   667,
+   1720,
+   880,
+   1774
+  ],
+  "ocr": "impleant",
+  "reading": "impleant",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 304,
+  "bbox": [
+   1243,
+   1720,
+   1391,
+   1770
+  ],
+  "ocr": "effert,",
+  "reading": "effert,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 304,
+  "bbox": [
+   480,
+   1840,
+   794,
+   1893
+  ],
+  "ocr": "multiplieiter",
+  "reading": "multipliciter",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'multipliciter' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 305,
+  "bbox": [
+   1152,
+   551,
+   1268,
+   592
+  ],
+  "ocr": "znter",
+  "reading": "inter",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'inter' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 305,
+  "bbox": [
+   460,
+   663,
+   592,
+   715
+  ],
+  "ocr": "ari;",
+  "reading": "mari;",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'mari;' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 305,
+  "bbox": [
+   1046,
+   1673,
+   1245,
+   1726
+  ],
+  "ocr": "aceipio,",
+  "reading": "accipio,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'accipio,' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 305,
+  "bbox": [
+   1074,
+   1953,
+   1280,
+   2007
+  ],
+  "ocr": "empletur",
+  "reading": "impletur",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'impletur' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 306,
+  "bbox": [
+   221,
+   506,
+   378,
+   548
+  ],
+  "ocr": "dedisti",
+  "reading": "dedisti",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 307,
+  "bbox": [
+   991,
+   548,
+   1267,
+   583
+  ],
+  "ocr": "exarnerant",
+  "reading": "exaruerant",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'exaruerant' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 307,
+  "bbox": [
+   464,
+   708,
+   567,
+   751
+  ],
+  "ocr": "Ion",
+  "reading": "Non",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'Non' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 307,
+  "bbox": [
+   394,
+   1777,
+   649,
+   1834
+  ],
+  "ocr": "profectus,",
+  "reading": "profectus,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 308,
+  "bbox": [
+   49,
+   1686,
+   232,
+   1726
+  ],
+  "ocr": "nomine",
+  "reading": "nomine",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 308,
+  "bbox": [
+   441,
+   2198,
+   562,
+   2231
+  ],
+  "ocr": "terra",
+  "reading": "terra",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 309,
+  "bbox": [
+   277,
+   206,
+   485,
+   248
+  ],
+  "ocr": "XXVill.",
+  "reading": "XXVIII.",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'XXVIII.' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 309,
+  "bbox": [
+   543,
+   261,
+   665,
+   302
+  ],
+  "ocr": "valile",
+  "reading": "valde",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'valde' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 309,
+  "bbox": [
+   918,
+   493,
+   958,
+   526
+  ],
+  "ocr": "te",
+  "reading": "te",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 310,
+  "bbox": [
+   1128,
+   213,
+   1267,
+   256
+  ],
+  "ocr": "opeva",
+  "reading": "opera",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'opera' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 311,
+  "bbox": [
+   1183,
+   542,
+   1335,
+   594
+  ],
+  "ocr": "homo,",
+  "reading": "homo,",
+  "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 311,
+  "bbox": [
+   443,
+   764,
+   610,
+   805
+  ],
+  "ocr": "diifusa",
+  "reading": "diffusa",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "note": "the 1886 printing reads 'diffusa' at its own box; the 1837 scan's reading was judged wrong here"
+ },
+ {
+  "leaf": 314,
+  "bbox": [
+   924,
+   1064,
+   1051,
+   1104
+  ],
+  "ocr": "vides",
+  "reading": "vides",
+  "by": "Claude Haiku 5.5 (read from the page image)"
  }
 ]
