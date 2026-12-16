@@ -1,0 +1,10 @@
+{
+ "about": "Kept out of git by tools/ocr/bulk.py: download with `python3 tools/ocr/bulk.py fetch ocr/confessions-1837`.",
+ "file": "words.json",
+ "sha256": "a6acae6f3ce2222bfe8eb08478c166b6be1fcfe9735c7dcf7afc04211f0f23bc",
+ "bytes": 5813486,
+ "url": "https://github.com/cmorterud/verba/releases/download/ocr-data-confessions-1837/words-a6acae6f3ce2222b.json.gz",
+ "asset_sha256": "0ad2a06e8c7a50adc75845e457e0c5a3b9bde9727f328ebe3886c6efb7534aae",
+ "asset_bytes": 1286981,
+ "made_by_run": "https://github.com/cmorterud/verba/actions/runs/49837464358"
+}

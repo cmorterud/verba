@@ -1,0 +1,10 @@
+{
+ "about": "Kept out of git by tools/ocr/bulk.py: download with `python3 tools/ocr/bulk.py fetch ocr/confessions-1837`.",
+ "file": "crosscheck-words.json",
+ "sha256": "d439b4ee13700df27c15c4151ced387e0f8d1aec54d160d62a64ffe951fe4a33",
+ "bytes": 6210550,
+ "url": "https://github.com/cmorterud/verba/releases/download/ocr-data-confessions-1837/crosscheck-words-d439b4ee13700df2.json.gz",
+ "asset_sha256": "e9368bbd08cdd685a3b72d5ec28e659c8318c6b334c9545eb2285665d1a63ba6",
+ "asset_bytes": 1939716,
+ "made_by_run": "https://github.com/cmorterud/verba/actions/runs/49837464358"
+}
