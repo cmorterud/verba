@@ -11,8 +11,12 @@ import sys
 
 
 def main(shards_path, ocr_dir, n):
+    # pages read already: on disk, or pinned in pages.ref.json (kept in the GitHub Release)
+    ref = os.path.join(ocr_dir, "pages.ref.json")
+    pinned = set(json.load(open(ref))["files"]) if os.path.exists(ref) else set()
     leaves = [l for s in json.load(open(shards_path)) for l in s
-              if not os.path.exists(os.path.join(ocr_dir, f"{l:04d}.json"))]
+              if f"{l:04d}.json" not in pinned
+              and not os.path.exists(os.path.join(ocr_dir, f"{l:04d}.json"))]
     n = max(1, min(int(n), len(leaves) or 1))
     size = -(-len(leaves) // n) or 1
     shards = [leaves[i:i + size] for i in range(0, len(leaves), size)] or [[]]

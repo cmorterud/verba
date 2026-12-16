@@ -200,4 +200,6 @@ jobs:
           aws s3 ls "s3://$R2_BUCKET/$SOURCE/" --endpoint-url "$endpoint" --recursive --summarize | tail -2
       - name: Merge, reading order, plain text, word check; commit
         if: needs.plan.outputs.mirror != '1'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: tools/aquinas/collect.sh "$SOURCE" /tmp/art "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

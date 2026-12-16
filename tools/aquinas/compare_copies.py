@@ -29,6 +29,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ocr"))
 from common import load_manifest, norm_token, save_json  # noqa: E402
+from bulk import fetch as fetch_bulk  # noqa: E402
 
 
 def page_words(path):
@@ -52,6 +53,7 @@ def volume_pages(manifest, ocr_dir):
     edition.volumes (by identifier) when given, else the volume's position."""
     tomus_of = {v["identifier"]: v["tomus"] for v in manifest["edition"].get("volumes", [])}
     names = manifest["scan"]["volumes"]
+    fetch_bulk(ocr_dir)  # page files live in the source's GitHub Release (tools/ocr/bulk.py)
     vols = {}
     for p in manifest["pages"]:
         path = os.path.join(ocr_dir, f"{p['leaf']:04d}.json")

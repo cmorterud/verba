@@ -27,4 +27,6 @@ jobs:
           run-id: ${{ env.RUN }}
           github-token: ${{ github.token }}
       - name: Merge, reading order, plain text, word check; commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: tools/aquinas/collect.sh "$SOURCE" /tmp/art "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN"
