@@ -12,7 +12,10 @@ Works on the raw OCR page files (ocr/<source>/<leaf>.json) of two sources. Pages
 matched by content, not by leaf number (copies differ in front matter, plates and missing
 leaves): each page of copy A is paired with the page of copy B in the same volume
 (scan-manifest "volume" is matched through the title page's tomus) that shares the most
-word 3-grams, keeping the pairs in reading order. Each pair is then aligned word by word.
+word 3-grams, keeping the pairs in reading order. Each pair is then aligned word by word,
+twice: the words left unmatched by the first alignment are aligned again among
+themselves, so a block of text that the two OCRs put in a different order (a heading,
+a column read before the other) still counts as agreeing. Marginal notes are left out.
 
 Writes <out>.json (every disagreement: both readings, both leaves, both boxes, both
 confidences) and <out>.md (summary per volume).
@@ -29,10 +32,14 @@ from common import load_manifest, norm_token, save_json  # noqa: E402
 
 
 def page_words(path):
+    """Words of the page's text, in reading order; marginal notes are left out (where a
+    short note lands next to a line is not stable between scans)."""
     with open(path, encoding="utf-8") as f:
         page = json.load(f)
     out = []  # (normalized, text, bbox, conf)
     for line in page["lines"]:
+        if line.get("block", "").startswith("margin"):
+            continue
         for w in line["words"]:
             n = norm_token(w[0])
             if n:
@@ -97,18 +104,25 @@ def main(man_a, dir_a, man_b, dir_b, out_base):
         for i, j, score in pairs:
             (la, aw), (lb, bw) = a_pages[i], b_pages[j]
             sm = difflib.SequenceMatcher(None, [w[0] for w in aw], [w[0] for w in bw], autojunk=False)
+            rest_a, rest_b = [], []
             for op, a0, a1, b0, b1 in sm.get_opcodes():
+                if op == "equal":
+                    same += a1 - a0
+                else:
+                    rest_a += aw[a0:a1]
+                    rest_b += bw[b0:b1]
+            # second pass: text the two OCRs put in a different order
+            sm2 = difflib.SequenceMatcher(None, [w[0] for w in rest_a], [w[0] for w in rest_b], autojunk=False)
+            for op, a0, a1, b0, b1 in sm2.get_opcodes():
                 if op == "equal":
                     same += a1 - a0
                     continue
                 diff += max(a1 - a0, b1 - b0)
                 report["differences"].append({
                     "tomus": tomus, "leaf_a": la, "leaf_b": lb, "op": op,
-                    "a": " ".join(w[1] for w in aw[a0:a1]), "b": " ".join(w[1] for w in bw[b0:b1]),
-                    "bbox_a": [w[2] for w in aw[a0:a1]], "bbox_b": [w[2] for w in bw[b0:b1]],
-                    "conf_a": [w[3] for w in aw[a0:a1]], "conf_b": [w[3] for w in bw[b0:b1]],
-                    "context": " ".join(w[1] for w in aw[max(0, a0 - 4):a0]) + " [...] " +
-                               " ".join(w[1] for w in aw[a1:a1 + 4]),
+                    "a": " ".join(w[1] for w in rest_a[a0:a1]), "b": " ".join(w[1] for w in rest_b[b0:b1]),
+                    "bbox_a": [w[2] for w in rest_a[a0:a1]], "bbox_b": [w[2] for w in rest_b[b0:b1]],
+                    "conf_a": [w[3] for w in rest_a[a0:a1]], "conf_b": [w[3] for w in rest_b[b0:b1]],
                 })
         total = same + diff
         report["volumes"].append({"tomus": tomus, "pages_a": len(a_pages), "pages_b": len(b_pages),
