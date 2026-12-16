@@ -24,14 +24,17 @@ import sys
 from common import load_manifest, norm_token, save_json
 
 
-def ocr_tokens(ocr_dir):
-    """Words read from the scans (after logged fixes), from build_words.js's words.json."""
+def ocr_tokens(ocr_dir, leaves=None):
+    """Words read from the scans (after logged fixes), from build_words.js's words.json.
+    leaves: optional [first, last] range, so one book is compared only with its own pages."""
     with open(os.path.join(ocr_dir, "words.json"), encoding="utf-8") as f:
         data = json.load(f)
     out = []  # (normalized, reading, leaf, bbox, conf, word record)
     for w in data["words"]:
         if w.get("heading"):
             continue  # running heads and chapter numbers
+        if leaves and not leaves[0] <= w["leaf"] <= leaves[1]:
+            continue
         text = w.get("text", w["ocr"])
         for part in text.split():
             n = norm_token(part)
@@ -59,11 +62,11 @@ def book_tokens(book):
     return out
 
 
-def compare(manifest, ocr_dir, book_path):
+def compare(manifest, ocr_dir, book_path, leaves=None):
     with open(book_path, encoding="utf-8") as f:
         book = json.load(f)
     ref = book_tokens(book)
-    ocr = ocr_tokens(ocr_dir)
+    ocr = ocr_tokens(ocr_dir, leaves)
     sm = difflib.SequenceMatcher(None, [t[0] for t in ref], [t[0] for t in ocr], autojunk=False)
 
     sections = {}
@@ -165,7 +168,7 @@ def markdown(result, source_id):
 def main(manifest_path, ocr_dir):
     manifest = load_manifest(manifest_path)
     for item in manifest.get("compare", []):
-        result = compare(manifest, ocr_dir, item["text"])
+        result = compare(manifest, ocr_dir, item["text"], item.get("leaves"))
         out = os.path.join(ocr_dir, item["out"])
         save_json(out + ".json", result, indent=None)
         md = markdown(result, manifest["id"])
@@ -173,8 +176,9 @@ def main(manifest_path, ocr_dir):
             f.write(md)
         summary = os.environ.get("GITHUB_STEP_SUMMARY")
         if summary:
+            # one line per book: the full reports are committed, and a step summary is capped at 1 MB
             with open(summary, "a", encoding="utf-8") as f:
-                f.write(md)
+                f.write(f"- {item['text']}: {result['match_rate']:.1%} matched, {len(result['differences'])} differences\n")
         print(f"{item['text']}: {result['match_rate']:.1%} matched, {len(result['differences'])} differences")
 
 
