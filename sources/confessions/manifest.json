@@ -2183,5 +2183,12 @@
     316
    ]
   }
- ]
+ ],
+ "printing": {
+  "role": "cross-check",
+  "cross_check_for": "confessions-1837",
+  "same_plates_as": [
+   "confessions-1837"
+  ]
+ }
 }
