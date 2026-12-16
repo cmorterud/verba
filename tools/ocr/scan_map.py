@@ -56,6 +56,15 @@ TEXTS = {
             {"id": "confessions", "role": "cross-check", "manifest": "manifest.json"},
         ],
     },
+    # the Vulgate's text is built from the first scan (tools/ocr/bible_text.py); the second
+    # copy has the same pages two leaves earlier
+    "bible": {
+        "dir": "bible",
+        "scans": [
+            {"id": "vulgate", "role": "primary", "manifest": "scan-manifest.json", "exact": True},
+            {"id": "vulgate-1914b", "role": "cross-check", "manifest": "manifest.json", "leaf_offset": -2},
+        ],
+    },
 }
 
 # The reader's tokenizer (index.html, verseHTML): labels in <...> are not words, and a
@@ -69,7 +78,10 @@ def site_words(text):
 
 
 def book_paragraphs(book):
-    """(key, words) in reading order, keyed the way the reader keys its paragraphs."""
+    """(key, words) in reading order, keyed the way the reader keys its paragraphs: verses
+    as "chapter:verse" in the Vulgate."""
+    if "ch" in book:
+        return [(f"{c}:{v}", site_words(t)) for c, vs in enumerate(book["ch"], 1) for v, t in vs]
     out = [("sum", site_words(book.get("summary", "")))]
     for cap in book["caps"]:
         out.append((f"t{cap['n']}", site_words(cap.get("title", ""))))
@@ -150,7 +162,14 @@ def build(text_id):
         stats = {}
         for bid in books:
             rel = f"{spec['dir']}/{bid}.json"
-            if rel not in ranges:
+            if rel not in ranges and "leaf_offset" in scan:
+                # the pages of the book on the primary scan, moved to this copy's leaves
+                prim = os.path.join(text_dir, "scan", spec["scans"][0]["id"], f"{bid}.json")
+                with open(prim, encoding="utf-8") as f:
+                    leaves = [e[0] for v in json.load(f)["words"].values() for e in v if e]
+                if leaves:
+                    ranges[rel] = [min(leaves) + scan["leaf_offset"] - 1, max(leaves) + scan["leaf_offset"] + 1]
+            if rel not in ranges and not scan.get("exact"):
                 continue
             with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
                 book = json.load(f)
@@ -170,6 +189,8 @@ def build(text_id):
             stats[bid] = round(found / total, 4) if total else 0
             print(f"{sid} book {bid}: {found}/{total} words placed ({stats[bid]:.1%})")
         ed, sc = manifest["edition"], manifest["scan"]
+        if "items" in sc:  # a manifest of the shape the Vulgate's have
+            sc = {"repository": sc["repository"], **sc["items"][0]}
         files = {p["leaf"]: p["file"] for p in manifest["pages"]}
         index["scans"].append({
             "id": sid,
