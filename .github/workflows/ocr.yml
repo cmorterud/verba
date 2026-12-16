@@ -185,7 +185,7 @@ jobs:
 
   collect:
     needs: [plan, ocr]
-    if: always() && needs.plan.result == 'success'
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
