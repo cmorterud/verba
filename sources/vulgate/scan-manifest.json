@@ -1,0 +1,23 @@
+{
+ "id": "vulgate",
+ "edition": {
+  "work": "Biblia Sacra Vulgatae editionis (Clementine Vulgate)",
+  "title": "Biblia sacra vulgatae editionis Sixti V Pont. Max. iussu recognita et Clementis VIII auctoritate edita, ex tribus editionibus Clementinis critice descripsit ... P. Michael Hetzenauer",
+  "editor": "Michael Hetzenauer, O.F.M. Cap. (1860-1928)",
+  "place": "Ratisbon and Rome (Friedrich Pustet)",
+  "year": 1914,
+  "note": "Title, editor, publisher and date (MCMXIV) from the scan's own title page (as read by the Archive's OCR; plan.py checks for them again) and the editor's preface. University of Toronto copy (John M. Kelly Library). The pages to OCR are found from the page text, not the catalog.",
+  "public_domain": "Published 1914: public domain in the United States (published before 1931). The editor died in 1928, so life plus 70 years has also passed."
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "volumes": ["bibliasacravulga00helzuoft"]
+ },
+ "mirror_base": null,
+ "find": {
+  "title_page": ["biblia", "hetzenauer", "mcmxiv"],
+  "start": [["creauit deus caelum et terram", "in principio creauit deus", "terra autem erat inanis et uacua"]],
+  "end": [["ueni domine iesu", "gratia domini nostri iesu christi cum omnibus uobis amen"]]
+ },
+ "pages": []
+}
