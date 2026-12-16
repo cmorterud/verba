@@ -6,10 +6,12 @@
 # original file byte for byte, so the manifest's sha256 still checks; the run proves it
 # by restoring each page from the packed objects before uploading.
 #
-# The upload runs only on main, in the GitHub environment "r2-mirror", which holds the
-# secrets R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and R2_BUCKET and which
-# only main may use (tools/mirror/setup-r2.sh sets it all up). On other branches the run
-# packs, checks and reports sizes only.
+# The upload runs on main (or on a manual run with "upload" ticked), in the GitHub
+# environment "r2-mirror". It needs R2_ACCOUNT_ID, R2_ACCESS_KEY_ID and
+# R2_SECRET_ACCESS_KEY as repo or environment secrets; the bucket is R2_BUCKET if set,
+# else verba-scans. Moving the secrets into the environment and limiting it to main
+# keeps them away from other branches. On other branches the run packs, checks and
+# reports sizes only.
 name: Mirror scans to R2
 
 on:
@@ -18,6 +20,10 @@ on:
       source:
         description: "Folder under sources/ to mirror"
         default: confessions
+      upload:
+        description: "Upload even from a branch other than main (to test the R2 setup)"
+        type: boolean
+        default: false
   push:
     paths:
       - "sources/**/manifest.json"
@@ -75,7 +81,7 @@ jobs:
 
   upload:
     needs: pack
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || inputs.upload
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: r2-mirror
@@ -95,11 +101,13 @@ jobs:
           AWS_REQUEST_CHECKSUM_CALCULATION: when_required
           AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
         run: |
-          if [ -z "$R2_BUCKET" ]; then
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
             echo "::notice::R2 secrets aren't set up yet (tools/mirror/setup-r2.sh); nothing uploaded."
             exit 0
           fi
-          aws s3 sync /tmp/art "s3://$R2_BUCKET/$SOURCE" --size-only \
-            --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          aws s3 sync /tmp/art "s3://$R2_BUCKET/$SOURCE" --size-only --endpoint-url "$endpoint"
+          echo "In the bucket now:"
+          aws s3 ls "s3://$R2_BUCKET/$SOURCE/" --endpoint-url "$endpoint" --summarize | tail -3
