@@ -1,0 +1,3 @@
+stock_best: CER 3.36%  CER without spaces 3.85%  WER 14.56%
+current: CER 3.40%  CER without spaces 3.87%  WER 16.33%
+new: CER 0.73%  CER without spaces 0.78%  WER 3.54%

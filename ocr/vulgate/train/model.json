@@ -1,0 +1,20 @@
+{
+ "model": "lat_verba.traineddata",
+ "sha256": "7ccff0f1791b06fa246523ee529f8b5e6ab1671e7d59f694f13e7c841867cc52",
+ "size": 7497755,
+ "release_tag": "ocr-model-lat-verba-vulgate-1",
+ "start_model": {
+  "name": "tessdata_best lat",
+  "sha256": "60054dd32ac03ebd9b4f87d0665bd491a7ffe0d3ee99ceb91aefaf348b65e94f"
+ },
+ "tesstrain_commit": "405346a3a67d8e4e049341d1da6a4b752e0b8351",
+ "iterations": 10000,
+ "trained_on": [
+  "ocr/vulgate/train/lines-vulgate.json (set: train)",
+  "ocr/confessions/train/lines.json (set: train)"
+ ],
+ "scored_on": "held-out lines of both (set: eval): eval-v.json (Vulgate), eval-c.json (Confessions)",
+ "run": "https://github.com/cmorterud/verba/actions/runs/49713434369",
+ "commit": "7bd758865dfd5e42d6aca34c654df5d263718801",
+ "date": "2026-12-16"
+}
