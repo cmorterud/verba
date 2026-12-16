@@ -1,0 +1,723 @@
+{
+ "about": "how each page image was prepared for OCR; see tools/ocr/prepare_pages.py",
+ "margin": [
+  0.06,
+  0.03
+ ],
+ "pages": {
+  "5": {
+   "leaf": 5,
+   "processed": "saureliiaugustin0000carh_0005.jp2",
+   "processed_sha256": "36ad979190e8cb5760c99ca980d1ac18bc2e2c160c5a9eec5352952db6b83e7c",
+   "registration_inliers": 1426,
+   "source": "saureliiaugustin0000carh_orig_0005.jp2",
+   "source_sha256": "1fc2004ffe194a353e01054c97792a3949a6fea1a296ba0ea4e74c24cb8e8bae",
+   "prepared": "0005.png",
+   "prepared_size": [
+    1550,
+    1999
+   ],
+   "prepared_sha256": "108b9f277c4d6eb68450af8fdad544e340ec7bc2faa13bd1983b1bc1ba3865c0",
+   "scale": 1.0,
+   "straightened_degrees": 0.0,
+   "to_processed": [
+    [
+     1.0,
+     0.0,
+     -83.0
+    ],
+    [
+     0.0,
+     1.0,
+     -57.0
+    ]
+   ],
+   "frame": [
+    -81,
+    -55,
+    1464,
+    1939
+   ]
+  },
+  "27": {
+   "leaf": 27,
+   "processed": "saureliiaugustin0000carh_0027.jp2",
+   "processed_sha256": "ef54231ba6b5507534fa72abbd9d56c48fda4fc6092724495ae7c7810f057fab",
+   "registration_inliers": 737,
+   "source": "saureliiaugustin0000carh_orig_0027.jp2",
+   "source_sha256": "36572ab4e95a236322252c270f5cd350e123a78f562f9479c8b11304f6399a94",
+   "prepared": "0027.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "89bb16fbf8c9a6249eea4a046cca73bcf08eb989cd661f86bcab5088c55380a9",
+   "scale": 1.0001,
+   "straightened_degrees": 0.0,
+   "to_processed": [
+    [
+     0.99994002,
+     0.0,
+     -81.0
+    ],
+    [
+     0.0,
+     0.99994002,
+     -55.0
+    ]
+   ],
+   "frame": [
+    -79,
+    -53,
+    1432,
+    1901
+   ]
+  },
+  "28": {
+   "leaf": 28,
+   "processed": "saureliiaugustin0000carh_0028.jp2",
+   "processed_sha256": "c3ac495bf88ae24447a562ea8061a7538dbc581507acba5e106f2ac5bf9c1551",
+   "registration_inliers": 631,
+   "source": "saureliiaugustin0000carh_orig_0028.jp2",
+   "source_sha256": "2eb3a3813701f47a6a499888b945b894b6c173cebea21a91accf73224db0494e",
+   "prepared": "0028.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "b51ea6dd240cecd717c7c8c8e96e5faf73c06c4ebe2ef1349c3545b8a48d8929",
+   "scale": 1.0,
+   "straightened_degrees": 0.6,
+   "to_processed": [
+    [
+     0.99994121,
+     -0.01047174,
+     -70.70136658
+    ],
+    [
+     0.01047174,
+     0.99994121,
+     -62.88387456
+    ]
+   ],
+   "frame": [
+    -69,
+    -61,
+    1422,
+    1909
+   ]
+  },
+  "29": {
+   "leaf": 29,
+   "processed": "saureliiaugustin0000carh_0029.jp2",
+   "processed_sha256": "685c8889772d4e39f30eaba075ddd99ad24d81b5836b16eb8dfc6fe02aa69122",
+   "registration_inliers": 482,
+   "source": "saureliiaugustin0000carh_orig_0029.jp2",
+   "source_sha256": "1b60dde08991ea540f30d9aac43e367f55b8b67b1cea27837800b5cc6bb4bad0",
+   "prepared": "0029.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "d2dc9857d7da760ba7c13788fdc3501f2f5de99027bc96ac52dee066d13ebc65",
+   "scale": 1.0002,
+   "straightened_degrees": 0.0,
+   "to_processed": [
+    [
+     0.99980613,
+     0.0,
+     -81.0
+    ],
+    [
+     0.0,
+     0.99980613,
+     -55.0
+    ]
+   ],
+   "frame": [
+    -79,
+    -53,
+    1432,
+    1901
+   ]
+  },
+  "30": {
+   "leaf": 30,
+   "processed": "saureliiaugustin0000carh_0030.jp2",
+   "processed_sha256": "5cb47310c99a583c6aef8c498b2f96c4ba61d56f3230f6fd3327f85979acc58b",
+   "registration_inliers": 489,
+   "source": "saureliiaugustin0000carh_orig_0030.jp2",
+   "source_sha256": "4f06b7054b5a0715620478bcd01043b4adc16be4c70d7428ff8aece97f15a1f6",
+   "prepared": "0030.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "cb895c8b7252652d73647d5c8e5edcd11512fbff3834ce0f402d22a5e488e5d1",
+   "scale": 1.0001,
+   "straightened_degrees": 1.0,
+   "to_processed": [
+    [
+     0.99979321,
+     -0.01745146,
+     -63.79085874
+    ],
+    [
+     0.01745146,
+     0.99979321,
+     -68.07902866
+    ]
+   ],
+   "frame": [
+    -62,
+    -66,
+    1415,
+    1914
+   ]
+  },
+  "31": {
+   "leaf": 31,
+   "processed": "saureliiaugustin0000carh_0031.jp2",
+   "processed_sha256": "93988d944f37fd7650f86d6f3ebc341eb0631e0ac38ff25656bfe25f5818a458",
+   "registration_inliers": 432,
+   "source": "saureliiaugustin0000carh_orig_0031.jp2",
+   "source_sha256": "23fa4a3c56c4d5f2eb6446d4779553478034ebd33d3e03b7e9f4e60d41f9a5bc",
+   "prepared": "0031.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "a41e1af332ba7a365fbbc47f2f18709c1eee353ba2c70101c120e5e361e0d639",
+   "scale": 1.0001,
+   "straightened_degrees": 0.6,
+   "to_processed": [
+    [
+     0.99986679,
+     -0.01047096,
+     -70.70213312
+    ],
+    [
+     0.01047096,
+     0.99986679,
+     -62.88328776
+    ]
+   ],
+   "frame": [
+    -69,
+    -61,
+    1422,
+    1909
+   ]
+  },
+  "32": {
+   "leaf": 32,
+   "processed": "saureliiaugustin0000carh_0032.jp2",
+   "processed_sha256": "373f65417884bd72c159aaed0a192f83df557ac8cb8c7596280f1d7da38d676c",
+   "registration_inliers": 392,
+   "source": "saureliiaugustin0000carh_orig_0032.jp2",
+   "source_sha256": "41468cfd074c206a5869b8e3c1729965b59a84631db7a09f818b13fec0b56dcf",
+   "prepared": "0032.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "a4d2535408e3b0955f0679457b4d028095b5835b8bb78cd2a413bca171dac67d",
+   "scale": 1.0,
+   "straightened_degrees": 0.0,
+   "to_processed": [
+    [
+     1.0,
+     0.0,
+     -81.0
+    ],
+    [
+     0.0,
+     1.0,
+     -55.0
+    ]
+   ],
+   "frame": [
+    -79,
+    -53,
+    1432,
+    1901
+   ]
+  },
+  "33": {
+   "leaf": 33,
+   "processed": "saureliiaugustin0000carh_0033.jp2",
+   "processed_sha256": "9fdece25257e574d1156cdcab8ffb5f7f4c93cff40803b90b221a351899aff81",
+   "registration_inliers": 403,
+   "source": "saureliiaugustin0000carh_orig_0033.jp2",
+   "source_sha256": "a853086e494da2f7e4705ffe7a16179a1ebf14842921b36643481673919f29ca",
+   "prepared": "0033.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "b19a9292bc5c3fcd5b882b11e3e461cabe1045840a85b699d4c879587dc35f76",
+   "scale": 1.0001,
+   "straightened_degrees": 0.0,
+   "to_processed": [
+    [
+     0.99987328,
+     0.0,
+     -81.0
+    ],
+    [
+     0.0,
+     0.99987328,
+     -55.0
+    ]
+   ],
+   "frame": [
+    -79,
+    -53,
+    1432,
+    1901
+   ]
+  },
+  "34": {
+   "leaf": 34,
+   "processed": "saureliiaugustin0000carh_0034.jp2",
+   "processed_sha256": "0548cf80df27a74a373df37927b1f202e90addb20334c675a31c861ba07d9e44",
+   "registration_inliers": 461,
+   "source": "saureliiaugustin0000carh_orig_0034.jp2",
+   "source_sha256": "62e911d9bac1943bf970e478b28e390254d22ca19b4db272e34def0ca79b7e1e",
+   "prepared": "0034.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "57fc95bff5e5ab61e84acd9400e87c5304aa52942ccf52cdb95815bc19194e1e",
+   "scale": 1.0,
+   "straightened_degrees": 0.3,
+   "to_processed": [
+    [
+     0.99996167,
+     -0.00523583,
+     -75.86110947
+    ],
+    [
+     0.00523583,
+     0.99996167,
+     -58.95533646
+    ]
+   ],
+   "frame": [
+    -74,
+    -57,
+    1427,
+    1905
+   ]
+  },
+  "35": {
+   "leaf": 35,
+   "processed": "saureliiaugustin0000carh_0035.jp2",
+   "processed_sha256": "8f804127c89fb147baa63ab3b22aae9104eb31af9312ea200ffa04c5e1b5c57f",
+   "registration_inliers": 467,
+   "source": "saureliiaugustin0000carh_orig_0035.jp2",
+   "source_sha256": "2cef3e0eb6054d1ab4cab69aed79f1eefbf46dd0678f11028f9cbd441dad48c2",
+   "prepared": "0035.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "3940fda7d31208f9d237615e1583b5683b303c3163d31d272dc8e46ad2392d46",
+   "scale": 1.0002,
+   "straightened_degrees": 0.0,
+   "to_processed": [
+    [
+     0.99980579,
+     0.0,
+     -81.0
+    ],
+    [
+     0.0,
+     0.99980579,
+     -55.0
+    ]
+   ],
+   "frame": [
+    -79,
+    -53,
+    1432,
+    1901
+   ]
+  },
+  "36": {
+   "leaf": 36,
+   "processed": "saureliiaugustin0000carh_0036.jp2",
+   "processed_sha256": "145479193c62e23e814ed8f367961144c3a8e2d6d3495daf68cb273805e192a9",
+   "registration_inliers": 494,
+   "source": "saureliiaugustin0000carh_orig_0036.jp2",
+   "source_sha256": "eea091b38cff243b9a857afcd766bddba1545035d2dc25d2ca2bc5e360771914",
+   "prepared": "0036.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "91aabbae1f4bd26f45a5da3497967b655aeb2ae021623dc104b92f19d7db7469",
+   "scale": 1.0002,
+   "straightened_degrees": 0.0,
+   "to_processed": [
+    [
+     0.99976812,
+     0.0,
+     -81.0
+    ],
+    [
+     0.0,
+     0.99976812,
+     -55.0
+    ]
+   ],
+   "frame": [
+    -79,
+    -53,
+    1432,
+    1901
+   ]
+  },
+  "37": {
+   "leaf": 37,
+   "processed": "saureliiaugustin0000carh_0037.jp2",
+   "processed_sha256": "22ad5ba8547b0db2b2456dd86915c3759d7ae67d4ce9e975320b9b00562a884e",
+   "registration_inliers": 430,
+   "source": "saureliiaugustin0000carh_orig_0037.jp2",
+   "source_sha256": "0c6dd3a0e96cd53321948eca25dcd925d6d5a48b71b39f386cd37097ed51d896",
+   "prepared": "0037.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "c2f18878622a8f68c25d992729de71e6d12d50126375bcc80f9b744b68c6b2af",
+   "scale": 1.0001,
+   "straightened_degrees": 0.0,
+   "to_processed": [
+    [
+     0.99986956,
+     0.0,
+     -81.0
+    ],
+    [
+     0.0,
+     0.99986956,
+     -55.0
+    ]
+   ],
+   "frame": [
+    -79,
+    -53,
+    1432,
+    1901
+   ]
+  },
+  "38": {
+   "leaf": 38,
+   "processed": "saureliiaugustin0000carh_0038.jp2",
+   "processed_sha256": "205ed20a565bbbcf0307d5cfdc1bfdac9d093ee18f61c0597e1fb044f776f5e9",
+   "registration_inliers": 526,
+   "source": "saureliiaugustin0000carh_orig_0038.jp2",
+   "source_sha256": "b189130e323f7e20fc525459852b646944154eed39e1dd4ca9e8961a4288a24d",
+   "prepared": "0038.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "ad635bf6b762cbaad52e1a45faddd3c3c19ea7f3f5fd33f9713f10575ace6b77",
+   "scale": 1.0,
+   "straightened_degrees": 0.5,
+   "to_processed": [
+    [
+     0.99996192,
+     -0.00872654,
+     -72.42349616
+    ],
+    [
+     0.00872654,
+     0.99996192,
+     -61.57741755
+    ]
+   ],
+   "frame": [
+    -70,
+    -60,
+    1423,
+    1908
+   ]
+  },
+  "39": {
+   "leaf": 39,
+   "processed": "saureliiaugustin0000carh_0039.jp2",
+   "processed_sha256": "7225381ecb4a89af1c2a1e619239ecfdcfbab2ce04ca7dddedb213e6704a1b23",
+   "registration_inliers": 406,
+   "source": "saureliiaugustin0000carh_orig_0039.jp2",
+   "source_sha256": "9c60b2a3ef7a6938b86bf9be64f11f5546266d75ba965232199e4469f5465328",
+   "prepared": "0039.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "4de3a8c76f2a1ae0e806eac8212ecccc8081385679b08e2c87789bb1399020d2",
+   "scale": 1.0,
+   "straightened_degrees": 0.0,
+   "to_processed": [
+    [
+     1.0,
+     0.0,
+     -81.0
+    ],
+    [
+     0.0,
+     1.0,
+     -55.0
+    ]
+   ],
+   "frame": [
+    -79,
+    -53,
+    1432,
+    1901
+   ]
+  },
+  "40": {
+   "leaf": 40,
+   "processed": "saureliiaugustin0000carh_0040.jp2",
+   "processed_sha256": "aa4c5776ca76b2067d3ff53601fed65378ae609553850efa9dd3d32f0aa97bdd",
+   "registration_inliers": 496,
+   "source": "saureliiaugustin0000carh_orig_0040.jp2",
+   "source_sha256": "2a8ce6dd637881c46091a8a5e5c5f4fec14deaac665ce501c80e2fecb412c528",
+   "prepared": "0040.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "1292d46160de9c8405da09770f86e89c174ce6048dc9aa8be228e3a4c74b305d",
+   "scale": 1.0001,
+   "straightened_degrees": 0.0,
+   "to_processed": [
+    [
+     0.99987418,
+     0.0,
+     -81.0
+    ],
+    [
+     0.0,
+     0.99987418,
+     -55.0
+    ]
+   ],
+   "frame": [
+    -79,
+    -53,
+    1432,
+    1901
+   ]
+  },
+  "41": {
+   "leaf": 41,
+   "processed": "saureliiaugustin0000carh_0041.jp2",
+   "processed_sha256": "c4f45a6e5e3ce02b2ca7ddb39c7ead743119f3d39402ac2fea960736cd230f71",
+   "registration_inliers": 504,
+   "source": "saureliiaugustin0000carh_orig_0041.jp2",
+   "source_sha256": "ededb31c36c83785ad3670c59e32c290fd6931173aa96d15b8ae82b6098d53ba",
+   "prepared": "0041.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "de1fe3c65df109f65bdfd13f38daef69e97613460f2f13b9dbf9854fe8caf902",
+   "scale": 1.0001,
+   "straightened_degrees": 0.0,
+   "to_processed": [
+    [
+     0.99992315,
+     0.0,
+     -81.0
+    ],
+    [
+     0.0,
+     0.99992315,
+     -55.0
+    ]
+   ],
+   "frame": [
+    -79,
+    -53,
+    1432,
+    1901
+   ]
+  },
+  "42": {
+   "leaf": 42,
+   "processed": "saureliiaugustin0000carh_0042.jp2",
+   "processed_sha256": "aad2940dd05e42eb9682fb886ad4bc352b228216409e1e2379c6a27ef0df022b",
+   "registration_inliers": 522,
+   "source": "saureliiaugustin0000carh_orig_0042.jp2",
+   "source_sha256": "9f6e5bef77547cbcb020324d0bd13eb430992203fb38a7005ecd033798857bcf",
+   "prepared": "0042.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "58da3db438d66d42c7c65285e831fc147fe03a94f863a75fe5eb503616cbe367",
+   "scale": 1.0001,
+   "straightened_degrees": 0.0,
+   "to_processed": [
+    [
+     0.99988391,
+     0.0,
+     -81.0
+    ],
+    [
+     0.0,
+     0.99988391,
+     -55.0
+    ]
+   ],
+   "frame": [
+    -79,
+    -53,
+    1432,
+    1901
+   ]
+  },
+  "43": {
+   "leaf": 43,
+   "processed": "saureliiaugustin0000carh_0043.jp2",
+   "processed_sha256": "dbb258d7cd17522ef60c16cfe92ae99cdc1473dd125c473f419ddf6efc2469fd",
+   "registration_inliers": 581,
+   "source": "saureliiaugustin0000carh_orig_0043.jp2",
+   "source_sha256": "4db7714842445c9d59a0b717637fe149c00755caf87c083ac34edafe5b6bc7db",
+   "prepared": "0043.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "ce60860a808df4013b6736b51368b77103f9ac80265205fe17711b619ffeb153",
+   "scale": 1.0001,
+   "straightened_degrees": 0.4,
+   "to_processed": [
+    [
+     0.99985782,
+     -0.00698044,
+     -74.14419144
+    ],
+    [
+     0.00698044,
+     0.99985782,
+     -60.26730493
+    ]
+   ],
+   "frame": [
+    -72,
+    -58,
+    1425,
+    1906
+   ]
+  },
+  "44": {
+   "leaf": 44,
+   "processed": "saureliiaugustin0000carh_0044.jp2",
+   "processed_sha256": "43f875f95d124d120248f5a04fc12c11dd6862cc87b7d5bdb093a9435556b41a",
+   "registration_inliers": 525,
+   "source": "saureliiaugustin0000carh_orig_0044.jp2",
+   "source_sha256": "7290cdfacefd0b3c3ed4a4e461607a48f21d57c85e5844b530fd1d5255ded197",
+   "prepared": "0044.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "14b48cbbb945021f3ed70b56287219943f7eb823c8551c934921e15f166802b5",
+   "scale": 1.0,
+   "straightened_degrees": 0.0,
+   "to_processed": [
+    [
+     1.0,
+     0.0,
+     -81.0
+    ],
+    [
+     0.0,
+     1.0,
+     -55.0
+    ]
+   ],
+   "frame": [
+    -79,
+    -53,
+    1432,
+    1901
+   ]
+  },
+  "45": {
+   "leaf": 45,
+   "processed": "saureliiaugustin0000carh_0045.jp2",
+   "processed_sha256": "1045ae01cd49138aa17e890aa3582f40466ef8abc910a4d971836656d5eebc5f",
+   "registration_inliers": 515,
+   "source": "saureliiaugustin0000carh_orig_0045.jp2",
+   "source_sha256": "8903903ebc903b4d416026c5a6c04ac245d7e6a0567a3d057650b269b2bfb7d2",
+   "prepared": "0045.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "c1bb578187109d140db5bc93c1b13c5c8f09ca33e86da0e3aa8252a1bf6e6a04",
+   "scale": 1.0001,
+   "straightened_degrees": 0.5,
+   "to_processed": [
+    [
+     0.99984931,
+     -0.00872555,
+     -72.42446202
+    ],
+    [
+     0.00872555,
+     0.99984931,
+     -61.57667682
+    ]
+   ],
+   "frame": [
+    -70,
+    -60,
+    1423,
+    1907
+   ]
+  },
+  "46": {
+   "leaf": 46,
+   "processed": "saureliiaugustin0000carh_0046.jp2",
+   "processed_sha256": "197967f741d1055b4e92dcb240621a09210ef0f8f4f57c3947902347661c514e",
+   "registration_inliers": 550,
+   "source": "saureliiaugustin0000carh_orig_0046.jp2",
+   "source_sha256": "88c9f8dfa70fd2db80f593f2f7b50dd948caeb6d2aa4ab78bfde2860a8fc7c35",
+   "prepared": "0046.png",
+   "prepared_size": [
+    1516,
+    1959
+   ],
+   "prepared_sha256": "be954b15d94fe9f77863f218b212059acd6b8520762ffb2ec97017ae2cceebd8",
+   "scale": 1.0001,
+   "straightened_degrees": 0.0,
+   "to_processed": [
+    [
+     0.99989661,
+     0.0,
+     -81.0
+    ],
+    [
+     0.0,
+     0.99989661,
+     -55.0
+    ]
+   ],
+   "frame": [
+    -79,
+    -53,
+    1432,
+    1901
+   ]
+  }
+ }
+}

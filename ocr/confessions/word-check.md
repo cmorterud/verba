@@ -1,36 +1,46 @@
 ## confessions: OCR checked with the Verba engine
 
-- Words: 5298. Parse as Latin: 5224 (98.6%).
-- Automatic fixes: 6 letter-swap, 10 second-opinion, 4 split, 2 joined. Reviewed against the page image: 199 (see corrections.json for who read each).
-- Flagged for review: 411 (not Latin 52, low confidence 37, could be 67, at the page edge 151, grammar 90, Archive OCR differs 28, may run on to the next line 15, unusual form 16, name? 6, hyphen not joined 2).
-- **4 corrections in corrections.json matched no word.**
+- Words: 5738. Parse as Latin: 5221 (91.0%).
+- Automatic fixes: 12 second-opinion, 5 split, 14 letter-swap, 1 joined. Reviewed against the page image: 171 (see corrections.json for who read each).
+- Flagged for review: 883 (not Latin 461, could be 116, grammar 241, Archive OCR differs 184, low confidence 419, unusual form 33, name? 23, may run on to the next line 36, at the page edge 337, hyphen not joined 63).
+- **30 corrections in corrections.json matched no word.**
 
 ### Automatic fixes
 
 | Leaf | OCR read | Now reads | Rule |
 | ---: | --- | --- | --- |
-| 27 | invocahunt, | invocabunt, | letter-swap |
-| 27 | Doninum, | Dominum, | letter-swap |
-| 30 | tnos; | tuos; | second-opinion |
-| 31 | )auca | )pauca | second-opinion |
-| 31 | neae | meae | letter-swap |
+| 27 | oit, | sit, | second-opinion |
+| 27 | ;guaeram | ;quaeram | second-opinion |
+| 28 | Etquomodo | Et quomodo | split |
+| 28 | Deun | Deum | second-opinion |
+| 28 | niam | uiam | letter-swap |
+| 29 | tacena | tacens | letter-swap |
+| 29 | tibus | tibiis | letter-swap |
+| 29 | tbi | tibi | second-opinion |
+| 30 | tnos | tuos | second-opinion |
+| 30 | insti- | iusti- | letter-swap |
+| 30 | vole- | volo- | letter-swap |
+| 31 | ntus | intus | second-opinion |
+| 31 | omniu | omnium | second-opinion |
+| 31 | memorie | memoria | second-opinion |
+| 32 | tibus | tibiis | letter-swap |
 | 33 | etillo | et illo | split |
 | 34 | Nonneab | Nonne ab | split |
+| 34 | ralibus | talibus | letter-swap |
 | 34 | [ta | [Ita | second-opinion |
-| 36 | ma | magis | joined |
-| 38 | est,quod | est quod | split |
+| 35 | tibus, | tibiis, | letter-swap |
+| 36 | nondumte | nondum te | split |
+| 37 | cu» | custos | joined |
+| 37 | niam | uiam | letter-swap |
+| 37 | serT | fert | letter-swap |
+| 37 | quet | quot | second-opinion |
+| 38 | animu | animus | second-opinion |
 | 39 | 4micitia | 4Amicitia | second-opinion |
-| 39 | "I'alis | "Talis | second-opinion |
-| 41 | ]ta | ]Ita | second-opinion |
-| 42 | ,,4t | ,,4At | second-opinion |
-| 42 | onae | bonae | second-opinion |
-| 43 | ninor | minor | letter-swap |
-| 43 | /ide | /Vide | second-opinion |
-| 43 | quonodo | quomodo | letter-swap |
-| 43 | teneataut | teneat aut | split |
-| 43 | dixer | dixerit, | joined |
-| 44 | ominem | hominem | second-opinion |
-| 45 | neus, | meus, | letter-swap |
+| 41 | rium, | num, | letter-swap |
+| 43 | «grum | agrum | letter-swap |
+| 43 | «qvide, | «qvi de, | split |
+| 44 | isrum | istum | letter-swap |
+| 44 | guae | suae | letter-swap |
 
 
 ### Flagged for review
@@ -39,403 +49,403 @@
 | ---: | --- | --- | --- | --- |
 | 27 | I. |  | not Latin |  |
 | 27 | M |  | not Latin |  |
-| 27 | agnus |  | low confidence, could be "magnus" |  |
-| 27 | valde; |  | at the page edge, grammar: parser can't place it (ADV, orphan) |  |
-| 27 | numerus. |  | at the page edge |  |
+| 27 | agnus |  | could be "magnus" |  |
+| 27 | val. |  | not Latin, grammar: parser can't place it (X, nmod) |  |
+| 27 | nuqmerus. | numerus. | not Latin, Archive OCR differs, low confidence |  |
 | 27 | laudare |  | could be "laudate" |  |
-| 27 | creaturae |  | at the page edge |  |
-| 27 | circumferens |  | at the page edge |  |
-| 27 | testimonium, |  | at the page edge |  |
+| 27 | q |  | not Latin, low confidence |  |
+| 27 | circumferens |  | low confidence |  |
+| 27 | testimoqunium, | testimonium, | not Latin, Archive OCR differs, low confidence |  |
 | 27 | laudare |  | could be "laudate" |  |
-| 27 | homo, |  | at the page edge |  |
-| 27 | laudare |  | at the page edge, could be "laudate" |  |
-| 27 | inquietum |  | at the page edge |  |
-| 27 | in |  | at the page edge |  |
-| 27 | sit |  | at the page edge |  |
+| 27 | [homo, |  | low confidence |  |
+| 27 | [laudare |  | low confidence, could be "laudate" |  |
+| 27 | inqiauietum | inquietum | not Latin, Archive OCR differs, low confidence |  |
+| 27 | nostrum, |  | grammar: case doesn't agree with 'cor' (Acc vs Nom) |  |
+| 27 | qnte. | inte. | not Latin, Archive OCR differs, low confidence |  |
+| 27 | isit | sit | unusual form, Archive OCR differs | is it |
 | 27 | laudare |  | could be "laudate" |  |
-| 27 | sit, |  | at the page edge |  |
-| 27 | Aliud |  | at the page edge |  |
-| 27 | potius |  | at the page edge |  |
-| 27 | sciaris?* |  | low confidence, grammar: parser can't place it (X, cc) |  |
-| 27 | invocabunt, | invocahunt, | Archive OCR differs, at the page edge |  |
+| 27 | q |  | not Latin, low confidence, grammar: parser can't place it (X, ccomp) |  |
+| 27 | qAliud | Aliud | not Latin, Archive OCR differs, low confidence |  |
+| 27 | borus | potius hunt, | not Latin, Archive OCR differs, low confidence | bo rus, boriis |
+| 27 | sciaris? |  | low confidence |  |
+| 27 | invocaqunt, | invocahunt, | not Latin, Archive OCR differs, low confidence |  |
+| 27 | qquine | ine | not Latin, Archive OCR differs, low confidence |  |
 | 27 | Et |  | low confidence |  |
-| 27 | Dominum, | Doninum, | Archive OCR differs, at the page edge |  |
-| 27 | quaeram |  | at the page edge |  |
+| 27 | Doquuninum, | Doninum, | name?, Archive OCR differs, low confidence |  |
+| 27 | .qenim | inim | not Latin, Archive OCR differs, low confidence, grammar: subject number doesn't agree with verb 'invenient' (Sing vs Plur) |  |
 | 27 | Invocat |  | may run on to the next line ("Invocatte") |  |
 | 27 | praedicatoris |  | unusual form | prae dicatoris, praedica toris, praedicat oris, praedicator is |
+| 27 | CoNFxss. | CONFESS, | not Latin, Archive OCR differs, low confidence |  |
 | 28 | C. |  | not Latin |  |
-| 28 | Deum |  | at the page edge |  |
-| 28 | ipsum |  | at the page edge |  |
-| 28 | est |  | at the page edge |  |
-| 28 | veniat |  | at the page edge |  |
-| 28 | Domine |  | at the page edge |  |
-| 28 | capiat |  | at the page edge |  |
-| 28 | quibus |  | at the page edge |  |
+| 28 | II. |  | could be "dii" |  |
+| 28 | b |  | not Latin, low confidence, at the page edge, may run on to the next line ("bet"), grammar: parser can't place it (NOUN, orphan) |  |
+| 28 | ipsumB | ipsum | not Latin, Archive OCR differs, low confidence | ipsumh |
+| 28 | estlz | est | not Latin, Archive OCR differs, low confidence |  |
+| 28 | veniatll | veniat | not Latin, Archive OCR differs, low confidence |  |
+| 28 | ^in |  | low confidence, at the page edge, grammar: parser can't place it (X, obl) |  |
+| 28 | Do-B | Do- | not Latin, Archive OCR differs, low confidence |  |
+| 28 | capiatl | capiat | not Latin, Archive OCR differs, low confidence |  |
+| 28 | te* |  | low confidence, grammar: parser can't place it (X, conj) |  |
+| 28 | qui- |  | hyphen not joined |  |
+| 28 | B |  | not Latin |  |
 | 28 | te* |  | grammar: parser can't place it (X, punct) |  |
-| 28 | esset, |  | at the page edge |  |
+| 28 | esset, |  | low confidence |  |
+| 28 | ^quidquid |  | at the page edge, grammar: parser can't place it (X, cc) |  |
 | 28 | fit, |  | could be "sit" |  |
-| 28 | te* |  | grammar: parser can't place it (X, punct) |  |
-| 28 | Quoniam |  | at the page edge |  |
-| 28 | qui |  | at the page edge |  |
-| 28 | in |  | at the page edge |  |
-| 28 | descendero |  | at the page edge |  |
+| 28 | te* |  | grammar: parser can't place it (X, cc) |  |
+| 28 | Bi |  | low confidence, could be "hi", "ibi", "ubi", grammar: parser can't place it (X, nmod) |  |
+| 28 | B |  | not Latin |  |
+| 28 | Ji |  | low confidence, could be "dji" |  |
 | 28 | ades. |  | could be "cades" |  |
-| 28 | non |  | at the page edge |  |
-| 28 | essem, |  | at the page edge |  |
+| 28 | es- |  | hyphen not joined |  |
+| 28 | B». |  | not Latin, low confidence, at the page edge |  |
+| 28 | sem, |  | not Latin |  |
 | 28 | quo |  | grammar: parser can't place it (PRON, orphan) |  |
-| 28 | omnia, |  | at the page edge |  |
-| 28 | Quo |  | at the page edge, may run on to the next line ("Quote") |  |
-| 28 | me? |  | at the page edge |  |
-| 28 | inde |  | at the page edge |  |
-| 28 | terram |  | at the page edge |  |
+| 28 | Wi |  | name?, low confidence |  |
+| 28 | v. |  | not Latin, at the page edge |  |
+| 28 | omnia? |  | low confidence |  |
+| 28 | Wn... |  | name?, low confidence, at the page edge, grammar: parser can't place it (X, root) |  |
+| 28 | B:. |  | not Latin, low confidence, at the page edge |  |
+| 28 | ter- |  | hyphen not joined |  |
+| 28 | B-: |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, conj) |  |
+| 28 | ram |  | not Latin |  |
 | 28 | impl |  | not Latin |  |
 | 28 | C. |  | not Latin |  |
-| 28 | quoniam |  | at the page edge |  |
-| 28 | non |  | at the page edge |  |
-| 28 | coelo |  | at the page edge |  |
-| 28 | quoquam |  | at the page edge |  |
-| 28 | quae |  | at the page edge |  |
-| 28 | quae |  | at the page edge |  |
-| 28 | faciunt |  | low confidence |  |
-| 28 | super |  | at the page edge, may run on to the next line ("supernos") |  |
-| 28 | te |  | at the page edge |  |
-| 28 | totum |  | at the page edge |  |
-| 28 | partem |  | at the page edge |  |
-| 28 | maiores |  | at the page edge |  |
-| 28 | aliqua |  | at the page edge |  |
-| 28 | et |  | at the page edge |  |
+| 28 | III. | HI. | Archive OCR differs |  |
+| 28 | quo- |  | hyphen not joined |  |
+| 28 | uiam | niam | Archive OCR differs |  |
+| 28 | BB |  | not Latin, low confidence, grammar: parser can't place it (X, advcl) |  |
+| 28 | fi. |  | low confidence, at the page edge, may run on to the next line ("fiet"), could be "si", grammar: parser can't place it (X, conj) |  |
+| 28 | IB.. |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, orphan) |  |
+| 28 | fil. |  | not Latin, low confidence, at the page edge |  |
+| 28 | i. |  | not Latin, low confidence, at the page edge, may run on to the next line ("ite") |  |
+| 28 | q. |  | not Latin, low confidence, at the page edge |  |
+| 28 | gantur, |  | not Latin |  |
+| 28 | noós, | nos, | not Latin, Archive OCR differs, low confidence | no os |
+| 28 | T.paris, |  paris, | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 28 | E |  | low confidence, at the page edge, could be "de", "me", "ne" |  |
+| 28 | Bcapere |  capere | name?, Archive OCR differs, low confidence, at the page edge | hcapere |
+| 28 | h |  | not Latin, low confidence, at the page edge, may run on to the next line ("hsimul"), grammar: parser can't place it (X, nmod) |  |
+| 28 | maio- |  | could be "malo", hyphen not joined |  |
+| 28 | Wres |  res | name?, Archive OCR differs, low confidence, at the page edge |  |
+| 28 | $pars |  | low confidence, at the page edge |  |
 | 28 | res |  | could be "tres" |  |
-| 28 | nisi |  | at the page edge |  |
+| 28 | rogo,nisi |  | not Latin | rogo nisi |
+| 29 | Domi[ |  | low confidence, at the page edge |  |
+| 29 | num? |  | could be "unum", "vnum" |  |
 | 29 | Summe, |  | could be "summo" |  |
-| 29 | tibil |  | not Latin, low confidence |  |
-| 29 | zelas, |  | at the page edge |  |
-| 29 | irasceris, |  | at the page edge |  |
+| 29 | a |  | low confidence, at the page edge |  |
+| 29 | misericor4 |  | not Latin, low confidence, at the page edge | miser icor, miseri cor |
+| 29 | dissime |  | not Latin | dis sime, diss ime |
+| 29 | bulcherrime | pulcherrime | unusual form, Archive OCR differs, low confidence |  |
+| 29 | incomprehena] | incomprehen- | not Latin, Archive OCR differs, at the page edge |  |
+| 29 | perducens |  | low confidence |  |
+| 29 | sems[ | sem- | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 29 | imI | im- | Archive OCR differs, at the page edge |  |
+| 29 | plens |  | unusual form | pl ens, piens |
+| 29 | spI] |  | low confidence, at the page edge |  |
+| 29 | as |  | low confidence, at the page edge, could be "eas", "has", "uas" |  |
+| 29 | irascea | irasce- | not Latin, Archive OCR differs, at the page edge |  |
+| 29 | ris, |  | not Latin |  |
 | 29 | mutas |  | grammar: number doesn't agree with 'consilium' (Plur vs Sing) |  |
-| 29 | amisisti |  | low confidence |  |
-| 29 | et |  | at the page edge |  |
+| 29 | y |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, conj) |  |
 | 29 | Supererogatur |  | unusual form | Super erogatur, Supere rogatur |
-| 29 | quis |  | at the page edge |  |
-| 29 | debens; | ebens; | Archive OCR differs, at the page edge |  |
-| 29 | diximus, |  | at the page edge |  |
-| 29 | quid |  | at the page edge |  |
+| 29 | ai |  | at the page edge, could be "si", grammar: parser can't place it (X, obl:arg) |  |
+| 29 | debens; | ebens; | Archive OCR differs |  |
+| 29 | dixias | dixi- | not Latin, Archive OCR differs, low confidence, at the page edge | dixi as |
+| 29 | p |  | not Latin, grammar: parser can't place it (X, obl) |  |
 | 29 | vae |  | could be "qvae" |  |
-| 29 | tacentibus |  | at the page edge |  |
+| 29 | tacens | tacen- | Archive OCR differs, at the page edge |  |
+| 29 | tibiis | tibus | Archive OCR differs |  |
 | 29 | muti |  | could be "muri" |  |
+| 29 | oil |  | not Latin, low confidence, at the page edge |  |
 | 29 | C. |  | not Latin |  |
-| 29 | V. |  | not Latin |  |
-| 29 | mihi |  | at the page edge |  |
-| 29 | ut |  | at the page edge |  |
-| 29 | amplectar |  | at the page edge |  |
-| 29 | tibi |  | at the page edge |  |
-| 29 | irascaris |  | at the page edge |  |
-| 29 | ipsa |  | at the page edge |  |
+| 29 | a |  | low confidence, at the page edge |  |
+| 29 | p |  | not Latin |  |
+| 29 | iut | ut | not Latin, Archive OCR differs |  |
+| 29 | am:a | am- | Archive OCR differs, low confidence, at the page edge |  |
+| 29 | p |  | not Latin, low confidence, grammar: parser can't place it (X, mark) |  |
+| 29 | u |  | not Latin, low confidence, at the page edge |  |
+| 29 | iirascaris | irascaris | not Latin, Archive OCR differs |  |
+| 29 | P |  | not Latin, low confidence, at the page edge |  |
+| 29 | lipsa | ipsa | not Latin, Archive OCR differs |  |
 | 29 | amem |  | could be "amen", "famem" |  |
 | 29 | Dic |  | could be "die" |  |
-| 29 | miserationes |  | at the page edge |  |
-| 29 | Dic |  | at the page edge, could be "die" |  |
+| 29 | e |  | low confidence, could be "de", "me", "ne" |  |
+| 29 | JiDic | Dic | not Latin, Archive OCR differs, low confidence | Ji Dic |
 | 29 | dic, |  | could be "die" |  |
-| 29 | Excce | Ecce | name?, Archive OCR differs, low confidence |  |
-| 29 | Domine; |  | at the page edge |  |
 | 29 | dic |  | could be "die" |  |
 | 29 | meae: |  | grammar: case doesn't agree with 'animae' (Dat vs Gen) |  |
-| 29 | ego |  | at the page edge |  |
-| 29 | Moriar, |  | may run on to the next line ("Moriarne") |  |
-| 30 | eam: |  | low confidence, at the page edge |  |
-| 30 | meis |  | at the page edge |  |
-| 30 | tuo. |  | at the page edge |  |
-| 30 | Cor.4, |  | at the page edge |  |
-| 30 | adversum |  | at the page edge |  |
-| 30 | dimisisti |  | at the page edge |  |
-| 30 | tecum, |  | at the page edge |  |
-| 30 | ne |  | at the page edge |  |
-| 30 | contendo |  | at the page edge |  |
+| 29 | ^a |  | low confidence, at the page edge, grammar: parser can't place it (X, nmod) |  |
+| 29 | pego | ego | not Latin, Archive OCR differs, low confidence |  |
+| 29 | llam | ego am | not Latin, Archive OCR differs, low confidence | ilam |
+| 29 | [ne | ie | Archive OCR differs, low confidence |  |
+| 29 | Eimae | e | name?, Archive OCR differs, low confidence | einae |
+| 29 | te. |  | may run on to the next line ("ted") |  |
+| 29 | d |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, obl) |  |
+| 30 | gp |  | not Latin, low confidence, grammar: parser can't place it (X, obl) |  |
+| 30 | meism | meis | not Latin, Archive OCR differs, low confidence, grammar: subject number doesn't agree with verb 'munda' (Sing vs Plur) |  |
+| 30 | IE |  | not Latin, low confidence, grammar: parser can't place it (X, obl) |  |
+| 30 | :Credo |  | low confidence, at the page edge |  |
+| 30 | Cor.4, |  | low confidence |  |
+| 30 | ad-I- | ad- | Archive OCR differs, low confidence, hyphen not joined |  |
+| 30 | dimisistilf | dimisisti | not Latin, Archive OCR differs, low confidence |  |
+| 30 | tecum,IP- | tecum, | not Latin, Archive OCR differs, low confidence, at the page edge, hyphen not joined, grammar: parser can't place it (X, obl) |  |
+| 30 | nei-mentiatur | ne mentiatur | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 30 | con-m | con- | not Latin, Archive OCR differs, low confidence |  |
+| 30 | si |  | low confidence |  |
 | 30 | iniquitates |  | grammar: subject number doesn't agree with verb 'observaveris' (Plur vs Sing) |  |
-| 30 | Domine, |  | at the page edge |  |
+| 30 | Domine,IBDomine, | Domine, Domine, | not Latin, Archive OCR differs, low confidence |  |
 | 30 | C. |  | not Latin |  |
 | 30 | VI. |  | could be "cvi", "qvi", "svi" |  |
-| 30 | misericordiam |  | at the page edge |  |
-| 30 | loqui; |  | at the page edge |  |
-| 30 | irrisor |  | at the page edge |  |
-| 30 | sed |  | at the page edge |  |
-| 30 | quod |  | at the page edge |  |
-| 30 | nescio, |  | at the page edge |  |
-| 30 | mortalem |  | at the page edge |  |
-| 30 | me |  | at the page edge |  |
-| 30 | a |  | at the page edge, may run on to the next line ("aparentibus") |  |
-| 30 | me |  | at the page edge |  |
-| 30 | ergo |  | at the page edge |  |
-| 30 | mater |  | grammar: subject number doesn't agree with verb 'implebant' (Sing vs Plur) |  |
-| 30 | mea, |  | at the page edge |  |
-| 30 | tu |  | grammar: subject number doesn't agree with verb 'dabas' (Sing vs Plur) |  |
-| 30 | mihi |  | at the page edge |  |
-| 30 | institutionem |  | at the page edge |  |
-| 30 | dispositas. |  | at the page edge |  |
-| 30 | TTu | 'Tu | not Latin, Archive OCR differs, low confidence |  |
-| 30 | quam |  | at the page edge |  |
-| 30 | eis |  | at the page edge |  |
-| 30 | eis |  | at the page edge |  |
-| 30 | eas |  | at the page edge |  |
-| 30 | meo |  | at the page edge |  |
-| 30 | postmodum. |  | at the page edge |  |
-| 30 | et |  | at the page edge |  |
-| 30 | delectationibus, |  | at the page edge |  |
-| 30 | nihil |  | at the page edge |  |
-| 31 | credidi, |  | at the page edge |  |
-| 31 | ista |  | at the page edge |  |
-| 31 | ubi |  | at the page edge |  |
-| 31 | per |  | at the page edge |  |
-| 31 | intus |  | at the page edge |  |
-| 31 | valebant |  | at the page edge |  |
-| 31 | membra |  | at the page edge |  |
+| 30 | misericor- |  | not Latin, hyphen not joined | miser icor, miseri cor |
+| 30 | B.diam |  diam | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 30 | IB. |  | not Latin, low confidence, at the page edge |  |
+| 30 | quoniam |  | low confidence |  |
+| 30 | B.. |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, obl:arg) |  |
+| 30 | IB.. |  | not Latin, low confidence, at the page edge |  |
+| 30 | W.. |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, csubj:relcl) |  |
+| 30 | Bunde |  unde | name?, Archive OCR differs, low confidence, at the page edge | hunde |
+| 30 | Pan |  an | Archive OCR differs, low confidence, at the page edge |  |
+| 30 | nescio* |  | grammar: parser can't place it (X, punct) |  |
+| 30 | B |  | not Latin, low confidence, at the page edge |  |
+| 30 | W.. |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, nsubj) |  |
+| 30 | IB. |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, conj) |  |
+| 30 | iusti- | insti- | Archive OCR differs, hyphen not joined |  |
+| 30 | f.. |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, obl) |  |
+| 30 | tutionem |  | unusual form |  |
+| 30 | dis- |  | hyphen not joined |  |
+| 30 | Ip |  | name?, low confidence |  |
+| 30 | qB.. |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, advcl:cmp) |  |
+| 30 | IB. |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, conj) |  |
+| 30 | volo- | vole- | Archive OCR differs, hyphen not joined |  |
+| 30 | bant, |  | not Latin |  |
+| 30 | IB.bonum |  bonum | not Latin, Archive OCR differs, low confidence, at the page edge | IBbo num |
+| 30 | B.erat: |  erat: | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 30 | postnodum. | postmodum, | not Latin, Archive OCR differs, grammar: parser can't place it (X, root) | post nodum, postmodum |
+| 30 | &.clamante |  | low confidence, at the page edge, grammar: parser can't place it (X, root) |  |
+| 30 | T. |  | not Latin, low confidence, at the page edge |  |
+| 30 | dele- |  | hyphen not joined |  |
+| 30 | ctationibus, |  | not Latin |  |
+| 30 | IHamplius. |  amplius, | not Latin, Archive OCR differs, low confidence, at the page edge | IHam plius |
+| 31 | mipde | de | unusual form, Archive OCR differs, low confidence, at the page edge |  |
+| 31 | m |  | not Latin, low confidence, at the page edge |  |
+| 31 | Iicredidi, | credidi, | name?, Archive OCR differs, low confidence, grammar: parser can't place it (NOUN, orphan) | Ii credidi |
+| 31 | q |  | not Latin, low confidence, at the page edge |  |
+| 31 | pista | ista | Archive OCR differs |  |
+| 31 | mea |  | grammar: case doesn't agree with 'pista' (Acc vs Nom) |  |
+| 31 | t |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, nsubj) |  |
+| 31 | qlubi | ubi | not Latin, Archive OCR differs, low confidence |  |
+| 31 | ugpper | per | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 31 | uip |  | not Latin, at the page edge |  |
+| 31 | pi |  | not Latin, low confidence |  |
+| 31 | valeaspbant | valebant | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 31 | Itaque |  | low confidence |  |
+| 31 | \|spnembra | membra | not Latin, Archive OCR differs, low confidence, at the page edge |  |
 | 31 | similia |  | could be "similis" |  |
 | 31 | meis, |  | grammar: case doesn't agree with 'voluntatibus' (Dat vs Abl) |  |
-| 31 | )pauca |  | at the page edge |  |
-| 31 | ipsi | bsi | Archive OCR differs, at the page edge |  |
+| 31 | is |  | low confidence, at the page edge, could be "eis", "his" |  |
+| 31 | qJpauca | pauca | not Latin, Archive OCR differs, low confidence, grammar: case doesn't agree with 'is' (Acc vs Nom) |  |
+| 31 | as |  | low confidence, at the page edge, could be "eas", "has", "uas", grammar: parser can't place it (X, nsubj) |  |
+| 31 | qlitis | litis | not Latin, Archive OCR differs, low confidence |  |
+| 31 | de |  | may run on to the next line ("des") |  |
+| 31 | s |  | not Latin, low confidence, at the page edge |  |
+| 31 | «u |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, obl) |  |
+| 31 | a |  | low confidence |  |
+| 31 | pipsi | bsi | not Latin, Archive OCR differs, low confidence |  |
 | 31 | scientes |  | low confidence |  |
-| 31 | vivo. |  | grammar: parser can't place it (PRON, orphan) |  |
+| 31 | s |  | not Latin, low confidence, at the page edge |  |
+| 31 | TTu | Tu | not Latin, Archive OCR differs, low confidence |  |
+| 31 | Baihil | ihil | name?, Archive OCR differs, low confidence |  |
+| 31 | pgiorum, | orum, | not Latin, Archive OCR differs, low confidence |  |
 | 31 | dici |  | could be "diei" |  |
-| 31 | es, |  | may run on to the next line ("eset") |  |
-| 31 | immuabiles |  abiles | not Latin, Archive OCR differs, at the page edge |  |
+| 31 | es, |  | may run on to the next line ("esoh") |  |
+| 31 | oh |  | low confidence, at the page edge, could be "ob", grammar: parser can't place it (X, conj) |  |
+| 31 | osBi |  | not Latin, low confidence, at the page edge, grammar: subject number doesn't agree with verb 'stant' (Sing vs Plur) | os Bi, oshi |
+| 31 | spausae; | 'ausae; | not Latin, Archive OCR differs, low confidence, at the page edge | sp ausae |
+| 31 | m |  | not Latin, grammar: subject number doesn't agree with verb 'manent' (Sing vs Plur) |  |
+| 31 | immuaupabiles |  abiles | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 31 | omnium |  | grammar: number doesn't agree with 'p' (Plur vs Sing) |  |
+| 31 | p |  | not Latin, low confidence |  |
+| 31 | abilium |  | unusual form | ab ilium |
+| 31 | um |  | not Latin, grammar: parser can't place it (X, obl) |  |
+| 31 | gpationes. | ationes. | not Latin, Archive OCR differs, low confidence, at the page edge |  |
 | 31 | Dic |  | could be "die" |  |
-| 31 | meae | 1eae | Archive OCR differs, at the page edge |  |
+| 31 | icors | ieors | not Latin, Archive OCR differs |  |
+| 31 | amqneae | 1eae | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 31 | og |  | not Latin, low confidence, at the page edge |  |
 | 31 | egi |  | could be "regi" |  |
+| 31 | qe |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, obl) |  |
+| 31 | ,agpeminas. | eminas. | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 31 | ogpeus? | neus? | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 31 | anq |  | not Latin, low confidence, at the page edge |  |
+| 31 | icat |  | low confidence, could be "dicat" |  |
 | 31 | pater |  | grammar: subject number doesn't agree with verb 'potuerunt' (Sing vs Plur) |  |
-| 31 | ista |  | grammar: subject number doesn't agree with verb 'irrides' (Plur vs Sing) |  |
-| 31 | tibi? |  | low confidence |  |
+| 31 | aa |  | not Latin, low confidence, at the page edge |  |
+| 31 | giec | ec | not Latin, Archive OCR differs, low confidence |  |
+| 31 | ista |  | grammar: case doesn't agree with 'me' (Nom vs Acc) |  |
+| 31 | novi, |  | may run on to the next line ("novique") |  |
+| 31 | que |  | low confidence, at the page edge, could be "quo" |  |
+| 31 | ai |  | low confidence, at the page edge, could be "si" |  |
+| 31 | de |  | may run on to the next line ("deur") |  |
+| 31 | ur |  | low confidence, at the page edge, could be "ut", "cur", "fur" |  |
+| 31 | g |  | not Latin, low confidence, grammar: parser can't place it (X, cc) |  |
+| 31 | mea, |  | grammar: case doesn't agree with 'infantia' (Acc vs Abl) |  |
+| 32 | auctorita- |  | hyphen not joined |  |
+| 32 | u |  | not Latin, at the page edge |  |
+| 32 | tibiis | tibus | Archive OCR differs |  |
+| 32 | e |  | low confidence, at the page edge, could be "de", "me", "ne" |  |
+| 32 | uü |  | not Latin, at the page edge |  |
 | 32 | fine |  | could be "sine" |  |
+| 32 | i |  | not Latin, low confidence, at the page edge |  |
+| 32 | Domi- |  | hyphen not joined |  |
+| 32 | u |  | not Latin, at the page edge, may run on to the next line ("une") |  |
+| 32 | b |  | not Latin, at the page edge |  |
+| 32 | nos, |  | grammar: subject number doesn't agree with verb 'praeterquam' (Plur vs Sing) |  |
+| 32 | h |  | not Latin, at the page edge, grammar: parser can't place it (X, acl:relcl) |  |
 | 32 | summe |  | could be "summo" |  |
+| 32 | i |  | not Latin, low confidence, at the page edge |  |
 | 32 | summe |  | could be "summo" |  |
 | 32 | ipsum |  | grammar: case doesn't agree with 'id' (Nom vs Acc) |  |
-| 32 | es, |  | may run on to the next line ("eset") |  |
-| 32 | tui |  | grammar: case doesn't agree with 'anni' (Nom vs Gen) |  |
+| 32 | n |  | not Latin, low confidence, at the page edge, may run on to the next line ("net"), grammar: parser can't place it (X, conj) |  |
+| 32 | b |  | not Latin, low confidence, at the page edge, grammar: subject number doesn't agree with verb 'haberent' (Sing vs Plur) |  |
+| 32 | ho- |  | not Latin, hyphen not joined, grammar: parser can't place it (X, conj) |  |
+| 32 | E» |  | low confidence, at the page edge, could be "de", "me", "ne", grammar: case doesn't agree with 'dies' (Abl vs Nom) |  |
+| 32 | diernus |  | not Latin |  |
 | 32 | nostri |  | grammar: case doesn't agree with 'dies' (Gen vs Nom) |  |
-| 32 | existent! |  | grammar: subject number doesn't agree with verb 'existent' (Sing vs Plur) |  |
+| 32 | pa- |  | not Latin, hyphen not joined, grammar: parser can't place it (X, conj) |  |
+| 32 | t |  | not Latin, at the page edge, grammar: subject number doesn't agree with verb 'transierunt' (Sing vs Plur) |  |
+| 32 | trum |  | not Latin |  |
+| 32 | exi- |  | hyphen not joined |  |
+| 32 | i |  | not Latin, at the page edge |  |
+| 32 | stent! |  | grammar: subject number doesn't agree with verb 'stent' (Sing vs Plur) |  |
 | 32 | idem |  | could be "fidem" |  |
+| 32 | crastina |  | grammar: subject number doesn't agree with verb 'at' (Plur vs Sing) |  |
+| 32 | at- |  | hyphen not joined |  |
+| 32 | que |  | could be "quo" |  |
+| 32 | b |  | not Latin, at the page edge, grammar: parser can't place it (X, vocative) |  |
+| 32 | n. |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, root) |  |
 | 32 | C. |  | not Latin |  |
-| 32 | VIl. | VII. | not Latin, Archive OCR differs |  |
-| 32 | Vae |  | could be "qvae" |  |
-| 32 | peccabam? |  | low confidence |  |
+| 32 | VIl. | VII. | not Latin, Archive OCR differs, low confidence |  |
+| 32 | Vaepeccatis |  | name? | Vae peccatis |
+| 32 | feci- |  | hyphen not joined |  |
+| 32 | sti |  | not Latin |  |
+| 32 | m |  | not Latin, at the page edge |  |
+| 32 | T. |  | not Latin, low confidence, at the page edge |  |
+| 32 | n |  | not Latin, low confidence, at the page edge, may run on to the next line ("nannis"), grammar: parser can't place it (X, cc) |  |
+| 32 | Hn |  | name?, low confidence, grammar: parser can't place it (X, obl) |  |
+| 32 | nec |  | low confidence |  |
+| 32 | T. |  | not Latin, low confidence, at the page edge |  |
+| 33 | sg |  | not Latin, low confidence, at the page edge |  |
 | 33 | mos |  | could be "nos", "amos" |  |
 | 33 | ratio |  | could be "oratio" |  |
-| 33 | non |  | low confidence |  |
-| 33 | ipsà |  | low confidence |  |
-| 33 | "Tu |  | low confidence |  |
+| 33 | exstira | exstir- | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 33 | g |  | not Latin, grammar: parser can't place it (X, conj) |  |
+| 33 | pamus |  | not Latin | panus |
+| 33 | quem« |  | at the page edge |  |
+| 33 | g |  | not Latin, grammar: parser can't place it (X, conj) |  |
+| 33 | proiicere. |  | may run on to the next line ("proiiceres") |  |
+| 33 | s |  | not Latin, low confidence, at the page edge |  |
+| 33 | g |  | not Latin, grammar: parser can't place it (X, nummod) |  |
+| 33 | gq |  | not Latin, low confidence |  |
+| 33 | sub129 |  | low confidence, at the page edge |  |
+| 33 | iectis |  | not Latin | lectis, icctis |
+| 33 | qui$qg | qui- | not Latin, Archive OCR differs, low confidence, at the page edge, grammar: number doesn't agree with 'bus' (Sing vs Plur) |  |
+| 33 | «g$ |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, conj) |  |
+| 33 | sg |  | not Latin, low confidence, at the page edge |  |
+| 33 | 4g. |  | not Latin, low confidence, at the page edge |  |
+| 33 | imbecil4,q | imbecil- | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 33 | ani40g | ani- | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 33 | q |  | not Latin, low confidence, grammar: parser can't place it (X, cc) |  |
+| 33 | q |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, cc) |  |
+| 33 | igno.q | igno- | not Latin, Archive OCR differs, low confidence, at the page edge |  |
+| 33 | rat? |  | not Latin |  |
+| 33 | g |  | not Latin, low confidence, grammar: parser can't place it (X, advmod) |  |
+| 33 | q |  | not Latin, low confidence |  |
+| 33 | q. |  | not Latin, low confidence, at the page edge |  |
+| 33 | q |  | not Latin, low confidence |  |
+| 33 | j |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, obl) |  |
+| 33 | q |  | not Latin, low confidence |  |
+| 33 | acces, |  | low confidence, at the page edge |  |
+| 33 | gp. |  | not Latin, low confidence |  |
+| 33 | 3u |  | not Latin, low confidence |  |
+| 33 | qg |  | not Latin, low confidence, grammar: parser can't place it (X, advmod) |  |
+| 33 | ali. |  | at the page edge, could be "mali" |  |
+| 33 | q |  | not Latin, low confidence |  |
+| 33 | q |  | not Latin, low confidence |  |
 | 33 | infanti, |  | grammar: case doesn't agree with 'vitam' (Dat vs Acc) |  |
+| 33 | o |  | low confidence, at the page edge, could be "eo" |  |
+| 33 | gq |  | not Latin, low confidence, grammar: parser can't place it (X, punct) |  |
+| 33 | mem. |  | at the page edge |  |
+| 33 | q. |  | not Latin, low confidence |  |
+| 33 | bris, |  | not Latin |  |
 | 33 | proque |  | not Latin | pro que, preque |
+| 33 | q |  | not Latin, low confidence |  |
 | 33 | insinuasti, | iusinuasti, | Archive OCR differs |  |
+| 33 | iu' |  | low confidence, at the page edge, could be "in", grammar: parser can't place it (X, nmod) |  |
+| 33 | di |  | low confidence, grammar: parser can't place it (X, punct) |  |
+| 33 | bes |  | could be "bos" |  |
 | 33 | laudare |  | could be "laudate" |  |
-| 33 | potest |  | at the page edge |  |
+| 33 | q |  | not Latin, grammar: parser can't place it (X, obl) |  |
+| 33 | di |  | low confidence, grammar: parser can't place it (X, cc) |  |
+| 33 | Mi |  | low confidence |  |
 | 33 | une, |  | could be "uno" |  |
-| 33 | formosissime, |  | at the page edge |  |
-| 33 | omnia. |  | at the page edge |  |
-| 33 | vixisse |  | at the page edge |  |
+| 33 | "q |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, obl) |  |
+| 33 | Idi |  | low confidence, could be "uidi", "vidi" |  |
+| 33 | vixis/ |  | unusual form, low confidence, at the page edge, grammar: parser can't place it (X, punct) | vix is |
+| 33 | quse | se | not Latin, Archive OCR differs, low confidence |  |
 | 33 | aliis |  | grammar: number doesn't agree with 'qua' (Plur vs Sing) |  |
-| 33 | egisse |  | at the page edge |  |
-| 33 | multum |  | at the page edge |  |
-| 33 | vitae |  | at the page edge |  |
-| 34 | GQuod | Quod | not Latin, Archive OCR differs |  |
+| 33 | qegisse | egisse | not Latin, Archive OCR differs, low confidence |  |
+| 33 | qi |  | not Latin, low confidence, grammar: parser can't place it (X, cc) |  |
+| 33 | multum |  | grammar: case doesn't agree with 'coniectura' (Acc vs Nom) |  |
+| 33 | qivitae | vitae | not Latin, Archive OCR differs, low confidence |  |
+| 33 | u |  | not Latin, low confidence, at the page edge |  |
+| 34 | iniquitate |  | low confidence |  |
 | 34 | oro |  | could be "ore" |  |
+| 34 | Do- |  | could be "de", hyphen not joined |  |
+| 34 | h |  | not Latin, at the page edge, may run on to the next line ("hmine"), grammar: parser can't place it (X, obl) |  |
 | 34 | fui? |  | could be "sui", "tui" |  |
+| 34 | Z |  | not Latin, at the page edge, grammar: parser can't place it (X, obl) |  |
+| 34 | il |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, obl) |  |
 | 34 | nulla |  | grammar: case doesn't agree with 'vestigia' (Nom vs Acc) |  |
 | 34 | C. |  | not Latin |  |
-| 34 | abiit? |  | low confidence |  |
-| 34 | certo |  | could be "certe", grammar: case doesn't agree with 'verba' (Abl vs Acc) |  |
-| 34 | gemitibus |  | grammar: parser can't place it (NOUN, orphan) |  |
+| 34 | pue- |  | not Latin, hyphen not joined |  |
+| 34 | ritiam; |  | unusual form | titiam |
+| 34 | in- |  | hyphen not joined |  |
+| 34 | b |  | not Latin, at the page edge |  |
+| 34 | fantiae? |  | not Latin |  |
+| 34 | u |  | not Latin, at the page edge, may run on to the next line ("uiam") |  |
+| 34 | T |  | not Latin, at the page edge |  |
+| 34 | b; |  | not Latin, low confidence, at the page edge |  |
+| 34 | iy |  | not Latin, low confidence, at the page edge |  |
+| 34 | certo |  | could be "certe" |  |
+| 34 | I |  | not Latin, at the page edge |  |
+| 34 | W |  | not Latin, low confidence, at the page edge |  |
+| 34 | e |  | low confidence, at the page edge, could be "de", "me", "ne" |  |
+| 34 | W |  | not Latin, low confidence, at the page edge, grammar: number doesn't agree with 'motibus' (Sing vs Plur) |  |
 | 34 | ommnia, | ommia, | Archive OCR differs |  |
+| 34 | i |  | not Latin, low confidence, at the page edge |  |
 | 34 | praesonabam |  | unusual form, grammar: case doesn't agree with 'memoria' (Acc vs Abl) | prae sonabam |
-| 34 | verba |  | grammar: subject number doesn't agree with verb 'colligebam' (Plur vs Sing) |  |
+| 34 | it |  | low confidence, at the page edge, could be "ait", "fit", "sit", grammar: parser can't place it (X, obl) |  |
+| 34 | é |  | not Latin, at the page edge, may run on to the next line ("écum"), grammar: parser can't place it (X, cc) |  |
+| 34 | natu- |  | hyphen not joined |  |
+| 34 | ü |  | not Latin, at the page edge |  |
+| 34 | talibus | ralibus | Archive OCR differs, grammar: number doesn't agree with 'ü' (Plur vs Sing) |  |
+| 34 | E |  | low confidence, at the page edge, could be "de", "me", "ne" |  |
+| 34 | soni- |  | hyphen not joined |  |
+| 34 | m. |  | not Latin, low confidence, at the page edge |  |
+| 34 | m. |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, conj) |  |
+| 34 | n. |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, conj) |  |
+| 34 | voluntates |  | grammar: subject number doesn't agree with verb 'edomito' (Plur vs Sing) |  |
+| 34 | a |  | low confidence, at the page edge, may run on to the next line ("aper") |  |
+| 34 | m. |  | not Latin, at the page edge, grammar: parser can't place it (X, root) |  |
+| 34 | ingres- |  | not Latin, hyphen not joined |  |
+| 34 | sus |  | could be "usus", "vsus" |  |
+| 34 | c. |  | not Latin, low confidence, at the page edge, grammar: parser can't place it (X, conj) |  |
 | 34 | maiorum |  | could be "malorum" |  |
+| 34 | n. |  | not Latin, at the page edge, grammar: parser can't place it (X, root) |  |
 | 35 | C. |  | not Latin |  |
-| 35 | co |  | not Latin, grammar: parser can't place it (X, obl:arg) |  |
-| 35 | gebamur |  | not Latin |  |
-| 35 | Adam. |  | grammar: number doesn't agree with 'filiis' (Sing vs Plur) |  |
-| 35 | Invenimus |  | low confidence |  |
-| 35 | meum |  | low confidence |  |
-| 35 | invocationem |  | unusual form |  |
-| 35 | vapularem. |  | grammar: case doesn't agree with 'schola' (Acc vs Abl) |  |
-| 35 | meae, |  | grammar: case doesn't agree with 'plagae' (Dat vs Nom) |  |
-| 35 | praegrandi |  | unusual form | prae grandi |
-| 35 | in |  | may run on to the next line ("inquam") |  |
-| 35 | parvi |  | grammar: subject number doesn't agree with verb 'aestimet' (Plur vs Sing) |  |
-| 35 | formidant, |  | low confidence, at the page edge |  |
-| 35 | nostri |  | grammar: case doesn't agree with 'parentes' (Gen vs Nom) |  |
-| 35 | tormenta, |  | at the page edge |  |
-| 35 | minus |  | grammar: parser can't place it (ADV, orphan) |  |
-| 35 | Domine |  | low confidence |  |
-| 36 | nos |  | grammar: subject number doesn't agree with verb 'voluisti' (Plur vs Sing) |  |
-| 36 | maiorum |  | could be "malorum" |  |
-| 36 | idem |  | could be "fidem" |  |
-| 36 | C. |  | not Latin |  |
-| 36 | X. |  | not Latin |  |
-| 36 | peccatorum |  | grammar: parser can't place it (NOUN, orphan) |  |
-| 36 | illi |  | grammar: case doesn't agree with 'animo' (Dat vs Abl) |  |
-| 36 | magis | ma | Archive OCR differs |  |
-| 36 | ludosque |  | low confidence |  |
-| 36 | maiorum, |  | could be "malorum" |  |
-| 36 | parvulis |  | may run on to the next line ("parvulissuis") |  |
-| 36 | Domine, |  | low confidence |  |
-| 36 | misericorditer, |  | unusual form | misericordi ter |
-| 36 | nos |  | grammar: case doesn't agree with 'libera' (Acc vs Nom) |  |
-| 36 | eos, |  | grammar: case doesn't agree with 'libera' (Acc vs Nom) |  |
-| 36 | nondumcte | nondunmte | not Latin, Archive OCR differs, low confidence |  |
-| 36 | liberes |  | could be "liberos" |  |
-| 36 | C. |  | not Latin |  |
-| 36 | speravit |  | low confidence |  |
-| 37 | omnium |  | grammar: number doesn't agree with 'matris' (Plur vs Sing) |  |
-| 37 | nostrum |  | grammar: case doesn't agree with 'Ecclesiae' (Nom vs Gen) |  |
-| 37 | festinabunda, |  | unusual form |  |
-| 37 | mundatio |  | unusual form |  |
-| 37 | sordidarer, |  | not Latin | sordi darer |
-| 37 | ius |  | could be "eius" |  |
-| 37 | illa |  | grammar: subject number doesn't agree with verb 'satagebat' (Plur vs Sing) |  |
-| 37 | potius |  | grammar: parser can't place it (ADV, orphan) |  |
-| 37 | meo |  | grammar: case doesn't agree with 'bono' (Dat vs Abl) |  |
-| 37 | an |  | may run on to the next line ("annon") |  |
-| 37 | quanti |  | grammar: case doesn't agree with 'fluctus' (Nom vs Acc) |  |
-| 37 | videbantur! |  | grammar: parser can't place it (X, punct) |  |
-| 37 | illa |  | grammar: case doesn't agree with 'mater' (Acc vs Nom) |  |
-| 38 | C. |  | not Latin |  |
-| 38 | o |  | could be "eo" |  |
-| 38 | Ita | ltade | Archive OCR differs |  |
-| 38 | bene |  | may run on to the next line ("benefaciebas") |  |
-| 38 | ipso |  | could be "ipse" |  |
-| 38 | mihi,. |  | low confidence |  |
-| 38 | C. |  | not Latin |  |
-| 38 | poenalesque |  | not Latin |  |
-| 38 | errores, |  | grammar: subject number doesn't agree with verb 'nescio' (Plur vs Sing) |  |
-| 38 | meorum; | meorun; | Archive OCR differs |  |
-| 38 | vita |  | grammar: parser can't place it (NOUN, orphan) |  |
-| 38 | mea, |  | grammar: case doesn't agree with 'vita' (Abl vs Nom) |  |
-| 39 | mentem |  | could be "montem" |  |
-| 39 | cogritationis | cogitationis | not Latin, Archive OCR differs, low confidence |  |
-| 39 | dolerem, |  | could be "dolorem" |  |
-| 39 | dolerem. |  | could be "dolorem" |  |
-| 39 | dementia |  | grammar: subject number doesn't agree with verb 'putantur' (Sing vs Plur) |  |
-| 39 | honestiores |  | grammar: number doesn't agree with 'dementia' (Plur vs Sing) |  |
-| 39 | At |  | grammar: number doesn't agree with 'vela' (Sing vs Plur) |  |
-| 39 | tegumentum |  | grammar: subject number doesn't agree with verb 'significant' (Sing vs Plur) |  |
-| 39 | horum |  | grammar: number doesn't agree with 'vitae' (Plur vs Sing) |  |
-| 39 | poética |  | low confidence |  |
-| 40 | istis |  | grammar: number doesn't agree with 'amore' (Plur vs Sing) |  |
-| 40 | utilioribus |  | grammar: number doesn't agree with 'amore' (Plur vs Sing) |  |
-| 40 | Troiae |  | name? |  |
-| 40 | C. |  | not Latin |  |
-| 40 | cantantem* |  | grammar: parser can't place it (X, punct) |  |
-| 40 | Homerus |  | unusual form |  |
-| 40 | Virgilius |  | name? |  |
-| 40 | illum. |  | grammar: case doesn't agree with 'ego' (Acc vs Nom) |  |
-| 40 | verba |  | grammar: subject number doesn't agree with verb 'noveram' (Plur vs Sing) |  |
-| 40 | Latina |  | grammar: subject number doesn't agree with verb 'noveram' (Plur vs Sing) |  |
-| 40 | ioca |  | could be "loca" |  |
-| 40 | poenali |  | unusual form | poenah |
-| 40 | cum |  | may run on to the next line ("cumme") |  |
-| 40 | ista |  | grammar: number doesn't agree with 'curiositatem' (Plur vs Sing) |  |
-| 40 | meticulosam |  | not Latin |  |
-| 40 | haec |  | grammar: case doesn't agree with 'fluxum' (Nom vs Acc) |  |
-| 40 | tuis, |  | grammar: case doesn't agree with 'legibus' (Dat vs Abl) |  |
-| 40 | C. |  | not Latin |  |
-| 40 | meam, |  | may run on to the next line ("meamne") |  |
-| 41 | amem |  | could be "amen", "famem" |  |
-| 41 | totis |  | grammar: case doesn't agree with 'praecordiis' (Dat vs Abl) |  |
-| 41 | didici |  | low confidence |  |
-| 41 | lego |  | could be "lege" |  |
-| 41 | via |  | could be "qvia" |  |
-| 41 | C. |  | not Latin |  |
-| 41 | vae |  | could be "qvae" |  |
-| 41 | moris |  | could be "mons" |  |
-| 41 | Evae |  | grammar: subject number doesn't agree with verb 'volves' (Plur vs Sing) |  |
-| 41 | actum |  | could be "factum", "pactum" |  |
-| 41 | aure |  | could be "auro" |  |
-| 41 | pulvere | ulvere | Archive OCR differs |  |
-| 41 | haec | aec | Archive OCR differs |  |
-| 41 | Homerus, |  | unusual form |  |
-| 41 | o |  | could be "eo" |  |
-| 41 | res |  | could be "tres" |  |
-| 41 | tua |  | grammar: case doesn't agree with 'saxa' (Acc vs Nom) |  |
-| 41 | discuntur, |  | low confidence |  |
-| 42 | Terentius |  | unusual form | Terent ius, torentius |
-| 42 | Danaae |  | name? | Da naae, damaae |
-| 42 | quondam |  | grammar: subject number doesn't agree with verb 'aiunt' (Sing vs Plur) |  |
-| 42 | summa |  | grammar: case doesn't agree with 'sonitu' (Acc vs Abl) |  |
-| 42 | b |  | not Latin |  |
-| 42 | C. |  | not Latin |  |
-| 42 | lIunonem | Iunonem | not Latin, Archive OCR differs |  |
-| 42 | o |  | could be "eo" |  |
-| 42 | illa |  | grammar: number doesn't agree with 'fumus' (Plur vs Sing) |  |
-| 42 | omnia |  | grammar: case doesn't agree with 'fumus' (Acc vs Nom) |  |
-| 42 | fumus |  | could be "sumus" |  |
-| 43 | ventus? |  | at the page edge |  |
-| 43 | ingenium |  | at the page edge |  |
-| 43 | tuae, |  | grammar: number doesn't agree with 'Laudes' (Sing vs Plur) |  |
-| 43 | tuae |  | grammar: case doesn't agree with 'laudes' (Nom vs Acc) |  |
-| 43 | per |  | at the page edge |  |
-| 43 | scripturas | seripturas | Archive OCR differs |  |
-| 43 | turpis |  | grammar: case doesn't agree with 'praeda' (Nom vs Abl) |  |
-| 43 | praeda |  | at the page edge |  |
-| 43 | volatilibus. |  | grammar: number doesn't agree with 'praeda' (Plur vs Sing) |  |
-| 43 | transgressoribus |  | at the page edge |  |
-| 43 | C. |  | not Latin |  |
-| 43 | vanitates |  | at the page edge |  |
-| 43 | homines, |  | at the page edge |  |
-| 43 | si |  | may run on to the next line ("sicum") |  |
-| 43 | cum |  | at the page edge |  |
-| 43 | enuntiarent, |  | at the page edge |  |
-| 43 | co |  | not Latin, grammar: parser can't place it (X, obl) |  |
-| 43 | nfundebantur; |  | not Latin |  |
-| 43 | Kibidines | libidines | name?, Archive OCR differs, low confidence, at the page edge | Kibi dines |
-| 43 | suas |  | grammar: case doesn't agree with 'Kibidines' (Acc vs Nom) |  |
-| 43 | multum |  | grammar: case doesn't agree with 'misericors' (Acc vs Nom) |  |
-| 43 | Numquid |  | at the page edge |  |
-| 43 | eruis |  | could be "seruis" |  |
-| 43 | minor | ninor | Archive OCR differs, at the page edge |  |
-| 43 | /Vide |  | at the page edge, grammar: parser can't place it (X, cc) |  |
-| 43 | quomodo | quonodo | Archive OCR differs, at the page edge |  |
-| 43 | m |  | not Latin |  |
-| 43 | Avucus | AUGUST, | name?, Archive OCR differs, low confidence |  |
-| 43 | T, |  | not Latin, low confidence |  |
-| 43 | CoNrEss- | CONFESS- | not Latin, Archive OCR differs, hyphen not joined |  |
-| 43 | B |  | not Latin, grammar: parser can't place it (X, mark) |  |
-| 44 | h |  | not Latin, grammar: parser can't place it (X, mark) |  |
-| 44 | poenales |  | unusual form |  |
-| 44 | cupiditates! |  | grammar: number doesn't agree with 'cupiditates' (Sing vs Plur) |  |
-| 44 | C. |  | not Latin |  |
-| 44 | mendaciis |  | low confidence |  |
-| 44 | vana |  | grammar: case doesn't agree with 'victus' (Nom vs Gen) |  |
-| 44 | Non |  | low confidence |  |
-| 45 | est, |  | at the page edge |  |
-| 45 | oro |  | could be "ore" |  |
-| 45 | ipsa |  | at the page edge |  |
-| 45 | et |  | at the page edge |  |
-| 45 | pilulis |  | unusual form | piluhs |
-| 45 | aurum, |  | at the page edge |  |
-| 45 | succedentibus |  | at the page edge |  |
-| 45 | signum |  | at the page edge |  |
-| 45 | aisti; |  | unusual form, at the page edge | ais ti, alsti, sisti |
-| 45 | C. |  | not Latin |  |
-| 45 | atque |  | at the page edge |  |
-| 45 | nostro |  | at the page edge |  |
-| 45 | voluisses. |  | at the page edge |  |
-| 45 | sentiebam, |  | at the page edge |  |
-| 45 | cogitationibus |  | at the page edge |  |
-| 45 | vigebam, |  | at the page edge |  |
-| 45 | n |  | not Latin, at the page edge, grammar: parser can't place it (X, discourse) |  |
-| 45 | omnia | »mnia | Archive OCR differs, at the page edge |  |
-| 45 | mei |  | grammar: case doesn't agree with 'dona' (Gen vs Nom) |  |
-| 45 | ego. |  | grammar: parser can't place it (PRON, orphan) |  |
-| 45 | meum, |  | low confidence |  |
-| 45 | omnibus, |  | grammar: case doesn't agree with 'bonis' (Dat vs Abl) |  |
-| 45 | ipso, |  | could be "ipse" |  |
-| 45 | meus, | neus, | Archive OCR differs, at the page edge |  |
-| 45 | ero |  | could be "uero", "vero" |  |
-| 46 | C, |  | not Latin |  |
-| 46 | I. |  | not Latin |  |
-| 46 | amem, |  | could be "amen", "famem" |  |
-| 46 | amem |  | could be "amen", "famem" |  |
-| 46 | facio |  | could be "facie" |  |
-| 46 | nequissimas |  | not Latin | nequis simas, nequiss imas |
-| 46 | recogitationis |  | unusual form | re cogitationis, recogitat ionis |
-| 46 | dulcescas |  | grammar: number doesn't agree with 'tu' (Plur vs Sing) |  |
-| 46 | uno |  | grammar: case doesn't agree with 'te' (Abl vs Acc) |  |
-| 46 | mea, |  | grammar: case doesn't agree with 'species' (Nom vs Acc) |  |
+| 35 | Deus, |  | grammar: subject number doesn't agree with verb 'monent' (Sing vs Plur) |  |
+| 35 | experi | exper- | unusual form, Archive OCR differs, low confidence, at the page edge | ex peri, expeti |
 
-...and 11 more in words.json.
+...and 483 more in words.json.
