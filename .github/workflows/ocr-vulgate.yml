@@ -13,6 +13,7 @@ on:
     branches-ignore: [main]
     paths:
       - "sources/vulgate/scan-manifest.json"
+      - "sources/vulgate/model.json"
       - "tools/vulgate/plan.py"
       - "tools/vulgate/shard.py"
       - ".github/workflows/ocr-vulgate.yml"
@@ -68,11 +69,13 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat poppler-utils
           pip install -q -r tools/ocr/requirements.txt
-      - name: Get the adopted OCR model (tools/ocr/model.json), checking its hash
+      - name: Get the adopted OCR model (sources/vulgate/model.json if any, else tools/ocr/model.json), checking its hash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          eval "$(python3 -c 'import json; m = json.load(open("tools/ocr/model.json")); print("\n".join(f"M_{k.upper()}={v}" for k, v in m.items() if k != "about"))')"
+          MODEL_JSON=sources/vulgate/model.json; [ -f $MODEL_JSON ] || MODEL_JSON=tools/ocr/model.json
+          echo "model: $MODEL_JSON"
+          eval "$(MODEL_JSON=$MODEL_JSON python3 -c 'import json, os; m = json.load(open(os.environ["MODEL_JSON"])); print("\n".join(f"M_{k.upper()}={v}" for k, v in m.items() if k != "about"))')"
           mkdir -p /tmp/model
           gh release download "$M_RELEASE_TAG" -p "$M_ASSET" -D /tmp/model
           echo "$M_SHA256  /tmp/model/$M_ASSET" | sha256sum -c
