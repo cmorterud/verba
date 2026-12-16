@@ -27,7 +27,9 @@
    [
     "creauit deus caelum et terram",
     "in principio creauit deus",
-    "terra autem erat inanis et uacua"
+    "terra autem erat inanis et uacua",
+    "autem erat inanis",
+    "in principio ereauit deus"
    ]
   ],
   "end": [
@@ -35,6 +37,7 @@
     "ueni domine iesu",
     "gratia domini nostri iesu christi cum omnibus uobis amen"
    ]
-  ]
+  ],
+  "note": "This scan's own Archive OCR misreads Genesis 1:1 ('ereavit Deus emlum', 'lerra autem'), so two extra start phrases match what it has."
  }
 }
