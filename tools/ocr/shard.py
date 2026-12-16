@@ -2,13 +2,13 @@
 # Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 """Write the manifest for one shard (its pages only), or merge shards' pinned hashes back.
 
-usage: python3 tools/vulgate/shard.py split <manifest.json> <shards.json> <i> <out.json>
-       python3 tools/vulgate/shard.py merge <manifest.json> <shard-manifest.json>...
+usage: python3 tools/ocr/shard.py split <manifest.json> <shards.json> <i> <out.json>
+       python3 tools/ocr/shard.py merge <manifest.json> <shard-manifest.json>...
 """
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ocr"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import load_manifest, save_json  # noqa: E402
 
 

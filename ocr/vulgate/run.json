@@ -4,11 +4,11 @@
  "language_model_sha256": "7ccff0f1791b06fa246523ee529f8b5e6ab1671e7d59f694f13e7c841867cc52",
  "settings": {
   "psm": "3",
-  "min_width": 2400,
-  "thresholding_method": "0"
+  "min_width": 0,
+  "thresholding_method": "2"
  },
  "source": "vulgate",
- "date": "2026-12-16T04:53:06Z",
- "github_run": "https://github.com/cmorterud/verba/actions/runs/49720044358",
- "commit": "f7b2bb125afd052c40b3c32c57100beb53cc78b1"
+ "date": "2026-12-16T10:05:00Z",
+ "github_run": "https://github.com/cmorterud/verba/actions/runs/49765923026",
+ "commit": "06a542cf6f486c4370f9d3d369a974f2bbc0c27e"
 }
