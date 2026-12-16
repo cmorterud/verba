@@ -20,10 +20,26 @@ usage: python3 tools/vulgate/plan.py <manifest.json> <shards.json> <report.json>
 """
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ocr"))
 from common import load_manifest, norm_text, save_json  # noqa: E402
 from discover_ia import archive_members, djvu_pages, download_url, item_metadata, IA  # noqa: E402
+from fetch_scans import download  # noqa: E402
+
+CACHE = os.environ.get("PLAN_CACHE", "/tmp/plan-cache")
+
+
+def fetch_djvu(ident):
+    """Download a volume's DjVu XML to the cache (resuming a dropped connection) and return
+    its path. Streaming a large file straight into the parser timed out on the Archive."""
+    meta = item_metadata(ident)
+    djvu = next(f["name"] for f in meta["files"] if f["name"].endswith("_djvu.xml"))
+    os.makedirs(CACHE, exist_ok=True)
+    dest = os.path.join(CACHE, djvu)
+    if not os.path.exists(dest):
+        download(download_url(ident, djvu), dest)
+    return dest
 
 OFFSET = 10000
 
@@ -38,7 +54,7 @@ def plan_volume(k, ident, find, report):
                                               "sponsor", "possible-copyright-status")}
     archive = next(n for n in files if n.endswith(("_jp2.zip", "_jp2.tar")))
     djvu = next(n for n in files if n.endswith("_djvu.xml"))
-    pages = djvu_pages(ident, djvu)
+    pages = djvu_pages(ident, djvu, fetch_djvu(ident))
     members = archive_members(ident, archive)
     by_leaf = {}
     for m in members:
@@ -95,6 +111,8 @@ def main(manifest_path, shards_path, report_path, n):
         report = {"volumes": []}
         try:
             scans, pages = [], []
+            with ThreadPoolExecutor(4) as pool:  # fetch all volumes' page text at once
+                list(pool.map(fetch_djvu, manifest["scan"]["volumes"]))
             for k, ident in enumerate(manifest["scan"]["volumes"]):
                 s, p = plan_volume(k, ident, manifest["find"], report)
                 scans.append(s)

@@ -46,6 +46,7 @@ jobs:
       - name: Check each volume's title page and list its leaves
         id: plan
         run: |
+          pip install -q -r tools/ocr/requirements.txt
           mkdir -p /tmp/plan
           python3 tools/vulgate/plan.py "sources/$SOURCE/scan-manifest.json" /tmp/plan/shards.json "sources/$SOURCE/discovery.json" "$SHARDS"
           cp "sources/$SOURCE/scan-manifest.json" "sources/$SOURCE/discovery.json" /tmp/plan/
