@@ -1,0 +1,127 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Fine-tune Tesseract's Latin model on lines whose text has been checked against the
+# page image (see tools/ocr/training_lines.py), then score it against the stock models
+# on pages that were held out of training. The model is uploaded as a run artifact;
+# the run commits only the score, the list of training lines and the model's hash.
+name: Train OCR model
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Folder under sources/ to train on"
+        default: confessions
+      iterations:
+        description: "Training iterations"
+        default: "6000"
+  push:
+    branches-ignore: [main]
+    paths:
+      - "tools/ocr/training_lines.py"
+      - "tools/ocr/eval_model.py"
+      - ".github/workflows/ocr-train.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ocr-train-${{ github.ref }}
+
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+    env:
+      PYTHONUNBUFFERED: "1"
+      SOURCE: ${{ inputs.source || 'confessions' }}
+      ITERATIONS: ${{ inputs.iterations || '6000' }}
+      # pinned inputs, so a run can be repeated
+      TESSTRAIN_COMMIT: 405346a3a67d8e4e049341d1da6a4b752e0b8351
+      LAT_BEST_SHA256: 60054dd32ac03ebd9b4f87d0665bd491a7ffe0d3ee99ceb91aefaf348b65e94f
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Tesseract and its training tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat make wget
+          pip install -q -r tools/ocr/requirements.txt
+          tesseract --version | head -1
+
+      - name: Restore downloaded scans
+        uses: actions/cache@v4
+        with:
+          path: scans/${{ env.SOURCE }}
+          key: scans-${{ env.SOURCE }}-${{ hashFiles(format('sources/{0}/manifest.json', env.SOURCE)) }}
+          restore-keys: scans-${{ env.SOURCE }}-
+
+      - name: Download scans and check their hashes
+        run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE
+
+      - name: Cut checked lines out of the scans
+        run: python3 tools/ocr/training_lines.py sources/$SOURCE/manifest.json ocr/$SOURCE scans/$SOURCE /tmp/gt
+
+      - name: Get the starting model (tessdata_best Latin) and tesstrain
+        run: |
+          mkdir -p /tmp/tessdata_best
+          wget -q -O /tmp/tessdata_best/lat.traineddata https://github.com/tesseract-ocr/tessdata_best/raw/main/lat.traineddata
+          echo "$LAT_BEST_SHA256  /tmp/tessdata_best/lat.traineddata" | sha256sum -c
+          git clone -q https://github.com/tesseract-ocr/tesstrain /tmp/tesstrain
+          git -C /tmp/tesstrain checkout -q "$TESSTRAIN_COMMIT"
+
+      - name: Train
+        timeout-minutes: 90
+        run: |
+          cd /tmp/tesstrain
+          make training MODEL_NAME=lat_verba START_MODEL=lat TESSDATA=/tmp/tessdata_best \
+            GROUND_TRUTH_DIR=/tmp/gt/train MAX_ITERATIONS="$ITERATIONS" 2>&1 | tee /tmp/train.log | grep -E "At iteration|Finished" || true
+          test -s data/lat_verba.traineddata
+          mkdir -p /tmp/model && cp data/lat_verba.traineddata /tmp/model/
+
+      - name: Score stock and trained models on the held-out pages
+        run: |
+          mkdir -p ocr/$SOURCE/train
+          python3 tools/ocr/eval_model.py /tmp/gt/eval ocr/$SOURCE/train/eval.json \
+            stock_fast=/usr/share/tesseract-ocr/5/tessdata:lat \
+            stock_best=/tmp/tessdata_best:lat \
+            trained=/tmp/model:lat_verba | tee ocr/$SOURCE/train/eval.txt
+          cp /tmp/gt/lines.json ocr/$SOURCE/train/lines.json
+          python3 - <<'EOF'
+          import hashlib, json, os, datetime
+          src = os.environ["SOURCE"]
+          p = "/tmp/model/lat_verba.traineddata"
+          json.dump({
+              "model": "lat_verba.traineddata",
+              "sha256": hashlib.sha256(open(p, "rb").read()).hexdigest(),
+              "size": os.path.getsize(p),
+              "start_model": {"name": "tessdata_best lat", "sha256": os.environ["LAT_BEST_SHA256"]},
+              "tesstrain_commit": os.environ["TESSTRAIN_COMMIT"],
+              "iterations": int(os.environ["ITERATIONS"]),
+              "trained_on": f"ocr/{src}/train/lines.json (set: train)",
+              "scored_on": f"ocr/{src}/train/lines.json (set: eval), see eval.json",
+              "run": f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+              "commit": os.environ["GITHUB_SHA"],
+              "date": datetime.date.today().isoformat(),
+          }, open(f"ocr/{src}/train/model.json", "w"), indent=1)
+          EOF
+          grep -E "At iteration" /tmp/train.log | tail -3 > ocr/$SOURCE/train/train-log-tail.txt || true
+
+      - name: Keep the model as a run artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lat_verba-${{ env.SOURCE }}
+          path: /tmp/model/lat_verba.traineddata
+          retention-days: 90
+
+      - name: Commit the score
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add ocr/$SOURCE/train
+          git diff --cached --quiet && exit 0
+          git commit -m "Train OCR model for $SOURCE (run $GITHUB_RUN_ID)"
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

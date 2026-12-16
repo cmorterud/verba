@@ -68,3 +68,27 @@ the manifest to `https://<public-bucket-url>/<id>`.
 {"leaf": 671, "bbox": [412, 1880, 560, 1925], "ocr": "laudabilia", "reading": "laudabilis",
  "note": "OCR misread; checked against the page image"}
 ```
+
+Other fields:
+
+- `by`: who read the word on the page image, e.g. `Claude (read from the page image)` or
+  `Cody (checked on the review page)`. `confirmed_by` is a second reader who agreed.
+- `reading: ""` drops the OCR word. It is used for the second half of a word hyphenated
+  across lines or pages when the OCR did not join the halves itself.
+- `supplied: true` means part of the reading is not visible on this scan (for example a
+  letter cut off at the page edge) and was supplied from the sense. Such words are never
+  used to train the OCR model.
+
+## Trained OCR model
+
+`.github/workflows/ocr-train.yml` fine-tunes Tesseract's `tessdata_best` Latin model on
+lines whose every word has been checked (`tools/ocr/training_lines.py`): no word still
+flagged, no running heads, and nothing supplied from outside the image. A few pages are
+held out of training, and `tools/ocr/eval_model.py` scores the stock models and the
+trained one on those pages' lines.
+
+The run commits `ocr/<id>/train/`: `lines.json` (every training and test line with its
+page and position), `eval.json` (error rates and the worst lines per model) and
+`model.json` (the model's sha256, the pinned start model and tesstrain commit, and the
+run that made it). The model itself is kept as a run artifact. It is used for OCR only
+if it scores better than the stock model on the held-out pages.
