@@ -17,6 +17,7 @@ source needs its OCR settings picked, for $GITHUB_OUTPUT.
 
 usage: python3 tools/ocr/plan_run.py <plan-dir> <source>...
 """
+import contextlib
 import json
 import os
 import shutil
@@ -51,10 +52,14 @@ def plan_source(source, plan_dir):
         report = os.path.join(out, "discovery.json")
         if manifest["scan"].get("volumes"):
             import plan as vulgate_plan
-            vulgate_plan.main(path, os.path.join(out, "unused-shards.json"), report, 1)
+            # its progress lines go to the log, not stdout (stdout is $GITHUB_OUTPUT)
+            with contextlib.redirect_stdout(sys.stderr):
+                vulgate_plan.main(path, os.path.join(out, "unused-shards.json"), report, 1)
         else:
             import discover_ia
-            if discover_ia.main(path, report):
+            with contextlib.redirect_stdout(sys.stderr):
+                found_none = discover_ia.main(path, report)
+            if found_none:
                 sys.exit(f"{source}: no scan found")
         manifest = load_manifest(path)
 
