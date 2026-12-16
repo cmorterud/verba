@@ -1,0 +1,14 @@
+{
+ "engine": "tesseract 5.3.4",
+ "language_model": "lat_verba.traineddata",
+ "language_model_sha256": "7ccff0f1791b06fa246523ee529f8b5e6ab1671e7d59f694f13e7c841867cc52",
+ "settings": {
+  "psm": "3",
+  "min_width": 2400,
+  "thresholding_method": "0"
+ },
+ "source": "aquinas-st",
+ "date": "2026-12-16T10:30:04Z",
+ "github_run": "https://github.com/cmorterud/verba/actions/runs/49767371527",
+ "commit": "7c0d57322989a4ebbb85f2d40bb0dca1becc3b29"
+}
