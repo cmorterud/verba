@@ -1,0 +1,70 @@
+{
+ "id": "aquinas-copies-more",
+ "edition": {
+  "work": "Thomas Aquinas, Leonine edition: more second scanned copies, for cross-checking aquinas-aristotle (tomi I-II), aquinas-st (tomus V) and aquinas-scg (tomus XIII)",
+  "title": "Sancti Thomae Aquinatis Doctoris Angelici Opera omnia iussu impensaque Leonis XIII P. M. edita, tomi I, II, V, XIII",
+  "editor": "Leonine Commission",
+  "place": "Rome",
+  "year": "1882-1918",
+  "volumes": [
+   {
+    "tomus": 1,
+    "identifier": "gtu_32400003128588_1",
+    "digitized": "Graduate Theological Union (on the Internet Archive)"
+   },
+   {
+    "tomus": 2,
+    "identifier": "sanctithomaeaqui0000leon",
+    "digitized": "Internet Archive (library not named)"
+   },
+   {
+    "tomus": 5,
+    "identifier": "sanctithomaeaqui0005unse",
+    "digitized": "Internet Archive (library not named); stamped 'withdrawn'"
+   },
+   {
+    "tomus": 13,
+    "identifier": "sanctithomaeaqui0013unse",
+    "digitized": "Internet Archive (library not named)"
+   }
+  ],
+  "note": "Other physical copies of these Leonine volumes, scanned separately. Each is checked on its own title page; title page texts are in sources/aquinas/candidates.json. Tomus V here is a third copy, because the second (operaomniaiussui5thom) is a weak scan.",
+  "public_domain": "Published in Rome 1882-1918: public domain in the United States (published before 1931)."
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "volumes": [
+   "gtu_32400003128588_1",
+   "sanctithomaeaqui0000leon",
+   "sanctithomaeaqui0005unse",
+   "sanctithomaeaqui0013unse"
+  ]
+ },
+ "mirror_base": null,
+ "find": {
+  "title_page": [
+   [
+    "tomus",
+    "primus",
+    "aristotelis"
+   ],
+   [
+    "tomus",
+    "secundus",
+    "physicorum"
+   ],
+   [
+    "tomus",
+    "quintus",
+    "quaestionem"
+   ],
+   [
+    "tomus",
+    "decimus",
+    "tertius",
+    "gentiles"
+   ]
+  ]
+ },
+ "pages": []
+}
