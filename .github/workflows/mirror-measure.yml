@@ -16,7 +16,7 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libjxl-tools zstd poppler-utils
           pip install -q -r tools/ocr/requirements.txt
           git show origin/claude/project-thread-sdj83q:sources/confessions/manifest.json > /tmp/m.json
-          git show origin/claude/project-thread-sdj83q:tools/ocr/fetch_scans.py > tools/ocr/fetch_scans.py
+          git checkout origin/claude/project-thread-sdj83q -- tools/ocr
           python3 tools/ocr/fetch_scans.py /tmp/m.json /tmp/scans --pin
           ls -la /tmp/scans | head -60; du -sh /tmp/scans
           python3 tools/mirror/mirror_scans.py pack /tmp/m.json /tmp/scans /tmp/mirror /tmp/mirror.json
