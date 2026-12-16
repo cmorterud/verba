@@ -79,6 +79,16 @@ jobs:
           name: mirror-${{ env.SOURCE }}
           path: /tmp/mirror
 
+      # Browsers can't show JPEG 2000, so the reader's "where this word was read" view
+      # uses grayscale WebP copies of the pages, served from <bucket>/web/<source>/.
+      - name: Make web copies of the pages for the reader
+        run: python3 tools/mirror/web_pages.py sources/$SOURCE/manifest.json scans/$SOURCE /tmp/web
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-${{ env.SOURCE }}
+          path: /tmp/web
+
   upload:
     needs: pack
     if: github.ref == 'refs/heads/main' || inputs.upload
@@ -92,6 +102,11 @@ jobs:
         with:
           name: mirror-${{ env.SOURCE }}
           path: /tmp/art
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-${{ env.SOURCE }}
+          path: /tmp/web
 
       - name: Upload to Cloudflare R2
         env:
@@ -109,5 +124,10 @@ jobs:
           fi
           endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
           aws s3 sync /tmp/art "s3://$R2_BUCKET/$SOURCE" --size-only --endpoint-url "$endpoint"
+          # web copies: read by the site, so they carry a cache lifetime for Cloudflare's cache
+          aws s3 sync /tmp/web "s3://$R2_BUCKET/web/$SOURCE" --endpoint-url "$endpoint" \
+            --exclude "*" --include "*.webp" \
+            --cache-control "public, max-age=2592000" --content-type image/webp
+          aws s3 cp /tmp/web/web-pages.json "s3://$R2_BUCKET/web/$SOURCE/web-pages.json" --endpoint-url "$endpoint"
           echo "In the bucket now:"
           aws s3 ls "s3://$R2_BUCKET/$SOURCE/" --endpoint-url "$endpoint" --summarize | tail -3

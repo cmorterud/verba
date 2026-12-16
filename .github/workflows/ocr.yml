@@ -134,6 +134,11 @@ jobs:
       - name: Compare with the current text
         run: python3 tools/ocr/compare_text.py sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
+      # Where each of the site's words was read on each scan, for the reader's word popup
+      - name: Place the site's words on the scans
+        if: startsWith(env.SOURCE, 'confessions')
+        run: python3 tools/ocr/scan_map.py confessions 2>&1 | tee -a "$LOG"
+
       - name: Mirror scans to Cloudflare R2
         if: env.R2_BUCKET != ''
         env:
@@ -161,6 +166,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sources
           if [ -d ocr ]; then git add ocr; fi
+          if [ -d confessions/scan ]; then git add confessions/scan; fi
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -q -m "OCR $SOURCE from scans" -m "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           # the branch may have moved on while this ran: put the results on top of the newer
