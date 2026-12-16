@@ -27,6 +27,7 @@ on:
     paths:
       - "sources/*/manifest.json"
       - "sources/*/scan-manifest.json"
+      - "sources/*/model.json"
       - "tools/ocr/**"
       - ".github/actions/ocr-setup/**"
       - ".github/workflows/ocr.yml"
@@ -67,8 +68,10 @@ jobs:
             sources="$INPUT"
           else
             # on a push: the sources whose manifest changed; otherwise the main Confessions source
-            sources=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null \
-              | sed -nE 's#^sources/([^/]+)/(scan-)?manifest\.json$#\1#p' | sort -u | tr '\n' ' ')
+            # (after a force-push the old head may be gone: then nothing counts as changed)
+            changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null || true)
+            sources=$(echo "$changed" \
+              | sed -nE 's#^sources/([^/]+)/((scan-)?manifest|model)\.json$#\1#p' | sort -u | tr '\n' ' ')
             sources=${sources:-confessions-1837}
           fi
           echo "sources: $sources"
@@ -91,6 +94,8 @@ jobs:
           for sample in /tmp/plan/*/sample.json; do
             [ -f "$sample" ] || continue
             src=$(basename "$(dirname "$sample")")
+            GH_TOKEN=${{ github.token }} tools/ocr/install_model.sh "$src"
+            export OCR_LANG=$(grep -h '^OCR_LANG=' "$GITHUB_ENV" | tail -1 | cut -d= -f2)
             python3 tools/ocr/fetch_scans.py "$sample" "scans/$src"
             python3 tools/ocr/tune_ocr.py "$sample" "scans/$src" "/tmp/plan/$src/settings"
           done
@@ -120,6 +125,7 @@ jobs:
       - uses: ./.github/actions/ocr-setup
         with:
           token: ${{ github.token }}
+          source: ${{ matrix.source }}
 
       - name: List this job's pages
         run: python3 tools/ocr/shard.py split /tmp/plan/$SOURCE/manifest.json /tmp/plan/$SOURCE/shards.json $SHARD /tmp/shard.json

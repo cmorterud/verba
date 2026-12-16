@@ -46,11 +46,24 @@ def page_words(path):
     page = load_manifest(path)
     out = []
     for line in page["lines"]:
-        for text, *_box, conf in line["words"]:
+        words = line["words"]
+        for k, (text, *_box, conf) in enumerate(words):
             t = norm_token(text)
             if t:
                 out.append((t, text, conf))
-    return page, out
+        # a word hyphenated at the line end is joined with the first word of the next line
+    joined, skip = [], False
+    for k, w in enumerate(out):
+        if skip:
+            skip = False
+            continue
+        if w[1].endswith("-") and k + 1 < len(out):
+            nxt = out[k + 1]
+            joined.append((w[0] + nxt[0], w[1][:-1] + nxt[1], min(w[2], nxt[2])))
+            skip = True
+        else:
+            joined.append(w)
+    return page, joined
 
 
 def main(manifest_path, ocr_dir, bible_dir):
@@ -64,7 +77,9 @@ def main(manifest_path, ocr_dir, bible_dir):
     if os.path.exists(words_json):
         try:
             wj = load_manifest(words_json)
-            parses = {w.get("ocr") for w in wj.get("words", []) if not w.get("flags")}
+            # only words the engine accepted as read, with no automatic fix and no flag
+            parses = {w.get("ocr") for w in wj.get("words", [])
+                      if not w.get("flags") and not w.get("rule") and "hyphen" not in w}
         except Exception:
             parses = None
 
@@ -89,7 +104,8 @@ def main(manifest_path, ocr_dir, bible_dir):
         lo = max(0, bucket * 200 - 300)
         hi = min(len(toks), bucket * 200 + len(seq) + 500)
         sm = difflib.SequenceMatcher(None, seq, toks[lo:hi], autojunk=False)
-        blocks = [b for b in sm.get_matching_blocks() if b.size]
+        # trim to runs of 4+ words, so a stray match outside the page doesn't widen the span
+        blocks = [b for b in sm.get_matching_blocks() if b.size >= 4] or [b for b in sm.get_matching_blocks() if b.size]
         # trim the window to the matched span
         a0, b0 = blocks[0].a, blocks[0].b
         a1, b1 = blocks[-1].a + blocks[-1].size, blocks[-1].b + blocks[-1].size
