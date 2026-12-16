@@ -1,2 +1,2 @@
 # <source> [missing] [mirror] [shards=N]
-aquinas-aristotle mirror shards=24
+aquinas-copies-more missing shards=4
