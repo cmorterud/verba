@@ -67,7 +67,7 @@ jobs:
               | sed -nE 's#^sources/([^/]+)/(scan-)?manifest\.json$#\1#p' | head -1 || true)
           fi
           source=${source:-confessions}
-          manifest=$(ls sources/$source/manifest.json sources/$source/scan-manifest.json 2>/dev/null | head -1)
+          manifest=$(ls sources/$source/manifest.json sources/$source/scan-manifest.json 2>/dev/null | head -1 || true)
           [ -n "$manifest" ] || { echo "::error::sources/$source has no manifest"; exit 1; }
           echo "source: $source ($manifest)"
           echo "SOURCE=$source" >> "$GITHUB_ENV"
