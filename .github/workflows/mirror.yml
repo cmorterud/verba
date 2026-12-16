@@ -129,5 +129,10 @@ jobs:
             --exclude "*" --include "*.webp" \
             --cache-control "public, max-age=2592000" --content-type image/webp
           aws s3 cp /tmp/web/web-pages.json "s3://$R2_BUCKET/web/$SOURCE/web-pages.json" --endpoint-url "$endpoint"
+          # the reader loads these from the bucket's public address: check one is served
+          first=$(ls /tmp/web/*.webp | head -1); first=${first##*/}
+          url="https://verba-scans.codymorterud.com/web/$SOURCE/$first"
+          if curl -sfI "$url" | tee /dev/stderr | grep -qi "content-type: image/webp"; then echo "Served: $url"
+          else echo "::warning::$url is not served as a WebP image yet"; fi
           echo "In the bucket now:"
           aws s3 ls "s3://$R2_BUCKET/$SOURCE/" --endpoint-url "$endpoint" --summarize | tail -3
