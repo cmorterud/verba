@@ -33,7 +33,7 @@ notes, footnotes).
    confirmations where the current text sides with the second scan, and the 165 words only
    the first scan has. Opus agreed with Haiku 1,048 times and corrected 781. Most corrections
    were word-box mix-ups in margin notes, hyphenated words Haiku left unfinished, and æ/œ.
-4. The 44 Opus left ambiguous were settled from full-width crops of both scans, except one.
+4. The 44 Opus left ambiguous were settled from full-width crops of both scans, except one, which Cody decided.
 
 ## Results
 
@@ -48,11 +48,10 @@ notes, footnotes).
 - `words.json` is not committed (it lives in the GitHub Release); the next Vulgate OCR run, or
   `ocr.yml` dispatched with `sources=vulgate`, rebuilds it with these corrections.
 
-## Left for Cody
+## Decided by Cody
 
-- **Ps 27:1, leaf 523**: both copies print *clamaho,* with what looks like an h (A clean, B
-  blotted), where the Latin is *clamabo*. A broken b, or a misprint? Not logged until decided.
-  Crop: `vulgate-review/ps27-1-clamaho.jpg` in the project files.
+- **Ps 27:1, leaf 523**: both copies print *clamaho,* with what looks like an h where the Latin
+  is *clamabo*. Cody chose *clamabo,* (a broken b); logged with `by: Cody`.
 
 ## Worth knowing
 

@@ -131148,5 +131148,19 @@
   "by": "Claude Haiku 5.5 (read from the page image)",
   "note": "checked by Claude Opus 5.5",
   "dispute": "Apc 22:13"
+ },
+ {
+  "leaf": 523,
+  "bbox": [
+   562,
+   2328,
+   759,
+   2377
+  ],
+  "ocr": "clamaho,",
+  "reading": "clamabo,",
+  "by": "Cody (decided in the project thread, on Claude's recommendation)",
+  "note": "both copies print what looks like an h: a broken b",
+  "dispute": "Ps 27:1"
  }
 ]
