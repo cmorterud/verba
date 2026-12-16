@@ -1,3 +1,3 @@
-stock_fast: CER 2.96%  CER without spaces 1.15%  WER 20.58%
-stock_best: CER 2.76%  CER without spaces 1.01%  WER 20.24%
-trained: CER 2.39%  CER without spaces 0.71%  WER 18.01%
+stock_fast: CER 0.87%  CER without spaces 0.51%  WER 6.67%
+stock_best: CER 0.87%  CER without spaces 0.51%  WER 7.56%
+trained: CER 0.58%  CER without spaces 0.25%  WER 5.33%

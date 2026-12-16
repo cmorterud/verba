@@ -31,14 +31,18 @@ from PIL import Image
 from common import http_get, load_manifest, save_json, sha256_file
 
 
-def download(url, dest, tries=5):
-    """Download to dest, retrying when the connection drops partway through."""
+def download(url, dest, tries=6):
+    """Download to dest. A dropped connection resumes where it stopped (HTTP Range), so a
+    large file is never fetched twice; the partial file is kept between tries."""
     tmp = dest + ".part"
     for attempt in range(1, tries + 1):
+        have = os.path.getsize(tmp) if os.path.exists(tmp) else 0
         try:
-            with http_get(url, timeout=300) as r, open(tmp, "wb") as f:
-                while chunk := r.read(1 << 20):
-                    f.write(chunk)
+            with http_get(url, timeout=300, headers={"Range": f"bytes={have}-"} if have else None) as r:
+                mode = "ab" if have and r.status == 206 else "wb"
+                with open(tmp, mode) as f:
+                    while chunk := r.read(1 << 20):
+                        f.write(chunk)
             os.replace(tmp, dest)
             return
         except (http.client.IncompleteRead, ConnectionError, TimeoutError, OSError) as e:
@@ -84,44 +88,24 @@ def extract_pdf_page(pdf_path, page_num, scan_dir, stem):
     return name
 
 
-def main(manifest_path, scan_dir, pin):
-    manifest = load_manifest(manifest_path)
-    os.makedirs(scan_dir, exist_ok=True)
-    mirror = manifest.get("mirror_base")
-    pdf = manifest.get("scan", {}).get("pdf")
-    pdf_path = None
+_pdf_cache = {}
+
+
+def fetch_page(page, scan_dir, pin, mirror, pdf, ident):
+    """Fetch one page and check its hash; returns how many hashes it pinned."""
     pinned = 0
-    for page in manifest["pages"]:
-        want = page.get("sha256")
-        dest = os.path.join(scan_dir, page["file"]) if page.get("file") else None
-        if dest and os.path.exists(dest) and want and sha256_file(dest) == want:
-            continue
-        if page.get("pdf_page"):
-            pdf_path = pdf_path or fetch_pdf(pdf, scan_dir)
-            name = extract_pdf_page(pdf_path, page["pdf_page"], scan_dir, manifest["scan"]["identifier"])
-            if page.get("file") and page["file"] != name:
-                sys.exit(f"leaf {page['leaf']}: expected {page['file']}, PDF gave {name}")
-            page["file"] = name
-            dest = os.path.join(scan_dir, name)
-            got = sha256_file(dest)
-            if want and got != want:
-                sys.exit(f"leaf {page['leaf']}: image changed! expected sha256 {want}, got {got}")
-            if not want:
-                if not pin:
-                    sys.exit(f"leaf {page['leaf']}: no sha256 recorded; rerun with --pin")
-                page["sha256"] = got
-                pinned += 1
-            print(f"leaf {page['leaf']}: PDF page {page['pdf_page']} ok {got[:12]}")
-            continue
-        sources = [page["url"]] + ([mirror.rstrip("/") + "/" + page["file"]] if mirror else [])
-        for i, url in enumerate(sources):
-            try:
-                download(url, dest)
-                break
-            except Exception as e:
-                print(f"leaf {page['leaf']}: {url} failed: {e}", file=sys.stderr)
-                if i == len(sources) - 1:
-                    raise
+    want = page.get("sha256")
+    dest = os.path.join(scan_dir, page["file"]) if page.get("file") else None
+    if dest and os.path.exists(dest) and want and sha256_file(dest) == want:
+        return pinned
+    if page.get("pdf_page"):
+        pdf_path = _pdf_cache.setdefault("path", None) or fetch_pdf(pdf, scan_dir)
+        _pdf_cache["path"] = pdf_path
+        name = extract_pdf_page(pdf_path, page["pdf_page"], scan_dir, ident)
+        if page.get("file") and page["file"] != name:
+            sys.exit(f"leaf {page['leaf']}: expected {page['file']}, PDF gave {name}")
+        page["file"] = name
+        dest = os.path.join(scan_dir, name)
         got = sha256_file(dest)
         if want and got != want:
             sys.exit(f"leaf {page['leaf']}: image changed! expected sha256 {want}, got {got}")
@@ -130,10 +114,47 @@ def main(manifest_path, scan_dir, pin):
                 sys.exit(f"leaf {page['leaf']}: no sha256 recorded; rerun with --pin")
             page["sha256"] = got
             pinned += 1
-        print(f"leaf {page['leaf']}: ok {got[:12]}")
+        print(f"leaf {page['leaf']}: PDF page {page['pdf_page']} ok {got[:12]}")
+        return pinned
+    sources = [page["url"]] + ([mirror.rstrip("/") + "/" + page["file"]] if mirror else [])
+    for i, url in enumerate(sources):
+        try:
+            download(url, dest)
+            break
+        except Exception as e:
+            print(f"leaf {page['leaf']}: {url} failed: {e}", file=sys.stderr)
+            if i == len(sources) - 1:
+                raise
+    got = sha256_file(dest)
+    if want and got != want:
+        sys.exit(f"leaf {page['leaf']}: image changed! expected sha256 {want}, got {got}")
+    if not want:
+        if not pin:
+            sys.exit(f"leaf {page['leaf']}: no sha256 recorded; rerun with --pin")
+        page["sha256"] = got
+        pinned += 1
+    print(f"leaf {page['leaf']}: ok {got[:12]}")
+    return pinned
+
+
+def main(manifest_path, scan_dir, pin):
+    manifest = load_manifest(manifest_path)
+    os.makedirs(scan_dir, exist_ok=True)
+    mirror = manifest.get("mirror_base")
+    pdf = manifest.get("scan", {}).get("pdf")
+    pinned = 0
+    failed = []
+    for page in manifest["pages"]:
+        try:
+            pinned += fetch_page(page, scan_dir, pin, mirror, pdf, manifest.get("scan", {}).get("identifier"))
+        except (Exception, SystemExit) as e:  # keep what downloaded; report every failure at the end
+            print(f"leaf {page['leaf']}: FAILED {e!r}", file=sys.stderr)
+            failed.append(page["leaf"])
     if pinned:
         save_json(manifest_path, manifest)
         print(f"pinned {pinned} page hashes in {manifest_path}")
+    if failed:
+        sys.exit(f"{len(failed)} pages failed: {failed}; the rest are kept, rerun to fetch these")
 
 
 if __name__ == "__main__":

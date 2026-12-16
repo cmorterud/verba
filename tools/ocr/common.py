@@ -30,12 +30,12 @@ def sha256_file(path):
     return h.hexdigest()
 
 
-def http_get(url, tries=5, timeout=120):
+def http_get(url, tries=5, timeout=120, headers=None):
     """GET a URL and return the response object, retrying with backoff."""
     delay = 2
     for attempt in range(1, tries + 1):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
             return urllib.request.urlopen(req, timeout=timeout)
         except urllib.error.HTTPError as e:
             if e.code in (400, 401, 403, 404, 410) or attempt == tries:
