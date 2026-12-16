@@ -2,8 +2,8 @@
 
 - Words in current text: 5411
 - Words read from the scans: 5450
-- Matched word for word: 4936 (91.2%)
-- Places that differ: 227 (OCR error (flagged): 83, check: 38, not in this printing: 23, spacing: 40, spelling of this edition?: 43)
+- Matched word for word: 4928 (91.1%)
+- Places that differ: 234 (OCR error (flagged): 99, check: 29, not in this printing: 23, spacing: 39, spelling of this edition?: 44)
 - Words only in the scans (running heads, column numbers, notes): 246
 
 | Section | Words | Matched | Scan pages |
@@ -24,10 +24,10 @@
 | 6.7 | 202 | 98% | 30 |
 | 6.8 | 126 | 94% | 30, 31 |
 | 6.9 | 156 | 85% | 31 |
-| 6.10 | 220 | 97% | 31, 32 |
+| 6.10 | 220 | 96% | 31, 32 |
 | 7.title | 4 | 0% |  |
-| 7.11 | 261 | 95% | 32, 33 |
-| 7.12 | 180 | 96% | 33, 34 |
+| 7.11 | 261 | 94% | 32, 33 |
+| 7.12 | 180 | 95% | 33, 34 |
 | 8.title | 4 | 0% |  |
 | 8.13 | 219 | 96% | 34 |
 | 9.title | 9 | 0% |  |
@@ -43,7 +43,7 @@
 | 13.title | 5 | 0% |  |
 | 13.20 | 138 | 96% | 38 |
 | 13.21 | 126 | 97% | 38, 39 |
-| 13.22 | 221 | 96% | 39, 40 |
+| 13.22 | 221 | 95% | 39, 40 |
 | 14.title | 3 | 0% |  |
 | 14.23 | 181 | 98% | 40 |
 | 15.title | 3 | 0% |  |
@@ -52,7 +52,7 @@
 | 16.25 | 114 | 96% | 41 |
 | 16.26 | 220 | 93% | 41, 42 |
 | 17.title | 8 | 0% |  |
-| 17.27 | 156 | 95% | 42, 43 |
+| 17.27 | 156 | 94% | 42, 43 |
 | 18.title | 10 | 0% |  |
 | 18.28 | 167 | 86% | 43 |
 | 18.29 | 161 | 86% | 43, 44 |
@@ -77,7 +77,7 @@
 | 1.1 | es |  | not in this printing |  | 27 |
 | 1.1 | te, | e, | check |  | 27 |
 | 1.1 | inspirasti | inipirasti | OCR error (flagged) | Archive OCR differs, not Latin | 27 |
-| 1.1 | ministerium | ministeium | OCR error (flagged) | Archive OCR differs, not Latin | 27 |
+| 1.1 | ministerium | ministeium | OCR error (flagged) | not Latin | 27 |
 | 2.title | Deum quem invocat in ipso esse, ipsumque in Deo. | Avausm. CoNFEss. A C.M. | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 27 |
 | 2.2 | me | mdlf | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 28 |
 | 2.2 | etsi | et si | spacing |  | 28 |
@@ -100,9 +100,9 @@
 | 5.title | Petit amorem Dei, et delictorum veniam. | C. V. | OCR error (flagged) | not Latin | 29 |
 | 5.5 | acquiescere | adquiescere | spelling of this edition? |  | 29 |
 | 5.5 | (Psal. XXXIV, Sic | (Ps. Sie | check | name? | 29 |
-| 5.5 | apprehendam | apprehenam | OCR error (flagged) | Archive OCR differs, not Latin | 29 |
+| 5.5 | apprehendam | apprehenam | OCR error (flagged) | not Latin | 29 |
 | 5.5 | ne | 1e | check | Archive OCR differs, low confidence | 29 |
-| 5.6 | animae | ani | check |  | 29 |
+| 5.6 | animae | aniae | OCR error (flagged) | Archive OCR differs, unusual form | 29 |
 | 5.6 | Ruinosa | uinosa | check | Archive OCR differs | 29 |
 | 5.6 | Habet quae | emn "is | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 29 |
 | 5.6 | (Psal. XVIII, |  | not in this printing |  | 30 |
@@ -117,23 +117,23 @@
 | 6.7 | non |  | not in this printing |  | 30 |
 | 6.7 | acquiescere | adquiescere | spelling of this edition? |  | 30 |
 | 6.8 | deinde | dein de | spacing |  | 30 |
-| 6.8 | veri similia. | 'verisimilia. | spacing |  | 31 |
-| 6.8 | subditis | sublitis | check | Archive OCR differs | 31 |
+| 6.8 | veri similia. | 'erisimilia. | OCR error (flagged) | Archive OCR differs, not Latin | 31 |
+| 6.8 | non | 10n | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 31 |
+| 6.8 | subditis | sublitis | spelling of this edition? |  | 31 |
 | 6.8 | illis | lis | check | Archive OCR differs | 31 |
-| 6.8 | quos | uos | spelling of this edition? |  | 31 |
-| 6.8 | nutritores | nutrito | spelling of this edition? |  | 31 |
-| 6.9 | ego | o | check |  | 31 |
+| 6.8 | quos | juos | OCR error (flagged) | Archive OCR differs, not Latin | 31 |
+| 6.8 | nutritores | nutrito'es | OCR error (flagged) | Archive OCR differs, not Latin | 31 |
+| 6.9 | ego | go | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 31 |
 | 6.9 | nihil | hil | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 31 |
-| 6.9 | saeculorum, | saecuorum, | OCR error (flagged) | Archive OCR differs, not Latin | 31 |
+| 6.9 | saeculorum, | saecuorum, | OCR error (flagged) | not Latin | 31 |
 | 6.9 | et | it | check |  | 31 |
 | 6.9 | apud | pud | OCR error (flagged) | low confidence, not Latin | 31 |
-| 6.9 | causae; | ausae; | spelling of this edition? |  | 31 |
-| 6.9 | mutabilium immutabiles | mutabiliumimmuabiles | OCR error (flagged) | Archive OCR differs, not Latin | 31 |
+| 6.9 | causae; | iausae; | OCR error (flagged) | Archive OCR differs, not Latin | 31 |
+| 6.9 | mutabilium immutabiles | mutabiliumimmuabiles | OCR error (flagged) | not Latin | 31 |
 | 6.9 | irrationabilium et temporalium sempiternae | irratio'abilium ettemporaliumsempiternae | OCR error (flagged) | Archive OCR differs, not Latin | 31 |
 | 6.9 | rationes. | ationes. | OCR error (flagged) | not Latin | 31 |
 | 6.9 | misericors | miseicors | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 31 |
 | 6.9 | dic | die | check | Archive OCR differs | 31 |
-| 6.9 | meae | eae | spelling of this edition? |  | 31 |
 | 6.9 | quam | iuam | OCR error (flagged) | not Latin | 31 |
 | 6.9 | mihi | tibi | check | Archive OCR differs | 31 |
 | 6.9 | feminas. | eminas. | OCR error (flagged) | unusual form | 31 |
@@ -147,21 +147,24 @@
 | 6.10 | dedisti | de disti | spacing | not Latin | 31 |
 | 6.10 | idipsum | id ipsum | spacing |  | 32 |
 | 6.10 | peragitur, | peragitnr, | OCR error (flagged) | not Latin | 32 |
-| 6.10 | exstiterunt, | extiterunt, | spelling of this edition? |  | 32 |
+| 6.10 | utcumque exstiterunt, | uteumque extiterunt, | OCR error (flagged) | Archive OCR differs, not Latin | 32 |
+| 6.10 | utcumque | uteumque | OCR error (flagged) | Archive OCR differs, not Latin | 32 |
 | 7.title | Infantia quoque peccatis obnoxia. | C. VII. | OCR error (flagged) | not Latin | 32 |
 | 7.11 | Vae peccatis hominum! | Vaepeccatishominum! | spacing | name? | 32 |
 | 7.11 | commemorat | com memorat | spacing |  | 32 |
 | 7.11 | (Job. XXV, |  | not in this printing |  | 32 |
 | 7.11 | reprehendar | veptelbdtm | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 32 |
 | 7.11 | aspectu | adspectu | spelling of this edition? |  | 33 |
+| 7.11 | egentissimum, | egentissinium, | OCR error (flagged) | Archive OCR differs, not Latin | 33 |
 | 7.11 | non quia nulla vel | nonquianullavel | spacing | not Latin | 33 |
 | 7.11 | licet probes, | licetprobes, | spacing | not Latin | 33 |
 | 7.12 | Tu itaque, | 'Tuitaque, | spacing | low confidence | 33 |
 | 7.12 | (Psal. XCI, |  | not in this printing |  | 33 |
 | 7.12 | quanquam | quamquam | check |  | 33 |
+| 7.12 | quam | quain | OCR error (flagged) | Archive OCR differs, not Latin | 33 |
 | 7.12 | attinet | adtinet | spelling of this edition? |  | 34 |
 | 7.12 | (Psal. L, |  | not in this printing |  | 34 |
-| 8.title | Unde puer loqui didicerit. Nonne ab infantia huc pergens | C. VII. Nonneabinfantiahucpergens | OCR error (flagged) | Archive OCR differs, name?, not Latin | 34 |
+| 8.title | Unde puer loqui didicerit. Nonne ab infantia huc pergens | C. VHI. Nonneabinfantiahucpergens | OCR error (flagged) | Archive OCR differs, name?, not Latin | 34 |
 | 8.13 | litteras: | literas: | spelling of this edition? |  | 34 |
 | 8.13 | tanquam | tamquam | spelling of this edition? |  | 34 |
 | 8.13 | enuntiabam. | enunciabam. | OCR error (flagged) | unusual form | 34 |
@@ -174,12 +177,12 @@
 | 9.14 | (Psal. XXI, |  | not in this printing |  | 35 |
 | 9.15 | inquam, | in quam | spacing |  | 35 |
 | 9.15 | equuleos | eculeos | spelling of this edition? |  | 35 |
-| 9.15 | litteris, | literis, | check | Archive OCR differs | 35 |
+| 9.15 | litteris, | literis, | spelling of this edition? |  | 35 |
 | 9.15 | approbet | adprobat | spelling of this edition? |  | 36 |
 | 9.15 | quominus | quo minus | spacing |  | 36 |
 | 9.15 | litteras, | literas, | spelling of this edition? |  | 36 |
 | 9.15 | cum | cunt | OCR error (flagged) | not Latin | 36 |
-| 9.15 | collusore | conlusore | check | Archive OCR differs | 36 |
+| 9.15 | collusore | conlusore | spelling of this edition? |  | 36 |
 | 10.title | Amore lusus et spectaculorum avocatur a litterarum studio. | C. X. | OCR error (flagged) | not Latin | 36 |
 | 10.16 | Domine | Domiue | check | Archive OCR differs | 36 |
 | 10.16 | litteris, | literis, | spelling of this edition? |  | 36 |
@@ -192,7 +195,7 @@
 | 11.17 | pene | paene | spelling of this edition? |  | 37 |
 | 11.17 | charius | carius | spelling of this edition? |  | 37 |
 | 11.17 | quominus | quo minus | spacing |  | 37 |
-| 12.title | Ad litteras cogebatur, quo tamen Deus utebatur bene. | C. XII. | OCR error (flagged) | not Latin | 38 |
+| 12.title | Ad litteras cogebatur, quo tamen Deus utebatur bene. | C. XH. | OCR error (flagged) | Archive OCR differs, not Latin | 38 |
 | 12.19 | litteras, | literas, | spelling of this edition? |  | 38 |
 | 12.19 | discerem, nisi cogerer. | discerem,nisicogerer. | spacing | Archive OCR differs, low confidence, not Latin | 38 |
 | 12.19 | bene facit, etiamsi bonum est quod facit. | benefacit,etiamsibonumest,quodfacit. | spacing | Archive OCR differs, low confidence, not Latin | 38 |
@@ -215,15 +218,18 @@
 | 13.22 | emptores: | emtores; | OCR error (flagged) | not Latin | 39 |
 | 13.22 | At si quaeram | Atsiquaeram, | spacing | name? | 39 |
 | 13.22 | litteris | literis | spelling of this edition? |  | 39 |
+| 13.22 | Item, | ltem | OCR error (flagged) | Archive OCR differs, not Latin | 39 |
+| 13.22 | figmenta; | firmenta: | OCR error (flagged) | Archive OCR differs, not Latin | 39 |
 | 13.22 | Jamvero | lam vero | OCR error (flagged) | low confidence, not Latin | 40 |
 | 13.22 | (Aeneid. II). Litteras graecas oderat. | C. XIV. | OCR error (flagged) | not Latin | 40 |
-| 14.23 | aspergebat | adspergebat | check | Archive OCR differs | 40 |
+| 14.23 | aspergebat | adspergebat | spelling of this edition? |  | 40 |
 | 14.23 | te a jucunditate | tea iocunditate | OCR error (flagged) | not Latin | 40 |
 | 15.title | Precatio ad Deum. | C. XV. | OCR error (flagged) | Archive OCR differs, not Latin | 40 |
 | 16.title | Improbat modum juventutis erudiendae. | C. XVI. | OCR error (flagged) | not Latin | 41 |
 | 16.25 | conscenderint? | zonscenderint? | OCR error (flagged) | not Latin | 41 |
-| 16.25 | penulatorum | paenulatorum | check | Archive OCR differs | 41 |
+| 16.25 | penulatorum | paenulatorum | spelling of this edition? |  | 41 |
 | 16.25 | (Cicero, Tuscul. | (Cic. Tusc. | check |  | 41 |
+| 16.26 | hoc | hoec | OCR error (flagged) | Archive OCR differs, not Latin | 41 |
 | 16.26 | acquiritur | adquiritur | spelling of this edition? |  | 41 |
 | 16.26 | Jovem | lovem | OCR error (flagged) | not Latin | 42 |
 | 16.26 | Jovem | lovem | OCR error (flagged) | not Latin | 42 |
@@ -235,6 +241,7 @@
 | 16.26 | appellare | adpellare | spelling of this edition? |  | 42 |
 | 16.26 | appellabar. Prosequitur contra modum exercendae juventutis in re litteraria. | adpellabar. C. XVI. | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 42 |
 | 17.27 | atterebatur. | adterebatur. | spelling of this edition? |  | 42 |
+| 17.27 | Junonis | lunonis | OCR error (flagged) | Archive OCR differs, not Latin | 42 |
 | 17.27 | (Aeneid. lib. v. |  | not in this printing |  | 42 |
 | 17.27 | nunquam | numquam | spelling of this edition? |  | 42 |
 | 17.27 | effectus | adfectus | spelling of this edition? |  | 42 |
@@ -243,34 +250,34 @@
 | 18.title | Quod homines curant servare leges grammaticorum, et non divinorum praeceptorum. | C. XVII. | OCR error (flagged) | Archive OCR differs, not Latin | 43 |
 | 18.28 | mirum | miru m, | spacing | not Latin | 43 |
 | 18.28 | a te, | ate, | spacing | not Latin | 43 |
-| 18.28 | foras, | oras, | spelling of this edition? |  | 43 |
-| 18.28 | consequentibus | consequentious | OCR error (flagged) | Archive OCR differs, not Latin | 43 |
+| 18.28 | foras, | l'oras, | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 43 |
+| 18.28 | consequentibus | consequentious | OCR error (flagged) | not Latin | 43 |
+| 18.28 | laudati | 'audati | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 43 |
 | 18.28 | taces, | aces, | check | low confidence | 43 |
 | 18.28 | immanissimo | mmanissimo | OCR error (flagged) | not Latin | 43 |
 | 18.28 | sitientem | jitientem | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 43 |
 | 18.28 | Quaesivi | [uaesivi | OCR error (flagged) | not Latin | 43 |
-| 18.28 | requiram (Psal. XXVI, | requi"am! (Ps. | OCR error (flagged) | Archive OCR differs, unusual form | 43 |
+| 18.28 | requiram (Psal. XXVI, | requi"am! (Ps. | OCR error (flagged) | unusual form | 43 |
 | 18.28 | affectu tenebroso. | adfectu enebroso. | OCR error (flagged) | not Latin | 43 |
 | 18.28 | itur | tur | OCR error (flagged) | not Latin | 43 |
-| 18.28 | avolavit | avoavit | OCR error (flagged) | Archive OCR differs, not Latin | 43 |
+| 18.28 | avolavit | avoavit | OCR error (flagged) | not Latin | 43 |
 | 18.28 | longinqua | onginqua | OCR error (flagged) | not Latin | 43 |
 | 18.28 | dederas | lederas | OCR error (flagged) | not Latin | 43 |
 | 18.28 | egeno | es 'geno | check | Archive OCR differs, low confidence | 43 |
 | 18.28 | (Luc. XV, |  | not in this printing |  | 43 |
 | 18.28 | affectu | adfectu | spelling of this edition? |  | 43 |
 | 18.28 | id | d | OCR error (flagged) | Archive OCR differs, not Latin | 43 |
-| 18.29 | Vide, | /ide, | OCR error (flagged) | Archive OCR differs, not Latin | 43 |
-| 18.29 | litterarum, | litearum | OCR error (flagged) | Archive OCR differs, unusual form | 43 |
-| 18.29 | locutoribus, | locutori'us, | OCR error (flagged) | Archive OCR differs, unusual form | 43 |
+| 18.29 | litterarum, | litearum | OCR error (flagged) | unusual form | 43 |
+| 18.29 | locutoribus, | locutori'us, | OCR error (flagged) | unusual form | 43 |
 | 18.29 | negligant; ut qui illa sonorum | egligant, utquiillasonorum | OCR error (flagged) | not Latin | 43 |
 | 18.29 | placita teneat aut doceat, | placitateneataut Oceat, | OCR error (flagged) | name?, not Latin | 43 |
-| 18.29 | aspiratione | adpiratione | OCR error (flagged) | Archive OCR differs, not Latin | 43 |
+| 18.29 | aspiratione | adpiratione | OCR error (flagged) | not Latin | 43 |
 | 18.29 | ominem, | o minem | spacing |  | 43 |
-| 18.29 | displiceat | displieat | OCR error (flagged) | Archive OCR differs, not Latin | 43 |
-| 18.29 | litterarum | literarum | check | Archive OCR differs | 44 |
+| 18.29 | displiceat | displieat | OCR error (flagged) | not Latin | 43 |
+| 18.29 | litterarum | literarum | spelling of this edition? |  | 44 |
 | 18.29 | homo | de | check | Archive OCR differs, low confidence | 44 |
 | 18.29 | astans | adstans | spelling of this edition? |  | 44 |
-| 18.29 | linguae | linuae | check | Archive OCR differs | 44 |
+| 18.29 | linguae | linuae | spelling of this edition? |  | 44 |
 | 18.29 | ne per mentis furorem | nepermentis filotéio | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 44 |
 | 19.title | Pueritiae vitia quae in majores aetates transeunt. | C. XIX. | OCR error (flagged) | not Latin | 44 |
 | 19.30 | haberem | e berem | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 44 |

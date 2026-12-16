@@ -105,15 +105,22 @@ for (const page of manifest.pages.filter((p) => p.role === "text")) {
   const f = path.join(ocrDir, "ia", String(page.leaf).padStart(4, "0") + ".json");
   if (fs.existsSync(f)) ia.set(page.leaf, JSON.parse(fs.readFileSync(f, "utf8")).words);
 }
-function secondOpinion(w) {
-  const list = ia.get(w.leaf);
+function iaAt(leaf, bbox) {
+  const list = ia.get(leaf);
   if (!list) return null;
-  const [x0, y0, x1, y1] = w.bbox;
+  const [x0, y0, x1, y1] = bbox;
   const inside = list.filter(([, a, b, c, d]) => {
     const cx = (a + c) / 2, cy = (b + d) / 2;
     return cx >= x0 - 4 && cx <= x1 + 4 && cy >= y0 - 4 && cy <= y1 + 4;
   });
-  return inside.length ? inside.map((x) => x[0]).join(" ") : "";
+  return inside.map((x) => x[0]).join(" ");
+}
+function secondOpinion(w) {
+  const first = iaAt(w.leaf, w.bbox);
+  if (first === null || !w.hyphen) return first;
+  // a word hyphenated across lines: join the Archive's two halves the same way
+  const rest = iaAt(w.hyphen.leaf, w.hyphen.bbox);
+  return /[-¬]$/.test(first) && rest ? first.slice(0, -1) + rest : first + (rest ? " " + rest : "");
 }
 
 // ---- manual corrections -----------------------------------------------------------------
@@ -189,7 +196,10 @@ for (let i = 0; i < words.length; i++) {
   }
   const lt = letters(lw);
   // second opinion: the Archive's OCR reads a real word here, close to ours
-  if (w.ia && !/\s/.test(w.ia.trim()) && isWord(core(w.ia)) && editDistance(norm(w.ia), norm(lw)) <= 2) {
+  // (one word, a common form, as long as ours or one letter longer, and really different)
+  const iaw = w.ia ? core(w.ia.trim()) : "";
+  if (iaw && !/\s/.test(iaw) && norm(iaw) !== norm(lw) && letters(iaw).length >= lt.length && letters(iaw).length <= lt.length + 1 &&
+      isWord(iaw) && common(iaw) && editDistance(norm(iaw), norm(lw)) <= 2) {
     w.text = reword(w.ocr, capLike(lt, letters(core(w.ia)))); w.rule = "second-opinion";
     continue;
   }
