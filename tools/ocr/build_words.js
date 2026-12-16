@@ -353,7 +353,7 @@ const out = {
     not_latin: counts.no, unusual_form: counts.loose,
     archive_ocr_differs: counts.disagree, low_confidence: counts.unsure,
     changes: rules,
-    flag_kinds: words.reduce((m, w) => { for (const f of w.flags || []) { const k = f.split(/ [("]/)[0]; m[k] = (m[k] || 0) + 1; } return m; }, {}),
+    flag_kinds: words.reduce((m, w) => { for (const f of w.flags || []) { const k = f.startsWith("grammar:") ? "grammar" : f.split(/ [("]/)[0]; m[k] = (m[k] || 0) + 1; } return m; }, {}),
     // a reading that no word took is moot if the OCR now reads that place the same way
     corrections_resolved_by_ocr: [...unusedCorrections].filter((i) => resolved(corrections[i])).length,
     corrections_not_matched: [...unusedCorrections].filter((i) => !resolved(corrections[i])).map((i) => corrections[i]),
