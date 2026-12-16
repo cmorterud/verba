@@ -1,0 +1,40 @@
+{
+ "id": "vulgate-1914b",
+ "edition": {
+  "work": "Biblia Sacra Vulgatae editionis (Clementine Vulgate)",
+  "title": "Biblia sacra vulgatae editionis Sixti V Pont. Max. iussu recognita et Clementis VIII auctoritate edita, ex tribus editionibus Clementinis critice descripsit ... P. Michael Hetzenauer",
+  "editor": "Michael Hetzenauer, O.F.M. Cap. (1860-1928)",
+  "place": "Ratisbon and Rome (Friedrich Pustet)",
+  "year": 1914,
+  "note": "Second scan of the same 1914 Hetzenauer edition as sources/vulgate, used only to cross-check that OCR word by word (tools/vulgate/crosscheck.py): where both scans read the same word it is trusted, where they differ the word is flagged for review. Uploaded to the Internet Archive by a private collector (milankusnjacicarchive) as a 192 ppi PDF; a different physical copy from the University of Toronto one. Title, editor, publisher and date are checked again from this scan's own title page by plan.py ('find.title_page'); the pages to OCR are found from the page text, not the catalog.",
+  "public_domain": "Published 1914: public domain in the United States (published before 1931). The editor died in 1928, so life plus 70 years has also passed."
+ },
+ "crosscheck_with": "vulgate",
+ "scan": {
+  "repository": "Internet Archive",
+  "volumes": [
+   "biblia_sacra_vulgatae_etitionis_1914"
+  ]
+ },
+ "mirror_base": null,
+ "find": {
+  "title_page": [
+   "biblia",
+   "hetzenauer",
+   "mcmxiv"
+  ],
+  "start": [
+   [
+    "creauit deus caelum et terram",
+    "in principio creauit deus",
+    "terra autem erat inanis et uacua"
+   ]
+  ],
+  "end": [
+   [
+    "ueni domine iesu",
+    "gratia domini nostri iesu christi cum omnibus uobis amen"
+   ]
+  ]
+ }
+}

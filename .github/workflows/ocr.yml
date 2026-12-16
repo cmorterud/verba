@@ -11,7 +11,7 @@
 #            opinion, check words with the Verba engine and the grammar with Stanza,
 #            compare with the site's current text, and commit the results
 #
-# Scans are downloaded onto the runners (and optionally mirrored to Cloudflare R2);
+# Scans are downloaded onto the runners (and the pages read are mirrored to Cloudflare R2);
 # they are never committed. Each source's results stay in its own ocr/<id>/ folder.
 # The site's current texts (confessions/, bible/) are never changed by this workflow.
 name: OCR from scans
@@ -117,7 +117,6 @@ jobs:
     env:
       SOURCE: ${{ matrix.source }}
       SHARD: ${{ matrix.shard }}
-      R2_BUCKET: ${{ vars.R2_BUCKET }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
@@ -165,13 +164,26 @@ jobs:
           python3 tools/ocr/ocr_pages.py /tmp/shard.json scans/$SOURCE /tmp/out/ocr
           cp /tmp/shard.json /tmp/out/shard.json
 
+      # The scan mirror (tools/mirror): each job packs the pages it just read, compactly and
+      # byte-exact, and proves every object rebuilds its original; collect merges the
+      # jobs' indexes. A mirror problem never fails the OCR.
+      - name: Pack this job's pages for the scan mirror, and prove each rebuilds its original
+        id: mirror-pack
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -q --no-install-recommends libjxl-tools zstd
+          python3 tools/mirror/mirror_scans.py pack /tmp/shard.json scans/$SOURCE /tmp/mirror /tmp/out/mirror.json
+          python3 tools/mirror/mirror_scans.py restore /tmp/out/mirror.json /tmp/mirror /tmp/restored
+          rm -rf /tmp/restored
+
       - uses: actions/upload-artifact@v4
         with:
           name: ocr-${{ env.SOURCE }}-${{ env.SHARD }}
           path: /tmp/out
 
-      - name: Mirror scans to Cloudflare R2
-        if: env.R2_BUCKET != ''
+      - name: Upload this job's pages to the scan mirror (Cloudflare R2)
+        if: steps.mirror-pack.outcome == 'success'
+        continue-on-error: true
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -179,9 +191,14 @@ jobs:
           AWS_REQUEST_CHECKSUM_CALCULATION: when_required
           AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-        run: >
-          aws s3 sync "scans/$SOURCE" "s3://$R2_BUCKET/$SOURCE"
-          --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" --size-only
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
+        run: |
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "::notice::R2 secrets aren't set; scan pages not mirrored."
+            exit 0
+          fi
+          aws s3 sync /tmp/mirror "s3://$R2_BUCKET/$SOURCE" --size-only \
+            --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
 
   collect:
     needs: [plan, ocr]
@@ -224,6 +241,28 @@ jobs:
           got=$(ls -d /tmp/art/ocr-$SOURCE-* | wc -l)
           [ "$got" = "$jobs" ] || echo "::warning title=Missing OCR jobs::$SOURCE: $got of $jobs jobs finished; their pages keep their earlier OCR, if any"
 
+      - name: Index the scan mirror (this run's jobs plus what the bucket already had)
+        continue-on-error: true
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
+        run: |
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "::notice::R2 secrets aren't set; no mirror index uploaded."
+            exit 0
+          fi
+          endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          aws s3 cp "s3://$R2_BUCKET/$SOURCE/mirror.json" /tmp/mirror-before.json --endpoint-url "$endpoint" || true
+          python3 tools/mirror/mirror_scans.py merge /tmp/mirror.json /tmp/mirror-before.json /tmp/art/ocr-$SOURCE-*/mirror.json
+          aws s3 cp /tmp/mirror.json "s3://$R2_BUCKET/$SOURCE/mirror.json" --endpoint-url "$endpoint"
+          echo "In the bucket now:"
+          aws s3 ls "s3://$R2_BUCKET/$SOURCE/" --endpoint-url "$endpoint" --summarize | tail -3
+
       - name: Get the Internet Archive's own OCR as a second opinion
         continue-on-error: true
         run: python3 tools/ocr/second_opinion.py "$MANIFEST" ocr/$SOURCE 2>&1 | tee -a "$LOG"
@@ -262,11 +301,22 @@ jobs:
         run: |
           if python3 -c "import json, sys; sys.exit(0 if json.load(open('$MANIFEST')).get('compare') else 1)"; then
             python3 tools/ocr/compare_text.py "$MANIFEST" ocr/$SOURCE 2>&1 | tee -a "$LOG"
-          elif [ "$SOURCE" = vulgate ]; then
+          elif [[ "$SOURCE" == vulgate* ]]; then
             python3 tools/vulgate/compare_vulgate.py "$MANIFEST" ocr/$SOURCE bible 2>&1 | tee -a "$LOG"
           else
             echo "no comparison configured for $SOURCE"
           fi
+
+      # A second scan of an edition already read ("crosscheck_with" in its manifest):
+      # compare the two passes word by word. Agreement = trusted, disagreement = review.
+      - name: Cross-check with the first scan's OCR (reports only)
+        # also after a failed grammar check: the cross-check needs only the OCR
+        if: ${{ !cancelled() }}
+        run: |
+          other=$(python3 -c "import json; print(json.load(open('$MANIFEST')).get('crosscheck_with', ''))")
+          if [ -z "$other" ]; then echo "no cross-check configured for $SOURCE"; exit 0; fi
+          other_manifest=$(ls sources/$other/manifest.json sources/$other/scan-manifest.json 2>/dev/null | head -1)
+          python3 tools/vulgate/crosscheck.py "$other_manifest" ocr/$other "$MANIFEST" ocr/$SOURCE ocr/$SOURCE bible 2>&1 | tee -a "$LOG"
 
       - name: Report the failure
         if: failure()
