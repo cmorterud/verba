@@ -190,7 +190,7 @@ jobs:
     needs: [plan, ocr]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 240
     env:
       SOURCE: ${{ needs.plan.outputs.source }}
     steps:

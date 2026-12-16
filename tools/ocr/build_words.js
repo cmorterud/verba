@@ -342,7 +342,8 @@ for (let i = 0; i < words.length; i++) {
   const nearEdge = (b) => b[0] <= EDGE || (W && b[2] >= W - EDGE);
   if (nearEdge(w.bbox) || (w.hyphen && nearEdge(w.hyphen.bbox))) flags.push("at the page edge");
   if (w.lineEnd && !w.hyphen && i + 1 < words.length) {
-    const nx = words.slice(i + 1).find((x) => !x.heading && !x.merged);
+    let nx = null; // the next word of text (not a copy of the rest: that is quadratic on big sources)
+    for (let j = i + 1; j < words.length; j++) if (!words[j].heading && !words[j].merged) { nx = words[j]; break; }
     const [a, b] = [core(w.text), nx ? core(nx.text ?? nx.ocr) : ""];
     if (nx && /^\p{Ll}/u.test(b) && /^\p{L}+$/u.test(a + b) && parse(a + b) === "ok") flags.push(`may run on to the next line ("${a + b}")`);
   }
