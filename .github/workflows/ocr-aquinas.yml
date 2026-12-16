@@ -100,7 +100,8 @@ jobs:
         run: |
           for i in 1 2 3 4 5; do sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat poppler-utils && break; sleep 30; done
           tesseract --version  # fail here, not later, if apt never succeeded
-          pip install -q -r tools/ocr/requirements.txt
+      - name: Python packages
+        run: pip install -q -r tools/ocr/requirements.txt
       - name: Get the OCR model, checking its hash
         if: needs.plan.outputs.mirror != '1'
         env:
