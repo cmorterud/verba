@@ -26,7 +26,8 @@ on:
         default: false
   push:
     paths:
-      - "sources/**/manifest.json"
+      - "sources/*/manifest.json"
+      - "sources/*/scan-manifest.json"
       - "tools/mirror/**"
       - ".github/workflows/mirror.yml"
 
@@ -43,11 +44,35 @@ jobs:
     defaults:
       run:
         shell: bash -eo pipefail {0}
+    outputs:
+      source: ${{ steps.which.outputs.source }}
     env:
       PYTHONUNBUFFERED: "1"
-      SOURCE: ${{ inputs.source || 'confessions' }}
+      INPUT_SOURCE: ${{ inputs.source }}
+      BEFORE: ${{ github.event.before }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # A manual run names its source; a push mirrors the source whose manifest changed
+      # (the first one, if several did), else the Confessions. The Vulgate's manifests
+      # are scan-manifest.json (older) or manifest.json; both count.
+      - name: Choose the source
+        id: which
+        run: |
+          source="$INPUT_SOURCE"
+          if [ -z "$source" ]; then
+            source=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null \
+              | sed -nE 's#^sources/([^/]+)/(scan-)?manifest\.json$#\1#p' | head -1 || true)
+          fi
+          source=${source:-confessions}
+          manifest=$(ls sources/$source/manifest.json sources/$source/scan-manifest.json 2>/dev/null | head -1 || true)
+          [ -n "$manifest" ] || { echo "::error::sources/$source has no manifest"; exit 1; }
+          echo "source: $source ($manifest)"
+          echo "SOURCE=$source" >> "$GITHUB_ENV"
+          echo "MANIFEST=$manifest" >> "$GITHUB_ENV"
+          echo "source=$source" >> "$GITHUB_OUTPUT"
 
       - name: Install JPEG XL tools, zstd and poppler
         run: |
@@ -59,14 +84,14 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: scans/${{ env.SOURCE }}
-          key: scans-${{ env.SOURCE }}-${{ hashFiles(format('sources/{0}/manifest.json', env.SOURCE)) }}
+          key: scans-${{ env.SOURCE }}-${{ hashFiles(env.MANIFEST) }}
           restore-keys: scans-${{ env.SOURCE }}-
 
       - name: Download scans and check their hashes
-        run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE
+        run: python3 tools/ocr/fetch_scans.py "$MANIFEST" scans/$SOURCE
 
       - name: Pack the pages the manifest names
-        run: python3 tools/mirror/mirror_scans.py pack sources/$SOURCE/manifest.json scans/$SOURCE /tmp/mirror sources/$SOURCE/mirror.json --measure
+        run: python3 tools/mirror/mirror_scans.py pack "$MANIFEST" scans/$SOURCE /tmp/mirror sources/$SOURCE/mirror.json --measure
 
       - name: Prove every packed object rebuilds its original
         run: python3 tools/mirror/mirror_scans.py restore sources/$SOURCE/mirror.json /tmp/mirror /tmp/restored
@@ -96,7 +121,7 @@ jobs:
     timeout-minutes: 30
     environment: r2-mirror
     env:
-      SOURCE: ${{ inputs.source || 'confessions' }}
+      SOURCE: ${{ needs.pack.outputs.source }}
     steps:
       - uses: actions/download-artifact@v4
         with:

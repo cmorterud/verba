@@ -29,6 +29,10 @@ Each image is stored in the smallest form that rebuilds the original bytes exact
           stored sha256, decodes it, and checks the original sha256. This is the hook for
           tools/ocr/fetch_scans.py to fall back on when the source library is down.
 
+  merge   <mirror.json> <part.json>...
+          Combines indexes (from parallel OCR jobs, each packing its own pages, and the
+          index already in the bucket, if any) into one. A later part wins for the same file.
+
 Needs cjxl and djxl (Ubuntu: libjxl-tools) for JPEGs, and zstd.
 """
 import json
@@ -210,9 +214,37 @@ def restore(index_path, base, scan_dir, only=None):
     return done
 
 
+def merge(index_path, *parts):
+    """Combine indexes into one, keyed by file; a later part wins."""
+    by_file, source, whole = {}, None, None
+    for part in parts:
+        if not os.path.exists(part):
+            continue
+        with open(part, encoding="utf-8") as f:
+            index = json.load(f)
+        source = index.get("source") or source
+        whole = index.get("totals", {}).get("whole_bundle_bytes") or whole
+        for e in index["files"]:
+            by_file[e["file"]] = e
+    files = sorted(by_file.values(), key=lambda e: (e.get("leaf") is None, e.get("leaf") or 0, e["file"]))
+    totals = {"files": len(files), "original_bytes": sum(e["bytes"] for e in files),
+              "stored_bytes": sum(e["stored_bytes"] for e in files)}
+    if whole:
+        totals["whole_bundle_bytes"] = whole
+    save_json(index_path, {
+        "source": source,
+        "about": "Objects in the scan mirror, by tools/mirror/mirror_scans.py. Each rebuilds "
+                 "the file named in the manifest byte for byte; sha256 is the original's.",
+        "files": files, "totals": totals})
+    print(f"mirror index: {totals['files']} files, {totals['original_bytes']:,} bytes as fetched, "
+          f"{totals['stored_bytes']:,} stored")
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    if len(args) == 5 and args[0] == "pack":
+    if len(args) >= 2 and args[0] == "merge":
+        merge(*args[1:])
+    elif len(args) == 5 and args[0] == "pack":
         pack(*args[1:], measure="--measure" in sys.argv)
     elif len(args) == 4 and args[0] == "restore":
         restore(*args[1:])

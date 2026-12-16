@@ -1,0 +1,29 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+name: Set up OCR
+description: Install Tesseract with its Latin model and the source's fine-tuned model (sources/<id>/model.json, else tools/ocr/model.json), checking its hash; sets OCR_LANG.
+inputs:
+  token:
+    description: GitHub token, to download the model from its release
+    required: true
+  source:
+    description: Source id; its sources/<id>/model.json is used if present, else tools/ocr/model.json
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Install Tesseract with its Latin model, and poppler for PDF scans
+      shell: bash
+      run: |
+        # Ubuntu's package servers sometimes fail for a moment: try a few times
+        for i in 1 2 3 4; do
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat poppler-utils && break
+          [ $i = 4 ] && exit 1; echo "apt failed, retrying in $((i * 20))s"; sleep $((i * 20))
+        done
+        pip install -q -r tools/ocr/requirements.txt
+
+    - name: Get the OCR model this source uses, checking its hash
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+      run: tools/ocr/install_model.sh "${{ inputs.source }}"

@@ -1,0 +1,7 @@
+{
+ "about": "Same model as sources/vulgate/model.json (ligature model ocr-model-lat-verba-vulgate-1), so the cross-check pass reads with the same model as the first pass. The OCR model ocr-vulgate.yml uses for the Vulgate (overrides tools/ocr/model.json). Trained by ocr-vulgate-train.yml on Genesis lines labeled from the Clementine text plus the checked Confessions lines; scored in ocr/vulgate/train/eval-v.txt (Vulgate held-out CER 3.40% -> 0.73%, WER 16.3% -> 3.5% vs the current model). Trained by https://github.com/cmorterud/verba/actions/runs/49713434369",
+ "lang": "lat_verba",
+ "asset": "lat_verba.traineddata",
+ "sha256": "7ccff0f1791b06fa246523ee529f8b5e6ab1671e7d59f694f13e7c841867cc52",
+ "release_tag": "ocr-model-lat-verba-vulgate-1"
+}

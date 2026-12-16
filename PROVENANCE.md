@@ -35,14 +35,20 @@ printed edition. Each text is traced back to page images of that edition:
 
 The whole chain runs in the "OCR from scans" GitHub Actions workflow
 (`.github/workflows/ocr.yml`), so the step from image to text is public and repeatable.
+One workflow serves every source. A plan job lists the pages and splits them into
+parallel jobs of about 25 pages (at most 24 jobs; `shard_pages` in a manifest changes
+the size). Each job downloads, checks and reads only its own pages, and one collect job
+per source merges them, runs the word and grammar checks, writes the comparison and
+commits to `ocr/<id>/`. Run it by hand with a list of sources (for example
+`confessions-1837 vulgate`); a push runs the sources whose manifest changed.
 
 ## Status
 
 | Text | Edition | Scans | OCR | Reviewed |
 | --- | --- | --- | --- | --- |
-| *Confessions*, Book 1 | Leipzig: Tauchnitz, 1886 | Internet Archive `saureliiaugustin0000carh`, leaves 27-46 | done (89% word-for-word match with the current text) | not yet |
-| *Confessions*, Books 2-13 | same | | | |
-| Vulgate | to be chosen (Hetzenauer 1914 or Vercellone 1861) | | | |
+| *Confessions* (primary) | Leipzig: Tauchnitz, 1837 (first printing) | Internet Archive `saureliiaugustin00augu`, leaves 27-314 (`sources/confessions-1837`) | done, Books 1-13 (91-95% word-for-word match per book) | not yet |
+| *Confessions* (cross-check) | Leipzig: Tauchnitz, 1886, same plates | Internet Archive `saureliiaugustin0000carh`, leaves 27-316 (`sources/confessions`) | done, Books 1-13 | Book 1 |
+| Vulgate | Ratisbon/Rome: Pustet, 1914 (Hetzenauer) | Internet Archive `bibliasacravulga00helzuoft` (`sources/vulgate`) | first pass | not yet |
 
 Until a text is reviewed, the site's text still comes from the transcriptions credited
 in the README.
@@ -122,8 +128,7 @@ page and position), `eval.json` (error rates and the worst lines per model) and
 `model.json` (the model's sha256, the pinned start model and tesstrain commit, and the
 run that made it). The model itself is kept as a run artifact. It is used for OCR only
 if it scores better than the stock model on the held-out pages, by naming it in
-`tools/ocr/model.json`; `ocr.yml` then downloads it from a GitHub Release (publishing
-the release from the training run on first use) and checks its sha256 before OCR.
+`tools/ocr/model.json`; `ocr.yml` then downloads it from its GitHub Release and checks its sha256 before OCR.
 Readings in `corrections.json` belong to a place on the page, so they still apply after
 a new model changes the OCR there; `run.json` records which model read each run.
 

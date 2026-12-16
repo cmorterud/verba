@@ -1,22 +1,35 @@
 # Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 #
 # OCR Latin texts from public domain scans, so every word on the site can be traced
-# to a page image. Scans are downloaded onto the runner (and optionally mirrored to
-# Cloudflare R2); they are never committed. The run commits back only the manifest's
-# page hashes, the OCR results and the comparison report.
+# to a page image. One workflow for every source under sources/ (the Confessions, the
+# Vulgate, ...), read in parallel jobs:
+#
+#   plan     find the pages (first run only), split them into jobs, and pick OCR
+#            settings on a few sample pages (first run only)
+#   ocr      one job per slice of pages: download them, check their hashes, OCR them
+#   collect  one job per source: merge the slices, add the Archive's OCR as a second
+#            opinion, check words with the Verba engine and the grammar with Stanza,
+#            compare with the site's current text, and commit the results
+#
+# Scans are downloaded onto the runners (and the pages read are mirrored to Cloudflare R2);
+# they are never committed. Each source's results stay in its own ocr/<id>/ folder.
+# The site's current texts (confessions/, bible/) are never changed by this workflow.
 name: OCR from scans
 
 on:
   workflow_dispatch:
     inputs:
-      source:
-        description: "Folder under sources/ to process"
-        default: confessions
+      sources:
+        description: "Folders under sources/ to process, separated by spaces"
+        default: confessions-1837
   push:
     branches-ignore: [main]
     paths:
-      - "sources/**/manifest.json"
+      - "sources/*/manifest.json"
+      - "sources/*/scan-manifest.json"
+      - "sources/*/model.json"
       - "tools/ocr/**"
+      - ".github/actions/ocr-setup/**"
       - ".github/workflows/ocr.yml"
 
 permissions:
@@ -26,84 +39,236 @@ permissions:
 concurrency:
   group: ocr-${{ github.ref }}
 
+env:
+  PYTHONUNBUFFERED: "1"
+
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
+
 jobs:
-  ocr:
+  plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
-    defaults:
-      run:
-        shell: bash -eo pipefail {0}
-    env:
-      LOG: /tmp/ocr-run.log
-      PYTHONUNBUFFERED: "1"
-      SOURCE: ${{ inputs.source || 'confessions' }}
-      R2_BUCKET: ${{ vars.R2_BUCKET }}
+    timeout-minutes: 60
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      sources: ${{ steps.plan.outputs.sources }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
-      - name: Install Tesseract with its Latin model, and poppler for PDF scans
-        run: |
-          # Ubuntu's package servers sometimes fail for a moment: try a few times
-          for i in 1 2 3 4; do
-            sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat poppler-utils && break
-            [ $i = 4 ] && exit 1; echo "apt failed, retrying in $((i * 20))s"; sleep $((i * 20))
-          done
-          pip install -q -r tools/ocr/requirements.txt
-
-      - name: Get the adopted OCR model (tools/ocr/model.json), checking its hash
+      - name: Choose the sources
+        id: which
         env:
-          GH_TOKEN: ${{ github.token }}
+          INPUT: ${{ inputs.sources }}
+          BEFORE: ${{ github.event.before }}
         run: |
-          [ -f tools/ocr/model.json ] || { echo "no trained model adopted: using stock lat"; exit 0; }
-          eval "$(python3 -c 'import json; m = json.load(open("tools/ocr/model.json")); print("\n".join(f"M_{k.upper()}={v}" for k, v in m.items() if k != "about"))')"
-          mkdir -p /tmp/model
-          if ! gh release download "$M_RELEASE_TAG" -p "$M_ASSET" -D /tmp/model; then
-            # first use: publish the model from the training run that made it as a release
-            gh run download "$M_RUN_ID" -n "$M_ARTIFACT" -D /tmp/model
-            echo "$M_SHA256  /tmp/model/$M_ASSET" | sha256sum -c
-            gh release create "$M_RELEASE_TAG" "/tmp/model/$M_ASSET" --target "$GITHUB_SHA" \
-              --title "OCR model $M_LANG" \
-              --notes "Tesseract Latin model fine-tuned on checked lines. Trained by $M_TRAINED_BY_RUN; scored in $M_REPORT. sha256 $M_SHA256"
+          if [ -n "$INPUT" ]; then
+            sources="$INPUT"
+          else
+            # on a push: the sources whose manifest changed; otherwise the main Confessions source
+            # (after a force-push the old head may be gone: then nothing counts as changed)
+            changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null || true)
+            sources=$(echo "$changed" \
+              | sed -nE 's#^sources/([^/]+)/((scan-)?manifest|model)\.json$#\1#p' | sort -u | tr '\n' ' ')
+            sources=${sources:-confessions-1837}
           fi
-          echo "$M_SHA256  /tmp/model/$M_ASSET" | sha256sum -c
-          sudo cp "/tmp/model/$M_ASSET" "$(dirname "$(find /usr/share/tesseract-ocr -name lat.traineddata | head -1)")/"
-          echo "OCR_LANG=$M_LANG" >> "$GITHUB_ENV"
+          echo "sources: $sources"
+          echo "list=$sources" >> "$GITHUB_OUTPUT"
 
-      # Scans are cached between runs and saved right after downloading, even when the
-      # download or a later step fails, so nothing already fetched is fetched again.
+      - name: Find the pages and split them into jobs
+        id: plan
+        run: |
+          pip install -q -r tools/ocr/requirements.txt
+          python3 tools/ocr/plan_run.py /tmp/plan ${{ steps.which.outputs.list }} | tee -a "$GITHUB_OUTPUT"
+
+      - name: Set up OCR (only to pick settings)
+        if: steps.plan.outputs.tune == 'true'
+        uses: ./.github/actions/ocr-setup
+        with:
+          token: ${{ github.token }}
+
+      - name: Pick OCR settings on sample pages, scored by the Verba engine (first run only)
+        if: steps.plan.outputs.tune == 'true'
+        timeout-minutes: 40
+        run: |
+          for sample in /tmp/plan/*/sample.json; do
+            [ -f "$sample" ] || continue
+            src=$(basename "$(dirname "$sample")")
+            GH_TOKEN=${{ github.token }} tools/ocr/install_model.sh "$src"
+            export OCR_LANG=$(grep -h '^OCR_LANG=' "$GITHUB_ENV" | tail -1 | cut -d= -f2)
+            python3 tools/ocr/fetch_scans.py "$sample" "scans/$src"
+            python3 tools/ocr/tune_ocr.py "$sample" "scans/$src" "/tmp/plan/$src/settings"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: /tmp/plan
+
+  ocr:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      SOURCE: ${{ matrix.source }}
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: /tmp/plan
+      - uses: ./.github/actions/ocr-setup
+        with:
+          token: ${{ github.token }}
+          source: ${{ matrix.source }}
+
+      - name: List this job's pages
+        run: python3 tools/ocr/shard.py split /tmp/plan/$SOURCE/manifest.json /tmp/plan/$SOURCE/shards.json $SHARD /tmp/shard.json
+
+      # Scans are cached and saved right after downloading, even when the download or a
+      # later step fails, so nothing already fetched is fetched again. A job also picks up
+      # an older cache of its source; fetch_scans.py keeps every page whose hash matches.
       - name: Restore downloaded scans
         id: restore-scans
         uses: actions/cache/restore@v4
         with:
           path: scans/${{ env.SOURCE }}
-          key: scans-${{ env.SOURCE }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: scans-${{ env.SOURCE }}-
+          key: scans-${{ env.SOURCE }}-${{ env.SHARD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            scans-${{ env.SOURCE }}-${{ env.SHARD }}-
+            scans-${{ env.SOURCE }}-
 
-      - name: Find the pages (first run only)
-        run: python3 tools/ocr/discover_ia.py sources/$SOURCE/manifest.json sources/$SOURCE/discovery.json 2>&1 | tee -a "$LOG"
-
-      - name: Download scans and check their hashes
-        run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE --pin 2>&1 | tee -a "$LOG"
+      - name: Download this job's pages and check their hashes
+        run: python3 tools/ocr/fetch_scans.py /tmp/shard.json scans/$SOURCE --pin
 
       - name: Save downloaded scans (also after a failed download)
         if: always() && steps.restore-scans.outcome == 'success'
         uses: actions/cache/save@v4
         with:
           path: scans/${{ env.SOURCE }}
-          key: scans-${{ env.SOURCE }}-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: Pick OCR settings, scored by the Verba engine (first run only)
-        timeout-minutes: 40
-        run: python3 tools/ocr/tune_ocr.py sources/$SOURCE/manifest.json scans/$SOURCE ocr/$SOURCE 2>&1 | tee -a "$LOG"
+          key: scans-${{ env.SOURCE }}-${{ env.SHARD }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: OCR
-        run: python3 tools/ocr/ocr_pages.py sources/$SOURCE/manifest.json scans/$SOURCE ocr/$SOURCE 2>&1 | tee -a "$LOG"
+        run: |
+          mkdir -p /tmp/out/ocr
+          # settings picked in this run's plan, else the ones committed for this source
+          for s in /tmp/plan/$SOURCE/settings/settings.json ocr/$SOURCE/settings.json; do
+            [ -f "$s" ] && { cp "$s" /tmp/out/ocr/settings.json; break; }
+          done
+          python3 tools/ocr/ocr_pages.py /tmp/shard.json scans/$SOURCE /tmp/out/ocr
+          cp /tmp/shard.json /tmp/out/shard.json
+
+      # The scan mirror (tools/mirror): each job packs the pages it just read, compactly and
+      # byte-exact, and proves every object rebuilds its original; collect merges the
+      # jobs' indexes. A mirror problem never fails the OCR.
+      - name: Pack this job's pages for the scan mirror, and prove each rebuilds its original
+        id: mirror-pack
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -q --no-install-recommends libjxl-tools zstd
+          python3 tools/mirror/mirror_scans.py pack /tmp/shard.json scans/$SOURCE /tmp/mirror /tmp/out/mirror.json
+          python3 tools/mirror/mirror_scans.py restore /tmp/out/mirror.json /tmp/mirror /tmp/restored
+          rm -rf /tmp/restored
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocr-${{ env.SOURCE }}-${{ env.SHARD }}
+          path: /tmp/out
+
+      - name: Upload this job's pages to the scan mirror (Cloudflare R2)
+        if: steps.mirror-pack.outcome == 'success'
+        continue-on-error: true
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
+        run: |
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "::notice::R2 secrets aren't set; scan pages not mirrored."
+            exit 0
+          fi
+          aws s3 sync /tmp/mirror "s3://$R2_BUCKET/$SOURCE" --size-only \
+            --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+
+  collect:
+    needs: [plan, ocr]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        source: ${{ fromJSON(needs.plan.outputs.sources) }}
+    env:
+      SOURCE: ${{ matrix.source }}
+      LOG: /tmp/ocr-run.log
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: /tmp/plan
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ocr-${{ matrix.source }}-*
+          path: /tmp/art
+
+      - name: Merge the jobs' pages, hashes and settings
+        run: |
+          manifest=$(ls sources/$SOURCE/manifest.json sources/$SOURCE/scan-manifest.json 2>/dev/null | head -1 || true)
+          echo "MANIFEST=$manifest" >> "$GITHUB_ENV"
+          cp /tmp/plan/$SOURCE/manifest.json "$manifest"
+          [ -f /tmp/plan/$SOURCE/discovery.json ] && cp /tmp/plan/$SOURCE/discovery.json sources/$SOURCE/
+          mkdir -p ocr/$SOURCE
+          [ -f /tmp/plan/$SOURCE/settings/settings.json ] && cp /tmp/plan/$SOURCE/settings/settings.json ocr/$SOURCE/
+          for d in /tmp/art/ocr-$SOURCE-*; do
+            find "$d/ocr" -maxdepth 1 -name '[0-9]*.json' -exec cp {} ocr/$SOURCE/ \;
+          done
+          # every job records the same settings, Tesseract and model: keep one
+          cp "$(ls /tmp/art/ocr-$SOURCE-*/ocr/run.json | head -1)" ocr/$SOURCE/run.json
+          python3 tools/ocr/shard.py merge "$manifest" /tmp/art/ocr-$SOURCE-*/shard.json 2>&1 | tee -a "$LOG"
+          jobs=$(python3 -c "import json; print(len(json.load(open('/tmp/plan/$SOURCE/shards.json'))))")
+          got=$(ls -d /tmp/art/ocr-$SOURCE-* | wc -l)
+          [ "$got" = "$jobs" ] || echo "::warning title=Missing OCR jobs::$SOURCE: $got of $jobs jobs finished; their pages keep their earlier OCR, if any"
+
+      - name: Index the scan mirror (this run's jobs plus what the bucket already had)
+        continue-on-error: true
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
+        run: |
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "::notice::R2 secrets aren't set; no mirror index uploaded."
+            exit 0
+          fi
+          endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          aws s3 cp "s3://$R2_BUCKET/$SOURCE/mirror.json" /tmp/mirror-before.json --endpoint-url "$endpoint" || true
+          python3 tools/mirror/mirror_scans.py merge /tmp/mirror.json /tmp/mirror-before.json /tmp/art/ocr-$SOURCE-*/mirror.json
+          aws s3 cp /tmp/mirror.json "s3://$R2_BUCKET/$SOURCE/mirror.json" --endpoint-url "$endpoint"
+          echo "In the bucket now:"
+          aws s3 ls "s3://$R2_BUCKET/$SOURCE/" --endpoint-url "$endpoint" --summarize | tail -3
 
       - name: Get the Internet Archive's own OCR as a second opinion
-        run: python3 tools/ocr/second_opinion.py sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
+        continue-on-error: true
+        run: python3 tools/ocr/second_opinion.py "$MANIFEST" ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
       - name: Build the word list; check and fix words with the Verba engine
-        run: node tools/ocr/build_words.js sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
+        run: node tools/ocr/build_words.js "$MANIFEST" ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
       # the parser, PyTorch and the Latin models are downloaded once and then cached
       - name: Restore the parser and its Latin models
@@ -116,11 +281,12 @@ jobs:
           key: stanza-1.15.1-ittb-v2
 
       - name: Grammar check with a Latin parser (Stanza, ITTB), then rebuild the word list with its flags
+        timeout-minutes: 120
         run: |
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q stanza==1.15.1
           python3 tools/ocr/grammar_check.py ocr/$SOURCE 2>&1 | tee -a "$LOG"
-          node tools/ocr/build_words.js sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
+          node tools/ocr/build_words.js "$MANIFEST" ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
       - name: Save the parser cache
         if: always() && steps.parser-cache.outputs.cache-hit != 'true'
@@ -131,48 +297,53 @@ jobs:
             ~/stanza_resources
           key: stanza-1.15.1-ittb-v2
 
-      - name: Compare with the current text
-        run: python3 tools/ocr/compare_text.py sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
+      - name: Compare with the site's current text (reports only)
+        run: |
+          if python3 -c "import json, sys; sys.exit(0 if json.load(open('$MANIFEST')).get('compare') else 1)"; then
+            python3 tools/ocr/compare_text.py "$MANIFEST" ocr/$SOURCE 2>&1 | tee -a "$LOG"
+          elif [[ "$SOURCE" == vulgate* ]]; then
+            python3 tools/vulgate/compare_vulgate.py "$MANIFEST" ocr/$SOURCE bible 2>&1 | tee -a "$LOG"
+          else
+            echo "no comparison configured for $SOURCE"
+          fi
+
+      # A second scan of an edition already read ("crosscheck_with" in its manifest):
+      # compare the two passes word by word. Agreement = trusted, disagreement = review.
+      - name: Cross-check with the first scan's OCR (reports only)
+        # also after a failed grammar check: the cross-check needs only the OCR
+        if: ${{ !cancelled() }}
+        run: |
+          other=$(python3 -c "import json; print(json.load(open('$MANIFEST')).get('crosscheck_with', ''))")
+          if [ -z "$other" ]; then echo "no cross-check configured for $SOURCE"; exit 0; fi
+          other_manifest=$(ls sources/$other/manifest.json sources/$other/scan-manifest.json 2>/dev/null | head -1 || true)
+          python3 tools/vulgate/crosscheck.py "$other_manifest" ocr/$other "$MANIFEST" ocr/$SOURCE ocr/$SOURCE bible 2>&1 | tee -a "$LOG"
 
       # Where each of the site's words was read on each scan, for the reader's word popup
       - name: Place the site's words on the scans
         if: startsWith(env.SOURCE, 'confessions')
         run: python3 tools/ocr/scan_map.py confessions 2>&1 | tee -a "$LOG"
 
-      - name: Mirror scans to Cloudflare R2
-        if: env.R2_BUCKET != ''
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: auto
-          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
-          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-        run: >
-          aws s3 sync "scans/$SOURCE" "s3://$R2_BUCKET/$SOURCE"
-          --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" --size-only
-
       - name: Report the failure
         if: failure()
         run: |
           # Shown as an annotation on the run, so the cause is visible without opening the log
           msg=$(tail -n 25 "$LOG" 2>/dev/null | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
-          echo "::error title=OCR run failed::${msg:-no output captured}"
+          echo "::error title=OCR of $SOURCE failed::${msg:-no output captured}"
 
       - name: Commit results
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sources
-          if [ -d ocr ]; then git add ocr; fi
+          git add sources/$SOURCE
+          if [ -d ocr/$SOURCE ]; then git add ocr/$SOURCE; fi
           if [ -d confessions/scan ]; then git add confessions/scan; fi
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -q -m "OCR $SOURCE from scans" -m "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          # the branch may have moved on while this ran: put the results on top of the newer
-          # commits, unless they changed the same files (then a newer run commits instead)
-          for i in 1 2 3; do
-            git push -q && exit 0
+          # the branch may have moved on while this ran (another source's results, or a
+          # push): put these results on top, unless the same files changed
+          for i in 1 2 3 4 5; do
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
             if ! git pull -q --rebase origin "$GITHUB_REF_NAME"; then
               git rebase --abort || true
               echo "::notice::Newer commits changed the same results; not committed (a newer run will commit)."
