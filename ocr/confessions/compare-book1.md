@@ -1,10 +1,10 @@
 ## confessions: confessions/1.json
 
 - Words in current text: 5411
-- Words read from the scans: 5505
+- Words read from the scans: 5783
 - Matched word for word: 5097 (94.2%)
 - Places that differ: 123 (OCR error (flagged): 26, check: 13, not in this printing: 23, spacing: 16, spelling of this edition?: 45)
-- Words only in the scans (running heads, column numbers, notes): 257
+- Words only in the scans (running heads, column numbers, notes): 535
 
 | Section | Words | Matched | Scan pages |
 | --- | ---: | ---: | --- |
