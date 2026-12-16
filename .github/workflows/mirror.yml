@@ -26,7 +26,8 @@ on:
         default: false
   push:
     paths:
-      - "sources/**/manifest.json"
+      - "sources/*/manifest.json"
+      - "sources/*/scan-manifest.json"
       - "tools/mirror/**"
       - ".github/workflows/mirror.yml"
 
@@ -39,15 +40,40 @@ concurrency:
 jobs:
   pack:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # the Archive serves pages slowly (about 10 s each), so a 300-page book needs about an hour
+    timeout-minutes: 180
     defaults:
       run:
         shell: bash -eo pipefail {0}
+    outputs:
+      source: ${{ steps.which.outputs.source }}
     env:
       PYTHONUNBUFFERED: "1"
-      SOURCE: ${{ inputs.source || 'confessions' }}
+      INPUT_SOURCE: ${{ inputs.source }}
+      BEFORE: ${{ github.event.before }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # A manual run names its source; a push mirrors the source whose manifest changed
+      # (the first one, if several did), else the Confessions. The Vulgate's manifests
+      # are scan-manifest.json (older) or manifest.json; both count.
+      - name: Choose the source
+        id: which
+        run: |
+          source="$INPUT_SOURCE"
+          if [ -z "$source" ]; then
+            source=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null \
+              | sed -nE 's#^sources/([^/]+)/(scan-)?manifest\.json$#\1#p' | head -1 || true)
+          fi
+          source=${source:-confessions}
+          manifest=$(ls sources/$source/manifest.json sources/$source/scan-manifest.json 2>/dev/null | head -1 || true)
+          [ -n "$manifest" ] || { echo "::error::sources/$source has no manifest"; exit 1; }
+          echo "source: $source ($manifest)"
+          echo "SOURCE=$source" >> "$GITHUB_ENV"
+          echo "MANIFEST=$manifest" >> "$GITHUB_ENV"
+          echo "source=$source" >> "$GITHUB_OUTPUT"
 
       - name: Install JPEG XL tools, zstd and poppler
         run: |
@@ -59,14 +85,23 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: scans/${{ env.SOURCE }}
-          key: scans-${{ env.SOURCE }}-${{ hashFiles(format('sources/{0}/manifest.json', env.SOURCE)) }}
-          restore-keys: scans-${{ env.SOURCE }}-
+          key: scans-${{ env.SOURCE }}-${{ hashFiles(env.MANIFEST) }}
+          restore-keys: |
+            scans-${{ env.SOURCE }}-${{ hashFiles(env.MANIFEST) }}-
+            scans-${{ env.SOURCE }}-
 
       - name: Download scans and check their hashes
-        run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE
+        run: python3 tools/ocr/fetch_scans.py "$MANIFEST" scans/$SOURCE
+
+      - name: Save downloaded scans, so the next run skips the download
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: scans/${{ env.SOURCE }}
+          key: scans-${{ env.SOURCE }}-${{ hashFiles(env.MANIFEST) }}-${{ github.run_id }}
 
       - name: Pack the pages the manifest names
-        run: python3 tools/mirror/mirror_scans.py pack sources/$SOURCE/manifest.json scans/$SOURCE /tmp/mirror sources/$SOURCE/mirror.json --measure
+        run: python3 tools/mirror/mirror_scans.py pack "$MANIFEST" scans/$SOURCE /tmp/mirror sources/$SOURCE/mirror.json --measure
 
       - name: Prove every packed object rebuilds its original
         run: python3 tools/mirror/mirror_scans.py restore sources/$SOURCE/mirror.json /tmp/mirror /tmp/restored
@@ -79,6 +114,16 @@ jobs:
           name: mirror-${{ env.SOURCE }}
           path: /tmp/mirror
 
+      # Browsers can't show JPEG 2000, so the reader's "where this word was read" view
+      # uses grayscale WebP copies of the pages, served from <bucket>/web/<source>/.
+      - name: Make web copies of the pages for the reader
+        run: python3 tools/mirror/web_pages.py "$MANIFEST" scans/$SOURCE /tmp/web
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-${{ env.SOURCE }}
+          path: /tmp/web
+
   upload:
     needs: pack
     if: github.ref == 'refs/heads/main' || inputs.upload
@@ -86,12 +131,17 @@ jobs:
     timeout-minutes: 30
     environment: r2-mirror
     env:
-      SOURCE: ${{ inputs.source || 'confessions' }}
+      SOURCE: ${{ needs.pack.outputs.source }}
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: mirror-${{ env.SOURCE }}
           path: /tmp/art
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-${{ env.SOURCE }}
+          path: /tmp/web
 
       - name: Upload to Cloudflare R2
         env:
@@ -109,5 +159,15 @@ jobs:
           fi
           endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
           aws s3 sync /tmp/art "s3://$R2_BUCKET/$SOURCE" --size-only --endpoint-url "$endpoint"
+          # web copies: read by the site, so they carry a cache lifetime for Cloudflare's cache
+          aws s3 sync /tmp/web "s3://$R2_BUCKET/web/$SOURCE" --endpoint-url "$endpoint" \
+            --exclude "*" --include "*.webp" \
+            --cache-control "public, max-age=2592000" --content-type image/webp
+          aws s3 cp /tmp/web/web-pages.json "s3://$R2_BUCKET/web/$SOURCE/web-pages.json" --endpoint-url "$endpoint"
+          # the reader loads these from the bucket's public address: check one is served
+          first=$(ls /tmp/web/*.webp | head -1); first=${first##*/}
+          url="https://verba-scans.codymorterud.com/web/$SOURCE/$first"
+          if curl -sfI "$url" | tee /dev/stderr | grep -qi "content-type: image/webp"; then echo "Served: $url"
+          else echo "::warning::$url is not served as a WebP image yet"; fi
           echo "In the bucket now:"
           aws s3 ls "s3://$R2_BUCKET/$SOURCE/" --endpoint-url "$endpoint" --summarize | tail -3

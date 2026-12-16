@@ -34,6 +34,14 @@ afterwards. Re-running it rotates the key and offers to revoke the old one.
   `.jxl`/`.zst`, not the plain file. Same for the originals' tar in `fetch_originals()`:
   on failure, restore the needed originals from the mirror. `base` is either a public R2
   URL or a folder filled first with `aws s3 sync` using the secrets.
-- `.github/workflows/ocr.yml`, step "Mirror scans to Cloudflare R2": it syncs the whole
-  `scans/<source>` folder, which can include downloaded bundles. Replace it with the pack
-  and upload steps from `mirror.yml`, or drop it and run `mirror.yml` after OCR runs.
+## How OCR runs fill the mirror
+
+`.github/workflows/ocr.yml` mirrors as it reads: each parallel OCR job packs the pages it
+just downloaded (`mirror_scans.py pack` on its own shard), proves they restore, and syncs
+the objects to `<source>/` in the bucket; the collect job merges the jobs' indexes with
+the one already in the bucket (`mirror_scans.py merge`) and uploads `<source>/mirror.json`.
+So every page any OCR run reads, for any source (the Vulgate scans included), ends up in
+the mirror, without downloading it a second time. It uses the repo secrets above; without
+them the upload is skipped with a notice. `mirror.yml` is still there for a one-off
+mirror of a small source (it downloads every page in one job, too slow for the Vulgate),
+and accepts `scan-manifest.json` as well as `manifest.json`.

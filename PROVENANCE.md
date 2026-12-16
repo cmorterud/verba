@@ -35,14 +35,20 @@ printed edition. Each text is traced back to page images of that edition:
 
 The whole chain runs in the "OCR from scans" GitHub Actions workflow
 (`.github/workflows/ocr.yml`), so the step from image to text is public and repeatable.
+One workflow serves every source. A plan job lists the pages and splits them into
+parallel jobs of about 25 pages (at most 24 jobs; `shard_pages` in a manifest changes
+the size). Each job downloads, checks and reads only its own pages, and one collect job
+per source merges them, runs the word and grammar checks, writes the comparison and
+commits to `ocr/<id>/`. Run it by hand with a list of sources (for example
+`confessions-1837 vulgate`); a push runs the sources whose manifest changed.
 
 ## Status
 
 | Text | Edition | Scans | OCR | Reviewed |
 | --- | --- | --- | --- | --- |
-| *Confessions*, Book 1 | Leipzig: Tauchnitz, 1886 | Internet Archive `saureliiaugustin0000carh`, leaves 27-46 | done (89% word-for-word match with the current text) | not yet |
-| *Confessions*, Books 2-13 | same | | | |
-| Vulgate | to be chosen (Hetzenauer 1914 or Vercellone 1861) | | | |
+| *Confessions* (primary) | Leipzig: Tauchnitz, 1837 (first printing) | Internet Archive `saureliiaugustin00augu`, leaves 27-314 (`sources/confessions-1837`) | done, Books 1-13 (91-95% word-for-word match per book) | not yet |
+| *Confessions* (cross-check) | Leipzig: Tauchnitz, 1886, same plates | Internet Archive `saureliiaugustin0000carh`, leaves 27-316 (`sources/confessions`) | done, Books 1-13 | Book 1 |
+| Vulgate | Ratisbon/Rome: Pustet, 1914 (Hetzenauer) | Internet Archive `bibliasacravulga00helzuoft` (`sources/vulgate`) | first pass | not yet |
 
 Until a text is reviewed, the site's text still comes from the transcriptions credited
 in the README.
@@ -59,6 +65,36 @@ Settings, Secrets and variables, Actions add:
 The workflow then copies each source's scans to `<bucket>/<id>/`. To use the mirror as
 a fallback, make the bucket public (or give it a custom domain) and set `mirror_base` in
 the manifest to `https://<public-bucket-url>/<id>`.
+
+## Seeing the printed word in the reader
+
+In the *Confessions* reader, a word's popup has "See it on the printed page": a crop of
+the page the word was read from with the word boxed, the edition and the library copy,
+a link to the whole page at the Internet Archive, and the same spot in the other scans of
+the edition ("Other copies"), each marked as agreeing or reading the word differently.
+Where the OCR's reading was changed by a logged rule, the popup says so.
+
+- `tools/ocr/scan_map.py` lines up the site's words with each scan's OCR (as
+  `compare_text.py` does) and writes `confessions/scan/index.json` (the scans, primary
+  first, with each page's size and text column) and `confessions/scan/<source>/<book>.json`
+  (every word's page and box, paragraph by paragraph, in the reader's word order). The OCR
+  workflow reruns it. A word the alignment can't place shows its neighbours' spot instead,
+  and says so. When the site's text becomes the OCR text, every word places exactly; the
+  Vulgate and other texts add an entry to `TEXTS` in the script.
+- Browsers can't show JPEG 2000, so `mirror.yml` also makes grayscale WebP copies of the
+  pages (`tools/mirror/web_pages.py`, about 200 kB a page) and uploads them to
+  `<bucket>/web/<source>/<leaf>.webp` with a 30-day cache lifetime.
+- The reader loads them from `image_base` in `confessions/scan/index.json` (set
+  `IMAGE_BASE` in `scan_map.py`). Until that is set, the popup links to the pages at the
+  Archive instead of showing them. To set it, give the bucket public read access in the
+  Cloudflare dashboard (R2, the bucket, Settings, Public access): a custom domain on a zone
+  in the same Cloudflare account gets Cloudflare's cache; the `r2.dev` address is
+  rate-limited and meant for testing. Then `IMAGE_BASE = "https://<that address>/web/"`.
+  Verba's bucket is served at `https://verba-scans.codymorterud.com/`.
+
+Cost: R2 has no egress fees. The free tier is 10 GB-month of storage and 10 million reads
+a month; a page image is read once per visitor and then cached by the browser (and by
+Cloudflare's cache, with a custom domain).
 
 ## Corrections format
 
@@ -79,6 +115,26 @@ Other fields:
   letter cut off at the page edge) and was supplied from the sense. Such words are never
   used to train the OCR model.
 
+- `carried_from` and `carried_by`: the reading was made on another scan of the same text
+  and carried here by `tools/ocr/carry_corrections.py` (see below). `carried_from` gives
+  the source, leaf, box and OCR it was recorded on; `by` is still the person who read it.
+
+## Cross-checking two scans of the same text
+
+When a source's manifest names another scan of the same text (`crosscheck_with`), the
+collect job runs `tools/ocr/crosscheck.py`: it lines the two OCR passes up word by word.
+A word both scans read the same way is trusted, and each disagreement is listed with its
+leaf and box in both scans (`ocr/<id>/crosscheck.json`, summary in `crosscheck.md`). The
+Confessions are read from two printings of the same plates: the 1837 first printing
+(primary) and the 1886 reprint. The Vulgate's two 1914 scans are cross-checked the same way.
+
+`crosscheck-words.json` records which word pairs with which. `tools/ocr/carry_corrections.py`
+uses it to carry readings from one scan's `corrections.json` to the other's, but only where
+the reading plainly applies there. That means the other scan's OCR made the same misreading,
+or already reads what the reading says, or made a close misreading of the same single word.
+The two halves of a hyphenated word are carried together or not at all. Everything else is
+listed for a person to read on the new scan.
+
 ## Trained OCR model
 
 `.github/workflows/ocr-train.yml` fine-tunes Tesseract's `tessdata_best` Latin model on
@@ -92,8 +148,7 @@ page and position), `eval.json` (error rates and the worst lines per model) and
 `model.json` (the model's sha256, the pinned start model and tesstrain commit, and the
 run that made it). The model itself is kept as a run artifact. It is used for OCR only
 if it scores better than the stock model on the held-out pages, by naming it in
-`tools/ocr/model.json`; `ocr.yml` then downloads it from a GitHub Release (publishing
-the release from the training run on first use) and checks its sha256 before OCR.
+`tools/ocr/model.json`; `ocr.yml` then downloads it from its GitHub Release and checks its sha256 before OCR.
 Readings in `corrections.json` belong to a place on the page, so they still apply after
 a new model changes the OCR there; `run.json` records which model read each run.
 

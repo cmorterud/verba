@@ -5,14 +5,14 @@
   "package": "ittb"
  },
  "source": "words.json",
- "sentences": 6724,
- "tokens": 100303,
- "flagged_words": 1101,
+ "sentences": 6723,
+ "tokens": 100299,
+ "flagged_words": 1096,
  "by_reason": {
-  "parser": 359,
+  "parser": 357,
   "number": 132,
-  "case": 388,
-  "subject": 222
+  "case": 387,
+  "subject": 220
  },
  "flags": [
   {
@@ -860,40 +860,8 @@
    "reasons": [
     "number doesn't agree with 'vitae' (Plur vs Sing)"
    ],
-   "context": "Item si quaeram , quid horum maiore vitae huius incommodo quisque obliviscatur , legere et scribere , an poética illa figmentaquis non videat , quid responsurus sit , qui non est penitus oblitus sui ?",
+   "context": "Item si quaeram , quid horum maiore vitae huius incommodo quisque obliviscatur , legere et scribere , an poética illa figmenta :",
    "parse": "DET Case=Gen|Gender=Neut|InflClass=LatPron|Number=Plur|PronType=Dem -> det"
-  },
-  {
-   "leaf": 39,
-   "bbox": [
-    863,
-    2213,
-    1047,
-    2265
-   ],
-   "text": "poética",
-   "ocr": "poética",
-   "reasons": [
-    "subject number doesn't agree with verb 'videat' (Plur vs Sing)"
-   ],
-   "context": "Item si quaeram , quid horum maiore vitae huius incommodo quisque obliviscatur , legere et scribere , an poética illa figmentaquis non videat , quid responsurus sit , qui non est penitus oblitus sui ?",
-   "parse": "NOUN Case=Nom|Gender=Neut|InflClass=IndEurO|Number=Plur -> nsubj"
-  },
-  {
-   "leaf": 39,
-   "bbox": [
-    1071,
-    2212,
-    1153,
-    2251
-   ],
-   "text": "illa",
-   "ocr": "illa",
-   "reasons": [
-    "case doesn't agree with 'poética' (Acc vs Nom)"
-   ],
-   "context": "Item si quaeram , quid horum maiore vitae huius incommodo quisque obliviscatur , legere et scribere , an poética illa figmentaquis non videat , quid responsurus sit , qui non est penitus oblitus sui ?",
-   "parse": "DET Case=Acc|Gender=Neut|InflClass=LatPron|Number=Plur|PronType=Dem -> det"
   },
   {
    "leaf": 40,
@@ -1074,38 +1042,6 @@
   {
    "leaf": 41,
    "bbox": [
-    1255,
-    1416,
-    1365,
-    1455
-   ],
-   "text": "divina",
-   "ocr": "divina",
-   "reasons": [
-    "subject number doesn't agree with verb 'mallem' (Plur vs Sing)"
-   ],
-   "context": "divina mallem ad nos ? & ( Cic .",
-   "parse": "NOUN Case=Nom|Gender=Neut|InflClass=IndEurO|Number=Plur -> nsubj"
-  },
-  {
-   "leaf": 41,
-   "bbox": [
-    402,
-    1473,
-    545,
-    1513
-   ],
-   "text": "nos?&",
-   "ocr": "nos?&",
-   "reasons": [
-    "parser can't place it (X, conj)"
-   ],
-   "context": "divina mallem ad nos ? & ( Cic .",
-   "parse": "X Abbr=Yes -> conj"
-  },
-  {
-   "leaf": 41,
-   "bbox": [
     163,
     1978,
     242,
@@ -1132,24 +1068,8 @@
    "reasons": [
     "subject number doesn't agree with verb 'aiunt' (Sing vs Plur)"
    ],
-   "context": "lovem quo pacto Danaae misisse aiunt in gremium quondam imbrem aureum , fucum factum mulieri . * Et vide , quemadmodum se concitat ad libidinem , quasi coelesti magisterio .",
+   "context": "Iovem quo pacto Danaae misisse aiunt in gremium quondam imbrem aureum , fucum factum mulieri . “ Et vide , quemadmodum se concitat ad libidinem , quasi coelesti magisterio .",
    "parse": "NOUN Case=Nom|Gender=Masc|InflClass=IndEurO|Number=Sing -> nsubj"
-  },
-  {
-   "leaf": 42,
-   "bbox": [
-    1180,
-    518,
-    1410,
-    558
-   ],
-   "text": "mulieri.*",
-   "ocr": "mulieri.*",
-   "reasons": [
-    "parser can't place it (X, conj)"
-   ],
-   "context": "lovem quo pacto Danaae misisse aiunt in gremium quondam imbrem aureum , fucum factum mulieri . * Et vide , quemadmodum se concitat ad libidinem , quasi coelesti magisterio .",
-   "parse": "X Abbr=Yes -> conj"
   },
   {
    "leaf": 42,
@@ -1292,7 +1212,7 @@
    "reasons": [
     "parser can't place it (X, obl)"
    ],
-   "context": "Quid autem miru m , quod in vanitates ita ferebar , et a te , Deus meus , ibam foras , quando mihi imitandi proponebantur homines , qui aliqua facta sua non mala si cum barbarismo aut soloecismo enuntiarent , reprehensi co nfundebantur ;",
+   "context": "Quid autem mirum , quod in vanitates ita ferebar , et a te , Deus meus , ibam foras , quando mihi imitandi proponebantur homines , qui aliqua facta sua non mala si cum barbarismo aut soloecismo enuntiarent , reprehensi co nfundebantur ;",
    "parse": "X Abbr=Yes -> obl"
   },
   {
