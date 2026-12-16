@@ -2157,5 +2157,14 @@
     314
    ]
   }
- ]
+ ],
+ "printing": {
+  "role": "primary",
+  "cross_check": [
+   "confessions"
+  ],
+  "same_plates_as": [
+   "confessions"
+  ]
+ }
 }
