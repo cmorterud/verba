@@ -1,0 +1,113 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Mirror the scan pages the OCR pipeline reads to Cloudflare R2, compactly: only the
+# pages the manifest names (never the Archive's whole zip, tar or PDF), JPEGs repacked
+# losslessly as JPEG XL, other formats zstd-compressed when that helps. Every object rebuilds the
+# original file byte for byte, so the manifest's sha256 still checks; the run proves it
+# by restoring each page from the packed objects before uploading.
+#
+# The upload runs on main (or on a manual run with "upload" ticked), in the GitHub
+# environment "r2-mirror". It needs R2_ACCOUNT_ID, R2_ACCESS_KEY_ID and
+# R2_SECRET_ACCESS_KEY as repo or environment secrets; the bucket is R2_BUCKET if set,
+# else verba-scans. Moving the secrets into the environment and limiting it to main
+# keeps them away from other branches. On other branches the run packs, checks and
+# reports sizes only.
+name: Mirror scans to R2
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Folder under sources/ to mirror"
+        default: confessions
+      upload:
+        description: "Upload even from a branch other than main (to test the R2 setup)"
+        type: boolean
+        default: false
+  push:
+    paths:
+      - "sources/**/manifest.json"
+      - "tools/mirror/**"
+      - ".github/workflows/mirror.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-${{ github.ref }}
+
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+    env:
+      PYTHONUNBUFFERED: "1"
+      SOURCE: ${{ inputs.source || 'confessions' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install JPEG XL tools, zstd and poppler
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends libjxl-tools zstd poppler-utils
+          pip install -q -r tools/ocr/requirements.txt
+
+      - name: Restore downloaded scans
+        uses: actions/cache/restore@v4
+        with:
+          path: scans/${{ env.SOURCE }}
+          key: scans-${{ env.SOURCE }}-${{ hashFiles(format('sources/{0}/manifest.json', env.SOURCE)) }}
+          restore-keys: scans-${{ env.SOURCE }}-
+
+      - name: Download scans and check their hashes
+        run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE
+
+      - name: Pack the pages the manifest names
+        run: python3 tools/mirror/mirror_scans.py pack sources/$SOURCE/manifest.json scans/$SOURCE /tmp/mirror sources/$SOURCE/mirror.json --measure
+
+      - name: Prove every packed object rebuilds its original
+        run: python3 tools/mirror/mirror_scans.py restore sources/$SOURCE/mirror.json /tmp/mirror /tmp/restored
+
+      - name: Put the index beside the objects, so the mirror explains itself
+        run: cp "sources/$SOURCE/mirror.json" /tmp/mirror/mirror.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mirror-${{ env.SOURCE }}
+          path: /tmp/mirror
+
+  upload:
+    needs: pack
+    if: github.ref == 'refs/heads/main' || inputs.upload
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: r2-mirror
+    env:
+      SOURCE: ${{ inputs.source || 'confessions' }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mirror-${{ env.SOURCE }}
+          path: /tmp/art
+
+      - name: Upload to Cloudflare R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
+        run: |
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "::notice::R2 secrets aren't set up yet (tools/mirror/setup-r2.sh); nothing uploaded."
+            exit 0
+          fi
+          endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          aws s3 sync /tmp/art "s3://$R2_BUCKET/$SOURCE" --size-only --endpoint-url "$endpoint"
+          echo "In the bucket now:"
+          aws s3 ls "s3://$R2_BUCKET/$SOURCE/" --endpoint-url "$endpoint" --summarize | tail -3
