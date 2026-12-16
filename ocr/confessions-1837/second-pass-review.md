@@ -19,7 +19,7 @@ was counted as covered because its box overlapped Haiku's `retCtum` → `rectum`
 - 442 resolved and logged (559 entries; some disputes cover several OCR words).
 - 18 need no entry: the 1837 OCR already has the word right and the cross-check just didn't pair
   it (verse references), or the 1886 OCR read a speck where the 1837 page has nothing.
-- 1 truly ambiguous, left for Cody:
+- 1 truly ambiguous, decided by Cody (2026-12-16) as *monstrosius*:
   - leaf 140 (`monsíruosius,`): one damaged letter between *r* and *s*, the same on both
     printings (same plate). It reads *monstrosius* or *monstrusius*; the site's current text has
     *monstruosius*.

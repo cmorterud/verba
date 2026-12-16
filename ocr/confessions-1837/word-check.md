@@ -1,8 +1,8 @@
 ## confessions-1837: OCR checked with the Verba engine
 
-- Words: 78698. Parse as Latin: 77723 (98.8%).
-- Automatic fixes: 24 split, 8 joined, 30 second-opinion, 11 letter-swap. Reviewed against the page image: 1296 (see corrections.json for who read each).
-- Flagged for review: 4997 (not Latin 568, low confidence 380, Archive OCR differs 1853, could be 825, may run on to the next line 234, unusual form 268, grammar 1037, name? 139, hyphen not joined 9, at the page edge 40).
+- Words: 78697. Parse as Latin: 77723 (98.8%).
+- Automatic fixes: 24 split, 8 joined, 30 second-opinion, 11 letter-swap. Reviewed against the page image: 1297 (see corrections.json for who read each).
+- Flagged for review: 4996 (not Latin 567, low confidence 379, Archive OCR differs 1852, could be 825, may run on to the next line 234, unusual form 268, grammar 1037, name? 139, hyphen not joined 9, at the page edge 40).
 - **1 corrections in corrections.json matched no word.**
 
 ### Automatic fixes
@@ -489,4 +489,4 @@
 | 50 | intempesta, |  | grammar: case doesn't agree with 'nocte' (Acc vs Abl) |  |
 | 50 | produxeramus |  | low confidence |  |
 
-...and 4597 more in words.json.
+...and 4596 more in words.json.

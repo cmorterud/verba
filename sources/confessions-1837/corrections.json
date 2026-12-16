@@ -17865,5 +17865,18 @@
   "reading": "audierit.",
   "by": "Claude (read from the page image)",
   "note": "the OCR split audierit. into au / dier / it."
+ },
+ {
+  "leaf": 140,
+  "bbox": [
+   79,
+   878,
+   395,
+   927
+  ],
+  "ocr": "monsíruosius,",
+  "reading": "monstrosius,",
+  "by": "Cody (decided in the project thread, on Claude's recommendation)",
+  "note": "one damaged letter between r and s, the same on both printings; the gap holds one letter, so monstrosius (Migne reads monstruosius)"
  }
 ]
