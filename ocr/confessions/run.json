@@ -1,14 +1,14 @@
 {
  "engine": "tesseract 5.3.4",
- "language_model": "lat.traineddata",
- "language_model_sha256": "3859d8ba60404f4b79830622625bbc76fb4ee2808eac1ad360ffa77f0a533328",
+ "language_model": "lat_verba.traineddata",
+ "language_model_sha256": "b7af57c6b291f5afd349332f91b69fe77d0268f555c1db3b28f93548d0210cb0",
  "settings": {
   "psm": "6",
   "min_width": 2400,
   "thresholding_method": "0"
  },
  "source": "confessions",
- "date": "2026-12-16T00:47:34Z",
- "github_run": "https://github.com/cmorterud/verba/actions/runs/49686561593",
- "commit": "027a9c9eace154d51503d2cd6e95b7afb27f6d16"
+ "date": "2026-12-16T01:01:14Z",
+ "github_run": "https://github.com/cmorterud/verba/actions/runs/49688754399",
+ "commit": "385f76c2f90dd7c07752b020a3b179e3e4144bcb"
 }
