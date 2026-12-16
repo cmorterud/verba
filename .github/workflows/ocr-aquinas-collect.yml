@@ -1,0 +1,32 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+# Collect an earlier "OCR Aquinas" run's shard results again (its artifacts), e.g. after its
+# own collect step failed, or to redo reading order and the word check with newer tools.
+# A push of sources/aquinas/collect.txt ("<source> <run id>") starts it.
+name: OCR Aquinas (collect a run again)
+on:
+  push:
+    branches-ignore: [main]
+    paths: ["sources/aquinas/collect.txt"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+      - name: Which run
+        run: |
+          LINE="$(grep -v '^#' sources/aquinas/collect.txt | head -1)"
+          echo "SOURCE=$(echo "$LINE" | awk '{print $1}')" >> "$GITHUB_ENV"
+          echo "RUN=$(echo "$LINE" | awk '{print $2}')" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/art
+          run-id: ${{ env.RUN }}
+          github-token: ${{ github.token }}
+      - name: Merge, reading order, plain text, word check; commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: tools/aquinas/collect.sh "$SOURCE" /tmp/art "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN"

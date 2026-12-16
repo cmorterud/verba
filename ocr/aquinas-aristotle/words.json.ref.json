@@ -1,0 +1,10 @@
+{
+ "about": "Kept out of git by tools/ocr/bulk.py: download with `python3 tools/ocr/bulk.py fetch ocr/aquinas-aristotle`.",
+ "file": "words.json",
+ "sha256": "0d66fc403d1c10735f68b3dbff17220452f88f7a51c5f4b7bddabf1e4bf1c6c0",
+ "bytes": 143950791,
+ "url": "https://github.com/cmorterud/verba/releases/download/ocr-data-aquinas-aristotle/words-0d66fc403d1c1073.json.gz",
+ "asset_sha256": "d9aa41bdf7fe9a97c2562b0915aa94f4dc2aa2877002496c5102f5a0bc1b0ec2",
+ "asset_bytes": 29628330,
+ "made_by_run": "https://github.com/cmorterud/verba/actions/runs/49869463483"
+}

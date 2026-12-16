@@ -38,10 +38,11 @@ def download_url(identifier, *parts):
     return f"{IA}/download/{identifier}/" + "/".join(urllib.parse.quote(p) for p in parts)
 
 
-def djvu_pages(identifier, name):
-    """[(leaf, text)] from the Archive's DjVu XML (older items)."""
+def djvu_pages(identifier, name, path=None):
+    """[(leaf, text)] from the Archive's DjVu XML (older items). With path, reads a copy
+    already downloaded there instead of streaming it from the Archive."""
     pages = []
-    with http_get(download_url(identifier, name), timeout=600) as resp:
+    with (open(path, "rb") if path else http_get(download_url(identifier, name), timeout=600)) as resp:
         words, leaf = [], None
         for event, el in ET.iterparse(resp, events=("start", "end")):
             tag = el.tag.upper()

@@ -1,0 +1,10 @@
+{
+ "about": "Kept out of git by tools/ocr/bulk.py: download with `python3 tools/ocr/bulk.py fetch ocr/aquinas-scg`.",
+ "file": "words.json",
+ "sha256": "347721f98bb357ca404e06221ba08edc36ddb2caf4354150d042ce15dd0ba7ab",
+ "bytes": 123655661,
+ "url": "https://github.com/cmorterud/verba/releases/download/ocr-data-aquinas-scg/words-347721f98bb357ca.json.gz",
+ "asset_sha256": "c5c662ca0badac4faa378c6de89d929863d6f067c5e6177665a00781f3f2d73a",
+ "asset_bytes": 25829538,
+ "made_by_run": "https://github.com/cmorterud/verba/actions/runs/49869463483"
+}

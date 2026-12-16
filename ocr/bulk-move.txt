@@ -1,3 +1,4 @@
 Push a change to this file to run ocr-bulk.yml (move committed per-word OCR data out of git).
 Run ocr-bulk.yml again after merging main (PR 17's words.json).
 Re-run after the check fix.
+Move the Aquinas sources' per-word data (PR 10) after merging main.
