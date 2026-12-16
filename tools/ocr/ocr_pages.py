@@ -186,7 +186,7 @@ def main(manifest_path, scan_dir, out_dir, prepared_dir=None):
         }
         if prep:
             rec["read_from"] = {k: prep[k] for k in ("source", "source_sha256", "prepared_sha256", "scale",
-                                                     "straightened_degrees", "to_processed")}
+                                                     "tilt_degrees", "to_processed")}
         save_json(os.path.join(out_dir, f"{page['leaf']:04d}.json"), rec, indent=None)
         print(f"leaf {page['leaf']}: {len(result['lines'])} lines, {words} words")
 

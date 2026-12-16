@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-"""Prepare each page image for OCR: recover cropped margins and straighten the text.
+"""Prepare each page image for OCR: recover the margins the Archive cropped away.
 
 The Archive's processed page images ("_jp2.zip") are cropped, sometimes through the
 first letters of a line, and downscaled. Where the item also has the camera's original
 images ("_orig_jp2.tar"), this step finds the processed page inside the original (by
 matching image features), cuts the same page out of the original with a margin around
-it, at the original's resolution, and straightens the text lines. Without an original
-it only straightens the processed image.
+it, at the original's resolution. Inside the page it keeps the processed pixels, so only
+the margins are new. Without an original the page is used as it is.
 
 Every word the OCR finds is mapped back into the processed image's coordinates, so word
 positions (and the readings in corrections.json, which are tied to them) mean the same
@@ -16,7 +16,7 @@ processed image.
 
 For each page, writes <prepared-dir>/<leaf>.png and records in <ocr-dir>/prepared.json:
 which image it was cut from (with sha256), the affine transform from prepared-image
-pixels to processed-image coordinates, the straightening angle, the area that holds real
+pixels to processed-image coordinates, the measured tilt of the text, the area that holds real
 image data ("frame", in processed coordinates), and the prepared image's sha256.
 
 usage: python3 tools/ocr/prepare_pages.py <manifest.json> <scans-dir> <prepared-dir> <ocr-dir>
@@ -117,14 +117,19 @@ def prepare(page, scans_dir, out_dir):
     rec.setdefault("source", page["file"])
     rec.setdefault("source_sha256", rec["processed_sha256"])
 
+    # fill outside the image with the paper's own tone: a white fill next to tan paper
+    # makes Tesseract's global threshold read the whole page as ink
+    paper = int(np.percentile(proc, 75))
     # output pixels -> processed coordinates: p = out / S - margin
     S = min(MAX_SCALE, max(1.0, float(np.hypot(M[0, 0], M[1, 0]))))
-    mx, my = round(MARGIN_X * W), round(MARGIN_Y * H)
+    # margins only where an original can fill them: an empty margin leaves a visible seam
+    # at the crop's edge that the OCR reads as a letter
+    mx, my = (round(MARGIN_X * W), round(MARGIN_Y * H)) if src is not proc else (0, 0)
     out_w, out_h = round((W + 2 * mx) * S), round((H + 2 * my) * S)
     out_to_proc = np.float64([[1 / S, 0, -mx], [0, 1 / S, -my], [0, 0, 1]])
     out_to_src = as3(M) @ out_to_proc
     img = cv2.warpAffine(src, np.linalg.inv(out_to_src)[:2], (out_w, out_h),
-                         flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=255)
+                         flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=paper)
     # where real image data lies (the rest is white fill), in processed coordinates
     valid = cv2.warpAffine(np.full(src.shape, 255, np.uint8), np.linalg.inv(out_to_src)[:2], (out_w, out_h),
                            flags=cv2.INTER_NEAREST, borderValue=0)
@@ -139,14 +144,10 @@ def prepare(page, scans_dir, out_dir):
         img = match_tones(img, inner, mask & (valid > 0))
         img[mask] = inner[mask]
 
-    angle = skew_angle(img)
-    if abs(angle) >= 0.15:
-        R = cv2.getRotationMatrix2D((out_w / 2, out_h / 2), angle, 1.0)
-        img = cv2.warpAffine(img, R, (out_w, out_h), flags=cv2.INTER_CUBIC, borderValue=255)
-        valid = cv2.warpAffine(valid, R, (out_w, out_h), flags=cv2.INTER_NEAREST, borderValue=0)
-        out_to_proc = out_to_proc @ np.linalg.inv(as3(R))
-    else:
-        angle = 0.0
+    # The text's tilt is measured and recorded, but the page is not rotated: tested on
+    # Book 1, rotating cost more letters at the line starts than it saved, and Tesseract
+    # copes with a tilt of a degree or so by itself.
+    angle = skew_angle(proc)
     ys, xs = np.nonzero(valid > 0)
     # the frame: the part of the page with image data, shrunk a little at its edges
     corners = np.float64([[xs.min() + 2, ys.min() + 2, 1], [xs.max() - 2, ys.max() - 2, 1]]).T
@@ -159,7 +160,7 @@ def prepare(page, scans_dir, out_dir):
         "prepared_size": [out_w, out_h],
         "prepared_sha256": sha256_file(out_path),
         "scale": round(S, 4),
-        "straightened_degrees": angle,
+        "tilt_degrees": angle,
         "to_processed": [[round(v, 8) for v in row] for row in out_to_proc[:2].tolist()],
         "frame": [round(min(fx)), round(min(fy)), round(max(fx)), round(max(fy))],
     })
@@ -175,7 +176,7 @@ def main(manifest_path, scans_dir, out_dir, ocr_dir):
         recs = list(pool.map(lambda p: prepare(p, scans_dir, out_dir), manifest["pages"]))
     for r in recs:
         src = "original" if r["source"] != r["processed"] else "processed"
-        print(f"leaf {r['leaf']}: from {src} image, x{r['scale']}, straightened {r['straightened_degrees']} deg,"
+        print(f"leaf {r['leaf']}: from {src} image, x{r['scale']}, tilt {r['tilt_degrees']} deg,"
               f" frame {r['frame']}" + (f", {r.get('registration_inliers')} features matched" if "registration_inliers" in r else ""))
     save_json(os.path.join(ocr_dir, "prepared.json"), {
         "about": "how each page image was prepared for OCR; see tools/ocr/prepare_pages.py",

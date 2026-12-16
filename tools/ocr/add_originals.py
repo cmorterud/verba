@@ -49,7 +49,7 @@ def main(manifest_path):
     files = {f["name"]: f for f in meta.get("files", [])}
     tar = f"{ident}_orig_jp2.tar"
     if tar not in files:
-        print(f"{ident} has no original images; pages will only be straightened")
+        print(f"{ident} has no original images; pages are read as processed")
         return
     members = archive_members(ident, tar)
     by_name = {os.path.basename(m): m for m in members}

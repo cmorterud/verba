@@ -99,7 +99,7 @@ jobs:
         timeout-minutes: 40
         run: python3 tools/ocr/tune_ocr.py sources/$SOURCE/manifest.json scans/$SOURCE ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
-      - name: Prepare pages (recover cropped margins from the originals, straighten)
+      - name: Prepare pages (recover cropped margins from the originals)
         run: python3 tools/ocr/prepare_pages.py sources/$SOURCE/manifest.json scans/$SOURCE /tmp/prepared ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
       - name: OCR
