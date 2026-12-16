@@ -1,0 +1,89 @@
+{
+ "settings": {
+  "psm": "3",
+  "min_width": 0,
+  "thresholding_method": "2"
+ },
+ "metric": "words the Verba engine parses, raw OCR (no automatic fixes), on the sample pages",
+ "sample_leaves": [
+  25,
+  427,
+  829
+ ],
+ "default_score": 1622,
+ "best_score": 1628,
+ "all": [
+  {
+   "settings": {
+    "psm": "3",
+    "min_width": 0,
+    "thresholding_method": "2"
+   },
+   "parsed_words": 1628,
+   "words": 1736
+  },
+  {
+   "settings": {
+    "psm": "3",
+    "min_width": 2400,
+    "thresholding_method": "2"
+   },
+   "parsed_words": 1627,
+   "words": 1739
+  },
+  {
+   "settings": {
+    "psm": "3",
+    "min_width": 0,
+    "thresholding_method": "0"
+   },
+   "parsed_words": 1624,
+   "words": 1737
+  },
+  {
+   "settings": {
+    "psm": "3",
+    "min_width": 2400,
+    "thresholding_method": "0"
+   },
+   "parsed_words": 1622,
+   "words": 1738
+  },
+  {
+   "settings": {
+    "psm": "6",
+    "min_width": 2400,
+    "thresholding_method": "0"
+   },
+   "parsed_words": 1606,
+   "words": 1732
+  },
+  {
+   "settings": {
+    "psm": "6",
+    "min_width": 2400,
+    "thresholding_method": "2"
+   },
+   "parsed_words": 1605,
+   "words": 1729
+  },
+  {
+   "settings": {
+    "psm": "6",
+    "min_width": 0,
+    "thresholding_method": "0"
+   },
+   "parsed_words": 1604,
+   "words": 1733
+  },
+  {
+   "settings": {
+    "psm": "6",
+    "min_width": 0,
+    "thresholding_method": "2"
+   },
+   "parsed_words": 1603,
+   "words": 1727
+  }
+ ]
+}
