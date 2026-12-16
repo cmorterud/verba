@@ -1,2 +1,2 @@
 # "<source> <run id>": collect that OCR Aquinas run's results again, with ocr-aquinas-collect.yml
-aquinas-st-copy2 49775044807
+aquinas-aristotle 49786603460
