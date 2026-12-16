@@ -208,7 +208,7 @@ jobs:
 
       - name: Merge the jobs' pages, hashes and settings
         run: |
-          manifest=$(ls sources/$SOURCE/manifest.json sources/$SOURCE/scan-manifest.json 2>/dev/null | head -1)
+          manifest=$(ls sources/$SOURCE/manifest.json sources/$SOURCE/scan-manifest.json 2>/dev/null | head -1 || true)
           echo "MANIFEST=$manifest" >> "$GITHUB_ENV"
           cp /tmp/plan/$SOURCE/manifest.json "$manifest"
           [ -f /tmp/plan/$SOURCE/discovery.json ] && cp /tmp/plan/$SOURCE/discovery.json sources/$SOURCE/
