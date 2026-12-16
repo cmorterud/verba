@@ -68,11 +68,11 @@ const isAbbrev = (tok) => /^\(?\p{Lu}\p{Ll}*\.\)?[,;:]?$/u.test(tok) && parse(to
 
 // ---- read the OCR pages, joining words hyphenated at line ends ------------------------
 const words = []; // {leaf, bbox, conf, ocr}
-const pageWidth = new Map();
+const pageFrame = new Map(); // the part of each page that has image data (processed coordinates)
 let carry = null;
 for (const page of manifest.pages.filter((p) => p.role === "text")) {
   const data = JSON.parse(fs.readFileSync(path.join(ocrDir, String(page.leaf).padStart(4, "0") + ".json"), "utf8"));
-  pageWidth.set(page.leaf, (data.size || [0])[0]);
+  pageFrame.set(page.leaf, data.frame || [0, 0, ...(data.size || [0, 0])]);
   for (const line of data.lines) {
     const ws = line.words.slice();
     if (!ws.length) continue;
@@ -316,8 +316,8 @@ for (let i = 0; i < words.length; i++) {
   if (w.conf != null && w.conf < LOW_CONFIDENCE && !w.rule) flags.push("low confidence");
   // Real-word slips: the engine accepts the word, but the scan or the OCR may still be
   // wrong. Flagged generously (more false alarms, fewer missed errors), as asked.
-  const W = pageWidth.get(w.leaf) || 0;
-  const nearEdge = (b) => b[0] <= EDGE || (W && b[2] >= W - EDGE);
+  const F = pageFrame.get(w.leaf) || [0, 0, 0, 0];
+  const nearEdge = (b) => b[0] <= F[0] + EDGE || (F[2] && b[2] >= F[2] - EDGE);
   if (nearEdge(w.bbox) || (w.hyphen && nearEdge(w.hyphen.bbox))) flags.push("at the page edge");
   if (w.lineEnd && !w.hyphen && i + 1 < words.length) {
     const nx = words.slice(i + 1).find((x) => !x.heading && !x.merged);

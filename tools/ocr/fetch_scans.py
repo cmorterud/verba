@@ -92,6 +92,20 @@ def main(manifest_path, scan_dir, pin):
     pdf_path = None
     pinned = 0
     for page in manifest["pages"]:
+        orig = page.get("original")
+        if orig:  # the camera's original image (add_originals.py), checked the same way
+            odest = os.path.join(scan_dir, orig["file"])
+            if not (os.path.exists(odest) and orig.get("sha256") and sha256_file(odest) == orig["sha256"]):
+                download(orig["url"], odest)
+                got = sha256_file(odest)
+                if orig.get("sha256") and got != orig["sha256"]:
+                    sys.exit(f"leaf {page['leaf']}: original image changed! expected sha256 {orig['sha256']}, got {got}")
+                if not orig.get("sha256"):
+                    if not pin:
+                        sys.exit(f"leaf {page['leaf']}: no sha256 recorded for the original; rerun with --pin")
+                    orig["sha256"] = got
+                    pinned += 1
+                print(f"leaf {page['leaf']}: original ok {got[:12]}")
         want = page.get("sha256")
         dest = os.path.join(scan_dir, page["file"]) if page.get("file") else None
         if dest and os.path.exists(dest) and want and sha256_file(dest) == want:
