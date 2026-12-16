@@ -302,7 +302,7 @@ if (!RAW) {
   const md = [
     `## ${manifest.id}: OCR checked with the Verba engine`, "",
     `- Words: ${total}. Parse as Latin: ${s.parsed} (${pct(s.parsed)}).`,
-    `- Automatic fixes: ${Object.entries(rules).filter(([k]) => k !== "review").map(([k, v]) => `${v} ${k}`).join(", ") || "none"}. Reviewed by a person: ${rules.review || 0}.`,
+    `- Automatic fixes: ${Object.entries(rules).filter(([k]) => k !== "review").map(([k, v]) => `${v} ${k}`).join(", ") || "none"}. Reviewed against the page image: ${rules.review || 0} (see corrections.json for who read each).`,
     `- Flagged for review: ${flagged.length} (not Latin ${s.not_latin}, unusual form ${s.unusual_form}, Archive OCR differs ${s.archive_ocr_differs}, low confidence ${s.low_confidence}).`,
     s.corrections_not_matched.length ? `- **${s.corrections_not_matched.length} corrections in corrections.json matched no word.**` : "",
     "", "### Automatic fixes", "", "| Leaf | OCR read | Now reads | Rule |", "| ---: | --- | --- | --- |",
