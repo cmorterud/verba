@@ -316,7 +316,9 @@ jobs:
           other=$(python3 -c "import json; print(json.load(open('$MANIFEST')).get('crosscheck_with', ''))")
           if [ -z "$other" ]; then echo "no cross-check configured for $SOURCE"; exit 0; fi
           other_manifest=$(ls sources/$other/manifest.json sources/$other/scan-manifest.json 2>/dev/null | head -1 || true)
-          python3 tools/vulgate/crosscheck.py "$other_manifest" ocr/$other "$MANIFEST" ocr/$SOURCE ocr/$SOURCE bible 2>&1 | tee -a "$LOG"
+          # the Vulgate also gets a hint of which reading the site's current text has
+          ref=""; [[ "$SOURCE" == vulgate* ]] && ref=bible
+          python3 tools/ocr/crosscheck.py "$other_manifest" ocr/$other "$MANIFEST" ocr/$SOURCE ocr/$SOURCE $ref 2>&1 | tee -a "$LOG"
 
       # Where each of the site's words was read on each scan, for the reader's word popup
       - name: Place the site's words on the scans
