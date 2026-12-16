@@ -1,69 +1,19 @@
 {
- "lines": 71,
+ "lines": 28,
  "models": {
   "stock_fast": {
    "tessdata": "/usr/share/tesseract-ocr/5/tessdata",
    "lang": "lat",
-   "char_error_rate": 0.0296,
-   "char_error_rate_ignoring_spaces": 0.0115,
-   "word_error_rate": 0.2058,
-   "chars": 3477,
-   "words": 583,
+   "char_error_rate": 0.0087,
+   "char_error_rate_ignoring_spaces": 0.0051,
+   "word_error_rate": 0.0667,
+   "chars": 1384,
+   "words": 225,
    "worst_lines": [
-    {
-     "line": "0030_33",
-     "truth": "salus mihi universa. Quod animadverti postmodum.",
-     "read": ", \" à ; 5 mih i uni ve rsa. 1 Quod a nimadverti M e stmo d \"-"
-    },
-    {
-     "line": "0043_08",
-     "truth": "nitates ita ferebar, et a te, Deus meus, ibam",
-     "read": "ni tate s ita fe re b a r, et a te, De us m e us, ib am"
-    },
-    {
-     "line": "0030_24",
-     "truth": "vel nutrices meae sibi ubera implebant; sed tu mihi",
-     "read": "ve l n utrice 's meae sibi ubera im pl ebant; sse d tu mihi"
-    },
-    {
-     "line": "0030_34",
-     "truth": "clamante te mihi per haec ipsa, quae tribuis intus et",
-     "read": "clamant: e te mihi per haec i \" sa, quae tribuis iutusiei"
-    },
-    {
-     "line": "0043_10",
-     "truth": "homines, qui aliqua facta sua non mala si",
-     "read": "hom 1 nes ; qui a liqua facta sua non mala si"
-    },
-    {
-     "line": "0043_12",
-     "truth": "rent, reprehensi confundebantur; si autem",
-     "read": "rent, reprehensi confund e b antur. ; si aute m"
-    },
-    {
-     "line": "0030_17",
-     "truth": "volo dicere, Domine Deus meus, nisi quia nescio,",
-     "read": "volo d i cere, Domi ne Deus m eus , nisi quia nescio,"
-    },
-    {
-     "line": "0043_02",
-     "truth": "um et lingua mea? Laudes tuae, Domine, laudes tuae",
-     "read": "um et li nj gua mea? Laudes tuae, Domin e, laud es tuae"
-    },
     {
      "line": "0030_11",
      "truth": "Domine, quis sustinebit? (Ps. 130, 3.)",
      "read": "Do mine, quis sustin ebit? (Ps : 130, 3.)"
-    },
-    {
-     "line": "0030_14",
-     "truth": "quoniam ecce misericordia tua est, non homo irrisor",
-     "read": "qu oni am ecce misericordi a tua est, non homo i rrisor"
-    },
-    {
-     "line": "0030_18",
-     "truth": "unde venerim huc, in istam, dico vitam mortalem",
-     "read": "unde venerim huc, i n istam, dico vitam mo rtaledi"
     },
     {
      "line": "0030_29",
@@ -71,191 +21,241 @@
      "read": "dabas. Dare enim m ihi per ordinatum affectum olt"
     },
     {
-     "line": "0030_26",
-     "truth": "tutionem tuam et divitias usque ad fundum rerum dis-",
-     "read": "tution em tuam et divitiasusquead fundum rerum dis-"
+     "line": "0037_01",
+     "truth": "in te. Vidisti, Domine, cum adhuc puer essem, et",
+     "read": "inte. Vidisti, Domine, cum adhuc puer essem, et"
     },
     {
-     "line": "0043_17",
-     "truth": "Numquid semper tacebis? Et nunc eruis de hoc",
-     "read": "Numquid semper \" tacebis? .Et nunc eruis de hoc"
+     "line": "0037_11",
+     "truth": "Domine Iesu, confitens in remissionem peccatorum,",
+     "read": "Domine lesu, confitens in remissionem peccatorum,"
     },
     {
-     "line": "0030_02",
-     "truth": "Aut cui alteri praeter te clamabo? Ab occultis meis",
-     "read": "Aut cui alteri praeter te clamabo ! Ab occultis meis"
+     "line": "0037_18",
+     "truth": "pietatis, quo minus in Christum crederem, sicut ille",
+     "read": "pietatis , quo minus in Christum crederem, sicut ille"
+    },
+    {
+     "line": "0037_36",
+     "truth": "terram per eos, unde postea formarer, quam ipsam",
+     "read": "terram. per eos, unde postea formarer, quam ipsam"
+    },
+    {
+     "line": "0037_02",
+     "truth": "quodam die pressu stomachi repente aestuarem",
+     "read": "quodam die pressu stomachi repente aestuarem"
+    },
+    {
+     "line": "0037_03",
+     "truth": "paene moriturus; vidisti, Deus meus, quoniam cu-",
+     "read": "paene moriturus; vidisti, Deus meus, quoniam cu-"
+    },
+    {
+     "line": "0037_04",
+     "truth": "stos meus iam eras: quo motu animi et qua fide ba-",
+     "read": "stos meus iam eras: quo motu animi et qua fide ba-"
+    },
+    {
+     "line": "0037_05",
+     "truth": "ptismum Christi tui, Dei et Domini mei, flagitavi a",
+     "read": "ptismum Christi tui, Dei et Domini mei, flagitavi a"
+    },
+    {
+     "line": "0037_07",
+     "truth": "clesiae tuae. Et conturbata mater carnis meae, quo-",
+     "read": "clesiae tuae. Et conturbata mater carnis meae, quo-"
+    },
+    {
+     "line": "0037_08",
+     "truth": "niam et sempiternam salutem meam carius parturie-",
+     "read": "niam et sempiternam salutem meam carius parturie-"
+    },
+    {
+     "line": "0037_10",
+     "truth": "ut sacramentis salutaribus initiarer et abluerer, te,",
+     "read": "ut sacramentis salutaribus initiarer et abluerer, te,"
+    },
+    {
+     "line": "0037_15",
+     "truth": "maior et periculosior in sordibus delictorum reatus",
+     "read": "maior et periculosior in sordibus delictorum reatus"
+    },
+    {
+     "line": "0037_16",
+     "truth": "foret. Ita iam credebam, et illa et omnis domus, nisi",
+     "read": "foret. Ita iam credebam, et illa et omnis domus, nisi"
     }
    ]
   },
   "stock_best": {
    "tessdata": "/tmp/tessdata_best",
    "lang": "lat",
-   "char_error_rate": 0.0276,
-   "char_error_rate_ignoring_spaces": 0.0101,
-   "word_error_rate": 0.2024,
-   "chars": 3477,
-   "words": 583,
+   "char_error_rate": 0.0087,
+   "char_error_rate_ignoring_spaces": 0.0051,
+   "word_error_rate": 0.0756,
+   "chars": 1384,
+   "words": 225,
    "worst_lines": [
-    {
-     "line": "0030_33",
-     "truth": "salus mihi universa. Quod animadverti postmodum.",
-     "read": "s a s mih i uni ve rsa. ri Quod a nimadverti M o. stmo d ud"
-    },
-    {
-     "line": "0043_08",
-     "truth": "nitates ita ferebar, et a te, Deus meus, ibam",
-     "read": "ni tate s ita fe re b a r, et a te, De us m e us, ib am"
-    },
-    {
-     "line": "0030_24",
-     "truth": "vel nutrices meae sibi ubera implebant; sed tu mihi",
-     "read": "ve | n utrice 's meae sibi ubera im pl ebant; sse d tu mihi"
-    },
-    {
-     "line": "0030_34",
-     "truth": "clamante te mihi per haec ipsa, quae tribuis intus et",
-     "read": "clamant: e te mihi per haec i \" sa, quae tribuis jntuset"
-    },
-    {
-     "line": "0043_10",
-     "truth": "homines, qui aliqua facta sua non mala si",
-     "read": "hom 1 nes ; qui a liqua facta sua non mala si"
-    },
-    {
-     "line": "0043_12",
-     "truth": "rent, reprehensi confundebantur; si autem",
-     "read": "rent, reprehensi confund e b antur. ; si aute m"
-    },
-    {
-     "line": "0030_17",
-     "truth": "volo dicere, Domine Deus meus, nisi quia nescio,",
-     "read": "volo d i cere, Domi ne Deus m eus , nisi quia nescio,"
-    },
-    {
-     "line": "0043_02",
-     "truth": "um et lingua mea? Laudes tuae, Domine, laudes tuae",
-     "read": "um et li nj gua mea? Laudes tuae, Domin e, laud es tuae"
-    },
     {
      "line": "0030_11",
      "truth": "Domine, quis sustinebit? (Ps. 130, 3.)",
      "read": "Do mine, quis sustin ebit? (Ps i 130, 3.)"
     },
     {
-     "line": "0030_14",
-     "truth": "quoniam ecce misericordia tua est, non homo irrisor",
-     "read": "qu oni am ecce misericordi a tua est, non homo i rrisor"
-    },
-    {
-     "line": "0030_26",
-     "truth": "tutionem tuam et divitias usque ad fundum rerum dis-",
-     "read": "tution em tuam et divitiasusquead fundum rerum dis-"
-    },
-    {
-     "line": "0043_17",
-     "truth": "Numquid semper tacebis? Et nunc eruis de hoc",
-     "read": "Numquid semper \" tacebis? .Et nunc eruis de hoc"
-    },
-    {
-     "line": "0030_02",
-     "truth": "Aut cui alteri praeter te clamabo? Ab occultis meis",
-     "read": "Aut cui alteri praeter te clamabo ! Ab occultis meis"
-    },
-    {
-     "line": "0030_18",
-     "truth": "unde venerim huc, in istam, dico vitam mortalem",
-     "read": "unde venerim huc, i n istam, dico vitam mo rtalem"
-    },
-    {
      "line": "0030_29",
      "truth": "dabas. Dare enim mihi per ordinatum affectum vole-",
      "read": "dabas. Dare enim m ihi per ordinatum affectum vole"
+    },
+    {
+     "line": "0037_01",
+     "truth": "in te. Vidisti, Domine, cum adhuc puer essem, et",
+     "read": "inte. Vidisti, Domine, cum adhuc puer essem, et"
+    },
+    {
+     "line": "0037_11",
+     "truth": "Domine Iesu, confitens in remissionem peccatorum,",
+     "read": "Domine lesu, confitens in remissionem peccatorum,"
+    },
+    {
+     "line": "0037_18",
+     "truth": "pietatis, quo minus in Christum crederem, sicut ille",
+     "read": "pietatis , quo minus in Christum crederem, sicut ille"
+    },
+    {
+     "line": "0037_21",
+     "truth": "adiuvabas eam, ut superaret virum, cui melior ser-",
+     "read": "adiuyabas eam, ut superaret virum, cui melior ser-"
+    },
+    {
+     "line": "0037_33",
+     "truth": "esset tutela tua, qui dedisses eam! Melius vero. Sed",
+     "read": "esset tutela tua, qui dedisses eam! Melius vero. Ned"
+    },
+    {
+     "line": "0037_36",
+     "truth": "terram per eos, unde postea formarer, quam ipsam",
+     "read": "terram. per eos, unde postea formarer, quam ipsam"
+    },
+    {
+     "line": "0037_02",
+     "truth": "quodam die pressu stomachi repente aestuarem",
+     "read": "quodam die pressu stomachi repente aestuarem"
+    },
+    {
+     "line": "0037_03",
+     "truth": "paene moriturus; vidisti, Deus meus, quoniam cu-",
+     "read": "paene moriturus; vidisti, Deus meus, quoniam cu-"
+    },
+    {
+     "line": "0037_04",
+     "truth": "stos meus iam eras: quo motu animi et qua fide ba-",
+     "read": "stos meus iam eras: quo motu animi et qua fide ba-"
+    },
+    {
+     "line": "0037_05",
+     "truth": "ptismum Christi tui, Dei et Domini mei, flagitavi a",
+     "read": "ptismum Christi tui, Dei et Domini mei, flagitavi a"
+    },
+    {
+     "line": "0037_07",
+     "truth": "clesiae tuae. Et conturbata mater carnis meae, quo-",
+     "read": "clesiae tuae. Et conturbata mater carnis meae, quo-"
+    },
+    {
+     "line": "0037_08",
+     "truth": "niam et sempiternam salutem meam carius parturie-",
+     "read": "niam et sempiternam salutem meam carius parturie-"
+    },
+    {
+     "line": "0037_10",
+     "truth": "ut sacramentis salutaribus initiarer et abluerer, te,",
+     "read": "ut sacramentis salutaribus initiarer et abluerer, te,"
     }
    ]
   },
   "trained": {
    "tessdata": "/tmp/model",
    "lang": "lat_verba",
-   "char_error_rate": 0.0239,
-   "char_error_rate_ignoring_spaces": 0.0071,
-   "word_error_rate": 0.1801,
-   "chars": 3477,
-   "words": 583,
+   "char_error_rate": 0.0058,
+   "char_error_rate_ignoring_spaces": 0.0025,
+   "word_error_rate": 0.0533,
+   "chars": 1384,
+   "words": 225,
    "worst_lines": [
-    {
-     "line": "0030_33",
-     "truth": "salus mihi universa. Quod animadverti postmodum.",
-     "read": "; a s mih ) uni ve rsa. i Quod a nimadverti \" D: stmo d umi"
-    },
-    {
-     "line": "0043_08",
-     "truth": "nitates ita ferebar, et a te, Deus meus, ibam",
-     "read": "ni tate s ita fe re b a r, et a te, De us m e us, ib am"
-    },
-    {
-     "line": "0030_24",
-     "truth": "vel nutrices meae sibi ubera implebant; sed tu mihi",
-     "read": "ve | n utrice is meae sibi ubera im pl ebant; se d tu mihi"
-    },
-    {
-     "line": "0043_12",
-     "truth": "rent, reprehensi confundebantur; si autem",
-     "read": "rent, reprehensi confund e b antur. ; si aute m"
-    },
-    {
-     "line": "0030_17",
-     "truth": "volo dicere, Domine Deus meus, nisi quia nescio,",
-     "read": "volo d i cere, Domi ne Deus m eus , nisi quia nescio,"
-    },
-    {
-     "line": "0043_02",
-     "truth": "um et lingua mea? Laudes tuae, Domine, laudes tuae",
-     "read": "um et li ni gua mea? Laudes tuae, Domin e, laud es tuae"
-    },
-    {
-     "line": "0043_10",
-     "truth": "homines, qui aliqua facta sua non mala si",
-     "read": "hom 1 nes , qui a liqua facta sua non mala si"
-    },
     {
      "line": "0030_11",
      "truth": "Domine, quis sustinebit? (Ps. 130, 3.)",
      "read": "Do mine, quis sustin ebit? (Ps : 130, 3.)"
     },
     {
-     "line": "0030_14",
-     "truth": "quoniam ecce misericordia tua est, non homo irrisor",
-     "read": "qu oni am ecce misericordi a tua est, non homo i rrisor"
+     "line": "0030_29",
+     "truth": "dabas. Dare enim mihi per ordinatum affectum vole-",
+     "read": "dabas. Dare enim m ihi per ordinatum affectum vole-"
     },
     {
-     "line": "0030_34",
-     "truth": "clamante te mihi per haec ipsa, quae tribuis intus et",
-     "read": "clamant: e te mihi per haec i p sa, quae tribuis intus et"
+     "line": "0037_11",
+     "truth": "Domine Iesu, confitens in remissionem peccatorum,",
+     "read": "Domine lesu, confitens in remissionem peccatorum,"
     },
     {
-     "line": "0043_17",
-     "truth": "Numquid semper tacebis? Et nunc eruis de hoc",
-     "read": "Numquid semper . tacebis? .Et nunc eruis de hoc"
+     "line": "0037_23",
+     "truth": "Rogo te, Deus meus, vellem scire, si tu etiam velles:",
+     "read": "Rogo te, Deus meus, vellem scire, si tu etiam velles :"
     },
     {
-     "line": "0030_07",
-     "truth": "impietatem cordis mei? Non iudicio contendo tecum,",
-     "read": ": mpietatem cordis mei? Non iudicio contendo tecum,"
+     "line": "0037_33",
+     "truth": "esset tutela tua, qui dedisses eam! Melius vero. Sed",
+     "read": "esset tutela tua, qui dedisses eam! Melius vero. sed"
     },
     {
-     "line": "0030_18",
-     "truth": "unde venerim huc, in istam, dico vitam mortalem",
-     "read": "unde venerim huc, i n istam, dico vitam mo rtalem"
+     "line": "0037_01",
+     "truth": "in te. Vidisti, Domine, cum adhuc puer essem, et",
+     "read": "in te. Vidisti, Domine, cum adhuc puer essem, et"
     },
     {
-     "line": "0030_02",
-     "truth": "Aut cui alteri praeter te clamabo? Ab occultis meis",
-     "read": "Aut cui alteri praeter te clamabo ? Ab occultis meis"
+     "line": "0037_02",
+     "truth": "quodam die pressu stomachi repente aestuarem",
+     "read": "quodam die pressu stomachi repente aestuarem"
     },
     {
-     "line": "0030_26",
-     "truth": "tutionem tuam et divitias usque ad fundum rerum dis-",
-     "read": "tution em tuam et divitias usque ad fundum rerum dis-"
+     "line": "0037_03",
+     "truth": "paene moriturus; vidisti, Deus meus, quoniam cu-",
+     "read": "paene moriturus; vidisti, Deus meus, quoniam cu-"
+    },
+    {
+     "line": "0037_04",
+     "truth": "stos meus iam eras: quo motu animi et qua fide ba-",
+     "read": "stos meus iam eras: quo motu animi et qua fide ba-"
+    },
+    {
+     "line": "0037_05",
+     "truth": "ptismum Christi tui, Dei et Domini mei, flagitavi a",
+     "read": "ptismum Christi tui, Dei et Domini mei, flagitavi a"
+    },
+    {
+     "line": "0037_07",
+     "truth": "clesiae tuae. Et conturbata mater carnis meae, quo-",
+     "read": "clesiae tuae. Et conturbata mater carnis meae, quo-"
+    },
+    {
+     "line": "0037_08",
+     "truth": "niam et sempiternam salutem meam carius parturie-",
+     "read": "niam et sempiternam salutem meam carius parturie-"
+    },
+    {
+     "line": "0037_10",
+     "truth": "ut sacramentis salutaribus initiarer et abluerer, te,",
+     "read": "ut sacramentis salutaribus initiarer et abluerer, te,"
+    },
+    {
+     "line": "0037_15",
+     "truth": "maior et periculosior in sordibus delictorum reatus",
+     "read": "maior et periculosior in sordibus delictorum reatus"
+    },
+    {
+     "line": "0037_16",
+     "truth": "foret. Ita iam credebam, et illa et omnis domus, nisi",
+     "read": "foret. Ita iam credebam, et illa et omnis domus, nisi"
     }
    ]
   }

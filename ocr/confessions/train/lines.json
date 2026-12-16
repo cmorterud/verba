@@ -5,173 +5,17 @@
   43
  ],
  "scale": 1.7725258493353029,
- "kept": 512,
- "train": 441,
- "eval": 71,
+ "kept": 325,
+ "train": 297,
+ "eval": 28,
  "dropped": {
-  "heading": 26,
-  "flagged word": 109,
-  "reading not fully on the image": 88,
-  "changed hyphenated word": 8,
+  "heading": 25,
+  "flagged word": 304,
+  "reading not fully on the image": 82,
+  "changed hyphenated word": 7,
   "too short": 2
  },
  "lines": [
-  {
-   "name": "0027_05",
-   "set": "train",
-   "leaf": 27,
-   "bbox": [
-    6,
-    738,
-    963,
-    782
-   ],
-   "text": "de; magna virtus tua, et sapientiae tuae non est nu-"
-  },
-  {
-   "name": "0027_06",
-   "set": "train",
-   "leaf": 27,
-   "bbox": [
-    3,
-    781,
-    962,
-    825
-   ],
-   "text": "merus. Et laudare te vult homo, aliqua portio crea-"
-  },
-  {
-   "name": "0027_07",
-   "set": "train",
-   "leaf": 27,
-   "bbox": [
-    2,
-    821,
-    962,
-    865
-   ],
-   "text": "turae tuae; et homo circumferens mortalitatem suam,"
-  },
-  {
-   "name": "0027_08",
-   "set": "train",
-   "leaf": 27,
-   "bbox": [
-    3,
-    859,
-    958,
-    903
-   ],
-   "text": "circumferens testimonium peccati sui, et testimo-"
-  },
-  {
-   "name": "0027_09",
-   "set": "train",
-   "leaf": 27,
-   "bbox": [
-    3,
-    899,
-    961,
-    941
-   ],
-   "text": "nium, quia superbis resistis; et tamen laudare te vult"
-  },
-  {
-   "name": "0027_10",
-   "set": "train",
-   "leaf": 27,
-   "bbox": [
-    3,
-    937,
-    961,
-    984
-   ],
-   "text": "homo, aliqua portio creaturae tuae. Tu excitas, ut"
-  },
-  {
-   "name": "0027_11",
-   "set": "train",
-   "leaf": 27,
-   "bbox": [
-    1,
-    978,
-    960,
-    1023
-   ],
-   "text": "laudare te delectet; quia fecisti nos ad te, et in-"
-  },
-  {
-   "name": "0027_12",
-   "set": "train",
-   "leaf": 27,
-   "bbox": [
-    1,
-    1019,
-    960,
-    1065
-   ],
-   "text": "quietum est cor nostrum, donec requiescat"
-  },
-  {
-   "name": "0027_14",
-   "set": "train",
-   "leaf": 27,
-   "bbox": [
-    0,
-    1097,
-    958,
-    1145
-   ],
-   "text": "sit prius invocare te, an laudare te; et scire te prius"
-  },
-  {
-   "name": "0027_15",
-   "set": "train",
-   "leaf": 27,
-   "bbox": [
-    0,
-    1137,
-    957,
-    1182
-   ],
-   "text": "sit, an invocare te. Sed quis te invocat nesciens te?"
-  },
-  {
-   "name": "0027_16",
-   "set": "train",
-   "leaf": 27,
-   "bbox": [
-    0,
-    1177,
-    953,
-    1221
-   ],
-   "text": "Aliud enim pro alio potest invocare nesciens te. An"
-  },
-  {
-   "name": "0027_22",
-   "set": "train",
-   "leaf": 27,
-   "bbox": [
-    0,
-    1417,
-    950,
-    1459
-   ],
-   "text": "quaeram te, Domine, invocans te, et invocem te"
-  },
-  {
-   "name": "0027_23",
-   "set": "train",
-   "leaf": 27,
-   "bbox": [
-    0,
-    1458,
-    952,
-    1499
-   ],
-   "text": "credens in te; praedicatus es enim nobis. Invocat"
-  },
   {
    "name": "0027_27",
    "set": "train",
@@ -185,342 +29,6 @@
    "text": "AUGUST. CONFESS. A"
   },
   {
-   "name": "0028_01",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    451,
-    131,
-    1354,
-    172
-   ],
-   "text": "C. II. Et quomodo invocabo Deum meum, Deum"
-  },
-  {
-   "name": "0028_02",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    390,
-    171,
-    1354,
-    214
-   ],
-   "text": "et Dominum meum; quoniam utique in me ipsum"
-  },
-  {
-   "name": "0028_03",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    389,
-    212,
-    1354,
-    254
-   ],
-   "text": "eum vocabo, cum invocabo eum? Et quis locus est"
-  },
-  {
-   "name": "0028_04",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    388,
-    251,
-    1354,
-    293
-   ],
-   "text": "in me, quo veniat in me Deus meus? quo Deus veniat"
-  },
-  {
-   "name": "0028_07",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    388,
-    370,
-    1352,
-    415
-   ],
-   "text": "te? An vero coelum et terra, quae fecisti, et in qui-"
-  },
-  {
-   "name": "0028_08",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    387,
-    409,
-    1351,
-    452
-   ],
-   "text": "bus me fecisti, capiunt te* An quia sine te non esset,"
-  },
-  {
-   "name": "0028_09",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    386,
-    449,
-    1349,
-    493
-   ],
-   "text": "quidquid est, fit, ut quidquid est capiat te* Quoniam"
-  },
-  {
-   "name": "0028_10",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    385,
-    489,
-    1349,
-    535
-   ],
-   "text": "itaque et ego sum, quid peto, ut venias in me, qui"
-  },
-  {
-   "name": "0028_11",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    385,
-    530,
-    1348,
-    575
-   ],
-   "text": "non essem, nisi esses in me? Non enim ego iam in"
-  },
-  {
-   "name": "0028_12",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    384,
-    567,
-    1348,
-    606
-   ],
-   "text": "inferis, et tamen etiam ibi es. Nam et si descendero"
-  },
-  {
-   "name": "0028_14",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    386,
-    648,
-    1348,
-    693
-   ],
-   "text": "omnino essem, nisi esses in me. An potius non es-"
-  },
-  {
-   "name": "0028_15",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    384,
-    689,
-    1348,
-    734
-   ],
-   "text": "sem, nisi essem in te, ex quo omnia, per quem omnia,"
-  },
-  {
-   "name": "0028_16",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    383,
-    727,
-    1347,
-    772
-   ],
-   "text": "in quo omnia? Etiam sic, Domine, etiam sic. Quo"
-  },
-  {
-   "name": "0028_17",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    382,
-    768,
-    1347,
-    806
-   ],
-   "text": "te invoco, cum in te sim? Aut unde venias in me?"
-  },
-  {
-   "name": "0028_18",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    384,
-    806,
-    1347,
-    852
-   ],
-   "text": "Quo enim recedam extra coelum et terram, ut inde"
-  },
-  {
-   "name": "0028_19",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    384,
-    845,
-    1346,
-    890
-   ],
-   "text": "in me veniat Deus meus, qui dixit: coelum et ter-"
-  },
-  {
-   "name": "0028_20",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    381,
-    886,
-    974,
-    930
-   ],
-   "text": "ram ego impleo? (Ier. 23, 24.)"
-  },
-  {
-   "name": "0028_22",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    381,
-    964,
-    1345,
-    1014
-   ],
-   "text": "niam tu imples ea? An imples, et restat, quoniam non"
-  },
-  {
-   "name": "0028_23",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    382,
-    1005,
-    1343,
-    1053
-   ],
-   "text": "te capiunt? Et quo refundis, quidquid impleto coelo"
-  },
-  {
-   "name": "0028_24",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    383,
-    1048,
-    1344,
-    1096
-   ],
-   "text": "et terra restat ex te? An non opus habes, ut quoquam"
-  },
-  {
-   "name": "0028_25",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    381,
-    1085,
-    1344,
-    1136
-   ],
-   "text": "continearis, qui contines omnia; quoniam quae"
-  },
-  {
-   "name": "0028_26",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    381,
-    1123,
-    1345,
-    1176
-   ],
-   "text": "imples, continendo imples? Non enim vasa, quae"
-  },
-  {
-   "name": "0028_31",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    383,
-    1324,
-    1343,
-    1372
-   ],
-   "text": "toto imples omnia? An quia non possunt te totum"
-  },
-  {
-   "name": "0028_32",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    381,
-    1366,
-    1344,
-    1415
-   ],
-   "text": "capere omnia, partem tui capiunt, et eamdem partem"
-  },
-  {
-   "name": "0028_33",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    381,
-    1403,
-    1345,
-    1454
-   ],
-   "text": "simul omnia capiunt? An singulas singula, et maio-"
-  },
-  {
-   "name": "0028_34",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    383,
-    1445,
-    1346,
-    1497
-   ],
-   "text": "res maiora, minores minora capiunt? Ergo est aliqua"
-  },
-  {
-   "name": "0028_35",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    382,
-    1485,
-    1347,
-    1535
-   ],
-   "text": "pars tui maior, aliqua minor? An ubique totus es, et"
-  },
-  {
-   "name": "0028_36",
-   "set": "train",
-   "leaf": 28,
-   "bbox": [
-    381,
-    1524,
-    826,
-    1568
-   ],
-   "text": "res nulla te totum capit?"
-  },
-  {
    "name": "0029_01",
    "set": "train",
    "leaf": 29,
@@ -531,18 +39,6 @@
     170
    ],
    "text": "Dominus Deus? Quis enim Dominus praeter Domi-"
-  },
-  {
-   "name": "0029_02",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    16,
-    161,
-    979,
-    210
-   ],
-   "text": "num? aut quis Deus praeter Deum nostrum? Summe,"
   },
   {
    "name": "0029_03",
@@ -614,7 +110,7 @@
     977,
     451
    ],
-   "text": "perducens superbos, et nesciunt; semper agens, sem-"
+   "text": "perducens superbos, et nesciunt ; semper agens, sem-"
   },
   {
    "name": "0029_09",
@@ -641,30 +137,6 @@
    "text": "plens et protegens, creans et nutriens et perficiens,"
   },
   {
-   "name": "0029_11",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    13,
-    526,
-    975,
-    566
-   ],
-   "text": "quaerens cum nihil desit tibi! Amas, nec aestuas;"
-  },
-  {
-   "name": "0029_12",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    11,
-    561,
-    973,
-    608
-   ],
-   "text": "zelas, et securus es; poenitet te, et non doles; irasce-"
-  },
-  {
    "name": "0029_15",
    "set": "train",
    "leaf": 29,
@@ -675,246 +147,6 @@
     728
    ],
    "text": "numquam inops, et gaudes lucris; numquam avarus,"
-  },
-  {
-   "name": "0029_19",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    10,
-    842,
-    971,
-    883
-   ],
-   "text": "mus, Deus meus, vita mea, dulcedo mea sancta? Aut"
-  },
-  {
-   "name": "0029_20",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    6,
-    881,
-    971,
-    924
-   ],
-   "text": "quid dicit aliquis, cum de te dicit? Et vae tacen-"
-  },
-  {
-   "name": "0029_21",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    11,
-    921,
-    906,
-    966
-   ],
-   "text": "tibus de te, quoniam loquaces muti sunt."
-  },
-  {
-   "name": "0029_23",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    9,
-    1000,
-    970,
-    1044
-   ],
-   "text": "mihi dabit, ut venias in cor meum, et inebries illud,"
-  },
-  {
-   "name": "0029_24",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    8,
-    1042,
-    969,
-    1082
-   ],
-   "text": "ut obliviscar mala mea, et unum bonum meum am-"
-  },
-  {
-   "name": "0029_25",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    8,
-    1081,
-    968,
-    1127
-   ],
-   "text": "plectar te? Quid mihi es? Miserere, ut loquar. Quid"
-  },
-  {
-   "name": "0029_26",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    8,
-    1121,
-    968,
-    1163
-   ],
-   "text": "tibi sum ipse, ut amari te iubeas a me, et nisi faciam,"
-  },
-  {
-   "name": "0029_27",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    0,
-    1161,
-    966,
-    1206
-   ],
-   "text": "irascaris mihi, et mineris ingentes miserias? Parvane"
-  },
-  {
-   "name": "0029_28",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    0,
-    1201,
-    968,
-    1246
-   ],
-   "text": "ipsa est, si non amem te? Hei mihi! Dic mihi per"
-  },
-  {
-   "name": "0029_29",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    0,
-    1241,
-    965,
-    1286
-   ],
-   "text": "miserationes tuas, Domine Deus meus, quid sis mihi."
-  },
-  {
-   "name": "0029_31",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    0,
-    1319,
-    964,
-    1362
-   ],
-   "text": "Sic dic, ut audiam. Ecce aures cordis mei ante te,"
-  },
-  {
-   "name": "0029_32",
-   "set": "train",
-   "leaf": 29,
-   "bbox": [
-    0,
-    1359,
-    964,
-    1404
-   ],
-   "text": "Domine; aperi eas, et dic animae meae: salus tua"
-  },
-  {
-   "name": "0030_02",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    389,
-    174,
-    1354,
-    215
-   ],
-   "text": "Aut cui alteri praeter te clamabo? Ab occultis meis"
-  },
-  {
-   "name": "0030_03",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    390,
-    214,
-    1354,
-    261
-   ],
-   "text": "munda me, Domine, et ab alienis parce servo tuo."
-  },
-  {
-   "name": "0030_05",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    394,
-    293,
-    1354,
-    341
-   ],
-   "text": "13.) Domine, tu scis. Nonne tibi prolocutus sum ad-"
-  },
-  {
-   "name": "0030_06",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    390,
-    336,
-    1354,
-    379
-   ],
-   "text": "versum me delicta mea, Deus meus; et tu dimisisti"
-  },
-  {
-   "name": "0030_07",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    389,
-    373,
-    1353,
-    423
-   ],
-   "text": "impietatem cordis mei? Non iudicio contendo tecum,"
-  },
-  {
-   "name": "0030_08",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    388,
-    414,
-    1354,
-    464
-   ],
-   "text": "qui veritas es; et ego nolo fallere me ipsum, ne"
-  },
-  {
-   "name": "0030_09",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    387,
-    454,
-    1351,
-    502
-   ],
-   "text": "mentiatur iniquitas mea sibi. Non ergo iudicio con-"
-  },
-  {
-   "name": "0030_10",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    388,
-    492,
-    1351,
-    543
-   ],
-   "text": "tendo tecum ; quia si iniquitates observaveris, Domine,"
   },
   {
    "name": "0030_11",
@@ -929,186 +161,6 @@
    "text": "Domine, quis sustinebit? (Ps. 130, 3.)"
   },
   {
-   "name": "0030_13",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    385,
-    611,
-    1349,
-    665
-   ],
-   "text": "diam tuam, me terram et cinerem. Sine tamen loqui;"
-  },
-  {
-   "name": "0030_14",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    386,
-    653,
-    1350,
-    698
-   ],
-   "text": "quoniam ecce misericordia tua est, non homo irrisor"
-  },
-  {
-   "name": "0030_15",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    385,
-    693,
-    1348,
-    743
-   ],
-   "text": "meus, cui loquor. Et tu fortasse irrides me; sed"
-  },
-  {
-   "name": "0030_16",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    384,
-    736,
-    1348,
-    785
-   ],
-   "text": "conversus misereberis mei. Quid enim est, quod"
-  },
-  {
-   "name": "0030_17",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    383,
-    771,
-    1347,
-    823
-   ],
-   "text": "volo dicere, Domine Deus meus, nisi quia nescio,"
-  },
-  {
-   "name": "0030_18",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    383,
-    811,
-    1347,
-    856
-   ],
-   "text": "unde venerim huc, in istam, dico vitam mortalem"
-  },
-  {
-   "name": "0030_19",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    381,
-    855,
-    1347,
-    902
-   ],
-   "text": "an mortem vitalem, nescio? Et susceperunt me"
-  },
-  {
-   "name": "0030_21",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    381,
-    931,
-    1345,
-    981
-   ],
-   "text": "parentibus carnis meae, ex quo et in qua formasti me"
-  },
-  {
-   "name": "0030_22",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    381,
-    970,
-    1345,
-    1025
-   ],
-   "text": "in tempore; non enim ego memini. Exceperunt ergo"
-  },
-  {
-   "name": "0030_23",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    380,
-    1012,
-    1344,
-    1063
-   ],
-   "text": "me consolationes lactis humani. Nec mater mea,"
-  },
-  {
-   "name": "0030_24",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    379,
-    1049,
-    1344,
-    1100
-   ],
-   "text": "vel nutrices meae sibi ubera implebant; sed tu mihi"
-  },
-  {
-   "name": "0030_25",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    380,
-    1092,
-    1343,
-    1138
-   ],
-   "text": "per eas dabas alimentum infantiae, secundum insti-"
-  },
-  {
-   "name": "0030_26",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    379,
-    1129,
-    1343,
-    1179
-   ],
-   "text": "tutionem tuam et divitias usque ad fundum rerum dis-"
-  },
-  {
-   "name": "0030_27",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    379,
-    1170,
-    1342,
-    1224
-   ],
-   "text": "positas. 'Tu etiam mihi dabas nolle amplius, quam"
-  },
-  {
-   "name": "0030_28",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    378,
-    1208,
-    1342,
-    1263
-   ],
-   "text": "dabas; et nutrientibus me dare mihi velle, quod eis"
-  },
-  {
    "name": "0030_29",
    "set": "eval",
    "leaf": 30,
@@ -1119,162 +171,6 @@
     1296
    ],
    "text": "dabas. Dare enim mihi per ordinatum affectum vole-"
-  },
-  {
-   "name": "0030_30",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    377,
-    1287,
-    1342,
-    1337
-   ],
-   "text": "bant, quo ex te abundabant. Nam bonum erat eis"
-  },
-  {
-   "name": "0030_31",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    376,
-    1327,
-    1342,
-    1384
-   ],
-   "text": "bonum meum ex eis, quod ex eis non, sed per eas"
-  },
-  {
-   "name": "0030_32",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    376,
-    1373,
-    1342,
-    1418
-   ],
-   "text": "erat: ex te quippe bona omnia, Deus, et ex Deo meo"
-  },
-  {
-   "name": "0030_33",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    374,
-    1408,
-    1342,
-    1463
-   ],
-   "text": "salus mihi universa. Quod animadverti postmodum."
-  },
-  {
-   "name": "0030_34",
-   "set": "eval",
-   "leaf": 30,
-   "bbox": [
-    373,
-    1448,
-    1344,
-    1501
-   ],
-   "text": "clamante te mihi per haec ipsa, quae tribuis intus et"
-  },
-  {
-   "name": "0031_02",
-   "set": "train",
-   "leaf": 31,
-   "bbox": [
-    0,
-    173,
-    965,
-    221
-   ],
-   "text": "credidi, quoniam sic videmus et alios infantes; nam"
-  },
-  {
-   "name": "0031_03",
-   "set": "train",
-   "leaf": 31,
-   "bbox": [
-    0,
-    213,
-    964,
-    263
-   ],
-   "text": "ista mea non memini. Et ecce paulatim sentiebam,"
-  },
-  {
-   "name": "0031_04",
-   "set": "train",
-   "leaf": 31,
-   "bbox": [
-    0,
-    252,
-    964,
-    302
-   ],
-   "text": "ubi essem, et voluntates meas volebam ostendere eis,"
-  },
-  {
-   "name": "0031_05",
-   "set": "train",
-   "leaf": 31,
-   "bbox": [
-    0,
-    296,
-    964,
-    344
-   ],
-   "text": "per quos implerentur, et non poteram; quia illae"
-  },
-  {
-   "name": "0031_06",
-   "set": "train",
-   "leaf": 31,
-   "bbox": [
-    0,
-    334,
-    964,
-    377
-   ],
-   "text": "intus erant, foris autem illi, nec ullo suo sensu vale-"
-  },
-  {
-   "name": "0031_07",
-   "set": "train",
-   "leaf": 31,
-   "bbox": [
-    0,
-    374,
-    960,
-    423
-   ],
-   "text": "bant introire in animam meam. Itaque iactabam"
-  },
-  {
-   "name": "0031_08",
-   "set": "train",
-   "leaf": 31,
-   "bbox": [
-    0,
-    414,
-    962,
-    462
-   ],
-   "text": "membra et voces, signa similia voluntatibus meis,"
-  },
-  {
-   "name": "0031_09",
-   "set": "train",
-   "leaf": 31,
-   "bbox": [
-    0,
-    461,
-    963,
-    500
-   ],
-   "text": ")pauca quae poteram, qualia poteram ; non enim erant"
   },
   {
    "name": "0032_02",
@@ -1299,18 +195,6 @@
     241
    ],
    "text": "Eram enim, et vivebam etiam tunc, et signa, quibus"
-  },
-  {
-   "name": "0032_04",
-   "set": "train",
-   "leaf": 32,
-   "bbox": [
-    333,
-    240,
-    1301,
-    278
-   ],
-   "text": "sensa mea nota aliis facerem, iam in fine infantiae"
   },
   {
    "name": "0032_05",
@@ -1361,30 +245,6 @@
    "text": "nos, praeterquam quod tu facis nos, Domine, cui esse"
   },
   {
-   "name": "0032_09",
-   "set": "train",
-   "leaf": 32,
-   "bbox": [
-    334,
-    442,
-    1302,
-    482
-   ],
-   "text": "et vivere non aliud atque aliud est; quia summe esse"
-  },
-  {
-   "name": "0032_10",
-   "set": "train",
-   "leaf": 32,
-   "bbox": [
-    333,
-    481,
-    1301,
-    522
-   ],
-   "text": "atque summe vivere id ipsum es? Summus enim es,"
-  },
-  {
    "name": "0032_11",
    "set": "train",
    "leaf": 32,
@@ -1397,6 +257,18 @@
    "text": "et non mutaris; neque peragitur in te hodiernus dies,"
   },
   {
+   "name": "0032_12",
+   "set": "train",
+   "leaf": 32,
+   "bbox": [
+    334,
+    562,
+    1299,
+    603
+   ],
+   "text": "et tamen in te peragitur, quia in te sunt et ista omnia."
+  },
+  {
    "name": "0032_13",
    "set": "train",
    "leaf": 32,
@@ -1407,30 +279,6 @@
     637
    ],
    "text": "Non enim haberent vias transeundi, nisi contineres"
-  },
-  {
-   "name": "0032_14",
-   "set": "train",
-   "leaf": 32,
-   "bbox": [
-    333,
-    640,
-    1300,
-    682
-   ],
-   "text": "ea. Et quoniam anni tui non deficiunt, anni tui ho-"
-  },
-  {
-   "name": "0032_15",
-   "set": "train",
-   "leaf": 32,
-   "bbox": [
-    334,
-    682,
-    1299,
-    722
-   ],
-   "text": "diernus dies. Et quam multi iam dies nostri et pa-"
   },
   {
    "name": "0032_16",
@@ -1455,30 +303,6 @@
     802
    ],
    "text": "ex illo acceperunt modos, et utcumque extiterunt, et"
-  },
-  {
-   "name": "0032_18",
-   "set": "train",
-   "leaf": 32,
-   "bbox": [
-    335,
-    802,
-    1300,
-    839
-   ],
-   "text": "transibunt adhuc alii, et accipient, et utcumque exi-"
-  },
-  {
-   "name": "0032_19",
-   "set": "train",
-   "leaf": 32,
-   "bbox": [
-    333,
-    842,
-    1302,
-    880
-   ],
-   "text": "stent! Tu autem idem ipse es; et omnia crastina at-"
   },
   {
    "name": "0032_20",
@@ -1514,7 +338,7 @@
     1301,
     1000
    ],
-   "text": "Gaudeat et ipse, dicens: quid est hoc* Gaudeat etiam"
+   "text": "Gaudeat et ipse, dicens: quid est hoc? Gaudeat etiam"
   },
   {
    "name": "0032_23",
@@ -1577,16 +401,16 @@
    "text": "unius diei vita super terram. Quis me commemorat?"
   },
   {
-   "name": "0032_32",
+   "name": "0032_31",
    "set": "train",
    "leaf": 32,
    "bbox": [
     335,
-    1361,
-    1302,
-    1401
+    1321,
+    1303,
+    1360
    ],
-   "text": "quod non memini de me? Quid ergo tunc peccabam?"
+   "text": "An quilibet tantillus nunc parvulus, in quo video,"
   },
   {
    "name": "0032_33",
@@ -1618,9 +442,9 @@
    "leaf": 32,
    "bbox": [
     334,
-    1452,
+    1450,
     1301,
-    1522
+    1524
    ],
    "text": "annis meis ita inhians, deridebor atque reprehendar"
   },
@@ -1649,16 +473,28 @@
    "text": "quia reprehendentem intelligere non poteram, nec"
   },
   {
-   "name": "0033_01",
+   "name": "0033_02",
    "set": "train",
    "leaf": 33,
    "bbox": [
-    23,
-    124,
-    991,
-    163
+    21,
+    165,
+    990,
+    205
    ],
-   "text": "mos reprehendi me, nec ratio sinebat, Nam exstir-"
+   "text": "pamus et eiicimus ista crescentes. Nec vidi quem-"
+  },
+  {
+   "name": "0033_03",
+   "set": "train",
+   "leaf": 33,
+   "bbox": [
+    21,
+    206,
+    990,
+    245
+   ],
+   "text": "quam scientem, cum aliquid purgat, bona proiicere."
   },
   {
    "name": "0033_04",
@@ -1707,18 +543,6 @@
     405
    ],
    "text": "bus genitus est; multisque praeterea prudentioribus,"
-  },
-  {
-   "name": "0033_08",
-   "set": "train",
-   "leaf": 33,
-   "bbox": [
-    21,
-    406,
-    986,
-    446
-   ],
-   "text": "non ad nutum voluntatis obtemperantibus, feriendo"
   },
   {
    "name": "0033_09",
@@ -1853,40 +677,28 @@
    "text": "ducentem consortem non pati. Sed blande tolerantur"
   },
   {
-   "name": "0033_22",
+   "name": "0033_20",
    "set": "train",
    "leaf": 33,
    "bbox": [
-    17,
-    965,
+    18,
+    883,
     986,
-    1004
+    924
    ],
-   "text": "aequo animo eadem ipsà non possunt, quando in ali-"
+   "text": "haec, non quia nulla vel parva, sed quia aetatis acces-"
   },
   {
-   "name": "0033_23",
+   "name": "0033_21",
    "set": "train",
    "leaf": 33,
    "bbox": [
-    17,
-    1004,
-    986,
-    1044
+    18,
+    924,
+    984,
+    964
    ],
-   "text": "quo annosiore deprehenduntur. Tu itaque, Domine"
-  },
-  {
-   "name": "0033_24",
-   "set": "train",
-   "leaf": 33,
-   "bbox": [
-    17,
-    1044,
-    983,
-    1084
-   ],
-   "text": "Deus meus, qui dedisti vitam infanti, et corpus, quod"
+   "text": "su peritura sunt. Quod licet probes, cum [tamen]"
   },
   {
    "name": "0033_25",
@@ -1899,18 +711,6 @@
     1123
    ],
    "text": "ita, ut videmus, instruxisti sensibus, compegisti mem-"
-  },
-  {
-   "name": "0033_28",
-   "set": "train",
-   "leaf": 33,
-   "bbox": [
-    15,
-    1204,
-    981,
-    1242
-   ],
-   "text": "bes me laudare te in istis, et confiteri tibi, et psallere"
   },
   {
    "name": "0033_29",
@@ -1937,90 +737,6 @@
    "text": "bonus, etiamsi sola ista fecisses, quae nemo alius"
   },
   {
-   "name": "0033_31",
-   "set": "train",
-   "leaf": 33,
-   "bbox": [
-    0,
-    1323,
-    979,
-    1363
-   ],
-   "text": "potest facere, nisi tu une, a quo est omnis modus,"
-  },
-  {
-   "name": "0033_32",
-   "set": "train",
-   "leaf": 33,
-   "bbox": [
-    0,
-    1363,
-    978,
-    1404
-   ],
-   "text": "formosissime, qui formas omnia, et lege tua ordinas"
-  },
-  {
-   "name": "0033_33",
-   "set": "train",
-   "leaf": 33,
-   "bbox": [
-    0,
-    1403,
-    978,
-    1443
-   ],
-   "text": "omnia. Hanc ergo aetatem, Domine, quam me vixis-"
-  },
-  {
-   "name": "0033_34",
-   "set": "train",
-   "leaf": 33,
-   "bbox": [
-    0,
-    1443,
-    977,
-    1482
-   ],
-   "text": "se nón memini, de qua aliis credidi, et quam me"
-  },
-  {
-   "name": "0033_35",
-   "set": "train",
-   "leaf": 33,
-   "bbox": [
-    0,
-    1482,
-    977,
-    1526
-   ],
-   "text": "egisse ex aliis infantibus conieci, quamquam ista"
-  },
-  {
-   "name": "0033_36",
-   "set": "train",
-   "leaf": 33,
-   "bbox": [
-    0,
-    1521,
-    975,
-    1562
-   ],
-   "text": "multum fida coniectura sit, piget me annumerare huic"
-  },
-  {
-   "name": "0033_37",
-   "set": "train",
-   "leaf": 33,
-   "bbox": [
-    0,
-    1562,
-    973,
-    1603
-   ],
-   "text": "vitae meae, quam vivo in hoc saeculo. Quantum"
-  },
-  {
    "name": "0034_01",
    "set": "train",
    "leaf": 34,
@@ -2045,30 +761,6 @@
    "text": "conceptus sum (Ps. 51, 7.), et in peccatis me mater"
   },
   {
-   "name": "0034_04",
-   "set": "train",
-   "leaf": 34,
-   "bbox": [
-    323,
-    238,
-    1294,
-    275
-   ],
-   "text": "mea in utero aluit; ubi, oro te, Deus meus, ubi, Do-"
-  },
-  {
-   "name": "0034_05",
-   "set": "train",
-   "leaf": 34,
-   "bbox": [
-    323,
-    278,
-    1293,
-    318
-   ],
-   "text": "mine, ego servus tuus, ubi aut quando innocens fui?"
-  },
-  {
    "name": "0034_06",
    "set": "train",
    "leaf": 34,
@@ -2078,19 +770,7 @@
     1294,
     358
    ],
-   "text": "Sed ecce omitto illud tempus. Et quid mihi iam cum"
-  },
-  {
-   "name": "0034_07",
-   "set": "train",
-   "leaf": 34,
-   "bbox": [
-    324,
-    359,
-    955,
-    398
-   ],
-   "text": "eo est, cuius nulla vestigia recolo?"
+   "text": "sed ecce omitto illud tempus. Et quid mihi iam cum"
   },
   {
    "name": "0034_09",
@@ -2103,18 +783,6 @@
     477
    ],
    "text": "ritiam; vel potius ipsa in me venit, et successit in-"
-  },
-  {
-   "name": "0034_10",
-   "set": "train",
-   "leaf": 34,
-   "bbox": [
-    324,
-    477,
-    1292,
-    518
-   ],
-   "text": "fantiae? Nec discessit illa; quo enim abiit? et tamen"
   },
   {
    "name": "0034_11",
@@ -2153,18 +821,6 @@
    "text": "loqui didicerim post adverti. Non enim docebant"
   },
   {
-   "name": "0034_14",
-   "set": "train",
-   "leaf": 34,
-   "bbox": [
-    323,
-    637,
-    1291,
-    677
-   ],
-   "text": "me maiores homines praebentes mihi verba certo"
-  },
-  {
    "name": "0034_15",
    "set": "train",
    "leaf": 34,
@@ -2187,18 +843,6 @@
     757
    ],
    "text": "ego ipse mente, quam dedisti mihi, Deus meus, cum"
-  },
-  {
-   "name": "0034_17",
-   "set": "train",
-   "leaf": 34,
-   "bbox": [
-    322,
-    757,
-    1291,
-    795
-   ],
-   "text": "gemitibus et vocibus variis, et variis membrorum"
   },
   {
    "name": "0034_18",
@@ -2309,18 +953,6 @@
    "text": "tu vocis indicante affectionem animi in petendis,"
   },
   {
-   "name": "0034_29",
-   "set": "train",
-   "leaf": 34,
-   "bbox": [
-    320,
-    1234,
-    1288,
-    1278
-   ],
-   "text": "habendis, reiiciendis, fugiendisve rebus. [Ita verba"
-  },
-  {
    "name": "0034_30",
    "set": "train",
    "leaf": 34,
@@ -2403,18 +1035,6 @@
     1562
    ],
    "text": "sus sum, pendens ex parentum auctoritate, nutuque"
-  },
-  {
-   "name": "0034_37",
-   "set": "train",
-   "leaf": 34,
-   "bbox": [
-    318,
-    1557,
-    670,
-    1589
-   ],
-   "text": "maiorum hominum."
   },
   {
    "name": "0035_02",
@@ -2513,16 +1133,16 @@
    "text": "bam. Laudabatur enim hoc a maioribus, et multi"
   },
   {
-   "name": "0035_11",
+   "name": "0035_10",
    "set": "train",
    "leaf": 35,
    "bbox": [
     29,
-    522,
-    995,
-    563
+    482,
+    993,
+    522
    ],
-   "text": "mnosas vias, per quas transire cogebamur multiplicato"
+   "text": "ante nos vitam istam agentes, praestruxerant aeru-"
   },
   {
    "name": "0035_13",
@@ -2573,18 +1193,6 @@
    "text": "dire nos et subvenire nobis. Nam puer coepi rogare"
   },
   {
-   "name": "0035_19",
-   "set": "train",
-   "leaf": 35,
-   "bbox": [
-    28,
-    842,
-    992,
-    881
-   ],
-   "text": "parvus non parvo affectu, ne in schola vapularem."
-  },
-  {
    "name": "0035_20",
    "set": "train",
    "leaf": 35,
@@ -2619,18 +1227,6 @@
     1003
    ],
    "text": "usque ab ipsis parentibus, qui mihi accidere mali"
-  },
-  {
-   "name": "0035_23",
-   "set": "train",
-   "leaf": 35,
-   "bbox": [
-    26,
-    1000,
-    993,
-    1045
-   ],
-   "text": "nihil volebant, plagae meae, magnum tunc et grave"
   },
   {
    "name": "0035_24",
@@ -2705,42 +1301,6 @@
    "text": "| per universas terras cum timore magno supplicatur,"
   },
   {
-   "name": "0035_32",
-   "set": "train",
-   "leaf": 35,
-   "bbox": [
-    0,
-    1361,
-    991,
-    1403
-   ],
-   "text": "formidant, quemadmodum parentes nostri ridebant"
-  },
-  {
-   "name": "0035_33",
-   "set": "train",
-   "leaf": 35,
-   "bbox": [
-    0,
-    1404,
-    990,
-    1444
-   ],
-   "text": "tormenta, quibus pueri a magistris affligebamur?"
-  },
-  {
-   "name": "0035_34",
-   "set": "train",
-   "leaf": 35,
-   "bbox": [
-    0,
-    1441,
-    988,
-    1485
-   ],
-   "text": ". Non enim aut minus ea metuebamus, aut minus te de"
-  },
-  {
    "name": "0035_35",
    "set": "train",
    "leaf": 35,
@@ -2750,31 +1310,19 @@
     988,
     1524
    ],
-   "text": "his evadendis deprecabamur: et peccabamus tamen"
+   "text": ". his evadendis deprecabamur: et peccabamus tamen"
   },
   {
-   "name": "0035_37",
+   "name": "0035_36",
    "set": "train",
    "leaf": 35,
    "bbox": [
-    22,
-    1565,
-    987,
-    1605
+    23,
+    1524,
+    988,
+    1564
    ],
-   "text": "ris, quam exigebatur a nobis. Non enim deerat, Do-"
-  },
-  {
-   "name": "0036_01",
-   "set": "train",
-   "leaf": 36,
-   "bbox": [
-    313,
-    123,
-    1282,
-    165
-   ],
-   "text": "mine, memoria vel ingenium, quae nos habere volui-"
+   "text": "minus scribendo, aut legendo, aut cogitando de lite-"
   },
   {
    "name": "0036_02",
@@ -2801,16 +1349,16 @@
    "text": "vindicabatur in nos ab eis, qui talia utique agebant."
   },
   {
-   "name": "0036_04",
+   "name": "0036_05",
    "set": "train",
    "leaf": 36,
    "bbox": [
-    312,
-    248,
-    1285,
-    285
+    311,
+    287,
+    1284,
+    325
    ],
-   "text": "Sed maiorum nugae negotia vocantur: puerorum"
+   "text": "autem talia cum sint, puniuntur a maioribus ; et nemo"
   },
   {
    "name": "0036_06",
@@ -2861,18 +1409,6 @@
    "text": "quo minus celeriter discerem literas, quibus maior"
   },
   {
-   "name": "0036_10",
-   "set": "train",
-   "leaf": 36,
-   "bbox": [
-    314,
-    486,
-    1287,
-    526
-   ],
-   "text": "deformius luderem: aut aliud faciebat idem ipse, a"
-  },
-  {
    "name": "0036_11",
    "set": "train",
    "leaf": 36,
@@ -2921,30 +1457,6 @@
    "text": "lusore meo superabar."
   },
   {
-   "name": "0036_16",
-   "set": "train",
-   "leaf": 36,
-   "bbox": [
-    315,
-    727,
-    1286,
-    766
-   ],
-   "text": "nator et creator omnium rerum naturalium, peccato-"
-  },
-  {
-   "name": "0036_17",
-   "set": "train",
-   "leaf": 36,
-   "bbox": [
-    315,
-    766,
-    1287,
-    803
-   ],
-   "text": "rum autem tantum ordinator. Domine Deus meus,"
-  },
-  {
    "name": "0036_18",
    "set": "train",
    "leaf": 36,
@@ -2981,18 +1493,6 @@
    "text": "uti literis, quas volebant ut discerem quocumque"
   },
   {
-   "name": "0036_21",
-   "set": "train",
-   "leaf": 36,
-   "bbox": [
-    316,
-    924,
-    1289,
-    965
-   ],
-   "text": "animo illi mei. Non enim meliora eligens inobediens"
-  },
-  {
    "name": "0036_22",
    "set": "train",
    "leaf": 36,
@@ -3003,42 +1503,6 @@
     1001
    ],
    "text": "eram, sed amore ludendi, amans in certaminibus"
-  },
-  {
-   "name": "0036_25",
-   "set": "train",
-   "leaf": 36,
-   "bbox": [
-    315,
-    1085,
-    1286,
-    1126
-   ],
-   "text": "magisque per oculos emicante in spectacula lu-"
-  },
-  {
-   "name": "0036_26",
-   "set": "train",
-   "leaf": 36,
-   "bbox": [
-    317,
-    1125,
-    1289,
-    1167
-   ],
-   "text": "dosque maiorum, quos tamen qui edunt, ea dignitate"
-  },
-  {
-   "name": "0036_27",
-   "set": "train",
-   "leaf": 36,
-   "bbox": [
-    316,
-    1164,
-    1289,
-    1207
-   ],
-   "text": "praediti excellunt, ut hoc paene omnes optent parvulis"
   },
   {
    "name": "0036_28",
@@ -3062,7 +1526,7 @@
     1288,
     1285
    ],
-   "text": "lis talibus impediantur a studio, quo eos ad talia eden-"
+   "text": "lis talibus impediantur a studio, a studio, quo eos ad talia eden-"
   },
   {
    "name": "0036_34",
@@ -3087,6 +1551,18 @@
     1528
    ],
    "text": "Dei nostri, descendentis ad superbiam nostram, et"
+  },
+  {
+   "name": "0036_36",
+   "set": "train",
+   "leaf": 36,
+   "bbox": [
+    319,
+    1524,
+    1291,
+    1570
+   ],
+   "text": "signabar iam signo crucis eius, et condiebar eius sale,"
   },
   {
    "name": "0037_01",
@@ -3147,18 +1623,6 @@
     332
    ],
    "text": "ptismum Christi tui, Dei et Domini mei, flagitavi a"
-  },
-  {
-   "name": "0037_06",
-   "set": "eval",
-   "leaf": 37,
-   "bbox": [
-    48,
-    328,
-    1017,
-    367
-   ],
-   "text": "pietate matris meae, et matris omnium nostrum Ec-"
   },
   {
    "name": "0037_07",
@@ -3233,18 +1697,6 @@
    "text": "foret. Ita iam credebam, et illa et omnis domus, nisi"
   },
   {
-   "name": "0037_17",
-   "set": "eval",
-   "leaf": 37,
-   "bbox": [
-    47,
-    771,
-    1016,
-    810
-   ],
-   "text": "pater solus, qui tamen non evicit in me ius maternae"
-  },
-  {
    "name": "0037_18",
    "set": "eval",
    "leaf": 37,
@@ -3255,30 +1707,6 @@
     850
    ],
    "text": "pietatis, quo minus in Christum crederem, sicut ille"
-  },
-  {
-   "name": "0037_19",
-   "set": "eval",
-   "leaf": 37,
-   "bbox": [
-    47,
-    850,
-    1014,
-    890
-   ],
-   "text": "nondum crediderat. Nam illa satagebat, ut tu mihi"
-  },
-  {
-   "name": "0037_20",
-   "set": "eval",
-   "leaf": 37,
-   "bbox": [
-    47,
-    890,
-    1016,
-    930
-   ],
-   "text": "pater esses, Deus meus, potius quam ille: et in hoc"
   },
   {
    "name": "0037_21",
@@ -3327,18 +1755,6 @@
     1090
    ],
    "text": "quo consilio dilatus sum, ne tunc baptizarer? utrum"
-  },
-  {
-   "name": "0037_25",
-   "set": "eval",
-   "leaf": 37,
-   "bbox": [
-    42,
-    1091,
-    1010,
-    1131
-   ],
-   "text": "bono meo mihi quasi laxata sunt lora peccandi, an"
   },
   {
    "name": "0037_26",
@@ -3437,30 +1853,6 @@
    "text": "esset tutela tua, qui dedisses eam! Melius vero. Sed"
   },
   {
-   "name": "0037_34",
-   "set": "eval",
-   "leaf": 37,
-   "bbox": [
-    39,
-    1451,
-    1009,
-    1493
-   ],
-   "text": "quot et quanti fluctus impendere tentationum post"
-  },
-  {
-   "name": "0037_35",
-   "set": "eval",
-   "leaf": 37,
-   "bbox": [
-    38,
-    1490,
-    1007,
-    1533
-   ],
-   "text": "pueritiam videbantur! Noverat eos iam illa mater, et"
-  },
-  {
    "name": "0037_36",
    "set": "eval",
    "leaf": 37,
@@ -3509,6 +1901,18 @@
    "text": "literas, et me in eas urgeri oderam; et urgebar ta-"
   },
   {
+   "name": "0038_04",
+   "set": "train",
+   "leaf": 38,
+   "bbox": [
+    294,
+    250,
+    1255,
+    291
+   ],
+   "text": "men, et bene mihi fiebat, nec faciebam ego bene: non"
+  },
+  {
    "name": "0038_06",
    "set": "train",
    "leaf": 38,
@@ -3518,7 +1922,7 @@
     1256,
     371
    ],
-   "text": "bene facit, etiam si bonum est, quod facit. Nec"
+   "text": "bene facit, etiam si bonum est quod facit. Nec"
   },
   {
    "name": "0038_07",
@@ -3566,7 +1970,19 @@
     1256,
     531
    ],
-   "text": "ad satiandas insatiabiles cupiditates copiosae inopiae"
+   "text": "ad ad satiandas insatiabiles cupiditates copiosae inopiae"
+  },
+  {
+   "name": "0038_11",
+   "set": "train",
+   "leaf": 38,
+   "bbox": [
+    295,
+    529,
+    1257,
+    568
+   ],
+   "text": "et ignominiosae gloriae. Tu vero, cui numerati sunt"
   },
   {
    "name": "0038_12",
@@ -3615,30 +2031,6 @@
     731
    ],
    "text": "meam, qua plecti non eram indignus tantillus puer et"
-  },
-  {
-   "name": "0038_16",
-   "set": "train",
-   "leaf": 38,
-   "bbox": [
-    293,
-    728,
-    1255,
-    764
-   ],
-   "text": "tantus peccator. Ita de non bene facientibus tu bene"
-  },
-  {
-   "name": "0038_18",
-   "set": "train",
-   "leaf": 38,
-   "bbox": [
-    296,
-    805,
-    1256,
-    850
-   ],
-   "text": "bas mihi, Iussisti enim, et sic est, ut poena"
   },
   {
    "name": "0038_19",
@@ -3761,6 +2153,18 @@
    "text": "erant primae illae literae (quibus fiebat in me, et"
   },
   {
+   "name": "0038_31",
+   "set": "train",
+   "leaf": 38,
+   "bbox": [
+    291,
+    1322,
+    1255,
+    1370
+   ],
+   "text": "factum est, et habeo illud, ut et legam, si quid scri-"
+  },
+  {
    "name": "0038_32",
    "set": "train",
    "leaf": 38,
@@ -3795,18 +2199,6 @@
     1528
    ],
    "text": "nem mortuam, quia se occidit ob amorem, cum inter-"
-  },
-  {
-   "name": "0038_36",
-   "set": "train",
-   "leaf": 38,
-   "bbox": [
-    293,
-    1523,
-    1253,
-    1571
-   ],
-   "text": "ea me ipsum in his a te morientem, Deus vita mea,"
   },
   {
    "name": "0038_37",
@@ -3869,30 +2261,6 @@
    "text": "lumen cordis mei, et panis oris intus animae meae,"
   },
   {
-   "name": "0039_05",
-   "set": "train",
-   "leaf": 39,
-   "bbox": [
-    51,
-    288,
-    1012,
-    330
-   ],
-   "text": "et virtus maritans mentem meam et sinum cogitatio-"
-  },
-  {
-   "name": "0039_06",
-   "set": "train",
-   "leaf": 39,
-   "bbox": [
-    52,
-    327,
-    1012,
-    367
-   ],
-   "text": "nis meae? Non te amabam, et fornicabar abs te, et"
-  },
-  {
    "name": "0039_07",
    "set": "train",
    "leaf": 39,
@@ -3902,7 +2270,7 @@
     1012,
     410
    ],
-   "text": "fornicanti sonabat undique: euge, euge.  4Amicitia"
+   "text": "fornicanti sonabat undique: euge, euge. 4Amicitia"
   },
   {
    "name": "0039_08",
@@ -3953,28 +2321,16 @@
    "text": "ferroque extrema secutam, sequens ipse extrema"
   },
   {
-   "name": "0039_13",
+   "name": "0039_12",
    "set": "train",
    "leaf": 39,
    "bbox": [
     54,
-    606,
-    1012,
-    648
+    568,
+    1011,
+    606
    ],
-   "text": "prohiberer ea legere, dolerem, quia non legerem"
-  },
-  {
-   "name": "0039_14",
-   "set": "train",
-   "leaf": 39,
-   "bbox": [
-    54,
-    647,
-    1012,
-    685
-   ],
-   "text": "quod dolerem. \"Talis dementia honestiores et ube-"
+   "text": "condita tua, relicto te, et terra iens in terram; et si"
   },
   {
    "name": "0039_15",
@@ -4035,18 +2391,6 @@
     885
    ],
    "text": "paratior sum oblivisci errores Aeneae, atque omnia"
-  },
-  {
-   "name": "0039_20",
-   "set": "train",
-   "leaf": 39,
-   "bbox": [
-    54,
-    886,
-    1013,
-    925
-   ],
-   "text": "eiusmodi, quam scribere et legere. At enim vela"
   },
   {
    "name": "0039_21",
@@ -4217,30 +2561,6 @@
    "text": "homines ista signa firmarunt. Item si quaeram, quid"
   },
   {
-   "name": "0039_36",
-   "set": "train",
-   "leaf": 39,
-   "bbox": [
-    51,
-    1522,
-    1014,
-    1562
-   ],
-   "text": "horum maiore vitae huius incommodo quisque oblivi-"
-  },
-  {
-   "name": "0039_37",
-   "set": "train",
-   "leaf": 39,
-   "bbox": [
-    51,
-    1563,
-    1010,
-    1603
-   ],
-   "text": "scatur, legere et scribere, an poética illa figmenta:"
-  },
-  {
    "name": "0040_01",
    "set": "train",
    "leaf": 40,
@@ -4263,18 +2583,6 @@
     175
    ],
    "text": "penitus oblitus sui? Peccabam ergo puer, cum illa"
-  },
-  {
-   "name": "0040_03",
-   "set": "train",
-   "leaf": 40,
-   "bbox": [
-    312,
-    171,
-    1282,
-    212
-   ],
-   "text": "inania istis utilioribus amore praeponebam; vel po-"
   },
   {
    "name": "0040_04",
@@ -4349,18 +2657,6 @@
    "text": "tamen amarus erat puero. Credo etiam Graecis"
   },
   {
-   "name": "0040_14",
-   "set": "train",
-   "leaf": 40,
-   "bbox": [
-    319,
-    614,
-    1291,
-    655
-   ],
-   "text": "ut ego illum. Videlicet difficultas, difficultas omnino"
-  },
-  {
    "name": "0040_15",
    "set": "train",
    "leaf": 40,
@@ -4385,18 +2681,6 @@
    "text": "gebat omnes suavitates Graecas fabulosarum narra-"
   },
   {
-   "name": "0040_17",
-   "set": "train",
-   "leaf": 40,
-   "bbox": [
-    320,
-    735,
-    1293,
-    771
-   ],
-   "text": "tionum. Nulla enim verba illa noveram, et saevis"
-  },
-  {
    "name": "0040_18",
    "set": "train",
    "leaf": 40,
@@ -4407,18 +2691,6 @@
     814
    ],
    "text": "terroribus ac poenis, ut nossem, instabatur mihi ve-"
-  },
-  {
-   "name": "0040_19",
-   "set": "train",
-   "leaf": 40,
-   "bbox": [
-    323,
-    815,
-    1293,
-    854
-   ],
-   "text": "hementer. Nam et Latina aliquando (infans utique)"
   },
   {
    "name": "0040_20",
@@ -4443,18 +2715,6 @@
     933
    ],
    "text": "metu atque cruciatu, inter etiam blandimenta nutri-"
-  },
-  {
-   "name": "0040_22",
-   "set": "train",
-   "leaf": 40,
-   "bbox": [
-    324,
-    935,
-    1293,
-    970
-   ],
-   "text": "cum, et ioca arridentium, et laetitias alludentium."
   },
   {
    "name": "0040_24",
@@ -4503,30 +2763,6 @@
     1174
    ],
    "text": "bus parturiebam quidquid sentiebam. Hinc satis"
-  },
-  {
-   "name": "0040_28",
-   "set": "train",
-   "leaf": 40,
-   "bbox": [
-    326,
-    1175,
-    1296,
-    1211
-   ],
-   "text": "elucet, maiorem habere vim ad discenda ista liberam"
-  },
-  {
-   "name": "0040_30",
-   "set": "train",
-   "leaf": 40,
-   "bbox": [
-    327,
-    1254,
-    1298,
-    1297
-   ],
-   "text": "illius fluxum haec restringit legibus tuis, Deus, legi-"
   },
   {
    "name": "0040_31",
@@ -4625,30 +2861,6 @@
    "text": "scas mihi super omnes seductiones, quas sequebar;"
   },
   {
-   "name": "0041_03",
-   "set": "train",
-   "leaf": 41,
-   "bbox": [
-    28,
-    189,
-    992,
-    229
-   ],
-   "text": "et amem te validissime et amplexer manum tuam"
-  },
-  {
-   "name": "0041_04",
-   "set": "train",
-   "leaf": 41,
-   "bbox": [
-    29,
-    227,
-    993,
-    266
-   ],
-   "text": "totis praecordiis meis, et eruas me ab omni tentatio-"
-  },
-  {
    "name": "0041_05",
    "set": "train",
    "leaf": 41,
@@ -4659,18 +2871,6 @@
     307
    ],
    "text": "ne usque in finem. Ecce enim tu, Domine, rex meus"
-  },
-  {
-   "name": "0041_06",
-   "set": "train",
-   "leaf": 41,
-   "bbox": [
-    29,
-    307,
-    992,
-    349
-   ],
-   "text": "et Deus meus, tibi serviat quidquid utile puer didici ;"
   },
   {
    "name": "0041_08",
@@ -4721,18 +2921,6 @@
    "text": "sed et quae in rebus non vanis disci possunt; et ea"
   },
   {
-   "name": "0041_12",
-   "set": "train",
-   "leaf": 41,
-   "bbox": [
-    26,
-    547,
-    731,
-    587
-   ],
-   "text": "via tuta est, in qua pueri ambularent."
-  },
-  {
    "name": "0041_14",
    "set": "train",
    "leaf": 41,
@@ -4743,18 +2931,6 @@
     663
    ],
    "text": "Quis resistet tibi? Quamdiu non siccaberis? Quous-"
-  },
-  {
-   "name": "0041_15",
-   "set": "train",
-   "leaf": 41,
-   "bbox": [
-    28,
-    666,
-    991,
-    706
-   ],
-   "text": "que volves Evae filios in mare magnum et formido-"
   },
   {
    "name": "0041_16",
@@ -4781,18 +2957,6 @@
    "text": "Nonne ego in te legi et tonantem Iovem et adulteran-"
   },
   {
-   "name": "0041_18",
-   "set": "train",
-   "leaf": 41,
-   "bbox": [
-    27,
-    785,
-    992,
-    825
-   ],
-   "text": "tem? Et utique non posset haec duo; sed actum est,"
-  },
-  {
    "name": "0041_19",
    "set": "train",
    "leaf": 41,
@@ -4815,18 +2979,6 @@
     905
    ],
    "text": "rium, lenocinante falso tonitruo. Quis autem paenu-"
-  },
-  {
-   "name": "0041_21",
-   "set": "train",
-   "leaf": 41,
-   "bbox": [
-    27,
-    905,
-    990,
-    944
-   ],
-   "text": "latorum magistrorum audit aure sobria, ex eodem"
   },
   {
    "name": "0041_24",
@@ -4877,28 +3029,16 @@
    "text": "putarentur, et ut quisquis ea fecisset, non homines"
   },
   {
-   "name": "0041_29",
-   "set": "train",
-   "leaf": 41,
-   "bbox": [
-    24,
-    1223,
-    988,
-    1261
-   ],
-   "text": "tamen, o flumen tartareum, iactantur in te filii homi-"
-  },
-  {
-   "name": "0041_30",
+   "name": "0041_28",
    "set": "train",
    "leaf": 41,
    "bbox": [
     25,
-    1264,
-    987,
-    1302
+    1183,
+    990,
+    1223
    ],
-   "text": "num cum mercedibus, ut haec discant; et magna res"
+   "text": "perditos, sed coelestes deos videretur imitatus. Et"
   },
   {
    "name": "0041_31",
@@ -4923,30 +3063,6 @@
     1382
    ],
    "text": "legum supra mercedem salaria decernentium; et"
-  },
-  {
-   "name": "0041_33",
-   "set": "train",
-   "leaf": 41,
-   "bbox": [
-    24,
-    1382,
-    984,
-    1422
-   ],
-   "text": "saxa tua percutis et sonas dicens: hinc verba discun-"
-  },
-  {
-   "name": "0041_34",
-   "set": "train",
-   "leaf": 41,
-   "bbox": [
-    23,
-    1421,
-    986,
-    1461
-   ],
-   "text": "tur, hinc adquiritur eloquentia, rebus persuadendis"
   },
   {
    "name": "0041_35",
@@ -5021,18 +3137,6 @@
    "text": "quamdam pictam in pariete, ubi inerat pictura haec."
   },
   {
-   "name": "0042_06",
-   "set": "train",
-   "leaf": 42,
-   "bbox": [
-    357,
-    318,
-    1325,
-    360
-   ],
-   "text": "quondam imbrem aureum, fucum factum mulieri.“"
-  },
-  {
    "name": "0042_07",
    "set": "train",
    "leaf": 42,
@@ -5043,6 +3147,18 @@
     399
    ],
    "text": "Et vide, quemadmodum se concitat ad libidinem,"
+  },
+  {
+   "name": "0042_08",
+   "set": "train",
+   "leaf": 42,
+   "bbox": [
+    357,
+    398,
+    1325,
+    439
+   ],
+   "text": "quasi coelesti magisterio. ,,4At quem Deum? inquit."
   },
   {
    "name": "0042_11",
@@ -5079,6 +3195,18 @@
     639
    ],
    "text": "per haec verba turpitudo ista confidentius perpetra-"
+  },
+  {
+   "name": "0042_14",
+   "set": "train",
+   "leaf": 42,
+   "bbox": [
+    358,
+    639,
+    1325,
+    679
+   ],
+   "text": "tur. Non accuso verba quasi vasa electa atque pre-"
   },
   {
    "name": "0042_15",
@@ -5139,18 +3267,6 @@
     874
    ],
    "text": "iam secura est recordatio mea, libenter haec didici"
-  },
-  {
-   "name": "0042_20",
-   "set": "train",
-   "leaf": 42,
-   "bbox": [
-    358,
-    878,
-    1326,
-    917
-   ],
-   "text": "et eis delectabar miser, et ob hoc bonae spei puer"
   },
   {
    "name": "0042_21",
@@ -5297,18 +3413,6 @@
    "text": "verbis sententias congruenter vestientibus. Ut quid"
   },
   {
-   "name": "0042_35",
-   "set": "train",
-   "leaf": 42,
-   "bbox": [
-    360,
-    1475,
-    1324,
-    1517
-   ],
-   "text": "mihi illud, o vera vita mea, Deus meus, quod mihi"
-  },
-  {
    "name": "0042_36",
    "set": "train",
    "leaf": 42,
@@ -5319,126 +3423,6 @@
     1557
    ],
    "text": "recitanti acclamabatur prae multis coaetaneis et"
-  },
-  {
-   "name": "0042_37",
-   "set": "train",
-   "leaf": 42,
-   "bbox": [
-    359,
-    1556,
-    1326,
-    1589
-   ],
-   "text": "conlectoribus meis? Nonne ecce illa omnia fumus et"
-  },
-  {
-   "name": "0043_01",
-   "set": "eval",
-   "leaf": 43,
-   "bbox": [
-    0,
-    135,
-    983,
-    186
-   ],
-   "text": "ventus? Itane aliud non erat, ubi exerceretur ingeni-"
-  },
-  {
-   "name": "0043_02",
-   "set": "eval",
-   "leaf": 43,
-   "bbox": [
-    0,
-    174,
-    983,
-    223
-   ],
-   "text": "um et lingua mea? Laudes tuae, Domine, laudes tuae"
-  },
-  {
-   "name": "0043_05",
-   "set": "eval",
-   "leaf": 43,
-   "bbox": [
-    0,
-    296,
-    979,
-    338
-   ],
-   "text": "praeda volatilibus. Non enim uno modo sacrificatur"
-  },
-  {
-   "name": "0043_08",
-   "set": "eval",
-   "leaf": 43,
-   "bbox": [
-    0,
-    415,
-    974,
-    465
-   ],
-   "text": "nitates ita ferebar, et a te, Deus meus, ibam"
-  },
-  {
-   "name": "0043_10",
-   "set": "eval",
-   "leaf": 43,
-   "bbox": [
-    0,
-    495,
-    971,
-    542
-   ],
-   "text": "homines, qui aliqua facta sua non mala si"
-  },
-  {
-   "name": "0043_11",
-   "set": "eval",
-   "leaf": 43,
-   "bbox": [
-    0,
-    538,
-    973,
-    579
-   ],
-   "text": "cum barbarismo aut soloecismo enuntia-"
-  },
-  {
-   "name": "0043_12",
-   "set": "eval",
-   "leaf": 43,
-   "bbox": [
-    0,
-    579,
-    971,
-    626
-   ],
-   "text": "rent, reprehensi confundebantur; si autem"
-  },
-  {
-   "name": "0043_17",
-   "set": "eval",
-   "leaf": 43,
-   "bbox": [
-    0,
-    777,
-    970,
-    820
-   ],
-   "text": "Numquid semper tacebis? Et nunc eruis de hoc"
-  },
-  {
-   "name": "0044_01",
-   "set": "train",
-   "leaf": 44,
-   "bbox": [
-    345,
-    125,
-    1320,
-    164
-   ],
-   "text": "hominem oderit, cum sit homo. Quasi vero quem-"
   },
   {
    "name": "0044_02",
@@ -5525,18 +3509,6 @@
    "text": "tans in excelsis in silentio, Deus solus magnus, lege"
   },
   {
-   "name": "0044_10",
-   "set": "train",
-   "leaf": 44,
-   "bbox": [
-    346,
-    457,
-    1317,
-    526
-   ],
-   "text": "tas cupiditates! Cum homo eloquentiae famam quae-"
-  },
-  {
    "name": "0044_11",
    "set": "train",
    "leaf": 44,
@@ -5561,6 +3533,18 @@
    "text": "hominum multitudine , inimicum suum odio immanis-"
   },
   {
+   "name": "0044_15",
+   "set": "train",
+   "leaf": 44,
+   "bbox": [
+    344,
+    657,
+    1318,
+    724
+   ],
+   "text": "furorem hominem auferat ex hominibus, non cavet."
+  },
+  {
    "name": "0044_17",
    "set": "train",
    "leaf": 44,
@@ -5582,7 +3566,7 @@
     1331,
     847
    ],
-   "text": "magis timebam barbarismum facere, quam."
+   "text": "magis timebam barbarismum facere, quam"
   },
   {
    "name": "0044_19",
@@ -5657,18 +3641,6 @@
    "text": "Nam in illis iam quid me foedius fuit, ubi etiam tali-"
   },
   {
-   "name": "0044_25",
-   "set": "train",
-   "leaf": 44,
-   "bbox": [
-    343,
-    1088,
-    1350,
-    1126
-   ],
-   "text": "bus displicebam, fallendo innumerabilibus mendaciis -"
-  },
-  {
    "name": "0044_26",
    "set": "train",
    "leaf": 44,
@@ -5717,18 +3689,6 @@
    "text": "pariter utique delectabantur, tamen vendentibus. In"
   },
   {
-   "name": "0044_32",
-   "set": "train",
-   "leaf": 44,
-   "bbox": [
-    345,
-    1367,
-    1318,
-    1409
-   ],
-   "text": "quo etiam ludo fraudulentas victorias, ipse vana ex-"
-  },
-  {
    "name": "0044_33",
    "set": "train",
    "leaf": 44,
@@ -5762,7 +3722,7 @@
     1316,
     1530
    ],
-   "text": "henderem, arguebam, quam id. quod aliis faciebam,"
+   "text": "henderem, arguebam, quam id quod aliis faciebam,"
   },
   {
    "name": "0044_36",
@@ -5777,102 +3737,6 @@
    "text": "et si deprehensus arguerer, saevire magis quam ce-"
   },
   {
-   "name": "0045_02",
-   "set": "train",
-   "leaf": 45,
-   "bbox": [
-    4,
-    165,
-    971,
-    213
-   ],
-   "text": "ipsa sunt, quae a paedagogis et magistris, a nucibus"
-  },
-  {
-   "name": "0045_04",
-   "set": "train",
-   "leaf": 45,
-   "bbox": [
-    0,
-    248,
-    973,
-    295
-   ],
-   "text": "rum, praedia, mancipia, haec ipsa omnino quae suc-"
-  },
-  {
-   "name": "0045_07",
-   "set": "train",
-   "leaf": 45,
-   "bbox": [
-    0,
-    367,
-    971,
-    414
-   ],
-   "text": "signum in statura pueritiae, rex noster, probasti, cum"
-  },
-  {
-   "name": "0045_10",
-   "set": "train",
-   "leaf": 45,
-   "bbox": [
-    0,
-    489,
-    968,
-    533
-   ],
-   "text": "atque optimo conditori et rectori universitatis, Deo"
-  },
-  {
-   "name": "0045_11",
-   "set": "train",
-   "leaf": 45,
-   "bbox": [
-    0,
-    529,
-    969,
-    572
-   ],
-   "text": "nostro gratias, etiamsi me puerum tantum esse vo-"
-  },
-  {
-   "name": "0045_12",
-   "set": "train",
-   "leaf": 45,
-   "bbox": [
-    0,
-    567,
-    968,
-    615
-   ],
-   "text": "luisses. Eram enim etiam tunc, vivebam atque sen-"
-  },
-  {
-   "name": "0045_17",
-   "set": "train",
-   "leaf": 45,
-   "bbox": [
-    0,
-    766,
-    968,
-    810
-   ],
-   "text": "tionibus veritate delectabar. Falli nolebam, memoria"
-  },
-  {
-   "name": "0045_18",
-   "set": "train",
-   "leaf": 45,
-   "bbox": [
-    0,
-    807,
-    967,
-    852
-   ],
-   "text": "vigebam, locutione instruebar, amicitia mulcebar,"
-  },
-  {
    "name": "0046_03",
    "set": "train",
    "leaf": 46,
@@ -5883,18 +3747,6 @@
     421
    ],
    "text": "et carnales corruptiones animae meae; non quod eas"
-  },
-  {
-   "name": "0046_04",
-   "set": "train",
-   "leaf": 46,
-   "bbox": [
-    353,
-    421,
-    1327,
-    459
-   ],
-   "text": "amem, sed ut amem te, Deus meus. Amore amoris"
   },
   {
    "name": "0046_07",
@@ -5921,18 +3773,6 @@
    "text": "colligens me a dispersione, in qua frustatim discis-"
   },
   {
-   "name": "0046_09",
-   "set": "train",
-   "leaf": 46,
-   "bbox": [
-    355,
-    622,
-    1330,
-    658
-   ],
-   "text": "sus sum, dum ab uno te aversus in multa evanui."
-  },
-  {
    "name": "0046_10",
    "set": "train",
    "leaf": 46,
@@ -5957,18 +3797,6 @@
    "text": "et silvescere ausus sum variis et umbrosis amoribus;"
   },
   {
-   "name": "0046_12",
-   "set": "train",
-   "leaf": 46,
-   "bbox": [
-    357,
-    743,
-    1331,
-    782
-   ],
-   "text": "et contabuit species mea, et computrui coram oculis"
-  },
-  {
    "name": "0046_13",
    "set": "train",
    "leaf": 46,
@@ -5979,18 +3807,6 @@
     821
    ],
    "text": "tuis, placens mihi, et placere cupiens oculis hominum."
-  },
-  {
-   "name": "0046_15",
-   "set": "train",
-   "leaf": 46,
-   "bbox": [
-    357,
-    861,
-    1331,
-    894
-   ],
-   "text": "amare et amari* Sed non tenebatur modus ab animo"
   },
   {
    "name": "0046_16",
@@ -6053,18 +3869,6 @@
    "text": "lam aetatem per abrupta cupiditatum, atque mersabat"
   },
   {
-   "name": "0046_23",
-   "set": "train",
-   "leaf": 46,
-   "bbox": [
-    359,
-    1183,
-    1337,
-    1224
-   ],
-   "text": "gurgite flagitiorum. Invaluerat super me ira tua, et"
-  },
-  {
    "name": "0046_25",
    "set": "train",
    "leaf": 46,
@@ -6099,54 +3903,6 @@
     1384
    ],
    "text": "et diffluebam, et ebulliebam per fornicationes meas,"
-  },
-  {
-   "name": "0046_28",
-   "set": "train",
-   "leaf": 46,
-   "bbox": [
-    361,
-    1383,
-    1333,
-    1423
-   ],
-   "text": "et tacebas. O tardum gaudium meum! Tacebas tunc,"
-  },
-  {
-   "name": "0046_29",
-   "set": "train",
-   "leaf": 46,
-   "bbox": [
-    363,
-    1424,
-    1339,
-    1466
-   ],
-   "text": "et ego ibam porro longe a te in plura et plura sterilia"
-  },
-  {
-   "name": "0046_30",
-   "set": "train",
-   "leaf": 46,
-   "bbox": [
-    363,
-    1465,
-    1336,
-    1506
-   ],
-   "text": "semina dolorum, superba deiectione et inquieta las-"
-  },
-  {
-   "name": "0046_31",
-   "set": "train",
-   "leaf": 46,
-   "bbox": [
-    363,
-    1505,
-    1338,
-    1546
-   ],
-   "text": "situdine. Quis mihi moderaretur aerumnam meam,"
   },
   {
    "name": "0046_32",

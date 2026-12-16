@@ -1,8 +1,8 @@
 ## confessions: OCR checked with the Verba engine
 
-- Words: 5298. Parse as Latin: 5224 (98.6%).
-- Automatic fixes: 6 letter-swap, 10 second-opinion, 4 split, 2 joined. Reviewed against the page image: 199 (see corrections.json for who read each).
-- Flagged for review: 411 (not Latin 52, low confidence 37, could be 67, at the page edge 151, grammar 90, Archive OCR differs 28, may run on to the next line 15, unusual form 16, name? 6, hyphen not joined 2).
+- Words: 80180. Parse as Latin: 78507 (97.9%).
+- Automatic fixes: 41 letter-swap, 94 second-opinion, 42 split, 28 joined. Reviewed against the page image: 199 (see corrections.json for who read each).
+- Flagged for review: 5069 (not Latin 1176, low confidence 942, could be 941, at the page edge 664, grammar 1205, Archive OCR differs 720, may run on to the next line 259, unusual form 317, name? 180, hyphen not joined 38).
 - **4 corrections in corrections.json matched no word.**
 
 ### Automatic fixes
@@ -31,6 +31,189 @@
 | 43 | dixer | dixerit, | joined |
 | 44 | ominem | hominem | second-opinion |
 | 45 | neus, | meus, | letter-swap |
+| 47 | tan\| | tangere | joined |
+| 47 | tita | lita | second-opinion |
+| 47 | occidis:nos | occidis nos | split |
+| 47 | rantum, | tantum, | letter-swap |
+| 49 | seductilis | se ductilis | split |
+| 51 | inodo | modo | letter-swap |
+| 51 | ioluit | voluit | second-opinion |
+| 52 | ef | et | second-opinion |
+| 54 | amp]ius | amplius | second-opinion |
+| 56 | gnis | ignis | second-opinion |
+| 57 | oflicio | officio | second-opinion |
+| 58 | Ionge | Longe | second-opinion |
+| 59 | sursere | surgere | letter-swap |
+| 60 | demonstrantur;et | demonstrantur et | split |
+| 62 | Medeam | Me deam | split |
+| 63 | OfTendi | Ostendi | letter-swap |
+| 63 | libenler | libenter | second-opinion |
+| 63 | uon | non | second-opinion |
+| 64 | lacob | iacob | letter-swap |
+| 65 | unversae | universae | second-opinion |
+| 71 | er | et | second-opinion |
+| 75 | ;icut | sicut | letter-swap |
+| 75 | Hecte | Recte | second-opinion |
+| 75 | illum,aut | illum aut | split |
+| 76 | fort | forte | second-opinion |
+| 77 | nee | nec | second-opinion |
+| 77 | isciebam, | is ciebam, | split |
+| 81 | utredeamus | ut redeamus | split |
+| 82 | puichrum; | pulchrum; | second-opinion |
+| 82 | nonfallaci | non fallaci | split |
+| 83 | anmo | anno | letter-swap |
+| 83 | lau | laudantium | joined |
+| 84 | iliam | illam | second-opinion |
+| 85 | nientem | mentem | letter-swap |
+| 85 | zn | in | second-opinion |
+| 86 | gencre | genere | letter-swap |
+| 86 | Iegere | Legere | second-opinion |
+| 88 | estfirmitas; | est firmitas; | split |
+| 88 | meac, | meae, | second-opinion |
+| 90 | iusüitia | iustitia | second-opinion |
+| 91 | colucrum | volucrum | second-opinion |
+| 91 | Mul\| | Multa | joined |
+| 91 | ordi, | ordinem | joined |
+| 91 | Infeli | Infelix | second-opinion |
+| 91 | hom | homo | second-opinion |
+| 91 | co\| | cognoscens | joined |
+| 93 | adrentu | adventu | second-opinion |
+| 94 | etaccipiendo | et accipiendo | split |
+| 95 | ta, | tamen | joined |
+| 95 | te,nec | te nec | split |
+| 99 | aliquoa | aliquod | second-opinion |
+| 99 | fecist | fecisti | second-opinion |
+| 102 | ludaeorum | iudaeorum | letter-swap |
+| 104 | ef | et | second-opinion |
+| 107 | sobriote | sobrio te | split |
+| 107 | siab | si ab | split |
+| 109 | intelligi,ut | intelligi ut | split |
+| 110 | piritus | spiritus | second-opinion |
+| 114 | acfamiliarissime | ac familiarissime | split |
+| 117 | plambum | plumbum | second-opinion |
+| 118 | obriam | obviam | second-opinion |
+| 119 | qus | qui | second-opinion |
+| 121 | iliam | illam | letter-swap |
+| 123 | uxo | uxorem. | joined |
+| 125 | reces\| | recessisset, | joined |
+| 125 | ven\| | ventrem, | joined |
+| 128 | 1d | 1id | second-opinion |
+| 128 | IH. | HI. | second-opinion |
+| 128 | corpo | corpora, | joined |
+| 129 | Quoa | Quos | letter-swap |
+| 129 | pcenas | poenas | letter-swap |
+| 133 | simul,ita | simul ita | split |
+| 133 | dicebat,ut | dicebat ut | split |
+| 135 | nuilus | nullus | second-opinion |
+| 136 | omniro | omnino | second-opinion |
+| 138 | el | et | second-opinion |
+| 138 | dixe | dixerunt. | joined |
+| 138 | Aegy | Aegyptiorum, | joined |
+| 139 | cibu | cibum | second-opinion |
+| 139 | nonsunt. | non sunt. | split |
+| 139 | Doninus | Dominus | letter-swap |
+| 140 | supt, | sunt, | second-opinion |
+| 141 | Iumen, | Lumen, | second-opinion |
+| 141 | quoa | quos | letter-swap |
+| 142 | adgravàát | adgrava at | split |
+| 143 | erbum | Verbum | second-opinion |
+| 143 | omum | domum | second-opinion |
+| 144 | erbi | Verbi | second-opinion |
+| 144 | ir | in | second-opinion |
+| 145 | lam | Iam | second-opinion |
+| 145 | lHbris | libris | second-opinion |
+| 145 | vul | vulnera | joined |
+| 146 | patriamnon | patriam non | split |
+| 146 | videat(quid | videat quid | split |
+| 152 | rerixit | revixit | second-opinion |
+| 153 | lae\| | laetantur. | joined |
+| 156 | quemad | quemadmodum | joined |
+| 156 | prudentissi: | prudentis si: | split |
+| 157 | illeubi | ille ubi | split |
+| 158 | paupe | pauperes, | joined |
+| 158 | nali | mali | letter-swap |
+| 160 | iila | illa | letter-swap |
+| 162 | bonan,, | bonam,, | second-opinion |
+| 167 | lade, | Vade, | second-opinion |
+| 168 | misericors,et | misericors et | split |
+| 171 | ardentissi\| | ardentis si\| | split |
+| 173 | lesu | iesu | letter-swap |
+| 178 | Ambrosianam | Ambrosia nam | split |
+| 180 | sanarc, | sanare, | second-opinion |
+| 181 | cu.a | cui | second-opinion |
+| 186 | aperuis | aperuisset; | joined |
+| 190 | Qais | Quis | second-opinion |
+| 191 | I. | II. | second-opinion |
+| 194 | neseio. | nescio. | letter-swap |
+| 195 | Incis, | Lucis, | second-opinion |
+| 199 | inimensa | immensa | letter-swap |
+| 206 | yrofunda | profunda | second-opinion |
+| 206 | banc | hanc | letter-swap |
+| 207 | Indeistud | Inde istud | split |
+| 207 | hocest; | hoc est; | split |
+| 210 | esthoc, | est hoc, | split |
+| 210 | vo | volunt, | joined |
+| 212 | teat. | te at. | split |
+| 212 | did;ci | didici | second-opinion |
+| 213 | imveni | inveni | second-opinion |
+| 218 | nililgue | nihilque | second-opinion |
+| 218 | quaa | quia | second-opinion |
+| 220 | ccclesiae | ecclesiae | second-opinion |
+| 224 | quemadmo | quemadmodum | joined |
+| 231 | ommibus | omnibus | second-opinion |
+| 234 | arzento, | argento, | second-opinion |
+| 238 | k | Et | second-opinion |
+| 238 | Tecisti | Fecisti | letter-swap |
+| 240 | quemadmo | quemadmodum | joined |
+| 244 | supt, | sunt, | second-opinion |
+| 252 | potest,ut | potest ut | split |
+| 252 | iamnon | iam non | split |
+| 252 | Am | Ambae | joined |
+| 253 | est,nisi | est nisi | split |
+| 254 | etagitur, | et agitur, | split |
+| 254 | transieritin | transierit in | split |
+| 255 | aliqpa | aliqua | second-opinion |
+| 256 | accipictis, | accipietis, | letter-swap |
+| 258 | ho | hominibus | joined |
+| 258 | nihiI. | nihil. | second-opinion |
+| 260 | docter | doctor | letter-swap |
+| 265 | etinvenio | et invenio | split |
+| 266 | (quibns | (quibus | letter-swap |
+| 267 | lerusalem, | ierusalem, | letter-swap |
+| 272 | erar | erat | second-opinion |
+| 275 | mon | non | second-opinion |
+| 280 | Ioc | Hoc | second-opinion |
+| 281 | hie | hic | second-opinion |
+| 284 | atoue | at oue | split |
+| 286 | modc | modo | letter-swap |
+| 286 | ViIII. | Viui. | letter-swap |
+| 287 | co | copia, | joined |
+| 288 | lerusalem, | ierusalem, | letter-swap |
+| 288 | luz, | lux, | second-opinion |
+| 289 | Dous | Deus | letter-swap |
+| 289 | lur. | lux. | second-opinion |
+| 290 | parvuh | parvuli | letter-swap |
+| 290 | s.) | sj.) | second-opinion |
+| 291 | /ux | /lux | second-opinion |
+| 293 | quemad | quemadmodum | joined |
+| 294 | [uminaria | [luminaria | second-opinion |
+| 295 | 2n | 2in | second-opinion |
+| 295 | /uminare | /luminare | second-opinion |
+| 296 | fir | firmamento | joined |
+| 296 | nocli, | nocti, | second-opinion |
+| 297 | fenebras | tenebras | letter-swap |
+| 301 | hcmine | homine | letter-swap |
+| 301 | ommis | omnis | second-opinion |
+| 302 | ludaeus | iudaeus | letter-swap |
+| 303 | Tudicat | Tu dicat | split |
+| 303 | suP | sub | second-opinion |
+| 303 | omines, | homines, | second-opinion |
+| 306 | dedist) | dedisti) | second-opinion |
+| 306 | bestüs | bestiis | second-opinion |
+| 307 | trde | Unde | second-opinion |
+| 310 | nis | nisi | second-opinion |
+| 310 | sciainus | sciamus | letter-swap |
+| 312 | quemadmo | quemadmodum | joined |
 
 
 ### Flagged for review
@@ -438,4 +621,4 @@
 | 46 | uno |  | grammar: case doesn't agree with 'te' (Abl vs Acc) |  |
 | 46 | mea, |  | grammar: case doesn't agree with 'species' (Nom vs Acc) |  |
 
-...and 11 more in words.json.
+...and 4669 more in words.json.
