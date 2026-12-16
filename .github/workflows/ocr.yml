@@ -92,6 +92,21 @@ jobs:
       - name: Build the word list; check and fix words with the Verba engine
         run: node tools/ocr/build_words.js sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
+      - name: Restore the parser and its Latin models
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/stanza_resources
+          key: stanza-1.15.1-ittb
+
+      - name: Grammar check with a Latin parser (Stanza, ITTB), then rebuild the word list with its flags
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q stanza==1.15.1
+          python3 tools/ocr/grammar_check.py ocr/$SOURCE 2>&1 | tee -a "$LOG"
+          node tools/ocr/build_words.js sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
+
       - name: Compare with the current text
         run: python3 tools/ocr/compare_text.py sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
 

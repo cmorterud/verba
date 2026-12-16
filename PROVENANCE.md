@@ -96,3 +96,15 @@ if it scores better than the stock model on the held-out pages, by naming it in
 the release from the training run on first use) and checks its sha256 before OCR.
 Readings in `corrections.json` belong to a place on the page, so they still apply after
 a new model changes the OCR there; `run.json` records which model read each run.
+
+## What gets flagged for review
+
+Flags are generous on purpose: a person sees some words that turn out fine, so that few
+real errors slip through. Besides words the engine can't parse, low OCR confidence and
+disagreement with the Archive's OCR, `build_words.js` flags words that are valid Latin
+but may still be wrong: words at the scan's edge (letters may be cut off), a line-final
+word that forms a word with the next line's first, a word with a much more common
+look-alike ("it" / "et"), and places where `grammar_check.py` (the Stanza parser) finds
+disagreement or can't place a word. Tested on Book 1's OCR before review, these flags
+covered all but 8 of the 142 words the review corrected; the 8 were running heads and the
+second halves of split words, whose first halves were flagged.

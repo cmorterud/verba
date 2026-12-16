@@ -68,9 +68,11 @@ const isAbbrev = (tok) => /^\(?\p{Lu}\p{Ll}*\.\)?[,;:]?$/u.test(tok) && parse(to
 
 // ---- read the OCR pages, joining words hyphenated at line ends ------------------------
 const words = []; // {leaf, bbox, conf, ocr}
+const pageWidth = new Map();
 let carry = null;
 for (const page of manifest.pages.filter((p) => p.role === "text")) {
   const data = JSON.parse(fs.readFileSync(path.join(ocrDir, String(page.leaf).padStart(4, "0") + ".json"), "utf8"));
+  pageWidth.set(page.leaf, (data.size || [0])[0]);
   for (const line of data.lines) {
     const ws = line.words.slice();
     if (!ws.length) continue;
@@ -88,7 +90,10 @@ for (const page of manifest.pages.filter((p) => p.role === "text")) {
     }
     const last = ws[ws.length - 1];
     if (last && last[0].length > 1 && /[-¬]$/.test(last[0])) carry = { w: ws.pop(), leaf: page.leaf };
+    const firstAt = words.length;
     for (const w of ws) words.push({ leaf: page.leaf, bbox: w.slice(1, 5), conf: w[5], ocr: w[0] });
+    // the last word of a line, unless it is hyphenated (then it joins the next line's first)
+    if (words.length > firstAt && !(carry && carry.leaf === page.leaf && carry.w === last)) words[words.length - 1].lineEnd = true;
   }
 }
 if (carry) words.push({ leaf: carry.leaf, bbox: carry.w.slice(1, 5), conf: carry.w[5], ocr: carry.w[0] });
@@ -285,7 +290,14 @@ for (let i = 0; i < words.length; i++) {
 // ---- flag what a person should look at --------------------------------------------------
 let total = 0;
 const counts = { no: 0, loose: 0, disagree: 0, unsure: 0 };
-for (const w of words) {
+const EDGE = 12; // pixels: a word this close to the scan's side may have lost letters
+const grammar = new Map(); // from grammar_check.py, if it has run
+{
+  const g = path.join(ocrDir, "grammar.json");
+  if (fs.existsSync(g)) for (const f of JSON.parse(fs.readFileSync(g, "utf8")).flags) grammar.set(f.leaf + ":" + f.bbox.join(","), f);
+}
+for (let i = 0; i < words.length; i++) {
+  const w = words[i];
   if (w.merged || w.abbrev || w.heading || w.rule === "review") { delete w.ia; continue; }
   const parts = w.text.split(/\s+/).map(core).filter((p) => letters(p));
   if (!parts.length) { delete w.ia; continue; }
@@ -302,6 +314,25 @@ for (const w of words) {
     flags.push("Archive OCR differs");
   else delete w.ia;
   if (w.conf != null && w.conf < LOW_CONFIDENCE && !w.rule) flags.push("low confidence");
+  // Real-word slips: the engine accepts the word, but the scan or the OCR may still be
+  // wrong. Flagged generously (more false alarms, fewer missed errors), as asked.
+  const W = pageWidth.get(w.leaf) || 0;
+  const nearEdge = (b) => b[0] <= EDGE || (W && b[2] >= W - EDGE);
+  if (nearEdge(w.bbox) || (w.hyphen && nearEdge(w.hyphen.bbox))) flags.push("at the page edge");
+  if (w.lineEnd && !w.hyphen && i + 1 < words.length) {
+    const nx = words.slice(i + 1).find((x) => !x.heading && !x.merged);
+    const [a, b] = [core(w.text), nx ? core(nx.text ?? nx.ocr) : ""];
+    if (nx && /^\p{Ll}/u.test(b) && /^\p{L}+$/u.test(a + b) && parse(a + b) === "ok") flags.push(`may run on to the next line ("${a + b}")`);
+  }
+  if (parts.length === 1 && status[0] === "ok" && !w.rule) {
+    const lw = parts[0], mine = attested.get(norm(lw)) || 0;
+    const alts = [...swaps(lw.toLowerCase()), ...[..."abcdefghilmnopqrstuvx"].map((c) => c + lw.toLowerCase())]
+      .filter((x) => /^\p{L}+$/u.test(x) && isWord(x) && (attested.get(norm(x)) || 0) >= Math.max(20, 5 * mine));
+    if (alts.length) flags.push(`could be "${[...new Set(alts)].slice(0, 3).join('", "')}"`);
+  }
+  if (/[-¬]$/.test(w.text)) flags.push("hyphen not joined");
+  const gram = grammar.get(w.leaf + ":" + w.bbox.join(","));
+  if (gram) flags.push("grammar: " + gram.reasons[0]);
   if (flags.length) w.flags = flags;
   if (status.includes("no")) counts.no++;
   else if (status.includes("loose")) counts.loose++;
@@ -322,6 +353,7 @@ const out = {
     not_latin: counts.no, unusual_form: counts.loose,
     archive_ocr_differs: counts.disagree, low_confidence: counts.unsure,
     changes: rules,
+    flag_kinds: words.reduce((m, w) => { for (const f of w.flags || []) { const k = f.split(/ [("]/)[0]; m[k] = (m[k] || 0) + 1; } return m; }, {}),
     // a reading that no word took is moot if the OCR now reads that place the same way
     corrections_resolved_by_ocr: [...unusedCorrections].filter((i) => resolved(corrections[i])).length,
     corrections_not_matched: [...unusedCorrections].filter((i) => !resolved(corrections[i])).map((i) => corrections[i]),
@@ -345,7 +377,7 @@ if (!RAW) {
     `## ${manifest.id}: OCR checked with the Verba engine`, "",
     `- Words: ${total}. Parse as Latin: ${s.parsed} (${pct(s.parsed)}).`,
     `- Automatic fixes: ${Object.entries(rules).filter(([k]) => k !== "review").map(([k, v]) => `${v} ${k}`).join(", ") || "none"}. Reviewed against the page image: ${rules.review || 0} (see corrections.json for who read each).`,
-    `- Flagged for review: ${flagged.length} (not Latin ${s.not_latin}, unusual form ${s.unusual_form}, Archive OCR differs ${s.archive_ocr_differs}, low confidence ${s.low_confidence}).`,
+    `- Flagged for review: ${flagged.length} (${Object.entries(s.flag_kinds).map(([k, v]) => `${k} ${v}`).join(", ")}).`,
     s.corrections_not_matched.length ? `- **${s.corrections_not_matched.length} corrections in corrections.json matched no word.**` : "",
     "", "### Automatic fixes", "", "| Leaf | OCR read | Now reads | Rule |", "| ---: | --- | --- | --- |",
     ...fixed.slice(0, 300).map((w) => `| ${w.leaf} | ${esc(w.ocr)} | ${esc(w.text)} | ${w.rule} |`),
