@@ -98,7 +98,7 @@
     "digitized": "University of Toronto (PIMS Library)"
    }
   ],
-  "note": "PIMS (University of Toronto) copies on the Internet Archive. Parma title pages give only 'tomus' and a Roman number, which the Archive's OCR reads poorly, so plan.py checks 'omnia' and 'parmae' on the title page, and each volume's contents were checked from its own running heads (sources/aquinas/parma-volumes.json; 'expected' marks contents not yet seen that way). Parma tomi I-V (Summae) and XIX (De caelo, De generatione: Leonine III) are covered by the Leonine volumes and left out; XXII-XXV (works of doubtful authenticity and indices) are left out for now. Each volume is read whole.",
+  "note": "PIMS (University of Toronto) copies on the Internet Archive. Parma title pages give only 'tomus' and a Roman number, which the Archive's OCR reads poorly, so plan.py only checks for 'omnia' on one of the first leaves (the half-title 'Sancti Thomae Aquinatis opera omnia, tomus ...'; for tomus VII part 2, which has no half-title, 'lombardi' from its title 'Commentum in quatuor libros Sententiarum magistri Petri Lombardi'), and each volume's contents were checked from its own running heads (sources/aquinas/parma-volumes.json; 'expected' marks contents not yet seen that way). Parma tomi I-V (Summae) and XIX (De caelo, De generatione: Leonine III) are covered by the Leonine volumes and left out; XXII-XXV (works of doubtful authenticity and indices) are left out for now. Each volume is read whole.",
   "public_domain": "Printed in Parma 1852-1873: public domain in the United States and in every country, 150 years and more after publication."
  },
  "scan": {
@@ -124,8 +124,51 @@
  "mirror_base": null,
  "find": {
   "title_page": [
-   "omnia",
-   "parmae"
+   [
+    "omnia"
+   ],
+   [
+    "omnia"
+   ],
+   [
+    "lombardi"
+   ],
+   [
+    "omnia"
+   ],
+   [
+    "omnia"
+   ],
+   [
+    "omnia"
+   ],
+   [
+    "omnia"
+   ],
+   [
+    "omnia"
+   ],
+   [
+    "omnia"
+   ],
+   [
+    "omnia"
+   ],
+   [
+    "omnia"
+   ],
+   [
+    "omnia"
+   ],
+   [
+    "omnia"
+   ],
+   [
+    "omnia"
+   ],
+   [
+    "omnia"
+   ]
   ]
  },
  "pages": []

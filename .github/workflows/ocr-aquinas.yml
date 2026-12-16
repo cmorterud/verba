@@ -47,8 +47,15 @@ jobs:
         run: |
           LINE="$(grep -v '^#' sources/aquinas/run.txt | head -1)"
           SOURCE="${INPUT_SOURCE:-$(echo "$LINE" | awk '{print $1}')}"
-          # "<source> missing": read only the pages that have no OCR yet
-          if [ -z "$INPUT_SOURCE" ] && [ "$(echo "$LINE" | awk '{print $2}')" = missing ]; then echo "MISSING=1" >> "$GITHUB_ENV"; fi
+          # options after the source id: "missing" (read only pages with no OCR yet), "shards=N"
+          if [ -z "$INPUT_SOURCE" ]; then
+            for opt in $(echo "$LINE" | cut -d' ' -f2-); do
+              case "$opt" in
+                missing) echo "MISSING=1" >> "$GITHUB_ENV" ;;
+                shards=[0-9]*) echo "SHARDS=${opt#shards=}" >> "$GITHUB_ENV" ;;
+              esac
+            done
+          fi
           [ -f "sources/$SOURCE/scan-manifest.json" ] || { echo "no sources/$SOURCE/scan-manifest.json"; exit 1; }
           echo "source=$SOURCE" >> "$GITHUB_OUTPUT"
           echo "SOURCE=$SOURCE" >> "$GITHUB_ENV"

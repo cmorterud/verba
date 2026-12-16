@@ -1,2 +1,2 @@
-# Source id that a push of this file runs in ocr-aquinas.yml; add "missing" to read only pages with no OCR yet
-aquinas-st missing
+# Source id that a push of this file runs in ocr-aquinas.yml; options: "missing" (only pages with no OCR yet), "shards=N"
+aquinas-parma shards=96
