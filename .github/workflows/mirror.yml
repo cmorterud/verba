@@ -1,0 +1,94 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Mirror the scan pages the OCR pipeline reads to Cloudflare R2, compactly: only the
+# pages the manifest names (never the Archive's whole zip, tar or PDF), JPEGs repacked
+# losslessly as JPEG XL, everything else stored as it is. Every object rebuilds the
+# original file byte for byte, so the manifest's sha256 still checks; the run proves it
+# by restoring each page from the packed objects before uploading.
+#
+# Needs repo secrets R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and R2_BUCKET
+# (or the variable R2_BUCKET). Without them the run packs, checks and reports sizes only.
+name: Mirror scans to R2
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Folder under sources/ to mirror"
+        default: confessions
+  push:
+    branches-ignore: [main]
+    paths:
+      - "tools/mirror/**"
+      - ".github/workflows/mirror.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror-${{ github.ref }}
+
+jobs:
+  mirror:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+    env:
+      PYTHONUNBUFFERED: "1"
+      SOURCE: ${{ inputs.source || 'confessions' }}
+      R2_BUCKET: ${{ vars.R2_BUCKET || secrets.R2_BUCKET }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install JPEG XL tools, zstd and poppler
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends libjxl-tools zstd poppler-utils
+          pip install -q -r tools/ocr/requirements.txt
+
+      - name: Restore downloaded scans
+        uses: actions/cache/restore@v4
+        with:
+          path: scans/${{ env.SOURCE }}
+          key: scans-${{ env.SOURCE }}-${{ hashFiles(format('sources/{0}/manifest.json', env.SOURCE)) }}
+          restore-keys: scans-${{ env.SOURCE }}-
+
+      - name: Download scans and check their hashes
+        run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE
+
+      - name: Pack the pages the manifest names
+        run: python3 tools/mirror/mirror_scans.py pack sources/$SOURCE/manifest.json scans/$SOURCE /tmp/mirror sources/$SOURCE/mirror.json --measure
+
+      - name: Prove every packed object rebuilds its original
+        run: python3 tools/mirror/mirror_scans.py restore sources/$SOURCE/mirror.json /tmp/mirror /tmp/restored
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mirror-index-${{ env.SOURCE }}
+          path: sources/${{ env.SOURCE }}/mirror.json
+
+      - name: Upload to Cloudflare R2
+        if: env.R2_BUCKET != ''
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: |
+          endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          aws s3 sync /tmp/mirror "s3://$R2_BUCKET/$SOURCE" --endpoint-url "$endpoint" --size-only
+          aws s3 cp "sources/$SOURCE/mirror.json" "s3://$R2_BUCKET/$SOURCE/mirror.json" --endpoint-url "$endpoint"
+
+      - name: Commit the mirror index
+        if: env.R2_BUCKET != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "sources/$SOURCE/mirror.json"
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "Mirror index for $SOURCE" -m "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          git push
