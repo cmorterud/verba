@@ -79,20 +79,25 @@ jobs:
           sudo cp "/tmp/model/$M_ASSET" "$(dirname "$(find /usr/share/tesseract-ocr -name lat.traineddata | head -1)")/"
           echo "OCR_LANG=$M_LANG" >> "$GITHUB_ENV"
       - name: List this shard's pages
-        id: split
-        run: |
-          python3 tools/vulgate/shard.py split /tmp/plan/scan-manifest.json /tmp/plan/shards.json ${{ matrix.shard }} /tmp/shard.json
-          # cache key: the shard's page files, so a re-run with the same pages reuses its images
-          echo "key=scans-vulgate-$(python3 -c 'import json; print(" ".join(p["file"] for p in json.load(open("/tmp/shard.json"))["pages"]))' | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+        run: python3 tools/vulgate/shard.py split /tmp/plan/scan-manifest.json /tmp/plan/shards.json ${{ matrix.shard }} /tmp/shard.json
+      # Same scan-cache pattern as ocr.yml (PR 3): restore, then save right after
+      # downloading even if it failed, so nothing already fetched is fetched again.
+      # fetch_scans.py skips pages already present whose hash matches the manifest.
       - name: Restore downloaded scans
-        uses: actions/cache@v4
+        id: restore-scans
+        uses: actions/cache/restore@v4
         with:
           path: scans/vulgate
-          key: ${{ steps.split.outputs.key }}
-      - name: Download this shard's pages (only those not cached) and pin their hashes
-        run: |
-          # cached images are reused if they match a pinned hash (first run: hash on download)
-          python3 tools/ocr/fetch_scans.py /tmp/shard.json scans/vulgate --pin
+          key: scans-vulgate-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: scans-vulgate-${{ matrix.shard }}-
+      - name: Download this shard's pages and pin their hashes
+        run: python3 tools/ocr/fetch_scans.py /tmp/shard.json scans/vulgate --pin
+      - name: Save downloaded scans (also after a failed download)
+        if: always() && steps.restore-scans.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: scans/vulgate
+          key: scans-vulgate-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: OCR
         run: |
           mkdir -p /tmp/out/ocr
