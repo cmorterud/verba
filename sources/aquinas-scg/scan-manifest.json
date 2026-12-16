@@ -1,0 +1,67 @@
+{
+ "id": "aquinas-scg",
+ "edition": {
+  "work": "Thomas Aquinas, Summa contra Gentiles (with Francis Sylvester of Ferrara's commentary)",
+  "title": "Sancti Thomae Aquinatis Doctoris Angelici Opera omnia iussu edita Leonis XIII P. M., tomi XIII-XV: Summa contra Gentiles",
+  "editor": "Leonine Commission (Fratres Ordinis Praedicatorum)",
+  "place": "Rome",
+  "year": "1918-1930",
+  "volumes": [
+   {
+    "tomus": 13,
+    "identifier": "operaomniaiussui13thom",
+    "contents": "Summa contra Gentiles, liber I-II (with Ferrariensis's commentary)",
+    "year_expected": 1918,
+    "digitized": "University of Toronto (Robarts Library)"
+   },
+   {
+    "tomus": 14,
+    "identifier": "ilide.info-sancti-thomae-aquinatis-doctoris-angelici-opera-omnia-iussu-impensaqu",
+    "contents": "Summa contra Gentiles, liber III",
+    "year_expected": 1926,
+    "digitized": "Uploaded to the Internet Archive from ilide.info; library not named"
+   },
+   {
+    "tomus": 15,
+    "identifier": "sanctithomaeaqui0015unse",
+    "contents": "Summa contra Gentiles, liber IV",
+    "year_expected": 1930,
+    "digitized": "Internet Archive (library not named)"
+   }
+  ],
+  "note": "Each volume is checked on its own title page ('tomus decimus tertius/quartus/quintus' and 'gentiles'); title page texts are recorded in sources/aquinas/candidates.json. Tomus XIV's scan was uploaded from a document-sharing site (ilide.info) and names no library; its title page identifies it as the Leonine tomus XIV (liber tertius). Each volume is read whole.",
+  "public_domain": "Published in Rome 1918, 1926 and 1930: public domain in the United States (published before 1931; works published in 1930 entered the US public domain on 1 January 2026)."
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "volumes": [
+   "operaomniaiussui13thom",
+   "ilide.info-sancti-thomae-aquinatis-doctoris-angelici-opera-omnia-iussu-impensaqu",
+   "sanctithomaeaqui0015unse"
+  ]
+ },
+ "mirror_base": null,
+ "find": {
+  "title_page": [
+   [
+    "tomus",
+    "decimus",
+    "tertius",
+    "gentiles"
+   ],
+   [
+    "tomus",
+    "decimus",
+    "quartus",
+    "gentiles"
+   ],
+   [
+    "tomus",
+    "decimus",
+    "quintus",
+    "gentiles"
+   ]
+  ]
+ },
+ "pages": []
+}

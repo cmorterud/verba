@@ -20,19 +20,15 @@ on:
   push:
     branches-ignore: [main]
     paths:
-      - "sources/aquinas-*/scan-manifest.json"
-      - ".github/workflows/ocr-aquinas.yml"
+      # names the source a push runs (one source id); a manual run names it as an input
+      - "sources/aquinas/run.txt"
 
 permissions:
   contents: write
   actions: read
 
-concurrency:
-  group: ocr-aquinas-${{ github.ref }}-${{ inputs.source || 'aquinas-st' }}
-
 env:
   PYTHONUNBUFFERED: "1"
-  SOURCE: ${{ inputs.source || 'aquinas-st' }}
   SHARDS: ${{ inputs.shards || '48' }}
 
 jobs:
@@ -41,8 +37,19 @@ jobs:
     timeout-minutes: 60
     outputs:
       shards: ${{ steps.plan.outputs.shards }}
+      source: ${{ steps.source.outputs.source }}
     steps:
       - uses: actions/checkout@v5
+      - name: Which source
+        id: source
+        env:
+          INPUT_SOURCE: ${{ inputs.source }}
+        run: |
+          SOURCE="${INPUT_SOURCE:-$(grep -v '^#' sources/aquinas/run.txt | head -1 | tr -d '[:space:]')}"
+          [ -f "sources/$SOURCE/scan-manifest.json" ] || { echo "no sources/$SOURCE/scan-manifest.json"; exit 1; }
+          echo "source=$SOURCE" >> "$GITHUB_OUTPUT"
+          echo "SOURCE=$SOURCE" >> "$GITHUB_ENV"
+          echo "source: $SOURCE"
       - name: Check each volume's title page and list its leaves
         id: plan
         run: |
@@ -61,6 +68,8 @@ jobs:
     needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 340
+    env:
+      SOURCE: ${{ needs.plan.outputs.source }}
     strategy:
       fail-fast: false
       matrix:
@@ -119,6 +128,8 @@ jobs:
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    env:
+      SOURCE: ${{ needs.plan.outputs.source }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4

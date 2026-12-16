@@ -1,0 +1,102 @@
+{
+ "id": "aquinas-st-copy2",
+ "edition": {
+  "work": "Thomas Aquinas, Summa Theologiae (with Cajetan's commentary): second scanned copies, for cross-checking aquinas-st",
+  "title": "Sancti Thomae Aquinatis Doctoris Angelici Opera omnia iussu impensaque Leonis XIII P. M. edita (Leonine edition), tomi IV-VIII, XI-XII",
+  "editor": "Leonine Commission (Fratres Ordinis Praedicatorum)",
+  "place": "Rome (Typographia Polyglotta S. C. de Propaganda Fide)",
+  "year": "1888-1906",
+  "volumes": [
+   {
+    "tomus": 4,
+    "identifier": "thomaeaquinatis0004leon",
+    "digitized": "Internet Archive (uploader's scan; library not named)"
+   },
+   {
+    "tomus": 5,
+    "identifier": "operaomniaiussui5thom",
+    "digitized": "Internet Archive (no contributing library named)"
+   },
+   {
+    "tomus": 6,
+    "identifier": "thomaeaquinatis0006leon",
+    "digitized": "Internet Archive (library not named)"
+   },
+   {
+    "tomus": 7,
+    "identifier": "thomaeaquinatis0000leon",
+    "digitized": "Internet Archive (library not named)"
+   },
+   {
+    "tomus": 8,
+    "identifier": "sanctithomaeaqui0000vari",
+    "digitized": "Internet Archive (library not named)"
+   },
+   {
+    "tomus": 11,
+    "identifier": "sanctithomaeaqui0011unse_g8y2",
+    "digitized": "Internet Archive (library not named)"
+   },
+   {
+    "tomus": 12,
+    "identifier": "sanctithomaeaqui0011unse",
+    "digitized": "Internet Archive (library not named)"
+   }
+  ],
+  "note": "Other physical copies of the same Leonine volumes as aquinas-st, scanned separately (different page counts and leaf numbering). Each is checked on its own title page ('tomus', the volume's ordinal and 'summae'); tools/aquinas/probe_titles.py recorded each title page's text in sources/aquinas/candidates.json. No second copy of tomi IX and X was found on the Internet Archive. Used only to cross-check aquinas-st word by word (tools/aquinas/compare_copies.py): where the two copies' OCR disagrees, a person checks the page images.",
+  "public_domain": "Published in Rome 1888-1906: public domain in the United States (published before 1931)."
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "volumes": [
+   "thomaeaquinatis0004leon",
+   "operaomniaiussui5thom",
+   "thomaeaquinatis0006leon",
+   "thomaeaquinatis0000leon",
+   "sanctithomaeaqui0000vari",
+   "sanctithomaeaqui0011unse_g8y2",
+   "sanctithomaeaqui0011unse"
+  ]
+ },
+ "mirror_base": null,
+ "find": {
+  "title_page": [
+   [
+    "tomus",
+    "quartus",
+    "summae"
+   ],
+   [
+    "tomus",
+    "quintus",
+    "summae"
+   ],
+   [
+    "tomus",
+    "sextus",
+    "summae"
+   ],
+   [
+    "tomus",
+    "septimus",
+    "summae"
+   ],
+   [
+    "tomus",
+    "octavus",
+    "summae"
+   ],
+   [
+    "tomus",
+    "undecimus",
+    "summae"
+   ],
+   [
+    "tomus",
+    "duodecimus",
+    "summae"
+   ]
+  ]
+ },
+ "pages": []
+}
