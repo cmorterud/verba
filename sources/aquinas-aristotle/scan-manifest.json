@@ -1,0 +1,64 @@
+{
+ "id": "aquinas-aristotle",
+ "edition": {
+  "work": "Thomas Aquinas, commentaries on Aristotle (Peri hermeneias, Posterior Analytics, Physics, De caelo, De generatione, Meteorologica)",
+  "title": "Sancti Thomae Aquinatis Doctoris Angelici Opera omnia iussu impensaque Leonis XIII P. M. edita, tomi I-III",
+  "editor": "Leonine Commission (vol. I with synopses and notes by Tommaso Maria Zigliara, O.P.)",
+  "place": "Rome (Typographia Polyglotta S. C. de Propaganda Fide)",
+  "year": "1882-1886",
+  "volumes": [
+   {
+    "tomus": 1,
+    "identifier": "operaomniaiussui01thom",
+    "contents": "Commentaria in Aristotelis libros Peri hermeneias et Posteriorum analyticorum",
+    "year_expected": 1882,
+    "digitized": "University of Toronto (Robarts Library)"
+   },
+   {
+    "tomus": 2,
+    "identifier": "operaomniaiussui02thom",
+    "contents": "Commentaria in octo libros Physicorum Aristotelis",
+    "year_expected": 1884,
+    "digitized": "University of Toronto (Robarts Library)"
+   },
+   {
+    "tomus": 3,
+    "identifier": "operaomniaiussui03thom",
+    "contents": "Commentaria in libros Aristotelis De caelo et mundo, De generatione et corruptione et Meteorologicorum",
+    "year_expected": 1886,
+    "digitized": "University of Toronto (Robarts Library)"
+   }
+  ],
+  "note": "University of Toronto copies on the Internet Archive. Each volume is checked on its own title page (tomus, its ordinal and a word of its contents); title page texts are recorded in sources/aquinas/candidates.json. Each volume is read whole.",
+  "public_domain": "Published in Rome 1882-1886: public domain in the United States (published before 1931)."
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "volumes": [
+   "operaomniaiussui01thom",
+   "operaomniaiussui02thom",
+   "operaomniaiussui03thom"
+  ]
+ },
+ "mirror_base": null,
+ "find": {
+  "title_page": [
+   [
+    "tomus",
+    "primus",
+    "aristotelis"
+   ],
+   [
+    "tomus",
+    "secundus",
+    "physicorum"
+   ],
+   [
+    "tomus",
+    "tertius",
+    "caelo"
+   ]
+  ]
+ },
+ "pages": []
+}
