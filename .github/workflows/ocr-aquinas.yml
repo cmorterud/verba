@@ -49,13 +49,14 @@ jobs:
         run: |
           LINE="$(grep -v '^#' sources/aquinas/run.txt | head -1)"
           SOURCE="${INPUT_SOURCE:-$(echo "$LINE" | awk '{print $1}')}"
-          # options after the source id: "missing" (read only pages with no OCR yet), "shards=N",
+          # options after the source id: "missing" (read only pages with no OCR yet; with "mirror",
+          # copy only pages the mirror lacks), "shards=N",
           # "mirror" (copy the pages to the R2 scan mirror instead of reading them)
           if [ -z "$INPUT_SOURCE" ]; then
             for opt in $(echo "$LINE" | cut -d' ' -f2-); do
               case "$opt" in
                 missing) echo "MISSING=1" >> "$GITHUB_ENV" ;;
-                mirror) echo "mirror=1" >> "$GITHUB_OUTPUT" ;;
+                mirror) echo "mirror=1" >> "$GITHUB_OUTPUT"; echo "MIRROR=1" >> "$GITHUB_ENV" ;;
                 shards=[0-9]*) echo "SHARDS=${opt#shards=}" >> "$GITHUB_ENV" ;;
               esac
             done
@@ -66,11 +67,26 @@ jobs:
           echo "source: $SOURCE"
       - name: Check each volume's title page and list its leaves
         id: plan
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
         run: |
           pip install -q -r tools/ocr/requirements.txt
           mkdir -p /tmp/plan
           python3 tools/vulgate/plan.py "sources/$SOURCE/scan-manifest.json" /tmp/plan/shards.json "sources/$SOURCE/discovery.json" "$SHARDS"
-          if [ -n "${MISSING:-}" ]; then python3 tools/aquinas/missing_shards.py /tmp/plan/shards.json "ocr/$SOURCE" "$SHARDS"; fi
+          if [ -n "${MISSING:-}" ] && [ -n "${MIRROR:-}" ]; then
+            # mirror only the pages the bucket's index doesn't list yet
+            aws s3 cp "s3://$R2_BUCKET/$SOURCE/mirror.json" /tmp/mirror-before.json \
+              --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" || echo '{"files": []}' > /tmp/mirror-before.json
+            python3 tools/aquinas/missing_shards.py /tmp/plan/shards.json "ocr/$SOURCE" "$SHARDS" /tmp/mirror-before.json
+          elif [ -n "${MISSING:-}" ]; then
+            python3 tools/aquinas/missing_shards.py /tmp/plan/shards.json "ocr/$SOURCE" "$SHARDS"
+          fi
           cp "sources/$SOURCE/scan-manifest.json" /tmp/plan/; cp "sources/$SOURCE/discovery.json" /tmp/plan/ 2>/dev/null || true
           echo "shards=$(python3 -c 'import json; print(json.dumps(list(range(len(json.load(open("/tmp/plan/shards.json")))))))')" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
