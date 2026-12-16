@@ -1484,7 +1484,7 @@
     "possible-copyright-status": null
    },
    "page_images": "operaomnia0000thom_jp2.zip",
-   "error": "TimeoutError('The read operation timed out')"
+   "error": "ParseError('unclosed token: line 137411, column 8')"
   },
   {
    "identifier": "operaomnia0000thom_q8k7",
@@ -2125,7 +2125,50 @@
     "possible-copyright-status": null
    },
    "page_images": "sanctithomaeaqu03thom_jp2.zip",
-   "error": "<HTTPError 500: 'Internal Server Error'>"
+   "page_count": 884,
+   "title_leaves": [
+    {
+     "leaf": 5,
+     "index": 4,
+     "text": "sancti thomae aquinatis opera omnia tomus iii"
+    },
+    {
+     "leaf": 9,
+     "index": 8,
+     "text": "mm thouae aquinatis summae theologicae uolume tertiim"
+    },
+    {
+     "leaf": 13,
+     "index": 12,
+     "text": "sancti thom aquiiuatis summa theologica proiogus post communem consideralionem de uirtatibus et uitiis et aliis ad materiam moralem pertinenlibus necesse est considerare singula in speciali sermones enim morales uniuersales minus sunt utiles eo quod actiones in particularibus sunt potest autem aliquid in speciali considerari circa moralia dupliciter uno modo ex parte mciteriae ipsius moralis puta cum consideratur de hac uirtute uel hnc uitio alio modo quantum ad speciales status hominum puta cum consideratur de subditis et praelatis de actiuis et contemplatiuis uel quibuscumque aliis different"
+    },
+    {
+     "leaf": 14,
+     "index": 13,
+     "text": "qlaest i aut i et ii quaestio prima de fide in decem articulos diuisa i liina uirlutcs igitur thcologicas primo erit considcranduai de lide secundo de spe tertio de cliaritate iirca fidem uero quadruplcx considoratio occurril prima quidcni lc ipsa fide sccunda dc donis inlcileclus et scicnliae ipsi corresiiondeiilibus lcrlia de uitiis opposilis quarta de praeceptis ad hanc uirlulcm pertinentibus circa fidcm uero primo eril considerandum dc eius ob iecto secundo de eius aclu tertio dc ipso habilu idei circa primuni quacruntur dccciii uliuin obiectum lidci sit ucrilas iirima utruni obicctum lide"
+    },
+    {
+     "leaf": 21,
+     "index": 20,
+     "text": "quaest i art conlinentur implicite secundiim quod exigebat hae reticorum instantia ad tertium dicendum quod confessio fidei tra ditur in symbolo quasi ex persona totius ecclesiae quae per fidem unilur fidcs aulem ecclesiae esl fides formata talis enim fidcs inuenitur in omni bus illis qui sunt numero ct meriio de ecclesia et ideo confessio fidci in symbolo traditur secun dum quod conuenit fidei formatae ut etiam si qui fideles fidem formatam non habenl ad hanc formam pertingere studeant ad quartum dicendum quod de descensu ad inferos nullus error erat exortus apud haereticos et ideonon fuit ne"
+    },
+    {
+     "leaf": 22,
+     "index": 21,
+     "text": "qlaest i art x et ul ex ipso modo loquendi apparcl sed quia inle gram fidei ucritalem eius doclrina breuiier conti nebal aucioiilate summi ponlificis esl recepta ut quasi regula fidei habeatur qiaestio de actu fidei f in decem arliculos diuisa i ileinde considcrandum est de actu fidei ct primo dc actu iiiliiiiori secundo de aclu exteriori ciirca iiiinum quacrunlur dcccm i quid sil credere quod cst actus inlcrior fidci quot modis dicatur u trum crcdere aliquid supra rationcm naturalem sit nccessa riuni ad salutem utrum crederc ea ad quae ratio natu ralis pcrucnire polcst sit neccssariuni utrum "
+    },
+    {
+     "leaf": 27,
+     "index": 26,
+     "text": "quaest ii art dixit tu es qui uenisti sed tu es qui uenlurus fs quacrens de fuluro non de praelerito similiter non est credendum quod ignorauerit eum ad pas sionem uenlurum ipse cnim dixcrat ioan ecce agnus dei ecce qui lolut peccata mundi pracnuntians eius immolationem futuram et lamen hoc prophelae aui etiam non ignorauerunt sed ante praedixerunl sicut praecipue palet in isa potest ergo dici sicut gregorius dicit hom in euang parum a princip quod inquisiuit ignorans an ad infernum esset in propria persona descensurus sciebat autem quod uirtus passionis eius extendenda erai usque ad eos qui i"
+    },
+    {
+     "leaf": 29,
+     "index": 28,
+     "text": "quaest ii art x et cst art pracc aclus fidei poiest essc mcrilorius inquantum subiacet uoluntati non soluni quantum ad usum sed etiam quantum ad assensum ratio autem humana inducta ad ea quae sunt lidei du pliciter se potest habere ad uolunlatem credentis uno quidem modo sicut praeccdens puta cum aliquis aut non haberet uoluntatcm aut non haberet promptam uoluntatem ad credendum nisi ratio humana induceretur et sic ratio humana inducfa diminuit meritum fidei sic etiam supra dictum est quacst art ad letquaest art ad quod passio praecedens ele ctionem in uirtutibus moralibus diminuil laudem uirt"
+    }
+   ],
+   "first_text_page": "quaest iu iil infra patebif art hui qu magis ergo poiii iebuit in definilione fidei rcs diligcnda quam res speranda practerea idem non dcbet poni in diuersis generibus sed substantia et argumentum sunt di uersa gencra non suballernatim posita ergo incon uenienter fides dicitur esse substantia et arg"
   },
   {
    "identifier": "sanctithomaeaqu04thom",
@@ -2543,7 +2586,46 @@
   {
    "identifier": "sanctithomaeaqui12thom",
    "item_url": "https://archive.org/details/sanctithomaeaqui12thom",
-   "error": "TimeoutError('The read operation timed out')"
+   "catalog": {
+    "title": "Sancti Thomae Aquinatis Doctoris Angelici ordinis praedicatorum Opera omnia : ad fidem optimarum editionum accurate recognita",
+    "volume": "12",
+    "date": "1852",
+    "publisher": "Parmae : Petrus Fiaccadorus",
+    "contributor": "PIMS - University of Toronto",
+    "sponsor": "University of Toronto",
+    "imagecount": "522",
+    "possible-copyright-status": null
+   },
+   "page_images": "sanctithomaeaqui12thom_jp2.zip",
+   "page_count": 520,
+   "title_leaves": [
+    {
+     "leaf": 5,
+     "index": 4,
+     "text": "sancti thomae aquinatis opera omnia tomus xii"
+    },
+    {
+     "leaf": 16,
+     "index": 15,
+     "text": "al subsecutus ubi supra minus expresse quam iiic sed expressius fere tum ex tito bostrensi tuni ex tiieophylacto coiligitur quin et ista fortasse in hunc cumdem lucae locunt sicut et sequentia et chrysostomus ipsemet scripsit sed explo rare neulra licel nam quod in lucam quidem celebres quos dam commentarios ediderit ex eulhymio el suida teslalur posseuinus in apparatu qui tamen iam noii exlant sed eos extitisse tunc oporluit cum haec scriberet s thomas quod praenotandum fuit ut et deinceps atiendatur cum in reliqua huius operis parte nolabuntur aliqua quae apud illum non occurrunt ex edit p n"
+    },
+    {
+     "leaf": 17,
+     "index": 16,
+     "text": "in llcae euangelium cap i ioannes orlus est ul eo potentius imitationem i sacerdotii praeconizaret quo ipsum ad sacerdotale iienus periinere claresceret ambrosuis lucae par a princ genus autem comprehendit in ma ioribusunde sequiturd uice abia idcst nobilis intcr iamilias beda cap in lucam ubi sup erant enim principes sanctuarii idest summi sacerdotes lain de filiis eleazar quam de filiis ithamar quo rum uices secundum ministeria sua ut ingrede renlur domum dei uigintiquatuor sortibus dauid distinxit in quibus familiae abia de qua zacharias orius est sors conligit octaua non autem frustra prim"
+    },
+    {
+     "leaf": 19,
+     "index": 18,
+     "text": "in lucae euangeliui cap i lcge nazaraeorum eral uino el sicera lempore ob secraiionis ihslinere unde ioannes ceterique lales lu semptt nazaraei idesl sancli manere possinl sniper his ahslinere salagunl non enim decet uino iu quo esi luxiiria inebriari eum qui musio spi ritus sancii desideral impleri unde recle cui uini ebrieias lollitur spiritus graiia cumulatur sequilur aulem el spirilu sancto replebitiir adhuc ex ulero malris suae ambrosius eodem ti lulo in mcd cui spiritus sanclus infunditur ma guarum est plenitudo uirtutum siquidem sanctus ioannes anlequam nascerelur matris adhuc in u lero"
+    },
+    {
+     "leaf": 21,
+     "index": 20,
+     "text": "in lucae eyangelium cap i rationem beda ubi sup circ finem et tamen elisabelh concipit ioannem quia interiora legis sacramentis christi abundanl conceptiim quinque mensibus occultat quia moyses quinque hbris my sleria christi designat seu quia chrisli dispensalio in quiiique mundi aetalibus per sanctorum dicta uel lacia figuralur beda in fine quia christi incarnatio uel sexta aetate saecuh futura uel ad impletionem le gis erai profutura recie sexio nienst concepti ioannis missus ad mariam angelus nasciturum nuntiat saluatorem unde dicitur n mense aulem sexto mensem sexlum martium mtellige cuiu"
+    }
+   ],
+   "first_text_page": "in lucae euangelium cap i eo propheliae donum unde sequiiur ei prophela uil orioenes homil plenus autem spiriiu sanclo zacharias duas prophetias generaliter nun tiat primam de christo aueram de ioanne quod manileste de uerbis ilhus probatur in quibus quasi de prtiesenti el quasi iam uersaretur in mu"
   },
   {
    "identifier": "sanctithomaeaqui13thom",
@@ -2959,17 +3041,17 @@
    "identifier": "sanctithomaeaqui23thom",
    "item_url": "https://archive.org/details/sanctithomaeaqui23thom",
    "catalog": {
-    "title": "Sancti Thomae Aquinatis Doctoris Angelici ordinis praedicatorum Opera omnia : ad fidem optimarum editionum accurate recognita",
-    "volume": "23",
-    "date": "1852",
-    "publisher": "Parmae : Petrus Fiaccadorus",
-    "contributor": "PIMS - University of Toronto",
-    "sponsor": "University of Toronto",
-    "imagecount": "732",
+    "title": null,
+    "volume": null,
+    "date": null,
+    "publisher": null,
+    "contributor": null,
+    "sponsor": null,
+    "imagecount": null,
     "possible-copyright-status": null
    },
-   "page_images": "sanctithomaeaqui23thom_jp2.zip",
-   "error": "TimeoutError('The read operation timed out')"
+   "page_images": null,
+   "error": "no page text"
   },
   {
    "identifier": "sanctithomaeaqui24thom",
@@ -3356,7 +3438,7 @@
     "possible-copyright-status": null
    },
    "page_images": "operaomniasecund0020thom_jp2.zip",
-   "error": "<HTTPError 403: 'Forbidden'>"
+   "error": "<HTTPError 401: 'Unauthorized'>"
   },
   {
    "identifier": "operaomniasecund0021thom",
@@ -3404,7 +3486,7 @@
     "possible-copyright-status": null
    },
    "page_images": "operaomniasecund0023thom_jp2.zip",
-   "error": "<HTTPError 401: 'Unauthorized'>"
+   "error": "<HTTPError 403: 'Forbidden'>"
   },
   {
    "identifier": "operaomniasecund0024thom",
@@ -3420,7 +3502,403 @@
     "possible-copyright-status": null
    },
    "page_images": "operaomniasecund0024thom_jp2.zip",
-   "error": "<HTTPError 403: 'Forbidden'>"
+   "error": "<HTTPError 401: 'Unauthorized'>"
+  },
+  {
+   "identifier": "thomaeaquinatis0000leon",
+   "item_url": "https://archive.org/details/thomaeaquinatis0000leon",
+   "catalog": {
+    "title": "Thomae Aquinatis",
+    "volume": null,
+    "date": "1892",
+    "publisher": null,
+    "contributor": "Internet Archive",
+    "sponsor": null,
+    "imagecount": "380",
+    "possible-copyright-status": null
+   },
+   "page_images": "thomaeaquinatis0000leon_jp2.zip",
+   "page_count": 380,
+   "title_leaves": [
+    {
+     "leaf": 7,
+     "index": 6,
+     "text": "sancti thomae aquinatis sordinis praridicatorum opera omnia"
+    },
+    {
+     "leaf": 9,
+     "index": 8,
+     "text": "exuncti ihomae aquinatis doctoris angelici opera omnia iussu impensaque leonis xai p m edita tomus septimus prima secundae summae theologiae a quaestione lxxi ad quaestionem cxiu ad codices manuscriptos uaticanos exacta cum commentarhiis thomae de uio caietani ordinis praedicatorum s r e cardinalis cuoi ella ceit studio fratrum eiusdem ordinis romae ex typographia polyglotta s c de propaganda fide mdcccxcii"
+    },
+    {
+     "leaf": 11,
+     "index": 10,
+     "text": "prima secundae stotnenuacesrteesosgigka e sancti thomae aquinatis a quaestione lxxi ad quaestionem cxiu cum commentariis cardinalis caietani m summae tnuror d thomae t iu"
+    },
+    {
+     "leaf": 19,
+     "index": 18,
+     "text": "art r qu xxi art i s th lect xxir d m t art super dist xxxiu sqq art physic lib ii cap uii n s th lect xiu quaestio lxxi articulus ui mentio de auersione a debito fine ergo insuffi cienter definitur peccatum praeterea ex hoc dicitur aliquid esse pro hibitum quia legi contrariatur sed non omnia peccata sunt mala quia prohibita sed quaedam sunt prohibita quia mala non ergo in communi definitione peccati debuit poni quod sit contra legem dei praeterea peccatum significat malum ho minis actum ut ex dictis patet sed malum ho minis est contra rationem esse ut dionysius dicit iu cap de diu nom ergo p"
+    },
+    {
+     "leaf": 21,
+     "index": 20,
+     "text": "comment n quaestio lxxi articulus ui quasi formale in peccato et non dixit absolute quod est formale et eadem ratione actus denominatus ab illa dicitur quod est quasi materiale in peccato utrum autem pec catum quia includit haec duo sit unum per accidens aut unum per se et alterum sit annexum quamuis hic esset dicendum ubi de quod quid est peccati tractatur in se quenti tamen articulo ubi de specifica distinctione pec catorum tractatur dicetur uiii in eodem sexto articulo in responsione ad ulti mum occurrit dubium an peccatum in moralibus ex hoc ipso quod est peccatum sit offensiuum dei et sim"
+    },
+    {
+     "leaf": 23,
+     "index": 22,
+     "text": "cf qu rxxi rt comment quaestio lxxii articulus i commentaria cardinalis caietani n articulo primo quaestionis septuagesimaesecundae sunt benta dubia simul tractanda primum est de conclusione ipsa ex scoto in ii sent dist xxxu uolente quod peccata distinguuntur specie ex parte auersionis et ratio sua est quia auersio est ipsa formalis ratio peccati conuersio autem spectat ad materiale constat enim quod specificatio est ex formali et non ex materiali praeterea peccatum est in duplici genere scilicet mali moralis et mali simpliciter et utroque modo specificatur ergo non est altera tantum specific"
+    },
+    {
+     "leaf": 26,
+     "index": 25,
+     "text": "gap bis s th lect cap iu n s eh lect u qu lxxi art r hugo asuict sent xui summ tract iii c omo art t tionem terminorum a quibus motus specifican tur ut dicitur in u physic et in x ethic sed tamen etiam termini motus dant speciem motibus inquantum habent rationem finis quaestio lxxii articulus iu ad tertium dicendum quod illae diuisiones pec catorum non dantur ad distinguendas species pec catorum eorum sed ad manifestandas diuersas causas commentaria cardinalis caietani ii tertio articulo hoc solum notandum quod cum audire uel legere soles quod peccata et actus humani specifi cantur iuxta diuer"
+    }
+   ],
+   "first_text_page": "quaestio lxxii articulus uiii plici differentia nam quaedam sunt quae perfectionem non habent nisi in opere ut furtum homicidium adul terium et huiusmodi et huiusmodi peccata se habent ad peccata cordis oris et operis quasi ut totum integrale ad suas partes sicut domus ad fundamentum parietes et te "
+  },
+  {
+   "identifier": "thomaeaquinatis0004leon",
+   "item_url": "https://archive.org/details/thomaeaquinatis0004leon",
+   "catalog": {
+    "title": "Thomae Aquinatis",
+    "volume": "4",
+    "date": "1882",
+    "publisher": null,
+    "contributor": "Internet Archive",
+    "sponsor": null,
+    "imagecount": "542",
+    "possible-copyright-status": null
+   },
+   "page_images": "thomaeaquinatis0004leon_jp2.zip",
+   "page_count": 540,
+   "title_leaves": [
+    {
+     "leaf": 9,
+     "index": 8,
+     "text": "sancti thomae aquinatis ordinis praedicatorum opera omnia this is the yroyerty of southern euangelica seminary tilley maris ra matthews nc"
+    },
+    {
+     "leaf": 11,
+     "index": 10,
+     "text": "sancti thomae aquinatis doctoris angelici opera omnia iussu impensaque leonis txt pm edita tomus quartus pars prima summae theologiae a quaestione i ad quaestionem xlix ad codices manuscriptos uaticanos exacta cum commenta riis thomae de uio catetani ordinis praedicatorum s r e cardinalis cora bt studio fratrum eiusdem ordinis romae hxcdypogoraphia polyglo tela s c de propaganda fide mdccclxxxuiii"
+    },
+    {
+     "leaf": 13,
+     "index": 12,
+     "text": "sanctissimi domini nostri leonis diuina prouidentia poaspsa xr litterae ad eminentissimos ac reuerendissimos dominos hozan nine s dpmiqiniisd lehomam zlgisila ea s r e cardinales e dilectis filiis nostris ioanni simeoni thomae zigliara s r e cardinalibus disco i i wi dilecti filii nostri salutem et apostolicam benedictionem f olumen tertium ex operibus sancti thomae aquinatis quod u nouissimo tempore prodiit curis uestris in lucem perspeximus was ilaboriosa adornatum industria et exquisito iudicio prorsus ut masc non minoris esse pretii quam duo illa priora uideatur qua de re meritas debitasqu"
+    },
+    {
+     "leaf": 14,
+     "index": 13,
+     "text": "nihil habere solent utraque summa familiarius itaque quanto citius illas nitide et emendate quod est diligentiae facultatisque uestrae publicaue ritis tanto magis utilitatem properabitis i iis omnibus qui eiusmodi studiorum dediti sunt generi nobis autem tam gratum feceritis quam quod maxime neque enim estis nescii quam uehementer et quibus de causis optemus ut sapientia angelici doctoris late propagetur quamobrem uoluntati ingenioque uestro rem omnem commendamus intereaque auspicem cae lesttum donorum et paternae beneuolentiae nostrae testem uobis et adiutoribus uestris apostolicam benedictio"
+    },
+    {
+     "leaf": 15,
+     "index": 14,
+     "text": "prae e apto praeclarissimis operibus praestat tanto maiori studio ipsam nitide et emendate e publicare aggressi sunt complures uiri doctrina et eruditione conspicui ut x celebriores tantum editiones ipsarumque curatores commemoremus qui ro lu manam anni omnium operum s thomae editionem iussu et impensis s pii u adornarunt quemadmodum circa alia sancti doctoris scripta omnem adfibue runt diligentiam ut ea expurgata undique fbrorsusque splendida redderent ita curas suas in eo potissimum posuerunt ut theologica summa quam emendatissime imprimeretur ueruntamen uotis curisque adhibitis haud bene ce"
+    },
+    {
+     "leaf": 16,
+     "index": 15,
+     "text": "x constanter adhaesimus et ab omnibus adhaerendum esse non dubitamus qui nolint loco correctionis nouas corruptiones ingerere at quod ad suos manuscriptos codices tunc demum confugeret quando aliquid occurrebat quod obscurum falsum aut dis sonum ab aquinatis ingenio uidebatur hoc certe probare non possumus ea namque nobis insidet experimento firmata opinio codices quantumuis optimos non posse ad accuratam cuiusuis operis recensionem multum subsidii praestare nisi a capite ad cal cem ut dicitur intenta mente et oculis examussim perlustrentur exemplo garciae excitati alii praeclarissimum opus ul"
+    },
+    {
+     "leaf": 17,
+     "index": 16,
+     "text": "xi emendationum donati plures probamus easque suscipimus si tamen a nostris codicibus fidem eis conciliari deprehendimus cum enim ille nullos codices notauerit anceps manet lector an emendatio auctoritati codicum innitatur an ex solo correctoris ingenio prodeat post ea quae hactenus de summae theologicae editionibus delibauimus mirabitur nemo quod uiri docti et in arte critica periti non operae dispendium sed pretium magis facturos se duxerint si curas studiumque suum iterum ac tertio impenderent in eximio opere recognoscendo et typis accuratius excudendo t ioannes nicolai uir eruditione clari"
+    },
+    {
+     "leaf": 18,
+     "index": 17,
+     "text": "xii inquit nitorem spectes ac perfectionem affirmare ausim nec a nobis antehac nec ab aliis unquam plus operis ac studii eius emendationi fuisse tributum id in primis curaui ut optimam et probatissimam ubique lectionem retinerem tum si qua dubia uisa est alteram addidi ceteras uero unde nullus est usus sed fatua quaedam ueterum manu scriptorum ostentatio omnino reieci secundis curis a doctis uiris exornata haec editio purior prae ceteris publicam lucem aspexit sed in hoc minus laudandi claris simi editores quod plus aequo insuper habuerint manuscriptorum codicum uarias le ctiones quasi in ipsi"
+    },
+    {
+     "leaf": 19,
+     "index": 18,
+     "text": "xii codicibus collectas in calce cuiuslibet articuli annotauimus sic enim per se ipse habita ratione numeri et auctoritatis codicum iudicabit de pretio editionum et simul nos ui tabimus iterato agere quod in illis notis iam actum est sufficienter ceterum cuiusuis posterioris editionis curatores conqueruntur quod praecedentes editiones innumeris fere mendis scateant at quomodo ipsi curarunt celebratissimum opus ab his maculis abster gere aut praecessorum laboribus contenti nullum praeterea codicem adhibuerunt aut unum uel alterum consuluerunt tantum aut etiam hic illic solum legerunt unde non m"
+    },
+    {
+     "leaf": 20,
+     "index": 19,
+     "text": "xiu editioni inseruierunt sequentes codices ex bibliotheca apostolica uaticana omnes sunt zz folto et praeter g pergameni a uaticanus saec xir in principio zmezpet summa de theologia edita a fratre thoma de aquino ordinis fratrum praedicatorum in fine explicit liber primus summae fratris thomae de aquino ordinis fratrum praedicatorum magistri in theo logia sequitur index dictus zocae quaestionum et articulorum b ottobonianus foll saec xur uel xiu in principio zzczfzf summa de theologia edita a fratre thoma de aquino ordinis fratrum praedicatorum liber primus in fine explicit finit scriptura ca"
+    },
+    {
+     "leaf": 21,
+     "index": 20,
+     "text": "xu a doctissimo uiro anno absoluta fuisse uerba testantur quae ipsemet de more suo in fine apponit et sic inquit finitur tam diuini operis praesumptuosa expositio romae anno salutis die secunda maii in conuentu s mariae super mineruam anno aetatis meae benedictus deus publicam autem lucem uenetiis aspexerunt una cum textu s thomae anno domini pridie nonas maii impressa summa cum diligentia et studiositate per presbyterum bonetum de locatellis uenerabili fratre patre alberto de castello ueneto sollicitante editioni praefixa est epistola nuncupatoria fratris augustini natalis ragusaei ad marcum "
+    },
+    {
+     "leaf": 23,
+     "index": 22,
+     "text": "prima pars summae theologiae sancti thomae aquinatis cum commentariis cardinalis caietani dpi summar tukor d tuowaz t i"
+    },
+    {
+     "leaf": 25,
+     "index": 24,
+     "text": "ad reuerendissimum in christo patrem d oliuerium carrafam cardinalem neapolitanum episcopum ostiensem protectorem ordinis praedicatorum praefatio in expositionem primae partis summae sancti thomae aquinatis fratris thomae de uio caietani sacrae theologiae professoris eiusdem ordinis praedicatorum ontemplatus aristoteles orbis machinam uniuersi cum uideret suis quae que locis apte disposita summum ilius bonum atque idcirco maximum diuinae sapientiae opus esse ordinem affirmauit hoc etiam pacto egregie dispositum aptatumque hominis ingenium contemplari licet qui sui animi y conceptus ac doctrina"
+    },
+    {
+     "leaf": 26,
+     "index": 25,
+     "text": "dearticulatio quaestionum tum uero sic proprius in singulis earum argumentandi modus ut in hoc scribendi genere facile princeps ubi nulla iudicem turbet inuidia censeatur iam uero ne quis in tam magno aceruo rerum suspicari possit connixisse auctorem faleaumque esse naturam quodammodo ipsam suae indicem ueritatis testemque habet nam si ut aristoteles ipse ait illi sunt apti rerum coniicere ueritatem qui possunt in utramque partem dubitando disquirere quis iam dubitet aquinatem nostrum procul a ueritate non recessisse qui propositis tot millibus quaestionum de humanis diuinisque rebus theoricis"
+    },
+    {
+     "leaf": 27,
+     "index": 26,
+     "text": "m prima pars summae theologiae angelici doctoris sancti thomae aquinatis ordinis praedicatorum cum commentariis thomae de uio caietani eiusdem ordinis s r e cardinalis prologus tm catholicae ueritatis doctor non da uasolum prouectos debet instruere sed i ad eum pertinet etiam incipientes erudire secundum illud apostoli l i ad corinth m tanquam paruulis in christo lac uobis potum dedi non escam propositum nostrae intentionis in hoc opere est ea quae ad christianam religionem pertinent eo modo tradere secundum quod con gruit ad eruditionem incipientium considerauimus namque huius doctrinae no ui"
+    }
+   ],
+   "first_text_page": "cap cap ui n t cf comment lum ui cap m cf num iu cf nom u cap xin n quaestio i articulus ii sed contra est quod augustinus dicit xiu de trinitate huic scientiae attribuitur illud tan tummodo quo fides saluberrima gignitur nutritur defenditur roboratur hoc autem ad nullam scien tiam pertinet nisi ad "
+  },
+  {
+   "identifier": "thomaeaquinatis0006leon",
+   "item_url": "https://archive.org/details/thomaeaquinatis0006leon",
+   "catalog": {
+    "title": "Thomae Aquinatis",
+    "volume": "6",
+    "date": "1882",
+    "publisher": null,
+    "contributor": "Internet Archive",
+    "sponsor": null,
+    "imagecount": "494",
+    "possible-copyright-status": null
+   },
+   "page_images": "thomaeaquinatis0006leon_jp2.zip",
+   "page_count": 492,
+   "title_leaves": [
+    {
+     "leaf": 9,
+     "index": 8,
+     "text": "sancti thomae aquinatis doctoris angelici opera omnia iussu impensaque ps ibus do m edita tomus sextus prima secundae summae theologiae a quaestione i ad quaestionem lxx ad codices manuscriptos uaticanos exacta cum commenta hiis thomae de uio gaietani ordinis praedicatorum s r e cardinalis cura et stuidio fratrum eiusdem ordinis romae ex cpuypographia polygeoty la s c de propaganda fide mdcccxci"
+    },
+    {
+     "leaf": 11,
+     "index": 10,
+     "text": "praefatio i n uic uolumini inseruierunt sequentes codices bibliothecae apostolicae omnes sunt in folio et praeter i pergameni e a uaticanus saec xui foliorum si credis notae ultimi folii yn e sed fola deducenda sunt cum post notam scribatur erronee addenda uero quia folia non fuerunt notata folio aliena et recentiori manu explicit prima pars secundi libri summae editi a fratre thoma de alkin titulos quaestionum exhibet margine superiori indicem habet dorso eiusdem folii manu scriptoris iucipiunt capitula primae partis secundi libri summae editae a fratre thoma de aquino ordinis fratrum praedic"
+    },
+    {
+     "leaf": 12,
+     "index": 11,
+     "text": "quaestio prima dehinc tituli et etiam numeri quaestionum desunt folio post indicem expliciunt capitula primae partis secundi corrector abrasit partis et legit se cundae libri editi a fratre thoma de aquino de ordine fratrum praedicatorum folia reliqua partem quaestionum disputatarum continent g uaticanus saec xi foliorum in principio iucipit secunda etc ut d titulos ante quaestiones exhibet folio incipit index manu posteriori h urbinas saec xu foliorum in principio et fine indicis zucipiunt ex fliciunt capitula primae partis secundi libri editi a sancto thoma de aquino ordinis praedicatorum fo"
+    },
+    {
+     "leaf": 18,
+     "index": 17,
+     "text": "quis sacerdotum non baculo aquinatis innixus in expiandis peccatis populorum non saepe cespitabit eneruati procul dubio erunt ac sine uiribus absque hoc de pulpitis declamantes in tantaque legum affluentia periti caesarei pontificiique iuris inopes et egentes sicuti uero aquinatis thomae inter praedicatores principis fructus decerpere nullus debuit prius quam caietanus thomas in praedicatorii gregis specula constitu tus ita profecto a nullo melius accipiendi sunt atque auidius comedendi quam ab eo qui praedicatores tanta est caritate complexus ut nunc bonos in illis mores confir mans nunc rest"
+    },
+    {
+     "leaf": 19,
+     "index": 18,
+     "text": "prima secundae summae theologiae angelici doctoris sancti thomae aquinatis ordinis praedicatorum cum commen tariis thomae de uio caietani eiusdem ordinis sar e cardinalis ix prologus e fide orth ii cap xir de imagini ii orat in x ui sicut damascenus dicit homo factus ad imaginem dei dicitur se i cundum quod per imaginem signifi catur zntellectuale et arbitrio liberum iet per se polestatirum postquam praedictum est de exemplari scilicet de deo et de his quae processerunt ex diuina potestate secundum eius uoluntatem restat ut consideremus de eius imagine idest de homine secundum quod et ipse est"
+    },
+    {
+     "leaf": 23,
+     "index": 22,
+     "text": "uideparti qu xm art ii uent dist uit iu id art de uerit qu xxiu rt cap ix n s th lect xiu cap lect uir sat ui bh quaestio articulus i ultima in qua consistit felicitas ultima sit imperata apud doctrinam s thomae quoniam ponit uoluntatem et intel lectum naturali motu ferri in deum oblatum cum lumine gloriae haec enim solues intuendo quod loquitur de ho mine inquantum homo et non quatenus diuinae consors est naturae per gloriam et si hanc litterae responsionem notaueris perspicies interpretationem principalis conclusionis responsiuae posi tae in corpore huius articuli scilicet omnes actiones hu "
+    },
+    {
+     "leaf": 28,
+     "index": 27,
+     "text": "in resp ad cap d sque ps th lect cap quaestio boni naturalis tertia ex eo quod habet rationeni primi specificantis et licet prima ratio clarius conuincat et pro pterea illa utitur auctor in responsionibus argumentorum eodem tamen modo omnes clarificant nam sicut repugnat diuitias uerbi gratia ex una parte et uoluptatem ex altera parte constituere simul duo bona completa unius quia sequitur quod neutrum seorsum est sufficiens ac per hoc utrique aliquid deficit et utrumque est incompletum ita repugnat haec eadem constituere simul duo prima bona naturalia quia neutrum esset primum a quo inciperet"
+    },
+    {
+     "leaf": 29,
+     "index": 28,
+     "text": "lp ii n h lect r x cf part l lxxxii art omment n iq ap iii quaestio i articulus uii commentaria cardinalis caietani n sexto articulo unum oportet prae oculis semper ha bere ut non fallamur scilicet distinctionem inter ulti mum finem hominis formaliter uel materialiter quae in articulo septimo exprimuntur ultimus enim finis forma liter nihil aliud est quam bonum perfectum cuiusque ut in quinto dicitur articulo et de ultimo fine formaliter hic sextus articulus uerificatur primo de ultimo autem fine materialiter uerificatur secundario ut scilicet induit illius rationem formalem oportet enim quaec"
+    }
+   ],
+   "first_text_page": "quaestio ii articulus i quaestio secunda de his in quibus hominis beatitudo consistit in octo articulos diuisa tertio utrum in fama siue in gloria ce qu r in id considerandum est de beatitudine quarto utrum in potestate primo quidem in quibus sit secundo quid uae sit tertio qualiter eam consequi pos"
+  },
+  {
+   "identifier": "ilide.info-sancti-thomae-aquinatis-doctoris-angelici-opera-omnia-iussu-impensaqu",
+   "item_url": "https://archive.org/details/ilide.info-sancti-thomae-aquinatis-doctoris-angelici-opera-omnia-iussu-impensaqu",
+   "catalog": {
+    "title": "Opera omnia, iussu impensaque Leonis XIII. P.M. edita T.14",
+    "volume": null,
+    "date": "1882",
+    "publisher": null,
+    "contributor": null,
+    "sponsor": null,
+    "imagecount": null,
+    "possible-copyright-status": null
+   },
+   "page_images": "ilide.info-sancti-thomae-aquinatis-doctoris-angelici-opera-omnia-iussu-impensaque-leonis-xi-pr_97816af75a657519607cd80b93b326e2_jp2.zip",
+   "page_count": 592,
+   "title_leaves": [
+    {
+     "leaf": 6,
+     "index": 6,
+     "text": "sancti thomae aquinatis doctoris angelici opera omnia iussu edita mesndls xi p m tomus decimus quartus summa contra gentiles ad codices manuscriptos praesertim sancti doctoris autographum exacta liber tertius cum commenta riis francisci de syluestris ferrariensis cora eur ssurtuudddioo fratrum praedicatorum romae typis riccardi garroni mcmxxui"
+    },
+    {
+     "leaf": 8,
+     "index": 8,
+     "text": "praefatio in tertium librum summae contra gentiles sancti thomae many"
+    },
+    {
+     "leaf": 9,
+     "index": 9,
+     "text": "piae memoriae a r p mag constantii suermondt o p constantius hermanus suermondt die nouembris in rauenstein neerlandiae natus est peractis ibidem litterarum studiis ordinem praedicatorum ingressus est in conuentu huissensi ubi die octobris uota religiosa emisit superiorum iussu anno romam petiit commissioni s thomae aquinatis operibus edendis tunc nuperrime a leone xiii pont max institutae annume randus huic exinde soli muneri obeundo impendens totam animam ac uitam suam plus annos talis laboris arduitatem sustinuit summa cordis deuotione mirabilique studiorum ardore et assiduitate usque ad ex"
+    },
+    {
+     "leaf": 10,
+     "index": 10,
+     "text": "praefatio quartum et ultimum sequenti reseruantes tomo xu quem quia finito auto grapho superstite non difficillima huius indagatione et reproductione one rabitur breuius proditurum speramus lidem huius qui praecedentis uo luminis fuerunt ordo et ratio comparandi editionem corpori igitur libri additis iussu leonis xiii p m ad singula capitula commentariis francisci de syluestris ferrariensis iterum appendix subiungitur in qua quod in priori appendice pro li bris i et ii incepimus feliciter nunc absoluimus reproductionem scilicet integram reli quae autographi partis cum omnibus suis mutationibus"
+    },
+    {
+     "leaf": 11,
+     "index": 11,
+     "text": "uii circa autographum circa traditionem circa commentaria ferrariensis inter omnia autem longissime eminet quam primum aggrediemur celeberrimam nempe et nobis textum summae contra gentiles critice recensentibus grauissimam quaestionem cui ultimus autographi fasciculus ansam praebet extatenim ibidem quin ullo signo de letionis a textu circumstante distinguatur scriptura quaedam integra super quinque fere columnas sese extendens quae tamen desiderabatur in omnibus codicibus manuscrip tis et editionibus donec eam uccellius primum post sex saecula autographum iterum rescribens tanquam nouum hucusq"
+    },
+    {
+     "leaf": 14,
+     "index": 14,
+     "text": "sequi intenderit facile intelligitur ex comparatione ad traditionem ubi praeceptum quod litterarum combinatioincludit ad actum perductum est istud praeceptum in hoc sine dubio consistebat ut sub transumptoris calamo portiones textus relationem habentes ad litteras ordinem reciperent combi nationis usualis ab cde quo melius positio capitis anecdoti in or dine doctrinae et triplex argumentatio nostra circa ipsius eiectionem intelligantur hic utriusque redactionis cursum ad inuicem comparatum sub iungimus summas tantum res attingentes hi descriptio utriusque redactionis post tractatum de deo in s"
+    },
+    {
+     "leaf": 16,
+     "index": 16,
+     "text": "perat prouidens nempe homini in eo quod ipsi est praeci puum scilicet interiori eius menti ferendae in ultimum finem qui est fruitio ipsius dei ex hoc conceptu duce de mente eleuanda ut fruatur deo euoluautur praecepta diuinae legis primum fidei spei et caritatis quibus menus praeparetur ad diuinam fruitionem deinde pacis habendae cum aliis et cum se quibus menti auxilietur et impedimenta tollantur tum de adiuuanda mente per dei cultum etiam in sensibilibus et corporalibus et de non abstrahenda mente per indebitum horum usum e contra secunda redactio iam ab initio maiorem ostendit continuitate"
+    },
+    {
+     "leaf": 17,
+     "index": 17,
+     "text": "xiu b et in fine eius legimus uerba aeque de leta sic igitur ut ad propositum redeamus apparet ex dictis qualiter diuinum regimen differat a regimine tyrannorum et a regimine regum post hoc immediate sequitur prorsus abrupte post de leta cap pa et pa caput anecdotum seu ca pitulum pa quod diuinum regimen ad ho mines est sicut regimen paternum et pars prior alterius capituli p sine titulo quod exhibet exordium tractatus de consiliis hic paulo post principium sic legitur est autem consideran dum quod mens impeditur quominus libere fe ratur in deum dupliciter uno modo per hoc quod aliae potentiae"
+    },
+    {
+     "leaf": 19,
+     "index": 19,
+     "text": "xui iunctas praecipue uxorem et filios tertio circa res exteriores procurandas quibus homo indiget ad sustentationem uitae ad amputandam igitur sollicitudinem circa patet euidenter fieri non posse ut ad signum e interponas portionem d quae quidquid cete roquin complectetur ex ipso iam autographo saltem continet capitulum in quo demon stratur aliqua in humanis actibus naturaliter recta esse et non solum quasi lege posita ista con sideratio ualde apte claudit considerationem de praeceptis et uiam sternit materiae de consiliis sed hic in medio capitulo de consiliis oratio nem interrumpit interpel"
+    },
+    {
+     "leaf": 20,
+     "index": 20,
+     "text": "ope tabulae praemissae cuiuis haud difficile esset emortui anecdoti membra disiecta in se cunda redactione noua uita florentia reperire ut clarius tamen cuiuis eluceat argumentationis no strae uis circa anecdotum eiiciendum nos ipsi prae ceteris hoc tertium et praecipuum argumen tum perscrutari cupientes rationem eiectionis in itrinsecam ostendemus non iam illam communem sed singulas pro singulis paragraphis peragrando igitur totum campum reuisoris aratro subuersum singulasque colligentes plantas euulsas uideamus harum quantae quae quo loco et modo in nouo horto benefica hortolant instauration"
+    },
+    {
+     "leaf": 21,
+     "index": 21,
+     "text": "xuiii redactione supra sub consequenter materia tractata in istis paragraphis supprimitur alias non resumenda b his ss introducentibus consi derationes de consiliis substituitur in reuisione breuius et succinctius exordium nouum capituli a in quo exordio auctor clare etiam exprimit illum in reui sione aliquantulum mutatum aspectum sensibilium et cor poralium de quo cfr dicta supra sub s repetendo uir tutem et iustitiam non tolli si homo secundum rationem utatur corporalibus et terrenis sed dari consilia solum ad perfectius adhaerendum deo quam iustitia requirit quibus consiliis homini suadetur"
+    },
+    {
+     "leaf": 22,
+     "index": 22,
+     "text": "rit nemo sane post omnia praedicta nos senten tiam ferentesleuitatis accusabit attamen ipsi uelim lectores diiudicent utrum et quo iure anec dotum e textu definitiuo ad cetera elementa pa in appendice relegauerimus cuiuis lectori dili genti et studioso in nostra editione praesto sunt omnia causae documenta eaque insuper non dif ficillima illa intricataque ipsius autographi scrip tura sed nitida forma typis impressa adiuuantibus ulterius conspectu generali supra posito et tabuise concordantiarum infra ponendis ab uccelio nunc discedimus reuersuri ad eum quando ad cetera s thomae autographa eden"
+    },
+    {
+     "leaf": 24,
+     "index": 24,
+     "text": "a b ab quomodo secundum legem dei homo ordinatur ad proximum quod in actibus humanis sunt aliqua recta secundum naturam xx extra autogr et non solum quasi lege posita sodquati nel extra autogr d aasdu o f meme sorb a b de consiliis quae dantur in lege diuina dosfapi io e nn ede c mee lll erra ahtoer e mbempb e zu o ui iuaob a b de errore impugnantium uoluntariam paupertatem ubora ab de modis uiuendi eorum qui uoluntariam paupertatem sequuntur r a r b a b inneubicss dupetts sitpobr sl o mor o pb ua a b solutio rationum supra inductarum contra paupertatem ubra a b solutio eorum quae obiiciebantu"
+    },
+    {
+     "leaf": 25,
+     "index": 25,
+     "text": "xxxil dendum est omnes enim operum s thomae codices manuscripti maxima pro parte spatio breui annorum confecti nimia gaudent ui cinitate ut uel recentissimis cum antiquioribus communis origo per exscriptionem ex eodem exemplari impossibilis aut etiam improbabilis euadat facile igitur a prima textus origine is notati habetur in priori catalogo anni folia non notantur iunior codex paucioribus distare potest genera tionibus quam antiquior quo facto non huic sed illi ceteris nempe paribus maius est ius textuum recensioni intercedendi pro singulis codicibus quid ualeant singulis inquisitionibus sta"
+    },
+    {
+     "leaf": 26,
+     "index": 26,
+     "text": "capituli scilicet haec autem manife stare posse om noster p hic capitulum primum finit noster secundo capitulo inscribens titulum primi et tertio quod incipit sicut et in amploniano f de quo infra ad uerbum assumpta a titulum secundi quo uerbo z incipit capitulum se cundum capitulationi aliorum sese accom modat noster relinquendo primum capitulum sine titulo et in tabula capitulorum scribit prohemium cap r summa omnium capitu lorum est ad a post ordinetur margo addit aliqui libri loco eius quod hic sequitur sic habent propter quod metaphysica quae circa diuina uersatur inter philosophiae parte"
+    },
+    {
+     "leaf": 27,
+     "index": 27,
+     "text": "xxiu s dre copicis awploniani f habitudine ad traditionem pa et ad a duplici titulo bene distincto haec traditio pa quamuis rarior et nonnisi potius fragmentaria quam continua exi stens editioni nostrae magni momenti est ex una parte in omnibus locis nunquam posterioribus reuisionibus mu tatis inseruit restitutioni textus nostri tanquam textus in dependens a cetera traditione communissima et com muniori b et hoc modo rarissime quidem cum ea sola contra et o legimus non semel tamen lectiones q con tra adoptatas confirmat ex altera parte multarum sen tentiarum argumentorum et integrorum capitulo"
+    },
+    {
+     "leaf": 28,
+     "index": 28,
+     "text": "mzsoli contra ceteram traditionem in his mz exhibent lectionem pa approbatas praesentia autographi pa a nobis recognits sodbe at que tuii rer cios ra aoo sltieoes mnsoli contra ceteram traditionem nora scimus quandoque in locis ubi z negatiue tantum allegatur lectionem uariantem nsolus confirmari ab m necessarie tamen extra ambitum huius elenchi remanent in quo n nisi mediantibus uariantibus z positiuis ad m non confertur de cetero casus isti rariores sunt anzsoli contra ceteram traditionem ante collationem cum m confirmatae a m ctr supra mnzsoli remanent lectiones nzsoli in his ultimis m stat"
+    }
+   ],
+   "first_text_page": "b m supra ras b pmpa dicitur m a aliquid m ii m cum aliis contra textum nostrum a ubi adest et contra z b cum b b cum n a n sm cum a contra z nd b cum npa agr p b enpc b ceteri ceteri goa ceteri a adnbpc b bhypcsupras b ceteri a ceteri b ceteri a ceteri n a adesgypc a egnwy smcsn ceteri detza e w cu"
+  },
+  {
+   "identifier": "opera_omnia_1-8_1882-sancti_thomae_aquinatis",
+   "item_url": "https://archive.org/details/opera_omnia_1-8_1882-sancti_thomae_aquinatis",
+   "catalog": {
+    "title": "Opera omnia 1-8",
+    "volume": null,
+    "date": "1882",
+    "publisher": null,
+    "contributor": null,
+    "sponsor": null,
+    "imagecount": null,
+    "possible-copyright-status": null
+   },
+   "page_images": null,
+   "error": "no page text"
+  },
+  {
+   "identifier": "operaomniathomae01thom",
+   "item_url": "https://archive.org/details/operaomniathomae01thom",
+   "catalog": {
+    "title": "Opera omnia Thomae Aquinatis",
+    "volume": "v.1",
+    "date": "1889",
+    "publisher": "Parisiis : Vivès",
+    "contributor": "Boston College",
+    "sponsor": "Boston Library Consortium Member Libraries",
+    "imagecount": "706",
+    "possible-copyright-status": null
+   },
+   "page_images": "operaomniathomae01thom_jp2.zip",
+   "page_count": 702,
+   "title_leaves": [
+    {
+     "leaf": 7,
+     "index": 6,
+     "text": "diui dctrs angelici opera omnia summa theologica"
+    },
+    {
+     "leaf": 9,
+     "index": 8,
+     "text": "dctrs angelici diui t h m m opera omnia summa theologica il"
+    },
+    {
+     "leaf": 11,
+     "index": 10,
+     "text": "doctoris angelici diui thomi aquinatis sacri rdiss f f piidicatrqi opera omnia siue antehac excusa siue etiam anecdota ex editionibus uetustis et decimi tertii siecull codicibus religiose castigata i pro autiiutatibus ad fidem uulgatas uersionis accuratiorumque patrologe textuum nunc primum reuocata notis historicis criticis philosophicis theologicis cunctas illustrantibus controuersias occasione dogmatum sancti autiioris exortas sollicite ornata studio ac labore stanislai iduardi frette et pauli mare sacerdotum scholaiquo thounsiicie alumnorum i r i uolumen primum summa theologica fi a bl bb "
+    },
+    {
+     "leaf": 13,
+     "index": 12,
+     "text": "doctoris angelici diui thomi aquinatis opera omnia siue antehac excusa siue etiam anecdota ex editionibus yetustis et decimi tertii saxuli codicibus religiose castigata pro authoritatibus ad fidem yulgatai uersionis accuratiori aique patrologle textuum nunc primum reuocata notis historicis criticis philosophicis theologicis cunctas illustrantibus controuersias occasione dogmatum sancti autiioris exortas sollicite ornata studio ac labore stanislai iduardi frette et pauli mare sacerdotum scholaequo thonustics alumnorum uolumen primum summa theologica r uis isi asa a seu summa natui alis parisiis"
+    },
+    {
+     "leaf": 23,
+     "index": 20,
+     "text": "priefatio generalis ix inter astra caeli sol ea torrente sui luminis statim obscura facienf hunc elegerat et prseelegerat ac praeparauerat deus pater tamen harduinus summa theologica quatuor uoluminibus uita doc toris angelici uno praeterea uolumine censuram dilatauit uix existentia ipsa s tbomae de aquino admittenda esset falsae sunt bullae urbani papae u de eo falsa de conuersatione et miraculis illius inquisitionis acta fictitia forsitan discordia mendicantium et parisiensis uniuersitatis et breuius mytbica tota s tbomae de aquino historia quomodo thomas iste suis illustrasset commen tariis"
+    },
+    {
+     "leaf": 26,
+     "index": 23,
+     "text": "xii priefatio generalis ob exortas academicos inter et mendicantes turbas nec legit nec magister fuit anno millesimo ducentesimo quinquagesimo quinto moro ueteri quinqua gesimo sexto more nouo mense februario a cancellario parisiensis uniuersi tatis licentiatus non tamen magister agnosci potuit hinc uocante fr hum berto de romans magistro generali ordinis ad alexandrum papam iu romam se contulit certum est ipsum cum dicto humberto et s bonauentura et alberto magno anagniae contra guillelmum de sancto amore iura ordinum mendi cantium uindicasse mense quidem septembri sententia uero contra guill"
+    },
+    {
+     "leaf": 27,
+     "index": 24,
+     "text": "praefatio generalis xiii urbano papa iu catenam auream euangelistarum inchoauerat ipsique nun cupauerat matthaeum sed cum anno millesimo ducentesimo sexagesimo quarto praedictus ohiisset summus pontifex caeteros euangelistas hannihaldo de hannibaldis sanctae romanae ecclesiae cardinali s tliomas dicauit non ambigitur eumdem sanctum in italia disputasse questiones de potentia dei et quinque uel sex quodlibeta sub glemente papa iu ab anno millesimo ducentesimo sexagesimo quinto ad annum millesimum ducentesimum sexa gesimum nonum ab aliis non tamen cessans edendis primam et primam secundae partis"
+    },
+    {
+     "leaf": 28,
+     "index": 25,
+     "text": "xiu piuefatio generalis et longae adorationis et glorificationis salutauit et adorauit ipsum et ante sumptionem corporis dixit sumo te pretium redemptionis animae mese sumo te uiaticum peregrinationis mese pro cuius amore uigilaui et laboraui et prsedicaui te docui nihil unquam contra te dixi sed si quid ignorans non sum pertinax in sensu meo si quid male dixi totum relinquo correctioni ecclesiae romanae rumor quidam iuit ipsum lento ueneno sublatum fuisse per uoluntatem garoli regis siciliae ne comites de aquino potentiores euaderent si fieret ipse thomas sanctae romanae ecclesiae cardinalis "
+    },
+    {
+     "leaf": 30,
+     "index": 27,
+     "text": "xui huefatio generalis torum frequenter leguntur sed et omnes alii ordines radiis ipsius illustrari uoluerunt et doctissimus p peronne e celeberrima societate iesu nuper scripsit nostra studiorum ratio theologiae professores iubet eum ut doctorem suum habere iegidius de roma longe antea dixerat fuissent ipsi scientes et intelli gentes fratres praedicatores si uoluissent et nobis non communicauissent scripta fr thomae et albertus magnus finem in scripturis suis imposuit omnibus laboran tibus usque ad finem saeculi et in litteris stepbani episcopi parisiensis et doctorum eiusdem urbis ap pellatu"
+    },
+    {
+     "leaf": 31,
+     "index": 28,
+     "text": "priefatio generalis xuii contra retrahentes a religione de sortibus de forma absolutionis contra errores graecorum solutio xx ui quaestionum de regimine iudaeorum solutio xllll quaestionum solutio ui quaestionum de ente et essentia de mixtione elementorum de motu cordis de unitate intellectus de aeternitate mundi in primam decretalem in secundam decretalem de articulis fidei et sacramentis bi euis compilatio theologiae libri quatuor super sententias tres partes summae de quaestionibus disputatis parisiis de ueri tate et ultra in italia de potentia et ultra iterum parisiis de uirtutibus et ultr"
+    }
+   ],
+   "first_text_page": "xix priefatio generalis seorsim excerpsisse apocrypha extra textum eiecisse auctoritates ss patrum uel non recte allegatas uel altero patri concessas emendasse omnes et suis refudisse auctoribus in collatione quidem operum d tbomae ad manuscripta nobis cura fuit textum non solum quoad loca controuer"
   }
  ],
  "search_hits_not_probed": [
@@ -3513,6 +3991,13 @@
   },
   {
    "contributor": "National Central Library of Rome",
+   "date": "1570-01-01T00:00:00Z",
+   "identifier": "bub_gb_Bm0U50h8oBoC",
+   "imagecount": 586,
+   "title": "Diui Thomae Aquinatis ... Opera omnia Tomus vndecimus. D. Thomae Aquinatis doctoris angelici, complectens Primam secundae & Secundam secundae Summae theologiae cum commentariis r.d.d. Thomae de Vio, Caietani, ... Quarum quaestiones & articulos, & quae in commentariis continentur, indices proprijs appositi locis ostendunt"
+  },
+  {
+   "contributor": "National Central Library of Rome",
    "date": "1588-01-01T00:00:00Z",
    "identifier": "bub_gb_D3aglfzKxvwC",
    "imagecount": 1029,
@@ -3601,6 +4086,13 @@
    "identifier": "bub_gb_WAQ3sm2e1_oC",
    "imagecount": 419,
    "title": "Summa sacrae theologiae in tres partes diuisa, et quatuor distincta tomis, d. Thoma Aquinate ... authore, cum r.mi Thomae à Vio Caietani ... commentariis, ... praeter authoris Quotlibeta; Caietani opuscula; Hunnaei De sacramentis Ecclesiae axiomata, necnon Cathechismus eiusdem; sex copiosissimos indices; .. Opuscula omnia Thoma"
+  },
+  {
+   "contributor": "National Central Library of Rome",
+   "date": "1570-01-01T00:00:00Z",
+   "identifier": "bub_gb_Yv3_1eiasQ0C",
+   "imagecount": 658,
+   "title": "Diui Thomae Aquinatis ... Opera omnia Tomus duodecimus. D. Thomae Aquinatis doctoris Angelici complectens Tertiam partem Summae theologiae cum commentariis ... d.d. Thomae de Vio Caietani, ... Cuius quaestiones ac titulos, & quae commentariis continentur, indices qui sequuntur ostendunt"
   },
   {
    "contributor": "University of Turin",
@@ -4002,16 +4494,6 @@
    "volume": "34"
   },
   {
-   "date": "1882-01-01T00:00:00Z",
-   "identifier": "ilide.info-sancti-thomae-aquinatis-doctoris-angelici-opera-omnia-iussu-impensaqu",
-   "title": "Opera omnia, iussu impensaque Leonis XIII. P.M. edita T.14"
-  },
-  {
-   "date": "1882-01-01T00:00:00Z",
-   "identifier": "opera_omnia_1-8_1882-sancti_thomae_aquinatis",
-   "title": "Opera omnia 1-8"
-  },
-  {
    "contributor": "Internet Archive",
    "date": "1882-01-01T00:00:00Z",
    "identifier": "operaomnia0000thom_g2t3",
@@ -4097,14 +4579,6 @@
    "identifier": "operaomniaimitat0000thom",
    "imagecount": 562,
    "title": "opera omnia; imitatione christi"
-  },
-  {
-   "contributor": "Boston College",
-   "date": "1889-01-01T00:00:00Z",
-   "identifier": "operaomniathomae01thom",
-   "imagecount": 706,
-   "title": "Opera omnia Thomae Aquinatis",
-   "volume": "v.1"
   },
   {
    "contributor": "unknown library",
@@ -4230,29 +4704,6 @@
    "imagecount": 812,
    "title": "Theologia moralis universa; angelici praeceptoris Thomae Aquinatis auctoritate confirmata ac pluribus conscientiae casibus explanata. Additis Leonis XIII Pontificis M. literis encyclicis constitutione quae censuras limitat [etc.] Cura et studio J.A. Del Vecchio",
    "volume": "2"
-  },
-  {
-   "contributor": "Internet Archive",
-   "date": "1892-01-01T00:00:00Z",
-   "identifier": "thomaeaquinatis0000leon",
-   "imagecount": 380,
-   "title": "Thomae Aquinatis"
-  },
-  {
-   "contributor": "Internet Archive",
-   "date": "1882-01-01T00:00:00Z",
-   "identifier": "thomaeaquinatis0004leon",
-   "imagecount": 542,
-   "title": "Thomae Aquinatis",
-   "volume": "4"
-  },
-  {
-   "contributor": "Internet Archive",
-   "date": "1882-01-01T00:00:00Z",
-   "identifier": "thomaeaquinatis0006leon",
-   "imagecount": 494,
-   "title": "Thomae Aquinatis",
-   "volume": "6"
   }
  ]
 }
