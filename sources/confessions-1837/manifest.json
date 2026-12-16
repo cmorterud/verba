@@ -1,0 +1,2161 @@
+{
+ "id": "confessions-1837",
+ "edition": {
+  "work": "Augustine, Confessiones",
+  "title": "S. Aurelii Augustini Confessiones, ad fidem codicum Lipsiensium et editionum antiquiorum recognitae",
+  "place": "Leipzig (Tauchnitz)",
+  "year": 1837,
+  "note": "First printing of the Leipzig Tauchnitz edition; the 1886 scan in sources/confessions is a later printing from the same plates (identical line breaks), used as a cross-check. Title page on leaf 7 (read from the Archive's page text).",
+  "public_domain": "Published 1837: public domain in the United States (published before 1931) and everywhere the term is life plus 70 years or less."
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "identifier": "saureliiaugustin00augu",
+  "item_url": "https://archive.org/details/saureliiaugustin00augu",
+  "title": "S. Aurelii Augustini confessiones : ad fidem Codicum Lipsiensium et editionum antiquiorum recognitas",
+  "volume": null,
+  "date": "1837",
+  "digitized_by": "Wellesley College Library",
+  "page_images": {
+   "file": "saureliiaugustin00augu_jp2.zip",
+   "md5": "aca115c3cae15847df987551ab6c9567",
+   "sha1": "0b821c72e70d1f8acf8dea9775e8afc4b3032dba",
+   "size": "110114315"
+  }
+ },
+ "mirror_base": null,
+ "find": {
+  "note": "Pages set from the Archive's page text: Book 1 begins on leaf 27 ('liber primus ... magnus es'), Book 13 ends on leaf 314 ('permansionem sempiternam')."
+ },
+ "pages": [
+  {
+   "leaf": 7,
+   "role": "title",
+   "file": "saureliiaugustin00augu_0007.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0007.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 27,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0027.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0027.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 28,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0028.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0028.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 29,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0029.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0029.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 30,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0030.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0030.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 31,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0031.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0031.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 32,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0032.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0032.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 33,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0033.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0033.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 34,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0034.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0034.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 35,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0035.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0035.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 36,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0036.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0036.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 37,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0037.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0037.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 38,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0038.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0038.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 39,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0039.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0039.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 40,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0040.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0040.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 41,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0041.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0041.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 42,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0042.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0042.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 43,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0043.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0043.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 44,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0044.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0044.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 45,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0045.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0045.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 46,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0046.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0046.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 47,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0047.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0047.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 48,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0048.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0048.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 49,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0049.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0049.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 50,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0050.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0050.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 51,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0051.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0051.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 52,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0052.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0052.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 53,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0053.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0053.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 54,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0054.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0054.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 55,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0055.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0055.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 56,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0056.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0056.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 57,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0057.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0057.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 58,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0058.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0058.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 59,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0059.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0059.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 60,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0060.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0060.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 61,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0061.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0061.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 62,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0062.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0062.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 63,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0063.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0063.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 64,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0064.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0064.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 65,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0065.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0065.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 66,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0066.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0066.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 67,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0067.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0067.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 68,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0068.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0068.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 69,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0069.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0069.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 70,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0070.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0070.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 71,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0071.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0071.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 72,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0072.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0072.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 73,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0073.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0073.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 74,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0074.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0074.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 75,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0075.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0075.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 76,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0076.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0076.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 77,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0077.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0077.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 78,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0078.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0078.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 79,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0079.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0079.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 80,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0080.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0080.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 81,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0081.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0081.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 82,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0082.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0082.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 83,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0083.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0083.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 84,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0084.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0084.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 85,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0085.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0085.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 86,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0086.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0086.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 87,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0087.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0087.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 88,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0088.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0088.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 89,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0089.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0089.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 90,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0090.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0090.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 91,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0091.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0091.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 92,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0092.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0092.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 93,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0093.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0093.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 94,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0094.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0094.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 95,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0095.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0095.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 96,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0096.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0096.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 97,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0097.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0097.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 98,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0098.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0098.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 99,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0099.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0099.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 100,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0100.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0100.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 101,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0101.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0101.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 102,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0102.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0102.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 103,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0103.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0103.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 104,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0104.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0104.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 105,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0105.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0105.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 106,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0106.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0106.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 107,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0107.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0107.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 108,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0108.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0108.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 109,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0109.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0109.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 110,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0110.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0110.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 111,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0111.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0111.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 112,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0112.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0112.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 113,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0113.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0113.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 114,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0114.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0114.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 115,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0115.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0115.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 116,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0116.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0116.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 117,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0117.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0117.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 118,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0118.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0118.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 119,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0119.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0119.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 120,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0120.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0120.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 121,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0121.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0121.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 122,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0122.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0122.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 123,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0123.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0123.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 124,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0124.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0124.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 125,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0125.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0125.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 126,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0126.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0126.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 127,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0127.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0127.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 128,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0128.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0128.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 129,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0129.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0129.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 130,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0130.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0130.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 131,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0131.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0131.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 132,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0132.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0132.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 133,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0133.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0133.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 134,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0134.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0134.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 135,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0135.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0135.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 136,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0136.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0136.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 137,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0137.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0137.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 138,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0138.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0138.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 139,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0139.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0139.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 140,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0140.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0140.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 141,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0141.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0141.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 142,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0142.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0142.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 143,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0143.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0143.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 144,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0144.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0144.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 145,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0145.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0145.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 146,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0146.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0146.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 147,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0147.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0147.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 148,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0148.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0148.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 149,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0149.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0149.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 150,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0150.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0150.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 151,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0151.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0151.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 152,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0152.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0152.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 153,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0153.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0153.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 154,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0154.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0154.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 155,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0155.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0155.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 156,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0156.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0156.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 157,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0157.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0157.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 158,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0158.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0158.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 159,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0159.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0159.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 160,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0160.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0160.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 161,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0161.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0161.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 162,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0162.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0162.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 163,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0163.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0163.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 164,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0164.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0164.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 165,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0165.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0165.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 166,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0166.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0166.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 167,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0167.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0167.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 168,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0168.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0168.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 169,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0169.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0169.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 170,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0170.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0170.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 171,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0171.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0171.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 172,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0172.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0172.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 173,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0173.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0173.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 174,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0174.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0174.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 175,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0175.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0175.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 176,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0176.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0176.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 177,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0177.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0177.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 178,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0178.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0178.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 179,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0179.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0179.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 180,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0180.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0180.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 181,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0181.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0181.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 182,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0182.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0182.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 183,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0183.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0183.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 184,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0184.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0184.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 185,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0185.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0185.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 186,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0186.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0186.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 187,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0187.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0187.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 188,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0188.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0188.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 189,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0189.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0189.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 190,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0190.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0190.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 191,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0191.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0191.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 192,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0192.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0192.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 193,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0193.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0193.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 194,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0194.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0194.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 195,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0195.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0195.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 196,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0196.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0196.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 197,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0197.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0197.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 198,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0198.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0198.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 199,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0199.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0199.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 200,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0200.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0200.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 201,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0201.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0201.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 202,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0202.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0202.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 203,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0203.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0203.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 204,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0204.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0204.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 205,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0205.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0205.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 206,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0206.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0206.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 207,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0207.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0207.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 208,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0208.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0208.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 209,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0209.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0209.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 210,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0210.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0210.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 211,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0211.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0211.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 212,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0212.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0212.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 213,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0213.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0213.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 214,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0214.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0214.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 215,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0215.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0215.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 216,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0216.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0216.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 217,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0217.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0217.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 218,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0218.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0218.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 219,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0219.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0219.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 220,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0220.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0220.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 221,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0221.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0221.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 222,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0222.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0222.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 223,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0223.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0223.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 224,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0224.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0224.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 225,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0225.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0225.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 226,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0226.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0226.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 227,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0227.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0227.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 228,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0228.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0228.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 229,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0229.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0229.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 230,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0230.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0230.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 231,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0231.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0231.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 232,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0232.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0232.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 233,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0233.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0233.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 234,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0234.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0234.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 235,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0235.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0235.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 236,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0236.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0236.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 237,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0237.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0237.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 238,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0238.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0238.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 239,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0239.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0239.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 240,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0240.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0240.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 241,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0241.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0241.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 242,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0242.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0242.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 243,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0243.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0243.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 244,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0244.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0244.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 245,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0245.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0245.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 246,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0246.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0246.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 247,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0247.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0247.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 248,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0248.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0248.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 249,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0249.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0249.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 250,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0250.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0250.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 251,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0251.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0251.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 252,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0252.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0252.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 253,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0253.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0253.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 254,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0254.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0254.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 255,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0255.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0255.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 256,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0256.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0256.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 257,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0257.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0257.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 258,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0258.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0258.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 259,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0259.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0259.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 260,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0260.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0260.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 261,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0261.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0261.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 262,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0262.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0262.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 263,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0263.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0263.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 264,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0264.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0264.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 265,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0265.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0265.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 266,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0266.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0266.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 267,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0267.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0267.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 268,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0268.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0268.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 269,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0269.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0269.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 270,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0270.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0270.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 271,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0271.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0271.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 272,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0272.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0272.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 273,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0273.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0273.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 274,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0274.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0274.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 275,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0275.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0275.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 276,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0276.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0276.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 277,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0277.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0277.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 278,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0278.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0278.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 279,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0279.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0279.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 280,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0280.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0280.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 281,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0281.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0281.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 282,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0282.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0282.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 283,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0283.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0283.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 284,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0284.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0284.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 285,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0285.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0285.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 286,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0286.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0286.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 287,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0287.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0287.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 288,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0288.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0288.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 289,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0289.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0289.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 290,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0290.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0290.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 291,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0291.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0291.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 292,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0292.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0292.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 293,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0293.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0293.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 294,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0294.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0294.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 295,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0295.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0295.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 296,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0296.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0296.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 297,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0297.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0297.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 298,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0298.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0298.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 299,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0299.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0299.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 300,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0300.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0300.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 301,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0301.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0301.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 302,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0302.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0302.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 303,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0303.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0303.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 304,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0304.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0304.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 305,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0305.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0305.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 306,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0306.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0306.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 307,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0307.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0307.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 308,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0308.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0308.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 309,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0309.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0309.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 310,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0310.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0310.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 311,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0311.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0311.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 312,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0312.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0312.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 313,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0313.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0313.jp2",
+   "sha256": null
+  },
+  {
+   "leaf": 314,
+   "role": "text",
+   "file": "saureliiaugustin00augu_0314.jp2",
+   "url": "https://archive.org/download/saureliiaugustin00augu/saureliiaugustin00augu_jp2.zip/saureliiaugustin00augu_jp2/saureliiaugustin00augu_0314.jp2",
+   "sha256": null
+  }
+ ],
+ "compare": [
+  {
+   "text": "confessions/1.json",
+   "out": "compare-book1",
+   "leaves": [
+    27,
+    47
+   ]
+  },
+  {
+   "text": "confessions/2.json",
+   "out": "compare-book2",
+   "leaves": [
+    43,
+    59
+   ]
+  },
+  {
+   "text": "confessions/3.json",
+   "out": "compare-book3",
+   "leaves": [
+    53,
+    72
+   ]
+  },
+  {
+   "text": "confessions/4.json",
+   "out": "compare-book4",
+   "leaves": [
+    66,
+    92
+   ]
+  },
+  {
+   "text": "confessions/5.json",
+   "out": "compare-book5",
+   "leaves": [
+    86,
+    108
+   ]
+  },
+  {
+   "text": "confessions/6.json",
+   "out": "compare-book6",
+   "leaves": [
+    102,
+    129
+   ]
+  },
+  {
+   "text": "confessions/7.json",
+   "out": "compare-book7",
+   "leaves": [
+    123,
+    152
+   ]
+  },
+  {
+   "text": "confessions/8.json",
+   "out": "compare-book8",
+   "leaves": [
+    146,
+    172
+   ]
+  },
+  {
+   "text": "confessions/9.json",
+   "out": "compare-book9",
+   "leaves": [
+    166,
+    194
+   ]
+  },
+  {
+   "text": "confessions/10.json",
+   "out": "compare-book10",
+   "leaves": [
+    188,
+    236
+   ]
+  },
+  {
+   "text": "confessions/11.json",
+   "out": "compare-book11",
+   "leaves": [
+    230,
+    260
+   ]
+  },
+  {
+   "text": "confessions/12.json",
+   "out": "compare-book12",
+   "leaves": [
+    254,
+    286
+   ]
+  },
+  {
+   "text": "confessions/13.json",
+   "out": "compare-book13",
+   "leaves": [
+    280,
+    314
+   ]
+  }
+ ]
+}
