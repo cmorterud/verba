@@ -1,0 +1,32 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+name: Set up OCR
+description: Install Tesseract with its Latin model and the adopted fine-tuned model (tools/ocr/model.json), checking its hash; sets OCR_LANG.
+inputs:
+  token:
+    description: GitHub token, to download the model from its release
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Install Tesseract with its Latin model, and poppler for PDF scans
+      shell: bash
+      run: |
+        # Ubuntu's package servers sometimes fail for a moment: try a few times
+        for i in 1 2 3 4; do
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat poppler-utils && break
+          [ $i = 4 ] && exit 1; echo "apt failed, retrying in $((i * 20))s"; sleep $((i * 20))
+        done
+        pip install -q -r tools/ocr/requirements.txt
+
+    - name: Get the adopted OCR model, checking its hash
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+      run: |
+        [ -f tools/ocr/model.json ] || { echo "no trained model adopted: using stock lat"; exit 0; }
+        eval "$(python3 -c 'import json; m = json.load(open("tools/ocr/model.json")); print("\n".join(f"M_{k.upper()}={v}" for k, v in m.items() if k != "about"))')"
+        mkdir -p /tmp/model
+        gh release download "$M_RELEASE_TAG" -p "$M_ASSET" -D /tmp/model --clobber
+        echo "$M_SHA256  /tmp/model/$M_ASSET" | sha256sum -c
+        sudo cp "/tmp/model/$M_ASSET" "$(dirname "$(find /usr/share/tesseract-ocr -name lat.traineddata | head -1)")/"
+        echo "OCR_LANG=$M_LANG" >> "$GITHUB_ENV"
