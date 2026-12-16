@@ -148,6 +148,7 @@ def prepare(page, scans_dir, out_dir):
 def main(manifest_path, scans_dir, out_dir, ocr_dir):
     manifest = load_manifest(manifest_path)
     os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(ocr_dir, exist_ok=True)
     cv2.setNumThreads(1)
     with ThreadPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         recs = list(pool.map(lambda p: prepare(p, scans_dir, out_dir), manifest["pages"]))

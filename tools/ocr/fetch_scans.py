@@ -19,6 +19,8 @@ usage: python3 tools/ocr/fetch_scans.py <manifest.json> <scan-dir> [--pin]
 """
 import glob
 import hashlib
+import shutil
+import tarfile
 import http.client
 import os
 import subprocess
@@ -46,6 +48,31 @@ def download(url, dest, tries=5):
                 raise
             print(f"  retrying {url} after: {e!r}", file=sys.stderr)
             time.sleep(2 ** attempt)
+
+
+def fetch_originals(manifest, scan_dir):
+    """Download the originals' tar once, check it against the published sha1/md5, and
+    take out the pages the manifest needs. One download is much faster than asking the
+    Archive for each page inside the tar."""
+    info = manifest["scan"].get("original_images") or {}
+    need = [p["original"] for p in manifest["pages"] if p.get("original")
+            and not (os.path.exists(os.path.join(scan_dir, p["original"]["file"]))
+                     and p["original"].get("sha256") == sha256_file(os.path.join(scan_dir, p["original"]["file"])))]
+    if not need or not info.get("name"):
+        return
+    ident = manifest["scan"]["identifier"]
+    tar_path = os.path.join(scan_dir, info["name"])
+    download(f"https://archive.org/download/{ident}/{info['name']}", tar_path)
+    fetch_pdf({"file": info["name"], "url": None, "sha1": info.get("sha1"), "md5": info.get("md5")}, scan_dir)
+    wanted = {o["file"] for o in need}
+    with tarfile.open(tar_path) as tar:
+        for m in tar:
+            name = os.path.basename(m.name)
+            if m.isfile() and name in wanted:
+                with tar.extractfile(m) as src, open(os.path.join(scan_dir, name), "wb") as dst:
+                    shutil.copyfileobj(src, dst)
+    os.remove(tar_path)
+    print(f"took {len(wanted)} original pages from {info['name']}")
 
 
 def fetch_pdf(pdf, scan_dir):
@@ -91,6 +118,7 @@ def main(manifest_path, scan_dir, pin):
     pdf = manifest.get("scan", {}).get("pdf")
     pdf_path = None
     pinned = 0
+    fetch_originals(manifest, scan_dir)
     for page in manifest["pages"]:
         orig = page.get("original")
         if orig:  # the camera's original image (add_originals.py), checked the same way
