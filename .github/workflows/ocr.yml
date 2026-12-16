@@ -318,6 +318,11 @@ jobs:
           other_manifest=$(ls sources/$other/manifest.json sources/$other/scan-manifest.json 2>/dev/null | head -1 || true)
           python3 tools/vulgate/crosscheck.py "$other_manifest" ocr/$other "$MANIFEST" ocr/$SOURCE ocr/$SOURCE bible 2>&1 | tee -a "$LOG"
 
+      # Where each of the site's words was read on each scan, for the reader's word popup
+      - name: Place the site's words on the scans
+        if: startsWith(env.SOURCE, 'confessions')
+        run: python3 tools/ocr/scan_map.py confessions 2>&1 | tee -a "$LOG"
+
       - name: Report the failure
         if: failure()
         run: |
@@ -332,6 +337,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sources/$SOURCE
           if [ -d ocr/$SOURCE ]; then git add ocr/$SOURCE; fi
+          if [ -d confessions/scan ]; then git add confessions/scan; fi
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -q -m "OCR $SOURCE from scans" -m "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           # the branch may have moved on while this ran (another source's results, or a

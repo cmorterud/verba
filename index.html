@@ -270,6 +270,15 @@ table.guide td,table.guide th{white-space:normal}
 .pop .ps{color:var(--ink);margin:2px 0 4px}
 .pop .pa{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .pop .pa button,.pop .pa a{min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-weight:600;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.pop .pscan{border-top:1px solid var(--line);margin-top:10px;padding-top:6px}
+.pop .pscan summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;display:flex;align-items:center}
+.pop .scrop{position:relative;overflow:hidden;width:100%;background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:6px;margin:5px 0}
+.pop .scrop img{position:absolute;max-width:none;height:auto}
+.pop .scrop.sfail{display:none}
+.pop .sbox{position:absolute;outline:2px solid var(--red);outline-offset:1px;border-radius:2px;background:#c0392b22}
+.pop .salt .scrop{width:70%}
+.pop .sother{margin:10px 0 0;font-weight:600}
+.pop .pc a,.pop .pn a{color:inherit}
 .backbar{margin:0 0 12px}
 .backbar a{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 14px;color:var(--ink);text-decoration:none}
 @media(max-width:600px){.pop{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:100%;border-radius:16px 16px 0 0;max-height:62vh;padding-bottom:calc(14px + env(safe-area-inset-bottom))}}
@@ -961,10 +970,10 @@ async function renderConf(section) {
     const label = "Caput " + cap.rom + (cap.title ? " — " + (cap.title.length > 52 ? cap.title.slice(0, 52) + "…" : cap.title) : "");
     return `<option value="${cap.n}">${esc(label)}</option>`;
   }).join("");
-  const sumHTML = data.summary ? `<p class="rsum">${verseHTML(data.summary, false, false)[0]}</p>` : "";
+  const sumHTML = data.summary ? `<p class="rsum" data-k="sum">${verseHTML(data.summary, false, false)[0]}</p>` : "";
   $("cText").innerHTML = sumHTML + data.caps.map((cap) => {
-    const hd = `<h3 class="chhd" id="ccap-${cap.n}">Caput ${esc(cap.rom)}</h3>` + (cap.title ? `<p class="chsub">${verseHTML(cap.title, false, false)[0]}</p>` : "");
-    const body = cap.secs.map(([s, t]) => `<p class="v" id="cs${s}"><a class="vn" href="#conf-${b.id}-${s}" title="Link to this section">${s}</a>${verseHTML(t, false, false)[0]}</p>`).join("");
+    const hd = `<h3 class="chhd" id="ccap-${cap.n}">Caput ${esc(cap.rom)}</h3>` + (cap.title ? `<p class="chsub" data-k="t${cap.n}">${verseHTML(cap.title, false, false)[0]}</p>` : "");
+    const body = cap.secs.map(([s, t]) => `<p class="v" id="cs${s}" data-k="${s}"><a class="vn" href="#conf-${b.id}-${s}" title="Link to this section">${s}</a>${verseHTML(t, false, false)[0]}</p>`).join("");
     return hd + body;
   }).join("");
   ["cPrev", "cPrev2"].forEach((id) => ($(id).disabled = idx === 0));
@@ -1021,13 +1030,103 @@ function popHTML(word) {
   h += `<div class="pa"><a class="btnlink" href="${wordHref(word)}" data-full="${esc(word)}">Full entry and tables</a></div>`;
   return h;
 }
+
+// ---------- Where a word was read: the printed page ----------
+// confessions/scan/ (tools/ocr/scan_map.py) places every word of the text on each scan of
+// the printed edition; the page images are web copies in the R2 bucket
+// (tools/mirror/web_pages.py). The popup shows a crop of the primary scan around the word,
+// then the same spot in the other scans of the edition.
+const scanIdx = new Map(), scanBooks = new Map();
+let scanOpen = false;
+try { scanOpen = localStorage.getItem("verba-scan") === "1"; } catch (e) {}
+async function scanIndex(text) {
+  if (!scanIdx.has(text)) scanIdx.set(text, getJSON(text + "/scan/index.json").catch(() => null));
+  return scanIdx.get(text);
+}
+async function scanBook(text, src, book) {
+  const k = text + "/" + src + "/" + book;
+  if (!scanBooks.has(k)) scanBooks.set(k, getJSON(text + "/scan/" + src + "/" + book + ".json").catch(() => null));
+  return scanBooks.get(k);
+}
+function wordPlace(span) {
+  // the paragraph key and the word's index among its words, as scan_map.py counts them
+  const p = span.closest("[data-k]");
+  if (!p || !$("cText").contains(p)) return null;
+  return { text: "confessions", book: cBook, k: p.dataset.k, i: [...p.querySelectorAll(".w")].indexOf(span) };
+}
+function cropHTML(scan, base, e, near, big) {
+  const pg = scan.pages[e[0]];
+  if (!pg) return "";
+  const [pw, ph, lo, hi] = pg;
+  const lineH = Math.max(24, e[4] - e[2]);
+  // about half the text column wide, centred on the word, so the print stays legible in
+  // the popup; a few lines tall for the main scan, one line for the other copies
+  const colL = Math.max(0, lo - 12), colR = Math.min(pw, hi + 12);
+  const cw = Math.min(colR - colL, Math.max(760, e[3] - e[1] + 80));
+  const cx = Math.round(Math.min(Math.max(colL, (e[1] + e[3]) / 2 - cw / 2), colR - cw));
+  const mid = (e[2] + e[4]) / 2, half = lineH * (big ? 1.7 : 1.1);
+  const cy = Math.round(Math.min(Math.max(0, mid - half), ph - 2 * half)), ch = Math.round(Math.min(ph, 2 * half));
+  const pct = (v, of) => (100 * v / of).toFixed(3) + "%";
+  const src = base + scan.image.replace("{leaf}", e[0]);
+  const box = near ? "" : `<i class="sbox" style="left:${pct(e[1] - cx, cw)};top:${pct(e[2] - cy, ch)};width:${pct(e[3] - e[1], cw)};height:${pct(e[4] - e[2], ch)}"></i>`;
+  return `<div class="scrop" style="aspect-ratio:${cw}/${ch}"><img alt="" src="${esc(src)}" style="left:${pct(-cx, cw)};top:${pct(-cy, ch)};width:${pct(pw, cw)}" onerror="this.parentNode.classList.add('sfail')">${box}</div>`;
+}
+function nearest(list, i) {
+  for (let d = 1; d < list.length; d++) {
+    if (list[i - d]) return list[i - d];
+    if (list[i + d]) return list[i + d];
+  }
+  return null;
+}
+async function fillScan(box, at) {
+  const idx = await scanIndex(at.text);
+  if (!idx || !idx.scans.length) { box.innerHTML = `<p class="pn">No scan of the printed edition is linked to this text yet.</p>`; return; }
+  const base = idx.image_base || "";
+  const maps = await Promise.all(idx.scans.map((s) => scanBook(at.text, s.id, at.book)));
+  let h = "";
+  idx.scans.forEach((scan, n) => {
+    const words = maps[n] && maps[n].words[at.k];
+    if (!words) return;
+    let e = words[at.i], near = false;
+    if (!e) { e = nearest(words, at.i); near = true; }
+    const page = e ? `<a href="${esc(scan.page_url.replace("{leaf}", e[0]))}" target="_blank" rel="noopener">page image ${e[0]}</a>` : "";
+    const cite = `${esc(scan.cite)}${scan.digitized_by ? ", copy at " + esc(scan.digitized_by) : ""}`;
+    let note = "";
+    if (!e) note = "Not found on this scan.";
+    else if (near) note = "This word isn't matched word for word on this scan. The crop shows where its neighbors are.";
+    else if (typeof e[5] === "string") note = `This scan reads <b>${esc(e[5])}</b> here.`;
+    else note = n === 0 ? "" : "Agrees.";
+    if (e && e[6]) note += ` The OCR read “${esc(e[6][0])}”, fixed by the logged rule “${esc(e[6][1])}”.`;
+    const img = e && base ? cropHTML(scan, base, e, near, n === 0) : "";
+    if (n === 0) {
+      h += `<div class="sprim">${img}<p class="pc">${cite}, ${page || "no page"}${scan.role === "primary" ? " (the printing this text is checked against)" : ""}.</p>${note ? `<p class="pn">${note}</p>` : ""}</div>`;
+    } else {
+      if (n === 1) h += `<p class="pc sother">Other copies</p>`;
+      h += `<div class="salt">${img}<p class="pn">${cite}, ${page || "no page"}. ${note}</p></div>`;
+    }
+  });
+  if (!base) h += `<p class="pn">The page images aren't published yet; the links open the pages at the ${esc(idx.scans[0].library)}.</p>`;
+  box.innerHTML = h || `<p class="pn">This word isn't on the scans (it may be a chapter title or summary that the printing doesn't have).</p>`;
+}
+function scanSection(span) {
+  const at = wordPlace(span);
+  if (!at) return "";
+  return `<details class="pscan"${scanOpen ? " open" : ""}><summary>See it on the printed page</summary><div class="sbody"><p class="pn">Loading…</p></div></details>`;
+}
 function openPop(span) {
   if (selW) selW.classList.remove("sel");
   selW = span;
   span.classList.add("sel");
   const pop = $("pop");
-  pop.innerHTML = popHTML(span.textContent);
+  pop.innerHTML = popHTML(span.textContent) + scanSection(span);
   pop.hidden = false;
+  const det = pop.querySelector(".pscan");
+  if (det) {
+    const at = wordPlace(span);
+    const load = () => { if (!det.dataset.done) { det.dataset.done = "1"; fillScan(det.querySelector(".sbody"), at); } };
+    det.addEventListener("toggle", () => { scanOpen = det.open; try { localStorage.setItem("verba-scan", scanOpen ? "1" : "0"); } catch (e) {} if (det.open) load(); });
+    if (det.open) load();
+  }
   if (window.matchMedia("(max-width:600px)").matches) return;
   const r = span.getBoundingClientRect();
   const host = pop.offsetParent ? pop.offsetParent.getBoundingClientRect() : { left: 0, top: 0 };

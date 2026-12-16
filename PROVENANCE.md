@@ -66,6 +66,36 @@ The workflow then copies each source's scans to `<bucket>/<id>/`. To use the mir
 a fallback, make the bucket public (or give it a custom domain) and set `mirror_base` in
 the manifest to `https://<public-bucket-url>/<id>`.
 
+## Seeing the printed word in the reader
+
+In the *Confessions* reader, a word's popup has "See it on the printed page": a crop of
+the page the word was read from with the word boxed, the edition and the library copy,
+a link to the whole page at the Internet Archive, and the same spot in the other scans of
+the edition ("Other copies"), each marked as agreeing or reading the word differently.
+Where the OCR's reading was changed by a logged rule, the popup says so.
+
+- `tools/ocr/scan_map.py` lines up the site's words with each scan's OCR (as
+  `compare_text.py` does) and writes `confessions/scan/index.json` (the scans, primary
+  first, with each page's size and text column) and `confessions/scan/<source>/<book>.json`
+  (every word's page and box, paragraph by paragraph, in the reader's word order). The OCR
+  workflow reruns it. A word the alignment can't place shows its neighbours' spot instead,
+  and says so. When the site's text becomes the OCR text, every word places exactly; the
+  Vulgate and other texts add an entry to `TEXTS` in the script.
+- Browsers can't show JPEG 2000, so `mirror.yml` also makes grayscale WebP copies of the
+  pages (`tools/mirror/web_pages.py`, about 200 kB a page) and uploads them to
+  `<bucket>/web/<source>/<leaf>.webp` with a 30-day cache lifetime.
+- The reader loads them from `image_base` in `confessions/scan/index.json` (set
+  `IMAGE_BASE` in `scan_map.py`). Until that is set, the popup links to the pages at the
+  Archive instead of showing them. To set it, give the bucket public read access in the
+  Cloudflare dashboard (R2, the bucket, Settings, Public access): a custom domain on a zone
+  in the same Cloudflare account gets Cloudflare's cache; the `r2.dev` address is
+  rate-limited and meant for testing. Then `IMAGE_BASE = "https://<that address>/web/"`.
+  Verba's bucket is served at `https://verba-scans.codymorterud.com/`.
+
+Cost: R2 has no egress fees. The free tier is 10 GB-month of storage and 10 million reads
+a month; a page image is read once per visitor and then cached by the browser (and by
+Cloudflare's cache, with a custom domain).
+
 ## Corrections format
 
 `sources/<id>/corrections.json` is a list of entries like:
