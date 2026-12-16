@@ -1,13 +1,13 @@
 {
  "against": "b34bd49",
  "counts": {
-  "wording": 3798,
-  "spelling": 2457,
+  "wording": 3796,
+  "spelling": 2195,
   "spacing": 704
  },
  "old_words": 612029,
- "new_words": 612507,
- "equal_words": 605532,
+ "new_words": 612496,
+ "equal_words": 605798,
  "wording": [
   {
    "where": "Gn 1:14",
@@ -4097,12 +4097,12 @@
   },
   {
    "where": "Dt 25:11",
-   "old": "alterum rixari [cœperit] volensque uxor",
-   "new": "alterum rixari [cæperit verendorum] volensque uxor",
+   "old": "rixari cœperit [] volensque uxor",
+   "new": "rixari cœperit [verendorum] volensque uxor",
    "leaf": 188,
    "checked": "",
    "second": "agrees",
-   "kind": "differs"
+   "kind": "only on the scan"
   },
   {
    "where": "Dt 25:17",
@@ -4413,7 +4413,7 @@
   {
    "where": "Jos 8:33",
    "old": "fœderis Domini [] ut advena",
-   "new": "fæderis Domini [mini] ut advena",
+   "new": "fœderis Domini [mini] ut advena",
    "leaf": 206,
    "checked": "",
    "second": "agrees",
@@ -5088,10 +5088,10 @@
   {
    "where": "Jdc 16:22",
    "old": "ejus renasci [cœperunt] Et principes",
-   "new": "eius renasci [cæperant] et principes",
+   "new": "eius renasci [cœperant] et principes",
    "leaf": 239,
-   "checked": "",
-   "second": "agrees",
+   "checked": "cæperant. → ligature",
+   "second": "reads cæperant",
    "kind": "differs"
   },
   {
@@ -25084,24 +25084,6 @@
    "kind": "only on the scan"
   },
   {
-   "where": "Mc 8:30",
-   "old": "de illo [] Et cœpit",
-   "new": "de illo [semetipsum] et tollat",
-   "leaf": 1018,
-   "checked": "",
-   "second": "not lined up",
-   "kind": "only on the scan"
-  },
-  {
-   "where": "Mc 8:31",
-   "old": "illo Et [cœpit] docere eos",
-   "new": "semetipsum et [tollat crucem suam et sequatur me Qui enim voluerit Et cæpit] docere eos",
-   "leaf": 1018,
-   "checked": "",
-   "second": "not lined up",
-   "kind": "differs"
-  },
-  {
    "where": "Mc 8:34",
    "old": "me sequi [deneget semetipsum et tollat crucem suam et sequatur me Qui enim voluerit] animam suam",
    "new": "me sequi [] animam suam",
@@ -27146,12 +27128,12 @@
   },
   {
    "where": "Lc 22:12",
-   "old": "ipse ostendet [vobis cœnaculum] magnum stratum",
-   "new": "ipse ostendet [cænaculum] magnum stratum",
+   "old": "ipse ostendet [vobis] cœnaculum magnum",
+   "new": "ipse ostendet [] cœnaculum magnum",
    "leaf": 1058,
    "checked": "",
-   "second": "agrees",
-   "kind": "differs"
+   "second": "",
+   "kind": "not on the scan"
   },
   {
    "where": "Lc 22:13",
@@ -33213,7 +33195,7 @@
   {
    "where": "Apc 2:5",
    "old": "pœnitentiam egeris [] Sed hoc",
-   "new": "pænitentiam egeris [atpestu] Sed hoc",
+   "new": "pœnitentiam egeris [atpestu] Sed hoc",
    "leaf": 1217,
    "checked": "",
    "second": "reads pen",

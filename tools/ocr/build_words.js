@@ -329,6 +329,24 @@ for (let i = 0; i < words.length; i++) {
   if (found.size) w.candidates = [...found.keys()].slice(0, 6);
 }
 
+// ---- the œ ligature, which the OCR reads as æ ----------------------------------------------
+// The two ligatures differ by a hairline, and the model reads nearly every œ as æ
+// ("fædus", "cæpit" where the 1914 Vulgate prints fœdus, cœpit). Where the form with œ
+// occurs in the Vulgate and the form with æ (almost) never does, the word gets œ.
+if (!RAW) for (const w of words) {
+  if (w.merged || w.heading || w.rule || !/[æÆ]/.test(w.text || "")) continue;
+  const t = w.text, pos = [...t].map((c, i) => (/[æÆ]/.test(c) ? i : -1)).filter((i) => i >= 0);
+  const count = (s) => attested.get(norm(s)) || 0;
+  let best = null;
+  for (let mask = 1; mask < 1 << pos.length; mask++) {
+    const chars = [...t];
+    pos.forEach((p, k) => { if (mask & (1 << k)) chars[p] = chars[p] === "Æ" ? "Œ" : "œ"; });
+    const c = chars.join("");
+    if (count(c) >= 3 && count(t) * 5 < count(c) && (!best || count(c) > count(best))) best = c;
+  }
+  if (best) { w.text = best; w.rule = "ligature"; }
+}
+
 // ---- flag what a person should look at --------------------------------------------------
 let total = 0;
 const counts = { no: 0, loose: 0, disagree: 0, unsure: 0 };

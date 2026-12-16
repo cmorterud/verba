@@ -1,8 +1,8 @@
 ## vulgate: OCR checked with the Verba engine
 
-- Words: 632441. Parse as Latin: 604797 (95.6%).
-- Automatic fixes: 2040 note-mark, 771 letter-swap, 366 split, 12 joined. Reviewed against the page image: 9680 (see corrections.json for who read each).
-- Flagged for review: 55018 (low confidence 19192, grammar 10332, may run on to the next line 1326, unusual form 2766, not Latin 7007, name? 17871, could be 4688, hyphen not joined 118).
+- Words: 632441. Parse as Latin: 604852 (95.6%).
+- Automatic fixes: 2040 note-mark, 771 letter-swap, 290 ligature, 366 split, 12 joined. Reviewed against the page image: 9680 (see corrections.json for who read each).
+- Flagged for review: 54801 (low confidence 18977, grammar 10332, may run on to the next line 1326, unusual form 2715, not Latin 7004, name? 17870, could be 4687, hyphen not joined 118).
 - **69 corrections in corrections.json matched no word.**
 
 ### Automatic fixes
@@ -20,15 +20,24 @@
 | 27 | eSap | Sap | note-mark |
 | 27 | iudieis, | iudicis, | letter-swap |
 | 29 | dccretum | decretum | letter-swap |
+| 29 | pænitet | pœnitet | ligature |
+| 29 | cænacula, | cœnacula, | ligature |
+| 29 | fædus | fœdus | ligature |
 | 30 | cingressus | ingressus | note-mark |
 | 30 | aConsumptaque | Consumptaque | note-mark |
 | 30 | eremansit | remansit | note-mark |
+| 30 | cæperunt | cœperunt | ligature |
 | 30 | dSap | Sap | note-mark |
 | 31 | dificavit | ædificavit | letter-swap |
 | 31 | bsensus | sensus | note-mark |
 | 31 | ecarnem | carnem | note-mark |
 | 31 | screscite | crescite | note-mark |
+| 31 | fæderis | fœderis | ligature |
 | 31 | iArcum | Arcum | note-mark |
+| 31 | fæderis | fœderis | ligature |
+| 31 | fæderis, | fœderis, | ligature |
+| 31 | fæderis | fœderis | ligature |
+| 32 | Cæpitque | Cœpitque | ligature |
 | 32 | Gomer, | Gomor, | letter-swap |
 | 32 | Magog, | Magos, | letter-swap |
 | 32 | Gomer: | Gomor: | letter-swap |
@@ -45,18 +54,24 @@
 | 34 | cAct | Act | note-mark |
 | 35 | Sennaab | Senna ab | split |
 | 35 | Emim | Enim | letter-swap |
+| 35 | fædus | fœdus | ligature |
 | 35 | benedictic | benedictio | letter-swap |
+| 36 | fædus | fœdus | ligature |
 | 36 | aSuspice | Suspice | note-mark |
 | 36 | bCredidit | Credidit | note-mark |
 | 36 | dperegrinum | peregrinum | note-mark |
 | 36 | epepigit | pepigit | note-mark |
 | 36 | Ismaelis | Is maelis | split |
+| 36 | cæperant | cœperant | ligature |
 | 36 | dAct | Act | note-mark |
 | 37 | aPropterea | Propterea | note-mark |
+| 37 | cæperat, | cœperat, | ligature |
+| 37 | fædus | fœdus | ligature |
 | 37 | berisque | erisque | note-mark |
 | 37 | fædere | tædere | letter-swap |
 | 37 | Sara | Sata | letter-swap |
 | 37 | eSara | eS ara | split |
+| 37 | fædus | fœdus | ligature |
 | 37 | Sara | Sata | letter-swap |
 | 37 | cAct | Act | note-mark |
 | 37 | aLv | Lv | note-mark |
@@ -83,10 +98,13 @@
 | 41 | Sara, | Sata, | letter-swap |
 | 41 | cquam | quam | note-mark |
 | 41 | Abranam | Abra nam | split |
+| 41 | fædus. | fœdus. | ligature |
+| 41 | fædus | fœdus | ligature |
 | 42 | bPer | Per | note-mark |
 | 42 | cpossidebit | possidebit | note-mark |
 | 42 | Sara | Sata | letter-swap |
 | 42 | aIac | Iac | note-mark |
+| 43 | fæni | fœni | ligature |
 | 44 | Sara | Sata | letter-swap |
 | 44 | acuius | cuius | note-mark |
 | 45 | Sara | Sata | letter-swap |
@@ -96,6 +114,8 @@
 | 45 | aQui | Qui | note-mark |
 | 46 | cet | et | note-mark |
 | 46 | prepter | propter | letter-swap |
+| 46 | fædus | fœdus | ligature |
+| 46 | fædus, | fœdus, | ligature |
 | 48 | aprimogenita | primogenita | note-mark |
 | 48 | cVenient | Venient | note-mark |
 | 48 | lacob | iacob | letter-swap |
@@ -107,7 +127,9 @@
 | 51 | lacob | iacob | letter-swap |
 | 51 | econtrario | contrario | note-mark |
 | 52 | fodus | fœdus | letter-swap |
+| 52 | fædus: | fœdus: | ligature |
 | 52 | lacob | iacob | letter-swap |
+| 53 | fætas | fœtas | ligature |
 | 54 | Sichimorum, | Sic himorum, | split |
 | 54 | Sichem | Sic hem | split |
 | 54 | Sichem | Sic hem | split |
@@ -132,7 +154,9 @@
 | 57 | Ismaelitis, | Is maelitis, | split |
 | 57 | cViditque | Viditque | note-mark |
 | 57 | aRursumque | Rursumque | note-mark |
+| 57 | fætu, | fœtu, | ligature |
 | 58 | adulterinm | adulterium | letter-swap |
+| 58 | pænam, | pœnam, | ligature |
 | 58 | cPostea | Postea | note-mark |
 | 58 | Ismaelitarum, | Is maelitarum, | split |
 | 59 | atradiditque | tradiditque | note-mark |
@@ -178,6 +202,7 @@
 | 70 | eAct | Act | note-mark |
 | 71 | Agyptium | Ægyptium | letter-swap |
 | 71 | bAccepitque | Accepitque | note-mark |
+| 71 | fæderis | fœderis | ligature |
 | 71 | cApparuitque | Apparuitque | note-mark |
 | 71 | gyptium | ægyptium | letter-swap |
 | 72 | gyptum | ægyptum | letter-swap |
@@ -213,6 +238,7 @@
 | 79 | Agypti | Ægypti | letter-swap |
 | 79 | Igypti, | Ægypti, | letter-swap |
 | 79 | azy | azyma | joined |
+| 79 | cætu | cœtu | ligature |
 | 79 | gyptios, | ægyptios, | letter-swap |
 | 79 | &gypti, | &ægypti, | letter-swap |
 | 79 | cusque | usque | note-mark |
@@ -241,6 +267,7 @@
 | 84 | agloria | gloria | note-mark |
 | 84 | bapparuit | apparuit | note-mark |
 | 84 | dnec | nec | note-mark |
+| 84 | cæpit | cœpit | ligature |
 | 84 | gypti. | ægypti. | letter-swap |
 | 84 | iCur | Cur | note-mark |
 | 84 | Jgypto, | Ægypto, | letter-swap |
@@ -252,6 +279,7 @@
 | 86 | Fodus | Fœdus | letter-swap |
 | 86 | asolitudinem | solitudinem | note-mark |
 | 86 | bMoyses | Moyses | note-mark |
+| 86 | cæperit | cœperit | ligature |
 | 86 | bAct | Act | note-mark |
 | 87 | iMoyses | Moyses | note-mark |
 | 87 | mSi | Si | note-mark |
@@ -273,44 +301,16 @@
 | 90 | aPræcedetque | Præcedetque | note-mark |
 | 90 | cemittens | emittens | note-mark |
 | 90 | fcderis, | fœderis, | letter-swap |
+| 90 | fæderis | fœderis | ligature |
 | 90 | aInt | sint | letter-swap |
 | 90 | aInt | sint | letter-swap |
+| 91 | fæderis, | fœderis, | ligature |
 | 91 | biuxta | iuxta | note-mark |
 | 91 | cAct | Act | note-mark |
 | 92 | aEt | Et | note-mark |
 | 94 | seinvicem | se invicem | split |
-| 94 | aEt | Et | note-mark |
-| 94 | capplicabis | applicabis | note-mark |
-| 94 | bLv | Lv | note-mark |
-| 95 | aSumes | Sumes | note-mark |
-| 95 | cAgnos | Agnos | note-mark |
-| 96 | bLv27, | Lv27, | note-mark |
-| 97 | aVidete | Videte | note-mark |
-| 97 | bsex | sex | note-mark |
-| 97 | eduas | duas | note-mark |
-| 97 | iCerno | Cerno | note-mark |
-| 97 | dAct | Act | note-mark |
-| 98 | bmittam | mittam | note-mark |
-| 98 | ceiiciam | eiiciam | note-mark |
-| 99 | tuipse | tu ipse | split |
-| 99 | amiserebor | miserebor | note-mark |
-| 99 | gNec | Nec | note-mark |
-| 100 | azy | azymis, | joined |
-| 100 | cTribus | Tribus | note-mark |
-| 100 | iOmnis | Omnis | note-mark |
-| 103 | Pnon | non | note-mark |
-| 104 | aDe | De | note-mark |
-| 105 | Iucernis | Lucernis | letter-swap |
-| 105 | boperuit | operuit | note-mark |
-| 106 | crepidmem | crepidinem | letter-swap |
-| 106 | bquod | quod | note-mark |
-| 107 | badipem | adipem | note-mark |
-| 108 | aduos | duos | note-mark |
-| 110 | acuius | cuius | note-mark |
-| 111 | bEx | Ex | note-mark |
-| 112 | aApparuitque | Apparuitque | note-mark |
 
-...and 2889 more in words.json.
+...and 3179 more in words.json.
 
 ### Flagged for review
 
@@ -513,7 +513,6 @@
 | 29 | tactus |  | could be "factus" |  |
 | 29 | terræ, |  | low confidence |  |
 | 29 | reptili |  | may run on to the next line ("reptiliusque") |  |
-| 29 | pænitet |  | low confidence |  |
 | 29 | Noe |  | name? |  |
 | 29 | Noe, |  | name? |  |
 | 29 | Noe |  | name? |  |
@@ -526,7 +525,6 @@
 | 29 | difc |  | not Latin, low confidence | disc |
 | 29 | tristega |  | grammar: subject number doesn't agree with verb 'facies' (Plur vs Sing) |  |
 | 29 | cælum: |  | low confidence |  |
-| 29 | fædus |  | low confidence |  |
 | 29 | aSir |  | not Latin | asit |
 | 29 | Hbr |  | name? |  |
 | 29 | PInf |  | not Latin, low confidence | pins |
@@ -573,7 +571,6 @@
 | 30 | cælo. |  | low confidence |  |
 | 30 | Reversæque |  | low confidence |  |
 | 30 | aquæ |  | low confidence |  |
-| 30 | cæperunt |  | low confidence |  |
 | 30 | vigesimo |  | unusual form |  |
 | 30 | Armeniæ. |  | grammar: parser can't place it (X, det) |  |
 | 30 | At |  | grammar: parser can't place it (X, nsubj) |  |
@@ -614,13 +611,11 @@
 | 31 | Noe, |  | name? |  |
 | 31 | vos: |  | grammar: parser can't place it (PRON, orphan) |  |
 | 31 | diluvii, |  | may run on to the next line ("diluviineque") |  |
-| 31 | fæderis |  | unusual form, low confidence | sæderis, tæderis |
 | 31 | do |  | could be "de" |  |
 | 31 | mei |  | grammar: case doesn't agree with 'fæderis' (Gen vs Nom) |  |
-| 31 | fæderis |  | unusual form | sæderis, tæderis |
 | 31 | universæ |  | low confidence, grammar: parser can't place it (X, obl) |  |
 | 31 | Noe: |  | name? |  |
-| 31 | fæderis, |  | unusual form, low confidence, grammar: parser can't place it (X, advmod) | sæderis, tæderis |
+| 31 | fœderis, |  | grammar: parser can't place it (X, advmod) | sæderis, tæderis |
 | 31 | aSup |  | not Latin |  |
 | 31 | Inf |  | name? |  |
 | 31 | bSup |  | not Latin |  |
@@ -632,7 +627,6 @@
 | 31 | gSup |  | not Latin |  |
 | 31 | iSir |  | not Latin |  |
 | 31 | ottert, |  | not Latin, low confidence |  |
-| 31 | fæderis |  | unusual form, low confidence | sæderis, tæderis |
 | 32 | ic |  | could be "dic", "hic", "sic" |  |
 | 32 | longævus |  | low confidence |  |
 | 32 | IaphethitW, |  | not Latin, low confidence |  |
@@ -644,7 +638,6 @@
 | 32 | Iapheth: |  | name? |  |
 | 32 | Cham |  | name? | eham, chan |
 | 32 | Noe: |  | name? |  |
-| 32 | Cæpitque |  | low confidence |  |
 | 32 | Noe |  | name? |  |
 | 32 | Cham |  | name? | eham, chan |
 | 32 | suis |  | grammar: case doesn't agree with 'foras' (Dat vs Abl) |  |
@@ -716,5 +709,12 @@
 | 32 | Adamam, |  | unusual form |  |
 | 32 | Seboim |  | name? |  |
 | 32 | Cham |  | name? | eham, chan |
+| 32 | Sem |  | name? |  |
+| 32 | Heber, |  | name? | beber, hebet |
+| 32 | fratre |  | grammar: parser can't place it (NOUN, orphan) |  |
+| 32 | Iapheth |  | name? |  |
+| 32 | Sem: |  | name? |  |
+| 32 | Assur, |  | name? |  |
+| 32 | Arphaxad, |  | name? |  |
 
-...and 54618 more in words.json.
+...and 54401 more in words.json.

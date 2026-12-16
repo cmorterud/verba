@@ -24,6 +24,8 @@ printed edition. Each text is traced back to page images of that edition:
    - `second-opinion`: the Internet Archive's own OCR of the same spot, when it parses
      and is within two letters of ours (that OCR is only ever a second opinion;
      `ocr/<id>/ia/source.json` names the file)
+   - `ligature`: œ for æ, where the form with œ occurs in the Vulgate and the one with æ
+     (almost) never does: the OCR reads nearly every œ of the 1914 printing as æ
    - `note-mark`: a footnote letter or a mark printed through from the other side of the
      leaf, read glued to the front of a word ("bFiat", "wquem"); only for printings whose
      manifest sets `"note_marks"` (the 1914 Vulgate), and only when the rest is a word
