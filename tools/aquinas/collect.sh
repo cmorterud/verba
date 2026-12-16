@@ -24,7 +24,7 @@ for d in "$ART"/ocr-*; do cp "$d"/ocr/[0-9]*.json "ocr/$SOURCE/" 2>/dev/null || 
 python3 tools/ocr/shard.py merge "sources/$SOURCE/scan-manifest.json" "$ART"/ocr-*/shard-*.json
 python3 tools/ocr/reorder_columns.py "ocr/$SOURCE"
 python3 tools/aquinas/page_text.py "sources/$SOURCE/scan-manifest.json" "ocr/$SOURCE" || true
-node tools/ocr/build_words.js "sources/$SOURCE/scan-manifest.json" "ocr/$SOURCE" || echo "::warning::word check failed"
+NODE_OPTIONS=--max-old-space-size=12288 node tools/ocr/build_words.js "sources/$SOURCE/scan-manifest.json" "ocr/$SOURCE" || echo "::warning::word check failed"
 python3 tools/ocr/bulk.py push "ocr/$SOURCE"  # needs GITHUB_TOKEN (contents: write)
 rm -f "ocr/$SOURCE/words.json.gz"
 git config user.name "github-actions[bot]"

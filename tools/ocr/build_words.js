@@ -388,7 +388,18 @@ const out = {
     return o;
   }),
 };
-fs.writeFileSync(path.join(ocrDir, RAW ? "words-raw.json" : "words.json"), JSON.stringify(out));
+// Written in pieces: for a big source (Aquinas, ~9M words) the whole file as one string
+// passes V8's longest string. The bytes are the same as JSON.stringify(out).
+{
+  const fd = fs.openSync(path.join(ocrDir, RAW ? "words-raw.json" : "words.json"), "w");
+  const head = JSON.stringify({ ...out, words: [] });
+  if (!head.endsWith('"words":[]}')) throw new Error("words must be the last key of words.json");
+  fs.writeSync(fd, head.slice(0, -2));
+  for (let i = 0; i < out.words.length; i += 50000)
+    fs.writeSync(fd, (i ? "," : "") + out.words.slice(i, i + 50000).map((w) => JSON.stringify(w)).join(","));
+  fs.writeSync(fd, "]}");
+  fs.closeSync(fd);
+}
 
 if (!RAW) {
   const s = out.summary;
