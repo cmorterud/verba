@@ -1,0 +1,10 @@
+{
+ "about": "Kept out of git by tools/ocr/bulk.py: download with `python3 tools/ocr/bulk.py fetch ocr/confessions-1837`.",
+ "file": "grammar.json",
+ "sha256": "e2625ee8ff5b2611faa65142d8c25bf661dbc25593a009b388d4514da25c0aa3",
+ "bytes": 485706,
+ "url": "https://github.com/cmorterud/verba/releases/download/ocr-data-confessions-1837/grammar-e2625ee8ff5b2611.json.gz",
+ "asset_sha256": "a4f3709f430814135f17ed7656495670c4c81b0e8e0ad62c0b7b95c3a4819b94",
+ "asset_bytes": 96615,
+ "made_by_run": "https://github.com/cmorterud/verba/actions/runs/49837464358"
+}

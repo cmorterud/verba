@@ -36,6 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "vulgate"))
 from common import load_manifest, norm_token, save_json  # noqa: E402
+from bulk import ensure_local  # noqa: E402
 
 N = 5
 WINDOW = 200
@@ -49,7 +50,7 @@ def read_pass(manifest_path, ocr_dir):
     for p in manifest["pages"]:
         if p["role"] != "text":
             continue
-        path = os.path.join(ocr_dir, f"{p['leaf']:04d}.json")
+        path = ensure_local(os.path.join(ocr_dir, f"{p['leaf']:04d}.json"))
         if not os.path.exists(path):
             missing.append(p["leaf"])
             continue

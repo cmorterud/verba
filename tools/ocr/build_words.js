@@ -26,6 +26,10 @@ const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const RAW = process.argv.includes("--raw");
 const [manifestPath, ocrDir] = args;
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+// page files and grammar.json are kept out of git (tools/ocr/bulk.py): fetch any that a
+// pointer names and that aren't here yet; files already here are never replaced
+if (fs.readdirSync(ocrDir).some((n) => n.endsWith(".ref.json")))
+  require("child_process").execFileSync("python3", [path.join(__dirname, "bulk.py"), "fetch", ocrDir], { stdio: "inherit" });
 const LOW_CONFIDENCE = 60;
 
 // ---- normalizing and parsing --------------------------------------------------------
@@ -67,18 +71,36 @@ const isWord = (s) => s.length > 1 ? parse(s) === "ok" : ONE_LETTER.has(s.toLowe
 const isAbbrev = (tok) => /^\(?\p{Lu}\p{Ll}*\.\)?[,;:]?$/u.test(tok) && parse(tok) !== "ok";
 
 // ---- read the OCR pages, joining words hyphenated at line ends ------------------------
+// Lines at the top or foot of a page that aren't text: a speck the OCR read as a line of its
+// own, and the printer's signature at the foot ("AUGUST. CONFESS. B", "B 2"), which a source
+// describes in its manifest ("signature": {"pattern": regex, "short_right": bool}). Left in,
+// a signature can be glued to the word hyphenated across the page ("fle-" + "tus").
+const SIGNATURE = manifest.signature ? new RegExp(manifest.signature.pattern, "u") : null;
+function isFurniture(data, li) {
+  const lines = data.lines;
+  if (li !== 0 && li !== lines.length - 1) return false;
+  const line = lines[li], [x0, y0, x1, y1] = line.bbox;
+  if (line.words.length === 1 && Math.max(x1 - x0, y1 - y0) < 25) return true;
+  if (li !== lines.length - 1 || !SIGNATURE) return false;
+  const text = line.words.map((w) => w[0]).join(" ");
+  if (SIGNATURE.test(text)) return true;
+  const width = (data.size || [0])[0];
+  return !!manifest.signature.short_right && line.words.length <= 2 && x0 > 0.45 * width;
+}
+
 const words = []; // {leaf, bbox, conf, ocr}
 const pageWidth = new Map();
 let carry = null;
 for (const page of manifest.pages.filter((p) => p.role === "text")) {
   const data = JSON.parse(fs.readFileSync(path.join(ocrDir, String(page.leaf).padStart(4, "0") + ".json"), "utf8"));
   pageWidth.set(page.leaf, (data.size || [0])[0]);
-  for (const line of data.lines) {
+  for (const [li, line] of data.lines.entries()) {
     const ws = line.words.slice();
     if (!ws.length) continue;
     // running heads and chapter numbers ("AURELII AUGUSTINI", "C. V.") are mostly capitals
     const caps = letters(ws.map((w) => w[0]).join("")); 
-    if (caps.length >= 1 && caps.replace(/\P{Lu}/gu, "").length / caps.length >= 0.7) {
+    if (caps.length >= 1 && caps.replace(/\P{Lu}/gu, "").length / caps.length >= 0.7
+        || isFurniture(data, li)) {
       for (const w of ws) words.push({ leaf: page.leaf, bbox: w.slice(1, 5), conf: w[5], ocr: w[0], heading: true });
       continue;
     }

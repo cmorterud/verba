@@ -14,7 +14,7 @@ printed edition. Each text is traced back to page images of that edition:
    image settings, chosen by trying several and keeping the one whose output the
    Verba engine parses best, and `run.json` the Tesseract version, a hash of the Latin
    model it used and the GitHub Actions run that produced it.
-4. **The word list.** `ocr/<id>/words.json` keeps, for every word, what the OCR read
+4. **The word list.** `ocr/<id>/words.json` (kept out of git, see below) keeps, for every word, what the OCR read
    (`ocr`), the final reading (`text`) and, where they differ, why (`rule`):
    - `split` / `joined`: words the OCR ran together or broke apart ("ethomo" to "et homo")
    - `letter-swap`: the only common Latin word one typical OCR confusion away
@@ -42,16 +42,66 @@ per source merges them, runs the word and grammar checks, writes the comparison 
 commits to `ocr/<id>/`. Run it by hand with a list of sources (for example
 `confessions-1837 vulgate`); a push runs the sources whose manifest changed.
 
+## Where the per-word data is kept
+
+The page files (`ocr/<id>/NNNN.json`), the word list (`words.json`) and the cross-check and
+grammar files (`crosscheck*.json`, `grammar.json`) hold data about every single word: for
+the Vulgate about 100 MB a run, for Aquinas's opera omnia several GB, and git would keep
+every run forever. To keep the repository within GitHub's limits (about 1 GB), they are
+stored as assets of a GitHub Release, one per source (tag `ocr-data-<id>`), and git keeps a
+pointer next to where each file would be: `words.json.ref.json`, `pages.ref.json` (with the
+sha256 of every page file), and so on. Each pointer names the asset and its sha256; assets
+are named by the hash of what they hold and never replaced, so every commit still names
+exactly the data it was built from, and `tools/ocr/bulk.py` refuses a download whose hash
+doesn't match. `python3 tools/ocr/bulk.py fetch ocr/<id>` downloads them (the Python tools
+and `build_words.js` do this by themselves when a file is missing); `ocr.yml` uploads a
+run's data and commits the pointers. The text (`ocr/<id>/text/`), corrections, manifests,
+reports and the reader's scan maps stay in git. Files committed before this (up to commit
+4d135034) are still in the git history.
+
 ## Status
 
 | Text | Edition | Scans | OCR | Reviewed |
 | --- | --- | --- | --- | --- |
-| *Confessions* (primary) | Leipzig: Tauchnitz, 1837 (first printing) | Internet Archive `saureliiaugustin00augu`, leaves 27-314 (`sources/confessions-1837`) | done, Books 1-13 (91-95% word-for-word match per book) | not yet |
+| *Confessions* (primary; **the site's text**) | Leipzig: Tauchnitz, 1837 (first printing) | Internet Archive `saureliiaugustin00augu`, leaves 27-314 (`sources/confessions-1837`) | done, Books 1-13 | yes: flagged words, disputes with the 1886 scan, and every place that differs from Migne |
 | *Confessions* (cross-check) | Leipzig: Tauchnitz, 1886, same plates | Internet Archive `saureliiaugustin0000carh`, leaves 27-316 (`sources/confessions`) | done, Books 1-13 | Book 1 |
 | Vulgate | Ratisbon/Rome: Pustet, 1914 (Hetzenauer) | Internet Archive `bibliasacravulga00helzuoft` (`sources/vulgate`) | first pass | not yet |
 
 Until a text is reviewed, the site's text still comes from the transcriptions credited
-in the README.
+in the README. The *Confessions* on the site is now built from the 1837 scan (below).
+
+## The site's text, built from the scan
+
+`tools/ocr/site_text.py build confessions` writes the reader's book files
+(`confessions/<book>.json`) from `ocr/confessions-1837/words.json` alone: every word on the
+site is a word read from the page, with its logged correction, if any, applied. It leaves
+out what isn't text: running heads, page numbers and the printer's signatures at the foot
+of a page (`"signature"` in the manifest), the chapter marks ("C. II.", shown as the
+chapter heading instead), specks the OCR read as punctuation, and marks the printing
+never uses (`|`, `$`, `£` and the like). Spelling, punctuation, the editor's bracketed
+notes and Scripture references, and the chapter divisions are the 1837 edition's.
+
+The printing has no numbered sections, so the site keeps the Maurist section numbers
+(as in Migne's *Patrologia Latina*, the site's earlier text) for links. Where each book,
+chapter and section starts is stored in `sources/confessions-1837/structure.json`, as the
+first word of each on the scan; it was made once (`site_text.py structure`) by lining
+the OCR up with the earlier text and starting each section at a sentence. Where the two
+editions start a chapter at a different sentence, the printing's chapter mark wins and the
+section numbers move with it.
+
+The same script writes `confessions/scan/confessions-1837/<book>.json`, which places every
+word exactly on the page it was read from (no alignment), so the reader's "See it on the
+printed page" boxes the word itself; `scan_map.py` keeps those files and lines up only the
+cross-check scan.
+
+`site_text.py changes confessions <git-rev>` compares the site's text at a revision with
+the built text and writes `ocr/confessions-1837/site-text-changes.md`: what changed from the
+Migne transcription, separating spelling (*literas* for *litteras*, *adquiescere* for
+*acquiescere*), spacing (*quo modo* for *quomodo*) and the places where the words differ.
+Each of those was checked on the page image: either the print reads so (an edition
+difference, logged in `corrections.json` as a confirmed reading, or in
+`migne-only-checked.json` where the print has no word), or it was an OCR error, corrected
+and logged.
 
 ## Mirroring scans to Cloudflare R2 (optional)
 

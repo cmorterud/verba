@@ -23,6 +23,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ocr"))
 from common import load_manifest, norm_token, save_json  # noqa: E402
+from bulk import ensure_local  # noqa: E402
 
 N = 5
 
@@ -72,7 +73,7 @@ def main(manifest_path, ocr_dir, bible_dir):
     index = defaultdict(list)
     for i in range(len(toks) - N + 1):
         index[tuple(toks[i:i + N])].append(i)
-    words_json = os.path.join(ocr_dir, "words.json")
+    words_json = ensure_local(os.path.join(ocr_dir, "words.json"))
     parses = None
     if os.path.exists(words_json):
         try:
@@ -87,7 +88,7 @@ def main(manifest_path, ocr_dir, bible_dir):
     for p in manifest["pages"]:
         if p["role"] != "text":
             continue
-        path = os.path.join(ocr_dir, f"{p['leaf']:04d}.json")
+        path = ensure_local(os.path.join(ocr_dir, f"{p['leaf']:04d}.json"))
         if not os.path.exists(path):
             pages_out.append({"leaf": p["leaf"], "missing": True})
             continue
