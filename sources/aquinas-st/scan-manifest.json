@@ -1,0 +1,133 @@
+{
+ "id": "aquinas-st",
+ "edition": {
+  "work": "Thomas Aquinas, Summa Theologiae (with Cajetan's commentary)",
+  "title": "Sancti Thomae Aquinatis Doctoris Angelici Opera omnia iussu impensaque Leonis XIII P. M. edita, tomi IV-XII: Summa Theologiae cum commentariis Thomae de Vio Caietani",
+  "editor": "Leonine Commission (Fratres Ordinis Praedicatorum)",
+  "place": "Rome (Typographia Polyglotta S. C. de Propaganda Fide)",
+  "year": "1888-1906",
+  "volumes": [
+   {
+    "tomus": 4,
+    "identifier": "operaomniaiussui04thom",
+    "contents": "Pars prima, qq. 1-49",
+    "year_expected": 1888
+   },
+   {
+    "tomus": 5,
+    "identifier": "operaomniaiussu05thom",
+    "contents": "Pars prima, qq. 50-119",
+    "year_expected": 1889
+   },
+   {
+    "tomus": 6,
+    "identifier": "operaomniaiussui06thom",
+    "contents": "Prima secundae, qq. 1-70",
+    "year_expected": 1891
+   },
+   {
+    "tomus": 7,
+    "identifier": "operaomniaiussui07thom",
+    "contents": "Prima secundae, qq. 71-114",
+    "year_expected": 1892
+   },
+   {
+    "tomus": 8,
+    "identifier": "operaomniaiussui08thom",
+    "contents": "Secunda secundae, qq. 1-56",
+    "year_expected": 1895
+   },
+   {
+    "tomus": 9,
+    "identifier": "operaomniaiussui09thom",
+    "contents": "Secunda secundae, qq. 57-122",
+    "year_expected": 1897
+   },
+   {
+    "tomus": 10,
+    "identifier": "operaomniaiussui10thom",
+    "contents": "Secunda secundae, qq. 123-189",
+    "year_expected": 1899
+   },
+   {
+    "tomus": 11,
+    "identifier": "operaomniaiussui11thom",
+    "contents": "Tertia pars, qq. 1-59",
+    "year_expected": 1903
+   },
+   {
+    "tomus": 12,
+    "identifier": "operaomniaiussui12thom",
+    "contents": "Tertia pars, qq. 60-90, and Supplementum",
+    "year_expected": 1906
+   }
+  ],
+  "note": "University of Toronto (Robarts Library) copies on the Internet Archive. The Archive's catalog gives 1882 (the year the series began) for every volume, so each volume's identity is checked on its own title page: plan.py requires 'leonis', 'tomus' and the volume's ordinal (quartus ... duodecimus) on one of its first leaves. Volume 4's title page was also checked by eye: 'Tomus quartus. Pars prima Summae Theologiae a quaestione I ad quaestionem XLIX ... cum commentariis Thomae de Vio Caietani', Romae MDCCCLXXXVIII. The contents and years listed per volume are what the title pages are expected to say; the plan report (discovery.json) records what they actually say. Each volume is read whole, front matter included. Pages mix Thomas's text (larger type) with Cajetan's commentary and the editors' notes (smaller type); the OCR keeps every line's position and size so they can be separated afterwards.",
+  "public_domain": "Published in Rome 1888-1906: public domain in the United States (published before 1931). The text is a 13th-century work; the editors were members of a commission working 1880-1906, and the edition is more than 115 years old."
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "volumes": [
+   "operaomniaiussui04thom",
+   "operaomniaiussu05thom",
+   "operaomniaiussui06thom",
+   "operaomniaiussui07thom",
+   "operaomniaiussui08thom",
+   "operaomniaiussui09thom",
+   "operaomniaiussui10thom",
+   "operaomniaiussui11thom",
+   "operaomniaiussui12thom"
+  ]
+ },
+ "mirror_base": null,
+ "find": {
+  "title_page": [
+   [
+    "leonis",
+    "tomus",
+    "quartus"
+   ],
+   [
+    "leonis",
+    "tomus",
+    "quintus"
+   ],
+   [
+    "leonis",
+    "tomus",
+    "sextus"
+   ],
+   [
+    "leonis",
+    "tomus",
+    "septimus"
+   ],
+   [
+    "leonis",
+    "tomus",
+    "octavus"
+   ],
+   [
+    "leonis",
+    "tomus",
+    "nonus"
+   ],
+   [
+    "leonis",
+    "tomus",
+    "decimus"
+   ],
+   [
+    "leonis",
+    "tomus",
+    "undecimus"
+   ],
+   [
+    "leonis",
+    "tomus",
+    "duodecimus"
+   ]
+  ]
+ },
+ "pages": []
+}
