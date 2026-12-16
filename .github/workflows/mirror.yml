@@ -107,7 +107,7 @@ jobs:
       # Browsers can't show JPEG 2000, so the reader's "where this word was read" view
       # uses grayscale WebP copies of the pages, served from <bucket>/web/<source>/.
       - name: Make web copies of the pages for the reader
-        run: python3 tools/mirror/web_pages.py sources/$SOURCE/manifest.json scans/$SOURCE /tmp/web
+        run: python3 tools/mirror/web_pages.py "$MANIFEST" scans/$SOURCE /tmp/web
 
       - uses: actions/upload-artifact@v4
         with:
