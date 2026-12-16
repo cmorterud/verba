@@ -1484,7 +1484,7 @@
    2263
   ],
   "ocr": "figmenta-",
-  "reading": "figmenta:",
+  "reading": "figmenta: quis",
   "by": "Claude (read from the page image)",
   "carried_from": {
    "source": "confessions",
@@ -1497,7 +1497,10 @@
    ],
    "ocr": "firmenta:"
   },
-  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)",
+  "previous_reading": "figmenta:",
+  "revised_by": "Claude Opus 5.5 (read from the page image)",
+  "note": "the earlier reading dropped the next word, 'quis', which the OCR had joined to this one across the page break"
  },
  {
   "leaf": 40,
@@ -4286,8 +4289,10 @@
    1998
   ],
   "ocr": "nondumte",
-  "reading": "nondumte",
-  "by": "Claude Haiku 5.5 (read from the page image)"
+  "reading": "nondum te",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "revised_by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
  },
  {
   "leaf": 37,
@@ -7676,8 +7681,10 @@
    288
   ],
   "ocr": "claresceret,",
-  "reading": "clarescer et,",
-  "by": "Claude Haiku 5.5 (read from the page image)"
+  "reading": "claresceret,",
+  "by": "Claude Haiku 5.5 (read from the page image)",
+  "revised_by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
  },
  {
   "leaf": 139,
@@ -15146,8 +15153,10 @@
    774
   ],
   "ocr": "colloquere",
-  "reading": "colloquere",
-  "by": "Claude (read from the page image)"
+  "reading": "colloqueremur;",
+  "by": "Claude (read from the page image)",
+  "revised_by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
  },
  {
   "leaf": 157,
@@ -15158,8 +15167,10 @@
    772
   ],
   "ocr": "mur;",
-  "reading": "mur;",
-  "by": "Claude (read from the page image)"
+  "reading": "",
+  "by": "Claude (read from the page image)",
+  "revised_by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
  },
  {
   "leaf": 157,
@@ -15326,8 +15337,10 @@
    429
   ],
   "ocr": "Dilex",
-  "reading": "Dilex",
-  "by": "Claude (read from the page image)"
+  "reading": "Dilexeram",
+  "by": "Claude (read from the page image)",
+  "revised_by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
  },
  {
   "leaf": 174,
@@ -15338,8 +15351,10 @@
    412
   ],
   "ocr": "eram",
-  "reading": "eram",
-  "by": "Claude (read from the page image)"
+  "reading": "",
+  "by": "Claude (read from the page image)",
+  "revised_by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
  },
  {
   "leaf": 177,
@@ -15350,8 +15365,10 @@
    528
   ],
   "ocr": "Ma",
-  "reading": "Ma",
-  "by": "Claude (read from the page image)"
+  "reading": "Magistro:",
+  "by": "Claude (read from the page image)",
+  "revised_by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
  },
  {
   "leaf": 177,
@@ -15362,8 +15379,10 @@
    519
   ],
   "ocr": "gistro:",
-  "reading": "gistro:",
-  "by": "Claude (read from the page image)"
+  "reading": "",
+  "by": "Claude (read from the page image)",
+  "revised_by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
  },
  {
   "leaf": 178,
@@ -16171,8 +16190,9 @@
    938
   ],
   "ocr": "IIlud",
-  "reading": "IIlud",
-  "by": "Claude (read from the page image)"
+  "reading": "Illud",
+  "by": "Claude (read from the page image)",
+  "revised_by": "Claude Opus 5.5 (read from the page image)"
  },
  {
   "leaf": 251,
@@ -16471,8 +16491,9 @@
    1142
   ],
   "ocr": "sufllantes",
-  "reading": "sufllantes",
-  "by": "Claude (read from the page image)"
+  "reading": "sufflantes",
+  "by": "Claude (read from the page image)",
+  "revised_by": "Claude Opus 5.5 (read from the page image)"
  },
  {
   "leaf": 270,
@@ -17878,5 +17899,6415 @@
   "reading": "monstrosius,",
   "by": "Cody (decided in the project thread, on Claude's recommendation)",
   "note": "one damaged letter between r and s, the same on both printings; the gap holds one letter, so monstrosius (Migne reads monstruosius)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   418,
+   964,
+   459,
+   1028
+  ],
+  "ocr": "M",
+  "reading": "Magnus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "drop capital at the start of Book 1: the OCR read the large M apart from the rest of the word"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   488,
+   965,
+   639,
+   1045
+  ],
+  "ocr": "agnus",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "drop capital at the start of Book 1: the OCR read the large M apart from the rest of the word"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   76,
+   211,
+   101,
+   251
+  ],
+  "ocr": "h",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   1239,
+   661,
+   1397,
+   703
+  ],
+  "ocr": "Tribalationem",
+  "reading": "Tribulationem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 62,
+  "bbox": [
+   246,
+   232,
+   290,
+   259
+  ],
+  "ocr": "imn",
+  "reading": "in",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 64,
+  "bbox": [
+   814,
+   2205,
+   878,
+   2244
+  ],
+  "ocr": "lio",
+  "reading": "alio",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text",
+  "note": "the first letter is missing from the print (a blank gap one letter wide); \"alio atque alio\""
+ },
+ {
+  "leaf": 74,
+  "bbox": [
+   360,
+   191,
+   472,
+   233
+  ],
+  "ocr": "mibhi",
+  "reading": "mihi",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   1113,
+   2244,
+   1295,
+   2281
+  ],
+  "ocr": "meamn,",
+  "reading": "meam,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 78,
+  "bbox": [
+   1200,
+   1988,
+   1223,
+   2026
+  ],
+  "ocr": "T",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 80,
+  "bbox": [
+   1286,
+   2243,
+   1368,
+   2282
+  ],
+  "ocr": "itequiescite",
+  "reading": "requiescite",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 84,
+  "bbox": [
+   273,
+   303,
+   484,
+   366
+  ],
+  "ocr": "adcommo",
+  "reading": "adcommodatum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 84,
+  "bbox": [
+   503,
+   303,
+   631,
+   366
+  ],
+  "ocr": "datum",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 84,
+  "bbox": [
+   1374,
+   2211,
+   1447,
+   2240
+  ],
+  "ocr": "veiientem",
+  "reading": "venientem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 91,
+  "bbox": [
+   64,
+   1509,
+   278,
+   1561
+  ],
+  "ocr": "iubehar,",
+  "reading": "iubebar,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 91,
+  "bbox": [
+   1031,
+   1696,
+   1043,
+   1723
+  ],
+  "ocr": "x",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 92,
+  "bbox": [
+   1307,
+   2167,
+   1381,
+   2208
+  ],
+  "ocr": "adSrmare",
+  "reading": "adfirmare",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 93,
+  "bbox": [
+   1230,
+   1654,
+   1386,
+   1691
+  ],
+  "ocr": "iocun.",
+  "reading": "iocundum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 93,
+  "bbox": [
+   61,
+   1710,
+   165,
+   1749
+  ],
+  "ocr": "dum",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   65,
+   2196,
+   143,
+   2235
+  ],
+  "ocr": "csi",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 109,
+  "bbox": [
+   1321,
+   990,
+   1409,
+   1041
+  ],
+  "ocr": "spivitalis",
+  "reading": "spiritalis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 110,
+  "bbox": [
+   1074,
+   1060,
+   1201,
+   1100
+  ],
+  "ocr": "Ütera",
+  "reading": "litera",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 112,
+  "bbox": [
+   1277,
+   396,
+   1369,
+   436
+  ],
+  "ocr": "lam",
+  "reading": "Iam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   1013,
+   1991,
+   1277,
+   2046
+  ],
+  "ocr": "d,gesturus",
+  "reading": "digesturus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 120,
+  "bbox": [
+   102,
+   992,
+   379,
+   1043
+  ],
+  "ocr": "Academitci,",
+  "reading": "Academici,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 120,
+  "bbox": [
+   1282,
+   1780,
+   1414,
+   1820
+  ],
+  "ocr": "Antcmeridianis",
+  "reading": "Antemeridianis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 143,
+  "bbox": [
+   36,
+   1741,
+   69,
+   1782
+  ],
+  "ocr": "V",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 145,
+  "bbox": [
+   385,
+   1719,
+   479,
+   1760
+  ],
+  "ocr": "lam",
+  "reading": "Iam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 155,
+  "bbox": [
+   294,
+   967,
+   371,
+   1004
+  ],
+  "ocr": "ec,",
+  "reading": "eo,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text",
+  "note": "the o is faint (reads like c); \"in eo, quod in me improbabam\""
+ },
+ {
+  "leaf": 155,
+  "bbox": [
+   1126,
+   2246,
+   1244,
+   2290
+  ],
+  "ocr": "ehim",
+  "reading": "enim",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text",
+  "note": "a spot of ink over the n"
+ },
+ {
+  "leaf": 156,
+  "bbox": [
+   432,
+   1063,
+   580,
+   1103
+  ],
+  "ocr": "lesum",
+  "reading": "Iesum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 170,
+  "bbox": [
+   1306,
+   2260,
+   1403,
+   2288
+  ],
+  "ocr": "caceteris",
+  "reading": "caeteris",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 172,
+  "bbox": [
+   562,
+   513,
+   651,
+   552
+  ],
+  "ocr": "lam",
+  "reading": "Iam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 172,
+  "bbox": [
+   759,
+   1902,
+   951,
+   1941
+  ],
+  "ocr": "suflficiat",
+  "reading": "sufficiat",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 173,
+  "bbox": [
+   1331,
+   2288,
+   1434,
+   2316
+  ],
+  "ocr": "conu",
+  "reading": "conversus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 174,
+  "bbox": [
+   68,
+   272,
+   226,
+   300
+  ],
+  "ocr": "versus",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 194,
+  "bbox": [
+   1352,
+   436,
+   1416,
+   476
+  ],
+  "ocr": "faetis",
+  "reading": "factis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 218,
+  "bbox": [
+   430,
+   1341,
+   503,
+   1369
+  ],
+  "ocr": "me",
+  "reading": "meruit",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text",
+  "note": "the r is missing from the print (a blank gap one letter wide)"
+ },
+ {
+  "leaf": 218,
+  "bbox": [
+   528,
+   1330,
+   599,
+   1369
+  ],
+  "ocr": "uit",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 218,
+  "bbox": [
+   920,
+   2230,
+   1090,
+   2260
+  ],
+  "ocr": "careve.",
+  "reading": "carere.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 221,
+  "bbox": [
+   607,
+   860,
+   773,
+   915
+  ],
+  "ocr": "loseph",
+  "reading": "Ioseph",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 231,
+  "bbox": [
+   1174,
+   2209,
+   1214,
+   2249
+  ],
+  "ocr": "ci",
+  "reading": "ei",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 234,
+  "bbox": [
+   917,
+   2170,
+   967,
+   2220
+  ],
+  "ocr": "f[a",
+  "reading": "[a",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 253,
+  "bbox": [
+   694,
+   2188,
+   790,
+   2229
+  ],
+  "ocr": "rg",
+  "reading": "Nam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 253,
+  "bbox": [
+   818,
+   2194,
+   874,
+   2276
+  ],
+  "ocr": "can",
+  "reading": "et",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 272,
+  "bbox": [
+   314,
+   1311,
+   433,
+   1344
+  ],
+  "ocr": "ferra",
+  "reading": "terra",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 281,
+  "bbox": [
+   566,
+   2139,
+   631,
+   2176
+  ],
+  "ocr": "eri",
+  "reading": "veri",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text",
+  "note": "the v is missing from the print (a blank gap one letter wide)"
+ },
+ {
+  "leaf": 283,
+  "bbox": [
+   501,
+   1966,
+   726,
+   2008
+  ],
+  "ocr": "Znvisibilis",
+  "reading": "invisibilis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 289,
+  "bbox": [
+   810,
+   1256,
+   930,
+   1289
+  ],
+  "ocr": "ferra",
+  "reading": "terra",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 297,
+  "bbox": [
+   1106,
+   497,
+   1242,
+   537
+  ],
+  "ocr": "/ucete",
+  "reading": "lucete",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 297,
+  "bbox": [
+   265,
+   556,
+   453,
+   599
+  ],
+  "ocr": "ferram,",
+  "reading": "terram,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 297,
+  "bbox": [
+   572,
+   618,
+   660,
+   646
+  ],
+  "ocr": "nor",
+  "reading": "nox",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 305,
+  "bbox": [
+   1024,
+   1169,
+   1333,
+   1223
+  ],
+  "ocr": "incelligatur",
+  "reading": "intelligatur,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 307,
+  "bbox": [
+   1127,
+   1329,
+   1288,
+   1371
+  ],
+  "ocr": "Ferum",
+  "reading": "Verum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 311,
+  "bbox": [
+   1076,
+   1105,
+   1290,
+   1158
+  ],
+  "ocr": "corporal",
+  "reading": "corporalemque",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 311,
+  "bbox": [
+   1318,
+   1117,
+   1459,
+   1158
+  ],
+  "ocr": "emque",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "found_by": "tools/ocr/site_text.py changes: differs from the site's earlier (Migne) text"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   798,
+   2066,
+   846,
+   2094
+  ],
+  "ocr": "es",
+  "reading": "es",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 30,
+  "bbox": [
+   950,
+   1907,
+   1060,
+   1943
+  ],
+  "ocr": "non,",
+  "reading": "non,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 40,
+  "bbox": [
+   938,
+   947,
+   1178,
+   987
+  ],
+  "ocr": "difficultas",
+  "reading": "difficultas",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   891,
+   741,
+   1004,
+   781
+  ],
+  "ocr": "illud",
+  "reading": "illud",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   232,
+   1339,
+   328,
+   1388
+  ],
+  "ocr": "(Ps.",
+  "reading": "(Ps.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 46,
+  "bbox": [
+   440,
+   1449,
+   742,
+   1491
+  ],
+  "ocr": "obfuscabant",
+  "reading": "obfuscabant",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"offuscabant\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 46,
+  "bbox": [
+   1044,
+   2011,
+   1088,
+   2045
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 46,
+  "bbox": [
+   253,
+   2234,
+   480,
+   2280
+  ],
+  "ocr": "vorteret,",
+  "reading": "vorteret,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"verteret\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   835,
+   1394,
+   1146,
+   1435
+  ],
+  "ocr": "iocunditates",
+  "reading": "iocunditates",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"jucunditates\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   854,
+   1450,
+   1122,
+   1500
+  ],
+  "ocr": "iocundari",
+  "reading": "iocundari",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"jucundari\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 50,
+  "bbox": [
+   836,
+   728,
+   1078,
+   781
+  ],
+  "ocr": "prodiebat",
+  "reading": "prodiebat",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"prodibat tanquam\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 50,
+  "bbox": [
+   840,
+   1799,
+   982,
+   1836
+  ],
+  "ocr": "meus,",
+  "reading": "meus,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 52,
+  "bbox": [
+   394,
+   722,
+   538,
+   767
+  ],
+  "ocr": "erant,",
+  "reading": "erant,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"erat\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 55,
+  "bbox": [
+   1313,
+   829,
+   1400,
+   870
+  ],
+  "ocr": "quo",
+  "reading": "quo",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"quod\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 57,
+  "bbox": [
+   420,
+   1094,
+   641,
+   1133
+  ],
+  "ocr": "immanes",
+  "reading": "immanes",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"in manes\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 61,
+  "bbox": [
+   271,
+   822,
+   424,
+   862
+  ],
+  "ocr": "omnia",
+  "reading": "omnia",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 61,
+  "bbox": [
+   200,
+   1665,
+   427,
+   1717
+  ],
+  "ocr": "spiritalia",
+  "reading": "spiritalia",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualia\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 62,
+  "bbox": [
+   1343,
+   330,
+   1409,
+   370
+  ],
+  "ocr": "locutus",
+  "reading": "locutus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"locuta\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 62,
+  "bbox": [
+   1173,
+   1730,
+   1278,
+   1765
+  ],
+  "ocr": "sunt",
+  "reading": "sunt",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 62,
+  "bbox": [
+   793,
+   2004,
+   1082,
+   2054
+  ],
+  "ocr": "adserebam,",
+  "reading": "adserebam,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"asserebam etsi\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 63,
+  "bbox": [
+   114,
+   1879,
+   350,
+   1932
+  ],
+  "ocr": "scripturis",
+  "reading": "scripturis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Scriptura\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 64,
+  "bbox": [
+   1237,
+   425,
+   1399,
+   476
+  ],
+  "ocr": "cuique",
+  "reading": "cuique",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"cui\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 65,
+  "bbox": [
+   670,
+   456,
+   818,
+   507
+  ],
+  "ocr": "Deus,",
+  "reading": "Deus,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 65,
+  "bbox": [
+   1170,
+   912,
+   1214,
+   947
+  ],
+  "ocr": "te",
+  "reading": "te",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"seipsum\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 65,
+  "bbox": [
+   467,
+   1753,
+   513,
+   1788
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"etsi nunquam\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 68,
+  "bbox": [
+   1371,
+   1004,
+   1415,
+   1038
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 68,
+  "bbox": [
+   90,
+   1397,
+   375,
+   1437
+  ],
+  "ocr": "adridentem",
+  "reading": "adridentem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"arridentem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 70,
+  "bbox": [
+   1282,
+   1123,
+   1420,
+   1163
+  ],
+  "ocr": "undevicesimo",
+  "reading": "undevicesimo",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"undevigesimo\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 70,
+  "bbox": [
+   1089,
+   1178,
+   1420,
+   1219
+  ],
+  "ocr": "duodetricesimum,",
+  "reading": "duodetricesimum,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"duodetrigesimum\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 70,
+  "bbox": [
+   1340,
+   1682,
+   1415,
+   1722
+  ],
+  "ocr": "adpellantur",
+  "reading": "adpellantur",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"appellarentur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 71,
+  "bbox": [
+   1319,
+   749,
+   1381,
+   793
+  ],
+  "ocr": "tu,",
+  "reading": "tu,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 72,
+  "bbox": [
+   1165,
+   1468,
+   1417,
+   1522
+  ],
+  "ocr": "Vindicianus",
+  "reading": "Vindicianus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 72,
+  "bbox": [
+   282,
+   2026,
+   470,
+   2065
+  ],
+  "ocr": "iocundi",
+  "reading": "iocundi",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"jucundi\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 74,
+  "bbox": [
+   1288,
+   1152,
+   1423,
+   1192
+  ],
+  "ocr": "supra",
+  "reading": "supra",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"super\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 76,
+  "bbox": [
+   35,
+   1986,
+   229,
+   2024
+  ],
+  "ocr": "animam",
+  "reading": "animam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"animan\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 76,
+  "bbox": [
+   485,
+   2151,
+   575,
+   2205
+  ],
+  "ocr": "[Cf.",
+  "reading": "[Cf.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   767,
+   267,
+   861,
+   317
+  ],
+  "ocr": "(Ps.",
+  "reading": "(Ps.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 83,
+  "bbox": [
+   816,
+   1419,
+   1025,
+   1460
+  ],
+  "ocr": "adfectus",
+  "reading": "adfectus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"effectus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 84,
+  "bbox": [
+   376,
+   474,
+   657,
+   528
+  ],
+  "ocr": "spiritalibus",
+  "reading": "spiritalibus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualibus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 84,
+  "bbox": [
+   449,
+   1479,
+   615,
+   1519
+  ],
+  "ocr": "malam",
+  "reading": "malam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"malum\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   0,
+   1584,
+   223,
+   1625
+  ],
+  "ocr": "corporea",
+  "reading": "corporea",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"corporalia\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 88,
+  "bbox": [
+   567,
+   356,
+   864,
+   395
+  ],
+  "ocr": "Revertamus",
+  "reading": "Revertamus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Revertamur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 89,
+  "bbox": [
+   207,
+   1308,
+   615,
+   1350
+  ],
+  "ocr": "undetricesimum",
+  "reading": "undetricesimum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"undetrigesimum\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 91,
+  "bbox": [
+   993,
+   1235,
+   1065,
+   1289
+  ],
+  "ocr": "qui",
+  "reading": "qui",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"quae\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 91,
+  "bbox": [
+   382,
+   1855,
+   434,
+   1890
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"ut\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 92,
+  "bbox": [
+   1098,
+   393,
+   1384,
+   447
+  ],
+  "ocr": "septemtrionum",
+  "reading": "septemtrionum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"septentrionum\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 92,
+  "bbox": [
+   66,
+   854,
+   129,
+   887
+  ],
+  "ocr": "est",
+  "reading": "est",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"et\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 94,
+  "bbox": [
+   1185,
+   522,
+   1236,
+   556
+  ],
+  "ocr": "te",
+  "reading": "te",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"t\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 95,
+  "bbox": [
+   915,
+   2182,
+   1207,
+   2237
+  ],
+  "ocr": "Carthaginis",
+  "reading": "Carthaginis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Carthagini\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   859,
+   919,
+   905,
+   955
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 98,
+  "bbox": [
+   57,
+   848,
+   357,
+   900
+  ],
+  "ocr": "reliquiarum",
+  "reading": "reliquiarum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"reliquiarium\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 99,
+  "bbox": [
+   525,
+   1342,
+   744,
+   1383
+  ],
+  "ocr": "mutabile",
+  "reading": "mutabile",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"nutabile\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 102,
+  "bbox": [
+   571,
+   626,
+   801,
+   680
+  ],
+  "ocr": "spiritales",
+  "reading": "spiritales",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spirituales\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 104,
+  "bbox": [
+   770,
+   1506,
+   1008,
+   1559
+  ],
+  "ocr": "scripturis",
+  "reading": "scripturis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Scriptis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 104,
+  "bbox": [
+   1105,
+   1561,
+   1382,
+   1613
+  ],
+  "ocr": "Spiritaliter",
+  "reading": "Spiritaliter",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Spiritualiter\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 104,
+  "bbox": [
+   1206,
+   1671,
+   1377,
+   1711
+  ],
+  "ocr": "dumtaxat",
+  "reading": "dumtaxat",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"duntaxat\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 104,
+  "bbox": [
+   662,
+   2117,
+   946,
+   2166
+  ],
+  "ocr": "videbantur,",
+  "reading": "videbantur,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"videbatur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 105,
+  "bbox": [
+   39,
+   320,
+   294,
+   373
+  ],
+  "ocr": "spiritalem",
+  "reading": "spiritalem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 105,
+  "bbox": [
+   566,
+   986,
+   877,
+   1042
+  ],
+  "ocr": "philosophis,",
+  "reading": "philosophis,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"philosopha\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 106,
+  "bbox": [
+   741,
+   2177,
+   831,
+   2232
+  ],
+  "ocr": "[Cf.",
+  "reading": "[Cf.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 109,
+  "bbox": [
+   474,
+   818,
+   755,
+   870
+  ],
+  "ocr": "spiritalibus",
+  "reading": "spiritalibus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualibus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 109,
+  "bbox": [
+   363,
+   1323,
+   516,
+   1363
+  ],
+  "ocr": "dicere",
+  "reading": "dicere",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 110,
+  "bbox": [
+   581,
+   1228,
+   849,
+   1280
+  ],
+  "ocr": "spiritaliter",
+  "reading": "spiritaliter",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualiter\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 110,
+  "bbox": [
+   327,
+   1785,
+   571,
+   1837
+  ],
+  "ocr": "spiritalia,",
+  "reading": "spiritalia,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualia\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 111,
+  "bbox": [
+   172,
+   557,
+   228,
+   585
+  ],
+  "ocr": "ne",
+  "reading": "ne",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"nec\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 111,
+  "bbox": [
+   402,
+   1211,
+   646,
+   1277
+  ],
+  "ocr": "inconcussa",
+  "reading": "inconcussa",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"inconcusse\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 112,
+  "bbox": [
+   735,
+   2007,
+   1080,
+   2061
+  ],
+  "ocr": "[Valentiniano",
+  "reading": "[Valentiniano",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   474,
+   866,
+   769,
+   906
+  ],
+  "ocr": "amfractibus",
+  "reading": "amfractibus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"anfractibus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   380,
+   1153,
+   760,
+   1201
+  ],
+  "ocr": "perconctaretur",
+  "reading": "perconctaretur",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"percontaretur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   1257,
+   1601,
+   1308,
+   1635
+  ],
+  "ocr": "tu",
+  "reading": "tu",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"ut\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   709,
+   2103,
+   1004,
+   2145
+  ],
+  "ocr": "subrecturus",
+  "reading": "subrecturus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"surrecturus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 114,
+  "bbox": [
+   263,
+   625,
+   503,
+   666
+  ],
+  "ocr": "adrisisset",
+  "reading": "adrisisset",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"arrisisset\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 114,
+  "bbox": [
+   581,
+   917,
+   704,
+   945
+  ],
+  "ocr": "eram",
+  "reading": "eram",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"erat\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 114,
+  "bbox": [
+   260,
+   1631,
+   507,
+   1671
+  ],
+  "ocr": "exitialiter",
+  "reading": "exitialiter",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"exitiabiliter\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 115,
+  "bbox": [
+   1132,
+   653,
+   1391,
+   695
+  ],
+  "ocr": "abhibenda",
+  "reading": "abhibenda",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"adhibenda\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 115,
+  "bbox": [
+   396,
+   766,
+   640,
+   807
+  ],
+  "ocr": "iocundius",
+  "reading": "iocundius",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"jucundius\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 115,
+  "bbox": [
+   333,
+   2175,
+   538,
+   2229
+  ],
+  "ocr": "putabat.",
+  "reading": "putabat.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"putabar\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 116,
+  "bbox": [
+   695,
+   1792,
+   970,
+   1833
+  ],
+  "ocr": "deiiceretur",
+  "reading": "deiiceretur",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"dijeceretur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 120,
+  "bbox": [
+   175,
+   211,
+   527,
+   251
+  ],
+  "ocr": "adversabamur",
+  "reading": "adversabamur",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"aversabamur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 121,
+  "bbox": [
+   784,
+   851,
+   984,
+   891
+  ],
+  "ocr": "iocunda",
+  "reading": "iocunda",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"jucunda\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 125,
+  "bbox": [
+   550,
+   2136,
+   646,
+   2176
+  ],
+  "ocr": "vita",
+  "reading": "vita",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"via\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 126,
+  "bbox": [
+   139,
+   812,
+   358,
+   864
+  ],
+  "ocr": "spiritalis",
+  "reading": "spiritalis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 129,
+  "bbox": [
+   988,
+   527,
+   1230,
+   579
+  ],
+  "ocr": "mergebar",
+  "reading": "mergebar",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"margebar\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 130,
+  "bbox": [
+   304,
+   1611,
+   531,
+   1663
+  ],
+  "ocr": "spiritalia",
+  "reading": "spiritalia",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualia\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 132,
+  "bbox": [
+   542,
+   1339,
+   667,
+   1379
+  ],
+  "ocr": "illam",
+  "reading": "illam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 134,
+  "bbox": [
+   1336,
+   945,
+   1417,
+   985
+  ],
+  "ocr": "falsa,",
+  "reading": "falsa,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"falsi\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 138,
+  "bbox": [
+   804,
+   847,
+   1108,
+   901
+  ],
+  "ocr": "[lenticulam;",
+  "reading": "[lenticulam;",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 141,
+  "bbox": [
+   982,
+   631,
+   1170,
+   671
+  ],
+  "ocr": "laudent",
+  "reading": "laudent",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"laudant\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 141,
+  "bbox": [
+   515,
+   2212,
+   754,
+   2265
+  ],
+  "ocr": "putaretur",
+  "reading": "putaretur",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"putatur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 142,
+  "bbox": [
+   999,
+   1333,
+   1246,
+   1386
+  ],
+  "ocr": "diripiebar",
+  "reading": "diripiebar",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"deripiebar\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 144,
+  "bbox": [
+   355,
+   777,
+   801,
+   817
+  ],
+  "ocr": "condemnendorum",
+  "reading": "condemnendorum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"contemnendorum\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 146,
+  "bbox": [
+   875,
+   804,
+   1052,
+   858
+  ],
+  "ocr": "adripui",
+  "reading": "adripui",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"arripui\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 146,
+  "bbox": [
+   169,
+   2136,
+   312,
+   2176
+  ],
+  "ocr": "stetit.",
+  "reading": "stetit.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"sterit\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 147,
+  "bbox": [
+   1304,
+   1442,
+   1382,
+   1468
+  ],
+  "ocr": "cura",
+  "reading": "cura",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"curia\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 148,
+  "bbox": [
+   514,
+   189,
+   762,
+   245
+  ],
+  "ocr": "Disrupisti",
+  "reading": "Disrupisti",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Dirupisti\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 148,
+  "bbox": [
+   700,
+   859,
+   1003,
+   899
+  ],
+  "ocr": "mundandum",
+  "reading": "mundandum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"numdandum\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 149,
+  "bbox": [
+   1228,
+   488,
+   1390,
+   541
+  ],
+  "ocr": "quibus",
+  "reading": "quibus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"unibus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 149,
+  "bbox": [
+   651,
+   655,
+   1068,
+   695
+  ],
+  "ocr": "\"Transscenderam",
+  "reading": "\"Transscenderam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"transcenderam cam\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 152,
+  "bbox": [
+   1100,
+   558,
+   1383,
+   598
+  ],
+  "ocr": "iocunditate",
+  "reading": "iocunditate",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"jucunditate\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 153,
+  "bbox": [
+   380,
+   990,
+   443,
+   1029
+  ],
+  "ocr": "An",
+  "reading": "An",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Au\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 153,
+  "bbox": [
+   1102,
+   1398,
+   1154,
+   1426
+  ],
+  "ocr": "es",
+  "reading": "es",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 154,
+  "bbox": [
+   769,
+   973,
+   1064,
+   1029
+  ],
+  "ocr": "[cogebatur]",
+  "reading": "[cogebatur]",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 154,
+  "bbox": [
+   369,
+   1709,
+   499,
+   1748
+  ],
+  "ocr": "quam",
+  "reading": "quam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"quem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 155,
+  "bbox": [
+   415,
+   618,
+   659,
+   671
+  ],
+  "ocr": "spiritalis,",
+  "reading": "spiritalis,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 155,
+  "bbox": [
+   244,
+   730,
+   290,
+   769
+  ],
+  "ocr": "in",
+  "reading": "in",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"meipso\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 155,
+  "bbox": [
+   489,
+   2035,
+   680,
+   2076
+  ],
+  "ocr": "eumque",
+  "reading": "eumque",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"cumque\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 157,
+  "bbox": [
+   1192,
+   947,
+   1405,
+   987
+  ],
+  "ocr": "adridens",
+  "reading": "adridens",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"arridens\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 157,
+  "bbox": [
+   995,
+   1562,
+   1184,
+   1602
+  ],
+  "ocr": "eandem",
+  "reading": "eandem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"eamdem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 158,
+  "bbox": [
+   786,
+   766,
+   993,
+   818
+  ],
+  "ocr": "adripere",
+  "reading": "adripere",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"arripere\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 158,
+  "bbox": [
+   858,
+   2156,
+   1062,
+   2196
+  ],
+  "ocr": "eumdem",
+  "reading": "eumdem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"cumdem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 159,
+  "bbox": [
+   325,
+   1396,
+   626,
+   1438
+  ],
+  "ocr": "conhibebam",
+  "reading": "conhibebam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 159,
+  "bbox": [
+   910,
+   1680,
+   1250,
+   1722
+  ],
+  "ocr": "undevicesimo",
+  "reading": "undevicesimo",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"undevigesimo\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 159,
+  "bbox": [
+   1167,
+   1738,
+   1393,
+   1778
+  ],
+  "ocr": "excitatus",
+  "reading": "excitatus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"excitatos\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 160,
+  "bbox": [
+   428,
+   744,
+   495,
+   782
+  ],
+  "ocr": "es,",
+  "reading": "es,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"est\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 164,
+  "bbox": [
+   847,
+   1642,
+   1145,
+   1698
+  ],
+  "ocr": "adripiamus?",
+  "reading": "adripiamus?",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"arripiamus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 164,
+  "bbox": [
+   1196,
+   2083,
+   1418,
+   2124
+  ],
+  "ocr": "adcusans",
+  "reading": "adcusans",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"accusans memetipsum\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 165,
+  "bbox": [
+   760,
+   772,
+   850,
+   812
+  ],
+  "ocr": "iam",
+  "reading": "iam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"jamjamque attingebam\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 165,
+  "bbox": [
+   375,
+   1277,
+   698,
+   1318
+  ],
+  "ocr": "subcutiebant",
+  "reading": "subcutiebant",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"succutiebant\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 165,
+  "bbox": [
+   279,
+   1500,
+   589,
+   1553
+  ],
+  "ocr": "subgerebant",
+  "reading": "subgerebant",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"suggerebant\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 165,
+  "bbox": [
+   194,
+   1556,
+   523,
+   1610
+  ],
+  "ocr": "subgerebant,",
+  "reading": "subgerebant,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"suggerebant\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 165,
+  "bbox": [
+   898,
+   1556,
+   1116,
+   1596
+  ],
+  "ocr": "Advertat",
+  "reading": "Advertat",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Avertat\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 165,
+  "bbox": [
+   1155,
+   1609,
+   1371,
+   1663
+  ],
+  "ocr": "subgerebant?",
+  "reading": "subgerebant?",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"suggerebant\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 166,
+  "bbox": [
+   298,
+   921,
+   622,
+   963
+  ],
+  "ocr": "erubescebam",
+  "reading": "erubescebam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"crubescebam\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 166,
+  "bbox": [
+   1071,
+   1698,
+   1417,
+   1752
+  ],
+  "ocr": "subgerebatur.",
+  "reading": "subgerebatur.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"suggerebatur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 167,
+  "bbox": [
+   338,
+   1564,
+   549,
+   1616
+  ],
+  "ocr": "Adripui,",
+  "reading": "Adripui,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Arripui\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 168,
+  "bbox": [
+   878,
+   1119,
+   968,
+   1173
+  ],
+  "ocr": "[Cf.",
+  "reading": "[Cf.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 168,
+  "bbox": [
+   296,
+   1681,
+   478,
+   1722
+  ],
+  "ocr": "ancillae",
+  "reading": "ancillae",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"anciliae\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 168,
+  "bbox": [
+   642,
+   1681,
+   865,
+   1734
+  ],
+  "ocr": "disrupisti",
+  "reading": "disrupisti",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Dirupisti\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 168,
+  "bbox": [
+   1028,
+   1957,
+   1151,
+   1998
+  ],
+  "ocr": "facta",
+  "reading": "facta",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"facia\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 170,
+  "bbox": [
+   1239,
+   251,
+   1396,
+   280
+  ],
+  "ocr": "accendebant",
+  "reading": "accendebant",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"ascendebant\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 170,
+  "bbox": [
+   628,
+   746,
+   920,
+   795
+  ],
+  "ocr": "intuentium,",
+  "reading": "intuentium,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"insuentium\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 170,
+  "bbox": [
+   662,
+   1416,
+   865,
+   1466
+  ],
+  "ocr": "vivendi,",
+  "reading": "vivendi,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"videndi\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 171,
+  "bbox": [
+   561,
+   800,
+   654,
+   856
+  ],
+  "ocr": "[re]",
+  "reading": "[re]",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 171,
+  "bbox": [
+   654,
+   2218,
+   735,
+   2260
+  ],
+  "ocr": "par",
+  "reading": "par",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"per\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 172,
+  "bbox": [
+   57,
+   234,
+   149,
+   289
+  ],
+  "ocr": "[Cf.",
+  "reading": "[Cf.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 172,
+  "bbox": [
+   168,
+   568,
+   373,
+   622
+  ],
+  "ocr": "spiritale",
+  "reading": "spiritale",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spirituale\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 172,
+  "bbox": [
+   1022,
+   903,
+   1198,
+   942
+  ],
+  "ocr": "scilicet",
+  "reading": "scilicet",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"se licet\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 172,
+  "bbox": [
+   1221,
+   2176,
+   1358,
+   2216
+  ],
+  "ocr": "humilitatis",
+  "reading": "humilitatis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"humiliatis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 174,
+  "bbox": [
+   280,
+   1262,
+   607,
+   1315
+  ],
+  "ocr": "phantasmatis",
+  "reading": "phantasmatis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"phantasmatibus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 174,
+  "bbox": [
+   303,
+   1387,
+   355,
+   1415
+  ],
+  "ocr": "ac",
+  "reading": "ac",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"et\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 175,
+  "bbox": [
+   822,
+   527,
+   1017,
+   583
+  ],
+  "ocr": "[lumen]",
+  "reading": "[lumen]",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 175,
+  "bbox": [
+   764,
+   1424,
+   972,
+   1476
+  ],
+  "ocr": "absorpta",
+  "reading": "absorpta",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Absorta\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 176,
+  "bbox": [
+   139,
+   1137,
+   298,
+   1177
+  ],
+  "ocr": "literas",
+  "reading": "literas",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"litteras antistitituo\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 176,
+  "bbox": [
+   875,
+   1360,
+   1057,
+   1399
+  ],
+  "ocr": "Esaiam",
+  "reading": "Esaiam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Isaiam\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 177,
+  "bbox": [
+   893,
+   523,
+   983,
+   578
+  ],
+  "ocr": "[Cf.",
+  "reading": "[Cf.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 177,
+  "bbox": [
+   224,
+   697,
+   440,
+   737
+  ],
+  "ocr": "sedecim.",
+  "reading": "sedecim.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"sexdecim\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 177,
+  "bbox": [
+   503,
+   1432,
+   585,
+   1466
+  ],
+  "ocr": "tua",
+  "reading": "tua",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 178,
+  "bbox": [
+   1010,
+   979,
+   1198,
+   1019
+  ],
+  "ocr": "laetitae",
+  "reading": "laetitae",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"laetitiae\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 178,
+  "bbox": [
+   664,
+   1366,
+   893,
+   1407
+  ],
+  "ocr": "ferventer",
+  "reading": "ferventer",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"ferventes\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 180,
+  "bbox": [
+   328,
+   498,
+   525,
+   538
+  ],
+  "ocr": "motibus",
+  "reading": "motibus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"moribus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 180,
+  "bbox": [
+   483,
+   1275,
+   673,
+   1315
+  ],
+  "ocr": "occultis",
+  "reading": "occultis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"occult\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 180,
+  "bbox": [
+   548,
+   1385,
+   604,
+   1425
+  ],
+  "ocr": "ad",
+  "reading": "ad",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"a cuppam\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 180,
+  "bbox": [
+   323,
+   1496,
+   620,
+   1538
+  ],
+  "ocr": "insultatione",
+  "reading": "insultatione",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"insultation\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 181,
+  "bbox": [
+   129,
+   415,
+   156,
+   444
+  ],
+  "ocr": "a",
+  "reading": "a",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 183,
+  "bbox": [
+   40,
+   252,
+   66,
+   278
+  ],
+  "ocr": "a",
+  "reading": "a",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"abs\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 183,
+  "bbox": [
+   48,
+   1416,
+   258,
+   1468
+  ],
+  "ocr": "adspersi",
+  "reading": "adspersi",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"aspersi quoque\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 183,
+  "bbox": [
+   842,
+   1585,
+   1128,
+   1626
+  ],
+  "ocr": "iocunditate",
+  "reading": "iocunditate",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"jucunditate\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 186,
+  "bbox": [
+   1102,
+   1793,
+   1360,
+   1834
+  ],
+  "ocr": "omnimoda",
+  "reading": "omnimoda",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"omnimodo\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 187,
+  "bbox": [
+   668,
+   695,
+   867,
+   748
+  ],
+  "ocr": "adripuit",
+  "reading": "adripuit",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"arripuit\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 188,
+  "bbox": [
+   1010,
+   483,
+   1287,
+   522
+  ],
+  "ocr": "anxietatem",
+  "reading": "anxietatem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"anxietatera\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 189,
+  "bbox": [
+   1315,
+   204,
+   1399,
+   245
+  ],
+  "ocr": "Pater",
+  "reading": "Pater",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Patrem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 191,
+  "bbox": [
+   752,
+   354,
+   934,
+   408
+  ],
+  "ocr": "genitor",
+  "reading": "genitor",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"cognitor\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 191,
+  "bbox": [
+   87,
+   416,
+   149,
+   461
+  ],
+  "ocr": "te,",
+  "reading": "te,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 192,
+  "bbox": [
+   352,
+   1148,
+   701,
+   1201
+  ],
+  "ocr": "praeteritorum",
+  "reading": "praeteritorum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"praetoritorum\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 194,
+  "bbox": [
+   285,
+   210,
+   406,
+   251
+  ],
+  "ocr": "vitae",
+  "reading": "vitae",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"viae\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 197,
+  "bbox": [
+   136,
+   1984,
+   455,
+   2037
+  ],
+  "ocr": "subgeruntur,",
+  "reading": "subgeruntur,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"suggeruntur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 198,
+  "bbox": [
+   858,
+   332,
+   1103,
+   373
+  ],
+  "ocr": "omnesque",
+  "reading": "omnesque",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"omnes\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 198,
+  "bbox": [
+   316,
+   1262,
+   381,
+   1303
+  ],
+  "ocr": "ibi",
+  "reading": "ibi",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 201,
+  "bbox": [
+   291,
+   1419,
+   449,
+   1460
+  ],
+  "ocr": "facito.",
+  "reading": "facito.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"factito Verumtamen\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 203,
+  "bbox": [
+   1246,
+   1885,
+   1273,
+   1947
+  ],
+  "ocr": "a",
+  "reading": "a",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 204,
+  "bbox": [
+   681,
+   1994,
+   785,
+   2045
+  ],
+  "ocr": "quid",
+  "reading": "quid",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"quod\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 205,
+  "bbox": [
+   1220,
+   635,
+   1408,
+   676
+  ],
+  "ocr": "demetimur,",
+  "reading": "demetimur,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"dometimur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 206,
+  "bbox": [
+   714,
+   261,
+   819,
+   315
+  ],
+  "ocr": "quia",
+  "reading": "quia",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"qua\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 206,
+  "bbox": [
+   210,
+   1101,
+   344,
+   1149
+  ],
+  "ocr": "atque",
+  "reading": "atque",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 206,
+  "bbox": [
+   970,
+   1593,
+   1201,
+   1637
+  ],
+  "ocr": "inhaereri",
+  "reading": "inhaereri",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"inhaerere\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 207,
+  "bbox": [
+   1250,
+   1545,
+   1405,
+   1574
+  ],
+  "ocr": "occurrerit,",
+  "reading": "occurrerit,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"occurrit\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 207,
+  "bbox": [
+   369,
+   1655,
+   424,
+   1682
+  ],
+  "ocr": "ne",
+  "reading": "ne",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"nec\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 208,
+  "bbox": [
+   701,
+   293,
+   944,
+   342
+  ],
+  "ocr": "credimus,",
+  "reading": "credimus,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"oredimus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 209,
+  "bbox": [
+   297,
+   672,
+   402,
+   726
+  ],
+  "ocr": "quia",
+  "reading": "quia",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"qui\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 210,
+  "bbox": [
+   858,
+   533,
+   1022,
+   571
+  ],
+  "ocr": "amem,",
+  "reading": "amem,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"amen\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 210,
+  "bbox": [
+   351,
+   795,
+   515,
+   848
+  ],
+  "ocr": "possit,",
+  "reading": "possit,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"posset\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 210,
+  "bbox": [
+   1294,
+   1021,
+   1410,
+   1061
+  ],
+  "ocr": "Num",
+  "reading": "Num",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Nam\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 212,
+  "bbox": [
+   326,
+   2180,
+   415,
+   2226
+  ],
+  "ocr": "est,",
+  "reading": "est,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"es\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 214,
+  "bbox": [
+   240,
+   259,
+   371,
+   310
+  ],
+  "ocr": "mihi,",
+  "reading": "mihi,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"mei\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 216,
+  "bbox": [
+   1273,
+   1491,
+   1428,
+   1530
+  ],
+  "ocr": "iocunditas,",
+  "reading": "iocunditas,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"jucunditas\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 216,
+  "bbox": [
+   315,
+   1825,
+   603,
+   1878
+  ],
+  "ocr": "voluptuaria",
+  "reading": "voluptuaria",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"voluptaria\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 218,
+  "bbox": [
+   653,
+   657,
+   707,
+   698
+  ],
+  "ocr": "ab",
+  "reading": "ab",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"al\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 219,
+  "bbox": [
+   442,
+   213,
+   595,
+   256
+  ],
+  "ocr": "fallor.",
+  "reading": "fallor.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"failor\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 221,
+  "bbox": [
+   1059,
+   2209,
+   1389,
+   2251
+  ],
+  "ocr": "sanctificatori",
+  "reading": "sanctificatori",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"sacrificatori\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 225,
+  "bbox": [
+   363,
+   1895,
+   571,
+   1949
+  ],
+  "ocr": "[imitati]",
+  "reading": "[imitati]",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 229,
+  "bbox": [
+   316,
+   1102,
+   416,
+   1154
+  ],
+  "ocr": "ipse",
+  "reading": "ipse",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"ipsa\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 229,
+  "bbox": [
+   1229,
+   1881,
+   1368,
+   1934
+  ],
+  "ocr": "digna",
+  "reading": "digna",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 233,
+  "bbox": [
+   204,
+   1207,
+   283,
+   1246
+  ],
+  "ocr": "ibi.",
+  "reading": "ibi.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"tibi\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 234,
+  "bbox": [
+   623,
+   1891,
+   700,
+   1945
+  ],
+  "ocr": "[al.",
+  "reading": "[al.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 238,
+  "bbox": [
+   1077,
+   397,
+   1270,
+   437
+  ],
+  "ocr": "dicentis",
+  "reading": "dicentis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"dicentem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 238,
+  "bbox": [
+   750,
+   676,
+   817,
+   716
+  ],
+  "ocr": "Ibi",
+  "reading": "Ibi",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"ubi\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 238,
+  "bbox": [
+   573,
+   1513,
+   797,
+   1566
+  ],
+  "ocr": "sapientia",
+  "reading": "sapientia",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 238,
+  "bbox": [
+   182,
+   1957,
+   422,
+   1997
+  ],
+  "ocr": "coronabis",
+  "reading": "coronabis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"eoronabis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 247,
+  "bbox": [
+   1287,
+   613,
+   1377,
+   640
+  ],
+  "ocr": "non",
+  "reading": "non",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"quod\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 247,
+  "bbox": [
+   609,
+   1500,
+   943,
+   1556
+  ],
+  "ocr": "percunctabor",
+  "reading": "percunctabor",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"percontabor\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 247,
+  "bbox": [
+   214,
+   1952,
+   270,
+   1991
+  ],
+  "ocr": "Ei",
+  "reading": "Ei",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Et\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 248,
+  "bbox": [
+   1202,
+   1891,
+   1414,
+   1943
+  ],
+  "ocr": "deputantur",
+  "reading": "deputantur",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"reputantur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 257,
+  "bbox": [
+   1310,
+   317,
+   1399,
+   344
+  ],
+  "ocr": "non",
+  "reading": "non",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 257,
+  "bbox": [
+   893,
+   1872,
+   1167,
+   1913
+  ],
+  "ocr": "informitati",
+  "reading": "informitati",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"informati\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 262,
+  "bbox": [
+   540,
+   1779,
+   804,
+   1819
+  ],
+  "ocr": "infimarum.",
+  "reading": "infimarum.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"infirmarum\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 263,
+  "bbox": [
+   1124,
+   1983,
+   1181,
+   2010
+  ],
+  "ocr": "ex",
+  "reading": "ex",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"et\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 264,
+  "bbox": [
+   1048,
+   225,
+   1125,
+   261
+  ],
+  "ocr": "aut",
+  "reading": "aut",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"et\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 264,
+  "bbox": [
+   1042,
+   2107,
+   1151,
+   2146
+  ],
+  "ocr": "dicit",
+  "reading": "dicit",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 265,
+  "bbox": [
+   270,
+   1073,
+   476,
+   1113
+  ],
+  "ocr": "revolvat",
+  "reading": "revolvat",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"resolvat\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 265,
+  "bbox": [
+   1127,
+   1353,
+   1348,
+   1406
+  ],
+  "ocr": "spiritalis",
+  "reading": "spiritalis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 266,
+  "bbox": [
+   799,
+   1188,
+   988,
+   1227
+  ],
+  "ocr": "usquam",
+  "reading": "usquam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"uspiam\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 268,
+  "bbox": [
+   761,
+   386,
+   1010,
+   440
+  ],
+  "ocr": "spiritalem",
+  "reading": "spiritalem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 269,
+  "bbox": [
+   1280,
+   513,
+   1409,
+   566
+  ],
+  "ocr": "spiritalis",
+  "reading": "spiritalis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 269,
+  "bbox": [
+   727,
+   682,
+   849,
+   722
+  ],
+  "ocr": "aliud",
+  "reading": "aliud",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"alius\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 269,
+  "bbox": [
+   1176,
+   1131,
+   1413,
+   1186
+  ],
+  "ocr": "spiritalis,",
+  "reading": "spiritalis,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 269,
+  "bbox": [
+   1040,
+   1524,
+   1155,
+   1564
+  ],
+  "ocr": "Tim.",
+  "reading": "Tim.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 270,
+  "bbox": [
+   1269,
+   2051,
+   1399,
+   2105
+  ],
+  "ocr": "spiritalem",
+  "reading": "spiritalem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 272,
+  "bbox": [
+   426,
+   303,
+   677,
+   356
+  ],
+  "ocr": "spiritalem",
+  "reading": "spiritalem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 272,
+  "bbox": [
+   1035,
+   1090,
+   1271,
+   1129
+  ],
+  "ocr": "materiam",
+  "reading": "materiam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"materiem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 272,
+  "bbox": [
+   398,
+   1135,
+   490,
+   1191
+  ],
+  "ocr": "[ut]",
+  "reading": "[ut]",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 273,
+  "bbox": [
+   1106,
+   1704,
+   1328,
+   1761
+  ],
+  "ocr": "perfectis",
+  "reading": "perfectis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"perspectis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 274,
+  "bbox": [
+   595,
+   1645,
+   848,
+   1698
+  ],
+  "ocr": "spiritalem",
+  "reading": "spiritalem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 275,
+  "bbox": [
+   51,
+   283,
+   284,
+   337
+  ],
+  "ocr": "loqueris?",
+  "reading": "loqueris?",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"eloqueris\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 276,
+  "bbox": [
+   474,
+   2141,
+   601,
+   2176
+  ],
+  "ocr": "tanto",
+  "reading": "tanto",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"tauto\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 277,
+  "bbox": [
+   832,
+   900,
+   997,
+   941
+  ],
+  "ocr": "iisdem",
+  "reading": "iisdem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"eisdem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 277,
+  "bbox": [
+   30,
+   1463,
+   276,
+   1504
+  ],
+  "ocr": "amfractus",
+  "reading": "amfractus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"anfractus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 277,
+  "bbox": [
+   993,
+   1642,
+   1041,
+   1670
+  ],
+  "ocr": "se",
+  "reading": "se",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"seipsam tanquam\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 277,
+  "bbox": [
+   335,
+   1967,
+   582,
+   2016
+  ],
+  "ocr": "exsistere,",
+  "reading": "exsistere,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"existeret\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 278,
+  "bbox": [
+   696,
+   764,
+   893,
+   805
+  ],
+  "ocr": "frutecta",
+  "reading": "frutecta",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"fruteta\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 279,
+  "bbox": [
+   1237,
+   198,
+   1368,
+   251
+  ],
+  "ocr": "spiritalem",
+  "reading": "spiritalem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 279,
+  "bbox": [
+   1116,
+   365,
+   1369,
+   415
+  ],
+  "ocr": "materiam,",
+  "reading": "materiam,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"materiem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 280,
+  "bbox": [
+   642,
+   1892,
+   911,
+   1941
+  ],
+  "ocr": "advertitur,",
+  "reading": "advertitur,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"animadvertitur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 283,
+  "bbox": [
+   494,
+   1243,
+   714,
+   1295
+  ],
+  "ocr": "spiritalis",
+  "reading": "spiritalis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 283,
+  "bbox": [
+   1263,
+   1356,
+   1396,
+   1408
+  ],
+  "ocr": "spiritali",
+  "reading": "spiritali",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spirituali\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 283,
+  "bbox": [
+   1000,
+   1467,
+   1227,
+   1519
+  ],
+  "ocr": "(spiritale",
+  "reading": "(spiritale",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spirituale\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 283,
+  "bbox": [
+   1026,
+   1809,
+   1390,
+   1856
+  ],
+  "ocr": "promeruerunt,",
+  "reading": "promeruerunt,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"promeruerant\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 283,
+  "bbox": [
+   957,
+   2137,
+   1197,
+   2190
+  ],
+  "ocr": "spiritalis,",
+  "reading": "spiritalis,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 284,
+  "bbox": [
+   1007,
+   745,
+   1222,
+   799
+  ],
+  "ocr": "spiritalis",
+  "reading": "spiritalis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 284,
+  "bbox": [
+   955,
+   1191,
+   1167,
+   1243
+  ],
+  "ocr": "spiritali;",
+  "reading": "spiritali;",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spirituali\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 284,
+  "bbox": [
+   1278,
+   1522,
+   1417,
+   1576
+  ],
+  "ocr": "quodcumque",
+  "reading": "quodcumque",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"quod utcumque\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 285,
+  "bbox": [
+   537,
+   674,
+   670,
+   714
+  ],
+  "ocr": "beate",
+  "reading": "beate",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"beata\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 285,
+  "bbox": [
+   443,
+   1291,
+   662,
+   1343
+  ],
+  "ocr": "spiritalis",
+  "reading": "spiritalis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 286,
+  "bbox": [
+   361,
+   259,
+   463,
+   287
+  ],
+  "ocr": "eum",
+  "reading": "eum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 286,
+  "bbox": [
+   717,
+   913,
+   997,
+   967
+  ],
+  "ocr": "spiritalibus",
+  "reading": "spiritalibus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualibus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 286,
+  "bbox": [
+   98,
+   1192,
+   459,
+   1247
+  ],
+  "ocr": "superferebatur",
+  "reading": "superferebatur",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"superferehatur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 286,
+  "bbox": [
+   577,
+   1246,
+   839,
+   1300
+  ],
+  "ocr": "cupiditatis",
+  "reading": "cupiditatis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"rupiditatis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 286,
+  "bbox": [
+   1197,
+   1963,
+   1415,
+   2017
+  ],
+  "ocr": "spiritalis",
+  "reading": "spiritalis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 287,
+  "bbox": [
+   806,
+   809,
+   861,
+   838
+  ],
+  "ocr": "en",
+  "reading": "en",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"enim\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 287,
+  "bbox": [
+   1280,
+   2024,
+   1414,
+   2077
+  ],
+  "ocr": "lapis.",
+  "reading": "lapis.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"lapsis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 288,
+  "bbox": [
+   733,
+   597,
+   1004,
+   636
+  ],
+  "ocr": "iocundatus",
+  "reading": "iocundatus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"jucundatus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 288,
+  "bbox": [
+   204,
+   1497,
+   381,
+   1524
+  ],
+  "ocr": "omnem",
+  "reading": "omnem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"ullum\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 288,
+  "bbox": [
+   1143,
+   1702,
+   1256,
+   1740
+  ],
+  "ocr": "vidit",
+  "reading": "vidit",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"videt\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 289,
+  "bbox": [
+   73,
+   967,
+   275,
+   1008
+  ],
+  "ocr": "Domino",
+  "reading": "Domino",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Domine\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 289,
+  "bbox": [
+   1102,
+   1193,
+   1333,
+   1246
+  ],
+  "ocr": "spiritales",
+  "reading": "spiritales",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spirituales\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 290,
+  "bbox": [
+   474,
+   308,
+   757,
+   362
+  ],
+  "ocr": "spiritalibus,",
+  "reading": "spiritalibus,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualibus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 292,
+  "bbox": [
+   1022,
+   702,
+   1116,
+   750
+  ],
+  "ocr": "(Ps.",
+  "reading": "(Ps.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 292,
+  "bbox": [
+   394,
+   1816,
+   638,
+   1868
+  ],
+  "ocr": "plicabitur",
+  "reading": "plicabitur",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"plicatur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 292,
+  "bbox": [
+   1214,
+   2145,
+   1308,
+   2195
+  ],
+  "ocr": "(Ps.",
+  "reading": "(Ps.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 293,
+  "bbox": [
+   755,
+   2171,
+   851,
+   2220
+  ],
+  "ocr": "(Ps.",
+  "reading": "(Ps.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 294,
+  "bbox": [
+   548,
+   1094,
+   822,
+   1136
+  ],
+  "ocr": "beneficium",
+  "reading": "beneficium",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"beneficum\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   37,
+   203,
+   269,
+   258
+  ],
+  "ocr": "spiritales",
+  "reading": "spiritales",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spirituales\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   244,
+   259,
+   485,
+   301
+  ],
+  "ocr": "manifesta",
+  "reading": "manifesta",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"manifestata\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   927,
+   384,
+   972,
+   418
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   38,
+   934,
+   118,
+   988
+  ],
+  "ocr": "[al.",
+  "reading": "[al.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   1195,
+   1393,
+   1358,
+   1434
+  ],
+  "ocr": "diiudicatio",
+  "reading": "diiudicatio",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"judicatio\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   25,
+   1898,
+   407,
+   1931
+  ],
+  "ocr": "commemoratae",
+  "reading": "commemoratae",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"commemorata\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   65,
+   2001,
+   302,
+   2056
+  ],
+  "ocr": "principia",
+  "reading": "principia",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"principio\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   278,
+   2117,
+   582,
+   2170
+  ],
+  "ocr": "spiritalibus,",
+  "reading": "spiritalibus,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualibus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 297,
+  "bbox": [
+   609,
+   1563,
+   731,
+   1617
+  ],
+  "ocr": "quod",
+  "reading": "quod",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"quos\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 298,
+  "bbox": [
+   220,
+   1787,
+   490,
+   1840
+  ],
+  "ocr": "spiritaliter",
+  "reading": "spiritaliter",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualiter\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 299,
+  "bbox": [
+   830,
+   1016,
+   1010,
+   1054
+  ],
+  "ocr": "mensa,",
+  "reading": "mensa,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"mense\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 301,
+  "bbox": [
+   1275,
+   939,
+   1423,
+   986
+  ],
+  "ocr": "(Rom.",
+  "reading": "(Rom.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 301,
+  "bbox": [
+   1348,
+   1288,
+   1424,
+   1313
+  ],
+  "ocr": "voluntas",
+  "reading": "voluntas",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"voruntas\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 301,
+  "bbox": [
+   944,
+   1616,
+   1095,
+   1651
+  ],
+  "ocr": "tamen",
+  "reading": "tamen",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 301,
+  "bbox": [
+   407,
+   1780,
+   628,
+   1832
+  ],
+  "ocr": "spiritalis",
+  "reading": "spiritalis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   919,
+   309,
+   1015,
+   359
+  ],
+  "ocr": "(Ps.",
+  "reading": "(Ps.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   289,
+   531,
+   560,
+   585
+  ],
+  "ocr": "spiritaliter",
+  "reading": "spiritaliter",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualiter\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   1309,
+   535,
+   1396,
+   587
+  ],
+  "ocr": "spiritaliter",
+  "reading": "spiritaliter",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualiter\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   274,
+   699,
+   488,
+   751
+  ],
+  "ocr": "spiritali,",
+  "reading": "spiritali,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spirituali\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   1298,
+   812,
+   1394,
+   866
+  ],
+  "ocr": "Spiritales",
+  "reading": "Spiritales",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Galat III spirituales\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   74,
+   924,
+   343,
+   975
+  ],
+  "ocr": "spiritaliter",
+  "reading": "spiritaliter",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualiter\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   1178,
+   924,
+   1392,
+   978
+  ],
+  "ocr": "spiritalibus,",
+  "reading": "spiritalibus,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualibus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   190,
+   1314,
+   409,
+   1366
+  ],
+  "ocr": "spiritalis",
+  "reading": "spiritalis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   720,
+   1483,
+   992,
+   1535
+  ],
+  "ocr": "spiritalium",
+  "reading": "spiritalium",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualium\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   871,
+   1829,
+   1142,
+   1870
+  ],
+  "ocr": "quamquam",
+  "reading": "quamquam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"quanquam spiritualis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 303,
+  "bbox": [
+   916,
+   1160,
+   1137,
+   1213
+  ],
+  "ocr": "spiritalis",
+  "reading": "spiritalis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualis approbando\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 304,
+  "bbox": [
+   1020,
+   333,
+   1250,
+   383
+  ],
+  "ocr": "frutectis,",
+  "reading": "frutectis,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"frutetis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 304,
+  "bbox": [
+   784,
+   1069,
+   831,
+   1100
+  ],
+  "ocr": "te",
+  "reading": "te",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"re\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 304,
+  "bbox": [
+   1227,
+   1111,
+   1390,
+   1164
+  ],
+  "ocr": "subgerit.",
+  "reading": "subgerit.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"suggerit\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 304,
+  "bbox": [
+   507,
+   1616,
+   784,
+   1658
+  ],
+  "ocr": "enuntietur!",
+  "reading": "enuntietur!",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"enuntiatur\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 305,
+  "bbox": [
+   823,
+   326,
+   1105,
+   380
+  ],
+  "ocr": "spiritalibus",
+  "reading": "spiritalibus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualibus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 305,
+  "bbox": [
+   1023,
+   440,
+   1070,
+   479
+  ],
+  "ocr": "in",
+  "reading": "in",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 305,
+  "bbox": [
+   1003,
+   832,
+   1286,
+   886
+  ],
+  "ocr": "spiritalibus",
+  "reading": "spiritalibus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualibus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 306,
+  "bbox": [
+   145,
+   1287,
+   247,
+   1327
+  ],
+  "ocr": "Cor.",
+  "reading": "Cor.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"Quomodo\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 307,
+  "bbox": [
+   1038,
+   1666,
+   1171,
+   1707
+  ],
+  "ocr": "etiam",
+  "reading": "etiam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"et\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 309,
+  "bbox": [
+   422,
+   269,
+   527,
+   303
+  ],
+  "ocr": "sunt",
+  "reading": "sunt",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 309,
+  "bbox": [
+   775,
+   2136,
+   830,
+   2163
+  ],
+  "ocr": "ea",
+  "reading": "ea",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 310,
+  "bbox": [
+   869,
+   540,
+   1036,
+   580
+  ],
+  "ocr": "devicti",
+  "reading": "devicti",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 310,
+  "bbox": [
+   559,
+   834,
+   644,
+   862
+  ],
+  "ocr": "nec",
+  "reading": "nec",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"non\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 310,
+  "bbox": [
+   1100,
+   818,
+   1268,
+   871
+  ],
+  "ocr": "ubique",
+  "reading": "ubique",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"tibique\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 310,
+  "bbox": [
+   769,
+   1995,
+   859,
+   2035
+  ],
+  "ocr": "Dei",
+  "reading": "Dei",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 311,
+  "bbox": [
+   130,
+   1380,
+   362,
+   1432
+  ],
+  "ocr": "spiritales",
+  "reading": "spiritales",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spirituales\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 311,
+  "bbox": [
+   784,
+   1436,
+   865,
+   1491
+  ],
+  "ocr": "[cf.",
+  "reading": "[cf.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 311,
+  "bbox": [
+   867,
+   2109,
+   1174,
+   2159
+  ],
+  "ocr": "fecundatum,",
+  "reading": "fecundatum,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"fecundatam\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 312,
+  "bbox": [
+   302,
+   1671,
+   539,
+   1710
+  ],
+  "ocr": "materiem",
+  "reading": "materiem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"materiam\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 313,
+  "bbox": [
+   1061,
+   813,
+   1344,
+   867
+  ],
+  "ocr": "spiritalibus",
+  "reading": "spiritalibus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualibus\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 313,
+  "bbox": [
+   246,
+   1949,
+   404,
+   1991
+  ],
+  "ocr": "pacem",
+  "reading": "pacem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 314,
+  "bbox": [
+   968,
+   840,
+   1220,
+   894
+  ],
+  "ocr": "requiescis",
+  "reading": "requiescis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"quiescis\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 311,
+  "bbox": [
+   783,
+   1103,
+   1038,
+   1157
+  ],
+  "ocr": "spiritalem",
+  "reading": "spiritalem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "checked: the print reads this where Migne reads \"spiritualem\" (an edition difference, not an OCR error)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   1335,
+   1555,
+   1382,
+   1593
+  ],
+  "ocr": "in",
+  "reading": "inquam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   68,
+   1615,
+   201,
+   1656
+  ],
+  "ocr": "quam",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   777,
+   460,
+   941,
+   502
+  ],
+  "ocr": "Nem",
+  "reading": "Nemo",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   926,
+   450,
+   954,
+   515
+  ],
+  "ocr": "o",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 49,
+  "bbox": [
+   1254,
+   1673,
+   1386,
+   1712
+  ],
+  "ocr": "seductilis",
+  "reading": "seductilis",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 62,
+  "bbox": [
+   1323,
+   1947,
+   1419,
+   1987
+  ],
+  "ocr": "Medeam",
+  "reading": "Medeam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 78,
+  "bbox": [
+   897,
+   874,
+   1022,
+   914
+  ],
+  "ocr": "cond",
+  "reading": "condire",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 78,
+  "bbox": [
+   1049,
+   874,
+   1129,
+   913
+  ],
+  "ocr": "ire",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 94,
+  "bbox": [
+   1323,
+   2180,
+   1408,
+   2219
+  ],
+  "ocr": "Ita.",
+  "reading": "Itane",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 95,
+  "bbox": [
+   31,
+   242,
+   87,
+   270
+  ],
+  "ocr": "ne",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   1307,
+   749,
+   1379,
+   788
+  ],
+  "ocr": "ani",
+  "reading": "animam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   78,
+   816,
+   196,
+   843
+  ],
+  "ocr": "mam",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   458,
+   1038,
+   535,
+   1066
+  ],
+  "ocr": "me",
+  "reading": "mea",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   562,
+   1039,
+   588,
+   1066
+  ],
+  "ocr": "a",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 101,
+  "bbox": [
+   1309,
+   1666,
+   1375,
+   1704
+  ],
+  "ocr": "in.",
+  "reading": "infinitum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 101,
+  "bbox": [
+   44,
+   1722,
+   219,
+   1762
+  ],
+  "ocr": "finitum",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 132,
+  "bbox": [
+   1159,
+   1678,
+   1390,
+   1717
+  ],
+  "ocr": "consulto..",
+  "reading": "consultorem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 132,
+  "bbox": [
+   73,
+   1734,
+   167,
+   1762
+  ],
+  "ocr": "rem",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 138,
+  "bbox": [
+   1264,
+   1178,
+   1392,
+   1219
+  ],
+  "ocr": "aufer",
+  "reading": "auferre",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 138,
+  "bbox": [
+   98,
+   1254,
+   144,
+   1282
+  ],
+  "ocr": "re",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 142,
+  "bbox": [
+   1248,
+   776,
+   1384,
+   817
+  ],
+  "ocr": "inferi",
+  "reading": "inferioribus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 142,
+  "bbox": [
+   96,
+   830,
+   251,
+   870
+  ],
+  "ocr": "oribus",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 143,
+  "bbox": [
+   669,
+   959,
+   728,
+   999
+  ],
+  "ocr": "E:t",
+  "reading": "Et",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 178,
+  "bbox": [
+   1060,
+   757,
+   1407,
+   797
+  ],
+  "ocr": "Ambrosianam",
+  "reading": "Ambrosianam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 179,
+  "bbox": [
+   1330,
+   1572,
+   1385,
+   1610
+  ],
+  "ocr": "si.",
+  "reading": "sinebat,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 179,
+  "bbox": [
+   66,
+   1628,
+   223,
+   1679
+  ],
+  "ocr": "nebat,",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 219,
+  "bbox": [
+   1205,
+   2069,
+   1386,
+   2110
+  ],
+  "ocr": "Davidicum",
+  "reading": "Davidicum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 230,
+  "bbox": [
+   662,
+   618,
+   684,
+   661
+  ],
+  "ocr": "M",
+  "reading": "Multi",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 230,
+  "bbox": [
+   711,
+   621,
+   791,
+   661
+  ],
+  "ocr": "ulti",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 265,
+  "bbox": [
+   1060,
+   1241,
+   1349,
+   1281
+  ],
+  "ocr": "declinata",
+  "reading": "declinat a",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 268,
+  "bbox": [
+   786,
+   777,
+   829,
+   817
+  ],
+  "ocr": "di",
+  "reading": "digereret",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 268,
+  "bbox": [
+   838,
+   782,
+   1019,
+   830
+  ],
+  "ocr": "gereret",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 272,
+  "bbox": [
+   1238,
+   1810,
+   1404,
+   1851
+  ],
+  "ocr": "forma.",
+  "reading": "formatum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 272,
+  "bbox": [
+   90,
+   1864,
+   185,
+   1899
+  ],
+  "ocr": "tum",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 273,
+  "bbox": [
+   1292,
+   2209,
+   1436,
+   2250
+  ],
+  "ocr": "disce|",
+  "reading": "discedant",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 274,
+  "bbox": [
+   104,
+   193,
+   214,
+   233
+  ],
+  "ocr": "dant",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 276,
+  "bbox": [
+   1328,
+   297,
+   1398,
+   336
+  ],
+  "ocr": "vi-",
+  "reading": "videmus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 276,
+  "bbox": [
+   90,
+   359,
+   266,
+   399
+  ],
+  "ocr": "demus",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 278,
+  "bbox": [
+   1173,
+   2205,
+   1428,
+   2247
+  ],
+  "ocr": "distinctas-",
+  "reading": "distinctasque",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 279,
+  "bbox": [
+   39,
+   208,
+   126,
+   251
+  ],
+  "ocr": "que",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 303,
+  "bbox": [
+   1372,
+   1999,
+   1452,
+   2038
+  ],
+  "ocr": "do.",
+  "reading": "donum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 303,
+  "bbox": [
+   127,
+   2073,
+   233,
+   2099
+  ],
+  "ocr": "num",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   609,
+   841,
+   662,
+   869
+  ],
+  "ocr": "co",
+  "reading": "confundebantur;",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   678,
+   827,
+   1117,
+   879
+  ],
+  "ocr": "nfundebantur;",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 46,
+  "bbox": [
+   1268,
+   2229,
+   1413,
+   2281
+  ],
+  "ocr": "praefi",
+  "reading": "praefigeret,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   63,
+   221,
+   214,
+   271
+  ],
+  "ocr": "geret,",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 53,
+  "bbox": [
+   1249,
+   1268,
+   1369,
+   1307
+  ],
+  "ocr": "forni",
+  "reading": "fornicatur",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 53,
+  "bbox": [
+   61,
+   1333,
+   189,
+   1366
+  ],
+  "ocr": "catur",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 53,
+  "bbox": [
+   1201,
+   1603,
+   1370,
+   1644
+  ],
+  "ocr": "receda",
+  "reading": "recedatur.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 53,
+  "bbox": [
+   59,
+   1669,
+   145,
+   1702
+  ],
+  "ocr": "tur.",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 56,
+  "bbox": [
+   1248,
+   1335,
+   1369,
+   1374
+  ],
+  "ocr": "obnu",
+  "reading": "obnubilabam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 56,
+  "bbox": [
+   67,
+   1387,
+   268,
+   1427
+  ],
+  "ocr": "bilabam",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 59,
+  "bbox": [
+   248,
+   1840,
+   565,
+   1882
+  ],
+  "ocr": "coepera",
+  "reading": "coeperam,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 59,
+  "bbox": [
+   509,
+   1823,
+   567,
+   1886
+  ],
+  "ocr": "m,",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   707,
+   1731,
+   1044,
+   1782
+  ],
+  "ocr": "veridicu",
+  "reading": "veridicum,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   998,
+   1724,
+   1062,
+   1787
+  ],
+  "ocr": "m,",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   519,
+   1963,
+   673,
+   2005
+  ],
+  "ocr": "com",
+  "reading": "compertam",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   688,
+   1958,
+   862,
+   1992
+  ],
+  "ocr": "pertam",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 64,
+  "bbox": [
+   775,
+   1589,
+   994,
+   1653
+  ],
+  "ocr": ";.t£empora",
+  "reading": "; tempora",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 68,
+  "bbox": [
+   1328,
+   1959,
+   1390,
+   1986
+  ],
+  "ocr": "cu",
+  "reading": "cures,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 68,
+  "bbox": [
+   85,
+   2023,
+   195,
+   2058
+  ],
+  "ocr": "res,",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1168,
+   2145,
+   1346,
+   2185
+  ],
+  "ocr": "compa-",
+  "reading": "comparaveram",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   24,
+   2204,
+   232,
+   2234
+  ],
+  "ocr": "raveram",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 94,
+  "bbox": [
+   1164,
+   1959,
+   1333,
+   2000
+  ],
+  "ocr": "Latin",
+  "reading": "Latine",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 94,
+  "bbox": [
+   1301,
+   1955,
+   1322,
+   2018
+  ],
+  "ocr": "e",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   1237,
+   649,
+   1379,
+   690
+  ],
+  "ocr": "coepe",
+  "reading": "coeperat,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   78,
+   698,
+   169,
+   741
+  ],
+  "ocr": "rat,",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   1084,
+   695,
+   1117,
+   735
+  ],
+  "ocr": "V",
+  "reading": "Verum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   1137,
+   707,
+   1280,
+   734
+  ],
+  "ocr": "erum",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   212,
+   1637,
+   559,
+   1679
+  ],
+  "ocr": "caeterisfuisse",
+  "reading": "caeteris fuisse",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   1276,
+   2196,
+   1346,
+   2235
+  ],
+  "ocr": "ani",
+  "reading": "animositate;",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 101,
+  "bbox": [
+   40,
+   214,
+   277,
+   264
+  ],
+  "ocr": "mositate;",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 102,
+  "bbox": [
+   1196,
+   415,
+   1380,
+   444
+  ],
+  "ocr": "concer-",
+  "reading": "concerneretur.",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 102,
+  "bbox": [
+   56,
+   463,
+   259,
+   500
+  ],
+  "ocr": "neretur.",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 104,
+  "bbox": [
+   1195,
+   1281,
+   1365,
+   1322
+  ],
+  "ocr": "catholi",
+  "reading": "catholicam,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 104,
+  "bbox": [
+   64,
+   1350,
+   184,
+   1387
+  ],
+  "ocr": "cam,",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 107,
+  "bbox": [
+   766,
+   556,
+   974,
+   597
+  ],
+  "ocr": "sobriote",
+  "reading": "sobrio",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 107,
+  "bbox": [
+   989,
+   560,
+   1261,
+   610
+  ],
+  "ocr": "mperatum,",
+  "reading": "temperatum,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 110,
+  "bbox": [
+   76,
+   1130,
+   95,
+   1156
+  ],
+  "ocr": "s",
+  "reading": "spiritus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 110,
+  "bbox": [
+   101,
+   1116,
+   263,
+   1169
+  ],
+  "ocr": "piritus",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 118,
+  "bbox": [
+   1295,
+   1066,
+   1388,
+   1118
+  ],
+  "ocr": "Aly.",
+  "reading": "Alypius,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 118,
+  "bbox": [
+   75,
+   1123,
+   200,
+   1176
+  ],
+  "ocr": "pius,",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 118,
+  "bbox": [
+   1237,
+   1746,
+   1394,
+   1786
+  ],
+  "ocr": "paren|tum",
+  "reading": "parentum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 119,
+  "bbox": [
+   1269,
+   293,
+   1398,
+   334
+  ],
+  "ocr": "prae.",
+  "reading": "praemium;",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 119,
+  "bbox": [
+   64,
+   337,
+   224,
+   387
+  ],
+  "ocr": "mium;",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 122,
+  "bbox": [
+   1095,
+   1275,
+   1224,
+   1327
+  ],
+  "ocr": "parvi",
+  "reading": "parvipenderet,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 122,
+  "bbox": [
+   1242,
+   1275,
+   1405,
+   1327
+  ],
+  "ocr": "pende.:",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 122,
+  "bbox": [
+   86,
+   1332,
+   172,
+   1375
+  ],
+  "ocr": "ret,",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 129,
+  "bbox": [
+   1192,
+   1030,
+   1416,
+   1086
+  ],
+  "ocr": "quisfecit",
+  "reading": "quis fecit",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 142,
+  "bbox": [
+   1022,
+   2225,
+   1407,
+   2266
+  ],
+  "ocr": "commutabilemAtque",
+  "reading": "commutabilem Atque",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 144,
+  "bbox": [
+   1251,
+   772,
+   1307,
+   835
+  ],
+  "ocr": "adi",
+  "reading": "adipiscenda",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 144,
+  "bbox": [
+   1333,
+   772,
+   1398,
+   835
+  ],
+  "ocr": "piscenda",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 145,
+  "bbox": [
+   911,
+   2227,
+   1058,
+   2268
+  ],
+  "ocr": "disce",
+  "reading": "discernerem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 145,
+  "bbox": [
+   1072,
+   2236,
+   1279,
+   2267
+  ],
+  "ocr": "rnerem",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 146,
+  "bbox": [
+   187,
+   312,
+   268,
+   340
+  ],
+  "ocr": "eun",
+  "reading": "eundum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 146,
+  "bbox": [
+   294,
+   301,
+   382,
+   340
+  ],
+  "ocr": "dum",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 146,
+  "bbox": [
+   534,
+   412,
+   899,
+   455
+  ],
+  "ocr": "habitand",
+  "reading": "habitandam?",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 146,
+  "bbox": [
+   809,
+   408,
+   899,
+   475
+  ],
+  "ocr": "am?",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 150,
+  "bbox": [
+   1217,
+   1485,
+   1345,
+   1513
+  ],
+  "ocr": "secre",
+  "reading": "secretius",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 150,
+  "bbox": [
+   49,
+   1529,
+   141,
+   1568
+  ],
+  "ocr": "tius",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 160,
+  "bbox": [
+   386,
+   1623,
+   558,
+   1663
+  ],
+  "ocr": "Tumin",
+  "reading": "Tum in",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 167,
+  "bbox": [
+   1301,
+   1675,
+   1374,
+   1715
+  ],
+  "ocr": "im.",
+  "reading": "impudicitiis,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 167,
+  "bbox": [
+   48,
+   1731,
+   294,
+   1785
+  ],
+  "ocr": "pudicitiis,",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 175,
+  "bbox": [
+   191,
+   1310,
+   271,
+   1351
+  ],
+  "ocr": "oin",
+  "reading": "o in",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 185,
+  "bbox": [
+   305,
+   457,
+   410,
+   492
+  ],
+  "ocr": "utte",
+  "reading": "ut te",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 193,
+  "bbox": [
+   1089,
+   533,
+   1383,
+   587
+  ],
+  "ocr": "congratula.",
+  "reading": "congratulari",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 193,
+  "bbox": [
+   51,
+   587,
+   93,
+   627
+  ],
+  "ocr": "ri",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 253,
+  "bbox": [
+   1217,
+   1234,
+   1387,
+   1273
+  ],
+  "ocr": "dimen.",
+  "reading": "dimensiones",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 253,
+  "bbox": [
+   67,
+   1292,
+   221,
+   1330
+  ],
+  "ocr": "siones",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 274,
+  "bbox": [
+   1343,
+   1823,
+   1414,
+   1851
+  ],
+  "ocr": "co-",
+  "reading": "cogitaverit,",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 274,
+  "bbox": [
+   99,
+   1864,
+   329,
+   1918
+  ],
+  "ocr": "gitaverit,",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 278,
+  "bbox": [
+   1369,
+   265,
+   1444,
+   303
+  ],
+  "ocr": "mi-",
+  "reading": "mirabili",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 278,
+  "bbox": [
+   132,
+   319,
+   270,
+   359
+  ],
+  "ocr": "rabili",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 278,
+  "bbox": [
+   1383,
+   765,
+   1445,
+   804
+  ],
+  "ocr": "la-",
+  "reading": "latentes",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 278,
+  "bbox": [
+   128,
+   825,
+   279,
+   860
+  ],
+  "ocr": "tentes",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 282,
+  "bbox": [
+   1304,
+   2100,
+   1427,
+   2140
+  ],
+  "ocr": "aud;irem",
+  "reading": "audirem",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 286,
+  "bbox": [
+   161,
+   874,
+   232,
+   901
+  ],
+  "ocr": "cor",
+  "reading": "cordibus",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 286,
+  "bbox": [
+   242,
+   860,
+   357,
+   899
+  ],
+  "ocr": "dibus",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 293,
+  "bbox": [
+   1318,
+   2236,
+   1387,
+   2263
+  ],
+  "ocr": "vo|",
+  "reading": "vocatur",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 294,
+  "bbox": [
+   106,
+   208,
+   235,
+   243
+  ],
+  "ocr": "catur",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 299,
+  "bbox": [
+   1383,
+   2179,
+   1448,
+   2219
+  ],
+  "ocr": "fa.",
+  "reading": "faciendum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 299,
+  "bbox": [
+   120,
+   2233,
+   333,
+   2274
+  ],
+  "ocr": "ciendum",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 308,
+  "bbox": [
+   553,
+   1236,
+   876,
+   1277
+  ],
+  "ocr": "hominemDei",
+  "reading": "hominem Dei",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 312,
+  "bbox": [
+   808,
+   219,
+   852,
+   260
+  ],
+  "ocr": "ho",
+  "reading": "hominemque",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 312,
+  "bbox": [
+   865,
+   223,
+   1158,
+   276
+  ],
+  "ocr": "minemque",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "note": "OCR spacing: the print sets this as one word (or, where Migne has two, as two); letters as printed"
+ },
+ {
+  "leaf": 90,
+  "bbox": [
+   1046,
+   2200,
+   1148,
+   2240
+  ],
+  "ocr": "NNon",
+  "reading": "Non",
+  "by": "Claude Opus 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 139,
+  "bbox": [
+   560,
+   690,
+   632,
+   729
+  ],
+  "ocr": "TTu",
+  "reading": "Tu",
+  "by": "Claude Opus 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 180,
+  "bbox": [
+   415,
+   1330,
+   539,
+   1369
+  ],
+  "ocr": "iilam",
+  "reading": "illam",
+  "by": "Claude Opus 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 217,
+  "bbox": [
+   210,
+   1775,
+   370,
+   1818
+  ],
+  "ocr": "Ommnia",
+  "reading": "Omnia",
+  "by": "Claude Opus 5.5 (read from the page image)"
  }
 ]

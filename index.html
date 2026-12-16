@@ -310,7 +310,7 @@ table.guide td,table.guide th{white-space:normal}
       <h2 class="vh" id="cTitle"></h2>
       <div id="cText" class="rtext" aria-live="polite"></div>
       <div class="rfoot"><button type="button" id="cPrev2">‹ Previous book</button><button type="button" id="cNext2">Next book ›</button></div>
-      <p class="note">Text: St. Augustine, <i>Confessiones</i> (J.-P. Migne, <i>Patrologia Latina</i> Vol. 32, 1841, public domain), digitized by <a href="https://www.mlat.uzh.ch/">Corpus Corporum</a> (Ph. Roelli, 2013) via <a href="https://la.wikisource.org/wiki/Confessiones_(ed._Migne)">Latin Wikisource</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> / <a href="https://www.gnu.org/copyleft/fdl.html">GFDL</a>).</p>
+      <p class="note">Text: St. Augustine, <i>S. Aurelii Augustini Confessiones, ad fidem codicum Lipsiensium et editionum antiquiorum recognitae</i> (Leipzig: Tauchnitz, 1837; public domain), read from the <a href="https://archive.org/details/saureliiaugustin00augu">scan at the Internet Archive</a> (copy at Wellesley College Library). Every word is what that page shows: the page images were read with Tesseract OCR, each doubtful word was checked against the page image by a reviewer, and every change to what the OCR read is logged word by word with its rule or reviewer. A second scan, of the 1886 printing from the same plates, was read the same way as a cross-check. Tap a word and open “See it on the printed page” to see where it was read. Spelling, punctuation and chapter divisions are the 1837 edition’s; the numbered sections follow the Maurist numbering used in Migne’s <i>Patrologia Latina</i>, which this printing doesn’t print. <a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the text was made and checked</a>.</p>
     </div>
     <div id="pop" class="pop" hidden role="dialog" aria-label="Word lookup"></div>
     <div id="tip" class="pop tip" hidden role="dialog" aria-label="What this label means"></div>
@@ -335,8 +335,8 @@ footer .srcline{margin:10px 0 0}
 </style>
 <footer>
   <div class="wrap">
-    Dictionary and grammar data come from William Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (about 39,000 entries), which he released freely for any use. The Bible text is the public domain Latin text of the <a href="https://vulsearch.sourceforge.net/">Clementine Vulgate Project</a>. St. Augustine's <i>Confessiones</i> comes from Migne's 1841 <i>Patrologia Latina</i> Vol. 32 (public domain) via <a href="https://www.mlat.uzh.ch/">Corpus Corporum</a> and <a href="https://la.wikisource.org/wiki/Confessiones_(ed._Migne)">Latin Wikisource</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> / <a href="https://www.gnu.org/copyleft/fdl.html">GFDL</a>). The English translations are rough, literal guides built from each entry's first meaning. Always read them in context.
-    <p class="srcline"><a href="https://github.com/cmorterud/verba">Source code on GitHub</a> · Code: <a href="https://github.com/cmorterud/verba/blob/main/LICENSE">GPLv3</a> · Dictionary: <a href="https://github.com/cmorterud/verba/blob/main/WHITAKER-LICENCE.txt">Whitaker's free-use licence</a> · Bible: public domain · Confessions: <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Found a mistake? <a href="https://github.com/cmorterud/verba/issues">Report it</a></p>
+    Dictionary and grammar data come from William Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (about 39,000 entries), which he released freely for any use. The Bible text is the public domain Latin text of the <a href="https://vulsearch.sourceforge.net/">Clementine Vulgate Project</a>. St. Augustine's <i>Confessiones</i> is the public domain Leipzig (Tauchnitz) edition of 1837, read word by word from <a href="https://archive.org/details/saureliiaugustin00augu">its scan at the Internet Archive</a> (<a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">how</a>). The English translations are rough, literal guides built from each entry's first meaning. Always read them in context.
+    <p class="srcline"><a href="https://github.com/cmorterud/verba">Source code on GitHub</a> · Code: <a href="https://github.com/cmorterud/verba/blob/main/LICENSE">GPLv3</a> · Dictionary: <a href="https://github.com/cmorterud/verba/blob/main/WHITAKER-LICENCE.txt">Whitaker's free-use licence</a> · Bible: public domain · Confessions: public domain (1837 edition) · Found a mistake? <a href="https://github.com/cmorterud/verba/issues">Report it</a></p>
   </div>
 </footer>
 
@@ -1052,7 +1052,7 @@ function wordPlace(span) {
   // the paragraph key and the word's index among its words, as scan_map.py counts them
   const p = span.closest("[data-k]");
   if (!p || !$("cText").contains(p)) return null;
-  return { text: "confessions", book: cBook, k: p.dataset.k, i: [...p.querySelectorAll(".w")].indexOf(span) };
+  return { text: "confessions", book: cBook, k: p.dataset.k, i: [...p.querySelectorAll(".w")].indexOf(span), word: span.textContent };
 }
 function cropHTML(scan, base, e, near, big) {
   const pg = scan.pages[e[0]];
@@ -1070,6 +1070,23 @@ function cropHTML(scan, base, e, near, big) {
   const src = base + scan.image.replace("{leaf}", e[0]);
   const box = near ? "" : `<i class="sbox" style="left:${pct(e[1] - cx, cw)};top:${pct(e[2] - cy, ch)};width:${pct(e[3] - e[1], cw)};height:${pct(e[4] - e[2], ch)}"></i>`;
   return `<div class="scrop" style="aspect-ratio:${cw}/${ch}"><img alt="" src="${esc(src)}" style="left:${pct(-cx, cw)};top:${pct(-cy, ch)};width:${pct(pw, cw)}" onerror="this.parentNode.classList.add('sfail')">${box}</div>`;
+}
+// How a word's reading differs from what Tesseract read: [ocr, rule, reviewer?], from the
+// word list (ocr/<source>/words.json), where every correction is logged
+const FIX_RULES = {
+  split: "split into two words",
+  joined: "joined with the word the OCR broke off",
+  "second-opinion": "the Internet Archive's own OCR of the same spot (a second opinion)",
+  "letter-swap": "the only Latin word one common OCR confusion away",
+};
+function fixNote(fix, scan, word) {
+  const log = `<a href="https://github.com/cmorterud/verba/blob/main/sources/${esc(scan.id)}/corrections.json" target="_blank" rel="noopener">correction log</a>`;
+  const read = fix[0] ? `The OCR read “${esc(fix[0])}”` : "The OCR read nothing here";
+  const same = (a, b) => (a || "").toLowerCase().replace(/[^\p{L}]/gu, "") === (b || "").toLowerCase().replace(/[^\p{L}]/gu, "");
+  const by = esc(fix[2] || "a reviewer, from the page image");
+  if (fix[1] === "review" && same(fix[0], word)) return `Checked by ${by}. See the ${log}.`;
+  if (fix[1] === "review") return `${read}; corrected by ${by}. See the ${log}.`;
+  return `${read}; corrected automatically: ${esc(FIX_RULES[fix[1]] || fix[1])}.`;
 }
 function nearest(list, i) {
   for (let d = 1; d < list.length; d++) {
@@ -1096,7 +1113,7 @@ async function fillScan(box, at) {
     else if (near) note = "This word isn't matched word for word on this scan. The crop shows where its neighbors are.";
     else if (typeof e[5] === "string") note = `This scan reads <b>${esc(e[5])}</b> here.`;
     else note = n === 0 ? "" : "Agrees.";
-    if (e && e[6]) note += ` The OCR read “${esc(e[6][0])}”, fixed by the logged rule “${esc(e[6][1])}”.`;
+    if (e && e[6]) note += " " + fixNote(e[6], scan, at.word);
     const img = e && base ? cropHTML(scan, base, e, near, n === 0) : "";
     if (n === 0) {
       h += `<div class="sprim">${img}<p class="pc">${cite}, ${page || "no page"}${scan.role === "primary" ? " (the printing this text is checked against)" : ""}.</p>${note ? `<p class="pn">${note}</p>` : ""}</div>`;
@@ -1106,7 +1123,7 @@ async function fillScan(box, at) {
     }
   });
   if (!base) h += `<p class="pn">The page images aren't published yet; the links open the pages at the ${esc(idx.scans[0].library)}.</p>`;
-  box.innerHTML = h || `<p class="pn">This word isn't on the scans (it may be a chapter title or summary that the printing doesn't have).</p>`;
+  box.innerHTML = h || `<p class="pn">This word isn't on the scans (it may be a heading the printing doesn't have).</p>`;
 }
 function scanSection(span) {
   const at = wordPlace(span);

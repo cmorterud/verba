@@ -27,6 +27,11 @@
  "find": {
   "note": "Pages set from the Archive's page text: Book 1 begins on leaf 27 ('liber primus ... magnus es'), Book 13 ends on leaf 314 ('permansionem sempiternam')."
  },
+ "signature": {
+  "pattern": "^\\W*A\\w{1,6}\\s?\\w?\\.?\\s+C\\w*[sSzZ]",
+  "short_right": true,
+  "note": "Signature at the foot of every 8th leaf ('AUGUST. CONFESS. B') and its second leaf ('B 2'); not text."
+ },
  "pages": [
   {
    "leaf": 7,
