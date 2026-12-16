@@ -1,2 +1,2 @@
-# Source id that a push of this file runs in ocr-aquinas.yml; options: "missing" (only pages with no OCR yet), "shards=N"
-aquinas-copies-more shards=48
+# <source> [missing] [mirror] [shards=N]
+aquinas-st mirror shards=48

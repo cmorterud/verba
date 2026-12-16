@@ -38,6 +38,8 @@ jobs:
     outputs:
       shards: ${{ steps.plan.outputs.shards }}
       source: ${{ steps.source.outputs.source }}
+      # "mirror" in run.txt: only download the pages and copy them to the R2 scan mirror (no OCR)
+      mirror: ${{ steps.source.outputs.mirror }}
     steps:
       - uses: actions/checkout@v5
       - name: Which source
@@ -47,11 +49,13 @@ jobs:
         run: |
           LINE="$(grep -v '^#' sources/aquinas/run.txt | head -1)"
           SOURCE="${INPUT_SOURCE:-$(echo "$LINE" | awk '{print $1}')}"
-          # options after the source id: "missing" (read only pages with no OCR yet), "shards=N"
+          # options after the source id: "missing" (read only pages with no OCR yet), "shards=N",
+          # "mirror" (copy the pages to the R2 scan mirror instead of reading them)
           if [ -z "$INPUT_SOURCE" ]; then
             for opt in $(echo "$LINE" | cut -d' ' -f2-); do
               case "$opt" in
                 missing) echo "MISSING=1" >> "$GITHUB_ENV" ;;
+                mirror) echo "mirror=1" >> "$GITHUB_OUTPUT" ;;
                 shards=[0-9]*) echo "SHARDS=${opt#shards=}" >> "$GITHUB_ENV" ;;
               esac
             done
@@ -92,11 +96,13 @@ jobs:
           name: plan
           path: /tmp/plan
       - name: Install Tesseract with its Latin model
+        if: needs.plan.outputs.mirror != '1'
         run: |
           for i in 1 2 3 4 5; do sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat poppler-utils && break; sleep 30; done
           tesseract --version  # fail here, not later, if apt never succeeded
           pip install -q -r tools/ocr/requirements.txt
       - name: Get the OCR model, checking its hash
+        if: needs.plan.outputs.mirror != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -109,7 +115,7 @@ jobs:
           sudo cp "/tmp/model/$M_ASSET" "$(dirname "$(find /usr/share/tesseract-ocr -name lat.traineddata | head -1)")/"
           echo "OCR_LANG=$M_LANG" >> "$GITHUB_ENV"
       - name: List this shard's pages
-        run: python3 tools/vulgate/shard.py split /tmp/plan/scan-manifest.json /tmp/plan/shards.json ${{ matrix.shard }} /tmp/shard.json
+        run: python3 tools/ocr/shard.py split /tmp/plan/scan-manifest.json /tmp/plan/shards.json ${{ matrix.shard }} /tmp/shard.json
       - name: Restore downloaded scans
         id: restore-scans
         uses: actions/cache/restore@v4
@@ -126,10 +132,38 @@ jobs:
           path: scans/${{ env.SOURCE }}
           key: scans-${{ env.SOURCE }}-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: OCR
+        if: needs.plan.outputs.mirror != '1'
         run: |
           mkdir -p /tmp/out/ocr
           python3 tools/ocr/ocr_pages.py /tmp/shard.json "scans/$SOURCE" /tmp/out/ocr
           cp /tmp/shard.json /tmp/out/shard-${{ matrix.shard }}.json
+      # Mirror mode: pack the pages compactly and byte-exact (tools/mirror), prove each
+      # object rebuilds its original, and upload them to Cloudflare R2 under <source>/.
+      - name: Pack this shard's pages for the scan mirror, and prove each rebuilds its original
+        if: needs.plan.outputs.mirror == '1'
+        run: |
+          sudo apt-get install -y -q --no-install-recommends libjxl-tools zstd
+          mkdir -p /tmp/out
+          python3 tools/mirror/mirror_scans.py pack /tmp/shard.json "scans/$SOURCE" /tmp/mirror /tmp/out/mirror.json
+          python3 tools/mirror/mirror_scans.py restore /tmp/out/mirror.json /tmp/mirror /tmp/restored
+          rm -rf /tmp/restored
+      - name: Upload this shard's pages to the scan mirror (Cloudflare R2)
+        if: needs.plan.outputs.mirror == '1'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
+        run: |
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "::error::R2 secrets aren't set; scan pages not mirrored."
+            exit 1
+          fi
+          aws s3 sync /tmp/mirror "s3://$R2_BUCKET/$SOURCE" --size-only \
+            --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
       - uses: actions/upload-artifact@v4
         with:
           name: ocr-${{ matrix.shard }}
@@ -147,5 +181,22 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: /tmp/art
+      - name: Index the scan mirror (this run's jobs plus what the bucket already had)
+        if: needs.plan.outputs.mirror == '1'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
+        run: |
+          endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          aws s3 cp "s3://$R2_BUCKET/$SOURCE/mirror.json" /tmp/mirror-before.json --endpoint-url "$endpoint" || true
+          python3 tools/mirror/mirror_scans.py merge /tmp/mirror.json /tmp/mirror-before.json /tmp/art/ocr-*/mirror.json
+          aws s3 cp /tmp/mirror.json "s3://$R2_BUCKET/$SOURCE/mirror.json" --endpoint-url "$endpoint"
+          aws s3 ls "s3://$R2_BUCKET/$SOURCE/" --endpoint-url "$endpoint" --recursive --summarize | tail -2
       - name: Merge, reading order, plain text, word check; commit
+        if: needs.plan.outputs.mirror != '1'
         run: tools/aquinas/collect.sh "$SOURCE" /tmp/art "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

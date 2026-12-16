@@ -18,7 +18,7 @@ PY
 fi
 mkdir -p "ocr/$SOURCE"
 for d in "$ART"/ocr-*; do cp "$d"/ocr/[0-9]*.json "ocr/$SOURCE/" 2>/dev/null || true; [ -f "$d/ocr/run.json" ] && cp "$d/ocr/run.json" "ocr/$SOURCE/run.json"; done
-python3 tools/vulgate/shard.py merge "sources/$SOURCE/scan-manifest.json" "$ART"/ocr-*/shard-*.json
+python3 tools/ocr/shard.py merge "sources/$SOURCE/scan-manifest.json" "$ART"/ocr-*/shard-*.json
 python3 tools/ocr/reorder_columns.py "ocr/$SOURCE"
 python3 tools/aquinas/page_text.py "sources/$SOURCE/scan-manifest.json" "ocr/$SOURCE" || true
 node tools/ocr/build_words.js "sources/$SOURCE/scan-manifest.json" "ocr/$SOURCE" || echo "::warning::word check failed"
