@@ -8,12 +8,23 @@ the source library moves or goes down. `mirror_scans.py` explains the format; in
 - JPEGs are repacked with JPEG XL lossless transcoding; JPEG 2000 and other formats get
   zstd when it saves 3% or more, else a plain copy. Every object rebuilds the original
   file byte for byte, so the manifest's sha256 still verifies.
-- `sources/<source>/mirror.json` records, per file, the original's sha256 and size and the
-  stored object's name, codec, sha256 and size.
+- `mirror.json` records, per file, the original's sha256 and size and the stored object's
+  name, codec, sha256 and size. It is uploaded beside the objects (`<source>/mirror.json`
+  in the bucket) and kept as a run artifact.
 
-`.github/workflows/mirror.yml` packs, proves every object restores to its original hash,
-and uploads when the R2 secrets are set (`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
-`R2_SECRET_ACCESS_KEY`, `R2_BUCKET`). Without them it only packs, checks and reports.
+`.github/workflows/mirror.yml` packs and proves every object restores to its original
+hash on every branch. Only on main does a second job upload, inside the GitHub
+environment `r2-mirror`, which holds the secrets and which only main may use.
+
+## Setting up R2
+
+Run `tools/mirror/setup-r2.sh [account-id] [bucket]` once on your own computer, with a
+temporary Cloudflare token that has Workers R2 Storage Edit and Account API Tokens Edit.
+It creates the bucket (default `verba-scans`), a token that can read and write objects in
+that bucket only, the `r2-mirror` environment limited to main, and the four secrets
+(`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` = the token's id, `R2_SECRET_ACCESS_KEY` = sha256 of
+the token's value, `R2_BUCKET`). It never prints the secret. Delete the temporary token
+afterwards. Re-running it rotates the key and offers to revoke the old one.
 
 ## Still to wire in (after the page-preparation work on the OCR pipeline merges)
 
