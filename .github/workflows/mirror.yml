@@ -40,7 +40,8 @@ concurrency:
 jobs:
   pack:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # the Archive serves pages slowly (about 10 s each), so a 300-page book needs about an hour
+    timeout-minutes: 180
     defaults:
       run:
         shell: bash -eo pipefail {0}
@@ -85,10 +86,19 @@ jobs:
         with:
           path: scans/${{ env.SOURCE }}
           key: scans-${{ env.SOURCE }}-${{ hashFiles(env.MANIFEST) }}
-          restore-keys: scans-${{ env.SOURCE }}-
+          restore-keys: |
+            scans-${{ env.SOURCE }}-${{ hashFiles(env.MANIFEST) }}-
+            scans-${{ env.SOURCE }}-
 
       - name: Download scans and check their hashes
         run: python3 tools/ocr/fetch_scans.py "$MANIFEST" scans/$SOURCE
+
+      - name: Save downloaded scans, so the next run skips the download
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: scans/${{ env.SOURCE }}
+          key: scans-${{ env.SOURCE }}-${{ hashFiles(env.MANIFEST) }}-${{ github.run_id }}
 
       - name: Pack the pages the manifest names
         run: python3 tools/mirror/mirror_scans.py pack "$MANIFEST" scans/$SOURCE /tmp/mirror sources/$SOURCE/mirror.json --measure
