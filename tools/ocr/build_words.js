@@ -132,6 +132,12 @@ const overlap = (a, b) => {
   const inter = ix * iy, area = (r) => (r[2] - r[0]) * (r[3] - r[1]);
   return inter / Math.max(1, Math.min(area(a), area(b)));
 };
+const iou = (a, b) => {
+  const ix = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0]));
+  const iy = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const area = (r) => (r[2] - r[0]) * (r[3] - r[1]);
+  return (ix * iy) / Math.max(1, area(a) + area(b) - ix * iy);
+};
 const unusedCorrections = new Set(corrections.map((_, i) => i));
 
 // ---- OCR confusions, as [read, meant] ---------------------------------------------------
@@ -163,17 +169,45 @@ function editDistance(a, b) {
 }
 const capLike = (src, out) => (/^\p{Lu}/u.test(src) ? out[0].toUpperCase() + out.slice(1) : out);
 
+// ---- which correction goes with which word ------------------------------------------
+// A reading belongs to a place on the page. First match the same OCR text in the same
+// place; then, for readings made before the OCR changed (a new model), whatever word now
+// sits in the same place that covers about the same box.
+const assigned = new Map(); // word index -> correction index
+{
+  const free = new Set(corrections.map((_, j) => j));
+  const same = (k, w) => k.leaf === w.leaf && overlap(k.bbox, w.bbox) > 0.5;
+  for (const exact of [true, false])
+    words.forEach((w, i) => {
+      if (w.merged || w.heading || assigned.has(i)) return;
+      for (const j of free) {
+        const k = corrections[j];
+        if (!same(k, w)) continue;
+        if (exact ? k.ocr !== w.ocr : iou(k.bbox, w.bbox) < 0.6) continue;
+        assigned.set(i, j); free.delete(j); return;
+      }
+    });
+}
+
+function resolved(k) {
+  const inside = words.filter((w) => w.leaf === k.leaf && !w.merged && (() => {
+    const cx = (w.bbox[0] + w.bbox[2]) / 2, cy = (w.bbox[1] + w.bbox[3]) / 2;
+    return cx >= k.bbox[0] && cx <= k.bbox[2] && cy >= k.bbox[1] && cy <= k.bbox[3];
+  })());
+  return inside.length > 0 && norm(inside.map((w) => w.text ?? w.ocr).join("")) === norm(k.reading);
+}
+
 // ---- decide each word ----------------------------------------------------------------
 for (let i = 0; i < words.length; i++) {
   const w = words[i];
   if (w.merged) continue;
   w.text = w.ocr;
   if (w.heading) continue;
-  const c = corrections.findIndex((k) => k.leaf === w.leaf && k.ocr === w.ocr && overlap(k.bbox, w.bbox) > 0.5);
+  const c = assigned.has(i) ? assigned.get(i) : -1;
   if (c !== -1) {
     const k = corrections[c];
     w.text = k.reading; w.rule = "review"; unusedCorrections.delete(c);
-    w.review = { by: k.by || "unknown", ...(k.note ? { note: k.note } : {}) };
+    w.review = { by: k.by || "unknown", ...(k.note ? { note: k.note } : {}), ...(k.ocr !== w.ocr ? { read_when_ocr_was: k.ocr } : {}) };
     continue;
   }
   if (isAbbrev(w.ocr)) { w.abbrev = true; continue; }
@@ -259,7 +293,11 @@ for (const w of words) {
   const isName = parts.length === 1 && /^\p{Lu}\p{Ll}+$/u.test(parts[0]);
   if (status.includes("no")) flags.push(isName ? "name?" : "not Latin");
   else if (status.includes("loose")) flags.push("unusual form");
-  if (w.ia !== undefined && w.ia !== null && norm(w.ia) !== norm(w.text)) flags.push("Archive OCR differs");
+  // the Archive's word boxes don't always line up with ours: no word there, or several of
+  // its words run together around ours, is not a disagreement
+  const iaRun = w.ia ? norm(w.ia.replace(/\s+/g, "")) : "";
+  if (iaRun && iaRun !== norm(w.text) && !(iaRun.length > norm(w.text).length && iaRun.includes(norm(w.text))))
+    flags.push("Archive OCR differs");
   else delete w.ia;
   if (w.conf != null && w.conf < LOW_CONFIDENCE && !w.rule) flags.push("low confidence");
   if (flags.length) w.flags = flags;
@@ -282,7 +320,9 @@ const out = {
     not_latin: counts.no, unusual_form: counts.loose,
     archive_ocr_differs: counts.disagree, low_confidence: counts.unsure,
     changes: rules,
-    corrections_not_matched: [...unusedCorrections].map((i) => corrections[i]),
+    // a reading that no word took is moot if the OCR now reads that place the same way
+    corrections_resolved_by_ocr: [...unusedCorrections].filter((i) => resolved(corrections[i])).length,
+    corrections_not_matched: [...unusedCorrections].filter((i) => !resolved(corrections[i])).map((i) => corrections[i]),
   },
   words: words.map((w) => {
     const o = { leaf: w.leaf, bbox: w.bbox, conf: w.conf, ocr: w.ocr };

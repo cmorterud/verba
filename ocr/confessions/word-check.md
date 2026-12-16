@@ -2,7 +2,7 @@
 
 - Words: 5211. Parse as Latin: 5163 (99.1%).
 - Automatic fixes: 38 split, 9 letter-swap, 17 second-opinion, 1 joined. Reviewed against the page image: 224 (see corrections.json for who read each).
-- Flagged for review: 135 (not Latin 32, unusual form 16, Archive OCR differs 43, low confidence 54).
+- Flagged for review: 118 (not Latin 32, unusual form 16, Archive OCR differs 18, low confidence 54).
 
 
 ### Automatic fixes
@@ -92,7 +92,6 @@
 | 28 | rogo, |  | low confidence |  |
 | 28 | nisi |  | low confidence |  |
 | 29 | Supererogatur |  | unusual form | Super erogatur, Supere rogatur |
-| 29 | quis | 2 | Archive OCR differs |  |
 | 29 | debens; | ebens; | Archive OCR differs |  |
 | 29 | C. |  | not Latin |  |
 | 29 | V. |  | not Latin |  |
@@ -103,15 +102,9 @@
 | 30 | audivi |  | low confidence |  |
 | 30 | a |  | low confidence |  |
 | 30 | foris. |  | low confidence |  |
-| 30 | flere autem |  | Archive OCR differs |  |
-| 30 | offensiones | flereautemoffensiones | Archive OCR differs |  |
-| 30 | carnis |  | Archive OCR differs |  |
-| 30 | meae; |  | Archive OCR differs |  |
 | 31 | ipsi | bsi | Archive OCR differs |  |
 | 31 | vivo. |  | low confidence |  |
 | 31 | meae | 1eae | Archive OCR differs |  |
-| 32 | et |  | Archive OCR differs |  |
-| 32 | tamen | ettamen | Archive OCR differs |  |
 | 32 | C. |  | not Latin |  |
 | 32 | An |  | low confidence |  |
 | 33 | eiicimus |  | low confidence |  |
@@ -123,8 +116,8 @@
 | 34 | C. |  | not Latin |  |
 | 34 | omnia, | ommia, | Archive OCR differs, low confidence |  |
 | 34 | praesonabam |  | unusual form | prae sonabam |
-| 35 | Deus, | Deus,Deus | Archive OCR differs, low confidence |  |
-| 35 | Deus |  | Archive OCR differs, low confidence |  |
+| 35 | Deus, |  | low confidence |  |
+| 35 | Deus |  | low confidence |  |
 | 35 | vitam |  | low confidence |  |
 | 35 | istam |  | low confidence |  |
 | 35 | Invenimus |  | low confidence |  |
@@ -134,18 +127,12 @@
 | 35 | parvi |  | low confidence |  |
 | 35 | scribendo, |  | low confidence |  |
 | 35 | legendo, |  | low confidence |  |
-| 36 | et |  | Archive OCR differs |  |
-| 36 | nemo | etnemo | Archive OCR differs |  |
 | 36 | C. |  | not Latin |  |
 | 36 | X. |  | not Latin |  |
 | 36 | magis | ma | Archive OCR differs |  |
-| 36 | Vide ista, | Videista, Domine, misericordi- | Archive OCR differs |  |
-| 36 | misericorditer, | misericorditer,et | unusual form, Archive OCR differs | misericordi ter |
-| 36 | et |  | Archive OCR differs |  |
+| 36 | misericorditer, |  | unusual form | misericordi ter |
 | 36 | nondum te | nondunmte | Archive OCR differs |  |
 | 36 | C. |  | not Latin |  |
-| 36 | signabar | signabariam | Archive OCR differs |  |
-| 36 | iam |  | Archive OCR differs |  |
 | 36 | speravit |  | low confidence |  |
 | 37 | festinabunda, |  | unusual form |  |
 | 37 | mundatio |  | unusual form |  |
@@ -153,16 +140,14 @@
 | 38 | C. |  | not Latin |  |
 | 38 | fiebat, |  | low confidence |  |
 | 38 | nec |  | low confidence |  |
-| 38 | enim |  | Archive OCR differs, low confidence |  |
-| 38 | et |  | Archive OCR differs |  |
-| 38 | ignominiosae | etignominiosae | Archive OCR differs |  |
-| 38 | mihi, |  | Archive OCR differs, low confidence |  |
+| 38 | enim |  | low confidence |  |
+| 38 | mihi, |  | low confidence |  |
 | 38 | C. |  | not Latin |  |
 | 38 | poenalesque |  | not Latin |  |
 | 38 | legam, |  | low confidence |  |
 | 38 | meorum; | meorun; | Archive OCR differs |  |
-| 39 | et |  | Archive OCR differs, low confidence |  |
-| 39 | terra | etterra | Archive OCR differs, low confidence |  |
+| 39 | et |  | low confidence |  |
+| 39 | terra |  | low confidence |  |
 | 39 | secreti, |  | low confidence |  |
 | 39 | quam |  | low confidence |  |
 | 40 | Troiae |  | name? |  |
@@ -171,7 +156,7 @@
 | 40 | Virgilius |  | name? |  |
 | 40 | poenali |  | unusual form | poenah |
 | 40 | meticulosam |  | not Latin |  |
-| 40 | C. | €. | not Latin, Archive OCR differs |  |
+| 40 | C. |  | not Latin |  |
 | 41 | lego |  | low confidence |  |
 | 41 | C. |  | not Latin |  |
 | 41 | pulvere | ulvere | Archive OCR differs |  |
@@ -190,9 +175,7 @@
 | 43 | transgressoribus |  | low confidence |  |
 | 43 | C. |  | not Latin |  |
 | 43 | libidines |  | low confidence |  |
-| 43 | ornateque | Oornateque | Archive OCR differs |  |
 | 43 | minor | ninor | Archive OCR differs |  |
-| 43 | enim | denim | Archive OCR differs |  |
 | 43 | quomodo | quonodo | Archive OCR differs |  |
 | 44 | poenales |  | unusual form |  |
 | 44 |  insectans, |  | low confidence |  |

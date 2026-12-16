@@ -25,7 +25,8 @@ from PIL import Image
 
 from common import load_manifest, save_json, sha256_file
 
-LANG = "lat"
+# the Latin model: stock "lat", or a trained one named in tools/ocr/model.json (see ocr.yml)
+LANG = os.environ.get("OCR_LANG", "lat")
 # Defaults; tune_ocr.py picks better ones per source and saves them in <out-dir>/settings.json
 DEFAULT_SETTINGS = {
     "psm": "3",                 # page segmentation: 3 = automatic (finds columns)

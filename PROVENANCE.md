@@ -91,4 +91,8 @@ The run commits `ocr/<id>/train/`: `lines.json` (every training and test line wi
 page and position), `eval.json` (error rates and the worst lines per model) and
 `model.json` (the model's sha256, the pinned start model and tesstrain commit, and the
 run that made it). The model itself is kept as a run artifact. It is used for OCR only
-if it scores better than the stock model on the held-out pages.
+if it scores better than the stock model on the held-out pages, by naming it in
+`tools/ocr/model.json`; `ocr.yml` then downloads it from a GitHub Release (publishing
+the release from the training run on first use) and checks its sha256 before OCR.
+Readings in `corrections.json` belong to a place on the page, so they still apply after
+a new model changes the OCR there; `run.json` records which model read each run.

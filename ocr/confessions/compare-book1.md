@@ -150,7 +150,7 @@
 | 13.22 | (Aeneid. II). Litteras graecas oderat. | C. XIV. | OCR error (flagged) | not Latin | 40 |
 | 14.23 | aspergebat | adspergebat | spelling of this edition? |  | 40 |
 | 14.23 | jucunditate | iocunditate | spelling of this edition? |  | 40 |
-| 15.title | Precatio ad Deum. | C. XV. | OCR error (flagged) | Archive OCR differs, not Latin | 40 |
+| 15.title | Precatio ad Deum. | C. XV. | OCR error (flagged) | not Latin | 40 |
 | 16.title | Improbat modum juventutis erudiendae. | C. XVI. | OCR error (flagged) | not Latin | 41 |
 | 16.25 | penulatorum | paenulatorum | spelling of this edition? |  | 41 |
 | 16.25 | (Cicero, Tuscul. | (Cic. Tusc. | check |  | 41 |

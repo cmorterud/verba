@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: ocr-${{ github.ref }}
@@ -45,6 +46,25 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat poppler-utils
           pip install -q -r tools/ocr/requirements.txt
+
+      - name: Get the adopted OCR model (tools/ocr/model.json), checking its hash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f tools/ocr/model.json ] || { echo "no trained model adopted: using stock lat"; exit 0; }
+          eval "$(python3 -c 'import json; m = json.load(open("tools/ocr/model.json")); print("\n".join(f"M_{k.upper()}={v}" for k, v in m.items() if k != "about"))')"
+          mkdir -p /tmp/model
+          if ! gh release download "$M_RELEASE_TAG" -p "$M_ASSET" -D /tmp/model; then
+            # first use: publish the model from the training run that made it as a release
+            gh run download "$M_RUN_ID" -n "$M_ARTIFACT" -D /tmp/model
+            echo "$M_SHA256  /tmp/model/$M_ASSET" | sha256sum -c
+            gh release create "$M_RELEASE_TAG" "/tmp/model/$M_ASSET" --target "$GITHUB_SHA" \
+              --title "OCR model $M_LANG" \
+              --notes "Tesseract Latin model fine-tuned on checked lines. Trained by $M_TRAINED_BY_RUN; scored in $M_REPORT. sha256 $M_SHA256"
+          fi
+          echo "$M_SHA256  /tmp/model/$M_ASSET" | sha256sum -c
+          sudo cp "/tmp/model/$M_ASSET" "$(dirname "$(find /usr/share/tesseract-ocr -name lat.traineddata | head -1)")/"
+          echo "OCR_LANG=$M_LANG" >> "$GITHUB_ENV"
 
       - name: Restore downloaded scans
         uses: actions/cache@v4
