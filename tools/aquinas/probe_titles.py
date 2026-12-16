@@ -26,6 +26,9 @@ QUERIES = [
     '(thomae OR aquinatis) AND title:(opera omnia) AND date:[1850 TO 1930]',
     'title:(summa theologica OR summa theologiae) AND (leonis OR leonina OR caietani OR cajetani)',
     'title:(summa contra gentiles) AND date:[1915 TO 1930]',
+    'identifier:thomaeaquinatis00*',
+    '(aquinatis OR thomae) AND (tomus decimus quartus OR "t.14" OR "tomus xiv") AND (leonis OR gentiles)',
+    '(thomae OR aquinatis) AND (summae theologiae) AND (caietani OR cajetani)',
 ]
 ROMAN = r"\bm{0,2}d?c{0,4}l?x{0,4}v?i{0,4}\b"
 
