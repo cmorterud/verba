@@ -43,8 +43,11 @@ jobs:
 
       - name: Install Tesseract with its Latin model, and poppler for PDF scans
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat poppler-utils
+          # Ubuntu's package servers sometimes fail for a moment: try a few times
+          for i in 1 2 3 4; do
+            sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat poppler-utils && break
+            [ $i = 4 ] && exit 1; echo "apt failed, retrying in $((i * 20))s"; sleep $((i * 20))
+          done
           pip install -q -r tools/ocr/requirements.txt
 
       - name: Get the adopted OCR model (tools/ocr/model.json), checking its hash
@@ -69,6 +72,7 @@ jobs:
       # Scans are cached between runs and saved right after downloading, even when the
       # download or a later step fails, so nothing already fetched is fetched again.
       - name: Restore downloaded scans
+        id: restore-scans
         uses: actions/cache/restore@v4
         with:
           path: scans/${{ env.SOURCE }}
@@ -85,7 +89,7 @@ jobs:
         run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE --pin 2>&1 | tee -a "$LOG"
 
       - name: Save downloaded scans (also after a failed download)
-        if: always()
+        if: always() && steps.restore-scans.outcome == 'success'
         uses: actions/cache/save@v4
         with:
           path: scans/${{ env.SOURCE }}
@@ -107,13 +111,15 @@ jobs:
       - name: Build the word list; check and fix words with the Verba engine
         run: node tools/ocr/build_words.js sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
+      # the parser, PyTorch and the Latin models are downloaded once and then cached
       - name: Restore the parser and its Latin models
-        uses: actions/cache@v4
+        id: parser-cache
+        uses: actions/cache/restore@v4
         with:
           path: |
             ~/.cache/pip
             ~/stanza_resources
-          key: stanza-1.15.1-ittb
+          key: stanza-1.15.1-ittb-v2
 
       - name: Grammar check with a Latin parser (Stanza, ITTB), then rebuild the word list with its flags
         run: |
@@ -121,6 +127,15 @@ jobs:
           pip install -q stanza==1.15.1
           python3 tools/ocr/grammar_check.py ocr/$SOURCE 2>&1 | tee -a "$LOG"
           node tools/ocr/build_words.js sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"
+
+      - name: Save the parser cache
+        if: always() && steps.parser-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/stanza_resources
+          key: stanza-1.15.1-ittb-v2
 
       - name: Compare with the current text
         run: python3 tools/ocr/compare_text.py sources/$SOURCE/manifest.json ocr/$SOURCE 2>&1 | tee -a "$LOG"

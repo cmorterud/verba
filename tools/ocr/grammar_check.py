@@ -102,9 +102,16 @@ def main():
 
     words = json.load(open(os.path.join(a.ocr_dir, a.words), encoding="utf-8"))["words"]
     sents = tokens_from_words(words)
-    stanza.download("la", package=a.package, processors="tokenize,pos,lemma,depparse", verbose=False)
-    nlp = stanza.Pipeline("la", package=a.package, processors="tokenize,pos,lemma,depparse",
-                          tokenize_pretokenized=True, verbose=False)
+    # models are downloaded once (from the Hugging Face Hub) and kept in the workflow's
+    # cache; later runs use them without asking the Hub again
+    procs = "tokenize,pos,lemma,depparse"
+    try:
+        nlp = stanza.Pipeline("la", package=a.package, processors=procs, tokenize_pretokenized=True,
+                              verbose=False, download_method=None)
+    except Exception:
+        stanza.download("la", package=a.package, processors=procs, verbose=False)
+        nlp = stanza.Pipeline("la", package=a.package, processors=procs, tokenize_pretokenized=True,
+                              verbose=False, download_method=None)
     doc = nlp([[t for t, _, _ in s] for s in sents])
 
     flagged = {}

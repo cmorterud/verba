@@ -47,8 +47,11 @@ jobs:
 
       - name: Install Tesseract and its training tools
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat make wget
+          # Ubuntu's package servers sometimes fail for a moment: try a few times
+          for i in 1 2 3 4; do
+            sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat make wget && break
+            [ $i = 4 ] && exit 1; echo "apt failed, retrying in $((i * 20))s"; sleep $((i * 20))
+          done
           pip install -q -r tools/ocr/requirements.txt
           tesseract --version | head -1
 
