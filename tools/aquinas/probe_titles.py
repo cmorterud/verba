@@ -64,6 +64,8 @@ def probe(ident):
         out["title_leaves"] = [{"leaf": leaf, "index": i, "text": t[:600]} for i, (leaf, t) in enumerate(first)
                                if re.search(r"\btomus\b|\bopera omnia\b|\bleonis\b|\bsumm", t)]
         out["first_text_page"] = next((t[:300] for _, t in pages[30:60] if len(t) > 1000), None)
+        if os.environ.get("PROBE_PAGE_STARTS"):  # the start of every page, to see which works a volume holds
+            out["page_starts"] = [[leaf, t[:160]] for leaf, t in pages]
     except Exception as e:  # keep going; record the failure
         out["error"] = repr(e)
     return out
@@ -78,6 +80,8 @@ def main(ids_path, out_path):
                 found.setdefault(d["identifier"], d)
         except Exception as e:
             print("search failed:", q, e)
+    if os.environ.get("PROBE_NO_SEARCH"):
+        found = {}
     with ThreadPoolExecutor(6) as ex:
         results = list(ex.map(probe, ids))
     for r in results:

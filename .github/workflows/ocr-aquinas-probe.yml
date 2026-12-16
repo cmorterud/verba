@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches-ignore: [main]
-    paths: ["tools/aquinas/probe_titles.py", "sources/aquinas/candidate-ids.txt", ".github/workflows/ocr-aquinas-probe.yml"]
+    paths: ["sources/aquinas/candidate-ids.txt", "sources/aquinas/parma-ids.txt"]
 permissions:
   contents: write
 jobs:
@@ -15,7 +15,15 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
-      - run: python3 tools/aquinas/probe_titles.py sources/aquinas/candidate-ids.txt sources/aquinas/candidates.json
+      - name: Candidates (title pages)
+        if: ${{ !contains(github.event.head_commit.message, '[parma]') }}
+        run: python3 tools/aquinas/probe_titles.py sources/aquinas/candidate-ids.txt sources/aquinas/candidates.json
+      - name: Parma volumes (every page's start)
+        if: ${{ contains(github.event.head_commit.message, '[parma]') }}
+        env:
+          PROBE_PAGE_STARTS: "1"
+          PROBE_NO_SEARCH: "1"
+        run: python3 tools/aquinas/probe_titles.py sources/aquinas/parma-ids.txt sources/aquinas/parma-volumes.json
       - name: Commit
         if: always()
         run: |

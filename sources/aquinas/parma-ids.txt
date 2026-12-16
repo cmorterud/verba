@@ -1,0 +1,27 @@
+# Parma volumes: record every page's start, to map which works each volume holds
+SanctiThomaeAquinatisOperaOmnia17
+p1sanctithomaeaq07thom
+p2sanctithomaeaq07thom
+sanctithomaeaq08thom
+sanctithomaeaqu01thomgoog
+sanctithomaeaqu02thom
+sanctithomaeaqu03thom
+sanctithomaeaqu04thom
+sanctithomaeaqu05thom
+sanctithomaeaqu06thom
+sanctithomaeaqu21thom
+sanctithomaeaqui01thom
+sanctithomaeaqui09thom
+sanctithomaeaqui10thom
+sanctithomaeaqui11thom
+sanctithomaeaqui14thom
+sanctithomaeaqui15thom
+sanctithomaeaqui16thom
+sanctithomaeaqui17thom
+sanctithomaeaqui18thom
+sanctithomaeaqui19thom
+sanctithomaeaqui20thom
+sanctithomaeaqui22thom
+sanctithomaeaqui23thom
+sanctithomaeaqui24thom
+sanctithomaeaqui25thom
