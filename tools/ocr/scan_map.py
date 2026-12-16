@@ -22,8 +22,10 @@ words with the OCR words (the same alignment as compare_text.py) and writes:
 Paragraph keys match the reader: "sum" (book summary), "t<chapter>" (chapter title),
 and "<section>" for each numbered section.
 
-When the site's text becomes the OCR text itself, every word maps to its own place and
-the same files keep working. The Vulgate and other texts add a TEXTS entry.
+When the site's text is built from a scan's OCR (tools/ocr/site_text.py, marked "exact" in
+TEXTS), site_text.py writes that scan's files with every word on its own place, and this
+script keeps them as they are; only the other scans are lined up here. The Vulgate and
+other texts add a TEXTS entry.
 
 usage: python3 tools/ocr/scan_map.py [text ...]      (default: every text in TEXTS)
 """
@@ -49,7 +51,7 @@ TEXTS = {
     "confessions": {
         "dir": "confessions",
         "scans": [
-            {"id": "confessions-1837", "role": "primary", "manifest": "manifest.json"},
+            {"id": "confessions-1837", "role": "primary", "manifest": "manifest.json", "exact": True},
             {"id": "confessions", "role": "cross-check", "manifest": "manifest.json"},
         ],
     },
@@ -151,12 +153,19 @@ def build(text_id):
                 continue
             with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
                 book = json.load(f)
-            ocr = ocr_words(ocr_dir, ranges[rel])
-            paras, found, total = map_book(book_paragraphs(book), ocr)
+            out = os.path.join(text_dir, "scan", sid, f"{bid}.json")
+            if scan.get("exact"):
+                # written by site_text.py from the same OCR the text was built from
+                with open(out, encoding="utf-8") as f:
+                    paras = json.load(f)["words"]
+                total = sum(len(v) for v in paras.values())
+                found = sum(1 for v in paras.values() for e in v if e)
+            else:
+                ocr = ocr_words(ocr_dir, ranges[rel])
+                paras, found, total = map_book(book_paragraphs(book), ocr)
+                os.makedirs(os.path.join(text_dir, "scan", sid), exist_ok=True)
+                save_json(out, {"source": sid, "book": bid, "words": paras}, indent=None)
             used.update(e[0] for words in paras.values() for e in words if e)
-            os.makedirs(os.path.join(text_dir, "scan", sid), exist_ok=True)
-            save_json(os.path.join(text_dir, "scan", sid, f"{bid}.json"),
-                      {"source": sid, "book": bid, "words": paras}, indent=None)
             stats[bid] = round(found / total, 4) if total else 0
             print(f"{sid} book {bid}: {found}/{total} words placed ({stats[bid]:.1%})")
         ed, sc = manifest["edition"], manifest["scan"]

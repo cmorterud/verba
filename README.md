@@ -8,7 +8,7 @@ Live site: https://codymorterud.com/verba/
 
 - **Dictionary.** Type any inflected Latin word (`estis`, `amavit`, `senatusque`) and get the dictionary entry, what form it is, a rough literal translation of that exact form, and a plain-English explanation of each grammar term. Full conjugation and declension tables show stems and endings. No macrons or Latin keyboard needed; typos get "did you mean" suggestions. English-to-Latin search is included.
 - **Read the Bible.** The full Clementine Vulgate, book by book. Tap any word for an inline lookup; "Full entry and tables" opens the dictionary with a link back to the verse.
-- **Confessions.** All 13 books of St. Augustine's *Confessiones* (Migne's *Patrologia Latina* edition), organized by book and chapter with tap-to-look-up on every word.
+- **Confessions.** All 13 books of St. Augustine's *Confessiones* in the Leipzig (Tauchnitz) edition of 1837, read word by word from a scan of the printed book, organized by book and chapter with tap-to-look-up on every word. Each word links to the spot on the printed page it was read from (see `PROVENANCE.md`).
 - **Declensions.** Charts of all five noun declensions and the adjective patterns, generated from the same data as the lookups.
 - **Ending finder.** Type an ending such as `-ibus` to see every case, number and declension it can be.
 - **Bible check.** A report of how much of the Vulgate the dictionary recognizes (96.9% of all words; nearly all the rest are proper names), with every missing word and its references.
@@ -56,8 +56,10 @@ python3 tools/build_dictionary.py whitakers-words data.json
 git clone https://github.com/BibleGet-I-O/Clementine-Vulgate
 python3 tools/convert_vulgate.py Clementine-Vulgate/src/utf8 bible
 
-# Confessions text: from the Latin Wikisource EPUB export of Confessiones (ed. Migne)
-python3 tools/convert_confessions.py path/to/Confessiones_\(ed._Migne\).epub confessions
+# Confessions text: built from the OCR of the 1837 scan (ocr/confessions-1837) and its
+# corrections log; see PROVENANCE.md. (tools/convert_confessions.py, which converted the
+# earlier Migne transcription from Wikisource, is kept for reference only.)
+python3 tools/ocr/site_text.py build confessions
 
 # Texts from scans (OCR), for provenance: see PROVENANCE.md
 python3 tools/ocr/fetch_scans.py sources/confessions/manifest.json scans/confessions
@@ -92,8 +94,8 @@ python3 -m http.server 8000
 
   Copyright (C) 2026 cmorterud. This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-  The licence covers the code only. The dictionary data and the Bible text below keep their own terms.
+  The licence covers the code only. The dictionary data and the texts below keep their own terms.
 - **Dictionary data** comes from *WORDS* by William Whitaker (1936-2010), which he released for any use; his licence is in `WHITAKER-LICENCE.txt`. Source: https://github.com/mk270/whitakers-words
 - **Bible text** is the Clementine Vulgate as edited by the Clementine Vulgate Project (https://vulsearch.sourceforge.net/), which is in the public domain. As the project requests: the source is acknowledged here; the only changes made are converting its files to JSON and restoring the "oe" ligature, which the source files store as a Windows-1252 byte. Please report typographical errors in the text to the project maintainer.
-- **Confessions text** is St. Augustine's *Confessiones* in J.-P. Migne's *Patrologia Latina* Vol. 32 (Paris, 1841), which is in the public domain. The digital transcription comes from the University of Zurich's *Corpus Corporum* project (https://www.mlat.uzh.ch/, encoded in TEI XML by Ph. Roelli in 2013) via Latin Wikisource (https://la.wikisource.org/wiki/Confessiones_(ed._Migne), contributor Mizardellorsa), exported and converted to JSON under the **Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)** / **GNU Free Documentation License (GFDL)** terms carried by the Wikisource edition.
+- **Confessions text** is St. Augustine's *Confessiones* as printed in *S. Aurelii Augustini Confessiones, ad fidem codicum Lipsiensium et editionum antiquiorum recognitae* (Leipzig: Tauchnitz, 1837), which is in the public domain. It was read with OCR from the scan of the Wellesley College Library copy at the Internet Archive (https://archive.org/details/saureliiaugustin00augu) and checked against the page images; every change to what the OCR read is logged word by word (`sources/confessions-1837/corrections.json`, `ocr/confessions-1837/words.json`). Only the section numbers come from elsewhere: the Maurist numbering, as in Migne's *Patrologia Latina* Vol. 32. How the text was made is in `PROVENANCE.md`.
 - The English translations shown for each form are generated by templates from each entry's first meaning. They are rough literal guides, not a translation of the Bible or of *Confessiones*.
