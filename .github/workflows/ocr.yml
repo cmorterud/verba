@@ -79,7 +79,9 @@ jobs:
 
       - name: Find the pages and split them into jobs
         id: plan
-        run: python3 tools/ocr/plan_run.py /tmp/plan ${{ steps.which.outputs.list }} | tee -a "$GITHUB_OUTPUT"
+        run: |
+          pip install -q -r tools/ocr/requirements.txt
+          python3 tools/ocr/plan_run.py /tmp/plan ${{ steps.which.outputs.list }} | tee -a "$GITHUB_OUTPUT"
 
       - name: Set up OCR (only to pick settings)
         if: steps.plan.outputs.tune == 'true'
