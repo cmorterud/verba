@@ -1,0 +1,8 @@
+{
+ "about": "Same OCR settings as the first Vulgate pass (ocr/vulgate/run.json), so the two passes differ only by scan.",
+ "settings": {
+  "psm": "3",
+  "min_width": 2400,
+  "thresholding_method": "0"
+ }
+}
