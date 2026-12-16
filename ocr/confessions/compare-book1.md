@@ -65,7 +65,7 @@
 
 | Where | Current text | Scan OCR | Kind | Flagged | Leaf |
 | --- | --- | --- | --- | --- | ---: |
-| summary | Praemissa Dei invocatione, recolit vitae suae primordia ad annum decimum quintum | Caput I. M agnus | OCR error (flagged) | low confidence, not Latin | 27 |
+| summary | Praemissa Dei invocatione, recolit vitae suae primordia ad annum decimum quintum | Caput I. M agnus | OCR error (flagged) | could be "magnus", low confidence, not Latin | 27 |
 | 1.1 | (Psal. CXLIV, |  | not in this printing |  | 27 |
 | 1.1 | (Psal. CXLVI, |  | not in this printing |  | 27 |
 | 1.1 | (I Petr. V, |  | not in this printing |  | 27 |
@@ -91,17 +91,17 @@
 | 5.5 | (Psal. XXXIV, | (Ps. | check |  | 29 |
 | 5.5 | Ecce | Excce | check | Archive OCR differs, low confidence, name? | 29 |
 | 5.6 | (Psal. XVIII, |  | not in this printing |  | 30 |
-| 5.6 | (Psal. CXV, | (Ps. Cor.4, | check |  | 30 |
+| 5.6 | (Psal. CXV, | (Ps. Cor.4, | check | at the page edge | 30 |
 | 5.6 | (Psal. XXXI, |  | not in this printing |  | 30 |
 | 5.6 | (Job IX, |  | not in this printing |  | 30 |
 | 5.6 | meipsum, | me ipsum, | spacing |  | 30 |
 | 5.6 | (Psal. XXVI, |  | not in this printing |  | 30 |
-| 5.6 | (Psal. CXXIX, Infantiam suam describit, laudat Dei providentiam et aeternitatem. | (Ps. C. VI. | OCR error (flagged) | not Latin | 30 |
+| 5.6 | (Psal. CXXIX, Infantiam suam describit, laudat Dei providentiam et aeternitatem. | (Ps. C. VI. | OCR error (flagged) | could be "cvi", "qvi", "svi", not Latin | 30 |
 | 6.7 | Tu | TTu | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 30 |
 | 6.7 | non |  | not in this printing |  | 30 |
 | 6.7 | acquiescere | et adquiescere | spelling of this edition? |  | 30 |
 | 6.8 | veri similia. | verisimilia. | spacing |  | 31 |
-| 6.10 | idipsum | id ipsum | spacing |  | 32 |
+| 6.10 | idipsum | id ipsum | spacing | grammar: case doesn't agree with 'id' (Nom vs Acc) | 32 |
 | 6.10 | exstiterunt, | extiterunt, | spelling of this edition? |  | 32 |
 | 7.title | Infantia quoque peccatis obnoxia. | C. VIl. | OCR error (flagged) | Archive OCR differs, not Latin | 32 |
 | 7.11 | (Job. XXV, |  | not in this printing |  | 32 |
@@ -120,10 +120,10 @@
 | 8.13 | enuntiandarum | enunciandarum | spelling of this edition? |  | 34 |
 | 9.title | Odium litterarum, amor lusus, et vapulandi timor in pueris. | C. IX. | OCR error (flagged) | not Latin | 35 |
 | 9.14 | litteras, | literas, | spelling of this edition? |  | 35 |
-| 9.14 | cogebamur, | co gebamur | spacing | not Latin | 35 |
+| 9.14 | cogebamur, | co gebamur | spacing | grammar: parser can't place it (X, obl:arg), not Latin | 35 |
 | 9.14 | apparens | adparens | spelling of this edition? |  | 35 |
 | 9.14 | (Psal. XXI, |  | not in this printing |  | 35 |
-| 9.15 | inquam, | in quam | spacing |  | 35 |
+| 9.15 | inquam, | in quam | spacing | may run on to the next line ("inquam") | 35 |
 | 9.15 | equuleos | eculeos | spelling of this edition? |  | 35 |
 | 9.15 | litteris, | literis, | spelling of this edition? |  | 35 |
 | 9.15 | approbet | adprobat | spelling of this edition? |  | 36 |
@@ -140,10 +140,10 @@
 | 11.17 | quominus | quo minus | spacing |  | 37 |
 | 12.title | Ad litteras cogebatur, quo tamen Deus utebatur bene. | C. XII. | OCR error (flagged) | not Latin | 38 |
 | 12.19 | litteras, | literas, | spelling of this edition? |  | 38 |
-| 12.19 | Nemo | Nem o | spacing |  | 38 |
+| 12.19 | Nemo | Nem o | spacing | could be "eo" | 38 |
 | 12.19 | etiamsi | etiam si | spacing |  | 38 |
 | 12.19 | (Matth. X, |  | not in this printing |  | 38 |
-| 12.19 | meipso | me ipso | spacing |  | 38 |
+| 12.19 | meipso | me ipso | spacing | could be "ipse" | 38 |
 | 13.title | Quibus studiis potissimum sit delectatus. | C. XIII. | OCR error (flagged) | not Latin | 38 |
 | 13.20 | litteras | literas | spelling of this edition? |  | 38 |
 | 13.20 | (Psal. LXXVII, |  | not in this printing |  | 38 |
@@ -175,8 +175,8 @@
 | 17.27 | effectus | adfectus | spelling of this edition? |  | 42 |
 | 17.27 | Utquid | Ut quid | spacing |  | 42 |
 | 18.title | Quod homines curant servare leges grammaticorum, et non divinorum praeceptorum. | C. XVIII. | OCR error (flagged) | not Latin | 43 |
-| 18.28 | confundebantur; | co nfundebantur; | spacing | not Latin | 43 |
-| 18.28 | libidines | Kibidines | check | Archive OCR differs, low confidence, name? | 43 |
+| 18.28 | confundebantur; | co nfundebantur; | spacing | grammar: parser can't place it (X, obl), not Latin | 43 |
+| 18.28 | libidines | Kibidines | check | Archive OCR differs, at the page edge, low confidence, name? | 43 |
 | 18.28 | (Psal. XXVI, | (Ps. | check |  | 43 |
 | 18.28 | affectu | adfectu | spelling of this edition? |  | 43 |
 | 18.28 | (Luc. XV, |  | not in this printing |  | 43 |
@@ -187,4 +187,4 @@
 | 18.29 | astans | adstans | spelling of this edition? |  | 44 |
 | 19.title | Pueritiae vitia quae in majores aetates transeunt. | C. XIX. | OCR error (flagged) | not Latin | 44 |
 | 19.30 | XIX, Pro bonis sibi in pueritia collatis Deo gratias agit. | C. XX. | OCR error (flagged) | not Latin | 45 |
-| 20.31 | in | n | OCR error (flagged) | not Latin | 45 |
+| 20.31 | in | n | OCR error (flagged) | at the page edge, grammar: parser can't place it (X, discourse), not Latin | 45 |
