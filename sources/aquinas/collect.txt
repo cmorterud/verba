@@ -1,0 +1,2 @@
+# "<source> <run id>": collect that OCR Aquinas run's results again (ocr-aquinas-collect.yml)
+aquinas-scg 49775066032

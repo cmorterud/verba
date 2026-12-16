@@ -3,8 +3,8 @@
 """Write the OCR of each volume as plain text, one file per volume, for reading and diffing.
 
 Each page starts with a marker line "=== leaf <leaf> (<image file>)". Lines are in
-Tesseract's reading order (column by column). Each line ends with its type size (line
-height in pixels, in brackets) so Thomas's text (larger type) can be told from Cajetan's
+reading order (tools/ocr/reorder_columns.py: column by column). Each line ends with its
+block (full, left, right, margin-left, margin-right) and type size (line height in pixels) so Thomas's text (larger type) can be told from Cajetan's
 commentary and the editors' notes (smaller type).
 
 usage: python3 tools/aquinas/page_text.py <manifest.json> <ocr-dir>
@@ -40,7 +40,8 @@ def main(manifest_path, ocr_dir):
                 for line in page["lines"]:
                     if line["words"]:
                         size = line["bbox"][3] - line["bbox"][1]
-                        out.write(" ".join(w[0] for w in line["words"]) + f" [{size}]\n")
+                        block = line.get("block", "")
+                        out.write(" ".join(w[0] for w in line["words"]) + f" [{block} {size}]\n".replace("[ ", "["))
         print(f"volume {k} ({names[k]}): {len(pages)} pages, {missing} not read")
 
 

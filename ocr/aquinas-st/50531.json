@@ -1,1 +1,1 @@
-{"leaf": 50531, "role": "text", "image": "operaomniaiussui09thom_0531.jp2", "image_sha256": "064fc5773eba0fefabf2a21a379c9a30298839a1623207e45b6bf0db099c5717", "size": [2860, 4238], "word_format": ["text", "x0", "y0", "x1", "y1", "confidence"], "lines": []}
+{"leaf": 50531, "role": "text", "image": "operaomniaiussui09thom_0531.jp2", "image_sha256": "064fc5773eba0fefabf2a21a379c9a30298839a1623207e45b6bf0db099c5717", "size": [2860, 4238], "word_format": ["text", "x0", "y0", "x1", "y1", "confidence"], "lines": [], "layout": {"gutter": null, "by": "tools/ocr/reorder_columns.py"}}
