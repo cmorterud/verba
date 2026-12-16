@@ -12,21 +12,24 @@ Each image is stored in the smallest form that rebuilds the original bytes exact
   jxl-jpeg  A JPEG is repacked with JPEG XL's lossless JPEG transcoding (cjxl). djxl
             rebuilds the identical JPEG file, so the manifest's sha256 still checks out.
             The repack is decoded and checked before it is kept.
-  copy      Anything else (JPEG 2000, PNG, TIFF) is stored as it is. JPEG 2000 has no
-            byte-exact JPEG XL transcoding, and those files are already compressed.
+  zstd      Anything else (JPEG 2000, PNG, TIFF) is compressed with zstd -19 when that
+            saves at least 3%. JPEG 2000 has no byte-exact JPEG XL transcoding, and
+            decoding it to pixels for lossless JPEG XL makes it about 6 times bigger, but
+            zstd still takes about 13% off the Archive's JPEG 2000 pages.
+  copy      Stored as it is, when neither of the above helps.
 
   pack    <manifest.json> <scan-dir> <out-dir> <mirror.json> [--measure]
           Writes the objects to upload into out-dir and an index of them to mirror.json:
           for every file, the original's sha256 and size and the stored object's name,
-          codec, sha256 and size. --measure also reports, for files stored as copies, what
-          zstd and pixel-lossless JPEG XL would have made of them (for comparison only).
+          codec, sha256 and size. --measure also reports, for files that aren't JPEGs, what
+          pixel-lossless JPEG XL would have made of them (for comparison only).
 
   restore <mirror.json> <base> <scan-dir>
           Fetches each object from base (an https URL or a local folder), checks the
           stored sha256, decodes it, and checks the original sha256. This is the hook for
           tools/ocr/fetch_scans.py to fall back on when the source library is down.
 
-Needs cjxl and djxl (Ubuntu: libjxl-tools) for JPEGs.
+Needs cjxl and djxl (Ubuntu: libjxl-tools) for JPEGs, and zstd.
 """
 import json
 import os
@@ -76,14 +79,26 @@ def jxl_repack(src, dest):
     return True
 
 
+def zstd_pack(src, dest, min_saving=0.03):
+    """zstd -19, kept only if it saves at least min_saving and decompresses to the same
+    bytes. Returns True if dest holds a verified pack."""
+    with tempfile.TemporaryDirectory() as tmp:
+        z = os.path.join(tmp, "p.zst")
+        back = os.path.join(tmp, "back")
+        subprocess.run(["zstd", "-q", "-19", "--no-progress", src, "-o", z], check=True)
+        if os.path.getsize(z) > os.path.getsize(src) * (1 - min_saving):
+            return False
+        subprocess.run(["zstd", "-q", "-d", z, "-o", back], check=True)
+        if sha256_file(back) != sha256_file(src):
+            return False
+        shutil.move(z, dest)
+    return True
+
+
 def measure_alternatives(src):
-    """Sizes zstd and pixel-lossless JPEG XL would give, for the report only."""
+    """Size pixel-lossless JPEG XL would give, for the report only."""
     out = {}
     with tempfile.TemporaryDirectory() as tmp:
-        if shutil.which("zstd"):
-            z = os.path.join(tmp, "f.zst")
-            subprocess.run(["zstd", "-q", "-19", src, "-o", z], check=True)
-            out["zstd19_bytes"] = os.path.getsize(z)
         if shutil.which("cjxl"):
             from PIL import Image
             png = os.path.join(tmp, "f.png")
@@ -111,13 +126,16 @@ def pack(manifest_path, scan_dir, out_dir, index_path, measure=False):
         stored = name + ".jxl"
         if is_jpeg(src) and jxl_repack(src, os.path.join(out_dir, stored)):
             entry["codec"] = "jxl-jpeg"
+        elif not is_jpeg(src) and zstd_pack(src, os.path.join(out_dir, name + ".zst")):
+            stored = name + ".zst"
+            entry["codec"] = "zstd"
         else:
             stored = name
             shutil.copyfile(src, os.path.join(out_dir, stored))
             entry["codec"] = "copy"
         dest = os.path.join(out_dir, stored)
         entry.update(stored=stored, stored_sha256=sha256_file(dest), stored_bytes=os.path.getsize(dest))
-        if measure and entry["codec"] == "copy":
+        if measure and entry["codec"] != "jxl-jpeg":
             entry["alternatives"] = measure_alternatives(src)
         files.append(entry)
         print(f"{name}: {entry['codec']} {entry['bytes']:,} -> {entry['stored_bytes']:,} bytes")
@@ -141,12 +159,12 @@ def pack(manifest_path, scan_dir, out_dir, index_path, measure=False):
         print(f"the whole bundles these come from: {index['totals']['whole_bundle_bytes']:,} bytes")
     if measure:
         alt = [f for f in files if f.get("alternatives")]
-        for key in ("zstd19_bytes", "jxl_pixel_lossless_bytes"):
+        for key in ("jxl_pixel_lossless_bytes",):
             have = [f for f in alt if key in f["alternatives"]]
             if have:
                 a = sum(f["alternatives"][key] for f in have)
                 b = sum(f["bytes"] for f in have)
-                print(f"for comparison, {key} on the {len(have)} copied files: {b:,} -> {a:,} bytes")
+                print(f"for comparison, {key} on the {len(have)} non-JPEG files: {b:,} -> {a:,} bytes")
 
 
 def fetch_object(base, name, dest):
@@ -177,6 +195,9 @@ def restore(index_path, base, scan_dir, only=None):
             if e["codec"] == "jxl-jpeg":
                 out = os.path.join(tmp, "out.jpg")
                 subprocess.run(["djxl", obj, out, "--quiet"], check=True, capture_output=True)
+            elif e["codec"] == "zstd":
+                out = os.path.join(tmp, "out")
+                subprocess.run(["zstd", "-q", "-d", obj, "-o", out], check=True)
             elif e["codec"] == "copy":
                 out = obj
             else:
