@@ -115,6 +115,26 @@ Other fields:
   letter cut off at the page edge) and was supplied from the sense. Such words are never
   used to train the OCR model.
 
+- `carried_from` and `carried_by`: the reading was made on another scan of the same text
+  and carried here by `tools/ocr/carry_corrections.py` (see below). `carried_from` gives
+  the source, leaf, box and OCR it was recorded on; `by` is still the person who read it.
+
+## Cross-checking two scans of the same text
+
+When a source's manifest names another scan of the same text (`crosscheck_with`), the
+collect job runs `tools/ocr/crosscheck.py`: it lines the two OCR passes up word by word.
+A word both scans read the same way is trusted, and each disagreement is listed with its
+leaf and box in both scans (`ocr/<id>/crosscheck.json`, summary in `crosscheck.md`). The
+Confessions are read from two printings of the same plates: the 1837 first printing
+(primary) and the 1886 reprint. The Vulgate's two 1914 scans are cross-checked the same way.
+
+`crosscheck-words.json` records which word pairs with which. `tools/ocr/carry_corrections.py`
+uses it to carry readings from one scan's `corrections.json` to the other's, but only where
+the reading plainly applies there. That means the other scan's OCR made the same misreading,
+or already reads what the reading says, or made a close misreading of the same single word.
+The two halves of a hyphenated word are carried together or not at all. Everything else is
+listed for a person to read on the new scan.
+
 ## Trained OCR model
 
 `.github/workflows/ocr-train.yml` fine-tunes Tesseract's `tessdata_best` Latin model on

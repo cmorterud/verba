@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-"""Cross-check two OCR passes of the Vulgate, made from two different scans of the same
-printed edition, word by word.
+"""Cross-check two OCR passes made from two different scans of the same printed text (two
+copies of one edition, like the Vulgate's 1914 scans, or two printings from the same
+plates, like the 1837 and 1886 Confessions), word by word.
 
 Where both scans read the same word, the reading is trusted. Where they differ, the
 word goes on a review list with its place in both scans (leaf and box), so it can be
@@ -10,15 +11,20 @@ checked on either page image. Nothing here changes either pass's OCR or bible/*.
 How: every page of the second pass is located in the first pass by shared 5-word
 sequences (like compare_vulgate.py does against the current text) and aligned word by
 word. Words are compared normalized (case, punctuation, æ/ae, i/j, u/v), and a word
-hyphenated at a line end is joined first, so different line breaks don't count. Each
-disagreement is also tagged with which reading, if either, the site's current text
-(Clementine Vulgate Project) has at that place, from the first pass's own alignment with
-it: a hint for review, never a decision (the scan wins).
+hyphenated at a line end is joined first, so different line breaks don't count. For the
+Vulgate (a <bible-dir> is given), each disagreement is also tagged with which reading, if
+either, the site's current text (Clementine Vulgate Project) has at that place, from the
+first pass's own alignment with it: a hint for review, never a decision (the scan wins).
+Without one, figures are grouped by the first pass's "compare" entries (book by leaves).
+
+Also writes <out-dir>/crosscheck-words.json: for every first-pass word the aligned
+second-pass word (leaf, box, text) where the two line up word for word, so readings
+recorded on one scan can be carried to the other (carry_corrections.py).
 
 Writes <out-dir>/crosscheck.json (summary, per-page figures, every disagreement) and
 <out-dir>/crosscheck.md (summary by book), also the Actions job summary.
 
-usage: python3 tools/vulgate/crosscheck.py <manifest-a> <ocr-dir-a> <manifest-b> <ocr-dir-b> <out-dir> [<bible-dir>]
+usage: python3 tools/ocr/crosscheck.py <manifest-a> <ocr-dir-a> <manifest-b> <ocr-dir-b> <out-dir> [<bible-dir>]
 """
 import difflib
 import json
@@ -27,8 +33,8 @@ import sys
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "ocr"))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "..", "vulgate"))
 from common import load_manifest, norm_token, save_json  # noqa: E402
 
 N = 5
@@ -111,6 +117,7 @@ def main(manifest_a, dir_a, manifest_b, dir_b, out_dir, bible_dir=None):
     def where(w):
         return {"leaf": w[2], "bbox": w[3], "read": w[1], "conf": w[4]}
 
+    pair = [None] * len(words_a)  # first-pass word -> aligned second-pass word
     covered = bytearray(len(words_a))
     agree_a = bytearray(len(words_a))
     disagreements, page_rows = [], []
@@ -139,6 +146,9 @@ def main(manifest_a, dir_a, manifest_b, dir_b, out_dir, bible_dir=None):
         for op, i1, i2, j1, j2 in sm.get_opcodes():
             for i in range(base_a + j1, base_a + j2):
                 covered[i] = 1
+            if op == "equal" or (op == "replace" and i2 - i1 == j2 - j1):
+                for d in range(j2 - j1):
+                    pair[base_a + j1 + d] = words_b[base_b + i1 + d]
             if op == "equal":
                 for i in range(base_a + j1, base_a + j2):
                     agree_a[i] = 1
@@ -177,6 +187,17 @@ def main(manifest_a, dir_a, manifest_b, dir_b, out_dir, bible_dir=None):
     by_match = Counter(d.get("matches_current", "unknown") for d in small)
     not_covered_leaves = sorted({words_a[i][2] for i in range(len(words_a)) if not covered[i]})
     by_book = defaultdict(lambda: [0, 0])
+    if not hints:
+        # books by the first pass's own leaf ranges ("compare" entries), if it has them
+        ranges = [(c["leaves"], os.path.splitext(os.path.basename(c["text"]))[0]) for c in man_a.get("compare", [])
+                  if c.get("leaves")]
+        for i in range(len(words_a)):
+            if covered[i]:
+                # a leaf can hold the end of one book and the start of the next: take the latest
+                names = [n for (lo_, hi_), n in ranges if lo_ <= words_a[i][2] <= hi_]
+                if names:
+                    by_book[f"Book {names[-1]}"][0] += 1
+                    by_book[f"Book {names[-1]}"][1] += 1 - agree_a[i]
     if hints:
         for i in range(len(words_a)):
             if covered[i] and hints[i]:
@@ -205,14 +226,25 @@ def main(manifest_a, dir_a, manifest_b, dir_b, out_dir, bible_dir=None):
                  "leaf and box in both scans. 'current'/'matches_current' say what the site's current text has "
                  "there, as a hint only: the scan wins.",
         "summary": summary, "pages": page_rows, "disagreements": disagreements}, indent=None)
-    md = [f"## Vulgate cross-check: {man_a.get('id')} vs {man_b.get('id')}", "",
+    save_json(os.path.join(out_dir, "crosscheck-words.json"), {
+        "about": "For each first-pass word that lines up word for word with the second pass: first-pass leaf and "
+                 "box, then the second pass's leaf, box and text. Used to carry readings between the scans.",
+        "first": man_a.get("id"), "second": man_b.get("id"),
+        "pairs": [[w[2], w[3], w[1], p[2], p[3], p[1]] for w, p in zip(words_a, pair) if p is not None]},
+        indent=None)
+    md = [f"## Cross-check: {man_a.get('id')} vs {man_b.get('id')}", "",
           f"{n_cov:,} words of the first pass were compared with the second pass; {n_agree:,} "
           f"({n_agree / max(1, n_cov):.2%}) read the same in both scans.", "",
           f"- {len(disagreements):,} places disagree, covering {n_dis_words:,} words.",
           f"- Of those, {len(small):,} are small (up to 12 words; {summary['small_disagreeing_words']:,} words) "
           f"and {summary['large_gaps']:,} are large gaps (headings, notes or columns one pass missed).",
-          f"- Which reading the current text has, for the small ones: "
-          + ", ".join(f"{k}: {v:,}" for k, v in sorted(by_match.items())), ""]
+          ]
+    if hints:
+        md += ["- Which reading the current text has, for the small ones: "
+               + ", ".join(f"{k}: {v:,}" for k, v in sorted(by_match.items()))]
+    md += [""]
+    if by_book and not hints:
+        md += ["Books by the first scan's leaves; a page shared by two books counts for the later one.", ""]
     if by_book:
         md += ["| Book | Words compared | Disagreeing |", "|---|---|---|"]
         for b, (n, d) in by_book.items():

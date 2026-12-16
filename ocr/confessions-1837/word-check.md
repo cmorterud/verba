@@ -1,9 +1,9 @@
 ## confessions-1837: OCR checked with the Verba engine
 
-- Words: 79999. Parse as Latin: 78734 (98.4%).
-- Automatic fixes: 37 letter-swap, 49 split, 120 second-opinion, 15 joined. Reviewed against the page image: 0 (see corrections.json for who read each).
-- Flagged for review: 5508 (not Latin 811, low confidence 547, Archive OCR differs 2116, could be 875, may run on to the next line 256, grammar 1087, unusual form 294, name? 160, hyphen not joined 9, at the page edge 57).
-
+- Words: 79841. Parse as Latin: 78588 (98.4%).
+- Automatic fixes: 36 letter-swap, 49 split, 119 second-opinion, 15 joined. Reviewed against the page image: 159 (see corrections.json for who read each).
+- Flagged for review: 5476 (not Latin 804, low confidence 542, Archive OCR differs 2105, could be 872, may run on to the next line 253, grammar 1081, unusual form 289, name? 160, hyphen not joined 9, at the page edge 57).
+- **1 corrections in corrections.json matched no word.**
 
 ### Automatic fixes
 
@@ -16,7 +16,6 @@
 | 29 | Iabet, | Habet, | second-opinion |
 | 30 | aihil | nihil | second-opinion |
 | 31 | voccs, | voces, | letter-swap |
-| 31 | saecuiorum, | saeculorum, | letter-swap |
 | 31 | omniu | omnium | second-opinion |
 | 31 | ct | et | second-opinion |
 | 33 | etillo | et illo | split |
@@ -31,7 +30,6 @@
 | 39 | huiusincommodo | huius incommodo | split |
 | 43 | placitateneat | placitatene at | split |
 | 44 | ominem | hominem | second-opinion |
-| 44 | Iinguae | Linguae | second-opinion |
 | 47 | occidis:nos | occidis nos | split |
 | 48 | Iegit | Legit | second-opinion |
 | 49 | seductilis | se ductilis | split |
@@ -275,12 +273,10 @@
 | 28 | impleo? | implco? | Archive OCR differs |  |
 | 28 | C. |  | not Latin |  |
 | 28 | stabilem | stabilen\ | Archive OCR differs |  |
-| 28 | frangantur, | franganfeur, | Archive OCR differs |  |
 | 28 | eifunderis. | effunderis. | not Latin, Archive OCR differs | ei funderis |
 | 28 | effunderis | ettunderis | Archive OCR differs |  |
 | 28 | super |  | may run on to the next line ("supernos") |  |
 | 28 | res |  | could be "tres" |  |
-| 28 | C. |  | not Latin |  |
 | 28 | IV. |  | not Latin |  |
 | 28 | Peus |  | name? |  |
 | 29 | Sunme, | Summe, | name?, Archive OCR differs, low confidence | summe, sunne |
@@ -335,16 +331,12 @@
 | 31 | similia |  | could be "similis" |  |
 | 31 | meis, |  | grammar: case doesn't agree with 'voluntatibus' (Dat vs Abl) |  |
 | 31 | indigoabar | indignabar | not Latin, Archive OCR differs, low confidence |  |
-| 31 | nutritores |  | unusual form | nutri tores, nutrit ores, nutrito res, nutritor es |
 | 31 | vivo. |  | grammar: parser can't place it (PRON, orphan) |  |
-| 31 | saeculorum, | saecuiorum, | Archive OCR differs |  |
 | 31 | dici |  | could be "diei" |  |
 | 31 | es, |  | may run on to the next line ("eset") |  |
 | 31 | m |  | not Latin, grammar: subject number doesn't agree with verb 'manent' (Sing vs Plur) |  |
 | 31 | onabilium |  nabilium | not Latin, Archive OCR differs |  |
 | 31 | Dic |  | could be "die" |  |
-| 31 | misericors | niisericors | Archive OCR differs |  |
-| 31 | dic |  | could be "die" |  |
 | 31 | egi |  | could be "regi" |  |
 | 31 | meae |  | low confidence |  |
 | 31 | pater |  | grammar: subject number doesn't agree with verb 'potuerunt' (Sing vs Plur) |  |
@@ -357,7 +349,6 @@
 | 32 | ipsum |  | grammar: case doesn't agree with 'id' (Nom vs Acc) |  |
 | 32 | es? | e^^i | Archive OCR differs |  |
 | 32 | es, |  | may run on to the next line ("eset") |  |
-| 32 | peragitnr, |  | not Latin | peragitur |
 | 32 | tui |  | grammar: case doesn't agree with 'anni' (Nom vs Gen) |  |
 | 32 | hodiernus |  diernus | Archive OCR differs |  |
 | 32 | nostri |  | grammar: case doesn't agree with 'dies' (Gen vs Nom) |  |
@@ -369,7 +360,6 @@
 | 32 | C. |  | not Latin |  |
 | 32 | VIl. |  | not Latin, low confidence |  |
 | 32 | Vaepeccatis |  | name? | Vae peccatis |
-| 32 | com |  | may run on to the next line ("commemorat") |  |
 | 32 | nemo | nenio | Archive OCR differs |  |
 | 32 | congruenti | consi;ruenti | Archive OCR differs |  |
 | 33 | mos |  | could be "nos", "amos" |  |
@@ -390,17 +380,13 @@
 | 34 | fui? |  | could be "sui", "tui" |  |
 | 34 | nulla | nuUa | Archive OCR differs, grammar: case doesn't agree with 'vestigia' (Nom vs Acc) |  |
 | 34 | C. |  | not Latin |  |
-| 34 | VIIIL. | VIII. | Archive OCR differs, low confidence |  |
 | 34 | pueritiam; |  ritiam; | Archive OCR differs |  |
 | 34 | certo |  | could be "certe" |  |
-| 34 | literas: |  | grammar: parser can't place it (NOUN, orphan) |  |
 | 34 | gemitibus |  | grammar: parser can't place it (NOUN, orphan) |  |
 | 34 | pareretur, |  | low confidence |  |
 | 34 | praesonabam |  | unusual form, grammar: case doesn't agree with 'memoria' (Acc vs Abl) | prae sonabam |
 | 34 | sonitu |  tu | Archive OCR differs |  |
 | 34 | verba |  | grammar: subject number doesn't agree with verb 'colligebam' (Plur vs Sing) |  |
-| 34 | enunciabam. |  | unusual form |  |
-| 34 | enunciandarum |  | unusual form |  |
 | 34 | maiorum |  | could be "malorum" |  |
 | 35 | C. |  | not Latin |  |
 | 35 | vivere | Aivere | Archive OCR differs |  |
@@ -413,7 +399,6 @@
 | 35 | meae, |  | grammar: case doesn't agree with 'plagae' (Dat vs Nom) |  |
 | 35 | praegrandi |  | unusual form | prae grandi |
 | 35 | in | iu | Archive OCR differs, may run on to the next line ("inquam") |  |
-| 35 | eculeos | ecuieos | Archive OCR differs |  |
 | 35 | supplicatur, | siipplicatur, | Archive OCR differs |  |
 | 35 | parvi |  | grammar: subject number doesn't agree with verb 'aestimet' (Plur vs Sing) |  |
 | 35 | parentes | parentcs | Archive OCR differs |  |
@@ -432,8 +417,6 @@
 | 36 | peccatorum |  | grammar: parser can't place it (NOUN, orphan) |  |
 | 36 | illi | ilii | Archive OCR differs, grammar: case doesn't agree with 'animo' (Dat vs Abl) |  |
 | 36 | aures | fiures | Archive OCR differs |  |
-| 36 | fabel |  | not Latin, may run on to the next line ("fabellis") |  |
-| 36 | lis, |  | could be "iis" |  |
 | 36 | ardentius, | ardentitts, | Archive OCR differs |  |
 | 36 | magis | ma | Archive OCR differs |  |
 | 36 | maiorum, | maioruni, | Archive OCR differs, could be "malorum" |  |
@@ -478,7 +461,6 @@
 | 38 | bene |  | may run on to the next line ("benefaciebas") |  |
 | 38 | ipso |  | could be "ipse" |  |
 | 38 | retribuebas | retribue- | Archive OCR differs |  |
-| 38 | Iussisti | lussisti | Archive OCR differs |  |
 | 38 | C. |  | not Latin |  |
 | 38 | quidem | quideni | Archive OCR differs |  |
 | 38 | poenalesque |  | not Latin |  |
@@ -499,18 +481,13 @@
 | 39 | At |  | grammar: number doesn't agree with 'vela' (Sing vs Plur) |  |
 | 39 | liminibus | limiiiibus | Archive OCR differs |  |
 | 39 | tegumentum |  | grammar: subject number doesn't agree with verb 'significant' (Sing vs Plur) |  |
-| 39 | emtores; |  | not Latin | em tores |
 | 39 | verum | veruni | Archive OCR differs |  |
 | 39 | horum |  | grammar: number doesn't agree with 'vitae' (Plur vs Sing) |  |
-| 39 | poética |  | grammar: subject number doesn't agree with verb 'videat' (Plur vs Sing) |  |
-| 39 | illa |  | grammar: case doesn't agree with 'poética' (Acc vs Nom) |  |
-| 39 | figmentaquis |  | not Latin | figmenta quis |
 | 40 | non | noii | Archive OCR differs |  |
 | 40 | non | nou | Archive OCR differs |  |
 | 40 | cum | cuni | Archive OCR differs |  |
 | 40 | istis |  | grammar: number doesn't agree with 'amore' (Plur vs Sing) |  |
 | 40 | utilioribus |  | grammar: number doesn't agree with 'amore' (Plur vs Sing) |  |
-| 40 | Iam | lam | Archive OCR differs, low confidence |  |
 | 40 | Troiae |  | name?, low confidence |  |
 | 40 | C. |  | not Latin |  |
 | 40 | Nam | Nani | Archive OCR differs |  |
@@ -549,30 +526,21 @@
 | 41 | actum |  | could be "factum", "pactum" |  |
 | 41 | aure |  | could be "auro" |  |
 | 41 | Homerus, |  | unusual form |  |
-| 41 | divina |  | grammar: subject number doesn't agree with verb 'mallem' (Plur vs Sing) |  |
-| 41 | nos?& |  | low confidence, grammar: parser can't place it (X, conj) |  |
 | 41 | I, |  | not Latin |  |
 | 41 | o |  | could be "eo" |  |
 | 41 | res |  | could be "tres" |  |
 | 41 | tua |  | grammar: case doesn't agree with 'saxa' (Acc vs Nom) |  |
 | 42 | Terentius |  | unusual form | Terent ius, torentius |
-| 42 | lovem |  | not Latin | lo vem, iovem, levem |
-| 42 | lovem | loA em | not Latin, Archive OCR differs | lo vem, iovem, levem |
 | 42 | Danaae |  | name? | Da naae, damaae |
 | 42 | quondam |  | grammar: subject number doesn't agree with verb 'aiunt' (Sing vs Plur) |  |
-| 42 | mulieri.* |  | low confidence, grammar: parser can't place it (X, conj) |  |
 | 42 | vide, | ride, | Archive OCR differs |  |
 | 42 | quemadmodum | qaemadmodum | Archive OCR differs |  |
 | 42 | summa |  | grammar: case doesn't agree with 'sonitu' (Acc vs Abl) |  |
-| 42 | homun: |  | not Latin, may run on to the next line ("homuncio") |  |
-| 42 | cio |  | could be "scio" |  |
 | 42 | vero | rero | Archive OCR differs |  |
-| 42 | lubens. |  | low confidence |  |
 | 42 | ommnino | omnino | Archive OCR differs, low confidence |  |
 | 42 | verba | rerija | Archive OCR differs |  |
 | 42 | bonae | onae | Archive OCR differs |  |
 | 42 | C. |  | not Latin |  |
-| 42 | Iunonis | lunonis | Archive OCR differs |  |
 | 42 | Italia |  | grammar: case doesn't agree with 'Teucrorum' (Nom vs Acc) |  |
 | 42 | Teucrorum |  | low confidence |  |
 | 42 | lunonem |  | not Latin | luno nem, iunonem |
@@ -587,8 +555,6 @@
 | 43 | turpis |  | grammar: case doesn't agree with 'praeda' (Nom vs Abl) |  |
 | 43 | volatilibus. |  | grammar: number doesn't agree with 'praeda' (Plur vs Sing) |  |
 | 43 | C. |  | not Latin |  |
-| 43 | miru |  | not Latin | mi ru |
-| 43 | m, |  | not Latin |  |
 | 43 | si |  | may run on to the next line ("sicum") |  |
 | 43 | co |  | not Latin, grammar: parser can't place it (X, obl) |  |
 | 43 | nfundebantur; |  | not Latin |  |
@@ -601,7 +567,6 @@
 | 43 | Nam |  | low confidence |  |
 | 43 | prodise | moto prodige | not Latin, Archive OCR differs, low confidence | pr odise, prodi se, prodige |
 | 43 | Vide, | A^^ide | Archive OCR differs |  |
-| 43 | locutoribus, |  | unusual form |  |
 | 43 | syliabae | syilabae | not Latin, Archive OCR differs | syllabae |
 | 43 | o |  | could be "eo" |  |
 | 43 | m |  | not Latin, grammar: parser can't place it (X, cc) |  |
@@ -630,11 +595,44 @@
 | 45 | diebam |  | not Latin |  |
 | 45 | m |  | not Latin |  |
 | 45 | :0rum, |  | not Latin |  |
-| 45 | laudadile? |  | not Latin |  |
 | 45 | mei |  | grammar: case doesn't agree with 'dona' (Gen vs Nom) |  |
 | 45 | ego. |  | grammar: parser can't place it (PRON, orphan) |  |
 | 45 | omnibus, |  | grammar: case doesn't agree with 'bonis' (Dat vs Abl) |  |
 | 45 | enim | enini | Archive OCR differs |  |
 | 45 | ipso, |  | could be "ipse" |  |
+| 45 | sublimitates, | subiimitates, | Archive OCR differs |  |
+| 45 | CGratias | Gratias | not Latin, Archive OCR differs, low confidence |  |
+| 45 | mihi, | niiiii, | Archive OCR differs |  |
+| 45 | ero |  | could be "uero", "vero" |  |
+| 45 | tecum; |  | low confidence |  |
+| 46 | C. |  | not Latin |  |
+| 46 | I. |  | not Latin |  |
+| 46 | foeditates | foeditatcs | Archive OCR differs |  |
+| 46 | amem, |  | could be "amen", "famem" |  |
+| 46 | amem |  | could be "amen", "famem" |  |
+| 46 | facio |  | could be "facie" |  |
+| 46 | nequissimas |  | not Latin | nequis simas, nequiss imas |
+| 46 | recogitationis |  | unusual form | re cogitationis, recogitat ionis |
+| 46 | dulcescas |  | grammar: number doesn't agree with 'tu' (Plur vs Sing) |  |
+| 46 | discissüs | discissiis | Archive OCR differs |  |
+| 46 | uno |  | grammar: case doesn't agree with 'te' (Abl vs Acc) |  |
+| 46 | evanui. |  | grammar: parser can't place it (X, obl) |  |
+| 46 | mea, |  | grammar: case doesn't agree with 'species' (Nom vs Acc) |  |
+| 46 | C. |  | not Latin |  |
+| 46 | II. |  | could be "dii" |  |
+| 46 | animo |  | low confidence |  |
+| 46 | sed | ^ed | Archive OCR differs |  |
+| 46 | gurgite |  | could be "surgite" |  |
+| 46 | Obsurdueram |  | low confidence |  |
+| 46 | catenae | catcnae | Archive OCR differs |  |
+| 46 | O |  | could be "eo" |  |
+| 46 | tardum |  | grammar: case doesn't agree with 'gaudium' (Nom vs Acc) |  |
+| 46 | sterilia |  | could be "sterilis" |  |
+| 46 | dolorum, |  | could be "idolorum" |  |
+| 46 | meam, |  | may run on to the next line ("meamet") |  |
+| 46 | in | iu | Archive OCR differs |  |
+| 46 | usum | iisuni | Archive OCR differs |  |
+| 46 | vorteret, |  | not Latin | verteret |
+| 46 | praefi | pracfi | not Latin, Archive OCR differs, may run on to the next line ("praefigeret") | prae fi, praeti, praeh |
 
-...and 5108 more in words.json.
+...and 5076 more in words.json.

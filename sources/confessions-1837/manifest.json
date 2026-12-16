@@ -2166,5 +2166,6 @@
   "same_plates_as": [
    "confessions"
   ]
- }
+ },
+ "crosscheck_with": "confessions"
 }

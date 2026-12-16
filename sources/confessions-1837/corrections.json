@@ -1,0 +1,3965 @@
+[
+ {
+  "leaf": 27,
+  "bbox": [
+   75,
+   1827,
+   164,
+   1867
+  ],
+  "ocr": "sine",
+  "reading": "sine",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 27,
+   "bbox": [
+    0,
+    1296,
+    60,
+    1327
+   ],
+   "ocr": "\"ine"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   76,
+   1939,
+   193,
+   1978
+  ],
+  "ocr": "enim",
+  "reading": "enim",
+  "note": "first letter cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 27,
+   "bbox": [
+    0,
+    1377,
+    79,
+    1408
+   ],
+   "ocr": "nim"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   76,
+   2050,
+   264,
+   2091
+  ],
+  "ocr": "credens",
+  "reading": "credens",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 27,
+   "bbox": [
+    0,
+    1458,
+    130,
+    1488
+   ],
+   "ocr": "'redens"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   74,
+   2112,
+   141,
+   2154
+  ],
+  "ocr": "te,",
+  "reading": "te,",
+  "note": "first letter cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 27,
+   "bbox": [
+    0,
+    1505,
+    39,
+    1534
+   ],
+   "ocr": "e,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   1327,
+   2112,
+   1390,
+   2149
+  ],
+  "ocr": "inspirasti",
+  "reading": "inspirasti",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 27,
+   "bbox": [
+    904,
+    1506,
+    948,
+    1535
+   ],
+   "ocr": "inipirasti"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   958,
+   956,
+   1022,
+   994
+  ],
+  "ocr": "An",
+  "reading": "An",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 28,
+   "bbox": [
+    1030,
+    656,
+    1078,
+    684
+   ],
+   "ocr": "Ar"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   583,
+   1287,
+   685,
+   1336
+  ],
+  "ocr": "(Ier.",
+  "reading": "(Ier.",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 28,
+   "bbox": [
+    751,
+    890,
+    827,
+    925
+   ],
+   "ocr": "(ler."
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   1268,
+   1672,
+   1386,
+   1711
+  ],
+  "ocr": "frangantur,",
+  "reading": "frangantur,",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 28,
+   "bbox": [
+    1256,
+    1177,
+    1344,
+    1207
+   ],
+   "ocr": "fransantur,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   165,
+   2228,
+   211,
+   2267
+  ],
+  "ocr": "C.",
+  "reading": "C.",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 28,
+   "bbox": [
+    439,
+    1563,
+    474,
+    1593
+   ],
+   "ocr": "C,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   94,
+   1866,
+   169,
+   1907
+  ],
+  "ocr": "Sic",
+  "reading": "Sic",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 29,
+   "bbox": [
+    0,
+    1319,
+    61,
+    1352
+   ],
+   "ocr": "Sie"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   1167,
+   1979,
+   1415,
+   2033
+  ],
+  "ocr": "apprehendam",
+  "reading": "apprehendam",
+  "note": "the d is cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 29,
+   "bbox": [
+    784,
+    1406,
+    962,
+    1445
+   ],
+   "ocr": "apprehenam"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   1325,
+   2090,
+   1415,
+   2129
+  ],
+  "ocr": "animae",
+  "reading": "animae",
+  "note": "the m is cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 29,
+   "bbox": [
+    895,
+    1488,
+    961,
+    1515
+   ],
+   "ocr": "aniae"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   91,
+   2101,
+   144,
+   2129
+  ],
+  "ocr": "ne",
+  "reading": "ne",
+  "note": "first letter partly cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 29,
+   "bbox": [
+    10,
+    1490,
+    42,
+    1511
+   ],
+   "ocr": "1e"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 30,
+  "bbox": [
+   1261,
+   2223,
+   1360,
+   2262
+  ],
+  "ocr": "dein",
+  "reading": "deinde",
+  "note": "the end of the word is split over the page break",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 30,
+   "bbox": [
+    1253,
+    1587,
+    1328,
+    1617
+   ],
+   "ocr": "dein"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   55,
+   235,
+   109,
+   274
+  ],
+  "ocr": "de",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    132,
+    45,
+    162
+   ],
+   "ocr": "de"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   50,
+   738,
+   335,
+   778
+  ],
+  "ocr": "verisimilia.",
+  "reading": "verisimilia.",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    494,
+    203,
+    524
+   ],
+   "ocr": "'erisimilia."
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   51,
+   806,
+   143,
+   833
+  ],
+  "ocr": "non",
+  "reading": "non",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    543,
+    62,
+    562
+   ],
+   "ocr": "10n"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   1282,
+   797,
+   1384,
+   836
+  ],
+  "ocr": "subditis",
+  "reading": "subditis",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    888,
+    547,
+    961,
+    575
+   ],
+   "ocr": "sublitis"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   50,
+   905,
+   144,
+   945
+  ],
+  "ocr": "illis",
+  "reading": "illis",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    608,
+    63,
+    644
+   ],
+   "ocr": "lis"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   54,
+   974,
+   167,
+   1014
+  ],
+  "ocr": "quos",
+  "reading": "quos",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    660,
+    80,
+    691
+   ],
+   "ocr": "juos"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   1191,
+   1022,
+   1384,
+   1061
+  ],
+  "ocr": "nutritores",
+  "reading": "nutritores",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    823,
+    706,
+    959,
+    734
+   ],
+   "ocr": "nutrito'es"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   52,
+   1141,
+   138,
+   1181
+  ],
+  "ocr": "ego",
+  "reading": "ego",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    8,
+    781,
+    58,
+    811
+   ],
+   "ocr": "go"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   1229,
+   1201,
+   1385,
+   1228
+  ],
+  "ocr": "saecuiorum,",
+  "reading": "saeculorum,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    846,
+    833,
+    958,
+    854
+   ],
+   "ocr": "saecuorum,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   51,
+   1301,
+   97,
+   1336
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    896,
+    25,
+    922
+   ],
+   "ocr": "it"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   51,
+   1352,
+   196,
+   1405
+  ],
+  "ocr": "apud",
+  "reading": "apud",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    932,
+    95,
+    971
+   ],
+   "ocr": "pud"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   51,
+   1420,
+   272,
+   1460
+  ],
+  "ocr": "causae;",
+  "reading": "causae;",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    978,
+    150,
+    1011
+   ],
+   "ocr": "iausae;"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   50,
+   1577,
+   318,
+   1618
+  ],
+  "ocr": "rationes.",
+  "reading": "rationes.",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    1092,
+    182,
+    1124
+   ],
+   "ocr": "ationes."
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   1252,
+   1582,
+   1386,
+   1621
+  ],
+  "ocr": "misericors",
+  "reading": "misericors",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    859,
+    1104,
+    954,
+    1132
+   ],
+   "ocr": "miseicors"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   547,
+   1636,
+   620,
+   1676
+  ],
+  "ocr": "dic",
+  "reading": "dic",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    348,
+    1137,
+    401,
+    1167
+   ],
+   "ocr": "die"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   53,
+   1756,
+   187,
+   1797
+  ],
+  "ocr": "quam",
+  "reading": "quam",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    1219,
+    83,
+    1245
+   ],
+   "ocr": "iuam"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   50,
+   1799,
+   163,
+   1840
+  ],
+  "ocr": "mihi",
+  "reading": "mihi",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    1248,
+    66,
+    1282
+   ],
+   "ocr": "tihi"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   52,
+   1855,
+   261,
+   1898
+  ],
+  "ocr": "feminas.",
+  "reading": "feminas.",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    1294,
+    137,
+    1324
+   ],
+   "ocr": "eminas."
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   53,
+   1913,
+   207,
+   1953
+  ],
+  "ocr": "meus?",
+  "reading": "meus?",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    1332,
+    98,
+    1367
+   ],
+   "ocr": "1eus?"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   53,
+   2036,
+   139,
+   2064
+  ],
+  "ocr": "nec",
+  "reading": "nec",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    9,
+    1422,
+    48,
+    1442
+   ],
+   "ocr": "ec"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   52,
+   2080,
+   218,
+   2121
+  ],
+  "ocr": "irrides",
+  "reading": "irrides",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    1453,
+    103,
+    1486
+   ],
+   "ocr": "\"rides"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   53,
+   2136,
+   234,
+   2177
+  ],
+  "ocr": "laudari",
+  "reading": "laudari",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    1490,
+    113,
+    1525
+   ],
+   "ocr": "iudari"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   265,
+   2150,
+   292,
+   2178
+  ],
+  "ocr": "a",
+  "reading": "a",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    135,
+    1505,
+    155,
+    1524
+   ],
+   "ocr": "à"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   54,
+   2193,
+   162,
+   2241
+  ],
+  "ocr": "tibi,",
+  "reading": "tibi,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    1528,
+    60,
+    1572
+   ],
+   "ocr": "Ibi,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   55,
+   2249,
+   318,
+   2301
+  ],
+  "ocr": "primordiis",
+  "reading": "primordiis",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    0,
+    1574,
+    173,
+    1617
+   ],
+   "ocr": "rimordiis"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   1311,
+   2251,
+   1384,
+   2291
+  ],
+  "ocr": "de-",
+  "reading": "dedisti",
+  "note": "the word continues on the next page",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 31,
+   "bbox": [
+    893,
+    1582,
+    941,
+    1612
+   ],
+   "ocr": "de"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   49,
+   262,
+   156,
+   302
+  ],
+  "ocr": "disti",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 32,
+   "bbox": [
+    334,
+    125,
+    410,
+    153
+   ],
+   "ocr": "disti"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   389,
+   876,
+   636,
+   928
+  ],
+  "ocr": "peragitnr,",
+  "reading": "peragitur,",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 32,
+   "bbox": [
+    587,
+    565,
+    768,
+    603
+   ],
+   "ocr": "peragitnr,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   764,
+   1157,
+   1005,
+   1205
+  ],
+  "ocr": "utcumque",
+  "reading": "utcumque",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 32,
+   "bbox": [
+    864,
+    767,
+    1041,
+    800
+   ],
+   "ocr": "uteumque"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   999,
+   1213,
+   1242,
+   1260
+  ],
+  "ocr": "utcumque",
+  "reading": "utcumque",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 32,
+   "bbox": [
+    1036,
+    806,
+    1215,
+    839
+   ],
+   "ocr": "uteumque"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   1234,
+   1719,
+   1335,
+   1745
+  ],
+  "ocr": "com",
+  "reading": "commemorat",
+  "note": "the word continues on the next line",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 32,
+   "bbox": [
+    1213,
+    1171,
+    1287,
+    1191
+   ],
+   "ocr": "com"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   31,
+   1767,
+   254,
+   1801
+  ],
+  "ocr": "memorat",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 32,
+   "bbox": [
+    335,
+    1205,
+    495,
+    1230
+   ],
+   "ocr": "memorat"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   1040,
+   2147,
+   1349,
+   2201
+  ],
+  "ocr": "reprehendar",
+  "reading": "reprehendar",
+  "note": "the OCR box also took in the line above, which it read separately",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 32,
+   "bbox": [
+    1075,
+    1452,
+    1301,
+    1522
+   ],
+   "ocr": "veptelbdtm"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   196,
+   1128,
+   556,
+   1181
+  ],
+  "ocr": "egentissimum,",
+  "reading": "egentissimum,",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 33,
+   "bbox": [
+    107,
+    805,
+    370,
+    843
+   ],
+   "ocr": "egentissinium,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   408,
+   2204,
+   541,
+   2246
+  ],
+  "ocr": "quam",
+  "reading": "quam",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 33,
+   "bbox": [
+    257,
+    1573,
+    354,
+    1603
+   ],
+   "ocr": "quain"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   213,
+   577,
+   330,
+   619
+  ],
+  "ocr": "VIIIL.",
+  "reading": "VIII.",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 34,
+   "bbox": [
+    423,
+    397,
+    508,
+    427
+   ],
+   "ocr": "VHI."
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   723,
+   2014,
+   749,
+   2041
+  ],
+  "ocr": "a",
+  "reading": "a",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 35,
+   "bbox": [
+    503,
+    1413,
+    522,
+    1433
+   ],
+   "ocr": "à"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   655,
+   913,
+   755,
+   943
+  ],
+  "ocr": "cum",
+  "reading": "cum",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 36,
+   "bbox": [
+    746,
+    615,
+    819,
+    635
+   ],
+   "ocr": "cunt"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   872,
+   1124,
+   1068,
+   1164
+  ],
+  "ocr": "Domine",
+  "reading": "Domine",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 36,
+   "bbox": [
+    907,
+    767,
+    1051,
+    795
+   ],
+   "ocr": "Domiue"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   1249,
+   1458,
+   1374,
+   1499
+  ],
+  "ocr": "fabel",
+  "reading": "fabellis,",
+  "note": "the hyphen is cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 36,
+   "bbox": [
+    1183,
+    1007,
+    1276,
+    1038
+   ],
+   "ocr": "fabel"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   61,
+   1514,
+   140,
+   1563
+  ],
+  "ocr": "lis,",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 36,
+   "bbox": [
+    316,
+    1045,
+    372,
+    1079
+   ],
+   "ocr": "lis,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   220,
+   231,
+   318,
+   273
+  ],
+  "ocr": "XII.",
+  "reading": "XII.",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 38,
+   "bbox": [
+    408,
+    131,
+    478,
+    159
+   ],
+   "ocr": "XH."
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   57,
+   1119,
+   252,
+   1160
+  ],
+  "ocr": "faciebas",
+  "reading": "faciebas",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 38,
+   "bbox": [
+    297,
+    767,
+    439,
+    795
+   ],
+   "ocr": "[aciebas"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   336,
+   1177,
+   561,
+   1219
+  ],
+  "ocr": "Iussisti",
+  "reading": "Iussisti",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 38,
+   "bbox": [
+    499,
+    807,
+    661,
+    836
+   ],
+   "ocr": "lussisti"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   209,
+   1287,
+   330,
+   1328
+  ],
+  "ocr": "XIII.",
+  "reading": "XIII.",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 38,
+   "bbox": [
+    407,
+    885,
+    495,
+    914
+   ],
+   "ocr": "XII."
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   862,
+   2100,
+   977,
+   2140
+  ],
+  "ocr": "Item",
+  "reading": "Item",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 39,
+   "bbox": [
+    617,
+    1483,
+    696,
+    1511
+   ],
+   "ocr": "ltem"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   1176,
+   2212,
+   1411,
+   2263
+  ],
+  "ocr": "figmenta-",
+  "reading": "figmenta:",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 39,
+   "bbox": [
+    842,
+    1563,
+    1010,
+    1601
+   ],
+   "ocr": "firmenta:"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 40,
+  "bbox": [
+   919,
+   389,
+   1009,
+   428
+  ],
+  "ocr": "Iam",
+  "reading": "Iam",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 40,
+   "bbox": [
+    947,
+    214,
+    1013,
+    241
+   ],
+   "ocr": "lam"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   990,
+   1025,
+   1364,
+   1066
+  ],
+  "ocr": "conscenderint?",
+  "reading": "conscenderint?",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 41,
+   "bbox": [
+    722,
+    707,
+    992,
+    736
+   ],
+   "ocr": "zonscenderint?"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   402,
+   1473,
+   545,
+   1513
+  ],
+  "ocr": "nos?&",
+  "reading": "nos?“",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 41,
+   "bbox": [
+    292,
+    1026,
+    396,
+    1055
+   ],
+   "ocr": "nos?**"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   359,
+   1863,
+   448,
+   1904
+  ],
+  "ocr": "hoc",
+  "reading": "hoc",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 41,
+   "bbox": [
+    261,
+    1303,
+    324,
+    1333
+   ],
+   "ocr": "hoec"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   88,
+   351,
+   243,
+   391
+  ],
+  "ocr": "lovem",
+  "reading": "Iovem",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 42,
+   "bbox": [
+    357,
+    203,
+    464,
+    231
+   ],
+   "ocr": "lovem"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   89,
+   463,
+   244,
+   502
+  ],
+  "ocr": "lovem",
+  "reading": "Iovem",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 42,
+   "bbox": [
+    358,
+    284,
+    466,
+    311
+   ],
+   "ocr": "lovem"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   1180,
+   518,
+   1410,
+   558
+  ],
+  "ocr": "mulieri.*",
+  "reading": "mulieri.“",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 42,
+   "bbox": [
+    1154,
+    318,
+    1325,
+    348
+   ],
+   "ocr": "mulieri.*"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   1227,
+   684,
+   1414,
+   724
+  ],
+  "ocr": "homun:",
+  "reading": "homuncio",
+  "note": "the hyphen is cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 42,
+   "bbox": [
+    1190,
+    438,
+    1326,
+    467
+   ],
+   "ocr": "homun:"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   93,
+   741,
+   163,
+   779
+  ],
+  "ocr": "cio",
+  "reading": "",
+  "note": "second half of the word above, which is hyphenated",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 42,
+   "bbox": [
+    358,
+    482,
+    409,
+    509
+   ],
+   "ocr": "cio"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   1202,
+   740,
+   1411,
+   779
+  ],
+  "ocr": "lubens.",
+  "reading": "lubens.“",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 42,
+   "bbox": [
+    1171,
+    479,
+    1326,
+    508
+   ],
+   "ocr": "lubens.**"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   1296,
+   794,
+   1411,
+   834
+  ],
+  "ocr": "hanc",
+  "reading": "hanc",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 42,
+   "bbox": [
+    1241,
+    517,
+    1326,
+    547
+   ],
+   "ocr": "hane"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   256,
+   1405,
+   397,
+   1445
+  ],
+  "ocr": "XVII.",
+  "reading": "XVII.",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 42,
+   "bbox": [
+    481,
+    957,
+    583,
+    987
+   ],
+   "ocr": "XVI."
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   85,
+   1683,
+   275,
+   1722
+  ],
+  "ocr": "Iunonis",
+  "reading": "Iunonis",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 42,
+   "bbox": [
+    362,
+    1158,
+    496,
+    1187
+   ],
+   "ocr": "lunonis"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   964,
+   1793,
+   1247,
+   1846
+  ],
+  "ocr": "poéticorum",
+  "reading": "poëticorum",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 42,
+   "bbox": [
+    1001,
+    1239,
+    1210,
+    1277
+   ],
+   "ocr": "poéticorum"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   66,
+   379,
+   180,
+   429
+  ],
+  "ocr": "mei,",
+  "reading": "mei,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    0,
+    262,
+    85,
+    291
+   ],
+   "ocr": "mél1,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   233,
+   547,
+   397,
+   588
+  ],
+  "ocr": "XVIII.",
+  "reading": "XVIII.",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    122,
+    377,
+    240,
+    408
+   ],
+   "ocr": "XVII."
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   830,
+   545,
+   964,
+   586
+  ],
+  "ocr": "miru",
+  "reading": "mirum,",
+  "note": "the OCR split the word in two",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    556,
+    385,
+    658,
+    415
+   ],
+   "ocr": "miru"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   990,
+   558,
+   1049,
+   596
+  ],
+  "ocr": "m,",
+  "reading": "",
+  "note": "second half of mirum, (see the word before)",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    671,
+    395,
+    716,
+    423
+   ],
+   "ocr": "m,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   66,
+   660,
+   236,
+   711
+  ],
+  "ocr": "foras,",
+  "reading": "foras,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    0,
+    455,
+    122,
+    494
+   ],
+   "ocr": "l'oras,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   1019,
+   880,
+   1411,
+   937
+  ],
+  "ocr": "consequentibus",
+  "reading": "consequentibus",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    688,
+    631,
+    971,
+    668
+   ],
+   "ocr": "consequentious"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   72,
+   1000,
+   287,
+   1041
+  ],
+  "ocr": "laudati",
+  "reading": "laudati",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    0,
+    698,
+    154,
+    728
+   ],
+   "ocr": "'audati"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   72,
+   1064,
+   223,
+   1106
+  ],
+  "ocr": "taces,",
+  "reading": "taces,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    0,
+    746,
+    108,
+    774
+   ],
+   "ocr": "aces,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   69,
+   1169,
+   399,
+   1210
+  ],
+  "ocr": "immanissimo",
+  "reading": "immanissimo",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    0,
+    820,
+    234,
+    850
+   ],
+   "ocr": "mmanissimo"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   71,
+   1227,
+   305,
+   1267
+  ],
+  "ocr": "sitientem",
+  "reading": "sitientem",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    0,
+    859,
+    165,
+    889
+   ],
+   "ocr": "jitientem"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   74,
+   1282,
+   270,
+   1338
+  ],
+  "ocr": "quaesivi",
+  "reading": "quaesivi",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    0,
+    900,
+    139,
+    938
+   ],
+   "ocr": "[uaesivi"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   1276,
+   1275,
+   1419,
+   1332
+  ],
+  "ocr": "requiram!",
+  "reading": "requiram!",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    868,
+    911,
+    969,
+    949
+   ],
+   "ocr": "requi\"am!"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   71,
+   1395,
+   338,
+   1436
+  ],
+  "ocr": "tenebroso.",
+  "reading": "tenebroso.",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    0,
+    981,
+    184,
+    1012
+   ],
+   "ocr": "enebroso."
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   72,
+   1451,
+   167,
+   1491
+  ],
+  "ocr": "itur",
+  "reading": "itur",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    0,
+    1025,
+    59,
+    1050
+   ],
+   "ocr": "tur"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   1315,
+   1513,
+   1420,
+   1542
+  ],
+  "ocr": "avolavit",
+  "reading": "avolavit",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    891,
+    1081,
+    966,
+    1101
+   ],
+   "ocr": "avoavit"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   74,
+   1619,
+   330,
+   1674
+  ],
+  "ocr": "longinqua",
+  "reading": "longinqua",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    0,
+    1142,
+    175,
+    1182
+   ],
+   "ocr": "onginqua"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   79,
+   1745,
+   226,
+   1787
+  ],
+  "ocr": "egeno",
+  "reading": "egeno",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    0,
+    1231,
+    98,
+    1261
+   ],
+   "ocr": "'geno"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   76,
+   1789,
+   125,
+   1829
+  ],
+  "ocr": "id",
+  "reading": "Id",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    0,
+    1261,
+    24,
+    1292
+   ],
+   "ocr": "d"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   1322,
+   1897,
+   1423,
+   1937
+  ],
+  "ocr": "literarum",
+  "reading": "literarum",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    891,
+    1352,
+    963,
+    1381
+   ],
+   "ocr": "litearum"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   1202,
+   1952,
+   1421,
+   1995
+  ],
+  "ocr": "locutoribus,",
+  "reading": "locutoribus,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    803,
+    1392,
+    960,
+    1421
+   ],
+   "ocr": "locutori'us,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   78,
+   2072,
+   332,
+   2127
+  ],
+  "ocr": "negligant,",
+  "reading": "negligant,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    0,
+    1465,
+    170,
+    1506
+   ],
+   "ocr": "egligant,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   82,
+   2127,
+   270,
+   2179
+  ],
+  "ocr": "doceat,",
+  "reading": "doceat,",
+  "note": "first letter cut off at the scan's edge (only 'oceat' is visible); 'd' supplied from the sense ('teneat aut doceat'). Claude first guessed 'noceat'; Cody marked it can't tell from the scan",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    0,
+    1511,
+    124,
+    1544
+   ],
+   "ocr": "Oceat,",
+   "supplied": true
+  },
+  "supplied": true,
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   1350,
+   2119,
+   1425,
+   2159
+  ],
+  "ocr": "adspiratione",
+  "reading": "adspiratione",
+  "note": "printed 'ad-' / 'piratione' with the 's' cut off at the scan's edge; 's' supplied (this edition spells adspiratione-type forms with ad-). Cody marked it can't tell from the scan",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    906,
+    1512,
+    960,
+    1541
+   ],
+   "ocr": "adpiratione",
+   "supplied": true
+  },
+  "supplied": true,
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   612,
+   716,
+   746,
+   755
+  ],
+  "ocr": "homo",
+  "reading": "homo",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 44,
+   "bbox": [
+    738,
+    457,
+    838,
+    516
+   ],
+   "ocr": "de"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   1316,
+   884,
+   1397,
+   922
+  ],
+  "ocr": "Iinguae",
+  "reading": "linguae",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 44,
+   "bbox": [
+    1258,
+    607,
+    1318,
+    637
+   ],
+   "ocr": "linuae"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   66,
+   994,
+   269,
+   1033
+  ],
+  "ocr": "furorem",
+  "reading": "furorem",
+  "note": "smudged print; OCR ran two lines together",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 44,
+   "bbox": [
+    344,
+    657,
+    490,
+    716
+   ],
+   "ocr": "filotéio"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   47,
+   1207,
+   282,
+   1263
+  ],
+  "ocr": "fugiebam",
+  "reading": "fugiebam",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 45,
+   "bbox": [
+    0,
+    847,
+    167,
+    887
+   ],
+   "ocr": "\"ugiebam"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   948,
+   1261,
+   1207,
+   1303
+  ],
+  "ocr": "laudadile?",
+  "reading": "laudabile?",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 45,
+   "bbox": [
+    652,
+    894,
+    838,
+    925
+   ],
+   "ocr": "laudadile?"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   51,
+   1382,
+   97,
+   1416
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 45,
+   "bbox": [
+    0,
+    970,
+    31,
+    997
+   ],
+   "ocr": "»t"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   49,
+   1431,
+   162,
+   1472
+  ],
+  "ocr": "fecit",
+  "reading": "fecit",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 45,
+   "bbox": [
+    0,
+    1007,
+    77,
+    1038
+   ],
+   "ocr": "'ecit"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   47,
+   1488,
+   182,
+   1528
+  ],
+  "ocr": "bonis",
+  "reading": "bonis",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 45,
+   "bbox": [
+    0,
+    1048,
+    90,
+    1078
+   ],
+   "ocr": "»onis"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   48,
+   1545,
+   318,
+   1598
+  ],
+  "ocr": "peccabam,",
+  "reading": "peccabam,",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 45,
+   "bbox": [
+    0,
+    1089,
+    189,
+    1126
+   ],
+   "ocr": "»eccabam,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   48,
+   1613,
+   120,
+   1641
+  ],
+  "ocr": "me",
+  "reading": "me",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 45,
+   "bbox": [
+    0,
+    1137,
+    45,
+    1158
+   ],
+   "ocr": "ue"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   50,
+   1658,
+   346,
+   1711
+  ],
+  "ocr": "quaerebam;",
+  "reading": "quaerebam;",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 45,
+   "bbox": [
+    0,
+    1169,
+    209,
+    1207
+   ],
+   "ocr": "juaerebam;"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   49,
+   1827,
+   182,
+   1868
+  ],
+  "ocr": "donis",
+  "reading": "donis",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 45,
+   "bbox": [
+    0,
+    1290,
+    87,
+    1320
+   ],
+   "ocr": "lonis"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   48,
+   1895,
+   141,
+   1934
+  ],
+  "ocr": "me;",
+  "reading": "me;",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 45,
+   "bbox": [
+    0,
+    1338,
+    58,
+    1366
+   ],
+   "ocr": "ne;"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   51,
+   1945,
+   96,
+   1981
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "note": "letters cut off at the scan's edge",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 45,
+   "bbox": [
+    0,
+    1373,
+    24,
+    1398
+   ],
+   "ocr": "'t"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 46,
+  "bbox": [
+   922,
+   1005,
+   1151,
+   1044
+  ],
+  "ocr": "umhbrosis",
+  "reading": "umbrosis",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 46,
+   "bbox": [
+    961,
+    703,
+    1126,
+    732
+   ],
+   "ocr": "umhrosis"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 46,
+  "bbox": [
+   1240,
+   1394,
+   1426,
+   1435
+  ],
+  "ocr": "obnubilabant",
+  "reading": "obnubilabant",
+  "note": "the l is printed faintly",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 46,
+   "bbox": [
+    1193,
+    985,
+    1331,
+    1014
+   ],
+   "ocr": "obnubiVbant"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 46,
+  "bbox": [
+   164,
+   1894,
+   445,
+   1944
+  ],
+  "ocr": "difluebam,",
+  "reading": "diffluebam,",
+  "note": "ff ligature",
+  "by": "Claude (read from the page image)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 46,
+   "bbox": [
+    407,
+    1343,
+    612,
+    1379
+   ],
+   "ocr": "difluebam,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   834,
+   1851,
+   945,
+   1891
+  ],
+  "ocr": "quae",
+  "reading": "quae",
+  "note": "the print's own spelling; differs from the site's current text (qui)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 28,
+   "bbox": [
+    934,
+    1302,
+    1017,
+    1331
+   ],
+   "ocr": "quae"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   93,
+   988,
+   337,
+   1028
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 29,
+   "bbox": [
+    12,
+    691,
+    190,
+    721
+   ],
+   "ocr": "numquam"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   91,
+   540,
+   333,
+   581
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 29,
+   "bbox": [
+    14,
+    371,
+    188,
+    401
+   ],
+   "ocr": "numquam"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   804,
+   1367,
+   1101,
+   1420
+  ],
+  "ocr": "adquiescere",
+  "reading": "adquiescere",
+  "note": "the print's own spelling; differs from the site's current text (acquiescere)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 29,
+   "bbox": [
+    525,
+    968,
+    741,
+    1006
+   ],
+   "ocr": "adquiescere"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   926,
+   931,
+   1170,
+   972
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 29,
+   "bbox": [
+    619,
+    659,
+    794,
+    688
+   ],
+   "ocr": "numquam"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   979,
+   987,
+   1221,
+   1029
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 29,
+   "bbox": [
+    656,
+    700,
+    830,
+    728
+   ],
+   "ocr": "numquam"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   1010,
+   485,
+   1253,
+   526
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 29,
+   "bbox": [
+    684,
+    341,
+    858,
+    371
+   ],
+   "ocr": "numquam"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   1028,
+   1151,
+   1295,
+   1201
+  ],
+  "ocr": "extiterunt,",
+  "reading": "extiterunt,",
+  "note": "the print's own spelling; differs from the site's current text (exstiterunt)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 32,
+   "bbox": [
+    1057,
+    762,
+    1254,
+    797
+   ],
+   "ocr": "extiterunt,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   251,
+   904,
+   471,
+   957
+  ],
+  "ocr": "adspectu",
+  "reading": "adspectu",
+  "note": "the print's own spelling; differs from the site's current text (aspectu)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 33,
+   "bbox": [
+    147,
+    645,
+    307,
+    684
+   ],
+   "ocr": "adspectu"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   1006,
+   2093,
+   1274,
+   2134
+  ],
+  "ocr": "quamquam",
+  "reading": "quamquam",
+  "note": "the print's own spelling; differs from the site's current text (quanquam)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 33,
+   "bbox": [
+    694,
+    1491,
+    889,
+    1521
+   ],
+   "ocr": "quamquam"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   1095,
+   979,
+   1273,
+   1021
+  ],
+  "ocr": "literas:",
+  "reading": "literas:",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 34,
+   "bbox": [
+    1076,
+    680,
+    1207,
+    709
+   ],
+   "ocr": "literas:"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   221,
+   189,
+   393,
+   230
+  ],
+  "ocr": "adtinet",
+  "reading": "adtinet",
+  "note": "the print's own spelling; differs from the site's current text (attinet)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 34,
+   "bbox": [
+    424,
+    118,
+    549,
+    146
+   ],
+   "ocr": "adtinet"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   279,
+   1971,
+   586,
+   2014
+  ],
+  "ocr": "enunciabam.",
+  "reading": "enunciabam.",
+  "note": "the print's own spelling; differs from the site's current text (enuntiabam)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 34,
+   "bbox": [
+    485,
+    1397,
+    710,
+    1428
+   ],
+   "ocr": "enunciabam."
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   365,
+   2029,
+   747,
+   2070
+  ],
+  "ocr": "enunciandarum",
+  "reading": "enunciandarum",
+  "note": "the print's own spelling; differs from the site's current text (enuntiandarum)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 34,
+   "bbox": [
+    549,
+    1439,
+    830,
+    1469
+   ],
+   "ocr": "enunciandarum"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   821,
+   1538,
+   1049,
+   1587
+  ],
+  "ocr": "tamquam",
+  "reading": "tamquam",
+  "note": "the print's own spelling; differs from the site's current text (tanquam)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 34,
+   "bbox": [
+    878,
+    1084,
+    1047,
+    1119
+   ],
+   "ocr": "tamquam"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   182,
+   537,
+   356,
+   587
+  ],
+  "ocr": "literas,",
+  "reading": "literas,",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 35,
+   "bbox": [
+    110,
+    361,
+    237,
+    397
+   ],
+   "ocr": "literas,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   562,
+   988,
+   785,
+   1041
+  ],
+  "ocr": "adparens",
+  "reading": "adparens",
+  "note": "the print's own spelling; differs from the site's current text (apparens)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 35,
+   "bbox": [
+    388,
+    683,
+    550,
+    721
+   ],
+   "ocr": "adparens"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   612,
+   1720,
+   798,
+   1760
+  ],
+  "ocr": "eculeos",
+  "reading": "eculeos",
+  "note": "the print's own spelling; differs from the site's current text (equuleos)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 35,
+   "bbox": [
+    423,
+    1204,
+    557,
+    1233
+   ],
+   "ocr": "eculeos"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   1294,
+   2172,
+   1395,
+   2211
+  ],
+  "ocr": "literis,",
+  "reading": "literis,",
+  "note": "the print's own spelling; differs from the site's current text (litteris); reviewer: \"lite-\" but the full word is \"literis\" so I think this parsed correctly",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 35,
+   "bbox": [
+    916,
+    1526,
+    988,
+    1555
+   ],
+   "ocr": "literis,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   1285,
+   914,
+   1390,
+   942
+  ],
+  "ocr": "conlusore",
+  "reading": "conlusore",
+  "note": "the print's own spelling; differs from the site's current text (collusore)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 36,
+   "bbox": [
+    1211,
+    617,
+    1287,
+    636
+   ],
+   "ocr": "conlusore"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   61,
+   567,
+   286,
+   620
+  ],
+  "ocr": "adprobat",
+  "reading": "adprobat",
+  "note": "the print's own spelling; differs from the site's current text (approbet)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 36,
+   "bbox": [
+    313,
+    367,
+    475,
+    406
+   ],
+   "ocr": "adprobat"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   166,
+   1292,
+   335,
+   1342
+  ],
+  "ocr": "literis,",
+  "reading": "literis,",
+  "note": "the print's own spelling; differs from the site's current text (litteris)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 36,
+   "bbox": [
+    390,
+    885,
+    512,
+    921
+   ],
+   "ocr": "literis,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   690,
+   1693,
+   832,
+   1734
+  ],
+  "ocr": "paene",
+  "reading": "paene",
+  "note": "the print's own spelling; differs from the site's current text (pene)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 36,
+   "bbox": [
+    774,
+    1175,
+    878,
+    1205
+   ],
+   "ocr": "paene"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   840,
+   679,
+   1022,
+   729
+  ],
+  "ocr": "literas,",
+  "reading": "literas,",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 36,
+   "bbox": [
+    884,
+    447,
+    1016,
+    482
+   ],
+   "ocr": "literas,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 37,
+  "bbox": [
+   52,
+   355,
+   198,
+   396
+  ],
+  "ocr": "paene",
+  "reading": "paene",
+  "note": "the print's own spelling; differs from the site's current text (pene)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 37,
+   "bbox": [
+    46,
+    216,
+    151,
+    245
+   ],
+   "ocr": "paene"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 37,
+  "bbox": [
+   997,
+   626,
+   1147,
+   665
+  ],
+  "ocr": "carius",
+  "reading": "carius",
+  "note": "the print's own spelling; differs from the site's current text (charius)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 37,
+   "bbox": [
+    733,
+    414,
+    842,
+    442
+   ],
+   "ocr": "carius"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   61,
+   343,
+   241,
+   393
+  ],
+  "ocr": "literas,",
+  "reading": "literas,",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 38,
+   "bbox": [
+    294,
+    211,
+    423,
+    245
+   ],
+   "ocr": "literas,"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   53,
+   1341,
+   211,
+   1382
+  ],
+  "ocr": "literas",
+  "reading": "literas",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 38,
+   "bbox": [
+    296,
+    924,
+    409,
+    953
+   ],
+   "ocr": "literas"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   518,
+   1843,
+   679,
+   1885
+  ],
+  "ocr": "literae",
+  "reading": "literae",
+  "note": "the print's own spelling; differs from the site's current text (litterae)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 38,
+   "bbox": [
+    636,
+    1286,
+    753,
+    1316
+   ],
+   "ocr": "literae"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   172,
+   1715,
+   389,
+   1761
+  ],
+  "ocr": "emtores;",
+  "reading": "emtores;",
+  "note": "the print's own spelling; differs from the site's current text (emptores)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 39,
+   "bbox": [
+    116,
+    1208,
+    275,
+    1242
+   ],
+   "ocr": "emtores;"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   251,
+   985,
+   414,
+   1024
+  ],
+  "ocr": "literae",
+  "reading": "literae",
+  "note": "the print's own spelling; differs from the site's current text (litterae)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 39,
+   "bbox": [
+    179,
+    687,
+    297,
+    715
+   ],
+   "ocr": "literae"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   612,
+   1542,
+   858,
+   1596
+  ],
+  "ocr": "adquiesco",
+  "reading": "adquiesco",
+  "note": "the print's own spelling; differs from the site's current text (acquiesco)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 39,
+   "bbox": [
+    437,
+    1085,
+    616,
+    1124
+   ],
+   "ocr": "adquiesco"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   620,
+   1934,
+   768,
+   1973
+  ],
+  "ocr": "literis",
+  "reading": "literis",
+  "note": "the print's own spelling; differs from the site's current text (litteris)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 39,
+   "bbox": [
+    441,
+    1365,
+    548,
+    1393
+   ],
+   "ocr": "literis"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 40,
+  "bbox": [
+   1008,
+   2006,
+   1291,
+   2046
+  ],
+  "ocr": "iocunditate",
+  "reading": "iocunditate",
+  "note": "the print's own spelling; differs from the site's current text (jucunditate)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 40,
+   "bbox": [
+    1022,
+    1379,
+    1232,
+    1409
+   ],
+   "ocr": "iocunditate"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 40,
+  "bbox": [
+   1202,
+   1003,
+   1383,
+   1056
+  ],
+  "ocr": "adspergebat",
+  "reading": "adspergebat",
+  "note": "the print's own spelling; differs from the site's current text (aspergebat); reviewer: \"adsper-\" but the full word is \"adspergebat\"",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 40,
+   "bbox": [
+    1157,
+    654,
+    1291,
+    693
+   ],
+   "ocr": "adspergebat"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   286,
+   2031,
+   539,
+   2084
+  ],
+  "ocr": "adquiritur",
+  "reading": "adquiritur",
+  "note": "the print's own spelling; differs from the site's current text (acquiritur)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 41,
+   "bbox": [
+    206,
+    1423,
+    391,
+    1461
+   ],
+   "ocr": "adquiritur"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   1199,
+   1262,
+   1363,
+   1304
+  ],
+  "ocr": "paenulatorum",
+  "reading": "paenulatorum",
+  "note": "the print's own spelling; differs from the site's current text (penulatorum)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 41,
+   "bbox": [
+    874,
+    876,
+    990,
+    905
+   ],
+   "ocr": "paenulatorum"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   274,
+   1517,
+   578,
+   1557
+  ],
+  "ocr": "adterebatur.",
+  "reading": "adterebatur.",
+  "note": "the print's own spelling; differs from the site's current text (atterebatur)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 42,
+   "bbox": [
+    494,
+    1038,
+    716,
+    1067
+   ],
+   "ocr": "adterebatur."
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   404,
+   1128,
+   634,
+   1181
+  ],
+  "ocr": "adpellare",
+  "reading": "adpellare",
+  "note": "the print's own spelling; differs from the site's current text (appellare)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 42,
+   "bbox": [
+    587,
+    760,
+    756,
+    798
+   ],
+   "ocr": "adpellare"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   928,
+   1750,
+   1168,
+   1790
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 42,
+   "bbox": [
+    975,
+    1208,
+    1151,
+    1237
+   ],
+   "ocr": "numquam"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   950,
+   2014,
+   1155,
+   2054
+  ],
+  "ocr": "adfectus",
+  "reading": "adfectus",
+  "note": "the print's own spelling; differs from the site's current text (effectus)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 42,
+   "bbox": [
+    993,
+    1397,
+    1144,
+    1428
+   ],
+   "ocr": "adfectus"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   818,
+   1731,
+   1005,
+   1773
+  ],
+  "ocr": "adfectu",
+  "reading": "adfectu",
+  "note": "the print's own spelling; differs from the site's current text (affectu)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    527,
+    1229,
+    663,
+    1259
+   ],
+   "ocr": "adfectu"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   1234,
+   1333,
+   1419,
+   1374
+  ],
+  "ocr": "adfectu",
+  "reading": "adfectu",
+  "note": "the print's own spelling; differs from the site's current text (affectu)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 43,
+   "bbox": [
+    835,
+    951,
+    966,
+    981
+   ],
+   "ocr": "adfectu"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   1243,
+   439,
+   1399,
+   478
+  ],
+  "ocr": "literarum",
+  "reading": "literarum",
+  "note": "the print's own spelling; differs from the site's current text (litterarum); reviewer: \"litera-\" but full word is \"literarum\"",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 44,
+   "bbox": [
+    1203,
+    286,
+    1318,
+    315
+   ],
+   "ocr": "literarum"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   192,
+   770,
+   377,
+   811
+  ],
+  "ocr": "adstans",
+  "reading": "adstans",
+  "note": "the print's own spelling; differs from the site's current text (astans)",
+  "by": "Cody (checked on the review page)",
+  "carried_from": {
+   "source": "confessions",
+   "leaf": 44,
+   "bbox": [
+    433,
+    527,
+    568,
+    556
+   ],
+   "ocr": "adstans"
+  },
+  "carried_by": "tools/ocr/carry_corrections.py, from the word-by-word cross-check of confessions and confessions-1837 (same text, same words)"
+ }
+]
