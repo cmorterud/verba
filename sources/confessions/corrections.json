@@ -1737,7 +1737,8 @@
   "ocr": "litearum",
   "reading": "literarum",
   "note": "letters cut off at the scan's edge",
-  "by": "Claude (read from the page image)"
+  "by": "Claude (read from the page image)",
+  "confirmed_by": "Cody (checked on the review page)"
  },
  {
   "leaf": 43,
@@ -1798,9 +1799,10 @@
    1544
   ],
   "ocr": "Oceat,",
-  "reading": "noceat,",
-  "note": "letters cut off at the scan's edge",
-  "by": "Claude (read from the page image)"
+  "reading": "doceat,",
+  "note": "first letter cut off at the scan's edge (only 'oceat' is visible); 'd' supplied from the sense ('teneat aut doceat'). Claude first guessed 'noceat'; Cody marked it can't tell from the scan",
+  "by": "Claude (read from the page image)",
+  "supplied": true
  },
  {
   "leaf": 43,
@@ -1812,8 +1814,9 @@
   ],
   "ocr": "adpiratione",
   "reading": "adspiratione",
-  "note": "letters cut off at the scan's edge",
-  "by": "Claude (read from the page image)"
+  "note": "printed 'ad-' / 'piratione' with the 's' cut off at the scan's edge; 's' supplied (this edition spells adspiratione-type forms with ad-). Cody marked it can't tell from the scan",
+  "by": "Claude (read from the page image)",
+  "supplied": true
  },
  {
   "leaf": 43,
@@ -2239,5 +2242,603 @@
   "reading": "diffluebam,",
   "note": "ff ligature",
   "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   934,
+   1302,
+   1017,
+   1331
+  ],
+  "ocr": "quae",
+  "reading": "quae",
+  "note": "the print's own spelling; differs from the site's current text (qui)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   12,
+   691,
+   190,
+   721
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   14,
+   371,
+   188,
+   401
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   525,
+   968,
+   741,
+   1006
+  ],
+  "ocr": "adquiescere",
+  "reading": "adquiescere",
+  "note": "the print's own spelling; differs from the site's current text (acquiescere)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   619,
+   659,
+   794,
+   688
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   656,
+   700,
+   830,
+   728
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   684,
+   341,
+   858,
+   371
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 30,
+  "bbox": [
+   974,
+   1504,
+   1238,
+   1542
+  ],
+  "ocr": "etadquiescere",
+  "reading": "et adquiescere",
+  "note": "the print's own spelling; differs from the site's current text (acquiescere)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   1057,
+   762,
+   1254,
+   797
+  ],
+  "ocr": "extiterunt,",
+  "reading": "extiterunt,",
+  "note": "the print's own spelling; differs from the site's current text (exstiterunt)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   147,
+   645,
+   307,
+   684
+  ],
+  "ocr": "adspectu",
+  "reading": "adspectu",
+  "note": "the print's own spelling; differs from the site's current text (aspectu)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   694,
+   1491,
+   889,
+   1521
+  ],
+  "ocr": "quamquam",
+  "reading": "quamquam",
+  "note": "the print's own spelling; differs from the site's current text (quanquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   1076,
+   680,
+   1207,
+   709
+  ],
+  "ocr": "literas:",
+  "reading": "literas:",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   424,
+   118,
+   549,
+   146
+  ],
+  "ocr": "adtinet",
+  "reading": "adtinet",
+  "note": "the print's own spelling; differs from the site's current text (attinet)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   485,
+   1397,
+   710,
+   1428
+  ],
+  "ocr": "enunciabam.",
+  "reading": "enunciabam.",
+  "note": "the print's own spelling; differs from the site's current text (enuntiabam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   549,
+   1439,
+   830,
+   1469
+  ],
+  "ocr": "enunciandarum",
+  "reading": "enunciandarum",
+  "note": "the print's own spelling; differs from the site's current text (enuntiandarum)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   878,
+   1084,
+   1047,
+   1119
+  ],
+  "ocr": "tamquam",
+  "reading": "tamquam",
+  "note": "the print's own spelling; differs from the site's current text (tanquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   110,
+   361,
+   237,
+   397
+  ],
+  "ocr": "literas,",
+  "reading": "literas,",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   388,
+   683,
+   550,
+   721
+  ],
+  "ocr": "adparens",
+  "reading": "adparens",
+  "note": "the print's own spelling; differs from the site's current text (apparens)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   423,
+   1204,
+   557,
+   1233
+  ],
+  "ocr": "eculeos",
+  "reading": "eculeos",
+  "note": "the print's own spelling; differs from the site's current text (equuleos)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   916,
+   1526,
+   988,
+   1555
+  ],
+  "ocr": "literis,",
+  "reading": "literis,",
+  "note": "the print's own spelling; differs from the site's current text (litteris); reviewer: \"lite-\" but the full word is \"literis\" so I think this parsed correctly",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   1211,
+   617,
+   1287,
+   636
+  ],
+  "ocr": "conlusore",
+  "reading": "conlusore",
+  "note": "the print's own spelling; differs from the site's current text (collusore)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   313,
+   367,
+   475,
+   406
+  ],
+  "ocr": "adprobat",
+  "reading": "adprobat",
+  "note": "the print's own spelling; differs from the site's current text (approbet)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   390,
+   885,
+   512,
+   921
+  ],
+  "ocr": "literis,",
+  "reading": "literis,",
+  "note": "the print's own spelling; differs from the site's current text (litteris)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   774,
+   1175,
+   878,
+   1205
+  ],
+  "ocr": "paene",
+  "reading": "paene",
+  "note": "the print's own spelling; differs from the site's current text (pene)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   884,
+   447,
+   1016,
+   482
+  ],
+  "ocr": "literas,",
+  "reading": "literas,",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 37,
+  "bbox": [
+   46,
+   216,
+   151,
+   245
+  ],
+  "ocr": "paene",
+  "reading": "paene",
+  "note": "the print's own spelling; differs from the site's current text (pene)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 37,
+  "bbox": [
+   733,
+   414,
+   842,
+   442
+  ],
+  "ocr": "carius",
+  "reading": "carius",
+  "note": "the print's own spelling; differs from the site's current text (charius)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   294,
+   211,
+   423,
+   245
+  ],
+  "ocr": "literas,",
+  "reading": "literas,",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   296,
+   924,
+   409,
+   953
+  ],
+  "ocr": "literas",
+  "reading": "literas",
+  "note": "the print's own spelling; differs from the site's current text (litteras)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   636,
+   1286,
+   753,
+   1316
+  ],
+  "ocr": "literae",
+  "reading": "literae",
+  "note": "the print's own spelling; differs from the site's current text (litterae)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   116,
+   1208,
+   275,
+   1242
+  ],
+  "ocr": "emtores;",
+  "reading": "emtores;",
+  "note": "the print's own spelling; differs from the site's current text (emptores)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   179,
+   687,
+   297,
+   715
+  ],
+  "ocr": "literae",
+  "reading": "literae",
+  "note": "the print's own spelling; differs from the site's current text (litterae)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   437,
+   1085,
+   616,
+   1124
+  ],
+  "ocr": "adquiesco",
+  "reading": "adquiesco",
+  "note": "the print's own spelling; differs from the site's current text (acquiesco)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   441,
+   1365,
+   548,
+   1393
+  ],
+  "ocr": "literis",
+  "reading": "literis",
+  "note": "the print's own spelling; differs from the site's current text (litteris)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 40,
+  "bbox": [
+   1022,
+   1379,
+   1232,
+   1409
+  ],
+  "ocr": "iocunditate",
+  "reading": "iocunditate",
+  "note": "the print's own spelling; differs from the site's current text (jucunditate)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 40,
+  "bbox": [
+   1157,
+   654,
+   1291,
+   693
+  ],
+  "ocr": "adspergebat",
+  "reading": "adspergebat",
+  "note": "the print's own spelling; differs from the site's current text (aspergebat); reviewer: \"adsper-\" but the full word is \"adspergebat\"",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   206,
+   1423,
+   391,
+   1461
+  ],
+  "ocr": "adquiritur",
+  "reading": "adquiritur",
+  "note": "the print's own spelling; differs from the site's current text (acquiritur)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   874,
+   876,
+   990,
+   905
+  ],
+  "ocr": "paenulatorum",
+  "reading": "paenulatorum",
+  "note": "the print's own spelling; differs from the site's current text (penulatorum)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   494,
+   1038,
+   716,
+   1067
+  ],
+  "ocr": "adterebatur.",
+  "reading": "adterebatur.",
+  "note": "the print's own spelling; differs from the site's current text (atterebatur)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   587,
+   760,
+   756,
+   798
+  ],
+  "ocr": "adpellare",
+  "reading": "adpellare",
+  "note": "the print's own spelling; differs from the site's current text (appellare)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   975,
+   1208,
+   1151,
+   1237
+  ],
+  "ocr": "numquam",
+  "reading": "numquam",
+  "note": "the print's own spelling; differs from the site's current text (nunquam)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   993,
+   1397,
+   1144,
+   1428
+  ],
+  "ocr": "adfectus",
+  "reading": "adfectus",
+  "note": "the print's own spelling; differs from the site's current text (effectus)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   527,
+   1229,
+   663,
+   1259
+  ],
+  "ocr": "adfectu",
+  "reading": "adfectu",
+  "note": "the print's own spelling; differs from the site's current text (affectu)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   835,
+   951,
+   966,
+   981
+  ],
+  "ocr": "adfectu",
+  "reading": "adfectu",
+  "note": "the print's own spelling; differs from the site's current text (affectu)",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   1203,
+   286,
+   1318,
+   315
+  ],
+  "ocr": "literarum",
+  "reading": "literarum",
+  "note": "the print's own spelling; differs from the site's current text (litterarum); reviewer: \"litera-\" but full word is \"literarum\"",
+  "by": "Cody (checked on the review page)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   433,
+   527,
+   568,
+   556
+  ],
+  "ocr": "adstans",
+  "reading": "adstans",
+  "note": "the print's own spelling; differs from the site's current text (astans)",
+  "by": "Cody (checked on the review page)"
  }
 ]

@@ -2,8 +2,8 @@
 
 - Words in current text: 5411
 - Words read from the scans: 5487
-- Matched word for word: 5113 (94.5%)
-- Places that differ: 111 (OCR error (flagged): 20, check: 11, not in this printing: 23, spacing: 13, spelling of this edition?: 44)
+- Matched word for word: 5114 (94.5%)
+- Places that differ: 110 (OCR error (flagged): 17, check: 11, not in this printing: 23, spacing: 13, spelling of this edition?: 46)
 - Words only in the scans (running heads, column numbers, notes): 245
 
 | Section | Words | Matched | Scan pages |
@@ -55,7 +55,7 @@
 | 17.27 | 156 | 96% | 42, 43 |
 | 18.title | 10 | 0% |  |
 | 18.28 | 167 | 96% | 43 |
-| 18.29 | 161 | 97% | 43, 44 |
+| 18.29 | 161 | 98% | 43, 44 |
 | 19.title | 7 | 0% |  |
 | 19.30 | 216 | 100% | 44, 45 |
 | 20.title | 9 | 0% |  |
@@ -110,8 +110,8 @@
 | 8.title | Unde puer loqui didicerit. | C. VIII. | OCR error (flagged) | not Latin | 34 |
 | 8.13 | litteras: | literas: | spelling of this edition? |  | 34 |
 | 8.13 | tanquam | tamquam | spelling of this edition? |  | 34 |
-| 8.13 | enuntiabam. | enunciabam. | OCR error (flagged) | unusual form | 34 |
-| 8.13 | enuntiandarum | enunciandarum | OCR error (flagged) | unusual form | 34 |
+| 8.13 | enuntiabam. | enunciabam. | spelling of this edition? |  | 34 |
+| 8.13 | enuntiandarum | enunciandarum | spelling of this edition? |  | 34 |
 | 9.title | Odium litterarum, amor lusus, et vapulandi timor in pueris. | C.IX. | check |  | 35 |
 | 9.14 | litteras, | literas, | spelling of this edition? |  | 35 |
 | 9.14 | apparens | adparens | spelling of this edition? |  | 35 |
@@ -144,7 +144,7 @@
 | 13.21 | (Aeneid. VI, |  | not in this printing |  | 39 |
 | 13.21 | litterae | literae | spelling of this edition? |  | 39 |
 | 13.22 | acquiesco | adquiesco | spelling of this edition? |  | 39 |
-| 13.22 | emptores: | emtores; | OCR error (flagged) | not Latin | 39 |
+| 13.22 | emptores: | emtores; | spelling of this edition? |  | 39 |
 | 13.22 | litteris | literis | spelling of this edition? |  | 39 |
 | 13.22 | Jamvero | Iam vero | spacing |  | 40 |
 | 13.22 | (Aeneid. II). Litteras graecas oderat. | C. XIV. | OCR error (flagged) | not Latin | 40 |
@@ -170,7 +170,6 @@
 | 18.28 | (Luc. XV, |  | not in this printing |  | 43 |
 | 18.28 | affectu | adfectu | spelling of this edition? |  | 43 |
 | 18.29 | litterarum, | literarum | spelling of this edition? |  | 43 |
-| 18.29 | doceat, | noceat, | spelling of this edition? |  | 43 |
 | 18.29 | aspiratione | adspiratione | spelling of this edition? |  | 43 |
 | 18.29 | litterarum | literarum | spelling of this edition? |  | 44 |
 | 18.29 | astans | adstans | spelling of this edition? |  | 44 |

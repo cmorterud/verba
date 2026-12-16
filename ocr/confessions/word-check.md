@@ -1,8 +1,8 @@
 ## confessions: OCR checked with the Verba engine
 
-- Words: 5258. Parse as Latin: 5207 (99.0%).
-- Automatic fixes: 39 split, 9 letter-swap, 17 second-opinion, 1 joined. Reviewed by a person: 178.
-- Flagged for review: 138 (not Latin 33, unusual form 18, Archive OCR differs 43, low confidence 54).
+- Words: 5211. Parse as Latin: 5163 (99.1%).
+- Automatic fixes: 38 split, 9 letter-swap, 17 second-opinion, 1 joined. Reviewed against the page image: 224 (see corrections.json for who read each).
+- Flagged for review: 135 (not Latin 32, unusual form 16, Archive OCR differs 43, low confidence 54).
 
 
 ### Automatic fixes
@@ -21,7 +21,6 @@
 | 29 | etunum | et unum | split |
 | 29 | utloquar. | ut loquar. | split |
 | 30 | Sedtamen | Sed tamen | split |
-| 30 | etadquiescere | et adquiescere | split |
 | 30 | flereautem | flere autem | split |
 | 31 | )auca | )pauca | second-opinion |
 | 31 | 'Tuautem | 'Tu autem | split |
@@ -124,8 +123,6 @@
 | 34 | C. |  | not Latin |  |
 | 34 | omnia, | ommia, | Archive OCR differs, low confidence |  |
 | 34 | praesonabam |  | unusual form | prae sonabam |
-| 34 | enunciabam. |  | unusual form |  |
-| 34 | enunciandarum |  | unusual form |  |
 | 35 | Deus, | Deus,Deus | Archive OCR differs, low confidence |  |
 | 35 | Deus |  | Archive OCR differs, low confidence |  |
 | 35 | vitam |  | low confidence |  |
@@ -168,7 +165,6 @@
 | 39 | terra | etterra | Archive OCR differs, low confidence |  |
 | 39 | secreti, |  | low confidence |  |
 | 39 | quam |  | low confidence |  |
-| 39 | emtores; |  | not Latin | em tores |
 | 40 | Troiae |  | name? |  |
 | 40 | C. |  | not Latin |  |
 | 40 | Homerus |  | unusual form |  |
