@@ -1,0 +1,10 @@
+{
+ "about": "Kept out of git by tools/ocr/bulk.py: download with `python3 tools/ocr/bulk.py fetch ocr/aquinas-parma`.",
+ "file": "words.json",
+ "sha256": "3670bd95e863e3051e702ff0a2b2f35daa3e82a3b9502c739a0ef274572c0fb9",
+ "bytes": 653121134,
+ "url": "https://github.com/cmorterud/verba/releases/download/ocr-data-aquinas-parma/words-3670bd95e863e305.json.gz",
+ "asset_sha256": "8da2c45f890c1e0a9685f8a600db679a5d5fe5a1c7129ea61695d864d7eedf4b",
+ "asset_bytes": 139490942,
+ "made_by_run": "https://github.com/cmorterud/verba/actions/runs/49893354265"
+}
