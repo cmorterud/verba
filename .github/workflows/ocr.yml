@@ -169,12 +169,14 @@ jobs:
           if [ -d ocr ]; then git add ocr; fi
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -q -m "OCR $SOURCE from scans" -m "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          if ! git push; then
-            # the branch moved on while this ran: a newer run will OCR and commit that state
-            git fetch -q origin "$GITHUB_REF_NAME"
-            if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
-              echo "::notice::Branch moved on during this run; results not committed (a newer run will commit)."
+          # the branch may have moved on while this ran: put the results on top of the newer
+          # commits, unless they changed the same files (then a newer run commits instead)
+          for i in 1 2 3; do
+            git push -q && exit 0
+            if ! git pull -q --rebase origin "$GITHUB_REF_NAME"; then
+              git rebase --abort || true
+              echo "::notice::Newer commits changed the same results; not committed (a newer run will commit)."
               exit 0
             fi
-            exit 1
-          fi
+          done
+          exit 1

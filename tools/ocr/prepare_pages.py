@@ -31,8 +31,8 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import load_manifest, save_json, sha256_file  # noqa: E402
 
-MARGIN_X = 0.06      # margin added left and right, as a share of the processed width
-MARGIN_Y = 0.03      # top and bottom
+MARGIN_X = 0.03      # margin added left and right, as a share of the processed width
+MARGIN_Y = 0.0       # top and bottom (the crops cut into lines at the sides, not the ends)
 MAX_SCALE = 3.0      # prepared pixels per processed pixel, at most
 MIN_INLIERS = 80     # matched features needed to trust the registration
 
@@ -80,6 +80,17 @@ def skew_angle(img):
     return round(best, 2)
 
 
+def match_tones(img, ref, where):
+    """Map img's grey levels so that, where both have data, they match ref's (histogram matching)."""
+    a, b = img[where].ravel(), ref[where].ravel()
+    if a.size < 1000:
+        return img
+    qa = np.percentile(a, np.linspace(0, 100, 257))
+    qb = np.percentile(b, np.linspace(0, 100, 257))
+    lut = np.interp(np.arange(256), qa, qb).clip(0, 255).astype(np.uint8)
+    return cv2.LUT(img, lut)
+
+
 def as3(M):
     return np.vstack([M, [0, 0, 1]])
 
@@ -117,6 +128,16 @@ def prepare(page, scans_dir, out_dir):
     # where real image data lies (the rest is white fill), in processed coordinates
     valid = cv2.warpAffine(np.full(src.shape, 255, np.uint8), np.linalg.inv(out_to_src)[:2], (out_w, out_h),
                            flags=cv2.INTER_NEAREST, borderValue=0)
+    if src is not proc:
+        # Inside the processed page, use the processed pixels themselves, so the OCR there
+        # reads exactly what it read before; the original only supplies the margins, with
+        # its tones matched to the processed page (camera originals are flatter and darker).
+        inner = cv2.warpAffine(proc, np.linalg.inv(out_to_proc)[:2], (out_w, out_h),
+                               flags=cv2.INTER_CUBIC, borderValue=0)
+        mask = cv2.warpAffine(np.full(proc.shape, 255, np.uint8), np.linalg.inv(out_to_proc)[:2], (out_w, out_h),
+                              flags=cv2.INTER_NEAREST, borderValue=0) > 0
+        img = match_tones(img, inner, mask & (valid > 0))
+        img[mask] = inner[mask]
 
     angle = skew_angle(img)
     if abs(angle) >= 0.15:

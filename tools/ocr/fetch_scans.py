@@ -66,7 +66,8 @@ def fetch_originals(manifest, scan_dir):
         return
     ident = manifest["scan"]["identifier"]
     tar_path = os.path.join(scan_dir, info["name"])
-    download(f"https://archive.org/download/{ident}/{info['name']}", tar_path)
+    if not os.path.exists(tar_path):  # kept in the scan cache, so it's downloaded only once
+        download(f"https://archive.org/download/{ident}/{info['name']}", tar_path)
     fetch_pdf({"file": info["name"], "url": None, "sha1": info.get("sha1"), "md5": info.get("md5")}, scan_dir)
     wanted = {o["file"] for o in need}
     with tarfile.open(tar_path) as tar:
@@ -75,7 +76,6 @@ def fetch_originals(manifest, scan_dir):
             if m.isfile() and name in wanted:
                 with tar.extractfile(m) as src, open(os.path.join(scan_dir, name), "wb") as dst:
                     shutil.copyfileobj(src, dst)
-    os.remove(tar_path)
     print(f"took {len(wanted)} original pages from {info['name']}")
 
 

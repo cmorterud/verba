@@ -68,11 +68,13 @@ const isAbbrev = (tok) => /^\(?\p{Lu}\p{Ll}*\.\)?[,;:]?$/u.test(tok) && parse(to
 
 // ---- read the OCR pages, joining words hyphenated at line ends ------------------------
 const words = []; // {leaf, bbox, conf, ocr}
+const pageSize = new Map();
 const pageFrame = new Map(); // the part of each page that has image data (processed coordinates)
 let carry = null;
 for (const page of manifest.pages.filter((p) => p.role === "text")) {
   const data = JSON.parse(fs.readFileSync(path.join(ocrDir, String(page.leaf).padStart(4, "0") + ".json"), "utf8"));
   pageFrame.set(page.leaf, data.frame || [0, 0, ...(data.size || [0, 0])]);
+  pageSize.set(page.leaf, data.size || [0, 0]);
   for (const line of data.lines) {
     const ws = line.words.slice();
     if (!ws.length) continue;
@@ -209,6 +211,13 @@ for (let i = 0; i < words.length; i++) {
   const w = words[i];
   if (w.merged) continue;
   w.text = w.ocr;
+  // Read wholly in the margin recovered from the original (outside the Archive's crop):
+  // page edges, marks and shadows, not text. Kept in the list for review, not in the text.
+  const [PW] = pageSize.get(w.leaf) || [0];
+  if (PW && (w.bbox[2] <= 2 || w.bbox[0] >= PW - 2) && !w.hyphen) {
+    w.text = ""; w.margin = true;
+    continue;
+  }
   if (w.heading) continue;
   const c = assigned.has(i) ? assigned.get(i) : -1;
   if (c !== -1) {
@@ -298,6 +307,7 @@ const grammar = new Map(); // from grammar_check.py, if it has run
 }
 for (let i = 0; i < words.length; i++) {
   const w = words[i];
+  if (w.margin) { if (letters(w.ocr).length > 1) w.flags = ["in the margin, left out of the text"]; delete w.ia; continue; }
   if (w.merged || w.abbrev || w.heading || w.rule === "review") { delete w.ia; continue; }
   const parts = w.text.split(/\s+/).map(core).filter((p) => letters(p));
   if (!parts.length) { delete w.ia; continue; }
