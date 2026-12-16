@@ -46,12 +46,45 @@ commits to `ocr/<id>/`. Run it by hand with a list of sources (for example
 
 | Text | Edition | Scans | OCR | Reviewed |
 | --- | --- | --- | --- | --- |
-| *Confessions* (primary) | Leipzig: Tauchnitz, 1837 (first printing) | Internet Archive `saureliiaugustin00augu`, leaves 27-314 (`sources/confessions-1837`) | done, Books 1-13 (91-95% word-for-word match per book) | not yet |
+| *Confessions* (primary; **the site's text**) | Leipzig: Tauchnitz, 1837 (first printing) | Internet Archive `saureliiaugustin00augu`, leaves 27-314 (`sources/confessions-1837`) | done, Books 1-13 | yes: flagged words, disputes with the 1886 scan, and every place that differs from Migne |
 | *Confessions* (cross-check) | Leipzig: Tauchnitz, 1886, same plates | Internet Archive `saureliiaugustin0000carh`, leaves 27-316 (`sources/confessions`) | done, Books 1-13 | Book 1 |
 | Vulgate | Ratisbon/Rome: Pustet, 1914 (Hetzenauer) | Internet Archive `bibliasacravulga00helzuoft` (`sources/vulgate`) | first pass | not yet |
 
 Until a text is reviewed, the site's text still comes from the transcriptions credited
-in the README.
+in the README. The *Confessions* on the site is now built from the 1837 scan (below).
+
+## The site's text, built from the scan
+
+`tools/ocr/site_text.py build confessions` writes the reader's book files
+(`confessions/<book>.json`) from `ocr/confessions-1837/words.json` alone: every word on the
+site is a word read from the page, with its logged correction, if any, applied. It leaves
+out what isn't text: running heads, page numbers and the printer's signatures at the foot
+of a page (`"signature"` in the manifest), the chapter marks ("C. II.", shown as the
+chapter heading instead), specks the OCR read as punctuation, and marks the printing
+never uses (`|`, `$`, `£` and the like). Spelling, punctuation, the editor's bracketed
+notes and Scripture references, and the chapter divisions are the 1837 edition's.
+
+The printing has no numbered sections, so the site keeps the Maurist section numbers
+(as in Migne's *Patrologia Latina*, the site's earlier text) for links. Where each book,
+chapter and section starts is stored in `sources/confessions-1837/structure.json`, as the
+first word of each on the scan; it was made once (`site_text.py structure`) by lining
+the OCR up with the earlier text and starting each section at a sentence. Where the two
+editions start a chapter at a different sentence, the printing's chapter mark wins and the
+section numbers move with it.
+
+The same script writes `confessions/scan/confessions-1837/<book>.json`, which places every
+word exactly on the page it was read from (no alignment), so the reader's "See it on the
+printed page" boxes the word itself; `scan_map.py` keeps those files and lines up only the
+cross-check scan.
+
+`site_text.py changes confessions <git-rev>` compares the site's text at a revision with
+the built text and writes `ocr/confessions-1837/site-text-changes.md`: what changed from the
+Migne transcription, separating spelling (*literas* for *litteras*, *adquiescere* for
+*acquiescere*), spacing (*quo modo* for *quomodo*) and the places where the words differ.
+Each of those was checked on the page image: either the print reads so (an edition
+difference, logged in `corrections.json` as a confirmed reading, or in
+`migne-only-checked.json` where the print has no word), or it was an OCR error, corrected
+and logged.
 
 ## Mirroring scans to Cloudflare R2 (optional)
 

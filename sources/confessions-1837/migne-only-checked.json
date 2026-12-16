@@ -1,0 +1,460 @@
+{
+ "about": "Places where the site's earlier text (Migne, via Wikisource) has words this printing doesn't, each checked on the page image. 'after' is the word of words.json just before the place, [leaf, x0, y0, x1, y1].",
+ "places": [
+  {
+   "where": "1.1",
+   "after": [
+    27,
+    866,
+    2055,
+    982,
+    2094
+   ],
+   "migne": "es",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "1.7",
+   "after": [
+    30,
+    632,
+    1897,
+    754,
+    1950
+   ],
+   "migne": "non",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "1.26",
+   "after": [
+    42,
+    1022,
+    741,
+    1110,
+    781
+   ],
+   "migne": "illud ita",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "2.12",
+   "after": [
+    52,
+    558,
+    715,
+    862,
+    770
+   ],
+   "migne": "omnium creator",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "3.10",
+   "after": [
+    61,
+    644,
+    876,
+    851,
+    929
+   ],
+   "migne": "et",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "3.15",
+   "after": [
+    65,
+    739,
+    850,
+    892,
+    900
+   ],
+   "migne": "et",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "6.12",
+   "after": [
+    115,
+    924,
+    1106,
+    1034,
+    1157
+   ],
+   "migne": "et",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "7.19",
+   "after": [
+    140,
+    1193,
+    1995,
+    1387,
+    2035
+   ],
+   "migne": "non",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "7.27",
+   "after": [
+    146,
+    60,
+    1414,
+    282,
+    1465
+   ],
+   "migne": "I Cor IV",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "8.4",
+   "after": [
+    151,
+    861,
+    997,
+    906,
+    1032
+   ],
+   "migne": "in",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "8.6",
+   "after": [
+    152,
+    532,
+    892,
+    648,
+    941
+   ],
+   "migne": "tuo",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "8.18",
+   "after": [
+    160,
+    781,
+    678,
+    1037,
+    731
+   ],
+   "migne": "in",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "9.2",
+   "after": [
+    169,
+    1047,
+    1471,
+    1209,
+    1522
+   ],
+   "migne": "et",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "9.10",
+   "after": [
+    175,
+    620,
+    921,
+    686,
+    963
+   ],
+   "migne": "mihi",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "10.2",
+   "after": [
+    191,
+    91,
+    1980,
+    252,
+    2034
+   ],
+   "migne": "enim",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "10.18",
+   "after": [
+    201,
+    366,
+    920,
+    489,
+    965
+   ],
+   "migne": "et",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "10.28",
+   "after": [
+    208,
+    222,
+    518,
+    294,
+    557
+   ],
+   "migne": "jam",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "10.63",
+   "after": [
+    228,
+    879,
+    1375,
+    981,
+    1416
+   ],
+   "migne": "enim",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "10.70",
+   "after": [
+    232,
+    1311,
+    681,
+    1425,
+    709
+   ],
+   "migne": "Ps XXI",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "11.34",
+   "after": [
+    252,
+    1074,
+    934,
+    1188,
+    974
+   ],
+   "migne": "jam",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "12.13",
+   "after": [
+    262,
+    393,
+    1278,
+    465,
+    1318
+   ],
+   "migne": "Psal CI",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "12.17",
+   "after": [
+    264,
+    919,
+    1067,
+    997,
+    1094
+   ],
+   "migne": "de",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "12.29",
+   "after": [
+    271,
+    743,
+    269,
+    931,
+    309
+   ],
+   "migne": "Aliud qui dicit In principio fecit Deus coelum et terram id est In Verbo suo sibi coaeterno fecit Deus informem materiam creaturae spiritualis et corporalis",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "12.36",
+   "after": [
+    277,
+    29,
+    395,
+    178,
+    447
+   ],
+   "migne": "Psal VIII",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "12.39",
+   "after": [
+    279,
+    544,
+    871,
+    839,
+    925
+   ],
+   "migne": "et",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "12.40",
+   "after": [
+    279,
+    415,
+    1944,
+    484,
+    1978
+   ],
+   "migne": "et",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "12.42",
+   "after": [
+    281,
+    49,
+    1352,
+    291,
+    1401
+   ],
+   "migne": "potius si utrumque",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "13.7",
+   "after": [
+    286,
+    487,
+    246,
+    553,
+    286
+   ],
+   "migne": "eum",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "13.9",
+   "after": [
+    287,
+    408,
+    798,
+    550,
+    839
+   ],
+   "migne": "te",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "13.9",
+   "after": [
+    287,
+    448,
+    1191,
+    591,
+    1232
+   ],
+   "migne": "meus",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "13.20",
+   "after": [
+    293,
+    216,
+    2118,
+    286,
+    2153
+   ],
+   "migne": "et",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "13.28",
+   "after": [
+    298,
+    267,
+    1509,
+    333,
+    1548
+   ],
+   "migne": "non",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "13.33",
+   "after": [
+    302,
+    676,
+    643,
+    914,
+    694
+   ],
+   "migne": "Gen I",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "13.44",
+   "after": [
+    309,
+    845,
+    2123,
+    1030,
+    2163
+   ],
+   "migne": "quemadmodum cum vos temporaliter ea dicatis non ego temporaliter dico",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  },
+  {
+   "where": "13.46",
+   "after": [
+    310,
+    883,
+    1995,
+    1055,
+    2049
+   ],
+   "migne": "Dei",
+   "by": "Claude Opus 5.5 (read from the page image)",
+   "note": "the print has no word here; checked on the page image"
+  }
+ ]
+}

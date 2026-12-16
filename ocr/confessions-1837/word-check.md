@@ -1,9 +1,9 @@
 ## confessions-1837: OCR checked with the Verba engine
 
-- Words: 78697. Parse as Latin: 77723 (98.8%).
-- Automatic fixes: 24 split, 8 joined, 30 second-opinion, 11 letter-swap. Reviewed against the page image: 1297 (see corrections.json for who read each).
-- Flagged for review: 4996 (not Latin 567, low confidence 379, Archive OCR differs 1852, could be 825, may run on to the next line 234, unusual form 268, grammar 1037, name? 139, hyphen not joined 9, at the page edge 40).
-- **1 corrections in corrections.json matched no word.**
+- Words: 78147. Parse as Latin: 77349 (99.0%).
+- Automatic fixes: 19 split, 8 joined, 29 second-opinion, 11 letter-swap. Reviewed against the page image: 1788 (see corrections.json for who read each).
+- Flagged for review: 4747 (not Latin 421, low confidence 314, could be 797, Archive OCR differs 1786, may run on to the next line 209, unusual form 253, grammar 1002, name? 124, at the page edge 37, hyphen not joined 1).
+- **3 corrections in corrections.json matched no word.**
 
 ### Automatic fixes
 
@@ -16,11 +16,9 @@
 | 39 | micitia | Amicitia | second-opinion |
 | 44 | ominem | hominem | second-opinion |
 | 47 | occidis:nos | occidis nos | split |
-| 49 | seductilis | se ductilis | split |
 | 51 | ef | et | second-opinion |
 | 53 | memorimea, | memori mea, | split |
 | 61 | s0lem, | solem, | second-opinion |
-| 62 | Medeam | Me deam | split |
 | 64 | lacob | iacob | letter-swap |
 | 64 | aliwr | aliter | second-opinion |
 | 75 | illum,aut | illum aut | split |
@@ -28,12 +26,10 @@
 | 83 | lau | laudantium | joined |
 | 88 | estfirmitas; | est firmitas; | split |
 | 91 | Infeli | Infelix | second-opinion |
-| 91 | D | E | second-opinion |
 | 97 | hoe | hoc | second-opinion |
 | 99 | aliquoa | aliquod | second-opinion |
 | 102 | ludaeorum | iudaeorum | letter-swap |
 | 104 | animuni, | animum, | letter-swap |
-| 107 | sobriote | sobrio te | split |
 | 109 | intelligi,ut | intelligi ut | split |
 | 117 | cyius | cvius | letter-swap |
 | 121 | iliam | illam | second-opinion |
@@ -55,13 +51,11 @@
 | 168 | misericors,et | misericors et | split |
 | 170 | dicevent, | dicerent, | second-opinion |
 | 173 | lesu | iesu | letter-swap |
-| 178 | Ambrosianam | Ambrosia nam | split |
 | 180 | sanarc, | sanare, | letter-swap |
 | 206 | banc | hanc | second-opinion |
 | 207 | Indeistud | Inde istud | split |
 | 207 | hocest; | hoc est; | split |
 | 218 | nililque | nihilque | second-opinion |
-| 219 | Davidicum | Davidi cum | split |
 | 223 | lerusalem, | ierusalem, | letter-swap |
 | 224 | quemadmo | quemadmodum | joined |
 | 252 | potest,ut | potest ut | split |
@@ -93,8 +87,6 @@
 | 27 | tuumu |  | not Latin, low confidence |  |
 | 27 | uwna |  | not Latin, low confidence |  |
 | 27 | I. |  | not Latin |  |
-| 27 | M |  | not Latin |  |
-| 27 | agnus | iTlaguus | Archive OCR differs, could be "magnus" |  |
 | 27 | laudare |  | could be "laudate" |  |
 | 27 | laudare |  | could be "laudate" |  |
 | 27 | laudare |  | could be "laudate" |  |
@@ -224,7 +216,6 @@
 | 35 | vapularem. |  | grammar: case doesn't agree with 'schola' (Acc vs Abl) |  |
 | 35 | meae, |  | grammar: case doesn't agree with 'plagae' (Dat vs Nom) |  |
 | 35 | praegrandi |  | unusual form | prae grandi |
-| 35 | in | iu | Archive OCR differs, may run on to the next line ("inquam") |  |
 | 35 | supplicatur, | siipplicatur, | Archive OCR differs |  |
 | 35 | parvi |  | grammar: subject number doesn't agree with verb 'aestimet' (Plur vs Sing) |  |
 | 35 | parentes | parentcs | Archive OCR differs |  |
@@ -278,7 +269,6 @@
 | 37 | illa |  | grammar: case doesn't agree with 'mater' (Acc vs Nom) |  |
 | 37 | quam | quani | Archive OCR differs |  |
 | 38 | C. |  | not Latin |  |
-| 38 | o |  | could be "eo" |  |
 | 38 | bene |  | may run on to the next line ("benefaciebas") |  |
 | 38 | ipso |  | could be "ipse" |  |
 | 38 | retribuebas | retribue- | Archive OCR differs |  |
@@ -371,8 +361,6 @@
 | 43 | volatilibus. |  | grammar: number doesn't agree with 'praeda' (Plur vs Sing) |  |
 | 43 | C. |  | not Latin |  |
 | 43 | si |  | may run on to the next line ("sicum") |  |
-| 43 | co |  | not Latin, grammar: parser can't place it (X, obl) |  |
-| 43 | nfundebantur; |  | not Latin |  |
 | 43 | suas |  | grammar: case doesn't agree with 'libidines' (Acc vs Nom) |  |
 | 43 | integris |  | grammar: case doesn't agree with 'verbis' (Dat vs Abl) |  |
 | 43 | Domine, | Dominc, | Archive OCR differs |  |
@@ -380,10 +368,6 @@
 | 43 | eruis |  | could be "seruis" |  |
 | 43 | vultum | vuJtum | Archive OCR differs |  |
 | 43 | Nam |  | low confidence |  |
-| 43 | AvcusT. | A L G U S T. | not Latin, Archive OCR differs, low confidence |  |
-| 43 | Cosrss- | C 0 N F E S | name?, Archive OCR differs, low confidence, hyphen not joined |  |
-| 43 | B |  | not Latin |  |
-| 44 | h |  | not Latin, low confidence, grammar: parser can't place it (X, advmod) |  |
 | 44 | inimicum | ininiicum | Archive OCR differs |  |
 | 44 | vastet | rastet | Archive OCR differs |  |
 | 44 | poenales |  | unusual form |  |
@@ -433,10 +417,7 @@
 | 46 | meam, |  | may run on to the next line ("meamet") |  |
 | 46 | in | iu | Archive OCR differs |  |
 | 46 | usum | iisuni | Archive OCR differs |  |
-| 46 | vorteret, |  | not Latin | verteret |
-| 46 | praefi | pracfi | not Latin, Archive OCR differs, may run on to the next line ("praefigeret") | prae fi, praeti, praeh |
 | 47 | fine |  | could be "sine" |  |
-| 47 | Tribalationem | Tribu- | name?, Archive OCR differs |  |
 | 47 | huiusmodi | huiusniodi; | Archive OCR differs |  |
 | 47 | autem | aut€7i» | Archive OCR differs |  |
 | 47 | vobis | vohis | Archive OCR differs |  |
@@ -488,5 +469,18 @@
 | 50 | nequissimi |  | not Latin | nequis simi, nequiss imi |
 | 50 | intempesta, |  | grammar: case doesn't agree with 'nocte' (Acc vs Abl) |  |
 | 50 | produxeramus |  | low confidence |  |
+| 50 | meum, |  | grammar: case doesn't agree with 'cor' (Acc vs Nom) |  |
+| 50 | meum: |  | grammar: case doesn't agree with 'cor' (Acc vs Nom) |  |
+| 50 | nulla | nuUa | Archive OCR differs |  |
+| 50 | malitia* |  | grammar: parser can't place it (X, mark) |  |
+| 51 | C. |  | not Latin |  |
+| 51 | V. |  | not Latin |  |
+| 51 | Domine, |  | may run on to the next line ("Domineneque") |  |
+| 51 | tu |  | grammar: subject number doesn't agree with verb 'deseruntur' (Sing vs Plur) |  |
+| 51 | ipso |  | could be "ipse" |  |
+| 51 | illorum |  | grammar: number doesn't agree with 'alicuius' (Plur vs Sing) |  |
+| 51 | bonorum, |  | grammar: number doesn't agree with 'alicuius' (Plur vs Sing) |  |
+| 51 | amittendi. | amittcndi. | Archive OCR differs |  |
+| 51 | enim |  | may run on to the next line ("enimet") |  |
 
-...and 4596 more in words.json.
+...and 4347 more in words.json.
