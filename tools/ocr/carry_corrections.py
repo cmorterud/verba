@@ -35,6 +35,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from common import norm_token, save_json  # noqa: E402
+from bulk import ensure_local  # noqa: E402
 
 
 def overlap(a, b):
@@ -48,7 +49,7 @@ def overlap(a, b):
 
 
 def main(src, dst, pairs_path):
-    with open(pairs_path, encoding="utf-8") as f:
+    with open(ensure_local(pairs_path), encoding="utf-8") as f:
         data = json.load(f)
     if data.get("first") != src or data.get("second") != dst:
         sys.exit(f"{pairs_path} pairs {data.get('first')} -> {data.get('second')}, not {src} -> {dst}")

@@ -35,6 +35,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import norm_token, save_json  # noqa: E402
+from bulk import ensure_local  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
@@ -77,7 +78,7 @@ def book_paragraphs(book):
 
 def ocr_words(ocr_dir, leaves):
     """Words read from the scan in reading order: (normalized, reading, word record)."""
-    with open(os.path.join(ocr_dir, "words.json"), encoding="utf-8") as f:
+    with open(ensure_local(os.path.join(ocr_dir, "words.json")), encoding="utf-8") as f:
         data = json.load(f)
     out = []
     for w in data["words"]:
@@ -122,7 +123,7 @@ def map_book(paragraphs, ocr):
 
 def page_info(ocr_dir, leaf):
     """Page size and the text column's left and right edge, for cropping around a word."""
-    with open(os.path.join(ocr_dir, f"{leaf:04d}.json"), encoding="utf-8") as f:
+    with open(ensure_local(os.path.join(ocr_dir, f"{leaf:04d}.json")), encoding="utf-8") as f:
         page = json.load(f)
     xs = sorted(b for line in page["lines"] for b in (line["bbox"][0], line["bbox"][2]))
     # the middle 90% of line edges, so a stray mark at the margin doesn't widen the crop

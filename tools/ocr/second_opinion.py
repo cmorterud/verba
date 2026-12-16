@@ -22,6 +22,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 
 from common import http_get, http_get_bytes, load_manifest, save_json
+from bulk import ensure_local  # noqa: E402
 
 IA = "https://archive.org"
 
@@ -42,7 +43,7 @@ def main(manifest_path, ocr_dir):
     leaves = {p["leaf"] for p in manifest["pages"] if p["role"] == "text"}
     sizes = {}
     for leaf in leaves:
-        with open(os.path.join(ocr_dir, f"{leaf:04d}.json"), encoding="utf-8") as f:
+        with open(ensure_local(os.path.join(ocr_dir, f"{leaf:04d}.json")), encoding="utf-8") as f:
             sizes[leaf] = json.load(f)["size"]
 
     out_dir = os.path.join(ocr_dir, "ia")

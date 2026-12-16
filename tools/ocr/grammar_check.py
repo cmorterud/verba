@@ -26,6 +26,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bulk import ensure_local  # noqa: E402
+
 PUNCT_END = re.compile(r"[.?!;:]+[\"'’”»)]*$")
 
 
@@ -100,7 +103,7 @@ def main():
 
     import stanza  # noqa: E402  (heavy; imported only when run)
 
-    words = json.load(open(os.path.join(a.ocr_dir, a.words), encoding="utf-8"))["words"]
+    words = json.load(open(ensure_local(os.path.join(a.ocr_dir, a.words)), encoding="utf-8"))["words"]
     sents = tokens_from_words(words)
     # models are downloaded once (from the Hugging Face Hub) and kept in the workflow's
     # cache; later runs use them without asking the Hub again

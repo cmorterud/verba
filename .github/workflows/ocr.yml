@@ -337,6 +337,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # the per-word data (page files, word list, cross-check, grammar) goes to the
+          # source's GitHub Release, and git gets the sha256 pointers (tools/ocr/bulk.py);
+          # without them the text and the pointers would disagree, so nothing is committed
+          if [ -d ocr/$SOURCE ]; then
+            GITHUB_TOKEN=${{ github.token }} python3 tools/ocr/bulk.py push ocr/$SOURCE \
+              || { echo "::error title=Bulk OCR data not uploaded::$SOURCE: nothing committed; the results are in this run's artifacts"; exit 1; }
+          fi
           git add sources/$SOURCE
           if [ -d ocr/$SOURCE ]; then git add ocr/$SOURCE; fi
           if [ -d confessions/scan ]; then git add confessions/scan; fi

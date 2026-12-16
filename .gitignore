@@ -5,3 +5,14 @@ node_modules/
 
 # Page images fetched by tools/ocr/fetch_scans.py (hosted by the source library, not here)
 scans/
+
+# Per-word OCR data: kept as GitHub Release assets, pinned by the *.ref.json pointers
+# next to them (tools/ocr/bulk.py fetches them). Keeps the repository under GitHub's limits.
+ocr/*/[0-9][0-9][0-9][0-9].json
+ocr/*/[0-9][0-9][0-9][0-9][0-9].json
+ocr/*/words.json
+ocr/*/words-raw.json
+ocr/*/grammar.json
+ocr/*/crosscheck*.json
+ocr/*/*.part
+!ocr/*/*.ref.json
