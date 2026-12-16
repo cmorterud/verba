@@ -171,7 +171,9 @@ for (let i = 0; i < words.length; i++) {
   if (w.heading) continue;
   const c = corrections.findIndex((k) => k.leaf === w.leaf && k.ocr === w.ocr && overlap(k.bbox, w.bbox) > 0.5);
   if (c !== -1) {
-    w.text = corrections[c].reading; w.rule = "review"; unusedCorrections.delete(c);
+    const k = corrections[c];
+    w.text = k.reading; w.rule = "review"; unusedCorrections.delete(c);
+    w.review = { by: k.by || "unknown", ...(k.note ? { note: k.note } : {}) };
     continue;
   }
   if (isAbbrev(w.ocr)) { w.abbrev = true; continue; }
@@ -285,7 +287,7 @@ const out = {
   words: words.map((w) => {
     const o = { leaf: w.leaf, bbox: w.bbox, conf: w.conf, ocr: w.ocr };
     if (w.text !== w.ocr) o.text = w.text;
-    for (const k of ["rule", "flags", "ia", "candidates", "hyphen", "heading"]) if (w[k] !== undefined && w[k] !== null) o[k] = w[k];
+    for (const k of ["rule", "review", "flags", "ia", "candidates", "hyphen", "heading"]) if (w[k] !== undefined && w[k] !== null) o[k] = w[k];
     return o;
   }),
 };

@@ -78,6 +78,9 @@ def main(manifest_path, ocr_dir):
         "file": djvu,
         "url": url,
         **{k: files[djvu].get(k) for k in ("md5", "sha1", "size")},
+        # the Archive's own OCR engine, as its item metadata states it (e.g. "tesseract 5.3.0-6-g76ae")
+        "engine": {k: meta.get("metadata", {}).get(k) for k in ("ocr", "ocr_module_version", "ocr_detected_lang")
+                   if meta.get("metadata", {}).get(k)},
     })
     print(f"second opinion for {done} of {len(leaves)} pages")
 
