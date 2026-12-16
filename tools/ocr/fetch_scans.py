@@ -19,8 +19,6 @@ usage: python3 tools/ocr/fetch_scans.py <manifest.json> <scan-dir> [--pin]
 """
 import glob
 import hashlib
-import shutil
-import tarfile
 import http.client
 import os
 import subprocess
@@ -52,31 +50,6 @@ def download(url, dest, tries=6):
                 raise
             print(f"  retrying {url} after: {e!r}", file=sys.stderr)
             time.sleep(2 ** attempt)
-
-
-def fetch_originals(manifest, scan_dir):
-    """Download the originals' tar once, check it against the published sha1/md5, and
-    take out the pages the manifest needs. One download is much faster than asking the
-    Archive for each page inside the tar."""
-    info = manifest["scan"].get("original_images") or {}
-    need = [p["original"] for p in manifest["pages"] if p.get("original")
-            and not (os.path.exists(os.path.join(scan_dir, p["original"]["file"]))
-                     and p["original"].get("sha256") == sha256_file(os.path.join(scan_dir, p["original"]["file"])))]
-    if not need or not info.get("name"):
-        return
-    ident = manifest["scan"]["identifier"]
-    tar_path = os.path.join(scan_dir, info["name"])
-    if not os.path.exists(tar_path):  # kept in the scan cache, so it's downloaded only once
-        download(f"https://archive.org/download/{ident}/{info['name']}", tar_path)
-    fetch_pdf({"file": info["name"], "url": None, "sha1": info.get("sha1"), "md5": info.get("md5")}, scan_dir)
-    wanted = {o["file"] for o in need}
-    with tarfile.open(tar_path) as tar:
-        for m in tar:
-            name = os.path.basename(m.name)
-            if m.isfile() and name in wanted:
-                with tar.extractfile(m) as src, open(os.path.join(scan_dir, name), "wb") as dst:
-                    shutil.copyfileobj(src, dst)
-    print(f"took {len(wanted)} original pages from {info['name']}")
 
 
 def fetch_pdf(pdf, scan_dir):
@@ -119,22 +92,8 @@ _pdf_cache = {}
 
 
 def fetch_page(page, scan_dir, pin, mirror, pdf, ident):
-    """Fetch one page (and its original) and check its hashes; returns how many it pinned."""
+    """Fetch one page and check its hash; returns how many hashes it pinned."""
     pinned = 0
-    orig = page.get("original")
-    if orig:  # the camera's original image (add_originals.py), checked the same way
-        odest = os.path.join(scan_dir, orig["file"])
-        if not (os.path.exists(odest) and orig.get("sha256") and sha256_file(odest) == orig["sha256"]):
-            download(orig["url"], odest)
-            got = sha256_file(odest)
-            if orig.get("sha256") and got != orig["sha256"]:
-                sys.exit(f"leaf {page['leaf']}: original image changed! expected sha256 {orig['sha256']}, got {got}")
-            if not orig.get("sha256"):
-                if not pin:
-                    sys.exit(f"leaf {page['leaf']}: no sha256 recorded for the original; rerun with --pin")
-                orig["sha256"] = got
-                pinned += 1
-            print(f"leaf {page['leaf']}: original ok {got[:12]}")
     want = page.get("sha256")
     dest = os.path.join(scan_dir, page["file"]) if page.get("file") else None
     if dest and os.path.exists(dest) and want and sha256_file(dest) == want:
@@ -185,10 +144,6 @@ def main(manifest_path, scan_dir, pin):
     pdf = manifest.get("scan", {}).get("pdf")
     pinned = 0
     failed = []
-    try:
-        fetch_originals(manifest, scan_dir)
-    except Exception as e:  # pages can still fetch their originals one by one
-        print(f"originals archive failed: {e!r}", file=sys.stderr)
     for page in manifest["pages"]:
         try:
             pinned += fetch_page(page, scan_dir, pin, mirror, pdf, manifest.get("scan", {}).get("identifier"))

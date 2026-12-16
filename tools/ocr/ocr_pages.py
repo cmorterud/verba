@@ -9,10 +9,7 @@ Also writes <out-dir>/run.json recording the settings, the Tesseract version,
 the sha256 of the Latin model file and, on GitHub Actions, a link to the run, so the
 step from image to text can be repeated and checked.
 
-usage: python3 tools/ocr/ocr_pages.py <manifest.json> <scan-dir> <out-dir> [<prepared-dir>]
-
-With <prepared-dir> (from prepare_pages.py), each page is read from its prepared image and
-the positions are mapped back into the processed image's coordinates.
+usage: python3 tools/ocr/ocr_pages.py <manifest.json> <scan-dir> <out-dir>
 """
 import datetime
 import json
@@ -131,38 +128,13 @@ def ocr_page(image_path, settings=DEFAULT_SETTINGS):
     return {"size": [w, h], "lines": lines}
 
 
-def to_processed(result, T):
-    """Map boxes from prepared-image pixels into processed-image coordinates (see prepare_pages.py)."""
-    def box(b):
-        if not b:
-            return b
-        xs, ys = [], []
-        for x, y in ((b[0], b[1]), (b[2], b[1]), (b[0], b[3]), (b[2], b[3])):
-            xs.append(T[0][0] * x + T[0][1] * y + T[0][2])
-            ys.append(T[1][0] * x + T[1][1] * y + T[1][2])
-        return [round(min(xs)), round(min(ys)), round(max(xs)), round(max(ys))]
-    for line in result["lines"]:
-        line["bbox"] = box(line["bbox"])
-        for w in line["words"]:
-            w[1:5] = box(w[1:5])
-    return result
-
-
-def main(manifest_path, scan_dir, out_dir, prepared_dir=None):
+def main(manifest_path, scan_dir, out_dir):
     manifest = load_manifest(manifest_path)
     os.makedirs(out_dir, exist_ok=True)
     info = tesseract_info()
     settings = load_settings(out_dir)
-    prepared = {}
-    if prepared_dir and os.path.exists(os.path.join(out_dir, "prepared.json")):
-        with open(os.path.join(out_dir, "prepared.json"), encoding="utf-8") as f:
-            prepared = json.load(f)["pages"]
 
     def ocr_one(page):
-        prep = prepared.get(str(page["leaf"]))
-        if prep:
-            result = ocr_page(os.path.join(prepared_dir, prep["prepared"]), settings)
-            return page, to_processed(result, prep["to_processed"])
         return page, ocr_page(os.path.join(scan_dir, page["file"]), settings)
 
     # text pages, and the title page for the record
@@ -171,23 +143,15 @@ def main(manifest_path, scan_dir, out_dir, prepared_dir=None):
     for page, result in results:
         path = os.path.join(scan_dir, page["file"])
         words = sum(len(l["words"]) for l in result["lines"])
-        prep = prepared.get(str(page["leaf"]))
-        size = list(Image.open(path).size)
-        rec = {
+        save_json(os.path.join(out_dir, f"{page['leaf']:04d}.json"), {
             "leaf": page["leaf"],
             "role": page["role"],
-            # positions are in this (processed) image's pixels, whichever image was read
             "image": page["file"],
             "image_sha256": sha256_file(path),
-            "size": size,
-            "frame": prep["frame"] if prep else [0, 0, size[0], size[1]],
+            "size": result["size"],
             "word_format": ["text", "x0", "y0", "x1", "y1", "confidence"],
             "lines": result["lines"],
-        }
-        if prep:
-            rec["read_from"] = {k: prep[k] for k in ("source", "source_sha256", "prepared_sha256", "scale",
-                                                     "tilt_degrees", "to_processed")}
-        save_json(os.path.join(out_dir, f"{page['leaf']:04d}.json"), rec, indent=None)
+        }, indent=None)
         print(f"leaf {page['leaf']}: {len(result['lines'])} lines, {words} words")
 
     run = dict(info)
@@ -202,4 +166,4 @@ def main(manifest_path, scan_dir, out_dir, prepared_dir=None):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:4])

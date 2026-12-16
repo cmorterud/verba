@@ -43,7 +43,6 @@ def main():
     ap.add_argument("scans_dir")
     ap.add_argument("out_dir")
     ap.add_argument("--holdout", default="30,37,43")
-    ap.add_argument("--prepared", help="directory prepare_pages.py wrote: cut lines from those images")
     a = ap.parse_args()
     holdout = {int(x) for x in a.holdout.split(",") if x}
 
@@ -53,11 +52,6 @@ def main():
     sp = os.path.join(a.ocr_dir, "settings.json")
     if os.path.exists(sp):
         settings.update(json.load(open(sp))["settings"])
-
-    prepared = {}
-    pp = os.path.join(a.ocr_dir, "prepared.json")
-    if a.prepared and os.path.exists(pp):
-        prepared = json.load(open(pp))["pages"]
 
     # which words.json entry each OCR token belongs to
     first, second = {}, {}
@@ -96,15 +90,7 @@ def main():
         if not path:
             print(f"leaf {leaf}: no image, skipped")
             continue
-        prep = prepared.get(str(leaf))
-        if prep:  # cut from the prepared image: positions map through its transform
-            img = Image.open(os.path.join(a.prepared, prep["prepared"])).convert("L")
-            (p00, p01, p02), (p10, p11, p12) = prep["to_processed"]
-            det = p00 * p11 - p01 * p10
-            inv = lambda x, y: ((p11 * (x - p02) - p01 * (y - p12)) / det, (-p10 * (x - p02) + p00 * (y - p12)) / det)
-        else:
-            img = Image.open(path).convert("L")
-            inv = None
+        img = Image.open(path).convert("L")
         W, H = img.size
         scale = settings["min_width"] / W if settings.get("min_width") and W < settings["min_width"] else 1.0
         for n, line in enumerate(data["lines"]):
@@ -141,13 +127,7 @@ def main():
                 drop("too short")
                 continue
             x0, y0, x1, y1 = line["bbox"]
-            if inv:
-                pts = [inv(x, y) for x, y in ((x0 - PAD, y0 - PAD), (x1 + PAD, y0 - PAD), (x0 - PAD, y1 + PAD), (x1 + PAD, y1 + PAD))]
-                x0, y0 = min(p[0] for p in pts), min(p[1] for p in pts)
-                x1, y1 = max(p[0] for p in pts), max(p[1] for p in pts)
-                box = (max(0, round(x0)), max(0, round(y0)), min(W, round(x1)), min(H, round(y1)))
-            else:
-                box = (max(0, x0 - PAD), max(0, y0 - PAD), min(W, x1 + PAD), min(H, y1 + PAD))
+            box = (max(0, x0 - PAD), max(0, y0 - PAD), min(W, x1 + PAD), min(H, y1 + PAD))
             crop = img.crop(box)
             if scale != 1.0:
                 crop = crop.resize((round(crop.width * scale), round(crop.height * scale)), Image.LANCZOS)

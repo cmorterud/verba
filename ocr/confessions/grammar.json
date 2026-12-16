@@ -5,14 +5,14 @@
   "package": "ittb"
  },
  "source": "words.json",
- "sentences": 500,
- "tokens": 7025,
- "flagged_words": 113,
+ "sentences": 496,
+ "tokens": 6937,
+ "flagged_words": 95,
  "by_reason": {
-  "parser": 29,
-  "number": 20,
-  "case": 44,
-  "subject": 20
+  "parser": 25,
+  "number": 15,
+  "case": 37,
+  "subject": 18
  },
  "flags": [
   {
@@ -21,37 +21,53 @@
     898,
     711,
     961,
-    738
+    737
    ],
-   "text": "val.",
-   "ocr": "val.",
+   "text": "valde;",
+   "ocr": "valde;",
    "reasons": [
-    "parser can't place it (X, nmod)"
+    "parser can't place it (ADV, orphan)"
    ],
-   "context": "M agnus es , Domine , et laudabilis val .",
-   "parse": "X Abbr=Yes -> nmod"
+   "context": "M agnus es , Domine , et laudabilis valde ;",
+   "parse": "ADV  -> orphan"
   },
   {
    "leaf": 27,
    "bbox": [
-    907,
-    1149,
-    957,
-    1176
+    368,
+    1223,
+    506,
+    1252
    ],
-   "text": "te\"",
-   "ocr": "te\"",
+   "text": "sciaris?*",
+   "ocr": "sciaris?*",
    "reasons": [
-    "parser can't place it (X, punct)"
+    "parser can't place it (X, cc)"
    ],
-   "context": "Sed quis te invocat nesciens te \" Aliud enim pro alio potest invocare nesciens te .",
-   "parse": "X Abbr=Yes -> punct"
+   "context": "An potius invocaris , ut sciaris ? * Quomodo autem invocabunt , in quem non crediderunt ?",
+   "parse": "X Abbr=Yes -> cc"
+  },
+  {
+   "leaf": 28,
+   "bbox": [
+    500,
+    131,
+    539,
+    160
+   ],
+   "text": "Il.",
+   "ocr": "Il.",
+   "reasons": [
+    "parser can't place it (X, root)"
+   ],
+   "context": "Il .",
+   "parse": "X Abbr=Yes -> root"
   },
   {
    "leaf": 28,
    "bbox": [
     812,
-    413,
+    414,
     863,
     442
    ],
@@ -82,7 +98,7 @@
   {
    "leaf": 28,
    "bbox": [
-    827,
+    828,
     701,
     891,
     731
@@ -98,26 +114,10 @@
   {
    "leaf": 29,
    "bbox": [
-    500,
-    529,
-    575,
-    558
-   ],
-   "text": "tibi!",
-   "ocr": "tibi!",
-   "reasons": [
-    "parser can't place it (X, punct)"
-   ],
-   "context": "semper agens , semper quietus , colligens et non egens , portans et implens et protegens , creans et nutriens et perficiens , quaerens cum nihil desit tibi !",
-   "parse": "X Abbr=Yes -> punct"
-  },
-  {
-   "leaf": 29,
-   "bbox": [
     747,
     616,
     854,
-    641
+    640
    ],
    "text": "mutas",
    "ocr": "mutas",
@@ -147,9 +147,9 @@
    "leaf": 29,
    "bbox": [
     669,
-    1376,
+    1375,
     777,
-    1397
+    1396
    ],
    "text": "meae:",
    "ocr": "meae:",
@@ -163,7 +163,7 @@
    "leaf": 30,
    "bbox": [
     763,
-    497,
+    498,
     948,
     537
    ],
@@ -179,7 +179,7 @@
    "leaf": 30,
    "bbox": [
     1130,
-    1029,
+    1028,
     1236,
     1054
    ],
@@ -194,10 +194,10 @@
   {
    "leaf": 30,
    "bbox": [
-    1211,
-    1047,
-    1248,
-    1102
+    1218,
+    1069,
+    1251,
+    1093
    ],
    "text": "tu",
    "ocr": "tu",
@@ -210,71 +210,39 @@
   {
    "leaf": 31,
    "bbox": [
-    -41,
-    173,
-    144,
-    210
-   ],
-   "text": "qicredidi,",
-   "ocr": "qicredidi,",
-   "reasons": [
-    "parser can't place it (X, conj)"
-   ],
-   "context": "Hoc enim de me mihi indicatum est , et qicredidi , quoniam sic videmus et alios infantes ;",
-   "parse": "X Abbr=Yes -> conj"
-  },
-  {
-   "leaf": 31,
-   "bbox": [
-    82,
-    223,
-    156,
-    244
-   ],
-   "text": "mea",
-   "ocr": "mea",
-   "reasons": [
-    "number doesn't agree with '5ta' (Plur vs Sing)"
-   ],
-   "context": "nam [ 5ta mea non memini .",
-   "parse": "DET Case=Nom|Gender=Neut|InflClass=IndEurO|Number=Plur|Number[psor]=Sing|Person[psor]=2|Poss=Yes|PronType=Prs -> det"
-  },
-  {
-   "leaf": 31,
-   "bbox": [
     869,
     428,
     962,
-    463
+    462
    ],
    "text": "meis,",
    "ocr": "meis,",
    "reasons": [
     "case doesn't agree with 'voluntatibus' (Dat vs Abl)"
    ],
-   "context": "Itaque iactabam ipinembra et voces , signa similia voluntatibus meis , pauca quae poteram , qualia poteram ;",
+   "context": "Itaque iactabam membra et voces , signa similia voluntatibus meis , ) pauca quae poteram , qualia poteram ;",
    "parse": "DET Case=Dat|Gender=Fem|InflClass=IndEurA|Number=Plur|Number[psor]=Sing|Person[psor]=2|Poss=Yes|PronType=Prs -> det"
   },
   {
    "leaf": 31,
    "bbox": [
-    -11,
-    1357,
-    73,
-    1426
+    72,
+    773,
+    157,
+    802
    ],
-   "text": "/ieat",
-   "ocr": "/ieat",
+   "text": "vivo.",
+   "ocr": "vivo.",
    "reasons": [
-    "parser can't place it (X, cc)"
+    "parser can't place it (PRON, orphan)"
    ],
-   "context": "Nam quis mihi / ieat ista , non habeo , nec pater nec mater potuerunt , T'ec aliorum experimentum , nec memoria mea .",
-   "parse": "X Abbr=Yes -> cc"
+   "context": "Tales esse infantes didici , quos discere potui , et me talem fuisse , magis mihi ipsi indicaverunt nescientes , quam scientes nutritores mei , Et ecce , infantia mea olim mortua est , et ego vivo .",
+   "parse": "PRON Case=Nom|InflClass=LatAnom|Number=Sing|Person=2|PronType=Prs -> orphan"
   },
   {
    "leaf": 31,
    "bbox": [
-    462,
+    463,
     1384,
     557,
     1418
@@ -284,13 +252,13 @@
    "reasons": [
     "subject number doesn't agree with verb 'potuerunt' (Sing vs Plur)"
    ],
-   "context": "Nam quis mihi / ieat ista , non habeo , nec pater nec mater potuerunt , T'ec aliorum experimentum , nec memoria mea .",
+   "context": "Nam quis mihi dicat ista , non habeo , nec pater nec mater potuerunt , nec aliorum experimentum , nec memoria mea .",
    "parse": "NOUN Case=Nom|Gender=Masc|InflClass=IndEurX|Number=Sing -> nsubj"
   },
   {
    "leaf": 31,
    "bbox": [
-    183,
+    182,
     1456,
     248,
     1486
@@ -298,26 +266,10 @@
    "text": "ista",
    "ocr": "ista",
    "reasons": [
-    "subject number doesn't agree with verb 'Irides' (Plur vs Sing)"
+    "subject number doesn't agree with verb 'irrides' (Plur vs Sing)"
    ],
-   "context": "An Irides me ista quaerentem , teque de hoc , quod novi , laudari a me iubes , et confiteri me tibi ?",
+   "context": "An irrides me ista quaerentem , teque de hoc , quod novi , laudari a me iubes , et confiteri me tibi ?",
    "parse": "DET Case=Nom|Gender=Neut|InflClass=LatPron|Number=Plur|PronType=Dem -> nsubj"
-  },
-  {
-   "leaf": 31,
-   "bbox": [
-    392,
-    1589,
-    480,
-    1616
-   ],
-   "text": "mea,",
-   "ocr": "mea,",
-   "reasons": [
-    "case doesn't agree with 'infantia' (Acc vs Abl)"
-   ],
-   "context": "Confiteor tibi , Domine coeli et terrae , laudem dicens tibi de Trimordiis et infantia mea , quae non memini ;",
-   "parse": "DET Case=Acc|Gender=Neut|InflClass=IndEurA|Number=Plur|Number[psor]=Sing|Person[psor]=2|Poss=Yes|PronType=Prs -> det"
   },
   {
    "leaf": 32,
@@ -338,7 +290,7 @@
   {
    "leaf": 32,
    "bbox": [
-    1180,
+    1181,
     642,
     1229,
     670
@@ -354,7 +306,7 @@
   {
    "leaf": 32,
    "bbox": [
-    1077,
+    1078,
     682,
     1185,
     710
@@ -386,13 +338,13 @@
   {
    "leaf": 32,
    "bbox": [
-    824,
-    1080,
-    1246,
-    1119
+    1232,
+    1078,
+    1243,
+    1122
    ],
-   "text": "Vae peccatis hominum!",
-   "ocr": "Vaepeccatishominum!",
+   "text": "!",
+   "ocr": "!",
    "reasons": [
     "subject number doesn't agree with verb 'Vae' (Sing vs Plur)"
    ],
@@ -400,58 +352,10 @@
    "parse": "DET Case=Nom|Gender=Masc|InflClass=IndEurO|Number=Sing|Number[psor]=Sing|Person[psor]=2|Poss=Yes|PronType=Prs -> nsubj"
   },
   {
-   "leaf": 32,
-   "bbox": [
-    717,
-    1361,
-    792,
-    1391
-   ],
-   "text": "me?*",
-   "ocr": "me?*",
-   "reasons": [
-    "parser can't place it (X, cc)"
-   ],
-   "context": "An quilibet tantillus nunc parvulus , in quo video , quod non memini de me ? * Quid ergo tunc peccabam ?",
-   "parse": "X Abbr=Yes -> cc"
-  },
-  {
-   "leaf": 33,
-   "bbox": [
-    21,
-    174,
-    134,
-    203
-   ],
-   "text": "pamus",
-   "ocr": "pamus",
-   "reasons": [
-    "parser can't place it (X, conj)"
-   ],
-   "context": "sed quia reprehendentem intelligere non poteram , nec mos reprehendi me , nec ratio sinebat , Nam exstir | pamus et eiicimus ista crescentes .",
-   "parse": "X Abbr=Yes -> conj"
-  },
-  {
-   "leaf": 33,
-   "bbox": [
-    352,
-    326,
-    466,
-    355
-   ],
-   "text": "liberis",
-   "ocr": "liberis",
-   "reasons": [
-    "case doesn't agree with 'hominibus' (Abl vs Dat)"
-   ],
-   "context": "indignari acriter non subi iectis hominibus , liberis et maioribus , hisque , a qui | bus genitus est ;",
-   "parse": "ADJ Case=Abl|Gender=Masc|InflClass=IndEurO|Number=Plur -> amod"
-  },
-  {
    "leaf": 33,
    "bbox": [
     560,
-    1045,
+    1044,
     690,
     1080
    ],
@@ -466,7 +370,7 @@
   {
    "leaf": 33,
    "bbox": [
-    492,
+    493,
     1444,
     568,
     1472
@@ -476,7 +380,7 @@
    "reasons": [
     "number doesn't agree with 'qua' (Plur vs Sing)"
    ],
-   "context": "Hanc ergo aetatem , Domine , quam me vixisise nóon memini , de qua aliis credidi , et quam me egisse ex aliis infantibus conieci , quamquam ista multum fida coniectura sit , piget me annumerare huic vitae meae , quam vivo in hoc saeculo .",
+   "context": "Hanc ergo aetatem , Domine , quam me vixisse nón memini , de qua aliis credidi , et quam me egisse ex aliis infantibus conieci , quamquam ista multum fida coniectura sit , piget me annumerare huic vitae meae , quam vivo in hoc saeculo .",
    "parse": "DET Case=Abl|Gender=Masc|InflClass=LatPron|Number=Plur|PronType=Con -> det"
   },
   {
@@ -514,7 +418,7 @@
   {
    "leaf": 34,
    "bbox": [
-    1075,
+    1076,
     680,
     1207,
     709
@@ -530,6 +434,22 @@
   {
    "leaf": 34,
    "bbox": [
+    322,
+    757,
+    498,
+    795
+   ],
+   "text": "gemitibus",
+   "ocr": "gemitibus",
+   "reasons": [
+    "parser can't place it (NOUN, orphan)"
+   ],
+   "context": "sed ego ipse mente , quam dedisti mihi , Deus meus , cum gemitibus et vocibus variis , et variis membrorum motibus edere vellem sensa cordis mei , ut voluntati pareretur , nec valerem quae volebam ommnia , nec quibus volebam omnibus , praesonabam memoria .",
+   "parse": "NOUN Case=Abl|Gender=Masc|InflClass=IndEurU|Number=Plur -> orphan"
+  },
+  {
+   "leaf": 34,
+   "bbox": [
     843,
     879,
     1087,
@@ -540,14 +460,14 @@
    "reasons": [
     "case doesn't agree with 'memoria' (Acc vs Abl)"
    ],
-   "context": "sed — ego ipse mente , quam dedisti mihi , Deus meus , cum gemitibus et vocibus variis , et variis membrorum motibus edere vellem sensa cordis mei , ut voluntati pareretur , nec valerem quae volebam ommnia , nec quibus volebam omnibus , praesonabam memoria .",
+   "context": "sed ego ipse mente , quam dedisti mihi , Deus meus , cum gemitibus et vocibus variis , et variis membrorum motibus edere vellem sensa cordis mei , ut voluntati pareretur , nec valerem quae volebam ommnia , nec quibus volebam omnibus , praesonabam memoria .",
    "parse": "ADJ Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Sing -> amod"
   },
   {
    "leaf": 34,
    "bbox": [
-    1186,
-    1243,
+    1185,
+    1242,
     1288,
     1271
    ],
@@ -562,26 +482,10 @@
   {
    "leaf": 35,
    "bbox": [
-    110,
-    361,
-    237,
-    397
-   ],
-   "text": "literas,",
-   "ocr": "literas,",
-   "reasons": [
-    "number doesn't agree with 'rem' (Plur vs Sing)"
-   ],
-   "context": "Inde in scholam datus sum , ut disce , rem literas , in quibus quid utilitatis esset ignorabam miser , et tamen , si segnis in discendo essem , vapulabam .",
-   "parse": "NOUN Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Plur -> amod"
-  },
-  {
-   "leaf": 35,
-   "bbox": [
     579,
-    519,
+    520,
     614,
-    566
+    565
    ],
    "text": "co",
    "ocr": "co",
@@ -610,41 +514,9 @@
   {
    "leaf": 35,
    "bbox": [
-    740,
-    685,
-    878,
-    720
-   ],
-   "text": "nostris,",
-   "ocr": "nostris,",
-   "reasons": [
-    "case doesn't agree with 'sensibus' (Dat vs Abl)"
-   ],
-   "context": "qui posses , etiam non adparens sensibus nostris , exau .",
-   "parse": "DET Case=Dat|Gender=Masc|InflClass=IndEurO|Number=Plur|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs -> det"
-  },
-  {
-   "leaf": 35,
-   "bbox": [
-    713,
-    768,
-    800,
-    792
-   ],
-   "text": "tuam",
-   "ocr": "tuam",
-   "reasons": [
-    "case doesn't agree with 'invocatioq' (Acc vs Nom)"
-   ],
-   "context": "et in tuam invocatioq nem rumpebam nodos linguae meae ;",
-   "parse": "DET Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Sing|Number[psor]=Sing|Person[psor]=2|Poss=Yes|PronType=Prs -> det"
-  },
-  {
-   "leaf": 35,
-   "bbox": [
     794,
     844,
-    993,
+    992,
     881
    ],
    "text": "vapularem.",
@@ -668,14 +540,14 @@
    "reasons": [
     "case doesn't agree with 'plagae' (Dat vs Nom)"
    ],
-   "context": "Et cum me non exaudiebas , quod non erat ad insiq pientiam mihi , ridebantur a maioribus hominibus usque ab ipsis parentibus , qui mihi accidere mali nihil volebant , plagae meae , magnum tunc et grave malum meum .",
+   "context": "Et cum me non exaudiebas , quod non erat ad insipientiam mihi , ridebantur a maioribus hominibus usque ab ipsis parentibus , qui mihi accidere mali nihil volebant , plagae meae , magnum tunc et grave malum meum .",
    "parse": "DET Case=Dat|Gender=Fem|InflClass=IndEurA|Number=Sing|Number[psor]=Sing|Person[psor]=2|Poss=Yes|PronType=Prs -> det"
   },
   {
    "leaf": 35,
    "bbox": [
     79,
-    1324,
+    1323,
     173,
     1361
    ],
@@ -684,62 +556,62 @@
    "reasons": [
     "subject number doesn't agree with verb 'aestimet' (Plur vs Sing)"
    ],
-   "context": "Est ergo , qui tibi pie cohaerendo ita sit affectus granditer , ut eculeos et ungulas atque huius | cemodi varia tormenta , pro quibus effugiendis tibi per universas terras cum timore magno supplicatur , ita parvi aestimet , deridens eos , qui haec acerbissime formidant , quemadmodum parentes nostri ridebant tormenta , quibus pueri a magistris affligebamur ?",
+   "context": "ita parvi aestimet , deridens eos , qui haec acerbissime formidant , quemadmodum parentes nostri ridebant tormenta , quibus pueri a magistris affligebamur ?",
    "parse": "ADJ Case=Nom|Gender=Masc|InflClass=IndEurO|Number=Plur -> nsubj"
   },
   {
    "leaf": 35,
    "bbox": [
     715,
-    1367,
+    1366,
     821,
-    1395
+    1394
    ],
    "text": "nostri",
    "ocr": "nostri",
    "reasons": [
     "case doesn't agree with 'parentes' (Gen vs Nom)"
    ],
-   "context": "Est ergo , qui tibi pie cohaerendo ita sit affectus granditer , ut eculeos et ungulas atque huius | cemodi varia tormenta , pro quibus effugiendis tibi per universas terras cum timore magno supplicatur , ita parvi aestimet , deridens eos , qui haec acerbissime formidant , quemadmodum parentes nostri ridebant tormenta , quibus pueri a magistris affligebamur ?",
+   "context": "ita parvi aestimet , deridens eos , qui haec acerbissime formidant , quemadmodum parentes nostri ridebant tormenta , quibus pueri a magistris affligebamur ?",
    "parse": "DET Case=Gen|Gender=Masc|InflClass=IndEurO|Number=Sing|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs -> det"
   },
   {
-   "leaf": 36,
+   "leaf": 35,
    "bbox": [
-    312,
-    248,
-    377,
-    278
+    782,
+    1446,
+    887,
+    1474
    ],
-   "text": "Ssed",
-   "ocr": "Ssed",
+   "text": "minus",
+   "ocr": "minus",
    "reasons": [
-    "subject number doesn't agree with verb 'vocantur' (Sing vs Plur)"
+    "parser can't place it (ADV, orphan)"
    ],
-   "context": "Ssed maiorum nugae negotia vocantur :",
-   "parse": "NOUN Case=Nom|Gender=Fem|InflClass=IndEurX|Number=Sing -> nsubj:pass"
+   "context": ", Non enim aut minus ea metuebamus , aut minus te de .",
+   "parse": "ADV Degree=Cmp -> orphan"
   },
   {
    "leaf": 36,
    "bbox": [
-    407,
-    248,
-    568,
-    276
+    964,
+    135,
+    1025,
+    155
    ],
-   "text": "maiorum",
-   "ocr": "maiorum",
+   "text": "nos",
+   "ocr": "nos",
    "reasons": [
-    "case doesn't agree with 'nugae' (Gen vs Nom)"
+    "subject number doesn't agree with verb 'voluisti' (Plur vs Sing)"
    ],
-   "context": "Ssed maiorum nugae negotia vocantur :",
-   "parse": "ADJ Case=Gen|Degree=Cmp|Gender=Fem|InflClass=IndEurX|Number=Plur -> amod"
+   "context": "Non enim deerat , Domine , memoria vel ingenium , quae nos habere voluisti pro illa aetate satis ;",
+   "parse": "PRON Case=Acc|InflClass=LatAnom|Number=Plur|Person=1|PronType=Prs -> nsubj"
   },
   {
    "leaf": 36,
    "bbox": [
     1134,
-    733,
+    732,
     1286,
     766
    ],
@@ -770,41 +642,41 @@
   {
    "leaf": 36,
    "bbox": [
-    318,
-    1245,
-    356,
-    1273
+    552,
+    1335,
+    612,
+    1354
    ],
-   "text": "lis",
-   "ocr": "lis",
+   "text": "nos",
+   "ocr": "nos",
    "reasons": [
-    "subject number doesn't agree with verb 'impediantur' (Sing vs Plur)"
+    "case doesn't agree with 'libera' (Acc vs Nom)"
    ],
-   "context": "quos tamen caedi libenter patiuntur , si spectacu - lis talibus impediantur a studio , a studio , quo eos ad talia eden - da cupiunt pervenire .",
-   "parse": "NOUN Case=Nom|Gender=Fem|InflClass=IndEurX|Number=Sing -> nsubj:pass"
+   "context": "Vide ista , Domine , misericorditer , et libera nos iam invocantes te ;",
+   "parse": "PRON Case=Acc|InflClass=LatAnom|Number=Plur|Person=1|PronType=Prs -> det"
   },
   {
    "leaf": 36,
    "bbox": [
-    1096,
-    1249,
-    1179,
-    1278
+    1216,
+    1339,
+    1288,
+    1367
    ],
-   "text": "talia",
-   "ocr": "talia",
+   "text": "eos,",
+   "ocr": "eos,",
    "reasons": [
-    "number doesn't agree with 'eden' (Plur vs Sing)"
+    "case doesn't agree with 'libera' (Acc vs Nom)"
    ],
-   "context": "quos tamen caedi libenter patiuntur , si spectacu - lis talibus impediantur a studio , a studio , quo eos ad talia eden - da cupiunt pervenire .",
-   "parse": "DET Case=Acc|Gender=Neut|InflClass=IndEurI|Number=Plur|PronType=Dem -> det"
+   "context": "libera etiam eos , qui nondumcte invocant , ut invocent te , et liberes eos .",
+   "parse": "PRON Case=Acc|Gender=Masc|InflClass=LatPron|Number=Plur|Person=3|PronType=Prs -> det"
   },
   {
    "leaf": 37,
    "bbox": [
-    633,
+    634,
     334,
-    778,
+    777,
     362
    ],
    "text": "omnium",
@@ -852,7 +724,7 @@
    "bbox": [
     526,
     893,
-    638,
+    637,
     930
    ],
    "text": "potius",
@@ -867,8 +739,8 @@
    "leaf": 37,
    "bbox": [
     152,
-    1102,
-    226,
+    1101,
+    227,
     1122
    ],
    "text": "meo",
@@ -884,7 +756,7 @@
    "bbox": [
     202,
     1454,
-    317,
+    318,
     1493
    ],
    "text": "quanti",
@@ -916,8 +788,8 @@
    "bbox": [
     770,
     1490,
-    830,
-    1520
+    829,
+    1519
    ],
    "text": "illa",
    "ocr": "illa",
@@ -940,24 +812,24 @@
    "reasons": [
     "subject number doesn't agree with verb 'nescio' (Plur vs Sing)"
    ],
-   "context": "Nam utique meliores , quia certiores erant primae illae literae ( quibus fiebat in me , et factum est , et habeo illud , ut et legam , si quid scri - ptum invenio , et scribam ipse , si quid volo ) , quam illae , quibus tenere cogebar Aeneae nescio cuius errores , oblitus errorum meorum ;",
+   "context": "Nam utique meliores , quia certiores erant primae illae literae ( quibus fiebat in me , et factum est , et habeo illud , ut et legam , si quid scriptum invenio , et scribam ipse , si quid volo ) , quam illae , quibus tenere cogebar Aeneae nescio cuius errores , oblitus errorum meorum ;",
    "parse": "NOUN Case=Nom|Gender=Masc|InflClass=IndEurX|Number=Plur -> nsubj"
   },
   {
    "leaf": 38,
    "bbox": [
-    417,
-    1523,
-    522,
-    1561
+    1085,
+    1533,
+    1153,
+    1562
    ],
-   "text": "ipsum",
-   "ocr": "ipsum",
+   "text": "vita",
+   "ocr": "vita",
    "reasons": [
-    "number doesn't agree with 'ea' (Sing vs Plur)"
+    "parser can't place it (NOUN, orphan)"
    ],
-   "context": "et plorare Dido - nem mortuam , quia se occidit ob amorem , cum inter - ea me ipsum in his a te morientem , Deus vita mea , siccis oculis ferrem miserrimus .",
-   "parse": "DET Case=Acc|Form=Emp|Gender=Masc|InflClass=LatPron|Number=Sing|PronType=Dem -> det"
+   "context": "et plorare Didonem mortuam , quia se occidit ob amorem , cum interea me ipsum in his a te morientem , Deus vita mea , siccis oculis ferrem miserrimus .",
+   "parse": "NOUN Case=Nom|Gender=Fem|InflClass=IndEurA|Number=Sing -> orphan"
   },
   {
    "leaf": 38,
@@ -972,8 +844,24 @@
    "reasons": [
     "case doesn't agree with 'vita' (Abl vs Nom)"
    ],
-   "context": "et plorare Dido - nem mortuam , quia se occidit ob amorem , cum inter - ea me ipsum in his a te morientem , Deus vita mea , siccis oculis ferrem miserrimus .",
-   "parse": "DET Case=Abl|Gender=Fem|InflClass=IndEurA|Number=Sing|Number[psor]=Sing|Person[psor]=2|Poss=Yes|PronType=Prs -> det"
+   "context": "et plorare Didonem mortuam , quia se occidit ob amorem , cum interea me ipsum in his a te morientem , Deus vita mea , siccis oculis ferrem miserrimus .",
+   "parse": "DET Case=Abl|Gender=Fem|InflClass=IndEurA|Number=Sing|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs -> det"
+  },
+  {
+   "leaf": 39,
+   "bbox": [
+    485,
+    649,
+    650,
+    677
+   ],
+   "text": "dementia",
+   "ocr": "dementia",
+   "reasons": [
+    "subject number doesn't agree with verb 'putantur' (Sing vs Plur)"
+   ],
+   "context": "\" Talis dementia honestiores et uberiores literae putantur , quam illae , quibus legere et scribere didici .",
+   "parse": "NOUN Case=Nom|Gender=Fem|InflClass=IndEurA|Number=Sing -> nsubj:pass"
   },
   {
    "leaf": 39,
@@ -981,14 +869,14 @@
     670,
     647,
     878,
-    677
+    678
    ],
    "text": "honestiores",
    "ocr": "honestiores",
    "reasons": [
     "number doesn't agree with 'dementia' (Plur vs Sing)"
    ],
-   "context": "\" Talis dementia honestiores et ube | riores literae putantur , quam illae , quibus legere et scribere didici .",
+   "context": "\" Talis dementia honestiores et uberiores literae putantur , quam illae , quibus legere et scribere didici .",
    "parse": "ADJ Case=Nom|Degree=Cmp|Gender=Fem|InflClass=IndEurX|Number=Plur -> amod"
   },
   {
@@ -1010,7 +898,7 @@
   {
    "leaf": 39,
    "bbox": [
-    788,
+    789,
     970,
     1012,
     1005
@@ -1026,24 +914,8 @@
   {
    "leaf": 39,
    "bbox": [
-    945,
-    1095,
-    1010,
-    1114
-   ],
-   "text": "ma|..",
-   "ocr": "ma|..",
-   "reasons": [
-    "parser can't place it (X, nmod)"
-   ],
-   "context": "Non clament adversus me , quos iam non timeo , dum confiteor tibi , quae vult anima mea , Deus meus , et adquiesco in reprehensione ma | . .",
-   "parse": "X Abbr=Yes -> nmod"
-  },
-  {
-   "leaf": 39,
-   "bbox": [
     51,
-    1525,
+    1524,
     168,
     1554
    ],
@@ -1058,7 +930,7 @@
   {
    "leaf": 40,
    "bbox": [
-    436,
+    437,
     177,
     509,
     205
@@ -1077,7 +949,7 @@
     524,
     175,
     714,
-    205
+    204
    ],
    "text": "utilioribus",
    "ocr": "utilioribus",
@@ -1090,9 +962,25 @@
   {
    "leaf": 40,
    "bbox": [
+    578,
+    454,
+    784,
+    484
+   ],
+   "text": "cantantem*",
+   "ocr": "cantantem*",
+   "reasons": [
+    "parser can't place it (X, punct)"
+   ],
+   "context": "Cur ergo Graecam etiam grammaticam oderam talia cantantem * Nam et Homerus peritus texere tales fabellas , et dulcissime vanus est , et mihi tamen amarus erat puero .",
+   "parse": "X Abbr=Yes -> punct"
+  },
+  {
+   "leaf": 40,
+   "bbox": [
     444,
     616,
-    550,
+    549,
     644
    ],
    "text": "illum.",
@@ -1108,7 +996,7 @@
    "bbox": [
     736,
     735,
-    839,
+    838,
     764
    ],
    "text": "verba",
@@ -1125,7 +1013,7 @@
     697,
     815,
     817,
-    844
+    843
    ],
    "text": "Latina",
    "ocr": "Latina",
@@ -1139,9 +1027,9 @@
    "leaf": 40,
    "bbox": [
     1079,
-    1178,
+    1177,
     1145,
-    1207
+    1206
    ],
    "text": "ista",
    "ocr": "ista",
@@ -1218,39 +1106,7 @@
   {
    "leaf": 41,
    "bbox": [
-    867,
-    826,
-    991,
-    856
-   ],
-   "text": "adulte.",
-   "ocr": "adulte.",
-   "reasons": [
-    "parser can't place it (X, nmod)"
-   ],
-   "context": "sed actum est , ut haberet auctoritatem ad imitandum verum adulte .",
-   "parse": "X Abbr=Yes -> nmod"
-  },
-  {
-   "leaf": 41,
-   "bbox": [
-    26,
-    1034,
-    67,
-    1054
-   ],
-   "text": "na",
-   "ocr": "na",
-   "reasons": [
-    "parser can't place it (X, obl)"
-   ],
-   "context": "divi | na mallem ad nos?fC(Cic .",
-   "parse": "X Abbr=Yes -> obl"
-  },
-  {
-   "leaf": 41,
-   "bbox": [
-    118,
+    117,
     1386,
     174,
     1413
@@ -1264,42 +1120,10 @@
    "parse": "DET Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Plur|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs -> det"
   },
   {
-   "leaf": 41,
-   "bbox": [
-    660,
-    1384,
-    734,
-    1413
-   ],
-   "text": "hinc",
-   "ocr": "hinc",
-   "reasons": [
-    "case doesn't agree with 'verba' (Loc vs Nom)"
-   ],
-   "context": "hinc verba discun | tur , hinc adquiritur eloquentia , rebus persuadendis sententiisque explicandis maxime necessaria .",
-   "parse": "ADV AdvType=Loc|Case=Loc|PronType=Dem -> det"
-  },
-  {
-   "leaf": 41,
-   "bbox": [
-    748,
-    1383,
-    848,
-    1412
-   ],
-   "text": "verba",
-   "ocr": "verba",
-   "reasons": [
-    "subject number doesn't agree with verb 'tur' (Plur vs Sing)"
-   ],
-   "context": "hinc verba discun | tur , hinc adquiritur eloquentia , rebus persuadendis sententiisque explicandis maxime necessaria .",
-   "parse": "NOUN Case=Nom|Gender=Neut|InflClass=IndEurO|Number=Plur -> nsubj"
-  },
-  {
    "leaf": 42,
    "bbox": [
-    356,
-    323,
+    357,
+    322,
     520,
     360
    ],
@@ -1314,9 +1138,9 @@
   {
    "leaf": 42,
    "bbox": [
-    681,
-    451,
-    770,
+    668,
+    450,
+    793,
     469
    ],
    "text": "summa",
@@ -1330,40 +1154,8 @@
   {
    "leaf": 42,
    "bbox": [
-    1229,
-    1159,
-    1325,
-    1188
-   ],
-   "text": "Italia",
-   "ocr": "Italia",
-   "reasons": [
-    "case doesn't agree with 'Teucrorum' (Nom vs Acc)"
-   ],
-   "context": "Proponebatur enim mihi nego - tium animae meae satis inquietum , praemio laudis et dedecoris , vel plagarum metu , ut dicerem verba Iunonis irascentis et dolentis , quod non posset Italia Teucrorum avertere regem , quae numquam lunonem dixisse audieram :",
-   "parse": "ADJ Case=Nom|Gender=Fem|InflClass=IndEurI|Number=Sing -> amod"
-  },
-  {
-   "leaf": 42,
-   "bbox": [
-    359,
-    1279,
-    414,
-    1316
-   ],
-   "text": "gia",
-   "ocr": "gia",
-   "reasons": [
-    "subject number doesn't agree with verb 'cogebamur' (Sing vs Plur)"
-   ],
-   "context": "sed figmentorum poëticorum vesti - gia errantes sequi cogebamur , et tale aliquid dicere solutis verbis , quale poéta dixisset versibus .",
-   "parse": "VERB Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act -> nsubj:pass"
-  },
-  {
-   "leaf": 42,
-   "bbox": [
     972,
-    1559,
+    1558,
     1031,
     1587
    ],
@@ -1395,7 +1187,7 @@
    "leaf": 43,
    "bbox": [
     503,
-    185,
+    186,
     591,
     218
    ],
@@ -1404,14 +1196,14 @@
    "reasons": [
     "number doesn't agree with 'Laudes' (Sing vs Plur)"
    ],
-   "context": "Laudes tuae , Domine , laudes tuae iper scripturas tuas suspenderent palmitem cordis mei , et non raperetur per inania nugarum turpis praeda volatilibus .",
+   "context": "Laudes tuae , Domine , laudes tuae per scripturas tuas suspenderent palmitem cordis mei , et non raperetur per inania nugarum turpis praeda volatilibus .",
    "parse": "DET Case=Nom|Gender=Fem|InflClass=IndEurA|Number=Sing|Number[psor]=Sing|Person[psor]=2|Poss=Yes|PronType=Prs -> det"
   },
   {
    "leaf": 43,
    "bbox": [
     907,
-    194,
+    195,
     983,
     218
    ],
@@ -1420,8 +1212,8 @@
    "reasons": [
     "case doesn't agree with 'laudes' (Nom vs Acc)"
    ],
-   "context": "Laudes tuae , Domine , laudes tuae iper scripturas tuas suspenderent palmitem cordis mei , et non raperetur per inania nugarum turpis praeda volatilibus .",
-   "parse": "DET Case=Nom|Gender=Fem|InflClass=IndEurA|Number=Sing|Number[psor]=Sing|Person[psor]=2|Poss=Yes|PronType=Prs -> det"
+   "context": "Laudes tuae , Domine , laudes tuae per scripturas tuas suspenderent palmitem cordis mei , et non raperetur per inania nugarum turpis praeda volatilibus .",
+   "parse": "DET Case=Nom|Gender=Fem|InflClass=IndEurA|Number=Plur|Number[psor]=Sing|Person[psor]=2|Poss=Yes|PronType=Prs -> det"
   },
   {
    "leaf": 43,
@@ -1429,14 +1221,14 @@
     874,
     270,
     978,
-    308
+    307
    ],
    "text": "turpis",
    "ocr": "turpis",
    "reasons": [
     "case doesn't agree with 'praeda' (Nom vs Abl)"
    ],
-   "context": "Laudes tuae , Domine , laudes tuae iper scripturas tuas suspenderent palmitem cordis mei , et non raperetur per inania nugarum turpis praeda volatilibus .",
+   "context": "Laudes tuae , Domine , laudes tuae per scripturas tuas suspenderent palmitem cordis mei , et non raperetur per inania nugarum turpis praeda volatilibus .",
    "parse": "ADJ Case=Nom|Gender=Fem|InflClass=IndEurI|Number=Sing -> amod"
   },
   {
@@ -1445,15 +1237,31 @@
     147,
     297,
     356,
-    330
+    329
    ],
    "text": "volatilibus.",
    "ocr": "volatilibus.",
    "reasons": [
     "number doesn't agree with 'praeda' (Plur vs Sing)"
    ],
-   "context": "Laudes tuae , Domine , laudes tuae iper scripturas tuas suspenderent palmitem cordis mei , et non raperetur per inania nugarum turpis praeda volatilibus .",
+   "context": "Laudes tuae , Domine , laudes tuae per scripturas tuas suspenderent palmitem cordis mei , et non raperetur per inania nugarum turpis praeda volatilibus .",
    "parse": "ADJ Case=Abl|Gender=Fem|InflClass=IndEurI|Number=Plur -> amod"
+  },
+  {
+   "leaf": 43,
+   "bbox": [
+    389,
+    591,
+    430,
+    612
+   ],
+   "text": "co",
+   "ocr": "co",
+   "reasons": [
+    "parser can't place it (X, obl)"
+   ],
+   "context": "Quid autem mirum , quod in vanitates ita ferebar , et a te , Deus meus , ibam foras , quando mihi imitandi proponebantur homines , qui aliqua facta sua non mala si cum barbarismo aut soloecismo enuntiarent , reprehensi co nfundebantur ;",
+   "parse": "X Abbr=Yes -> obl"
   },
   {
    "leaf": 43,
@@ -1466,48 +1274,32 @@
    "text": "suas",
    "ocr": "suas",
    "reasons": [
-    "case doesn't agree with 'qibidines' (Acc vs Nom)"
+    "case doesn't agree with 'Kibidines' (Acc vs Nom)"
    ],
-   "context": "si autem qibidines suas integris et rite consequentibus verbis copiose ornateque narrarent , laudati gloriabantur ?",
+   "context": "si autem Kibidines suas integris et rite consequentibus verbis copiose ornateque narrarent , laudati gloriabantur ?",
    "parse": "DET Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Plur|Person[psor]=3|Poss=Yes|PronType=Prs|Reflex=Yes -> det"
   },
   {
    "leaf": 43,
    "bbox": [
-    334,
-    622,
-    511,
-    662
-   ],
-   "text": "integris",
-   "ocr": "integris",
-   "reasons": [
-    "case doesn't agree with 'verbis' (Dat vs Abl)"
-   ],
-   "context": "si autem qibidines suas integris et rite consequentibus verbis copiose ornateque narrarent , laudati gloriabantur ?",
-   "parse": "ADJ Case=Dat|Gender=Masc|InflClass=IndEurO|Number=Plur -> amod"
-  },
-  {
-   "leaf": 43,
-   "bbox": [
     422,
-    743,
+    744,
     560,
-    773
+    772
    ],
    "text": "multum",
    "ocr": "multum",
    "reasons": [
     "case doesn't agree with 'misericors' (Acc vs Nom)"
    ],
-   "context": "Vides haec , Domine , et qraces , longanimis et multum misericors et verax .",
+   "context": "Vides haec , Domine , et taces , longanimis et multum misericors et verax .",
    "parse": "DET Case=Acc|Gender=Neut|InflClass=IndEurO|NumType=Card|Number=Sing|PronType=Ind -> det"
   },
   {
    "leaf": 43,
    "bbox": [
-    2,
-    1303,
+    0,
+    1302,
     75,
     1333
    ],
@@ -1516,24 +1308,8 @@
    "reasons": [
     "parser can't place it (X, cc)"
    ],
-   "context": "/ Vide , Domine Deus , et patienter , ut vides , vide , quoodo diligenter observent filii hominum pacta literarum et syllabarum , accepta a prioribus locutoribus , et a te accepta aeterna pacta perpetuae salutis negligant , ut qui illa sonorum vetera placita teneat aut doceat , si contra disciplinam grammaticam sine adspiratione primae syllabae ominem m dixerit , displiceat magis hominibus , quam si contra tua praecepta Avcus T , CoNrzss - B h hominem oderit ,",
+   "context": "/ Vide , Domine Deus , et patienter , ut vides , vide , quomodo diligenter observent filii hominum pacta literarum et syllabarum , accepta a prioribus locutoribus , et a te accepta aeterna pacta perpetuae salutis negligant , ut qui illa sonorum vetera placita teneat aut doceat , si contra disciplinam grammaticam sine adspiratione primae syllabae ominem m dixerit , displiceat magis hominibus , quam si contra tua praecepta Avucus T , CoNrEss - B h hominem oderit ,",
    "parse": "X Abbr=Yes -> cc"
-  },
-  {
-   "leaf": 43,
-   "bbox": [
-    155,
-    1626,
-    192,
-    1670
-   ],
-   "text": "T,",
-   "ocr": "T,",
-   "reasons": [
-    "parser can't place it (X, nsubj)"
-   ],
-   "context": "/ Vide , Domine Deus , et patienter , ut vides , vide , quoodo diligenter observent filii hominum pacta literarum et syllabarum , accepta a prioribus locutoribus , et a te accepta aeterna pacta perpetuae salutis negligant , ut qui illa sonorum vetera placita teneat aut doceat , si contra disciplinam grammaticam sine adspiratione primae syllabae ominem m dixerit , displiceat magis hominibus , quam si contra tua praecepta Avcus T , CoNrzss - B h hominem oderit ,",
-   "parse": "X Abbr=Yes -> nsubj"
   },
   {
    "leaf": 43,
@@ -1541,21 +1317,21 @@
     677,
     1632,
     706,
-    1662
+    1661
    ],
    "text": "B",
    "ocr": "B",
    "reasons": [
     "parser can't place it (X, mark)"
    ],
-   "context": "/ Vide , Domine Deus , et patienter , ut vides , vide , quoodo diligenter observent filii hominum pacta literarum et syllabarum , accepta a prioribus locutoribus , et a te accepta aeterna pacta perpetuae salutis negligant , ut qui illa sonorum vetera placita teneat aut doceat , si contra disciplinam grammaticam sine adspiratione primae syllabae ominem m dixerit , displiceat magis hominibus , quam si contra tua praecepta Avcus T , CoNrzss - B h hominem oderit ,",
+   "context": "/ Vide , Domine Deus , et patienter , ut vides , vide , quomodo diligenter observent filii hominum pacta literarum et syllabarum , accepta a prioribus locutoribus , et a te accepta aeterna pacta perpetuae salutis negligant , ut qui illa sonorum vetera placita teneat aut doceat , si contra disciplinam grammaticam sine adspiratione primae syllabae ominem m dixerit , displiceat magis hominibus , quam si contra tua praecepta Avucus T , CoNrEss - B h hominem oderit ,",
    "parse": "X Abbr=Yes -> mark"
   },
   {
    "leaf": 44,
    "bbox": [
-    346,
-    127,
+    345,
+    128,
     364,
     156
    ],
@@ -1564,7 +1340,7 @@
    "reasons": [
     "parser can't place it (X, mark)"
    ],
-   "context": "/ Vide , Domine Deus , et patienter , ut vides , vide , quoodo diligenter observent filii hominum pacta literarum et syllabarum , accepta a prioribus locutoribus , et a te accepta aeterna pacta perpetuae salutis negligant , ut qui illa sonorum vetera placita teneat aut doceat , si contra disciplinam grammaticam sine adspiratione primae syllabae ominem m dixerit , displiceat magis hominibus , quam si contra tua praecepta Avcus T , CoNrzss - B h hominem oderit ,",
+   "context": "/ Vide , Domine Deus , et patienter , ut vides , vide , quomodo diligenter observent filii hominum pacta literarum et syllabarum , accepta a prioribus locutoribus , et a te accepta aeterna pacta perpetuae salutis negligant , ut qui illa sonorum vetera placita teneat aut doceat , si contra disciplinam grammaticam sine adspiratione primae syllabae ominem m dixerit , displiceat magis hominibus , quam si contra tua praecepta Avucus T , CoNrEss - B h hominem oderit ,",
    "parse": "X Abbr=Yes -> mark"
   },
   {
@@ -1586,74 +1362,26 @@
   {
    "leaf": 44,
    "bbox": [
-    1243,
-    1051,
-    1318,
-    1079
+    1163,
+    1381,
+    1250,
+    1401
    ],
-   "text": "tali-",
-   "ocr": "tali-",
+   "text": "vana",
+   "ocr": "vana",
    "reasons": [
-    "case doesn't agree with 'bus' (Dat vs Abl)"
+    "case doesn't agree with 'victus' (Nom vs Gen)"
    ],
-   "context": "Nam in illis iam quid me foedius fuit , ubi etiam tali - bus displicebam , fallendo innumerabilibus mendaciis - et paedagogum , et magistros , et parentes amore lu - dendi , studio spectandi nugatoria , et imitandi ludicra inquietudine ?",
-   "parse": "DET Case=Dat|Gender=Masc|InflClass=IndEurI|Number=Sing|PronType=Dem -> det"
-  },
-  {
-   "leaf": 44,
-   "bbox": [
-    1268,
-    1130,
-    1316,
-    1160
-   ],
-   "text": "lu-",
-   "ocr": "lu-",
-   "reasons": [
-    "parser can't place it (X, conj)"
-   ],
-   "context": "Nam in illis iam quid me foedius fuit , ubi etiam tali - bus displicebam , fallendo innumerabilibus mendaciis - et paedagogum , et magistros , et parentes amore lu - dendi , studio spectandi nugatoria , et imitandi ludicra inquietudine ?",
-   "parse": "X Abbr=Yes -> conj"
-  },
-  {
-   "leaf": 44,
-   "bbox": [
-    1285,
-    1220,
-    1318,
-    1240
-   ],
-   "text": "pa-",
-   "ocr": "pa-",
-   "reasons": [
-    "parser can't place it (X, nmod)"
-   ],
-   "context": "Furta etiam faciebam de cellario pa - rentum et de mensa , vel gula imperitante , vel ut haberem quod darem pueris , ludum suum mihi , quo pariter utique delectabantur , tamen vendentibus .",
-   "parse": "X Abbr=Yes -> nmod"
+   "context": "In quo etiam ludo fraudulentas victorias , ipse vana excellentiae cupiditate victus , saepe aucupabar .",
+   "parse": "ADJ Case=Nom|Gender=Fem|InflClass=IndEurA|Number=Sing -> amod"
   },
   {
    "leaf": 45,
    "bbox": [
-    880,
-    707,
-    968,
-    726
-   ],
-   "text": "meorum,",
-   "ocr": "o\"um,",
-   "reasons": [
-    "number doesn't agree with 'm' (Plur vs Sing)"
-   ],
-   "context": "custodiebam ilicbam interiore sensu integritatem sensuum m meorum , inque ipsis parvis parvarumque rerum cogitationibus veritate delectabar .",
-   "parse": "DET Case=Gen|Gender=Masc|InflClass=IndEurO|Number=Plur|Number[psor]=Sing|Person[psor]=2|Poss=Yes|PronType=Prs -> det"
-  },
-  {
-   "leaf": 45,
-   "bbox": [
-    11,
-    898,
+    0,
+    897,
     30,
-    917
+    916
    ],
    "text": "n",
    "ocr": "n",
@@ -1668,7 +1396,7 @@
    "bbox": [
     212,
     930,
-    276,
+    275,
     959
    ],
    "text": "mei",
@@ -1676,13 +1404,13 @@
    "reasons": [
     "case doesn't agree with 'dona' (Gen vs Nom)"
    ],
-   "context": "At ista imnia Dei mei dona sunt ;",
+   "context": "At ista omnia Dei mei dona sunt ;",
    "parse": "DET Case=Gen|Gender=Masc|InflClass=IndEurO|Number=Sing|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs -> det"
   },
   {
    "leaf": 45,
    "bbox": [
-    515,
+    516,
     982,
     590,
     1011
@@ -1692,7 +1420,7 @@
    "reasons": [
     "parser can't place it (PRON, orphan)"
    ],
-   "context": "t bona sunt , et haec omnia ego .",
+   "context": "et bona sunt , et haec omnia ego .",
    "parse": "PRON Case=Nom|InflClass=LatAnom|Number=Sing|Person=1|PronType=Prs -> orphan"
   },
   {
@@ -1700,7 +1428,7 @@
    "bbox": [
     111,
     1049,
-    280,
+    279,
     1087
    ],
    "text": "omnibus,",
@@ -1714,7 +1442,7 @@
   {
    "leaf": 46,
    "bbox": [
-    1150,
+    1149,
     502,
     1328,
     531
@@ -1724,13 +1452,13 @@
    "reasons": [
     "number doesn't agree with 'tu' (Plur vs Sing)"
    ],
-   "context": "Amore amoris tui facio istud , recolens vias meas nequissimas in amaritudine recogitationis meae , ut tu dulcescas mihi , dulcedo non fallax , dulcedo felix et secura , et colligens me a dispersione , in qua frustatim discis - sus sum , dum ab uno te aversus in multa evanui .",
+   "context": "Amore amoris tui facio istud , recolens vias meas nequissimas in amaritudine recogitationis meae , ut tu dulcescas mihi , dulcedo non fallax , dulcedo felix et secura , et colligens me a dispersione , in qua frustatim discissus sum , dum ab uno te aversus in multa evanui .",
    "parse": "ADJ Case=Nom|Gender=Masc|InflClass=IndEurI|Number=Plur -> amod"
   },
   {
    "leaf": 46,
    "bbox": [
-    709,
+    710,
     631,
     776,
     652
@@ -1740,32 +1468,16 @@
    "reasons": [
     "case doesn't agree with 'te' (Abl vs Acc)"
    ],
-   "context": "Amore amoris tui facio istud , recolens vias meas nequissimas in amaritudine recogitationis meae , ut tu dulcescas mihi , dulcedo non fallax , dulcedo felix et secura , et colligens me a dispersione , in qua frustatim discis - sus sum , dum ab uno te aversus in multa evanui .",
-   "parse": "DET Case=Abl|Gender=Neut|InflClass=LatPron|NumType=Card|NumValue=1|Number=Sing|PronType=Ind -> det"
-  },
-  {
-   "leaf": 46,
-   "bbox": [
-    1196,
-    622,
-    1331,
-    652
-   ],
-   "text": "evanui.",
-   "ocr": "evanui.",
-   "reasons": [
-    "parser can't place it (X, obl)"
-   ],
-   "context": "Amore amoris tui facio istud , recolens vias meas nequissimas in amaritudine recogitationis meae , ut tu dulcescas mihi , dulcedo non fallax , dulcedo felix et secura , et colligens me a dispersione , in qua frustatim discis - sus sum , dum ab uno te aversus in multa evanui .",
-   "parse": "X Abbr=Yes -> obl"
+   "context": "Amore amoris tui facio istud , recolens vias meas nequissimas in amaritudine recogitationis meae , ut tu dulcescas mihi , dulcedo non fallax , dulcedo felix et secura , et colligens me a dispersione , in qua frustatim discissus sum , dum ab uno te aversus in multa evanui .",
+   "parse": "DET Case=Abl|Gender=Masc|InflClass=LatPron|NumType=Card|NumValue=1|Number=Sing|PronType=Ind -> det"
   },
   {
    "leaf": 46,
    "bbox": [
     735,
-    752,
+    751,
     824,
-    778
+    779
    ],
    "text": "mea,",
    "ocr": "mea,",
@@ -1778,26 +1490,42 @@
   {
    "leaf": 46,
    "bbox": [
-    1209,
-    1230,
-    1334,
-    1255
+    475,
+    823,
+    513,
+    851
    ],
-   "text": "morta-",
-   "ocr": "morta-",
+   "text": "Il.",
+   "ocr": "Il.",
    "reasons": [
-    "case doesn't agree with 'catenae' (Nom vs Gen)"
+    "parser can't place it (X, root)"
    ],
-   "context": "Obsurdueram stridore catenae morta - litatis meae , poena superbiae animae meae ;",
-   "parse": "ADJ Case=Nom|Gender=Fem|InflClass=IndEurA|Number=Sing -> amod"
+   "context": "Il .",
+   "parse": "X Abbr=Yes -> root"
+  },
+  {
+   "leaf": 46,
+   "bbox": [
+    538,
+    863,
+    660,
+    891
+   ],
+   "text": "amari*",
+   "ocr": "amari*",
+   "reasons": [
+    "parser can't place it (X, punct)"
+   ],
+   "context": "Et quid erat , quod me delectabat , nisi amare et amari * Sed non tenebatur modus ab animo usque ad animum , quatenus est luminosus limes amicitiae ;",
+   "parse": "X Abbr=Yes -> punct"
   },
   {
    "leaf": 46,
    "bbox": [
     620,
     1383,
-    751,
-    1413
+    750,
+    1412
    ],
    "text": "tardum",
    "ocr": "tardum",
@@ -1806,22 +1534,6 @@
    ],
    "context": "O tardum gaudium meum !",
    "parse": "ADJ Case=Nom|Gender=Neut|InflClass=IndEurO|Number=Sing -> amod"
-  },
-  {
-   "leaf": 46,
-   "bbox": [
-    1269,
-    1468,
-    1336,
-    1499
-   ],
-   "text": "las-",
-   "ocr": "las-",
-   "reasons": [
-    "parser can't place it (X, cc)"
-   ],
-   "context": "Tacebas tunc , et ego ibam porro longe a te in plura et plura sterilia semina dolorum , superba deiectione et inquieta las - situdine .",
-   "parse": "X Abbr=Yes -> cc"
   }
  ]
 }

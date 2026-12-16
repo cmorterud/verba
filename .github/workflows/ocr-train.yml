@@ -65,14 +65,8 @@ jobs:
       - name: Download scans and check their hashes
         run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE
 
-      - name: Cut checked lines out of the scans (from the prepared pages)
-        run: |
-          python3 tools/ocr/prepare_pages.py sources/$SOURCE/manifest.json scans/$SOURCE /tmp/prepared /tmp/prep-record
-          # the images must be the ones the committed OCR was read from
-          if [ -f ocr/$SOURCE/prepared.json ]; then
-            python3 -c "import json,sys; a=json.load(open('ocr/$SOURCE/prepared.json'))['pages']; b=json.load(open('/tmp/prep-record/prepared.json'))['pages']; bad=[k for k in a if a[k]['prepared_sha256']!=b.get(k,{}).get('prepared_sha256')]; sys.exit('prepared images differ for leaves '+','.join(bad) if bad else 0)"
-          fi
-          python3 tools/ocr/training_lines.py sources/$SOURCE/manifest.json ocr/$SOURCE scans/$SOURCE /tmp/gt --prepared /tmp/prepared
+      - name: Cut checked lines out of the scans
+        run: python3 tools/ocr/training_lines.py sources/$SOURCE/manifest.json ocr/$SOURCE scans/$SOURCE /tmp/gt
 
       - name: Get the starting model (tessdata_best Latin) and tesstrain
         run: |

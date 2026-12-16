@@ -108,20 +108,3 @@ look-alike ("it" / "et"), and places where `grammar_check.py` (the Stanza parser
 disagreement or can't place a word. Tested on Book 1's OCR before review, these flags
 covered all but 8 of the 142 words the review corrected; the 8 were running heads and the
 second halves of split words, whose first halves were flagged.
-
-## Preparing pages
-
-The Archive's processed page images are cropped, sometimes through the first letters of
-a line, and downscaled. Where an item keeps the camera's originals (`_orig_jp2.tar`),
-`add_originals.py` lists them in the manifest, and `fetch_scans.py` downloads them and
-pins their sha256 like any page. `prepare_pages.py` finds the processed page inside its
-original by matching image features, cuts the page out of the original with a margin at
-full resolution, keeping the processed pixels inside the page (with the original's tones
-matched to them). OCR reads that prepared image, and every
-position is mapped back into the processed image's coordinates. `prepared.json` records
-each page's source image, the transform and the measured tilt, so the step can be
-repeated and checked. Words recovered from the margin have positions just outside the
-processed image.
-
-Straightening tilted pages was tried and left out: on Book 1 it lost more letters at line
-starts than it gained, and Tesseract handles a tilt of about a degree by itself.
