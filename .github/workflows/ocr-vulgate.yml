@@ -1,0 +1,143 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+#
+# OCR the whole Vulgate from a public domain scan, split across parallel jobs.
+# Reuses tools/ocr (fetch_scans, ocr_pages, build_words) and the adopted model in
+# tools/ocr/model.json; Vulgate-specific steps live in tools/vulgate. Results go to
+# ocr/vulgate and sources/vulgate/scan-manifest.json on this branch. bible/*.json (the site's
+# current text) is never changed: compare_vulgate.py only flags differences.
+name: OCR the Vulgate
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "sources/vulgate/scan-manifest.json"
+      - "tools/vulgate/plan.py"
+      - "tools/vulgate/shard.py"
+      - ".github/workflows/ocr-vulgate.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: ocr-vulgate-${{ github.ref }}
+
+env:
+  PYTHONUNBUFFERED: "1"
+  SHARDS: 24
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the scan's title page and list every page of Scripture
+        id: plan
+        run: |
+          mkdir -p /tmp/plan
+          python3 tools/vulgate/plan.py sources/vulgate/scan-manifest.json /tmp/plan/shards.json sources/vulgate/discovery.json "$SHARDS"
+          cp sources/vulgate/scan-manifest.json sources/vulgate/discovery.json /tmp/plan/
+          echo "shards=$(python3 -c 'import json; print(json.dumps(list(range(len(json.load(open("/tmp/plan/shards.json")))))))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plan
+          path: /tmp/plan
+
+  ocr:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: /tmp/plan
+      - name: Install Tesseract with its Latin model
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat poppler-utils
+          pip install -q -r tools/ocr/requirements.txt
+      - name: Get the adopted OCR model (tools/ocr/model.json), checking its hash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          eval "$(python3 -c 'import json; m = json.load(open("tools/ocr/model.json")); print("\n".join(f"M_{k.upper()}={v}" for k, v in m.items() if k != "about"))')"
+          mkdir -p /tmp/model
+          gh release download "$M_RELEASE_TAG" -p "$M_ASSET" -D /tmp/model
+          echo "$M_SHA256  /tmp/model/$M_ASSET" | sha256sum -c
+          sudo cp "/tmp/model/$M_ASSET" "$(dirname "$(find /usr/share/tesseract-ocr -name lat.traineddata | head -1)")/"
+          echo "OCR_LANG=$M_LANG" >> "$GITHUB_ENV"
+      - name: List this shard's pages
+        run: python3 tools/vulgate/shard.py split /tmp/plan/scan-manifest.json /tmp/plan/shards.json ${{ matrix.shard }} /tmp/shard.json
+      # Same scan-cache pattern as ocr.yml (PR 3): restore, then save right after
+      # downloading even if it failed, so nothing already fetched is fetched again.
+      # fetch_scans.py skips pages already present whose hash matches the manifest.
+      - name: Restore downloaded scans
+        id: restore-scans
+        uses: actions/cache/restore@v4
+        with:
+          path: scans/vulgate
+          key: scans-vulgate-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: scans-vulgate-${{ matrix.shard }}-
+      - name: Download this shard's pages and pin their hashes
+        run: python3 tools/ocr/fetch_scans.py /tmp/shard.json scans/vulgate --pin
+      - name: Save downloaded scans (also after a failed download)
+        if: always() && steps.restore-scans.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: scans/vulgate
+          key: scans-vulgate-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: OCR
+        run: |
+          mkdir -p /tmp/out/ocr
+          python3 tools/ocr/ocr_pages.py /tmp/shard.json scans/vulgate /tmp/out/ocr
+          cp /tmp/shard.json /tmp/out/shard-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocr-${{ matrix.shard }}
+          path: /tmp/out
+
+  collect:
+    needs: [plan, ocr]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/art
+      - name: Merge the shards
+        run: |
+          cp /tmp/art/plan/scan-manifest.json /tmp/art/plan/discovery.json sources/vulgate/
+          mkdir -p ocr/vulgate
+          for d in /tmp/art/ocr-*; do cp "$d"/ocr/*.json ocr/vulgate/; done
+          python3 tools/vulgate/shard.py merge sources/vulgate/scan-manifest.json /tmp/art/ocr-*/shard-*.json
+          ls ocr/vulgate | wc -l
+      - name: Check words with the Verba engine
+        continue-on-error: true
+        run: node tools/ocr/build_words.js sources/vulgate/scan-manifest.json ocr/vulgate
+      - name: Compare with the current text (flags only)
+        continue-on-error: true
+        run: python3 tools/vulgate/compare_vulgate.py sources/vulgate/scan-manifest.json ocr/vulgate bible
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources/vulgate ocr/vulgate
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -q -m "OCR the Vulgate from scans" -m "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          for i in 1 2 3; do git pull -q --rebase && git push && exit 0; sleep 5; done
+          exit 1
