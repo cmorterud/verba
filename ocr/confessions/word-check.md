@@ -1,202 +1,543 @@
-## confessions: words the engine can't parse
+## confessions: OCR checked with the Verba engine
 
-- Words read from the scans: 5489
-- Parsed as Latin: 5283 (96.5%), not counting 13 abbreviations such as "Psal."
-- Not parsed: 193 (168 distinct). Likely OCR misreadings, or names.
+- Words: 5435. Parse as Latin: 5284 (97.2%).
+- Automatic fixes: 40 split, 10 letter-swap, 73 second-opinion, 1 joined. Reviewed by a person: 0.
+- Flagged for review: 424 (not Latin 123, unusual form 28, Archive OCR differs 262, low confidence 92).
 
-| OCR word | Probable reading | Confidence | Leaf | Name? |
-| --- | --- | ---: | ---: | --- |
-| AURELII | aurei | 75 | 27 |  |
-| Etlaudare | laudare | 91 | 27 | maybe |
-| ethomo | homo | 91 | 27 |  |
-| nescienste. | nesciente | 87 | 27 |  |
-| invocahunt, | inuocabunt | 91 | 27 |  |
-| "ine | fine | 47 | 27 |  |
-| nim | nix | 76 | 27 |  |
-| inipirasti |  | 64 | 27 |  |
-| ministeium | ministerium | 92 | 27 |  |
-| CoNFEss. | confers | 90 | 27 |  |
-| AURELII | aurei | 89 | 28 |  |
-| Etquomodo | quomodo | 92 | 28 | maybe |
-| mdlf | mel | 55 | 28 |  |
-| Ar | as | 58 | 28 | maybe |
-| (ler. | leo | 93 | 28 |  |
-| fransantur, | frangantur | 83 | 28 |  |
-| Quides | quies | 83 | 28 | maybe |
-| l'eus | deus | 42 | 28 |  |
-| LIB. | lis | 94 | 29 |  |
-| desittibi! |  | 88 | 29 |  |
-| ettranquillus | tranquillus | 91 | 29 |  |
-| etunum | unum | 92 | 29 |  |
-| utloquar. | loquar | 92 | 29 |  |
-| Sie | cie | 86 | 29 | maybe |
-| apprehenam | apprehendam | 92 | 29 |  |
-| emn | en | 27 | 29 |  |
-| AURELII | aurei | 91 | 30 |  |
-| Sedtamen | certamen | 85 | 30 | maybe |
-| divitiasusquead |  | 92 | 30 |  |
-| flereautem |  | 90 | 30 |  |
-| LIB. | lis | 20 | 31 |  |
-| lI. | lis | 57 | 31 |  |
-| )auca | arca | 39 | 31 |  |
-| 'erisimilia. | uerisimilia | 65 | 31 |  |
-| juos | ius | 83 | 31 |  |
-| go | ago | 44 | 31 |  |
-| 'Tuautem | autem | 85 | 31 | maybe |
-| hil | nil | 26 | 31 |  |
-| saecuorum, | saeuorum | 68 | 31 |  |
-| pud | lud | 52 | 31 |  |
-| iausae; | causae | 77 | 31 |  |
-| etrerum | rerum | 89 | 31 |  |
-| mutabiliumimmuabiles |  | 79 | 31 |  |
-| irratio'abilium | ratio | 86 | 31 |  |
-| ettemporaliumsempiternae |  | 86 | 31 |  |
-| ationes. | rationes | 91 | 31 |  |
-| miseicors | misericors | 53 | 31 |  |
-| neae | eae | 85 | 31 |  |
-| iuam | uiam | 65 | 31 |  |
-| tihi | mihi | 20 | 31 |  |
-| 1eus? | deus | 42 | 31 |  |
-| ieat | eat | 84 | 31 |  |
-| rimordiis | primordiis | 92 | 31 |  |
-| AURELII | aurei | 89 | 32 |  |
-| disti | isti | 96 | 32 |  |
-| peragitnr, | peragitor | 92 | 32 |  |
-| uteumque | utcumque | 90 | 32 |  |
-| uteumque | utcumque | 81 | 32 |  |
-| Vaepeccatishominum! |  | 89 | 32 | maybe |
-| LIB. | lis | 71 | 33 |  |
-| quemquan | quemquam | 79 | 33 |  |
-| lta | alta | 54 | 33 |  |
-| egentissinium, |  | 89 | 33 |  |
-| etillo | illo | 92 | 33 |  |
-| nonquianullavel |  | 92 | 33 |  |
-| licetprobes, |  | 92 | 33 |  |
-| proque | proaue | 96 | 33 |  |
-| quain | quin | 95 | 33 |  |
-| AURELII | aurei | 90 | 34 |  |
-| Ned | nex | 80 | 34 | maybe |
-| VHI. | hi | 74 | 34 |  |
-| Nonneabinfantiahucpergens |  | 91 | 34 | maybe |
-| veniin | uenia | 89 | 34 |  |
-| discessitilla; |  | 92 | 34 |  |
-| Nonenim | nouerim | 92 | 34 | maybe |
-| [ta | da | 69 | 34 |  |
-| perhaec | perae | 91 | 34 |  |
-| CONF | cond | 0 | 35 |  |
-| LIB. | lis | 88 | 35 |  |
-| cogzebamurmultiplicato |  | 51 | 35 |  |
-| coepirogare |  | 92 | 35 |  |
-| AURELII | aurei | 87 | 36 |  |
-| Ned | nex | 64 | 36 | maybe |
-| cunt | eunt | 95 | 36 |  |
-| Ettamen | certamen | 91 | 36 | maybe |
-| fabel | fames | 93 | 36 |  |
-| ma | ama | 96 | 36 |  |
-| gis | uis | 96 | 36 |  |
-| quostamen |  | 92 | 36 |  |
-| libenterpatiuntur,si |  | 69 | 36 |  |
-| impedianturastudio, |  | 87 | 36 |  |
-| Videista, | uidisti | 92 | 36 | maybe |
-| nondumte | conducte | 84 | 36 |  |
-| eiussale, | iussae | 92 | 36 |  |
-| lI. | lis | 67 | 37 |  |
-| lH! | lu | 41 | 37 |  |
-| sordidarer, | ordinarer | 92 | 37 |  |
-| etin | exin | 81 | 37 |  |
-| AURELII | aurei | 91 | 38 |  |
-| XH. | ah | 71 | 38 |  |
-| discerem,nisicogerer. |  | 23 | 38 |  |
-| auteminvitus |  | 92 | 38 |  |
-| benefacit,etiamsibonumest,quodfacit. |  | 53 | 38 |  |
-| benefacit,etiamsibonumest,quodfacit. |  | 53 | 38 |  |
-| sedbenemihi |  | 91 | 38 |  |
-| llli | illi | 25 | 38 |  |
-| etignominiosae | ignominiosae | 92 | 38 |  |
-| ltade | cade | 49 | 38 |  |
-| etsic | ensis | 88 | 38 |  |
-| poenalesque |  | 92 | 38 |  |
-| meorun; | meorum | 79 | 38 |  |
-| "lalis | lapis | 84 | 39 |  |
-| iamnon | damnom | 85 | 39 |  |
-| emtores; | mores | 91 | 39 |  |
-| Atsiquaeram, |  | 91 | 39 | maybe |
-| nonen, | nomen | 86 | 39 |  |
-| ltem | stem | 66 | 39 |  |
-| huiusincommodo |  | 92 | 39 |  |
-| firmenta: | firment | 79 | 39 |  |
-| AURELII | aurei | 90 | 40 |  |
-| lam | lac | 18 | 40 |  |
-| Troiae | romae | 96 | 40 | maybe |
-| Virgilius | uergilius | 92 | 40 | maybe |
-| itasit, | italia | 86 | 40 |  |
-| meticulosam | periculosam | 92 | 40 |  |
-| tea | rea | 93 | 40 |  |
-| zonscenderint? | conscenderint | 75 | 41 |  |
-| hoec | haec | 70 | 41 |  |
-| ]ta | da | 76 | 41 |  |
-| yero | nero | 70 | 41 |  |
-| AURELII | aurei | 89 | 42 |  |
-| AUGUSTt(NI | auguste | 45 | 42 |  |
-| lovem | ouem | 96 | 42 |  |
-| lovem | ouem | 96 | 42 |  |
-| Danaae | dandae | 92 | 42 | maybe |
-| summasonitu |  | 92 | 42 |  |
-| homun: | domus | 92 | 42 |  |
-| Ettamen | certamen | 72 | 42 | maybe |
-| lunonis | leonis | 84 | 42 |  |
-| Etille | mille | 76 | 42 | maybe |
-| seripturas | scripturas | 90 | 43 |  |
-| miru | mira | 91 | 43 |  |
-| ate, | te | 95 | 43 |  |
-| rum | rus | 49 | 43 |  |
-| consequentious | consequentibus | 86 | 43 |  |
-| 'audati | audaci | 57 | 43 |  |
-| mmanissimo | immanissimo | 91 | 43 |  |
-| jitientem | sitientem | 43 | 43 |  |
-| [uaesivi | quaesiui | 77 | 43 |  |
-| requi"am! | as | 87 | 43 |  |
-| enebroso. | generoso | 92 | 43 |  |
-| tur | fur | 96 | 43 |  |
-| ninor | nitor | 89 | 43 |  |
-| avoavit | auocauit | 90 | 43 |  |
-| onginqua | longinqua | 92 | 43 |  |
-| lederas | dederas | 92 | 43 |  |
-| /ide, | die | 77 | 43 |  |
-| quonodo | quomodo | 91 | 43 |  |
-| locutori'us, | as | 80 | 43 |  |
-| egligant, | eligant | 92 | 43 |  |
-| utquiillasonorum |  | 92 | 43 |  |
-| placitateneataut |  | 92 | 43 |  |
-| Oceat, | coeat | 79 | 43 | maybe |
-| adpiratione | admiratione | 90 | 43 |  |
-| displieat | displiceat | 93 | 43 |  |
-| AucGUsT, | auguste | 63 | 43 |  |
-| CONFESS- | confers | 88 | 43 |  |
-| B | i | 96 | 43 |  |
-| AURELII | aurei | 91 | 44 |  |
-| cumsit | ursit | 92 | 44 |  |
-| nepermentis | reperientis | 91 | 44 |  |
-| L!BER | uer | 82 | 45 |  |
-| lI. | lis | 37 | 45 |  |
-| cusfo. | custos | 85 | 45 |  |
-| diebam | aiebam | 92 | 45 |  |
-| m»o0rum, | rus | 14 | 45 |  |
-| "ugiebam | fugiebam | 75 | 45 |  |
-| laudadile? | laudabile | 91 | 45 |  |
-| »eccabam, | peccabam | 75 | 45 |  |
-| juaerebam; | quaerebam | 92 | 45 |  |
-| neus, | deus | 96 | 45 |  |
-| easerva. | caterua | 86 | 45 |  |
-| lta | alta | 47 | 45 |  |
-| B2 | i | 92 | 45 |  |
-| AURELII | aurei | 91 | 46 |  |
-| nequissimas | aequissimas | 92 | 46 |  |
-| umhrosis | numerosis | 90 | 46 |  |
-| H. | i | 92 | 46 |  |
-| obnubiVbant |  | 1 | 46 |  |
-| etibam | exibam | 88 | 46 |  |
-| ettacebas. | tacebas | 92 | 46 |  |
-| vorteret, | uerteret | 92 | 46 |  |
-| praefi- | praefic | 91 | 46 |  |
 
+### Automatic fixes
+
+| Leaf | OCR read | Now reads | Rule |
+| ---: | --- | --- | --- |
+| 27 | Etlaudare | Et laudare | split |
+| 27 | ethomo | et homo | split |
+| 27 | inte. | in te. | split |
+| 27 | nescienste. | nesciens te. | split |
+| 27 | invocahunt, | invocabunt, | letter-swap |
+| 27 | Doninum, | Dominum, | letter-swap |
+| 27 | e, |  | second-opinion |
+| 27 | A |  | second-opinion |
+| 28 | Etquomodo | Et quomodo | split |
+| 29 | desittibi! | desit tibi! | split |
+| 29 | ettranquillus | et tranquillus | split |
+| 29 | etunum | et unum | split |
+| 29 | utloquar. | ut loquar. | split |
+| 29 | a |  | second-opinion |
+| 29 | a |  | second-opinion |
+| 29 | aniae | ani | second-opinion |
+| 30 | Sedtamen | Sed tamen | split |
+| 30 | a |  | second-opinion |
+| 30 | etadquiescere | et adquiescere | split |
+| 30 | flereautem | flere autem | split |
+| 31 | )auca | )pauca | second-opinion |
+| 31 | 'erisimilia. | 'verisimilia. | second-opinion |
+| 31 | 10n | 10non | second-opinion |
+| 31 | juos | uos | second-opinion |
+| 31 | nutrito'es | nutrito | second-opinion |
+| 31 | go | o | second-opinion |
+| 31 | 'Tuautem | 'Tu autem | split |
+| 31 | iausae; | ausae; | second-opinion |
+| 31 | etrerum | et rerum | split |
+| 31 | neae | eae | second-opinion |
+| 31 | tihi | tibi | letter-swap |
+| 31 | à | a | second-opinion |
+| 32 | uteumque | utcumque | second-opinion |
+| 32 | uteumque | utcumque | second-opinion |
+| 32 | a |  | second-opinion |
+| 33 | quemquan | quemquam | letter-swap |
+| 33 | a |  | second-opinion |
+| 33 | lta | Ita | second-opinion |
+| 33 | egentissinium, | egentissimum, | second-opinion |
+| 33 | etillo | et illo | split |
+| 33 | parva,sed | parva sed | split |
+| 33 | cum[tamen | cum tamen | split |
+| 33 | a |  | second-opinion |
+| 33 | quain | quam | second-opinion |
+| 34 | Ned | Sed | second-opinion |
+| 34 | VHI. | VII. | second-opinion |
+| 34 | veniin | veni in | split |
+| 34 | discessitilla; | discessit illa; | split |
+| 34 | Nonenim | Non enim | split |
+| 34 | [ta | [Ita | second-opinion |
+| 34 | perhaec | per haec | split |
+| 35 | a |  | second-opinion |
+| 35 | a |  | second-opinion |
+| 35 | à | a | second-opinion |
+| 35 | a |  | second-opinion |
+| 36 | Ned | Sed | second-opinion |
+| 36 | a |  | second-opinion |
+| 36 | velillos, | vel illos, | split |
+| 36 | a |  | second-opinion |
+| 36 | a |  | second-opinion |
+| 36 | a |  | second-opinion |
+| 36 | Ettamen | Et tamen | split |
+| 36 | ma | magis | joined |
+| 36 | Videista, | Vide ista, | split |
+| 36 | nondumte | nondum te | split |
+| 36 | eiussale, | eius sale, | split |
+| 37 | inte. | in te. | split |
+| 37 | a |  | second-opinion |
+| 37 | lesu, | Iesu, | second-opinion |
+| 37 | etin | et in | split |
+| 38 | XH. | XII. | second-opinion |
+| 38 | auteminvitus | autem invitus | split |
+| 38 | llli | Illi | second-opinion |
+| 38 | etsic | et sic | split |
+| 38 | meorun; | meorum; | letter-swap |
+| 38 | a |  | second-opinion |
+| 39 |  4micitia |  4Amicitia | second-opinion |
+| 39 | "lalis | "Talis | second-opinion |
+| 39 | iamnon | iam non | split |
+| 39 | ltem | Item | second-opinion |
+| 39 | huiusincommodo | huius incommodo | split |
+| 39 | firmenta: | figmenta: | second-opinion |
+| 40 | itasit, | ita sit, | split |
+| 40 | a |  | second-opinion |
+| 40 | a |  | second-opinion |
+| 40 | a |  | second-opinion |
+| 40 | a |  | second-opinion |
+| 41 | didiei | didici | second-opinion |
+| 41 | o |  | second-opinion |
+| 41 | hoec | hoc | second-opinion |
+| 41 | ]ta | ]Ita | second-opinion |
+| 41 | yero | vero | second-opinion |
+| 42 | ,,4t | ,,4At | second-opinion |
+| 42 | Ettamen | Et tamen | split |
+| 42 | a |  | second-opinion |
+| 42 | lunonis | Iunonis | second-opinion |
+| 42 | Etille | Et ille | split |
+| 42 | o |  | second-opinion |
+| 43 | seripturas | scripturas | letter-swap |
+| 43 | l'oras, | oras, | second-opinion |
+| 43 | rum | cum | second-opinion |
+| 43 | etrite | et rite | split |
+| 43 | 'audati | 'laudati | second-opinion |
+| 43 | a |  | second-opinion |
+| 43 | ninor | minor | letter-swap |
+| 43 | a |  | second-opinion |
+| 43 | quonodo | quomodo | letter-swap |
+| 43 | a |  | second-opinion |
+| 43 | a |  | second-opinion |
+| 43 | o |  | second-opinion |
+| 44 | cumsit | cum sit | split |
+| 45 | a |  | second-opinion |
+| 45 | a |  | second-opinion |
+| 45 | »mnia | omnia | letter-swap |
+| 45 | neus, | meus, | letter-swap |
+| 45 | easerva. | ea serva. | split |
+| 45 | lta | Ita | second-opinion |
+| 46 | a |  | second-opinion |
+| 46 | a |  | second-opinion |
+| 46 | etibam | et ibam | split |
+| 46 | a |  | second-opinion |
+| 46 | ettacebas. | et tacebas. | split |
+| 46 | O |  | second-opinion |
+| 46 | a |  | second-opinion |
+
+
+### Flagged for review
+
+| Leaf | Reads | Archive OCR | Why | Possible readings |
+| ---: | --- | --- | --- | --- |
+| 27 | I. |  | not Latin |  |
+| 27 | valde; | val- | Archive OCR differs |  |
+| 27 | numerus. | nu- | Archive OCR differs |  |
+| 27 | creaturae | crea- | Archive OCR differs |  |
+| 27 | testimonium, | testimo- | Archive OCR differs |  |
+| 27 | inquietum | in- | Archive OCR differs |  |
+| 27 | Da |  | low confidence |  |
+| 27 | mihi, |  | low confidence |  |
+| 27 | invocabunt, | invoca- | Archive OCR differs |  |
+| 27 | "ine |  | not Latin, low confidence | aine, bine, cine, dine, eine, fine |
+| 27 | Dominum, | Do- | Archive OCR differs |  |
+| 27 | nim | inim | not Latin, Archive OCR differs |  |
+| 27 | inipirasti | in- | not Latin, Archive OCR differs |  |
+| 27 | ministeium | ministe- | not Latin, Archive OCR differs |  |
+| 27 | praedicatoris |  | unusual form | prae dicatoris, praedica toris, praedicat oris, praedicator is |
+| 27 | CoNFEss. |  | not Latin |  |
+| 28 | C.M. | C.1. | Archive OCR differs, low confidence |  |
+| 28 | terram? |  | low confidence |  |
+| 28 | Domine | Do- | Archive OCR differs |  |
+| 28 | mdlf | mdi | not Latin, Archive OCR differs, low confidence |  |
+| 28 | quibus | qui- | Archive OCR differs |  |
+| 28 | P |  | not Latin, Archive OCR differs, low confidence |  |
+| 28 | Ar |  | name?, low confidence |  |
+| 28 | essem, | es- | Archive OCR differs |  |
+| 28 | terram | ter- | Archive OCR differs |  |
+| 28 | (ler. |  | not Latin |  |
+| 28 | C. |  | not Latin |  |
+| 28 | quoniam | quo- | Archive OCR differs |  |
+| 28 | fransantur, | fran- | not Latin, Archive OCR differs | frangantur |
+| 28 | nos, |  | low confidence |  |
+| 28 | dissi\| |  | not Latin | dis si |
+| 28 | maiores | maio- | Archive OCR differs |  |
+| 28 | C, |  | not Latin |  |
+| 28 | Quides |  | name? | Qui des, Quid es |
+| 28 | l'eus | Peus | not Latin, Archive OCR differs, low confidence |  |
+| 28 | rogo, |  | low confidence |  |
+| 28 | nisi |  | low confidence |  |
+| 29 | Dominum? | Domi- | Archive OCR differs |  |
+| 29 | misericordissime | misericor- | Archive OCR differs |  |
+| 29 | incomprehensibilis, | incomprehen- | Archive OCR differs |  |
+| 29 | semper | sem- | Archive OCR differs |  |
+| 29 | implens | im- | Archive OCR differs |  |
+| 29 | irasceris, | irasce- | Archive OCR differs |  |
+| 29 | lium; |  | not Latin |  |
+| 29 | Supererogatur |  | unusual form | Super erogatur, Supere rogatur |
+| 29 | quis | 2 | Archive OCR differs |  |
+| 29 | debens; | ebens; | Archive OCR differs |  |
+| 29 | diximus, | dixi- | Archive OCR differs |  |
+| 29 | tacentibus | tacen- | Archive OCR differs |  |
+| 29 | C. |  | not Latin |  |
+| 29 | V. |  | not Latin |  |
+| 29 | amplectar | am- | Archive OCR differs |  |
+| 29 | Dic |  | low confidence |  |
+| 29 | Sie |  | name? |  |
+| 29 | apprehenam | apprehen- | not Latin, Archive OCR differs |  |
+| 29 | 1e | ie | Archive OCR differs, low confidence |  |
+| 29 | uinosa | inosa | Archive OCR differs |  |
+| 29 | emn | mmi | not Latin, Archive OCR differs, low confidence |  |
+| 29 | "is | hi 2 | Archive OCR differs, low confidence |  |
+| 30 | eam |  | low confidence |  |
+| 30 | loquor. |  | low confidence |  |
+| 30 | adversum | ad- | Archive OCR differs |  |
+| 30 | contendo | con- | Archive OCR differs |  |
+| 30 | C. |  | not Latin |  |
+| 30 | misericordiam | misericor- | Archive OCR differs |  |
+| 30 | audivi |  | low confidence |  |
+| 30 | institutionem | insti- | Archive OCR differs |  |
+| 30 | divitiasusquead |  | not Latin |  |
+| 30 | dispositas. | dis- | Archive OCR differs |  |
+| 30 | volebant, | vole- | Archive OCR differs |  |
+| 30 | foris. |  | low confidence |  |
+| 30 | delectationibus, | dele- | Archive OCR differs |  |
+| 30 | flere autem |  | Archive OCR differs |  |
+| 30 | offensiones | flereautemoffensiones | Archive OCR differs |  |
+| 30 | carnis |  | Archive OCR differs |  |
+| 30 | meae; |  | Archive OCR differs |  |
+| 31 | valebant | vale- | Archive OCR differs |  |
+| 31 | sublitis | sub- | Archive OCR differs |  |
+| 31 | lis | llis | Archive OCR differs |  |
+| 31 | ipsi | bsi | Archive OCR differs |  |
+| 31 | vivo. |  | low confidence |  |
+| 31 | hil | o ihil | not Latin, Archive OCR differs, low confidence |  |
+| 31 | saecuorum, | saecu- | not Latin, Archive OCR differs |  |
+| 31 | pud |  | not Latin, low confidence |  |
+| 31 | mutabiliumimmuabiles | mutabiliumimmu- | not Latin, Archive OCR differs |  |
+| 31 | irratio'abilium | irratio- | not Latin, Archive OCR differs |  |
+| 31 | ettemporaliumsempiternae | 'abiliumettemporaliumsempiternae | not Latin, Archive OCR differs |  |
+| 31 | ationes. |  | not Latin | at iones |
+| 31 | miseicors | mise- | not Latin, Archive OCR differs, low confidence |  |
+| 31 | die | dic | Archive OCR differs |  |
+| 31 | iuam |  | not Latin | inam, luam |
+| 31 | tibi | tihi | Archive OCR differs |  |
+| 31 | eminas. |  | unusual form | em inas, emi nas, emmas |
+| 31 | 1eus? | neus? | not Latin, Archive OCR differs, low confidence | deus, heus, meus, reus |
+| 31 | Bos | icat ec | Archive OCR differs, low confidence |  |
+| 31 | iudari |  | unusual form | iu dari, iuda ri, iudan |
+| 31 | Ibi, | bi, | Archive OCR differs |  |
+| 31 | rimordiis | 'imordiis | not Latin, Archive OCR differs | rimor diis |
+| 32 | disti |  | not Latin | dis ti |
+| 32 | auctoritatibus | auctorita- | Archive OCR differs |  |
+| 32 | Domine? | Domi- | Archive OCR differs |  |
+| 32 | et |  | Archive OCR differs |  |
+| 32 | tamen | ettamen | Archive OCR differs |  |
+| 32 | peragitnr, |  | not Latin | peragitur |
+| 32 | hodiernus | ho- | Archive OCR differs |  |
+| 32 | patrum | pa- | Archive OCR differs |  |
+| 32 | existent! | exi- | Archive OCR differs |  |
+| 32 | atque | at- | Archive OCR differs |  |
+| 32 | C. |  | not Latin |  |
+| 32 | Vaepeccatishominum! |  | name? |  |
+| 32 | fecisti | feci- | Archive OCR differs |  |
+| 32 | An |  | low confidence |  |
+| 32 | veptelbdtm | congruenti reprehendar | not Latin, Archive OCR differs, low confidence |  |
+| 33 | exstirpamus | exstir- | Archive OCR differs |  |
+| 33 | eiicimus |  | low confidence |  |
+| 33 | quemquam | quem- | Archive OCR differs |  |
+| 33 | subiectis | sub- | Archive OCR differs |  |
+| 33 | quibus | qui- | Archive OCR differs |  |
+| 33 | imbecillitas | imbecil- | Archive OCR differs |  |
+| 33 | animus | ani- | Archive OCR differs |  |
+| 33 | ignorat? | igno- | Archive OCR differs |  |
+| 33 | nonquianullavel |  | not Latin |  |
+| 33 | aetatis |  | low confidence |  |
+| 33 | accessu | acces- | Archive OCR differs, low confidence |  |
+| 33 | licetprobes, |  | not Latin | licet probes |
+| 33 | cum tamen | cum [tamen]ferri | Archive OCR differs |  |
+| 33 | ]ferri |  | Archive OCR differs |  |
+| 33 | aliquo | ali- | Archive OCR differs |  |
+| 33 | 'Tuitaque, |  | low confidence |  |
+| 33 | membris, | mem- | Archive OCR differs |  |
+| 33 | proque |  | not Latin | pro que, preque |
+| 33 | insinuasti, | iusinuasti, | Archive OCR differs |  |
+| 33 | iubes | iu- | Archive OCR differs |  |
+| 33 | vixisse | vixis- | Archive OCR differs |  |
+| 34 | Quod |  | low confidence |  |
+| 34 | Domine, | Do- | Archive OCR differs |  |
+| 34 | C. |  | not Latin |  |
+| 34 | Nonneabinfantiahucpergens | Nonneabinfantiahucpergens veniin pue- | name?, Archive OCR differs |  |
+| 34 | pueritiam; | pue- | Archive OCR differs |  |
+| 34 | infantiae? | in- | Archive OCR differs |  |
+| 34 | omnia, | ommia, | Archive OCR differs, low confidence |  |
+| 34 | praesonabam |  | unusual form | prae sonabam |
+| 34 | naturalibus | natu- | Archive OCR differs |  |
+| 34 | sonitu | soni- | Archive OCR differs |  |
+| 34 | enunciabam. |  | unusual form |  |
+| 34 | enunciandarum |  | unusual form |  |
+| 34 | ingressus | ingres- | Archive OCR differs |  |
+| 35 | Deus, | Deus,Deus | Archive OCR differs, low confidence |  |
+| 35 | Deus |  | Archive OCR differs, low confidence |  |
+| 35 | expertus | exper- | Archive OCR differs |  |
+| 35 | monentibus, | monen- | Archive OCR differs |  |
+| 35 | linguosis | linguo- | Archive OCR differs |  |
+| 35 | discerem | disce- | Archive OCR differs |  |
+| 35 | vapulabam. | vapula- | Archive OCR differs |  |
+| 35 | vitam |  | low confidence |  |
+| 35 | istam |  | low confidence |  |
+| 35 | aerumnosas | aeru- | Archive OCR differs |  |
+| 35 | cogzebamurmultiplicato | cozebamurmultiplicato | not Latin, Archive OCR differs, low confidence |  |
+| 35 | Invenimus |  | low confidence |  |
+| 35 | Domine, | Do- | Archive OCR differs |  |
+| 35 | sentientes | sen- | Archive OCR differs |  |
+| 35 | exaudire | exau- | Archive OCR differs |  |
+| 35 | coepirogare |  | not Latin | coep irogare, coepi rogare |
+| 35 | invocationem | invocatio- | unusual form, Archive OCR differs |  |
+| 35 | insipientiam | insi- | Archive OCR differs |  |
+| 35 | praegrandi |  | unusual form | prae grandi |
+| 35 | huiuscemodi | huius- | Archive OCR differs |  |
+| 35 | ita |  | low confidence |  |
+| 35 | parvi |  | low confidence |  |
+| 35 | scribendo, |  | low confidence |  |
+| 35 | legendo, |  | low confidence |  |
+| 35 | literis, | lite- | Archive OCR differs |  |
+| 35 | Domine, | Do- | Archive OCR differs |  |
+| 36 | voluisti | volui- | Archive OCR differs |  |
+| 36 | et |  | Archive OCR differs |  |
+| 36 | nemo | etnemo | Archive OCR differs |  |
+| 36 | condoctore | con- | Archive OCR differs |  |
+| 36 | cunt |  | not Latin | eunt |
+| 36 | conlusore | con- | Archive OCR differs |  |
+| 36 | C. |  | not Latin |  |
+| 36 | X. |  | not Latin |  |
+| 36 | ordinator | ordi- | Archive OCR differs |  |
+| 36 | peccatorum | peccato- | Archive OCR differs |  |
+| 36 | Domiue | Domine | Archive OCR differs |  |
+| 36 | fabel |  | not Latin |  |
+| 36 | magis | ma | Archive OCR differs |  |
+| 36 | ludosque | lu- | Archive OCR differs |  |
+| 36 | quostamen |  | not Latin | quo stamen, quos tamen |
+| 36 | libenterpatiuntur,si |  | not Latin |  |
+| 36 | spectaculis | spectacu- | Archive OCR differs |  |
+| 36 | impedianturastudio, |  | not Latin |  |
+| 36 | edenda | eden- | Archive OCR differs |  |
+| 36 | Vide ista, | Videista, Domine, misericordi- | Archive OCR differs |  |
+| 36 | misericorditer, | misericordi- | unusual form, Archive OCR differs | misericordi ter |
+| 36 | et |  | Archive OCR differs |  |
+| 36 | nondum te | nondunmte | Archive OCR differs |  |
+| 36 | C. |  | not Latin |  |
+| 36 | signabar | signabariam | Archive OCR differs |  |
+| 36 | iam |  | Archive OCR differs |  |
+| 36 | speravit |  | low confidence |  |
+| 37 | custos | cu- | Archive OCR differs |  |
+| 37 | baptismum | ba- | Archive OCR differs |  |
+| 37 | Ecclesiae | Ec- | Archive OCR differs |  |
+| 37 | quoniam | quo- | Archive OCR differs |  |
+| 37 | parturiebat | parturie- | Archive OCR differs |  |
+| 37 | festinabunda, |  | unusual form |  |
+| 37 | mundatio | mun- | unusual form, Archive OCR differs |  |
+| 37 | sordidarer, | sordida- | not Latin, Archive OCR differs | sordi darer |
+| 37 | serviebat; | ser- | Archive OCR differs |  |
+| 37 | vulneretur | vulnere- | Archive OCR differs |  |
+| 38 | C. |  | not Latin |  |
+| 38 | minus, | mi- | Archive OCR differs |  |
+| 38 | tamen, | ta- | Archive OCR differs |  |
+| 38 | fiebat, |  | low confidence |  |
+| 38 | nec |  | low confidence |  |
+| 38 | enim |  | Archive OCR differs, low confidence |  |
+| 38 | discerem,nisicogerer. | enimdiscerem,nisicogerer. | not Latin, Archive OCR differs, low confidence |  |
+| 38 | benefacit,etiamsibonumest,quodfacit. | bene facit, etiamsibonumest,quodfíacit. | not Latin, Archive OCR differs, low confidence |  |
+| 38 | sedbenemihi |  | not Latin |  |
+| 38 | adsatiandas |  | unusual form | ad satiandas |
+| 38 | et |  | Archive OCR differs |  |
+| 38 | ignominiosae | etignominiosae | Archive OCR differs |  |
+| 38 | instabant, | insta- | Archive OCR differs |  |
+| 38 | ltade |  | not Latin, low confidence |  |
+| 38 | [aciebas | faciebasmihi, | Archive OCR differs, low confidence |  |
+| 38 | mihi, |  | Archive OCR differs, low confidence |  |
+| 38 | retribuebas | retribue- | Archive OCR differs |  |
+| 38 | lussisti |  | low confidence |  |
+| 38 | C. |  | not Latin |  |
+| 38 | XII. | XIII. | Archive OCR differs, low confidence |  |
+| 38 | minus | mi- | Archive OCR differs |  |
+| 38 | poenalesque |  | not Latin |  |
+| 38 | vanitate | va- | Archive OCR differs |  |
+| 38 | legam, |  | low confidence |  |
+| 38 | scriptum | scri- | Archive OCR differs |  |
+| 38 | meorum; | meorun; | Archive OCR differs |  |
+| 38 | Didonem | Dido- | Archive OCR differs |  |
+| 38 | interea | inter- | Archive OCR differs |  |
+| 39 | autem | au- | Archive OCR differs |  |
+| 39 | cogitationis | cogitatio- | Archive OCR differs |  |
+| 39 | et |  | Archive OCR differs, low confidence |  |
+| 39 | terra | etterra | Archive OCR differs, low confidence |  |
+| 39 | uberiores | ube- | Archive OCR differs |  |
+| 39 | secreti, |  | low confidence |  |
+| 39 | quam |  | low confidence |  |
+| 39 | malarum | ma- | Archive OCR differs |  |
+| 39 | emtores; |  | not Latin | em tores |
+| 39 | respondebunt, | respon- | Archive OCR differs |  |
+| 39 | Atsiquaeram, |  | name? |  |
+| 39 | respondebunt, | responde- | Archive OCR differs |  |
+| 39 | obliviscatur, | oblivi- | Archive OCR differs |  |
+| 40 | potius | po- | Archive OCR differs |  |
+| 40 | lam |  | not Latin, low confidence |  |
+| 40 | Troiae |  | name? |  |
+| 40 | C. |  | not Latin |  |
+| 40 | Homerus |  | unusual form |  |
+| 40 | Virgilius |  | name? |  |
+| 40 | adspergebat | adsper- | Archive OCR differs |  |
+| 40 | narrationum. | narra- | Archive OCR differs |  |
+| 40 | vehementer. | ve- | Archive OCR differs |  |
+| 40 | nutricum, | nutri- | Archive OCR differs |  |
+| 40 | poenali |  | unusual form | poenah |
+| 40 | docentibus, | do- | Archive OCR differs |  |
+| 40 | auribus | auri- | Archive OCR differs |  |
+| 40 | meticulosam |  | not Latin |  |
+| 40 | legibus | legi- | Archive OCR differs |  |
+| 40 | tea |  | not Latin |  |
+| 40 | pestifera, | pe- | Archive OCR differs |  |
+| 40 | C. | €. | not Latin, Archive OCR differs |  |
+| 40 | deficiam | defi- | Archive OCR differs |  |
+| 41 | dulcescas | dulce- | Archive OCR differs |  |
+| 41 | tentatione | tentatio- | Archive OCR differs |  |
+| 41 | lego |  | low confidence |  |
+| 41 | C. |  | not Latin |  |
+| 41 | Quousque | Quous- | Archive OCR differs |  |
+| 41 | formidolosum, | formido- | Archive OCR differs |  |
+| 41 | zonscenderint? |  | not Latin |  |
+| 41 | adulterantem? | adulteran- | Archive OCR differs |  |
+| 41 | adulterium, | adulte- | Archive OCR differs |  |
+| 41 | paenulatorum | paenu- | Archive OCR differs |  |
+| 41 | pulvere | ulvere | Archive OCR differs |  |
+| 41 | haec | aec | Archive OCR differs |  |
+| 41 | Homerus, |  | unusual form |  |
+| 41 | divina | divi- | Archive OCR differs |  |
+| 41 | nos?** |  | low confidence |  |
+| 41 | hominibus | homi- | Archive OCR differs |  |
+| 41 | videretur |  | low confidence |  |
+| 41 | imitatus. |  | low confidence |  |
+| 41 | hominum | homi- | Archive OCR differs |  |
+| 41 | discuntur, | discun- | Archive OCR differs |  |
+| 41 | aureum, | au- | Archive OCR differs |  |
+| 42 | Terentius |  | unusual form | Terent ius, torentius |
+| 42 | lovem |  | not Latin | lo vem, iovem, levem |
+| 42 | lovem |  | not Latin | lo vem, iovem, levem |
+| 42 | Danaae |  | name? | Da naae, damaae |
+| 42 | mulieri.* |  | low confidence |  |
+| 42 | Deum? |  | low confidence |  |
+| 42 | summasonitu |  | not Latin | summa sonitu |
+| 42 | homun: |  | not Latin |  |
+| 42 | lubens.** |  | low confidence |  |
+| 42 | hane | hanc | Archive OCR differs |  |
+| 42 | perpetratur. | perpetra- | Archive OCR differs |  |
+| 42 | Non |  | low confidence |  |
+| 42 | accuso |  | low confidence |  |
+| 42 | pretiosa; | pre- | Archive OCR differs |  |
+| 42 | propinabatur | propina- | Archive OCR differs |  |
+| 42 | caedebamur, | caede- | Archive OCR differs |  |
+| 42 | licebat. | lice- | Archive OCR differs |  |
+| 42 | C. |  | not Latin |  |
+| 42 | XVI. | XVII. | Archive OCR differs, low confidence |  |
+| 42 | deliramentis | delira- | Archive OCR differs |  |
+| 42 | negotium | nego- | Archive OCR differs |  |
+| 42 | Iunonem |  | low confidence |  |
+| 42 | poéticorum |  | low confidence |  |
+| 42 | vestigia | vesti- | Archive OCR differs |  |
+| 43 | ingenium | ingeni- | Archive OCR differs |  |
+| 43 | scripturas | seripturas | Archive OCR differs |  |
+| 43 | transgressoribus |  | low confidence |  |
+| 43 | C. |  | not Latin |  |
+| 43 | XVII. | XVIII. | Archive OCR differs |  |
+| 43 | miru |  | not Latin | mi ru |
+| 43 | m, |  | not Latin |  |
+| 43 | vanitates | va- | Archive OCR differs |  |
+| 43 | ate, |  | not Latin |  |
+| 43 | enuntiarent, | enuntia- | Archive OCR differs |  |
+| 43 | libidines |  | low confidence |  |
+| 43 | consequentious | consequenti- | not Latin, Archive OCR differs |  |
+| 43 | ornateque | Oornateque | Archive OCR differs |  |
+| 43 | aces, |  | low confidence |  |
+| 43 | mmanissimo |  | not Latin | inmanissimo |
+| 43 | jitientem | jiitientem | not Latin, Archive OCR differs, low confidence | jit ientem |
+| 43 | [uaesivi |  | not Latin | uae sivi, uaes ivi |
+| 43 | requi"am! | requi- | unusual form, Archive OCR differs | re quiam |
+| 43 | enebroso. |  | not Latin |  |
+| 43 | tur |  | not Latin |  |
+| 43 | minor | ninor | Archive OCR differs |  |
+| 43 | avoavit | avo- | not Latin, Archive OCR differs |  |
+| 43 | onginqua |  | not Latin |  |
+| 43 | lederas |  | not Latin |  |
+| 43 | es |  | Archive OCR differs, low confidence |  |
+| 43 | 'geno | 'geno denim | Archive OCR differs |  |
+| 43 | d |  | not Latin, Archive OCR differs |  |
+| 43 | enim | denim | Archive OCR differs |  |
+| 43 | /ide, | Vide , | not Latin, Archive OCR differs | dide, fide, nide, ride, side, uide |
+| 43 | quomodo | quo- | Archive OCR differs |  |
+| 43 | litearum | lite- | unusual form, Archive OCR differs | lite arum |
+| 43 | locutori'us, | locutori- | unusual form, Archive OCR differs |  |
+| 43 | egligant, |  | not Latin |  |
+| 43 | utquiillasonorum |  | not Latin |  |
+| 43 | placitateneataut |  | not Latin |  |
+| 43 | Oceat, |  | name? | Oce at, occat |
+| 43 | adpiratione | ad- | not Latin, Archive OCR differs |  |
+| 43 | displieat | displi- | not Latin, Archive OCR differs |  |
+| 44 | quemlibet | quem- | Archive OCR differs |  |
+| 44 | quisquam | quis- | Archive OCR differs |  |
+| 44 | literarum | litera- | Archive OCR differs |  |
+| 44 | habitans | habi- | Archive OCR differs |  |
+| 44 | poenales |  | unusual form |  |
+| 44 | illicitas | illici- | Archive OCR differs |  |
+| 44 | de | poenales Ax | Archive OCR differs, low confidence |  |
+| 44 | quaerit, | quae- | Archive OCR differs |  |
+| 44 | immanissimo | immanis- | Archive OCR differs |  |
+| 44 |  insectans, |  | low confidence |  |
+| 44 | linuae | lin- | Archive OCR differs |  |
+| 44 | nepermentis |  | not Latin |  |
+| 44 | filotéio | uae urorem | not Latin, Archive OCR differs, low confidence |  |
+| 44 | cavet, |  | low confidence |  |
+| 44 | C. |  | not Latin |  |
+| 44 | iacebam | iace- | Archive OCR differs |  |
+| 44 | invidere. | invi- | Archive OCR differs |  |
+| 44 | turpitudinis, | tur- | Archive OCR differs |  |
+| 44 | talibus | tali- | Archive OCR differs |  |
+| 44 | ludendi, | lu- | Archive OCR differs |  |
+| 44 | parentum | pa- | Archive OCR differs |  |
+| 44 | e | pa- ha- | Archive OCR differs, low confidence |  |
+| 44 | berem |  | not Latin | be rem, herem, betem |
+| 44 | excellentiae | ex- | Archive OCR differs |  |
+| 44 | deprehenderem, | depre- | Archive OCR differs |  |
+| 44 | cedere | ce- | Archive OCR differs |  |
+| 44 | puerilis? |  | low confidence |  |
+| 45 | Nam |  | low confidence |  |
+| 45 | pilulis |  | unusual form | piluhs |
+| 45 | aurum, | au- | Archive OCR differs |  |
+| 45 | succedentibus | suc- | Archive OCR differs |  |
+| 45 | Humilitatis |  | low confidence |  |
+| 45 | aisti: |  | unusual form | ais ti, alsti, sisti |
+| 45 | C. |  | not Latin |  |
+| 45 | voluisses. | vo- | Archive OCR differs |  |
+| 45 | sentiebam, | sen- | Archive OCR differs |  |
+| 45 | secretis. |  | low confidence |  |
+| 45 | cusfo. | custo- | not Latin, Archive OCR differs | cusso |
+| 45 | diebam |  | not Latin |  |
+| 45 | m»o0rum, | mco- | Archive OCR differs, low confidence |  |
+| 45 | cogitationibus | cogita- | Archive OCR differs |  |
+| 45 | veritate.delectabar. |  | not Latin | veritate delectabar |
+| 45 | "ugiebam |  | not Latin | fugiebam, mugiebam, rugiebam |
+| 45 | in | n | Archive OCR differs |  |
+| 45 | laudadile? |  | not Latin |  |
+| 45 | omnia | »mnia | Archive OCR differs |  |
+| 45 | »t |  | not Latin |  |
+
+...and 24 more in words.json.
