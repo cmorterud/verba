@@ -41,7 +41,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 # Where the bucket's web/ folder is served (a public R2 URL or a custom domain, no
 # trailing slash after "web/"). Until it is set, the reader links to the pages at the
 # library instead of showing them.
-IMAGE_BASE = ""
+IMAGE_BASE = "https://verba-scans.codymorterud.com/web/"
 
 # Each text: its folder on the site, and its scans, primary (the printing the site's text
 # is checked against) first. "manifest" is relative to sources/<id>/.

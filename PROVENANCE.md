@@ -84,6 +84,7 @@ Where the OCR's reading was changed by a logged rule, the popup says so.
   Cloudflare dashboard (R2, the bucket, Settings, Public access): a custom domain on a zone
   in the same Cloudflare account gets Cloudflare's cache; the `r2.dev` address is
   rate-limited and meant for testing. Then `IMAGE_BASE = "https://<that address>/web/"`.
+  Verba's bucket is served at `https://verba-scans.codymorterud.com/`.
 
 Cost: R2 has no egress fees. The free tier is 10 GB-month of storage and 10 million reads
 a month; a page image is read once per visitor and then cached by the browser (and by
