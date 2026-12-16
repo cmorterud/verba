@@ -4450,8 +4450,9 @@
    962
   ],
   "ocr": "custo.",
-  "reading": "custo.",
-  "by": "Claude Haiku 5.5 (read from the page image)"
+  "reading": "custodiebam",
+  "by": "Claude (read from the page image)",
+  "note": "second pass: 'custo.' is custo-diebam with the hyphen read as a period (Claude Haiku 5.5 had kept 'custo.')"
  },
  {
   "leaf": 45,
@@ -11132,5 +11133,6737 @@
   "ocr": "vides",
   "reading": "vides",
   "by": "Claude Haiku 5.5 (read from the page image)"
+ },
+ {
+  "leaf": 129,
+  "bbox": [
+   700,
+   301,
+   878,
+   397
+  ],
+  "ocr": "pear",
+  "reading": "voluntatis",
+  "by": "Claude (read from the page image)",
+  "note": "the word under a pen stroke is voluntatis ('liberum voluntatis arbitrium'); the stray 'i' is part of the stroke"
+ },
+ {
+  "leaf": 129,
+  "bbox": [
+   912,
+   301,
+   948,
+   341
+  ],
+  "ocr": "i",
+  "reading": "",
+  "by": "Claude (read from the page image)",
+  "note": "the word under a pen stroke is voluntatis ('liberum voluntatis arbitrium'); the stray 'i' is part of the stroke"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   1302,
+   994,
+   1391,
+   1032
+  ],
+  "ocr": "val.",
+  "reading": "valde;",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   82,
+   1046,
+   155,
+   1096
+  ],
+  "ocr": "de;",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   1216,
+   1720,
+   1389,
+   1760
+  ],
+  "ocr": "invocabunt,",
+  "reading": "invocabunt,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   1298,
+   1831,
+   1390,
+   1871
+  ],
+  "ocr": "Dominum,",
+  "reading": "Dominum,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   334,
+   1287,
+   552,
+   1340
+  ],
+  "ocr": "impleo?",
+  "reading": "impleo?",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   1243,
+   1250,
+   1349,
+   1314
+  ],
+  "ocr": "tace",
+  "reading": "tacentibus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   1370,
+   1267,
+   1420,
+   1293
+  ],
+  "ocr": "ntibus",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 30,
+  "bbox": [
+   514,
+   734,
+   552,
+   773
+  ],
+  "ocr": "s?",
+  "reading": "si",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 30,
+  "bbox": [
+   565,
+   733,
+   817,
+   787
+  ],
+  "ocr": "eniquitates",
+  "reading": "iniquitates",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 30,
+  "bbox": [
+   1258,
+   2112,
+   1376,
+   2150
+  ],
+  "ocr": "deectationibus,",
+  "reading": "delectationibus,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   586,
+   1414,
+   821,
+   1452
+  ],
+  "ocr": "omniu",
+  "reading": "omnium",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   797,
+   1409,
+   826,
+   1466
+  ],
+  "ocr": "m",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   1209,
+   1413,
+   1386,
+   1452
+  ],
+  "ocr": "immutabiles",
+  "reading": "immutabiles",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   1162,
+   1469,
+   1384,
+   1508
+  ],
+  "ocr": "irrati",
+  "reading": "irrationabilium",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   1337,
+   1460,
+   1387,
+   1526
+  ],
+  "ocr": "onabilium",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   54,
+   1968,
+   178,
+   2008
+  ],
+  "ocr": "dicat",
+  "reading": "dicat",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   717,
+   1591,
+   1017,
+   1655
+  ],
+  "ocr": "Vaepeccatis",
+  "reading": "Vae peccatis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   461,
+   1233,
+   654,
+   1299
+  ],
+  "ocr": "nullavel",
+  "reading": "nulla vel",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 34,
+  "bbox": [
+   1147,
+   1757,
+   1216,
+   1796
+  ],
+  "ocr": "ita",
+  "reading": "Ita",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 35,
+  "bbox": [
+   812,
+   775,
+   1082,
+   803
+  ],
+  "ocr": "cogebamur",
+  "reading": "cogebamur",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   618,
+   1846,
+   734,
+   1887
+  ],
+  "ocr": "Videista,",
+  "reading": "Vide ista,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   1160,
+   2182,
+   1225,
+   2221
+  ],
+  "ocr": "eiu",
+  "reading": "eius",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 36,
+  "bbox": [
+   1246,
+   2175,
+   1387,
+   2239
+  ],
+  "ocr": "ssale,",
+  "reading": "sale,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   842,
+   523,
+   938,
+   567
+  ],
+  "ocr": "est,",
+  "reading": "est,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   970,
+   519,
+   1082,
+   570
+  ],
+  "ocr": "quod",
+  "reading": "quod",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   1110,
+   518,
+   1130,
+   558
+  ],
+  "ocr": "f",
+  "reading": "facit.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 38,
+  "bbox": [
+   1138,
+   521,
+   1261,
+   561
+  ],
+  "ocr": "acit.",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   1155,
+   424,
+   1398,
+   478
+  ],
+  "ocr": "cogitationis",
+  "reading": "cogitationis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   513,
+   928,
+   638,
+   968
+  ],
+  "ocr": "\"Talis",
+  "reading": "Talis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 39,
+  "bbox": [
+   595,
+   2155,
+   1026,
+   2197
+  ],
+  "ocr": "huiusincommodo",
+  "reading": "huius incommodo",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   884,
+   1476,
+   921,
+   1523
+  ],
+  "ocr": "I,",
+  "reading": "I,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   792,
+   632,
+   877,
+   680
+  ],
+  "ocr": ",,At",
+  "reading": ",,At",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   974,
+   1307,
+   1105,
+   1335
+  ],
+  "ocr": "bonae",
+  "reading": "bonae",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 42,
+  "bbox": [
+   1185,
+   1738,
+   1402,
+   1777
+  ],
+  "ocr": "lunonem",
+  "reading": "Iunonem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   77,
+   1845,
+   221,
+   1896
+  ],
+  "ocr": "Vide,",
+  "reading": "Vide,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   1316,
+   1851,
+   1424,
+   1893
+  ],
+  "ocr": "quomodo",
+  "reading": "quomodo",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   1028,
+   2180,
+   1253,
+   2229
+  ],
+  "ocr": "dixerit,",
+  "reading": "dixerit,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   1271,
+   2175,
+   1424,
+   2229
+  ],
+  "ocr": "displiceat",
+  "reading": "displiceat",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   1326,
+   1607,
+   1388,
+   1645
+  ],
+  "ocr": "iudendi,",
+  "reading": "ludendi,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 44,
+  "bbox": [
+   1315,
+   1771,
+   1389,
+   1812
+  ],
+  "ocr": "haberem",
+  "reading": "haberem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   1261,
+   416,
+   1383,
+   458
+  ],
+  "ocr": "ferulis",
+  "reading": "ferulis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   1170,
+   867,
+   1385,
+   906
+  ],
+  "ocr": "secretissimae",
+  "reading": "secretissimae",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   1260,
+   992,
+   1283,
+   1018
+  ],
+  "ocr": "m",
+  "reading": "meorum,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   1288,
+   990,
+   1383,
+   1017
+  ],
+  "ocr": ":0rum,",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   264,
+   1095,
+   456,
+   1135
+  ],
+  "ocr": "veritate",
+  "reading": "veritate",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   474,
+   1094,
+   752,
+   1135
+  ],
+  "ocr": "delectabar.",
+  "reading": "delectabar.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   1153,
+   1654,
+   1386,
+   1695
+  ],
+  "ocr": "confusiones,",
+  "reading": "confusiones,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   441,
+   718,
+   586,
+   760
+  ],
+  "ocr": "carnis",
+  "reading": "carnis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   614,
+   717,
+   818,
+   760
+  ],
+  "ocr": "habebunt",
+  "reading": "habebunt",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   405,
+   1000,
+   448,
+   1049
+  ],
+  "ocr": "T,",
+  "reading": "7,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   1248,
+   1056,
+   1402,
+   1096
+  ],
+  "ocr": "coelorum,",
+  "reading": "coelorum,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   1268,
+   1110,
+   1401,
+   1152
+  ],
+  "ocr": "efferbui",
+  "reading": "efferbui",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   1242,
+   1503,
+   1399,
+   1544
+  ],
+  "ocr": "Domine,",
+  "reading": "Domine,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   1277,
+   1908,
+   1401,
+   1937
+  ],
+  "ocr": "meorum,",
+  "reading": "meorum,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   1334,
+   2176,
+   1394,
+   2213
+  ],
+  "ocr": "vicina",
+  "reading": "vicina",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 48,
+  "bbox": [
+   542,
+   1682,
+   780,
+   1731
+  ],
+  "ocr": "indicavit;",
+  "reading": "indicavit;",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   1254,
+   306,
+   1399,
+   348
+  ],
+  "ocr": "sensibus",
+  "reading": "sensibus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   1309,
+   712,
+   1406,
+   740
+  ],
+  "ocr": "modum",
+  "reading": "modum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   74,
+   1046,
+   280,
+   1082
+  ],
+  "ocr": "extrema",
+  "reading": "extrema",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   1318,
+   1093,
+   1412,
+   1134
+  ],
+  "ocr": "Habent",
+  "reading": "Habent",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   1331,
+   1263,
+   1416,
+   1303
+  ],
+  "ocr": "itaque",
+  "reading": "itaque",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   1309,
+   1543,
+   1416,
+   1583
+  ],
+  "ocr": "beatificis",
+  "reading": "beatificis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   1296,
+   1824,
+   1419,
+   1865
+  ],
+  "ocr": "delectatus?",
+  "reading": "delectatus?",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   1342,
+   1948,
+   1425,
+   1991
+  ],
+  "ocr": "potius",
+  "reading": "potius",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   750,
+   1998,
+   899,
+   2047
+  ],
+  "ocr": "erat,f",
+  "reading": "erat,“",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   87,
+   2110,
+   314,
+   2153
+  ],
+  "ocr": "animus.^",
+  "reading": "animus.“",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 53,
+  "bbox": [
+   395,
+   315,
+   597,
+   368
+  ],
+  "ocr": "quidqu",
+  "reading": "quidquam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 53,
+  "bbox": [
+   614,
+   328,
+   690,
+   355
+  ],
+  "ocr": "am",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 53,
+  "bbox": [
+   1109,
+   590,
+   1136,
+   654
+  ],
+  "ocr": "i",
+  "reading": "incorruptibilis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 53,
+  "bbox": [
+   1151,
+   594,
+   1387,
+   648
+  ],
+  "ocr": "ncorruptibilis",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 54,
+  "bbox": [
+   1276,
+   1224,
+   1389,
+   1259
+  ],
+  "ocr": "tantumdem,",
+  "reading": "tantumdem,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 56,
+  "bbox": [
+   1258,
+   1945,
+   1378,
+   1998
+  ],
+  "ocr": "ignis",
+  "reading": "ignis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 57,
+  "bbox": [
+   1230,
+   361,
+   1390,
+   402
+  ],
+  "ocr": "subveniendum",
+  "reading": "subveniendum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 57,
+  "bbox": [
+   1232,
+   417,
+   1391,
+   458
+  ],
+  "ocr": "dolendum",
+  "reading": "dolendum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 57,
+  "bbox": [
+   1311,
+   527,
+   1390,
+   569
+  ],
+  "ocr": "hominum",
+  "reading": "hominum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 57,
+  "bbox": [
+   1289,
+   1034,
+   1387,
+   1073
+  ],
+  "ocr": "bullientis",
+  "reading": "bullientis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 57,
+  "bbox": [
+   1272,
+   1099,
+   1388,
+   1143
+  ],
+  "ocr": "que",
+  "reading": "quos",
+  "by": "Claude (read from the page image)",
+  "note": "the s is broken in the 1837 print; same plate reads quos in 1886"
+ },
+ {
+  "leaf": 57,
+  "bbox": [
+   1307,
+   1258,
+   1384,
+   1297
+  ],
+  "ocr": "doIores",
+  "reading": "doIores",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 58,
+  "bbox": [
+   1337,
+   1240,
+   1433,
+   1279
+  ],
+  "ocr": "longe",
+  "reading": "longe",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 59,
+  "bbox": [
+   1344,
+   1097,
+   1407,
+   1136
+  ],
+  "ocr": "discebam",
+  "reading": "discebam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 59,
+  "bbox": [
+   1218,
+   1728,
+   1316,
+   1755
+  ],
+  "ocr": "con",
+  "reading": "concupiscebam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 59,
+  "bbox": [
+   1332,
+   1728,
+   1412,
+   1755
+  ],
+  "ocr": "cupiscebam",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 59,
+  "bbox": [
+   1303,
+   1783,
+   1411,
+   1812
+  ],
+  "ocr": "surgere",
+  "reading": "surgere",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 59,
+  "bbox": [
+   1337,
+   2063,
+   1412,
+   2090
+  ],
+  "ocr": "neque",
+  "reading": "neque",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 59,
+  "bbox": [
+   1228,
+   2119,
+   1412,
+   2161
+  ],
+  "ocr": "persuaserat.",
+  "reading": "persuaserat.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   1278,
+   290,
+   1402,
+   340
+  ],
+  "ocr": "quocoqíav,",
+  "reading": "φιλοσοφίαν,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   28,
+   398,
+   31,
+   405
+  ],
+  "ocr": "X",
+  "reading": "",
+  "by": "Claude (read from the page image)",
+  "note": "a speck, not a letter"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   855,
+   562,
+   1296,
+   615
+  ],
+  "ocr": "demonstrantur;",
+  "reading": "demonstrantur;",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   1260,
+   554,
+   1304,
+   619
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   1193,
+   789,
+   1400,
+   828
+  ],
+  "ocr": "clementa",
+  "reading": "elementa",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   81,
+   831,
+   207,
+   873
+  ],
+  "ocr": "Juius",
+  "reading": "huius",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 63,
+  "bbox": [
+   1245,
+   533,
+   1376,
+   574
+  ],
+  "ocr": "libenter",
+  "reading": "libenter",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 63,
+  "bbox": [
+   54,
+   1386,
+   145,
+   1414
+  ],
+  "ocr": "non",
+  "reading": "non",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 64,
+  "bbox": [
+   465,
+   594,
+   610,
+   634
+  ],
+  "ocr": "inuno",
+  "reading": "in uno",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 65,
+  "bbox": [
+   1269,
+   345,
+   1410,
+   386
+  ],
+  "ocr": "homine:,",
+  "reading": "homines,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 65,
+  "bbox": [
+   84,
+   569,
+   269,
+   621
+  ],
+  "ocr": "propria",
+  "reading": "propria",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 65,
+  "bbox": [
+   1257,
+   582,
+   1409,
+   623
+  ],
+  "ocr": "reprehendebam",
+  "reading": "reprehendebam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 67,
+  "bbox": [
+   1287,
+   200,
+   1371,
+   239
+  ],
+  "ocr": "erizamus",
+  "reading": "erigamus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 70,
+  "bbox": [
+   1263,
+   447,
+   1420,
+   500
+  ],
+  "ocr": "deprecando,",
+  "reading": "deprecando,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 70,
+  "bbox": [
+   81,
+   2194,
+   163,
+   2277
+  ],
+  "ocr": "q",
+  "reading": "praeteritos",
+  "by": "Claude (read from the page image)",
+  "note": "the 1837 OCR broke praeteritos into marks 'q' and 'e'"
+ },
+ {
+  "leaf": 70,
+  "bbox": [
+   274,
+   2182,
+   357,
+   2223
+  ],
+  "ocr": "e",
+  "reading": "",
+  "by": "Claude (read from the page image)",
+  "note": "the 1837 OCR broke praeteritos into marks 'q' and 'e'"
+ },
+ {
+  "leaf": 72,
+  "bbox": [
+   1350,
+   201,
+   1417,
+   228
+  ],
+  "ocr": "superstitione",
+  "reading": "superstitione",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 72,
+  "bbox": [
+   586,
+   966,
+   955,
+   1021
+  ],
+  "ocr": "contingat.(Yoh.",
+  "reading": "contingat.(Ioh.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 72,
+  "bbox": [
+   1355,
+   1023,
+   1418,
+   1062
+  ],
+  "ocr": "dicunf:",
+  "reading": "dicunt:",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 72,
+  "bbox": [
+   463,
+   1526,
+   504,
+   1575
+  ],
+  "ocr": "f,",
+  "reading": "7,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 72,
+  "bbox": [
+   1273,
+   1802,
+   1415,
+   1842
+  ],
+  "ocr": "defuisti",
+  "reading": "defuisti",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1279,
+   286,
+   1344,
+   326
+  ],
+  "ocr": "vitam",
+  "reading": "vitam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1215,
+   454,
+   1344,
+   494
+  ],
+  "ocr": "adsecutum,",
+  "reading": "adsecutum,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1249,
+   510,
+   1345,
+   549
+  ],
+  "ocr": "nollet",
+  "reading": "nollet",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1210,
+   577,
+   1345,
+   619
+  ],
+  "ocr": "quaerere.",
+  "reading": "quaerere.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1253,
+   683,
+   1344,
+   717
+  ],
+  "ocr": "studio,",
+  "reading": "studio,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1254,
+   746,
+   1345,
+   773
+  ],
+  "ocr": "magis",
+  "reading": "magis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1271,
+   1026,
+   1347,
+   1053
+  ],
+  "ocr": "natura",
+  "reading": "natura",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1069,
+   1071,
+   1250,
+   1125
+  ],
+  "ocr": "pag!nis",
+  "reading": "paginis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1269,
+   1081,
+   1347,
+   1122
+  ],
+  "ocr": "poétae",
+  "reading": "poëtae",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1110,
+   1126,
+   1347,
+   1167
+  ],
+  "ocr": "intendentis,",
+  "reading": "intendentis,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1272,
+   1193,
+   1348,
+   1221
+  ],
+  "ocr": "negotio",
+  "reading": "negotio",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1215,
+   1362,
+   1348,
+   1390
+  ],
+  "ocr": "sonaret",
+  "reading": "sonaret",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1197,
+   1406,
+   1347,
+   1447
+  ],
+  "ocr": "concineret.",
+  "reading": "concineret.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1105,
+   1686,
+   1346,
+   1729
+  ],
+  "ocr": "divinationis",
+  "reading": "divinationis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   1194,
+   1810,
+   1347,
+   1839
+  ],
+  "ocr": "movebatauctoritas",
+  "reading": "movebat auctoritas;",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 73,
+  "bbox": [
+   404,
+   1858,
+   630,
+   1898
+  ],
+  "ocr": "etnullum",
+  "reading": "et nullum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   1288,
+   205,
+   1408,
+   244
+  ],
+  "ocr": "valetudinis,",
+  "reading": "valetudinis,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   1338,
+   385,
+   1407,
+   412
+  ],
+  "ocr": "repetitur",
+  "reading": "repetitur",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   1252,
+   436,
+   1407,
+   469
+  ],
+  "ocr": "contenebratum",
+  "reading": "contenebratum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   1289,
+   610,
+   1409,
+   636
+  ],
+  "ocr": "communicaveram,",
+  "reading": "communicaveram,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   1263,
+   659,
+   1409,
+   693
+  ],
+  "ocr": "verterat.",
+  "reading": "verterat.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   1334,
+   709,
+   1408,
+   749
+  ],
+  "ocr": "dabatur",
+  "reading": "dabatur",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   1288,
+   1047,
+   1409,
+   1086
+  ],
+  "ocr": "dicebam:",
+  "reading": "dicebam:",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   1300,
+   1160,
+   1408,
+   1199
+  ],
+  "ocr": "amiserat,",
+  "reading": "amiserat,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   1322,
+   1610,
+   1402,
+   1649
+  ],
+  "ocr": "miseriam",
+  "reading": "miseriam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   1328,
+   1678,
+   1403,
+   1706
+  ],
+  "ocr": "experimentis",
+  "reading": "experimentis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   359,
+   1715,
+   600,
+   1756
+  ],
+  "ocr": "volyimur.",
+  "reading": "volvimur.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   1262,
+   2002,
+   1397,
+   2043
+  ],
+  "ocr": "Numquid",
+  "reading": "Numquid",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   1221,
+   2059,
+   1398,
+   2111
+  ],
+  "ocr": "operiebar?",
+  "reading": "operiebar?",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 75,
+  "bbox": [
+   1309,
+   2169,
+   1396,
+   2209
+  ],
+  "ocr": "Miser",
+  "reading": "Miser",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 76,
+  "bbox": [
+   1261,
+   429,
+   1379,
+   467
+  ],
+  "ocr": "amicitia",
+  "reading": "amicitia",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 76,
+  "bbox": [
+   51,
+   545,
+   142,
+   574
+  ],
+  "ocr": "eas",
+  "reading": "eas",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 76,
+  "bbox": [
+   175,
+   546,
+   221,
+   573
+  ],
+  "ocr": "am",
+  "reading": "amittit,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 76,
+  "bbox": [
+   222,
+   535,
+   395,
+   584
+  ],
+  "ocr": "ittit,",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   1377,
+   212,
+   1453,
+   253
+  ],
+  "ocr": "humana",
+  "reading": "humana",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   1276,
+   277,
+   1453,
+   308
+  ],
+  "ocr": "aestuabam,",
+  "reading": "aestuabam,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   1296,
+   393,
+   1453,
+   421
+  ],
+  "ocr": "cruentam",
+  "reading": "cruentam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 77,
+  "bbox": [
+   1316,
+   1165,
+   1453,
+   1219
+  ],
+  "ocr": "phantasma",
+  "reading": "phantasma",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 78,
+  "bbox": [
+   1302,
+   718,
+   1380,
+   744
+  ],
+  "ocr": "nugari,",
+  "reading": "nugari,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 79,
+  "bbox": [
+   1292,
+   617,
+   1419,
+   644
+  ],
+  "ocr": "senescunt",
+  "reading": "senescunt",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 80,
+  "bbox": [
+   1247,
+   1016,
+   1371,
+   1069
+  ],
+  "ocr": "quidquid",
+  "reading": "quidquid",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 80,
+  "bbox": [
+   136,
+   1741,
+   182,
+   1780
+  ],
+  "ocr": "DC.",
+  "reading": "C.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 80,
+  "bbox": [
+   207,
+   1740,
+   305,
+   1780
+  ],
+  "ocr": "XII.",
+  "reading": "XII.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 80,
+  "bbox": [
+   981,
+   1740,
+   1094,
+   1780
+  ],
+  "ocr": "De",
+  "reading": "Deo",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 80,
+  "bbox": [
+   1082,
+   1736,
+   1108,
+   1797
+  ],
+  "ocr": "o",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 80,
+  "bbox": [
+   1216,
+   2186,
+   1367,
+   2226
+  ],
+  "ocr": "inhaerete",
+  "reading": "inhaerete",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 81,
+  "bbox": [
+   1212,
+   788,
+   1374,
+   828
+  ],
+  "ocr": "redeamus",
+  "reading": "redeamus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 81,
+  "bbox": [
+   1288,
+   1181,
+   1376,
+   1221
+  ],
+  "ocr": "clamans",
+  "reading": "clamans",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 81,
+  "bbox": [
+   47,
+   1305,
+   105,
+   1340
+  ],
+  "ocr": "ut",
+  "reading": "ut",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 81,
+  "bbox": [
+   121,
+   1300,
+   403,
+   1342
+  ],
+  "ocr": "redeamus",
+  "reading": "redeamus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 81,
+  "bbox": [
+   255,
+   1413,
+   546,
+   1466
+  ],
+  "ocr": "nonreliquit",
+  "reading": "non reliquit",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 81,
+  "bbox": [
+   247,
+   1861,
+   605,
+   1914
+  ],
+  "ocr": "Descendite,",
+  "reading": "Descendite,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 82,
+  "bbox": [
+   1351,
+   495,
+   1413,
+   522
+  ],
+  "ocr": ":otum",
+  "reading": "totum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 82,
+  "bbox": [
+   94,
+   1375,
+   230,
+   1429
+  ],
+  "ocr": "Syro,",
+  "reading": "Syro,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 82,
+  "bbox": [
+   1191,
+   1721,
+   1280,
+   1749
+  ],
+  "ocr": "non",
+  "reading": "non",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 82,
+  "bbox": [
+   1289,
+   1707,
+   1417,
+   1747
+  ],
+  "ocr": "fallaci",
+  "reading": "fallaci",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 83,
+  "bbox": [
+   35,
+   1309,
+   460,
+   1362
+  ],
+  "ocr": "eaipsanarrarent,",
+  "reading": "ea ipsa narrarent,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 83,
+  "bbox": [
+   780,
+   1532,
+   853,
+   1572
+  ],
+  "ocr": "lin",
+  "reading": "linguarum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 83,
+  "bbox": [
+   864,
+   1544,
+   1079,
+   1586
+  ],
+  "ocr": "guarum",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 84,
+  "bbox": [
+   971,
+   754,
+   1145,
+   795
+  ],
+  "ocr": "virtut",
+  "reading": "virtute",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 84,
+  "bbox": [
+   1141,
+   750,
+   1162,
+   811
+  ],
+  "ocr": "e",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 84,
+  "bbox": [
+   1175,
+   2088,
+   1448,
+   2143
+  ],
+  "ocr": "plemitudine",
+  "reading": "plenitudine",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 84,
+  "bbox": [
+   132,
+   2156,
+   208,
+   2188
+  ],
+  "ocr": "tua",
+  "reading": "tua",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   786,
+   167,
+   833,
+   208
+  ],
+  "ocr": "22",
+  "reading": "in",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   1094,
+   172,
+   1310,
+   208
+  ],
+  "ocr": "transmuatio",
+  "reading": "transmutatio",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   1172,
+   292,
+   1315,
+   333
+  ],
+  "ocr": "sape:em",
+  "reading": "saperem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   1224,
+   629,
+   1316,
+   655
+  ],
+  "ocr": "muiabilem",
+  "reading": "mutabilem,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   1186,
+   784,
+   1319,
+   823
+  ],
+  "ocr": "adcu;abam,",
+  "reading": "adcusabam,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   1177,
+   1065,
+   1320,
+   1104
+  ],
+  "ocr": "fidelibpus",
+  "reading": "fidelibus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 85,
+  "bbox": [
+   1114,
+   1962,
+   1320,
+   2003
+  ],
+  "ocr": "humiliata",
+  "reading": "humiliata",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 86,
+  "bbox": [
+   1216,
+   1901,
+   1421,
+   1941
+  ],
+  "ocr": "ITusseras",
+  "reading": "Iusseras",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 88,
+  "bbox": [
+   1370,
+   480,
+   1426,
+   508
+  ],
+  "ocr": "ne",
+  "reading": "ne",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 89,
+  "bbox": [
+   197,
+   1252,
+   273,
+   1293
+  ],
+  "ocr": "II.",
+  "reading": "III.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 90,
+  "bbox": [
+   1281,
+   421,
+   1418,
+   460
+  ],
+  "ocr": "vestigent",
+  "reading": "vestigent",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 90,
+  "bbox": [
+   391,
+   2032,
+   584,
+   2082
+  ],
+  "ocr": "iustitia",
+  "reading": "iustitia",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 90,
+  "bbox": [
+   1224,
+   2146,
+   1352,
+   2185
+  ],
+  "ocr": "illum",
+  "reading": "illum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 90,
+  "bbox": [
+   1371,
+   2158,
+   1397,
+   2184
+  ],
+  "ocr": "a",
+  "reading": "a",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 91,
+  "bbox": [
+   566,
+   394,
+   804,
+   431
+  ],
+  "ocr": "creaturae",
+  "reading": "creaturae",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 91,
+  "bbox": [
+   821,
+   392,
+   1043,
+   431
+  ],
+  "ocr": "artificem",
+  "reading": "artificem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 91,
+  "bbox": [
+   1030,
+   1011,
+   1246,
+   1061
+  ],
+  "ocr": "1,21.55.)",
+  "reading": "1,21.ss.)",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 91,
+  "bbox": [
+   1219,
+   1682,
+   1390,
+   1731
+  ],
+  "ocr": "homo,",
+  "reading": "homo,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 91,
+  "bbox": [
+   65,
+   1736,
+   153,
+   1787
+  ],
+  "ocr": "qui",
+  "reading": "qui",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 91,
+  "bbox": [
+   1272,
+   1852,
+   1389,
+   1892
+  ],
+  "ocr": "beatior,",
+  "reading": "beatior,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 92,
+  "bbox": [
+   494,
+   287,
+   559,
+   336
+  ],
+  "ocr": "IT,",
+  "reading": "17,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 93,
+  "bbox": [
+   1195,
+   194,
+   1381,
+   234
+  ],
+  "ocr": "infirnizas",
+  "reading": "infirmitas",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 93,
+  "bbox": [
+   1303,
+   251,
+   1381,
+   289
+  ],
+  "ocr": "doaec",
+  "reading": "donec",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 93,
+  "bbox": [
+   59,
+   478,
+   310,
+   533
+  ],
+  "ocr": "quibusilla",
+  "reading": "quibus illa",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 93,
+  "bbox": [
+   1321,
+   486,
+   1389,
+   513
+  ],
+  "ocr": "sequerentur,non",
+  "reading": "sequerentur, non",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 93,
+  "bbox": [
+   1218,
+   2046,
+   1293,
+   2085
+  ],
+  "ocr": "[Illi",
+  "reading": "Illi",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 94,
+  "bbox": [
+   206,
+   847,
+   301,
+   886
+  ],
+  "ocr": "sed",
+  "reading": "sed",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 94,
+  "bbox": [
+   491,
+   1509,
+   535,
+   1574
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 94,
+  "bbox": [
+   537,
+   1517,
+   803,
+   1569
+  ],
+  "ocr": "accipiendo",
+  "reading": "accipiendo",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 95,
+  "bbox": [
+   1316,
+   1400,
+   1380,
+   1438
+  ],
+  "ocr": "niil.",
+  "reading": "nihil.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 95,
+  "bbox": [
+   1222,
+   1463,
+   1284,
+   1504
+  ],
+  "ocr": "te,",
+  "reading": "te,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 95,
+  "bbox": [
+   1306,
+   1467,
+   1380,
+   1494
+  ],
+  "ocr": "nec",
+  "reading": "nec",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 95,
+  "bbox": [
+   1241,
+   1572,
+   1383,
+   1606
+  ],
+  "ocr": "temere",
+  "reading": "temere",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   1193,
+   1082,
+   1379,
+   1121
+  ],
+  "ocr": "reficien",
+  "reading": "reficientem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   78,
+   1144,
+   168,
+   1176
+  ],
+  "ocr": "tem",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   1102,
+   1193,
+   1377,
+   1248
+  ],
+  "ocr": "persuadere",
+  "reading": "persuaderetur",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   80,
+   1255,
+   153,
+   1288
+  ],
+  "ocr": "tur",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   1264,
+   1249,
+   1377,
+   1288
+  ],
+  "ocr": "doce",
+  "reading": "docebam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   78,
+   1304,
+   181,
+   1343
+  ],
+  "ocr": "bam",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   1273,
+   1360,
+   1377,
+   1399
+  ],
+  "ocr": "altis",
+  "reading": "altissimi",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   80,
+   1416,
+   183,
+   1455
+  ],
+  "ocr": "simi",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   1139,
+   1416,
+   1379,
+   1455
+  ],
+  "ocr": "misericor",
+  "reading": "misericordia",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   79,
+   1471,
+   153,
+   1511
+  ],
+  "ocr": "dia",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   1308,
+   1471,
+   1375,
+   1510
+  ],
+  "ocr": "Ro",
+  "reading": "Romam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   76,
+   1540,
+   194,
+   1566
+  ],
+  "ocr": "mam",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   1216,
+   1748,
+   1376,
+   1787
+  ],
+  "ocr": "ordina",
+  "reading": "ordinatiore",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   74,
+   1805,
+   193,
+   1843
+  ],
+  "ocr": "tiore",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   1263,
+   1802,
+   1372,
+   1843
+  ],
+  "ocr": "scho",
+  "reading": "scholam,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   74,
+   1859,
+   177,
+   1907
+  ],
+  "ocr": "lam,",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   519,
+   1864,
+   817,
+   1908
+  ],
+  "ocr": "nonutuntur,",
+  "reading": "non utuntur,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   299,
+   1969,
+   447,
+   2010
+  ],
+  "ocr": "Cartha",
+  "reading": "Carthaginem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 96,
+  "bbox": [
+   467,
+   1971,
+   593,
+   2023
+  ],
+  "ocr": "ginem",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 97,
+  "bbox": [
+   416,
+   277,
+   756,
+   326
+  ],
+  "ocr": "liceatfaciunt,",
+  "reading": "liceat faciunt,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 97,
+  "bbox": [
+   1267,
+   495,
+   1400,
+   535
+  ],
+  "ocr": "doccrem",
+  "reading": "docerem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 97,
+  "bbox": [
+   484,
+   953,
+   589,
+   994
+  ],
+  "ocr": "hine",
+  "reading": "hinc",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 97,
+  "bbox": [
+   606,
+   949,
+   1137,
+   1001
+  ],
+  "ocr": "insanafacientes,",
+  "reading": "insana facientes,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 97,
+  "bbox": [
+   1200,
+   2184,
+   1416,
+   2235
+  ],
+  "ocr": "nav;gare",
+  "reading": "navigare",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 97,
+  "bbox": [
+   81,
+   2259,
+   152,
+   2287
+  ],
+  "ocr": "ine",
+  "reading": "me",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 98,
+  "bbox": [
+   496,
+   1741,
+   810,
+   1782
+  ],
+  "ocr": "febribus-iam",
+  "reading": "febribus iam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   1309,
+   707,
+   1388,
+   733
+  ],
+  "ocr": "autem",
+  "reading": "autem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   782,
+   749,
+   1076,
+   790
+  ],
+  "ocr": "adversum",
+  "reading": "adversum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   549,
+   1305,
+   693,
+   1345
+  ],
+  "ocr": "aduc",
+  "reading": "adhuc",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   1266,
+   2139,
+   1367,
+   2180
+  ],
+  "ocr": "hae*",
+  "reading": "haeresi",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 102,
+  "bbox": [
+   387,
+   903,
+   645,
+   998
+  ],
+  "ocr": "eem",
+  "reading": "cupiebam,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 103,
+  "bbox": [
+   967,
+   203,
+   1237,
+   246
+  ],
+  "ocr": "desertores",
+  "reading": "desertores",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 103,
+  "bbox": [
+   1008,
+   1492,
+   1021,
+   1533
+  ],
+  "ocr": "S",
+  "reading": "Symmachus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 103,
+  "bbox": [
+   1025,
+   1491,
+   1292,
+   1547
+  ],
+  "ocr": "ymmachus",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 104,
+  "bbox": [
+   919,
+   1616,
+   1280,
+   1670
+  ],
+  "ocr": "expositislocis,",
+  "reading": "expositis locis,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 105,
+  "bbox": [
+   39,
+   1215,
+   340,
+   1269
+  ],
+  "ocr": "aparentibus",
+  "reading": "a parentibus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 106,
+  "bbox": [
+   193,
+   345,
+   636,
+   399
+  ],
+  "ocr": "neque,catholicum",
+  "reading": "neque catholicum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 106,
+  "bbox": [
+   1159,
+   2071,
+   1413,
+   2110
+  ],
+  "ocr": "accusatrix",
+  "reading": "accusatrix",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 107,
+  "bbox": [
+   900,
+   1736,
+   939,
+   1775
+  ],
+  "ocr": "si",
+  "reading": "si",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 107,
+  "bbox": [
+   951,
+   1735,
+   1005,
+   1774
+  ],
+  "ocr": "ab",
+  "reading": "ab",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 109,
+  "bbox": [
+   537,
+   1206,
+   572,
+   1270
+  ],
+  "ocr": "fi",
+  "reading": "figmenta",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 109,
+  "bbox": [
+   577,
+   1216,
+   760,
+   1265
+  ],
+  "ocr": "gmenta",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 109,
+  "bbox": [
+   1261,
+   1942,
+   1399,
+   1995
+  ],
+  "ocr": "pudebat",
+  "reading": "pudebat",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 110,
+  "bbox": [
+   1236,
+   1845,
+   1388,
+   1893
+  ],
+  "ocr": "poteram,",
+  "reading": "poteram,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 112,
+  "bbox": [
+   1290,
+   1121,
+   1370,
+   1159
+  ],
+  "ocr": "Co.",
+  "reading": "Cogitabam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 112,
+  "bbox": [
+   49,
+   1173,
+   251,
+   1225
+  ],
+  "ocr": "gitabam",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   1245,
+   2045,
+   1400,
+   2085
+  ],
+  "ocr": "subre.",
+  "reading": "subrexeram,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   69,
+   2117,
+   244,
+   2155
+  ],
+  "ocr": "xeram,",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 114,
+  "bbox": [
+   684,
+   806,
+   735,
+   832
+  ],
+  "ocr": "ac",
+  "reading": "ac",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 114,
+  "bbox": [
+   745,
+   792,
+   1101,
+   833
+  ],
+  "ocr": "familiarissime",
+  "reading": "familiarissime",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 114,
+  "bbox": [
+   1107,
+   1740,
+   1385,
+   1780
+  ],
+  "ocr": "coércitione",
+  "reading": "coërcitione",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 114,
+  "bbox": [
+   403,
+   1963,
+   486,
+   2004
+  ],
+  "ocr": "hac",
+  "reading": "hac",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 114,
+  "bbox": [
+   499,
+   1975,
+   546,
+   2004
+  ],
+  "ocr": "re",
+  "reading": "re",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 115,
+  "bbox": [
+   615,
+   596,
+   805,
+   638
+  ],
+  "ocr": "Etforte",
+  "reading": "Et forte",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 115,
+  "bbox": [
+   1317,
+   1344,
+   1386,
+   1372
+  ],
+  "ocr": "ordine",
+  "reading": "ordine",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 115,
+  "bbox": [
+   1246,
+   2175,
+   1373,
+   2215
+  ],
+  "ocr": "seductoria,",
+  "reading": "seductoria,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 116,
+  "bbox": [
+   233,
+   788,
+   315,
+   839
+  ],
+  "ocr": ",,Si",
+  "reading": ",,Si",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 116,
+  "bbox": [
+   708,
+   958,
+   981,
+   1010
+  ],
+  "ocr": "superabo.f",
+  "reading": "superabo.“",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 117,
+  "bbox": [
+   62,
+   701,
+   183,
+   756
+  ],
+  "ocr": "quod",
+  "reading": "quod",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 118,
+  "bbox": [
+   758,
+   1189,
+   811,
+   1217
+  ],
+  "ocr": "eo",
+  "reading": "eo,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 118,
+  "bbox": [
+   826,
+   1179,
+   969,
+   1226
+  ],
+  "ocr": "cuius",
+  "reading": "cuius",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 118,
+  "bbox": [
+   77,
+   2178,
+   206,
+   2220
+  ],
+  "ocr": "inulti",
+  "reading": "multi",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 119,
+  "bbox": [
+   165,
+   1124,
+   240,
+   1177
+  ],
+  "ocr": "quz",
+  "reading": "qui",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 119,
+  "bbox": [
+   1070,
+   1575,
+   1389,
+   1630
+  ],
+  "ocr": "frequentissimus",
+  "reading": "frequentissimus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 119,
+  "bbox": [
+   1216,
+   2042,
+   1374,
+   2082
+  ],
+  "ocr": "exspectantium,",
+  "reading": "exspectantium,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 120,
+  "bbox": [
+   1290,
+   1346,
+   1423,
+   1388
+  ],
+  "ocr": "quacretur?",
+  "reading": "quaeretur?",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 121,
+  "bbox": [
+   1292,
+   567,
+   1376,
+   607
+  ],
+  "ocr": "diffunditur.",
+  "reading": "diffunditur.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 121,
+  "bbox": [
+   49,
+   1691,
+   238,
+   1730
+  ],
+  "ocr": "Amans",
+  "reading": "Amans",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 122,
+  "bbox": [
+   697,
+   545,
+   911,
+   589
+  ],
+  "ocr": "haeserat",
+  "reading": "haeserat",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 122,
+  "bbox": [
+   83,
+   1840,
+   184,
+   1873
+  ],
+  "ocr": "euan",
+  "reading": "eum",
+  "by": "Claude (read from the page image)",
+  "note": "the m is broken in both printings (same plate); the context \"non eum mirari\" confirms it"
+ },
+ {
+  "leaf": 123,
+  "bbox": [
+   72,
+   363,
+   226,
+   400
+  ],
+  "ocr": "focere",
+  "reading": "facere",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 123,
+  "bbox": [
+   247,
+   376,
+   345,
+   401
+  ],
+  "ocr": "cmm",
+  "reading": "cum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 123,
+  "bbox": [
+   1306,
+   708,
+   1401,
+   735
+  ],
+  "ocr": "erainus,",
+  "reading": "eramus,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 123,
+  "bbox": [
+   1327,
+   1481,
+   1391,
+   1520
+  ],
+  "ocr": "mi",
+  "reading": "mihi,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 123,
+  "bbox": [
+   81,
+   1541,
+   146,
+   1592
+  ],
+  "ocr": "hi,",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 123,
+  "bbox": [
+   1125,
+   1537,
+   1391,
+   1577
+  ],
+  "ocr": "demonstra",
+  "reading": "demonstrares",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 123,
+  "bbox": [
+   79,
+   1611,
+   153,
+   1638
+  ],
+  "ocr": "res",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 125,
+  "bbox": [
+   649,
+   1353,
+   792,
+   1405
+  ],
+  "ocr": "grartis",
+  "reading": "gratis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   481,
+   393,
+   838,
+   441
+  ],
+  "ocr": "diffunderetur,",
+  "reading": "diffunderetur,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   428,
+   1628,
+   512,
+   1668
+  ],
+  "ocr": "lllo",
+  "reading": "Illo",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 129,
+  "bbox": [
+   88,
+   1045,
+   132,
+   1072
+  ],
+  "ocr": "co",
+  "reading": "cogitans,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 129,
+  "bbox": [
+   149,
+   1033,
+   314,
+   1086
+  ],
+  "ocr": "gitans,",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 133,
+  "bbox": [
+   881,
+   1221,
+   1011,
+   1260
+  ],
+  "ocr": "simul,",
+  "reading": "simul,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 133,
+  "bbox": [
+   1041,
+   1223,
+   1104,
+   1270
+  ],
+  "ocr": "ita",
+  "reading": "ita",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 133,
+  "bbox": [
+   531,
+   1781,
+   786,
+   1830
+  ],
+  "ocr": "dicebat,",
+  "reading": "dicebat,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 133,
+  "bbox": [
+   742,
+   1776,
+   780,
+   1840
+  ],
+  "ocr": "ut",
+  "reading": "ut",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 134,
+  "bbox": [
+   1287,
+   612,
+   1415,
+   651
+  ],
+  "ocr": "familiam,",
+  "reading": "familiam,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 135,
+  "bbox": [
+   1231,
+   1173,
+   1375,
+   1227
+  ],
+  "ocr": "patiebar,",
+  "reading": "patiebar,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 137,
+  "bbox": [
+   1246,
+   1152,
+   1375,
+   1180
+  ],
+  "ocr": "morte",
+  "reading": "mortem,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 137,
+  "bbox": [
+   128,
+   1189,
+   183,
+   1254
+  ],
+  "ocr": "m,",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 137,
+  "bbox": [
+   1141,
+   1815,
+   1279,
+   1864
+  ],
+  "ocr": "sint,f",
+  "reading": "sint,“",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 138,
+  "bbox": [
+   591,
+   1680,
+   1106,
+   1736
+  ],
+  "ocr": "Aegyptiorum,",
+  "reading": "Aegyptiorum,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 139,
+  "bbox": [
+   209,
+   1197,
+   386,
+   1237
+  ],
+  "ocr": "cibum",
+  "reading": "cibum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 139,
+  "bbox": [
+   1236,
+   1585,
+   1362,
+   1625
+  ],
+  "ocr": "dubitarem",
+  "reading": "dubitarem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 140,
+  "bbox": [
+   1273,
+   1488,
+   1309,
+   1552
+  ],
+  "ocr": "si",
+  "reading": "singula",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 140,
+  "bbox": [
+   1318,
+   1498,
+   1389,
+   1536
+  ],
+  "ocr": "ngula",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 140,
+  "bbox": [
+   713,
+   1777,
+   1025,
+   1825
+  ],
+  "ocr": "etcorrumpat",
+  "reading": "et corrumpat",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 141,
+  "bbox": [
+   725,
+   965,
+   992,
+   1029
+  ],
+  "ocr": "cogitabam;",
+  "reading": "cogitabam;",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 142,
+  "bbox": [
+   1202,
+   1668,
+   1403,
+   1721
+  ],
+  "ocr": "cogltantem.",
+  "reading": "cogitantem.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 143,
+  "bbox": [
+   656,
+   2138,
+   860,
+   2178
+  ],
+  "ocr": "domum",
+  "reading": "domum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 144,
+  "bbox": [
+   1255,
+   1271,
+   1392,
+   1334
+  ],
+  "ocr": "Verbi",
+  "reading": "Verbi",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 144,
+  "bbox": [
+   77,
+   1335,
+   169,
+   1383
+  ],
+  "ocr": "tui,",
+  "reading": "tui,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 145,
+  "bbox": [
+   1323,
+   377,
+   1371,
+   415
+  ],
+  "ocr": "fidem",
+  "reading": "fidem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 145,
+  "bbox": [
+   577,
+   2225,
+   765,
+   2268
+  ],
+  "ocr": "vulnera",
+  "reading": "vulnera",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 146,
+  "bbox": [
+   1274,
+   373,
+   1379,
+   402
+  ],
+  "ocr": "cernendam,",
+  "reading": "cernendam,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 146,
+  "bbox": [
+   1298,
+   1636,
+   1377,
+   1678
+  ],
+  "ocr": "hominem,quid",
+  "reading": "hominem, quid",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 146,
+  "bbox": [
+   1262,
+   2137,
+   1353,
+   2177
+  ],
+  "ocr": "libe",
+  "reading": "liberabit",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 146,
+  "bbox": [
+   57,
+   2192,
+   178,
+   2232
+  ],
+  "ocr": "rabit",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 148,
+  "bbox": [
+   928,
+   251,
+   983,
+   300
+  ],
+  "ocr": "s.)",
+  "reading": "s.)",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 148,
+  "bbox": [
+   1278,
+   249,
+   1346,
+   289
+  ],
+  "ocr": "dis",
+  "reading": "disrupisti",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 148,
+  "bbox": [
+   57,
+   305,
+   221,
+   357
+  ],
+  "ocr": "rupisti",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 150,
+  "bbox": [
+   1207,
+   696,
+   1366,
+   735
+  ],
+  "ocr": "tomana",
+  "reading": "Romana",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 150,
+  "bbox": [
+   1008,
+   918,
+   1094,
+   957
+  ],
+  "ocr": "jaam",
+  "reading": "iam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 150,
+  "bbox": [
+   1266,
+   930,
+   1347,
+   970
+  ],
+  "ocr": "sup",
+  "reading": "supplicabat,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 150,
+  "bbox": [
+   53,
+   971,
+   275,
+   1025
+  ],
+  "ocr": "plicabat,",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 150,
+  "bbox": [
+   1240,
+   1360,
+   1348,
+   1401
+  ],
+  "ocr": "Chri",
+  "reading": "Christianas",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 150,
+  "bbox": [
+   51,
+   1418,
+   222,
+   1457
+  ],
+  "ocr": "stianas",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 150,
+  "bbox": [
+   1160,
+   1430,
+   1347,
+   1471
+  ],
+  "ocr": "perscru",
+  "reading": "perscrutabatur;",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 150,
+  "bbox": [
+   50,
+   1473,
+   249,
+   1524
+  ],
+  "ocr": "tabatur;",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 150,
+  "bbox": [
+   1148,
+   1527,
+   1362,
+   1568
+  ],
+  "ocr": "Christianum.C",
+  "reading": "Christianum.“",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 150,
+  "bbox": [
+   49,
+   1695,
+   258,
+   1735
+  ],
+  "ocr": "videro.C",
+  "reading": "videro.“",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 152,
+  "bbox": [
+   1318,
+   905,
+   1382,
+   931
+  ],
+  "ocr": "revixit",
+  "reading": "revixit",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 153,
+  "bbox": [
+   372,
+   553,
+   486,
+   594
+  ],
+  "ocr": "quae",
+  "reading": "quae",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 153,
+  "bbox": [
+   59,
+   766,
+   178,
+   815
+  ],
+  "ocr": "Qui4d",
+  "reading": "Quid",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 154,
+  "bbox": [
+   165,
+   302,
+   260,
+   357
+  ],
+  "ocr": "conf",
+  "reading": "confunderes",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 154,
+  "bbox": [
+   276,
+   298,
+   435,
+   368
+  ],
+  "ocr": "underes",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 155,
+  "bbox": [
+   685,
+   617,
+   995,
+   672
+  ],
+  "ocr": "confligebant",
+  "reading": "confligebant",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 155,
+  "bbox": [
+   1224,
+   676,
+   1391,
+   716
+  ],
+  "ocr": "intelligebam",
+  "reading": "intelligebam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 156,
+  "bbox": [
+   1282,
+   845,
+   1383,
+   879
+  ],
+  "ocr": "trahitur",
+  "reading": "trahitur",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 157,
+  "bbox": [
+   799,
+   719,
+   1062,
+   774
+  ],
+  "ocr": "colloquere",
+  "reading": "colloquere",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 157,
+  "bbox": [
+   1087,
+   734,
+   1184,
+   772
+  ],
+  "ocr": "mur;",
+  "reading": "mur;",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 157,
+  "bbox": [
+   1325,
+   1843,
+   1399,
+   1883
+  ],
+  "ocr": "devolutus",
+  "reading": "devolutus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 158,
+  "bbox": [
+   190,
+   612,
+   425,
+   654
+  ],
+  "ocr": "pauperes,",
+  "reading": "pauperes,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 159,
+  "bbox": [
+   970,
+   1343,
+   1174,
+   1393
+  ],
+  "ocr": "eam,sed",
+  "reading": "eam, sed",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 162,
+  "bbox": [
+   440,
+   1977,
+   529,
+   2030
+  ],
+  "ocr": "]Ipsi",
+  "reading": "Ipsi",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 162,
+  "bbox": [
+   1297,
+   2084,
+   1403,
+   2125
+  ],
+  "ocr": "Puistis",
+  "reading": "Fuistis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 163,
+  "bbox": [
+   1303,
+   1477,
+   1383,
+   1517
+  ],
+  "ocr": "bonam",
+  "reading": "bonam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 165,
+  "bbox": [
+   1289,
+   207,
+   1354,
+   247
+  ],
+  "ocr": "instabas",
+  "reading": "instabas",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 165,
+  "bbox": [
+   653,
+   435,
+   1019,
+   475
+  ],
+  "ocr": "etrevalesceret",
+  "reading": "et revalesceret",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 165,
+  "bbox": [
+   43,
+   1333,
+   491,
+   1375
+  ],
+  "ocr": "submurmurabant:",
+  "reading": "submurmurabant:",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 166,
+  "bbox": [
+   1292,
+   590,
+   1418,
+   638
+  ],
+  "ocr": "poteris,",
+  "reading": "poteris,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 166,
+  "bbox": [
+   1160,
+   1421,
+   1419,
+   1461
+  ],
+  "ocr": "consideratio",
+  "reading": "consideratio",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 169,
+  "bbox": [
+   1243,
+   1808,
+   1381,
+   1849
+  ],
+  "ocr": "canticum",
+  "reading": "canticum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 172,
+  "bbox": [
+   1323,
+   1790,
+   1360,
+   1838
+  ],
+  "ocr": "l,",
+  "reading": "l,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 174,
+  "bbox": [
+   1002,
+   366,
+   1121,
+   429
+  ],
+  "ocr": "Dilex",
+  "reading": "Dilex",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 174,
+  "bbox": [
+   1144,
+   385,
+   1245,
+   412
+  ],
+  "ocr": "eram",
+  "reading": "eram",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 177,
+  "bbox": [
+   1254,
+   461,
+   1305,
+   528
+  ],
+  "ocr": "Ma",
+  "reading": "Ma",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 177,
+  "bbox": [
+   1297,
+   466,
+   1401,
+   519
+  ],
+  "ocr": "gistro:",
+  "reading": "gistro:",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 178,
+  "bbox": [
+   253,
+   1920,
+   371,
+   1961
+  ],
+  "ocr": "VIiI.",
+  "reading": "VIII.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 181,
+  "bbox": [
+   1205,
+   917,
+   1341,
+   946
+  ],
+  "ocr": "novevat",
+  "reading": "noverat",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 182,
+  "bbox": [
+   1369,
+   1329,
+   1431,
+   1369
+  ],
+  "ocr": "latissime",
+  "reading": "latissime",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 184,
+  "bbox": [
+   1296,
+   1817,
+   1448,
+   1859
+  ],
+  "ocr": "Domin»",
+  "reading": "Domini",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 186,
+  "bbox": [
+   1245,
+   291,
+   1443,
+   344
+  ],
+  "ocr": "aperuisset;",
+  "reading": "aperuisset;",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 186,
+  "bbox": [
+   1418,
+   898,
+   1453,
+   966
+  ],
+  "ocr": "ff",
+  "reading": "“",
+  "by": "Claude (read from the page image)",
+  "note": "a closing quotation mark after resuscitet."
+ },
+ {
+  "leaf": 186,
+  "bbox": [
+   1214,
+   1349,
+   1330,
+   1388
+  ],
+  "ocr": "\"Tum",
+  "reading": "Tum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 188,
+  "bbox": [
+   393,
+   478,
+   614,
+   529
+  ],
+  "ocr": "BeAevsiov",
+  "reading": "βαλανεῖον",
+  "by": "Claude (read from the page image)",
+  "note": "Greek, as printed"
+ },
+ {
+  "leaf": 189,
+  "bbox": [
+   1257,
+   1158,
+   1404,
+   1198
+  ],
+  "ocr": "indulcentiae.",
+  "reading": "indulgentiae.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 190,
+  "bbox": [
+   958,
+   1731,
+   1403,
+   1772
+  ],
+  "ocr": "Monnicaefamulae",
+  "reading": "Monnicae famulae",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 190,
+  "bbox": [
+   394,
+   2121,
+   662,
+   2171
+  ],
+  "ocr": "reditum,ut",
+  "reading": "reditum, ut",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 193,
+  "bbox": [
+   1198,
+   1709,
+   1356,
+   1750
+  ],
+  "ocr": "miseri",
+  "reading": "misericordiam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 193,
+  "bbox": [
+   49,
+   1761,
+   252,
+   1801
+  ],
+  "ocr": "cordiam",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 197,
+  "bbox": [
+   194,
+   976,
+   311,
+   1017
+  ],
+  "ocr": "VIIH.",
+  "reading": "VIII.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 197,
+  "bbox": [
+   441,
+   1761,
+   562,
+   1803
+  ],
+  "ocr": "forte",
+  "reading": "forte",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 200,
+  "bbox": [
+   1296,
+   972,
+   1410,
+   1014
+  ],
+  "ocr": "quae",
+  "reading": "quaestionum:",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 200,
+  "bbox": [
+   113,
+   1014,
+   331,
+   1054
+  ],
+  "ocr": "stionum:",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 201,
+  "bbox": [
+   1248,
+   305,
+   1376,
+   334
+  ],
+  "ocr": "eruerentur,",
+  "reading": "eruerentur,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 201,
+  "bbox": [
+   1243,
+   1301,
+   1286,
+   1366
+  ],
+  "ocr": "co",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 201,
+  "bbox": [
+   1277,
+   1305,
+   1384,
+   1356
+  ],
+  "ocr": "gitare.",
+  "reading": "cogitare.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 203,
+  "bbox": [
+   1221,
+   767,
+   1403,
+   807
+  ],
+  "ocr": "RidicuIum",
+  "reading": "RidicuIum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 203,
+  "bbox": [
+   1230,
+   2001,
+   1401,
+   2041
+  ],
+  "ocr": "sedeas",
+  "reading": "sed eas",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 205,
+  "bbox": [
+   214,
+   407,
+   440,
+   447
+  ],
+  "ocr": "eftüceret?",
+  "reading": "efficeret?",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 210,
+  "bbox": [
+   1340,
+   694,
+   1410,
+   728
+  ],
+  "ocr": "est",
+  "reading": "est",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 210,
+  "bbox": [
+   99,
+   736,
+   207,
+   787
+  ],
+  "ocr": "hoc,",
+  "reading": "hoc,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 210,
+  "bbox": [
+   1320,
+   2137,
+   1394,
+   2165
+  ],
+  "ocr": "volunt,",
+  "reading": "volunt,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 211,
+  "bbox": [
+   1284,
+   1854,
+   1363,
+   1881
+  ],
+  "ocr": "noiunt,",
+  "reading": "nolunt,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 212,
+  "bbox": [
+   1324,
+   1054,
+   1436,
+   1096
+  ],
+  "ocr": "didici",
+  "reading": "didici",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 213,
+  "bbox": [
+   116,
+   1184,
+   200,
+   1245
+  ],
+  "ocr": "dier",
+  "reading": "",
+  "by": "Claude (read from the page image)",
+  "note": "'au-dier-it.' was split in three by the OCR; the whole word audierit. is logged on 'au'"
+ },
+ {
+  "leaf": 213,
+  "bbox": [
+   229,
+   1184,
+   295,
+   1245
+  ],
+  "ocr": "it.",
+  "reading": "",
+  "by": "Claude (read from the page image)",
+  "note": "'au-dier-it.' was split in three by the OCR; the whole word audierit. is logged on 'au'"
+ },
+ {
+  "leaf": 214,
+  "bbox": [
+   1306,
+   827,
+   1434,
+   867
+  ],
+  "ocr": "laetitiae!",
+  "reading": "laetitiae!",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 215,
+  "bbox": [
+   1285,
+   215,
+   1357,
+   243
+  ],
+  "ocr": "soIum",
+  "reading": "soIum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 217,
+  "bbox": [
+   1243,
+   877,
+   1353,
+   917
+  ],
+  "ocr": "utrique,",
+  "reading": "utrique,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 217,
+  "bbox": [
+   174,
+   948,
+   200,
+   974
+  ],
+  "ocr": "a",
+  "reading": "a",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 217,
+  "bbox": [
+   456,
+   1048,
+   520,
+   1099
+  ],
+  "ocr": "I8,",
+  "reading": "I8,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 217,
+  "bbox": [
+   446,
+   1217,
+   506,
+   1268
+  ],
+  "ocr": "S.",
+  "reading": "S.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 218,
+  "bbox": [
+   661,
+   880,
+   923,
+   930
+  ],
+  "ocr": "Iohannem,",
+  "reading": "Iohannem,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 218,
+  "bbox": [
+   935,
+   879,
+   1134,
+   920
+  ],
+  "ocr": "mirabili",
+  "reading": "mirabili",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 218,
+  "bbox": [
+   1329,
+   988,
+   1422,
+   1028
+  ],
+  "ocr": "lenticulae",
+  "reading": "lenticulae",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 219,
+  "bbox": [
+   277,
+   1674,
+   579,
+   1713
+  ],
+  "ocr": "2nervandam",
+  "reading": "enervandam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 219,
+  "bbox": [
+   1243,
+   2138,
+   1383,
+   2165
+  ],
+  "ocr": "remcveri",
+  "reading": "removeri",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 221,
+  "bbox": [
+   1310,
+   584,
+   1393,
+   623
+  ],
+  "ocr": "fili0s",
+  "reading": "filios",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 223,
+  "bbox": [
+   1261,
+   1075,
+   1389,
+   1117
+  ],
+  "ocr": "praeter",
+  "reading": "praeter",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 223,
+  "bbox": [
+   1255,
+   1119,
+   1389,
+   1173
+  ],
+  "ocr": "prodest,",
+  "reading": "prodest,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 224,
+  "bbox": [
+   471,
+   1924,
+   847,
+   1977
+  ],
+  "ocr": "cogitationibus,",
+  "reading": "cogitationibus,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 224,
+  "bbox": [
+   1255,
+   1983,
+   1405,
+   2017
+  ],
+  "ocr": "conteamnenda",
+  "reading": "contemnenda",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 226,
+  "bbox": [
+   918,
+   287,
+   1097,
+   339
+  ],
+  "ocr": "LXX.),",
+  "reading": "LXX.),",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 227,
+  "bbox": [
+   1297,
+   1105,
+   1398,
+   1146
+  ],
+  "ocr": "prolectu",
+  "reading": "prolectu",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 230,
+  "bbox": [
+   352,
+   2063,
+   392,
+   2123
+  ],
+  "ocr": "f.",
+  "reading": "“",
+  "by": "Claude (read from the page image)",
+  "note": "a closing quotation mark after mortem."
+ },
+ {
+  "leaf": 231,
+  "bbox": [
+   754,
+   2158,
+   950,
+   2199
+  ],
+  "ocr": "ommnibus",
+  "reading": "omnibus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 232,
+  "bbox": [
+   1307,
+   1164,
+   1426,
+   1204
+  ],
+  "ocr": "adfectum",
+  "reading": "adfectum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 233,
+  "bbox": [
+   511,
+   1207,
+   634,
+   1247
+  ],
+  "ocr": "enim",
+  "reading": "enim",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 234,
+  "bbox": [
+   1229,
+   170,
+   1426,
+   210
+  ],
+  "ocr": "adfluen.",
+  "reading": "adfluentiam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 234,
+  "bbox": [
+   115,
+   226,
+   226,
+   263
+  ],
+  "ocr": "tiam",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 234,
+  "bbox": [
+   1361,
+   683,
+   1429,
+   710
+  ],
+  "ocr": "argento,",
+  "reading": "argento,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 235,
+  "bbox": [
+   1262,
+   421,
+   1392,
+   475
+  ],
+  "ocr": "quidquam",
+  "reading": "quidquam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 235,
+  "bbox": [
+   611,
+   2001,
+   798,
+   2055
+  ],
+  "ocr": "grandis",
+  "reading": "grandis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 236,
+  "bbox": [
+   706,
+   1438,
+   769,
+   1478
+  ],
+  "ocr": "It.",
+  "reading": "17.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 236,
+  "bbox": [
+   1311,
+   1836,
+   1418,
+   1862
+  ],
+  "ocr": "nunGavit",
+  "reading": "nuntiavit",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 237,
+  "bbox": [
+   1329,
+   695,
+   1393,
+   736
+  ],
+  "ocr": "factum",
+  "reading": "factum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 238,
+  "bbox": [
+   1230,
+   2073,
+   1301,
+   2120
+  ],
+  "ocr": "ss.)",
+  "reading": "ss.)",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 239,
+  "bbox": [
+   59,
+   275,
+   203,
+   327
+  ],
+  "ocr": "Quam",
+  "reading": "Quam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 239,
+  "bbox": [
+   226,
+   270,
+   515,
+   326
+  ],
+  "ocr": "magnificata",
+  "reading": "magnificata",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 239,
+  "bbox": [
+   55,
+   329,
+   271,
+   385
+  ],
+  "ocr": "sapientia",
+  "reading": "sapientia",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 239,
+  "bbox": [
+   276,
+   327,
+   444,
+   386
+  ],
+  "ocr": "fecisti.",
+  "reading": "fecisti.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 240,
+  "bbox": [
+   272,
+   1201,
+   648,
+   1254
+  ],
+  "ocr": "quemadmodum",
+  "reading": "quemadmodum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 245,
+  "bbox": [
+   1322,
+   898,
+   1379,
+   938
+  ],
+  "ocr": "IIlud",
+  "reading": "IIlud",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 251,
+  "bbox": [
+   247,
+   1541,
+   432,
+   1582
+  ],
+  "ocr": "XXVII.",
+  "reading": "XXVII.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 252,
+  "bbox": [
+   1310,
+   2085,
+   1407,
+   2123
+  ],
+  "ocr": "Ambae",
+  "reading": "Ambae",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 254,
+  "bbox": [
+   124,
+   1394,
+   271,
+   1433
+  ],
+  "ocr": "donec",
+  "reading": "donec",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 254,
+  "bbox": [
+   281,
+   1395,
+   380,
+   1430
+  ],
+  "ocr": "tota",
+  "reading": "tota",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 254,
+  "bbox": [
+   261,
+   1447,
+   496,
+   1487
+  ],
+  "ocr": "transierit",
+  "reading": "transierit",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 254,
+  "bbox": [
+   504,
+   1447,
+   550,
+   1485
+  ],
+  "ocr": "in",
+  "reading": "in",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 254,
+  "bbox": [
+   1124,
+   1450,
+   1223,
+   1484
+  ],
+  "ocr": "intoto",
+  "reading": "in toto",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 255,
+  "bbox": [
+   272,
+   727,
+   472,
+   781
+  ],
+  "ocr": "liquidus",
+  "reading": "liquidus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 259,
+  "bbox": [
+   565,
+   1446,
+   726,
+   1488
+  ],
+  "ocr": "etideo",
+  "reading": "et ideo",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 260,
+  "bbox": [
+   420,
+   748,
+   442,
+   812
+  ],
+  "ocr": "f",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 260,
+  "bbox": [
+   452,
+   752,
+   565,
+   808
+  ],
+  "ocr": "actum",
+  "reading": "factum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 261,
+  "bbox": [
+   319,
+   409,
+   351,
+   471
+  ],
+  "ocr": "O",
+  "reading": "O",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 261,
+  "bbox": [
+   234,
+   1598,
+   410,
+   1643
+  ],
+  "ocr": "sunt,tu",
+  "reading": "sunt, tu",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 262,
+  "bbox": [
+   1115,
+   890,
+   1153,
+   930
+  ],
+  "ocr": "s",
+  "reading": "si",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 262,
+  "bbox": [
+   1167,
+   891,
+   1256,
+   930
+  ],
+  "ocr": "zam",
+  "reading": "iam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 262,
+  "bbox": [
+   120,
+   1167,
+   285,
+   1218
+  ],
+  "ocr": "LXX.)",
+  "reading": "LXX.)",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 263,
+  "bbox": [
+   213,
+   231,
+   314,
+   273
+  ],
+  "ocr": "XII.",
+  "reading": "XII.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 263,
+  "bbox": [
+   54,
+   1750,
+   366,
+   1804
+  ],
+  "ocr": "incomposita,",
+  "reading": "incomposita,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 264,
+  "bbox": [
+   1317,
+   779,
+   1428,
+   814
+  ],
+  "ocr": "tuorum,",
+  "reading": "tuorum,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 264,
+  "bbox": [
+   1286,
+   831,
+   1427,
+   871
+  ],
+  "ocr": "blIandiens",
+  "reading": "blandiens",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 265,
+  "bbox": [
+   616,
+   408,
+   661,
+   443
+  ],
+  "ocr": "et",
+  "reading": "et",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 265,
+  "bbox": [
+   670,
+   404,
+   852,
+   443
+  ],
+  "ocr": "invenio",
+  "reading": "invenio",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 265,
+  "bbox": [
+   27,
+   1180,
+   57,
+   1221
+  ],
+  "ocr": "D",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 265,
+  "bbox": [
+   80,
+   1194,
+   191,
+   1232
+  ],
+  "ocr": "eus,",
+  "reading": "Deus,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 267,
+  "bbox": [
+   1214,
+   1099,
+   1396,
+   1142
+  ],
+  "ocr": "sufllantes",
+  "reading": "sufllantes",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 270,
+  "bbox": [
+   1351,
+   2106,
+   1399,
+   2146
+  ],
+  "ocr": "2n",
+  "reading": "in",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 270,
+  "bbox": [
+   74,
+   2156,
+   555,
+   2213
+  ],
+  "ocr": "principio",
+  "reading": "principio",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 271,
+  "bbox": [
+   1332,
+   1900,
+   1410,
+   1940
+  ],
+  "ocr": "fieret",
+  "reading": "fieret",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 272,
+  "bbox": [
+   1262,
+   1977,
+   1402,
+   2018
+  ],
+  "ocr": "informitatem",
+  "reading": "informitatem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 272,
+  "bbox": [
+   317,
+   2139,
+   355,
+   2188
+  ],
+  "ocr": "I,",
+  "reading": "I,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 274,
+  "bbox": [
+   1338,
+   1753,
+   1415,
+   1796
+  ],
+  "ocr": "horum",
+  "reading": "horum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 275,
+  "bbox": [
+   1225,
+   1465,
+   1384,
+   1506
+  ],
+  "ocr": "Domine,",
+  "reading": "Domine,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 276,
+  "bbox": [
+   1318,
+   196,
+   1395,
+   226
+  ],
+  "ocr": "vocem",
+  "reading": "vocem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 276,
+  "bbox": [
+   520,
+   692,
+   762,
+   733
+  ],
+  "ocr": "utvidetur",
+  "reading": "ut videtur",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 276,
+  "bbox": [
+   99,
+   1585,
+   218,
+   1624
+  ],
+  "ocr": "dixit",
+  "reading": "dixit",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 277,
+  "bbox": [
+   86,
+   564,
+   309,
+   605
+  ],
+  "ocr": "serinonis",
+  "reading": "sermonis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 278,
+  "bbox": [
+   1258,
+   375,
+   1446,
+   415
+  ],
+  "ocr": "nutritorias",
+  "reading": "nutritorias",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 280,
+  "bbox": [
+   667,
+   1615,
+   771,
+   1654
+  ],
+  "ocr": "IHoc",
+  "reading": "Hoc",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 284,
+  "bbox": [
+   471,
+   1027,
+   511,
+   1066
+  ],
+  "ocr": "T.",
+  "reading": "7.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 284,
+  "bbox": [
+   1277,
+   2079,
+   1409,
+   2128
+  ],
+  "ocr": "ataue",
+  "reading": "atque",
+  "by": "Claude (read from the page image)",
+  "note": "the q is damaged in both printings (same plate); atque from the context"
+ },
+ {
+  "leaf": 285,
+  "bbox": [
+   1275,
+   559,
+   1394,
+   600
+  ],
+  "ocr": "sufliciens,",
+  "reading": "sufficiens,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 285,
+  "bbox": [
+   1298,
+   2069,
+   1394,
+   2110
+  ],
+  "ocr": "fuerat,",
+  "reading": "fuerat,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 287,
+  "bbox": [
+   987,
+   460,
+   1155,
+   499
+  ],
+  "ocr": "ration",
+  "reading": "rationalem",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 287,
+  "bbox": [
+   1181,
+   458,
+   1293,
+   497
+  ],
+  "ocr": "alem",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 287,
+  "bbox": [
+   89,
+   1195,
+   268,
+   1249
+  ],
+  "ocr": "copia,",
+  "reading": "copia,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 287,
+  "bbox": [
+   1259,
+   1253,
+   1397,
+   1294
+  ],
+  "ocr": "super",
+  "reading": "superferebatur",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 287,
+  "bbox": [
+   87,
+   1306,
+   322,
+   1347
+  ],
+  "ocr": "ferebatur",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 288,
+  "bbox": [
+   1027,
+   263,
+   1038,
+   302
+  ],
+  "ocr": "P",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 288,
+  "bbox": [
+   1088,
+   262,
+   1216,
+   302
+  ],
+  "ocr": "ondus",
+  "reading": "Pondus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 289,
+  "bbox": [
+   1192,
+   1975,
+   1395,
+   2029
+  ],
+  "ocr": "aliquando",
+  "reading": "aliquando",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 290,
+  "bbox": [
+   408,
+   478,
+   581,
+   527
+  ],
+  "ocr": "12.5s.),",
+  "reading": "12. ss.),",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 290,
+  "bbox": [
+   1252,
+   866,
+   1428,
+   918
+  ],
+  "ocr": "parvul",
+  "reading": "parvuli",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 290,
+  "bbox": [
+   1335,
+   975,
+   1427,
+   1017
+  ],
+  "ocr": "Sea",
+  "reading": "Sed",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 290,
+  "bbox": [
+   1286,
+   1031,
+   1425,
+   1085
+  ],
+  "ocr": "Spiri.",
+  "reading": "Spiritum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 290,
+  "bbox": [
+   108,
+   1095,
+   204,
+   1130
+  ],
+  "ocr": "tum",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 291,
+  "bbox": [
+   1326,
+   419,
+   1410,
+   459
+  ],
+  "ocr": "iniquorum,",
+  "reading": "iniquorum,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 291,
+  "bbox": [
+   1213,
+   924,
+   1411,
+   965
+  ],
+  "ocr": "tenebrosum",
+  "reading": "tenebrosum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 291,
+  "bbox": [
+   241,
+   1376,
+   278,
+   1424
+  ],
+  "ocr": "I,",
+  "reading": "1,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 291,
+  "bbox": [
+   208,
+   2105,
+   541,
+   2144
+  ],
+  "ocr": "firiÍmmamentum",
+  "reading": "firmamentum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 291,
+  "bbox": [
+   557,
+   2104,
+   664,
+   2145
+  ],
+  "ocr": "iibri",
+  "reading": "libri",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 293,
+  "bbox": [
+   1238,
+   1338,
+   1389,
+   1379
+  ],
+  "ocr": "quemadmodum",
+  "reading": "quemadmodum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 294,
+  "bbox": [
+   362,
+   1094,
+   524,
+   1144
+  ],
+  "ocr": "id.est,",
+  "reading": "id est,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 294,
+  "bbox": [
+   1362,
+   1595,
+   1423,
+   1644
+  ],
+  "ocr": "T.)",
+  "reading": "7.)",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   1111,
+   322,
+   1172,
+   378
+  ],
+  "ocr": "sig",
+  "reading": "significent",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   1185,
+   322,
+   1368,
+   379
+  ],
+  "ocr": "nificent",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   207,
+   542,
+   331,
+   596
+  ],
+  "ocr": "adpro",
+  "reading": "adpropinquavit",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   347,
+   538,
+   584,
+   607
+  ],
+  "ocr": "pinquavit",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   1295,
+   1283,
+   1357,
+   1322
+  ],
+  "ocr": "/zminare",
+  "reading": "luminare",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   984,
+   1786,
+   1106,
+   1837
+  ],
+  "ocr": "7uza,",
+  "reading": "luna,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   1281,
+   2068,
+   1346,
+   2108
+  ],
+  "ocr": "loqui",
+  "reading": "loqui",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 296,
+  "bbox": [
+   164,
+   279,
+   201,
+   316
+  ],
+  "ocr": "l.",
+  "reading": "1.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 296,
+  "bbox": [
+   838,
+   999,
+   1128,
+   1053
+  ],
+  "ocr": "firmamento",
+  "reading": "firmamento",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 296,
+  "bbox": [
+   1348,
+   1902,
+   1423,
+   1928
+  ],
+  "ocr": "noct?,",
+  "reading": "nocti,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 296,
+  "bbox": [
+   624,
+   2222,
+   663,
+   2261
+  ],
+  "ocr": "7T.",
+  "reading": "7.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 297,
+  "bbox": [
+   1272,
+   448,
+   1388,
+   481
+  ],
+  "ocr": "tenebras",
+  "reading": "tenebras",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 297,
+  "bbox": [
+   1030,
+   720,
+   1280,
+   761
+  ],
+  "ocr": "elluminant",
+  "reading": "illuminant",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 297,
+  "bbox": [
+   516,
+   825,
+   588,
+   890
+  ],
+  "ocr": "fir",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 297,
+  "bbox": [
+   588,
+   829,
+   794,
+   885
+  ],
+  "ocr": "namento",
+  "reading": "firmamento",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 297,
+  "bbox": [
+   1246,
+   1847,
+   1391,
+   1902
+  ],
+  "ocr": "baptismo",
+  "reading": "baptismo",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 297,
+  "bbox": [
+   782,
+   2013,
+   909,
+   2055
+  ],
+  "ocr": "iuxta",
+  "reading": "iuxta",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 297,
+  "bbox": [
+   920,
+   2014,
+   1092,
+   2070
+  ],
+  "ocr": "Jirmam",
+  "reading": "firmamentum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 297,
+  "bbox": [
+   1118,
+   2022,
+   1243,
+   2056
+  ],
+  "ocr": "entum",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 298,
+  "bbox": [
+   355,
+   949,
+   509,
+   1002
+  ],
+  "ocr": "Aquae",
+  "reading": "Aquae",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 298,
+  "bbox": [
+   521,
+   948,
+   831,
+   1001
+  ],
+  "ocr": "produzerunt",
+  "reading": "produxerunt",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 298,
+  "bbox": [
+   106,
+   1283,
+   483,
+   1325
+  ],
+  "ocr": "inenarrabiliter",
+  "reading": "inenarrabiliter",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 299,
+  "bbox": [
+   1287,
+   498,
+   1453,
+   550
+  ],
+  "ocr": "produxerunt",
+  "reading": "produxerunt",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 299,
+  "bbox": [
+   1390,
+   1059,
+   1453,
+   1099
+  ],
+  "ocr": "levatus",
+  "reading": "levatus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 300,
+  "bbox": [
+   1168,
+   524,
+   1374,
+   552
+  ],
+  "ocr": "manswetae,",
+  "reading": "mansuetae,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 300,
+  "bbox": [
+   1275,
+   1508,
+   1375,
+   1548
+  ],
+  "ocr": "diligeris.",
+  "reading": "diligeris.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 300,
+  "bbox": [
+   1254,
+   1576,
+   1376,
+   1603
+  ],
+  "ocr": "manducaverint,",
+  "reading": "manducaverint,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 301,
+  "bbox": [
+   1346,
+   1162,
+   1424,
+   1203
+  ],
+  "ocr": "homine",
+  "reading": "homine",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 301,
+  "bbox": [
+   1280,
+   1331,
+   1424,
+   1384
+  ],
+  "ocr": "per?ectum",
+  "reading": "perfectum",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   1001,
+   756,
+   1220,
+   806
+  ],
+  "ocr": "Iudaeus",
+  "reading": "Iudaeus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   77,
+   810,
+   105,
+   851
+  ],
+  "ocr": "G",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   120,
+   810,
+   295,
+   861
+  ],
+  "ocr": "raecus,",
+  "reading": "Graecus,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   694,
+   1985,
+   793,
+   2037
+  ],
+  "ocr": "quis",
+  "reading": "quis",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   826,
+   1985,
+   871,
+   2024
+  ],
+  "ocr": "in",
+  "reading": "in",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   895,
+   1990,
+   1116,
+   2037
+  ],
+  "ocr": "perpetua",
+  "reading": "perpetua",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 302,
+  "bbox": [
+   1319,
+   2094,
+   1384,
+   2133
+  ],
+  "ocr": "luminarium",
+  "reading": "luminarium",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 303,
+  "bbox": [
+   803,
+   315,
+   981,
+   355
+  ],
+  "ocr": "udicat",
+  "reading": "Iudicat",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 303,
+  "bbox": [
+   1374,
+   647,
+   1451,
+   688
+  ],
+  "ocr": "su^",
+  "reading": "sub",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 303,
+  "bbox": [
+   478,
+   1335,
+   599,
+   1368
+  ],
+  "ocr": "fterra",
+  "reading": "terra",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 303,
+  "bbox": [
+   637,
+   1664,
+   850,
+   1714
+  ],
+  "ocr": "homines,",
+  "reading": "homines,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 304,
+  "bbox": [
+   1346,
+   451,
+   1384,
+   482
+  ],
+  "ocr": "e!",
+  "reading": "et",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 304,
+  "bbox": [
+   69,
+   522,
+   93,
+   548
+  ],
+  "ocr": "m",
+  "reading": "",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 304,
+  "bbox": [
+   96,
+   506,
+   441,
+   561
+  ],
+  "ocr": "ultiplicamini",
+  "reading": "multiplicamini",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 305,
+  "bbox": [
+   117,
+   728,
+   350,
+   774
+  ],
+  "ocr": "tamquam",
+  "reading": "tamquam",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 305,
+  "bbox": [
+   1208,
+   1839,
+   1446,
+   1893
+  ],
+  "ocr": "emnplentur",
+  "reading": "implentur",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 306,
+  "bbox": [
+   336,
+   1454,
+   661,
+   1507
+  ],
+  "ocr": "dereliquerunt",
+  "reading": "dereliquerunt",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 307,
+  "bbox": [
+   646,
+   261,
+   848,
+   314
+  ],
+  "ocr": "gaudeat",
+  "reading": "gaudeat",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 307,
+  "bbox": [
+   1350,
+   274,
+   1458,
+   315
+  ],
+  "ocr": "gaudet,",
+  "reading": "gaudet,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 307,
+  "bbox": [
+   1328,
+   825,
+   1466,
+   866
+  ],
+  "ocr": "imbutus",
+  "reading": "imbutus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 307,
+  "bbox": [
+   674,
+   1048,
+   803,
+   1089
+  ],
+  "ocr": "Unde",
+  "reading": "Unde",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 307,
+  "bbox": [
+   826,
+   1051,
+   1052,
+   1102
+  ],
+  "ocr": "pasceris,",
+  "reading": "pasceris,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 307,
+  "bbox": [
+   1271,
+   1223,
+   1472,
+   1261
+  ],
+  "ocr": "animandibus",
+  "reading": "animantibus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 308,
+  "bbox": [
+   1313,
+   298,
+   1383,
+   326
+  ],
+  "ocr": "res",
+  "reading": "res",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 308,
+  "bbox": [
+   1092,
+   1294,
+   1383,
+   1347
+  ],
+  "ocr": "pascebatur:",
+  "reading": "pascebatur.",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 309,
+  "bbox": [
+   1326,
+   256,
+   1451,
+   296
+  ],
+  "ocr": "videinus",
+  "reading": "videmus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 309,
+  "bbox": [
+   1064,
+   1726,
+   1135,
+   1777
+  ],
+  "ocr": ",,O",
+  "reading": ",,O",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 309,
+  "bbox": [
+   1354,
+   2176,
+   1464,
+   2215
+  ],
+  "ocr": "elinxi",
+  "reading": "elinxi",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 310,
+  "bbox": [
+   1317,
+   1432,
+   1402,
+   1473
+  ],
+  "ocr": "nisv",
+  "reading": "nisi",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 310,
+  "bbox": [
+   1288,
+   1545,
+   1398,
+   1585
+  ],
+  "ocr": "sciamus",
+  "reading": "sciamus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 312,
+  "bbox": [
+   1175,
+   279,
+   1387,
+   318
+  ],
+  "ocr": "irrationalibus",
+  "reading": "irrationalibus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 312,
+  "bbox": [
+   620,
+   1062,
+   918,
+   1111
+  ],
+  "ocr": "extempore,",
+  "reading": "extempore,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   129,
+   2278,
+   348,
+   2315
+  ],
+  "ocr": "Avuceusr.",
+  "reading": "AUGUST.",
+  "by": "Claude (read from the page image)",
+  "note": "running head"
+ },
+ {
+  "leaf": 27,
+  "bbox": [
+   378,
+   2282,
+   616,
+   2318
+  ],
+  "ocr": "CoNrEss.",
+  "reading": "CONFESS.",
+  "by": "Claude (read from the page image)",
+  "note": "running head"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   725,
+   2224,
+   847,
+   2265
+  ],
+  "ocr": "Peus",
+  "reading": "Deus",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   93,
+   2203,
+   292,
+   2244
+  ],
+  "ocr": "iuinosa",
+  "reading": "Ruinosa",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 29,
+  "bbox": [
+   814,
+   2204,
+   987,
+   2253
+  ],
+  "ocr": "Iabet,",
+  "reading": "Habet,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   979,
+   1295,
+   1403,
+   1350
+  ],
+  "ocr": "cum[tamen]ferri",
+  "reading": "cum [tamen] ferri",
+  "by": "Claude (read from the page image)",
+  "note": "one OCR word on the 1837 scan"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   926,
+   1410,
+   997,
+   1448
+  ],
+  "ocr": "\"Tu",
+  "reading": "Tu",
+  "by": "Claude (read from the page image)",
+  "note": "no quotation mark in the print"
+ },
+ {
+  "leaf": 33,
+  "bbox": [
+   1014,
+   1409,
+   1191,
+   1462
+  ],
+  "ocr": "itaque,",
+  "reading": "itaque,",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   1003,
+   2069,
+   1340,
+   2124
+  ],
+  "ocr": "placitateneat",
+  "reading": "placita teneat",
+  "by": "Claude (read from the page image)",
+  "note": "the automatic split made 'placitatene at'"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   1350,
+   2069,
+   1427,
+   2103
+  ],
+  "ocr": "aut",
+  "reading": "aut",
+  "by": "Claude (read from the page image)"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   802,
+   2184,
+   944,
+   2224
+  ],
+  "ocr": "mine",
+  "reading": "",
+  "by": "Claude (read from the page image)",
+  "note": "the rest of 'ominem'; the whole word is logged on 'o'"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   956,
+   2196,
+   999,
+   2223
+  ],
+  "ocr": "m",
+  "reading": "",
+  "by": "Claude (read from the page image)",
+  "note": "the rest of 'ominem'; the whole word is logged on 'o'"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   780,
+   2196,
+   789,
+   2224
+  ],
+  "ocr": "o",
+  "reading": "ominem",
+  "by": "Claude (read from the page image)",
+  "note": "the print has 'ominem' (Augustine's example of a word said without the aspirate); the OCR split it o / mine / m"
+ },
+ {
+  "leaf": 45,
+  "bbox": [
+   52,
+   985,
+   231,
+   1024
+  ],
+  "ocr": "diebam",
+  "reading": "",
+  "by": "Claude (read from the page image)",
+  "note": "the rest of custo-diebam; the whole word is logged on 'custo.'"
+ },
+ {
+  "leaf": 70,
+  "bbox": [
+   116,
+   2238,
+   281,
+   2279
+  ],
+  "ocr": "ostiam",
+  "reading": "hostiam",
+  "by": "Claude (read from the page image)",
+  "note": "the h was read into the 'q' of the line above"
+ },
+ {
+  "leaf": 213,
+  "bbox": [
+   45,
+   1201,
+   92,
+   1228
+  ],
+  "ocr": "au",
+  "reading": "audierit.",
+  "by": "Claude (read from the page image)",
+  "note": "the OCR split audierit. into au / dier / it."
  }
 ]
