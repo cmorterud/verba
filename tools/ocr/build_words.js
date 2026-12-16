@@ -17,6 +17,7 @@
 // Writes <ocr-dir>/words.json and <ocr-dir>/word-check.md (also the Actions job summary).
 // usage: node tools/ocr/build_words.js <manifest.json> <ocr-dir> [--raw]
 //   --raw: no automatic fixes (used by tune_ocr.py to score raw OCR)
+//   --no-review: leave out corrections.json
 const fs = require("fs"), path = require("path");
 const Engine = require(path.join(__dirname, "..", "..", "engine.js"));
 const en = new Engine(JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "data.json"), "utf8")));
@@ -125,7 +126,8 @@ function secondOpinion(w) {
 
 // ---- manual corrections -----------------------------------------------------------------
 const corrPath = path.join(path.dirname(manifestPath), "corrections.json");
-const corrections = fs.existsSync(corrPath) ? JSON.parse(fs.readFileSync(corrPath, "utf8")) : [];
+const NO_REVIEW = process.argv.includes("--no-review"); // to measure the OCR and checks before any review
+const corrections = !NO_REVIEW && fs.existsSync(corrPath) ? JSON.parse(fs.readFileSync(corrPath, "utf8")) : [];
 const overlap = (a, b) => {
   const ix = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0]));
   const iy = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
