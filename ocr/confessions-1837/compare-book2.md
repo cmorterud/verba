@@ -1,18 +1,18 @@
 ## confessions-1837: confessions/2.json
 
 - Words in current text: 2886
-- Words read from the scans: 4587
-- Matched word for word: 2712 (94.0%)
-- Places that differ: 71 (OCR error (flagged): 18, check: 8, not in this printing: 9, spacing: 9, spelling of this edition?: 27)
-- Words only in the scans (running heads, column numbers, notes): 1184
+- Words read from the scans: 4586
+- Matched word for word: 2714 (94.0%)
+- Places that differ: 69 (OCR error (flagged): 16, check: 8, not in this printing: 9, spacing: 9, spelling of this edition?: 27)
+- Words only in the scans (running heads, column numbers, notes): 1183
 
 | Section | Words | Matched | Scan pages |
 | --- | ---: | ---: | --- |
 | summary | 43 | 16% | 43, 44, 45 |
 | 1.title | 5 | 20% | 45 |
-| 1.1 | 93 | 99% | 46 |
+| 1.1 | 93 | 100% | 46 |
 | 2.title | 9 | 0% |  |
-| 2.2 | 122 | 98% | 46 |
+| 2.2 | 122 | 99% | 46 |
 | 2.3 | 140 | 95% | 46, 47 |
 | 2.4 | 133 | 95% | 47 |
 | 3.title | 8 | 0% |  |
@@ -43,16 +43,14 @@
 | Where | Current text | Scan OCR | Kind | Flagged | Leaf |
 | --- | --- | --- | --- | --- | ---: |
 | summary | aetatem aliam progreditur, primum quae adolescentiae suae, | te. Aut vero filius ille tuus minor equos aut currus vel naves quaesivit, aut av | OCR error (flagged) | Archive OCR differs, low confidence, not Latin | 43 |
-| summary | sextum decimum vitae annum, quem | longe a vultu tuo. Vide, Domine Deus, et patienter, ut vides, vide, quomodo dili | OCR error (flagged) | Archive OCR differs, could be "eo", grammar: parser can't place it (X, advmod), grammar: parser can't place it (X, cc), hyphen not joined, low confidence, name?, not Latin, unusual form | 43 |
+| summary | sextum decimum vitae annum, quem | longe a vultu tuo. Vide, Domine Deus, et patienter, ut vides, vide, quomodo dili | OCR error (flagged) | Archive OCR differs, could be "eo", grammar: parser can't place it (X, advmod), grammar: parser can't place it (X, cc), hyphen not joined, low confidence, name?, not Latin | 43 |
 | summary | paterna domo studiis intermissis consumpserat genio ac libidinibus indulgens, | eum irritatur, aut vastet quisquam persequendo alium gravius, quam cor suum vast | OCR error (flagged) | Archive OCR differs, could be "ore", grammar: case doesn't agree with 'victus' (Nom vs Gen), grammar: number doesn't agree with 'cupiditates' (Sing vs Plur), low confidence, not Latin, unusual form | 44 |
 | summary | mentem revocat | praefectos et reges aurum, praedia, mancipia, haec ipsa omnino quae succedentibu | check |  | 45 |
 | summary | gravi dolore, severus admodum | aisti; Talium est regnum coelorum. (Matth. C. XX. Sed tamen, Domine, tibi excell | OCR error (flagged) | Archive OCR differs, low confidence, may run on to the next line ("custodiebam"), not Latin, unusual form | 45 |
-| summary | dijudicando furto a se tunc temporis cum sodalibus perpetrato. Adolescentiae aet | tali animante non mirabile atque laudadile? At ista omnia Dei mei dona sunt; non | OCR error (flagged) | grammar: case doesn't agree with 'dona' (Gen vs Nom), not Latin | 45 |
+| summary | dijudicando furto a se tunc temporis cum sodalibus perpetrato. Adolescentiae aet | tali animante non mirabile atque laudabile? At ista omnia Dei mei dona sunt; non | check | grammar: case doesn't agree with 'dona' (Gen vs Nom) | 45 |
 | 1.title | vitia recolit. | bona sunt, et haec omnia ego. Bonus ergo est qui fecit me, et ipse est bonum meu | OCR error (flagged) | Archive OCR differs, could be "ipse", could be "uero", "vero", grammar: case doesn't agree with 'bonis' (Dat vs Abl), grammar: parser can't place it (PRON, orphan), low confidence, not Latin | 45 |
-| 1.1 | umbrosis | umhbrosis | check | Archive OCR differs | 46 |
 | 2.title | Annum aetatis suae decimum sextum in ardore libidinoso consumptum. | C. II. | OCR error (flagged) | could be "dii", not Latin | 46 |
 | 2.2 | offuscabant | obfuscabant | spelling of this edition? |  | 46 |
-| 2.2 | diffluebam, | difluebam, | OCR error (flagged) | Archive OCR differs, unusual form | 46 |
 | 2.3 | verteret, | vorteret, | OCR error (flagged) | not Latin | 46 |
 | 2.3 | praefigeret, | praefi geret, | spacing | Archive OCR differs, may run on to the next line ("praefigeret"), not Latin | 46 |
 | 2.3 | littus | litus | spelling of this edition? |  | 47 |
