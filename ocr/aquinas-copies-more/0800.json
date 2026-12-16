@@ -1,1 +1,0 @@
-{"leaf": 800, "role": "text", "image": "gtu_32400003128588_1_0800.jp2", "image_sha256": "e86f432a554ceb9134cec3564fbc40c0b023efc4bbeb8efd3fae7a9a62845e0e", "size": [3147, 4533], "word_format": ["text", "x0", "y0", "x1", "y1", "confidence"], "lines": [], "layout": {"gutter": null, "by": "tools/ocr/reorder_columns.py"}}

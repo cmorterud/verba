@@ -1,0 +1,10 @@
+{
+ "about": "Kept out of git by tools/ocr/bulk.py: download with `python3 tools/ocr/bulk.py fetch ocr/aquinas-st`.",
+ "file": "crosscheck-copy2.json",
+ "sha256": "638215939c028ccd6e6b504997e30161304a26ac31484cb66b12437893b391fd",
+ "bytes": 15255109,
+ "url": "https://github.com/cmorterud/verba/releases/download/ocr-data-aquinas-st/crosscheck-copy2-638215939c028ccd.json.gz",
+ "asset_sha256": "9bd817c19aec3a1a0c22ef1b2223ce32a8373e13760b177c1c7afebd7134ac7d",
+ "asset_bytes": 5102325,
+ "made_by_run": "https://github.com/cmorterud/verba/actions/runs/49869463483"
+}
