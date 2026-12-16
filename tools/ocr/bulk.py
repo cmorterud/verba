@@ -25,6 +25,7 @@ corrections, manifests and reports stay in git.
   bulk.py fetch <ocr-dir> ...   download what the pointers name and check the hashes;
                                 files already there are kept, never overwritten
   bulk.py check <ocr-dir> ...   say, for each pointer, whether the local copy matches
+                                (fails only if a local copy differs; missing is fine)
 
 Python tools call ensure_local(path) before opening one of these files, and build_words.js
 runs `bulk.py fetch`, so a fresh checkout works without a manual step.
@@ -285,14 +286,14 @@ def check(ocr_dir):
         ref = json.load(open(ref_path(path)))
         state = "missing" if not os.path.exists(path) else (
             "matches" if sha256_file(path) == ref["sha256"] else "DIFFERS (newer local run?)")
-        ok &= state == "matches"
+        ok &= state != "DIFFERS (newer local run?)"  # missing only means not fetched yet
         print(f"{path}: {state}")
     rp = os.path.join(ocr_dir, PAGES_REF)
     if os.path.exists(rp):
         want = json.load(open(rp))["files"]
         have = {n: sha256_file(os.path.join(ocr_dir, n)) for n in want if os.path.exists(os.path.join(ocr_dir, n))}
         same = sum(have[n] == want[n] for n in have)
-        ok &= same == len(want)
+        ok &= same == len(have)
         print(f"{ocr_dir}: {same}/{len(want)} pages match, {len(want) - len(have)} missing")
     return ok
 
