@@ -18,6 +18,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 
 from PIL import Image
@@ -102,9 +103,11 @@ def ocr_page(image_path, settings=DEFAULT_SETTINGS):
         png = os.path.join(tmp, "page.png")
         img.save(png)
         base = os.path.join(tmp, "out")
+        # one thread per Tesseract: pages run in parallel instead, which is much faster
+        env = dict(os.environ, OMP_THREAD_LIMIT="1")
         subprocess.run(["tesseract", png, base, "-l", LANG, "--psm", str(settings["psm"]),
                         "-c", f"thresholding_method={settings['thresholding_method']}", "hocr"],
-                       check=True, capture_output=True)
+                       check=True, capture_output=True, env=env)
         with open(base + ".hocr", encoding="utf-8") as f:
             parser = HocrParser()
             parser.feed(f.read())
@@ -129,9 +132,15 @@ def main(manifest_path, scan_dir, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     info = tesseract_info()
     settings = load_settings(out_dir)
-    for page in manifest["pages"]:  # text pages, and the title page for the record
+
+    def ocr_one(page):
+        return page, ocr_page(os.path.join(scan_dir, page["file"]), settings)
+
+    # text pages, and the title page for the record
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
+        results = list(pool.map(ocr_one, manifest["pages"]))
+    for page, result in results:
         path = os.path.join(scan_dir, page["file"])
-        result = ocr_page(path, settings)
         words = sum(len(l["words"]) for l in result["lines"])
         save_json(os.path.join(out_dir, f"{page['leaf']:04d}.json"), {
             "leaf": page["leaf"],

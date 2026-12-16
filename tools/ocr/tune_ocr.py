@@ -23,11 +23,11 @@ from common import load_manifest, save_json
 from ocr_pages import DEFAULT_SETTINGS, ocr_page
 
 GRID = {
-    "min_width": [0, 2400, 3600],
-    "psm": ["3", "4", "6"],
+    "min_width": [0, 2400],
+    "psm": ["3", "6"],
     "thresholding_method": ["0", "2"],
 }
-SAMPLE = 4
+SAMPLE = 3
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -64,7 +64,7 @@ def main(manifest_path, scan_dir, ocr_dir, force):
         settings = dict(DEFAULT_SETTINGS, **dict(zip(keys, values)))
         parsed, words = score(manifest, sample, scan_dir, settings)
         results.append({"settings": settings, "parsed_words": parsed, "words": words})
-        print(f"{settings}: {parsed} of {words} words parse")
+        print(f"{settings}: {parsed} of {words} words parse", flush=True)
     default = next(r for r in results if r["settings"] == DEFAULT_SETTINGS) if DEFAULT_SETTINGS in [r["settings"] for r in results] else None
     # on a tie, keep the defaults
     best = max(results, key=lambda r: (r["parsed_words"], r["settings"] == DEFAULT_SETTINGS))

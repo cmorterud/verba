@@ -60,6 +60,7 @@ jobs:
         run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE --pin 2>&1 | tee -a "$LOG"
 
       - name: Pick OCR settings, scored by the Verba engine (first run only)
+        timeout-minutes: 40
         run: python3 tools/ocr/tune_ocr.py sources/$SOURCE/manifest.json scans/$SOURCE ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
       - name: OCR
