@@ -108,6 +108,22 @@ cd /tmp/www && python3 -m http.server 8000
 # then open http://localhost:8000/verba/bible/ps/22/
 ```
 
+## Tests
+
+A small set of checks runs on every pull request (`.github/workflows/tests.yml` and `pages.yml`), aimed at the things that break quietly:
+
+```sh
+node --test "tests/*.test.js"       # about 5 seconds, nothing to install
+node tools/site/build.js /tmp/site && node tests/check-site.js /tmp/site
+```
+
+- `tests/lookup.test.js`: the meaning shown first for about fifty forms readers meet all the time (*sitis* is "you all may be", not "thirst"). Forms still read wrongly are listed as to-do tests.
+- `tests/texts.test.js`: the four texts are whole (every chapter, article and paragraph their indexes promise, numbered in order) and get no new OCR leftovers: empty or broken-off paragraphs, footnote letters or numbers glued to words (*eEt*, *4Abel*), stray symbols, unclosed markup, garbled titles.
+- `tests/scan-maps.test.js`: every word the scan maps place lands inside a page the scan has, and the primary scan places every word of the text, one box per word.
+- `tests/check-site.js`: the built site has a page for every chapter, book, question and common word, the sitemap lists exactly those pages, each page is whole, and every link inside the site leads somewhere. A failure stops the deploy.
+
+The texts still have problems from the OCR; `tests/known-issues.json` counts them per book, question or chapter, and a change fails only where it adds to them. After fixing some, run `node tests/known-issues.js --update` to lower the counts.
+
 ## Link previews and GitHub social preview
 
 `assets/og.png` is the 1200x630 image shown when the site is shared (set by the `og:` tags in `index.html`). To use it for the repository too, upload it under the repository's Settings, General, Social preview.

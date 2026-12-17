@@ -1,0 +1,139 @@
+// Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+// The dictionary lookup (engine.js, english.js, lookup.js over data.json): for forms readers
+// meet all the time in the Vulgate, the Confessions and the Summa, the meaning shown first, as
+// the word popup and the word pages show it. A change to the ranking (Engine.prototype.score),
+// to the data or to the corrections (tools/corrections.json) that moves one of these fails here.
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert");
+const path = require("path");
+
+const ROOT = path.resolve(__dirname, "..");
+const Engine = require(path.join(ROOT, "engine.js"));
+const L = require(path.join(ROOT, "lookup.js"));
+const EN = require(path.join(ROOT, "english.js"));
+const en = new Engine(require(path.join(ROOT, "data.json")));
+L.setEngine(en);
+
+// The first match the popup shows (app.js popHTML): the best group's headword, and its best
+// parse as a rough translation and grammar labels.
+function first(word) {
+  const groups = L.groupResults(en.analyze(word));
+  if (!groups.length) return null;
+  const g = groups[0];
+  const r = g.items.slice().sort((a, b) => b.score - a.score)[0];
+  const hw = g.fam ? en.dictionaryForm(g.fam) : L.headword(r);
+  const d = EN.describe(r, en);
+  return { head: hw.text, english: d.english, tags: d.tags.map((t) => t.label).join(", ") };
+}
+
+// [form, headword, the rough translation, words the grammar labels must include]
+const FORMS = [
+  // esse first: its forms collide with nouns (sitis "thirst") and other verbs (estis "you eat")
+  ["sum", "sum, esse, fui, futurus", "I am"],
+  ["es", "sum, esse, fui, futurus", "you are"],
+  ["estis", "sum, esse, fui, futurus", "you all are"],
+  ["sitis", "sum, esse, fui, futurus", "you all may be", "subjunctive"],
+  ["sit", "sum, esse, fui, futurus", null, "subjunctive"],
+  ["erat", "sum, esse, fui, futurus", "he/she/it was", "imperfect"],
+  ["fuit", "sum, esse, fui, futurus", null, "perfect"],
+  ["esse", "sum, esse, fui, futurus", "to be", "infinitive"],
+  // a noun's own dictionary form beats a participle (patientia, not "suffering things")
+  ["patientia", "patientia, patientiae", "the patience (as the subject)"],
+  ["verbum", "verbum, verbi", "the word (as the subject)"],
+  ["Verbum", "verbum, verbi", "the word (as the subject)"],
+  ["Deus", "Deus, Dei", "God (as the subject)"],
+  ["Dei", "Deus, Dei", "of God"],
+  ["Domine", "dominus, domini", null, "vocative"],
+  ["Iesus", "Jesus, Jesu", "Jesus (as the subject)"],
+  ["Christus", "Christus, Christi"],
+  ["gratia", "gratia, gratiae", null, "nominative"],
+  ["plena", "plenus, plena, plenum", "full"],
+  ["mulieribus", "mulier, mulieris", "to/for the women"],
+  ["fructus", "fructus, fructus"],
+  ["Pater", "pater, patris", "the father (as the subject)"],
+  ["nomen", "nomen, nominis", "the name (as the subject)"],
+  ["fiat", "fio, fieri, factus", "he/she/it may happen"],
+  ["voluntas", "voluntas, voluntatis", "the will (as the subject)"],
+  ["panem", "panis, panis", "the bread (as the object)"],
+  ["da", "do, dare, dedi, datus", "(you) give!"],
+  ["dimitte", "dimitto, dimittere, dimisi, dimissus", null, "imperative"],
+  ["nobis", "nos", "to/for us"],
+  ["lux", "lux, lucis", "the light (as the subject)"],
+  ["caro", "caro, carnis", null, "nominative"],
+  ["opus", "opus, operis", "the work (as the subject)"],
+  ["misericordiam", "misericordia, misericordiae", null, "accusative"],
+  ["dixit", "dico, dicere, dixi, dictus", null, "perfect"],
+  ["ait", "aio, ait", "he/she/it says"],
+  ["operatur", "operor, operari, operatus sum", null, "present"],
+  ["caritas", "caritas, caritatis", "the charity (as the subject)"],
+  ["fide", "fides, fidei", null, "ablative"],
+  ["vitam", "vita, vitae", "the life (as the object)"],
+  ["aeternam", "aeternus, aeterna, aeternum", "eternal"],
+  ["hominem", "homo, hominis", null, "accusative"],
+  ["qui", "qui / quis, quae / qua, quod / quid"],
+  // spellings the printed texts use: æ and œ, j and v, capitals
+  ["cælum", "caelum, caeli", null, "nominative"],
+  ["cæli", "caelum, caeli", "of the heaven"],
+  ["Iustitia", "justitia, justitiae"],
+  // the Summa's own vocabulary
+  ["videtur", "video, videre, vidi, visus", null, "passive"],
+  ["respondeo", "respondeo, respondere, respondi, responsus", "I answer"],
+  ["dicendum", "dico, dicere, dixi, dictus", null, "gerundive"],
+  ["ergo", "ergo", "therefore"],
+  ["praeterea", "praeterea", "besides"],
+  ["anima", "anima, animae", "the soul (as the subject)"],
+  ["essentia", "essentia, essentiae", "the essence (as the subject)"],
+  ["veritas", "veritas, veritatis", "the truth (as the subject)"],
+];
+
+for (const [form, head, english, tag] of FORMS) {
+  test(`lookup: ${form} is first read as ${head}${english ? ` = "${english}"` : ""}`, () => {
+    const f = first(form);
+    assert.ok(f, `${form}: no match at all`);
+    assert.strictEqual(f.head, head, `${form}: first match`);
+    if (english) assert.strictEqual(f.english, english, `${form}: translation`);
+    if (tag) assert.ok(f.tags.includes(tag), `${form}: labels "${f.tags}" should include "${tag}"`);
+  });
+}
+
+// Known to be wrong today, for the Biblical and Church Latin reading. They run but don't fail
+// (todo); when one starts passing, move it up into FORMS.
+const WANTED = [
+  ["Ave", "ave", "hail (the greeting), not the vocative of avus, grandfather"],
+  ["peccatum", "peccatum, peccati", "sin, the noun, not the supine of pecco"],
+  ["peccata", "peccatum, peccati", "sins, not the participle of pecco"],
+  ["peccatorum", "peccatum, peccati", "of sins, not the participle of pecco"],
+  ["utrum", "utrum", "whether, as the Summa's articles open, not uter"],
+];
+for (const [form, head, why] of WANTED) {
+  test(`lookup: ${form} should be first read as ${head} (${why})`, { todo: true }, () => {
+    assert.ok(first(form).head.startsWith(head), `first match is ${first(form).head}`);
+  });
+}
+
+test("lookup: a word not in the dictionary gets suggestions", () => {
+  assert.deepStrictEqual(en.analyze("gratai"), []);
+  const s = en.suggest("gratai", { max: 3 });
+  assert.ok(s.some((x) => x.form === "gratia"), `suggestions: ${s.map((x) => x.form)}`);
+});
+test("lookup: English to Latin finds amo for love", () => {
+  const res = en.searchEnglish("love", 10).map((r) => en.dictionaryForm(r.e).text);
+  assert.ok(res.includes("amo, amare, amavi, amatus"), res.join("; "));
+  assert.ok(res.includes("diligo, diligere, dilexi, dilectus"), res.join("; "));
+});
+test("lookup: the full entry draws a card with tables and no gaps", () => {
+  for (const w of ["estis", "gratia", "Domine", "benedicta", "quod", "mane", "Ave", "Iesus", "cælum", "ergo"]) {
+    L.resetChips();
+    const h = L.wordHTML(w, false);
+    assert.ok(h.includes('<article class="card">'), `${w}: no card`);
+    assert.ok(!/undefined|NaN|\[object Object\]/.test(h), `${w}: ${(h.match(/.{0,60}(undefined|NaN|\[object Object\]).{0,60}/) || [])[0]}`);
+  }
+});
+test("lookup: spelling is normalized as the readers need (æ, œ, j, v, accents)", () => {
+  assert.strictEqual(Engine.norm("Cælum"), "caelum");
+  assert.strictEqual(Engine.norm("cœpit"), "coepit");
+  assert.strictEqual(Engine.norm("Jesus"), "iesus");
+  assert.strictEqual(Engine.norm("vivus"), "uiuus");
+  assert.strictEqual(Engine.norm("Dóminus"), "dominus");
+});

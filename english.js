@@ -237,6 +237,8 @@
     const dep = kind === "DEP";
     const voice = dep ? "done by the subject (it looks passive, but this verb always means active)" : VOICE_S[a.voice];
     if (pos === "V") {
+      // a word Whitaker lists as a verb with no conjugation (MANE, the writing on the wall): nothing to explain
+      if (!TENSE_S[a.tense] && !MOOD_S[a.mood] && a.mood !== "INF") return "It never changes form.";
       if (a.mood === "INF") return cap("the \"to ___\" form of the verb, " + ({ PRES: "for an action at the same time", PERF: "for an action already finished", FUT: "for an action still to come" }[a.tense] || "") + ", " + voice + ".");
       if (a.mood === "IMP") return (a.voice === "PASSIVE" && !dep ? "A command to be ___ed (passive)" : "A command") + ", given to " + (a.person === "3" ? "a third person (\"let him/her/them ___\")" : a.num === "P" ? "more than one person" : "one person") + ".";
       return cap((TENSE_S[a.tense] || "an action") + ", " + voice + ", " + (MOOD_S[a.mood] || "") + ". The subject is " + (WHO_S[a.person + a.num] || "") + ".");
