@@ -1,9 +1,9 @@
 ## vulgate: OCR checked with the Verba engine
 
-- Words: 628526. Parse as Latin: 602585 (95.9%).
-- Automatic fixes: 983 note-mark, 381 letter-swap, 309 ligature, 354 split, 11 joined. Reviewed against the page image: 12438 (see corrections.json for who read each).
-- Flagged for review: 80148 (Archive OCR differs 46077, not Latin 4885, low confidence 8774, grammar 9594, may run on to the next line 1300, unusual form 2576, name? 18480, could be 4398, hyphen not joined 88).
-- **579 corrections in corrections.json matched no word.**
+- Words: 627506. Parse as Latin: 602069 (95.9%).
+- Automatic fixes: 979 note-mark, 379 letter-swap, 309 ligature, 350 split, 11 joined. Reviewed against the page image: 13693 (see corrections.json for who read each).
+- Flagged for review: 79366 (Archive OCR differs 45574, grammar 9501, may run on to the next line 1295, unusual form 2542, low confidence 8195, name? 18390, could be 4323, not Latin 4505, hyphen not joined 79).
+- **38 corrections in corrections.json matched no word.**
 
 ### Automatic fixes
 
@@ -101,7 +101,6 @@
 | 55 | iitu. | ii tu. | split |
 | 55 | Esan, | Es an, | split |
 | 56 | 3aul, | saul, | letter-swap |
-| 57 | tuat, | tu at, | split |
 | 57 | Sichem: | Sic hem: | split |
 | 57 | Ismaelitas | Is maelitas | split |
 | 57 | gyptum | ægyptum | letter-swap |
@@ -309,8 +308,9 @@
 | 156 | aORIETUR | ORIETUR | note-mark |
 | 157 | Namuel | Nam uel | split |
 | 157 | Namuel, | Nam uel, | split |
+| 157 | Namuelitarum: | Nam uelitarum: | split |
 
-...and 1738 more in words.json.
+...and 1728 more in words.json.
 
 ### Flagged for review
 
@@ -319,7 +319,6 @@
 | 25 | cæli | czli | Archive OCR differs |  |
 | 25 | cælum, | eclum, | Archive OCR differs |  |
 | 25 | tenebræ | tenebre | Archive OCR differs |  |
-| 25 | PFiat | "Fiat | not Latin, Archive OCR differs, low confidence |  |
 | 25 | facta | faeta | Archive OCR differs |  |
 | 25 | Noctem: |  | grammar: number doesn't agree with 'tenebras' (Sing vs Plur) |  |
 | 25 | quæ | quie | Archive OCR differs |  |
@@ -342,7 +341,6 @@
 | 25 | ac | àe | Archive OCR differs |  |
 | 25 | præesset | praesset | Archive OCR differs |  |
 | 25 | præesset | przeesset | Archive OCR differs |  |
-| 25 | caæli, | cali, | Archive OCR differs, low confidence |  |
 | 25 | ac | ae | Archive OCR differs |  |
 | 25 | aquæ | aqui | Archive OCR differs, grammar: subject number doesn't agree with verb 'Producant' (Sing vs Plur) |  |
 | 25 | animæ | anima | Archive OCR differs |  |
@@ -456,7 +454,6 @@
 | 26 | s. |  | not Latin, low confidence |  |
 | 27 | terræ | terrze | Archive OCR differs |  |
 | 27 | quæ | que | Archive OCR differs |  |
-| 27 | Deugs | Dens | name?, Archive OCR differs, low confidence | deuss |
 | 27 | præcepit | precepit | Archive OCR differs |  |
 | 27 | ligno |  | low confidence |  |
 | 27 | quæ | que | Archive OCR differs |  |
@@ -491,13 +488,11 @@
 | 27 | æternum. | z:ternum. | Archive OCR differs, low confidence |  |
 | 27 | paradiso | ign | Archive OCR differs |  |
 | 27 | et | e | Archive OCR differs |  |
-| 27 | fiammeum | flammeum | not Latin, Archive OCR differs | fiam meum, fiamm eum, flammeum |
 | 27 | ligni | lieni | Archive OCR differs |  |
 | 27 | vitæ | vitz. | Archive OCR differs |  |
 | 27 | quæ | qua | Archive OCR differs |  |
 | 27 | concepit | coneepit | Archive OCR differs |  |
 | 27 | dicens: | dieens: | Archive OCR differs |  |
-| 27 | bel. |  | not Latin, low confidence |  |
 | 27 | Abel |  | name? |  |
 | 27 | Cain |  | name? |  |
 | 27 | Cain |  | name? |  |
@@ -532,7 +527,6 @@
 | 28 | Cainan, |  | name? |  |
 | 28 | Malaleel |  | name? |  |
 | 28 | Num |  | could be "unum", "vnum" |  |
-| 28 | 8per |  | low confidence |  |
 | 28 | quæ | quze | Archive OCR differs |  |
 | 28 | os |  | could be "eos", "uos", "vos" |  |
 | 28 | Cum | um | Archive OCR differs |  |
@@ -544,17 +538,14 @@
 | 28 | Cain |  | name? |  |
 | 28 | Cain |  | name? |  |
 | 28 | quæ | quie | Archive OCR differs |  |
-| 28 | Henocl: | Henoch: | name?, Archive OCR differs, low confidence |  |
 | 28 | ædificavit | zdificavit | Archive OCR differs |  |
 | 28 | Henoch |  | name? |  |
 | 28 | Irad, | lrad, | Archive OCR differs |  |
 | 28 | Maviael, |  | name? |  |
 | 28 | Maviael |  | name? |  |
 | 28 | Mathusael, |  | name? |  |
-| 28 | thusael |  | not Latin |  |
 | 28 | Sella. |  | grammar: parser can't place it (NOUN, orphan) |  |
 | 28 | Iabel, | label, | name?, Archive OCR differs |  |
-| 28 | tentorii? |  | low confidence |  |
 | 28 | Iubal: |  | name? | iubai |
 | 28 | Tubalcain, |  | name? |  |
 | 28 | æris | zris | Archive OCR differs |  |
@@ -588,7 +579,6 @@
 | 28 | Sir |  | name? |  |
 | 28 | 4b1 |  | not Latin |  |
 | 29 | Iared | Tared | name?, Archive OCR differs | Iar ed |
-| 29 | E | P. | Archive OCR differs, low confidence, could be "de", "me", "ne" |  |
 | 29 | Iared | lared | name?, Archive OCR differs | Iar ed |
 | 29 | Henoch, |  | name? |  |
 | 29 | Iared | lared | name?, Archive OCR differs | Iar ed |
@@ -716,5 +706,15 @@
 | 30 | carne, |  | grammar: parser can't place it (NOUN, orphan) |  |
 | 30 | vitæ. | vitze. | Archive OCR differs |  |
 | 30 | quæ | qua | Archive OCR differs |  |
+| 30 | masculus |  | grammar: subject number doesn't agree with verb 'introierunt' (Sing vs Plur) |  |
+| 30 | inclusit | inelusit | Archive OCR differs |  |
+| 30 | Noe |  | name? |  |
+| 30 | multiplicatæ | multiplicatz | Archive OCR differs |  |
+| 30 | aquæ, | aqui, | Archive OCR differs |  |
+| 30 | arcam | aream | Archive OCR differs |  |
+| 30 | terræ: | terrd: | Archive OCR differs, grammar: case doesn't agree with 'superficie' (Nom vs Abl) |  |
+| 30 | arca | area | Archive OCR differs |  |
+| 30 | aquæ | aquie | Archive OCR differs |  |
+| 30 | prævaluerunt | przvaluerunt | Archive OCR differs |  |
 
-...and 79748 more in words.json.
+...and 78966 more in words.json.
