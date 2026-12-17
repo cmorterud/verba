@@ -1,8 +1,8 @@
 ## vulgate: OCR checked with the Verba engine
 
-- Words: 629073. Parse as Latin: 602994 (95.9%).
-- Automatic fixes: 2381 note-mark, 456 letter-swap, 517 second-opinion, 30 joined, 282 ligature, 326 split. Reviewed against the page image: 13038 (see corrections.json for who read each).
-- Flagged for review: 85953 (Archive OCR differs 46487, low confidence 17556, grammar 9894, may run on to the next line 1316, unusual form 2555, name? 17660, not Latin 5864, could be 4350, hyphen not joined 89).
+- Words: 629084. Parse as Latin: 602617 (95.8%).
+- Automatic fixes: 2389 note-mark, 530 letter-swap, 30 joined, 289 ligature, 337 split. Reviewed against the page image: 13038 (see corrections.json for who read each).
+- Flagged for review: 86345 (Archive OCR differs 46834, low confidence 17835, grammar 9926, may run on to the next line 1301, unusual form 2584, name? 17745, not Latin 6138, could be 4368, hyphen not joined 89).
 - **68 corrections in corrections.json matched no word.**
 
 ### Automatic fixes
@@ -19,9 +19,9 @@
 | 26 | cEx | Ex | note-mark |
 | 27 | cet | et | note-mark |
 | 27 | eSap | Sap | note-mark |
-| 27 | iudieis, | iudicis, | second-opinion |
+| 27 | iudieis, | iudicis, | letter-swap |
 | 27 | A | Abel, | joined |
-| 29 | dccretum | decretum | second-opinion |
+| 29 | dccretum | decretum | letter-swap |
 | 29 | pænitet | pœnitet | ligature |
 | 29 | cænacula, | cœnacula, | ligature |
 | 29 | fædus | fœdus | ligature |
@@ -37,13 +37,12 @@
 | 31 | fæderis | fœderis | ligature |
 | 31 | iArcum | Arcum | note-mark |
 | 31 | fæderis | fœderis | ligature |
-| 31 | fæderis, | foederis, | second-opinion |
+| 31 | fæderis, | fœderis, | ligature |
 | 31 | eLv | Lv | note-mark |
 | 31 | hIs | Is | note-mark |
 | 31 | fæderis | fœderis | ligature |
 | 32 | Cæpitque | Cœpitque | ligature |
 | 33 | cVixitque | Vixitque | note-mark |
-| 33 | Reu | Heu | second-opinion |
 | 33 | aSap | Sap | note-mark |
 | 34 | eEgressus | Egressus | note-mark |
 | 34 | Sichem, | Sic hem, | split |
@@ -52,9 +51,8 @@
 | 34 | cAct | Act | note-mark |
 | 35 | Sennaab | Senna ab | split |
 | 35 | fædus | fœdus | ligature |
-| 35 | benedictic | benedictio | second-opinion |
+| 35 | benedictic | benedictio | letter-swap |
 | 36 | fædus | fœdus | ligature |
-| 36 | gar | Agar | second-opinion |
 | 36 | aSuspice | Suspice | note-mark |
 | 36 | bCredidit | Credidit | note-mark |
 | 36 | dperegrinum | peregrinum | note-mark |
@@ -75,14 +73,13 @@
 | 39 | cSap | Sap | note-mark |
 | 39 | dSap | Sap | note-mark |
 | 39 | eSap | Sap | note-mark |
-| 40 | autet, | aufert, | second-opinion |
+| 40 | autet, | aut et, | split |
 | 40 | Ismaelis | Is maelis | split |
 | 40 | epræceperat | præceperat | note-mark |
 | 41 | Ismaetis | Is maetis | split |
 | 41 | aEiice | Eiice | note-mark |
 | 41 | cquam | quam | note-mark |
 | 41 | Abranam | Abra nam | split |
-| 41 | sd | sed | second-opinion |
 | 41 | fædus. | fœdus. | ligature |
 | 41 | fædus | fœdus | ligature |
 | 42 | aExtenditque | Extenditque | note-mark |
@@ -90,7 +87,6 @@
 | 42 | cpossidebit | possidebit | note-mark |
 | 42 | aBENEDICENTUR | BENEDICENTUR | note-mark |
 | 42 | aIac | Iac | note-mark |
-| 43 | "P | "Do | second-opinion |
 | 43 | fæni | fœni | ligature |
 | 44 | acuius | cuius | note-mark |
 | 45 | Ismaelis | Is maelis | split |
@@ -100,7 +96,6 @@
 | 46 | aEdom. | Edom. | note-mark |
 | 46 | cet | et | note-mark |
 | 46 | prepter | propter | letter-swap |
-| 46 | Somm, | Sonum, | second-opinion |
 | 46 | fædus | fœdus | ligature |
 | 46 | fædus, | fœdus, | ligature |
 | 48 | aprimogenita | primogenita | note-mark |
@@ -111,12 +106,11 @@
 | 48 | cAbd | Abd | note-mark |
 | 48 | fInt | sint | letter-swap |
 | 50 | fllii | filii | letter-swap |
-| 50 | £lia; | £ilia; | second-opinion |
 | 51 | lacob | iacob | letter-swap |
 | 51 | econtrario | contrario | note-mark |
 | 52 | fodus | fœdus | letter-swap |
 | 52 | fædus: | fœdus: | ligature |
-| 52 | lacob | Jacob | second-opinion |
+| 52 | lacob | iacob | letter-swap |
 | 53 | fætas | fœtas | ligature |
 | 54 | Sichimorum, | Sic himorum, | split |
 | 54 | Sichem | Sic hem | split |
@@ -134,9 +128,6 @@
 | 55 | iitu | ii tu | split |
 | 55 | ePeperit | Peperit | note-mark |
 | 55 | lIos | hos | letter-swap |
-| 56 | Aia | Ala | second-opinion |
-| 56 | rost | post | second-opinion |
-| 56 | nabent. | habent. | second-opinion |
 | 57 | "ittunt. | mittunt. | letter-swap |
 | 57 | Sichem: | Sic hem: | split |
 | 57 | Ismaelitas | Is maelitas | split |
@@ -170,15 +161,11 @@
 | 65 | aAct | Act | note-mark |
 | 65 | cEx | Ex | note-mark |
 | 65 | aEx | Ex | note-mark |
-| 65 | g1 | ei1 | second-opinion |
-| 66 | a | ad | second-opinion |
-| 66 | vent, | venit, | second-opinion |
 | 67 | -atu:, | natu:, | letter-swap |
 | 67 | bapparuit | apparuit | note-mark |
 | 67 | aEphraim | Ephraim | note-mark |
 | 68 | equia | quia | note-mark |
 | 68 | iFilius | Filius | note-mark |
-| 69 | s. | a. | second-opinion |
 | 69 | &gypti. | &ægypti. | letter-swap |
 | 69 | csepelierunt | sepelierunt | note-mark |
 | 69 | fpascam | pascam | note-mark |
@@ -205,14 +192,12 @@
 | 72 | gypti | ægypti | letter-swap |
 | 72 | aet | et | note-mark |
 | 72 | cet | et | note-mark |
-| 73 | ttit, | sitit, | second-opinion |
 | 74 | nealogia | ne alogia | split |
 | 74 | Iamuel | Iam uel | split |
 | 74 | Iamin, | Iam in, | split |
 | 74 | cFilii | Filii | note-mark |
 | 74 | aFilii | Filii | note-mark |
 | 75 | Agyptiorum, | Ægyptiorum, | letter-swap |
-| 75 | t | et | second-opinion |
 | 75 | Agypti, | Ægypti, | letter-swap |
 | 75 | cFeceruntque | Feceruntque | note-mark |
 | 75 | Agyptii | Ægyptii | letter-swap |
@@ -237,7 +222,6 @@
 | 79 | azy | azyma | joined |
 | 79 | cætu | cœtu | ligature |
 | 79 | gyptios, | ægyptios, | letter-swap |
-| 79 | rrimogenita | primogenita | second-opinion |
 | 79 | &gypti, | &ægypti, | letter-swap |
 | 79 | cusque | usque | note-mark |
 | 79 | Agyptii | Ægyptii | letter-swap |
@@ -271,7 +255,7 @@
 | 85 | cAdvena | Advena | note-mark |
 | 85 | dsuperbe | superbe | note-mark |
 | 85 | esolus | solus | note-mark |
-| 86 | Fodus | Foedus | second-opinion |
+| 86 | Fodus | Fœdus | letter-swap |
 | 86 | asolitudinem | solitudinem | note-mark |
 | 86 | bMoyses | Moyses | note-mark |
 | 86 | eEt | Et | note-mark |
@@ -286,9 +270,7 @@
 | 89 | aQuod | Quod | note-mark |
 | 89 | aViduæ | Viduæ | note-mark |
 | 89 | eprincipi | principi | note-mark |
-| 89 | np | in | second-opinion |
 | 89 | tprimogenitum | primogenitum | note-mark |
-| 89 | qe | de | second-opinion |
 | 89 | iInsontem | Insontem | note-mark |
 | 89 | kNec | Nec | note-mark |
 | 89 | iperegrini | peregrini | note-mark |
@@ -309,8 +291,26 @@
 | 91 | cAct | Act | note-mark |
 | 92 | aEt | Et | note-mark |
 | 94 | seinvicem | se invicem | split |
+| 94 | aEt | Et | note-mark |
+| 94 | capplicabis | applicabis | note-mark |
+| 94 | bLv | Lv | note-mark |
+| 94 | eLv | Lv | note-mark |
+| 95 | aSumes | Sumes | note-mark |
+| 95 | cAgnos | Agnos | note-mark |
+| 96 | bLv27, | Lv27, | note-mark |
+| 97 | fæderis, | fœderis, | ligature |
+| 97 | aVidete | Videte | note-mark |
+| 97 | bsex | sex | note-mark |
+| 97 | eduas | duas | note-mark |
+| 97 | Fædus | Fœdus | ligature |
+| 97 | hIsti | Isti | note-mark |
+| 97 | iCerno | Cerno | note-mark |
+| 97 | dAct | Act | note-mark |
+| 98 | bmittam | mittam | note-mark |
+| 98 | ceiiciam | eiiciam | note-mark |
+| 98 | fæderis, | fœderis, | ligature |
 
-...and 3692 more in words.json.
+...and 3275 more in words.json.
 
 ### Flagged for review
 
@@ -717,4 +717,4 @@
 | 30 | ingressa |  | low confidence |  |
 | 30 | masculus |  | grammar: subject number doesn't agree with verb 'introierunt' (Sing vs Plur) |  |
 
-...and 85553 more in words.json.
+...and 85945 more in words.json.

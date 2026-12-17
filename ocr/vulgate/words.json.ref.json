@@ -1,10 +1,10 @@
 {
  "about": "Kept out of git by tools/ocr/bulk.py: download with `python3 tools/ocr/bulk.py fetch ocr/vulgate`.",
  "file": "words.json",
- "sha256": "f62f9561afed4991e9c5f2ed9d56da84aaf976b6e2cf3c94c2daa8ecfa88f839",
- "bytes": 52598205,
- "url": "https://github.com/cmorterud/verba/releases/download/ocr-data-vulgate/words-f62f9561afed4991.json.gz",
- "asset_sha256": "5dfcd76536ca44fbcc62510b7eda5ae38d3a518da0a64f6e4df7e2a421af7d42",
- "asset_bytes": 11281788,
- "made_by_run": "https://github.com/cmorterud/verba/actions/runs/49964029331"
+ "sha256": "dc53fd5c2b49587028f98a81d058150ec5c3f9cca4332c39ae8b433cec810d43",
+ "bytes": 52610701,
+ "url": "https://github.com/cmorterud/verba/releases/download/ocr-data-vulgate/words-dc53fd5c2b495870.json.gz",
+ "asset_sha256": "0472dbb41d83afeab3115b653ed0b170a015b3093517c0aca23e79fb614b285d",
+ "asset_bytes": 11278957,
+ "made_by_run": "https://github.com/cmorterud/verba/actions/runs/49970555991"
 }
