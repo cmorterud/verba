@@ -1,81 +1,81 @@
 ## Vulgate: OCR of the scan vs the current text
 
-1208 text pages; 1207 located in the current text; 98.2% of the current text's words on those pages matched exactly.
+1208 text pages; 1207 located in the current text; 99.1% of the current text's words on those pages matched exactly.
 
 | Book | Words matched | Likely edition differences |
 |---|---|---|
-| Genesis | 98.0% | 18 |
-| Exodus | 97.8% | 16 |
-| Leviticus | 98.8% | 1 |
-| Numeri | 98.3% | 17 |
-| Deuteronomium | 98.5% | 18 |
-| Josue | 98.5% | 11 |
-| Judicum | 98.7% | 7 |
-| Ruth | 99.1% | 0 |
-| Regum I | 99.1% | 19 |
-| Regum II | 99.2% | 9 |
-| Regum III | 98.6% | 10 |
-| Regum IV | 98.6% | 10 |
-| Paralipomenon I | 98.7% | 15 |
-| Paralipomenon II | 98.6% | 15 |
-| Esdrae | 98.6% | 5 |
-| Nehemiae | 99.0% | 10 |
-| Tobiae | 98.8% | 7 |
-| Judith | 99.0% | 6 |
-| Esther | 99.2% | 8 |
-| Job | 98.4% | 25 |
-| Psalmi | 96.0% | 160 |
-| Proverbia | 97.7% | 12 |
-| Ecclesiastes | 99.3% | 7 |
-| Canticum Canticorum | 97.9% | 5 |
-| Sapientia | 97.6% | 8 |
-| Ecclesiasticus | 97.9% | 24 |
-| Isaias | 97.7% | 54 |
-| Jeremias | 98.9% | 44 |
-| Lamentationes | 88.7% | 83 |
-| Baruch | 99.0% | 3 |
-| Ezechiel | 98.4% | 32 |
-| Daniel | 96.3% | 6 |
-| Osee | 97.7% | 5 |
-| Joel | 97.0% | 2 |
-| Amos | 97.3% | 11 |
-| Abdias | 98.0% | 0 |
-| Jonas | 99.1% | 2 |
-| Michaea | 97.7% | 4 |
-| Nahum | 97.9% | 6 |
-| Habacuc | 97.4% | 2 |
-| Sophonias | 98.4% | 1 |
-| Aggaeus | 99.0% | 2 |
-| Zacharias | 98.9% | 17 |
-| Malachias | 99.0% | 0 |
-| Machabaeorum I | 99.2% | 21 |
-| Machabaeorum II | 99.2% | 11 |
-| Matthaeus | 97.2% | 22 |
-| Marcus | 97.3% | 23 |
-| Lucas | 98.0% | 36 |
-| Joannes | 98.3% | 26 |
-| Actus Apostolorum | 98.2% | 40 |
-| ad Romanos | 97.9% | 21 |
-| ad Corinthios I | 98.3% | 14 |
-| ad Corinthios II | 98.4% | 14 |
-| ad Galatas | 97.9% | 6 |
-| ad Ephesios | 97.4% | 7 |
-| ad Philippenses | 98.4% | 7 |
-| ad Colossenses | 97.8% | 5 |
-| ad Thessalonicenses I | 98.6% | 7 |
-| ad Thessalonicenses II | 98.0% | 1 |
-| ad Timotheum I | 97.0% | 5 |
-| ad Timotheum II | 97.8% | 8 |
-| ad Titum | 97.7% | 2 |
-| ad Philemonem | 99.1% | 1 |
-| ad Hebraeos | 96.9% | 15 |
-| Jacobi | 98.0% | 7 |
-| Petri I | 97.3% | 4 |
-| Petri II | 98.4% | 2 |
-| Joannis I | 98.5% | 5 |
-| Joannis II | 98.6% | 3 |
-| Joannis III | 100.0% | 2 |
-| Judae | 96.7% | 1 |
-| Apocalypsis | 98.7% | 21 |
+| Genesis | 98.7% | 22 |
+| Exodus | 99.2% | 17 |
+| Leviticus | 99.4% | 15 |
+| Numeri | 99.2% | 16 |
+| Deuteronomium | 99.3% | 29 |
+| Josue | 99.3% | 11 |
+| Judicum | 99.0% | 10 |
+| Ruth | 99.6% | 0 |
+| Regum I | 99.5% | 13 |
+| Regum II | 99.5% | 11 |
+| Regum III | 99.2% | 19 |
+| Regum IV | 99.3% | 16 |
+| Paralipomenon I | 99.1% | 20 |
+| Paralipomenon II | 99.2% | 17 |
+| Esdrae | 99.1% | 6 |
+| Nehemiae | 99.4% | 11 |
+| Tobiae | 99.4% | 7 |
+| Judith | 99.5% | 4 |
+| Esther | 99.5% | 9 |
+| Job | 99.4% | 31 |
+| Psalmi | 98.6% | 167 |
+| Proverbia | 99.5% | 12 |
+| Ecclesiastes | 99.8% | 8 |
+| Canticum Canticorum | 99.4% | 3 |
+| Sapientia | 99.3% | 8 |
+| Ecclesiasticus | 99.5% | 31 |
+| Isaias | 99.2% | 53 |
+| Jeremias | 99.5% | 38 |
+| Lamentationes | 88.9% | 87 |
+| Baruch | 99.5% | 5 |
+| Ezechiel | 99.6% | 30 |
+| Daniel | 94.9% | 6 |
+| Osee | 99.4% | 3 |
+| Joel | 98.9% | 3 |
+| Amos | 99.4% | 10 |
+| Abdias | 99.3% | 1 |
+| Jonas | 99.4% | 2 |
+| Michaea | 99.5% | 4 |
+| Nahum | 99.6% | 6 |
+| Habacuc | 99.6% | 2 |
+| Sophonias | 99.5% | 2 |
+| Aggaeus | 99.9% | 2 |
+| Zacharias | 99.4% | 20 |
+| Malachias | 99.7% | 3 |
+| Machabaeorum I | 99.5% | 24 |
+| Machabaeorum II | 99.5% | 8 |
+| Matthaeus | 98.8% | 27 |
+| Marcus | 98.7% | 32 |
+| Lucas | 99.1% | 38 |
+| Joannes | 99.3% | 21 |
+| Actus Apostolorum | 99.1% | 55 |
+| ad Romanos | 99.2% | 20 |
+| ad Corinthios I | 99.2% | 13 |
+| ad Corinthios II | 99.1% | 12 |
+| ad Galatas | 99.1% | 6 |
+| ad Ephesios | 98.7% | 9 |
+| ad Philippenses | 98.7% | 5 |
+| ad Colossenses | 99.0% | 5 |
+| ad Thessalonicenses I | 99.5% | 6 |
+| ad Thessalonicenses II | 98.8% | 3 |
+| ad Timotheum I | 98.6% | 5 |
+| ad Timotheum II | 98.8% | 7 |
+| ad Titum | 98.2% | 3 |
+| ad Philemonem | 99.4% | 1 |
+| ad Hebraeos | 98.2% | 14 |
+| Jacobi | 98.9% | 8 |
+| Petri I | 98.6% | 5 |
+| Petri II | 99.5% | 2 |
+| Joannis I | 99.2% | 8 |
+| Joannis II | 99.5% | 3 |
+| Joannis III | 100.0% | 1 |
+| Judae | 98.4% | 2 |
+| Apocalypsis | 99.2% | 26 |
 
 Pages not located (front matter, prefaces, appendices, or OCR failure): 976
