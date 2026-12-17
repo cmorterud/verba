@@ -1,5 +1,6 @@
 {
  "id": "aquinas-aristotle",
+ "max_shards": 48,
  "edition": {
   "work": "Thomas Aquinas, commentaries on Aristotle (Peri hermeneias, Posterior Analytics, Physics, De caelo, De generatione, Meteorologica)",
   "title": "Sancti Thomae Aquinatis Doctoris Angelici Opera omnia iussu impensaque Leonis XIII P. M. edita, tomi I-III",

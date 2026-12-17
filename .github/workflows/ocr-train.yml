@@ -1,9 +1,22 @@
 # Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Fine-tune Tesseract's Latin model on lines whose text has been checked against the
-# page image (see tools/ocr/training_lines.py), then score it against the stock models
-# on pages that were held out of training. The model is uploaded as a run artifact;
-# the run commits only the score, the list of training lines and the model's hash.
+# Fine-tune Tesseract's Latin model on lines whose text has been checked against the page
+# image (tools/ocr/training_lines.py: every word read by the OCR and not flagged, or read
+# from the page image by a reviewer in corrections.json), then score the stock model, the
+# model the source uses now and the new one on lines held out of training.
+#
+# One workflow for every source (runs are started by hand: Actions > Train OCR model):
+#   - the Confessions (v1 model): source=confessions, the defaults
+#   - the Vulgate (v2 model): source=vulgate, iterations=20000, pages=200,
+#     skip_leaves=511,512 (torn in this copy), also_train_on=confessions,
+#     release_tag=ocr-model-lat-verba-vulgate-<n>
+#
+# The run commits ocr/<source>/train/: lines.json (every training and held-out line),
+# eval.json/.txt (scores on the source's held-out lines; eval-<other>.json for
+# also_train_on), model.json (the model's sha256 and how it was made) and the end of the
+# training log. The model is kept as a run artifact and, with release_tag, as a GitHub
+# Release. Adopting it is a separate step: name it in sources/<id>/model.json (one source)
+# or tools/ocr/model.json (every source without its own), and ocr.yml uses it from then on.
 name: Train OCR model
 
 on:
@@ -15,12 +28,21 @@ on:
       iterations:
         description: "Training iterations"
         default: "6000"
-  push:
-    branches-ignore: [main]
-    paths:
-      - "tools/ocr/training_lines.py"
-      - "tools/ocr/eval_model.py"
-      - ".github/workflows/ocr-train.yml"
+      pages:
+        description: "Blank: every page, holding out the holdout leaves. N: the N pages with the most reviewed words, every 20th held out"
+        default: ""
+      holdout:
+        description: "Leaves held out of training (when pages is blank)"
+        default: "30,37,43"
+      skip_leaves:
+        description: "Leaves never used (e.g. torn pages), separated by commas"
+        default: ""
+      also_train_on:
+        description: "Another source whose checked lines (ocr/<id>/train/lines.json) are added, so the model keeps reading it"
+        default: ""
+      release_tag:
+        description: "Publish the model as this new GitHub Release (blank: run artifact only)"
+        default: ""
 
 permissions:
   contents: write
@@ -31,19 +53,40 @@ concurrency:
 jobs:
   train:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 180
     defaults:
       run:
         shell: bash -eo pipefail {0}
     env:
       PYTHONUNBUFFERED: "1"
-      SOURCE: ${{ inputs.source || 'confessions' }}
-      ITERATIONS: ${{ inputs.iterations || '6000' }}
+      SOURCE: ${{ inputs.source }}
+      ITERATIONS: ${{ inputs.iterations }}
+      PAGES: ${{ inputs.pages }}
+      HOLDOUT: ${{ inputs.holdout }}
+      SKIP_LEAVES: ${{ inputs.skip_leaves }}
+      ALSO: ${{ inputs.also_train_on }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
       # pinned inputs, so a run can be repeated
       TESSTRAIN_COMMIT: 405346a3a67d8e4e049341d1da6a4b752e0b8351
       LAT_BEST_SHA256: 60054dd32ac03ebd9b4f87d0665bd491a7ffe0d3ee99ceb91aefaf348b65e94f
     steps:
       - uses: actions/checkout@v5
+
+      - name: Check the inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for s in "$SOURCE" $ALSO; do
+            ls sources/$s/manifest.json sources/$s/scan-manifest.json >/dev/null 2>&1 \
+              || { echo "::error::no manifest in sources/$s"; exit 1; }
+          done
+          if [ -n "$ALSO" ] && [ ! -f "ocr/$ALSO/train/lines.json" ]; then
+            echo "::error::ocr/$ALSO/train/lines.json not found: train a model for $ALSO first"; exit 1
+          fi
+          # a release that exists may be the one a source reads with: never replace it
+          if [ -n "$RELEASE_TAG" ] && gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "::error::release $RELEASE_TAG exists already: pick a new tag"; exit 1
+          fi
 
       - name: Install Tesseract and its training tools
         run: |
@@ -55,29 +98,101 @@ jobs:
           pip install -q -r tools/ocr/requirements.txt
           tesseract --version | head -1
 
+      - name: List the pages needed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'EOF'
+          import collections, json, os, sys
+          sys.path.insert(0, "tools/ocr")
+          from bulk import ensure_local
+
+          def manifest(src):
+              for name in ("manifest.json", "scan-manifest.json"):
+                  if os.path.exists(f"sources/{src}/{name}"):
+                      return json.load(open(f"sources/{src}/{name}"))
+
+          src, also = os.environ["SOURCE"], os.environ["ALSO"]
+          skip = {int(x) for x in os.environ["SKIP_LEAVES"].split(",") if x}
+          m = manifest(src)
+          if os.environ["PAGES"]:
+              # the pages with the most words a reviewer read from the page image
+              words = json.load(open(ensure_local(f"ocr/{src}/words.json")))["words"]
+              n = collections.Counter(w["leaf"] for w in words
+                                      if w.get("rule") == "review" and w.get("text") and w["leaf"] not in skip)
+              leaves = sorted(l for l, _ in n.most_common(int(os.environ["PAGES"])))
+              holdout = leaves[10::20]
+              m["pages"] = [p for p in m["pages"] if p["role"] == "text" and p["leaf"] in set(leaves)]
+          else:
+              leaves = [p["leaf"] for p in m["pages"] if p["leaf"] not in skip]
+              holdout = [int(x) for x in os.environ["HOLDOUT"].split(",") if x]
+              m["pages"] = [p for p in m["pages"] if p["leaf"] not in skip]
+          json.dump(m, open("/tmp/train-source.json", "w"))
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"LEAVES={','.join(map(str, leaves)) if os.environ['PAGES'] else ''}\n")
+              f.write(f"HOLDOUT_LEAVES={','.join(map(str, holdout))}\n")
+          print(len(m["pages"]), "pages of", src)
+          if also:
+              want = {l["leaf"] for l in json.load(open(f"ocr/{also}/train/lines.json"))["lines"]}
+              a = manifest(also)
+              a["pages"] = [p for p in a["pages"] if p["leaf"] in want]
+              json.dump(a, open("/tmp/train-also.json", "w"))
+              print(len(a["pages"]), "pages of", also)
+          EOF
+
       - name: Restore downloaded scans
         uses: actions/cache/restore@v4
         with:
-          path: scans/${{ env.SOURCE }}
-          key: scans-${{ env.SOURCE }}-${{ github.run_id }}
-          restore-keys: scans-${{ env.SOURCE }}-
+          path: scans
+          key: scans-train-${{ inputs.source }}-${{ github.run_id }}
+          restore-keys: scans-train-${{ inputs.source }}-
 
       - name: Download scans and check their hashes
-        run: python3 tools/ocr/fetch_scans.py sources/$SOURCE/manifest.json scans/$SOURCE
+        run: |
+          python3 tools/ocr/fetch_scans.py /tmp/train-source.json scans/$SOURCE
+          [ -z "$ALSO" ] || python3 tools/ocr/fetch_scans.py /tmp/train-also.json scans/$ALSO
+
+      - name: Save downloaded scans
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: scans
+          key: scans-train-${{ inputs.source }}-${{ github.run_id }}
 
       - name: Cut checked lines out of the scans
-        run: python3 tools/ocr/training_lines.py sources/$SOURCE/manifest.json ocr/$SOURCE scans/$SOURCE /tmp/gt
+        run: |
+          python3 tools/ocr/training_lines.py /tmp/train-source.json ocr/$SOURCE scans/$SOURCE /tmp/gt_src \
+            --holdout "$HOLDOUT_LEAVES" ${LEAVES:+--leaves "$LEAVES"}
+          mkdir -p /tmp/gt/train
+          cp /tmp/gt_src/train/* /tmp/gt/train/
+          if [ -n "$ALSO" ]; then
+            python3 tools/ocr/cut_lines.py /tmp/train-also.json ocr/$ALSO/train/lines.json scans/$ALSO /tmp/gt_also
+            cp /tmp/gt_also/train/* /tmp/gt/train/
+          fi
+          ls /tmp/gt/train/*.gt.txt | wc -l
 
-      - name: Get the starting model (tessdata_best Latin) and tesstrain
+      - name: Get the starting model (tessdata_best Latin), the source's current model, and tesstrain
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/tessdata_best
           wget -q -O /tmp/tessdata_best/lat.traineddata https://github.com/tesseract-ocr/tessdata_best/raw/main/lat.traineddata
           echo "$LAT_BEST_SHA256  /tmp/tessdata_best/lat.traineddata" | sha256sum -c
+          # the model ocr.yml reads this source with now (as tools/ocr/install_model.sh picks it)
+          model_json="sources/$SOURCE/model.json"; [ -f "$model_json" ] || model_json=tools/ocr/model.json
+          if [ -f "$model_json" ]; then
+            eval "$(MODEL_JSON=$model_json python3 -c 'import json, os; m = json.load(open(os.environ["MODEL_JSON"])); print("\n".join(f"M_{k.upper()}={v}" for k, v in m.items() if k in ("asset", "sha256", "release_tag", "lang")))')"
+            mkdir -p /tmp/current
+            gh release download "$M_RELEASE_TAG" -p "$M_ASSET" -D /tmp/current
+            echo "$M_SHA256  /tmp/current/$M_ASSET" | sha256sum -c
+            echo "CURRENT=current=/tmp/current:${M_LANG}" >> "$GITHUB_ENV"
+            echo "current model: $model_json ($M_RELEASE_TAG)"
+          fi
           git clone -q https://github.com/tesseract-ocr/tesstrain /tmp/tesstrain
           git -C /tmp/tesstrain checkout -q "$TESSTRAIN_COMMIT"
 
       - name: Train
-        timeout-minutes: 90
+        timeout-minutes: 140
         run: |
           cd /tmp/tesstrain
           make training MODEL_NAME=lat_verba START_MODEL=lat TESSDATA=/tmp/tessdata_best \
@@ -85,46 +200,66 @@ jobs:
           test -s data/lat_verba.traineddata
           mkdir -p /tmp/model && cp data/lat_verba.traineddata /tmp/model/
 
-      - name: Score stock and trained models on the held-out pages
+      - name: Score stock, current and new models on the held-out lines
         run: |
-          mkdir -p ocr/$SOURCE/train
-          python3 tools/ocr/eval_model.py /tmp/gt/eval ocr/$SOURCE/train/eval.json \
-            stock_fast=/usr/share/tesseract-ocr/5/tessdata:lat \
-            stock_best=/tmp/tessdata_best:lat \
-            trained=/tmp/model:lat_verba | tee ocr/$SOURCE/train/eval.txt
-          cp /tmp/gt/lines.json ocr/$SOURCE/train/lines.json
+          out=ocr/$SOURCE/train && mkdir -p $out
+          python3 tools/ocr/eval_model.py /tmp/gt_src/eval $out/eval.json \
+            stock_best=/tmp/tessdata_best:lat ${CURRENT:-} new=/tmp/model:lat_verba | tee $out/eval.txt
+          if [ -n "$ALSO" ] && [ -d /tmp/gt_also/eval ]; then
+            python3 tools/ocr/eval_model.py /tmp/gt_also/eval $out/eval-$ALSO.json \
+              stock_best=/tmp/tessdata_best:lat ${CURRENT:-} new=/tmp/model:lat_verba | tee $out/eval-$ALSO.txt
+          fi
+          cp /tmp/gt_src/lines.json $out/lines.json
           python3 - <<'EOF'
           import hashlib, json, os, datetime
-          src = os.environ["SOURCE"]
+          src, also = os.environ["SOURCE"], os.environ["ALSO"]
           p = "/tmp/model/lat_verba.traineddata"
+          trained_on = [f"ocr/{src}/train/lines.json (set: train)"]
+          scored_on = [f"ocr/{src}/train/lines.json (set: eval), see eval.json"]
+          if also:
+              trained_on.append(f"ocr/{also}/train/lines.json (set: train)")
+              scored_on.append(f"ocr/{also}/train/lines.json (set: eval), see eval-{also}.json")
           json.dump({
               "model": "lat_verba.traineddata",
               "sha256": hashlib.sha256(open(p, "rb").read()).hexdigest(),
               "size": os.path.getsize(p),
+              "release_tag": os.environ["RELEASE_TAG"] or None,
               "start_model": {"name": "tessdata_best lat", "sha256": os.environ["LAT_BEST_SHA256"]},
               "tesstrain_commit": os.environ["TESSTRAIN_COMMIT"],
               "iterations": int(os.environ["ITERATIONS"]),
-              "trained_on": f"ocr/{src}/train/lines.json (set: train)",
-              "scored_on": f"ocr/{src}/train/lines.json (set: eval), see eval.json",
+              "pages": os.environ["PAGES"] and f"the {os.environ['PAGES']} pages with the most reviewed words" or "every page",
+              "skip_leaves": os.environ["SKIP_LEAVES"],
+              "trained_on": trained_on,
+              "scored_on": scored_on,
               "run": f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
               "commit": os.environ["GITHUB_SHA"],
               "date": datetime.date.today().isoformat(),
           }, open(f"ocr/{src}/train/model.json", "w"), indent=1)
           EOF
-          grep -E "At iteration" /tmp/train.log | tail -3 > ocr/$SOURCE/train/train-log-tail.txt || true
+          grep -E "At iteration" /tmp/train.log | tail -3 > $out/train-log-tail.txt || true
 
       - name: Keep the model as a run artifact
         uses: actions/upload-artifact@v4
         with:
-          name: lat_verba-${{ env.SOURCE }}
+          name: lat_verba-${{ inputs.source }}
           path: /tmp/model/lat_verba.traineddata
           retention-days: 90
 
-      - name: Commit the score
+      - name: Publish the model as a release
+        if: inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$RELEASE_TAG" /tmp/model/lat_verba.traineddata --target "$GITHUB_SHA" \
+            --title "OCR model lat_verba ($SOURCE${ALSO:+ + $ALSO}, trained on checked lines)" \
+            --notes "Tesseract Latin model fine-tuned on checked lines of $SOURCE${ALSO:+ and $ALSO}. Run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID; scores in ocr/$SOURCE/train/. sha256 $(sha256sum /tmp/model/lat_verba.traineddata | cut -c1-64)"
+
+      - name: Commit the scores
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add ocr/$SOURCE/train
           git diff --cached --quiet && exit 0
-          git commit -m "Train OCR model for $SOURCE (run $GITHUB_RUN_ID)"
-          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+          git commit -q -m "Train OCR model for $SOURCE (run $GITHUB_RUN_ID)"
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done
+          exit 1

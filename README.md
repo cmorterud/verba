@@ -42,7 +42,7 @@ Everything runs in the browser; there is no server and no build step. GitHub Pag
 | `data.json` | The dictionary, built from Whitaker's WORDS data |
 | `bible/` | The Vulgate text, one JSON file per book, plus `books.json` |
 | `confessions/` | St. Augustine's *Confessiones*, one JSON file per book (Books 1–13), plus `books.json` |
-| `vulgate-check.json` | Results of the Bible check |
+| `vulgate-check.json` | Results of the Bible check (`tools/check_vulgate.js` over `bible/`) |
 | `tools/` | Scripts that rebuild the data (below) |
 
 ## Rebuilding the data
@@ -52,9 +52,9 @@ Everything runs in the browser; there is no server and no build step. GitHub Pag
 git clone https://github.com/mk270/whitakers-words
 python3 tools/build_dictionary.py whitakers-words data.json
 
-# Bible text: from the Clementine Vulgate Project's source files
-git clone https://github.com/BibleGet-I-O/Clementine-Vulgate
-python3 tools/convert_vulgate.py Clementine-Vulgate/src/utf8 bible
+# Bible text: built from the OCR of the 1914 Hetzenauer scan (ocr/vulgate) and its
+# corrections log; see PROVENANCE.md.
+python3 tools/ocr/bible_text.py build
 
 # Confessions text: built from the OCR of the 1837 scan (ocr/confessions-1837) and its
 # corrections log; see PROVENANCE.md.
@@ -69,8 +69,8 @@ node tools/ocr/build_words.js sources/confessions/manifest.json ocr/confessions
 python3 tools/ocr/crosscheck.py sources/confessions-1837/manifest.json ocr/confessions-1837 \
     sources/confessions/manifest.json ocr/confessions ocr/confessions
 
-# Bible check: rerun after changing the dictionary or the engine (takes a few minutes)
-node tools/check_vulgate.js Clementine-Vulgate/src/utf8
+# Bible check: rerun after changing the dictionary, the engine or the Bible text
+node tools/check_vulgate.js
 ```
 
 ### Fixing dictionary mistakes

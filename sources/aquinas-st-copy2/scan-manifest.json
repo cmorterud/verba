@@ -1,5 +1,6 @@
 {
  "id": "aquinas-st-copy2",
+ "max_shards": 48,
  "edition": {
   "work": "Thomas Aquinas, Summa Theologiae (with Cajetan's commentary): second scanned copies, for cross-checking aquinas-st",
   "title": "Sancti Thomae Aquinatis Doctoris Angelici Opera omnia iussu impensaque Leonis XIII P. M. edita (Leonine edition), tomi IV-VIII, XI-XII",

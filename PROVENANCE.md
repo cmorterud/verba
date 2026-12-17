@@ -42,11 +42,15 @@ printed edition. Each text is traced back to page images of that edition:
 The whole chain runs in the "OCR from scans" GitHub Actions workflow
 (`.github/workflows/ocr.yml`), so the step from image to text is public and repeatable.
 One workflow serves every source. A plan job lists the pages and splits them into
-parallel jobs of about 25 pages (at most 24 jobs; `shard_pages` in a manifest changes
-the size). Each job downloads, checks and reads only its own pages, and one collect job
-per source merges them, runs the word and grammar checks, writes the comparison and
-commits to `ocr/<id>/`. Run it by hand with a list of sources (for example
-`confessions-1837 vulgate`). Pushes don't start it, and `mirror.yml` is manual too.
+parallel jobs of about 25 pages (at most 24 jobs; `shard_pages` and `max_shards` in a
+manifest change that, and the Aquinas manifests allow 48). Each job downloads, checks and
+reads only its own pages, and one collect job per source merges them, runs the word and
+grammar checks, writes the comparison and commits to `ocr/<id>/`. Aquinas's two-column
+pages are put into reading order first (`tools/ocr/reorder_columns.py`) and written out as
+plain text per volume; the grammar check is skipped for them. Run it by hand with a list
+of sources (for example `confessions-1837 vulgate`); it can also read only the pages with
+no OCR yet, only copy pages to the scan mirror, or collect an earlier run's jobs again.
+Pushes don't start it, and `mirror.yml` and `ocr-train.yml` are manual too.
 
 ## Where the per-word data is kept
 
@@ -225,16 +229,21 @@ listed for a person to read on the new scan.
 
 `.github/workflows/ocr-train.yml` fine-tunes Tesseract's `tessdata_best` Latin model on
 lines whose every word has been checked (`tools/ocr/training_lines.py`): no word still
-flagged, no running heads, and nothing supplied from outside the image. A few pages are
-held out of training, and `tools/ocr/eval_model.py` scores the stock models and the
-trained one on those pages' lines.
+flagged, no running heads, and nothing supplied from outside the image (a word a reviewer
+read from the page image counts as checked). A few pages are held out of training, and
+`tools/ocr/eval_model.py` scores the stock model, the model the source is read with now,
+and the new one on those pages' lines. The same workflow trains for any source: the
+Confessions model was trained on every checked page; the Vulgate's on the pages with the
+most reviewed words, plus the Confessions' training lines (`tools/ocr/cut_lines.py`) so it
+keeps reading that book.
 
 The run commits `ocr/<id>/train/`: `lines.json` (every training and test line with its
 page and position), `eval.json` (error rates and the worst lines per model) and
 `model.json` (the model's sha256, the pinned start model and tesstrain commit, and the
-run that made it). The model itself is kept as a run artifact. It is used for OCR only
-if it scores better than the stock model on the held-out pages, by naming it in
-`tools/ocr/model.json`; `ocr.yml` then downloads it from its GitHub Release and checks its sha256 before OCR.
+run that made it). The model itself is kept as a run artifact, and optionally as a GitHub
+Release. It is used for OCR only if it scores better on the held-out pages, by naming it in
+`sources/<id>/model.json` (one source) or `tools/ocr/model.json` (every other source);
+`ocr.yml` then downloads it from its GitHub Release and checks its sha256 before OCR.
 Readings in `corrections.json` belong to a place on the page, so they still apply after
 a new model changes the OCR there; `run.json` records which model read each run.
 

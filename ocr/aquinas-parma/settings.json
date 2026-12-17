@@ -1,0 +1,8 @@
+{
+ "about": "The OCR settings this source was read with (tools/ocr/ocr_pages.py's defaults, recorded in run.json; not tuned). Kept so ocr.yml reads new pages the same way instead of tuning again.",
+ "settings": {
+  "psm": "3",
+  "min_width": 2400,
+  "thresholding_method": "0"
+ }
+}
