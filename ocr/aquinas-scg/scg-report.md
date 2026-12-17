@@ -5,10 +5,10 @@ separation or the structure step was unsure of, for review against the page imag
 
 | book | chapters | expected | paragraphs | words |
 |---|---|---|---|---|
-| 1 | 101 | 102 | 823 | 53427 |
-| 2 | 98 | 101 | 982 | 77113 |
-| 3 | 159 | 163 | 1365 | 115290 |
-| 4 | 97 | 97 | 887 | 84657 |
+| 1 | 101 | 102 | 766 | 52114 |
+| 2 | 98 | 101 | 948 | 76207 |
+| 3 | 159 | 163 | 1260 | 111911 |
+| 4 | 97 | 97 | 863 | 82988 |
 
 ### chapter_from_type_size (1)
 
@@ -24,65 +24,61 @@ separation or the structure step was unsure of, for review against the page imag
 - 3, 100, 146, 10489
 - 3, 100, 161, 10525
 
-### initial_not_restored (108)
+### initial_not_restored (96)
 
 Chapters whose first word could not be completed with its big initial: book, chapter, leaf, OCR
 
 - 1, 4, 85, DUPLICI
 - 1, 5, 88, DETUR
 - 1, 12, 102, autem
-- 1, 13, 104, ad
+- 1, 16, 118, autem
 - 1, 17, 120, DoPPARET
 - 1, 21, 137, SS
-- 1, 27, 159, omnium,
+- 1, 27, 159, srENso
 - 1, 30, 166, cxhis
 - 1, 34, 177, awc
-- 1, 35, 183, nomina
 - 1, 39, 188, hoc
+- 1, 40, 190, sit
+- 1, 42, 192, eocautem
 - 1, 46, 211, his
 - 1, 50, 218, Comment.
-- 1, 51, 222, Non.
 - 1, 60, 247, praemissis
 - 1, 62, 250, his
+- 1, 65, 253, igitur
 - 1, 68, 272, tD
-- 1, 69, 274, Cognoscendo
 - 1, 72, 283, xPEDITIS
-- 1, 75, 289, se,
 - 1, 78, 294, quo
 - 1, 80, 297, his
 - 1, 85, 308, praedictis
 - 1, 88, 313, àx
+- 1, 94, 332, eE
 - 2, 1, 345, EE
 - 2, 2, 349, hEUUswoDr
 - 2, 3, 351, —Sretiam
 - 2, 6, 355, ESUPPONENTES
 - 2, 24, 401, hoc
-- 2, 26, 405, vina.
+- 2, 26, 405, xxim.
 - 2, 39, 432, autem
-- 2, 45, 446, sit
 - 2, 46, 448, igitur
 - 2, 47, 450, As
 - 2, 53, 465, ex
 - 2, 56, 477, sqq.
 - 2, 58, 483, praec.,
 - 2, 59, 488, his
-- 2, 64, 508, ex
 - 2, 66, 511, ps
 - 2, 75, 547, nD
 - 2, 76, 554, ex
 - 2, 77, 562, £OZIDEBITUR
 - 2, 86, 608, praemissis
 - 2, 89, 614, coD
-- 2, 90, 623, formam,
-- 2, 92, 631, sed
-- 2, 95, 642, quid
+- 2, 92, 631, SNCIENDUM
 - 2, 100, 669, eSUIA.
+- 2, 101, 674, vero
 - 3, 5, 10069, OWUNT
 - 3, 10, 10080, praemissis
 - 3, 12, 10088, jj
 - 3, 16, 10093, autem
 - 3, 24, 10117, autem
-- 3, 26, 10125, intelligendo,
 - 3, 28, 10139, praedictis
 - 3, 31, 10142, IMLITER
 - 3, 32, 10143, gENUOD
@@ -91,41 +87,33 @@ Chapters whose first word could not be completed with its big initial: book, cha
 - 3, 41, 10157, ASET
 - 3, 43, 10165, qSUl
 - 3, 46, 10177, EDETUR
-- 3, 49, 10189, cognitio
 - 3, 50, 10192, SAoN
 - 3, 54, 10204, BuciET
-- 3, 57, 10215, tiae
 - 3, 60, 10222, SqUM
 - 3, 62, 10226, hoc
 - 3, 70, 10261, 57rbi.
-- 3, 72, 10269, cludit
 - 3, 76, 10279, ESUIDAM
 - 3, 87, 10321, Tra-
 - 3, 95, 10349, Cap.
-- 3, 104, 10380, per
-- 3, 105, 10385, magicae
 - 3, 106, 10389, autem
 - 3, 110, 10404, est
 - 3, 116, 10420, BNN
 - 3, 118, 10423, hoc
 - 3, 125, 10442, RoOPTER
-- 3, 126, 10444, quod
+- 3, 126, 10444, UT
 - 3, 127, 10445, SyicUT
-- 3, 128, 10447, est
 - 3, 138, 10470, suiBUsbAM
 - 3, 147, 10490, sqq.
-- 3, 160, 10521, praestet,
-- 3, 163, 10529, finem
-- 4, 5, 20067, tium
+- 3, 160, 10521, AS
+- 4, 5, 20067, vero
 - 4, 10, 20083, Us
-- 4, 12, 20101, dicuntur,
+- 4, 12, 20101, DSUA
 - 4, 13, 20102, efUlA
 - 4, 14, 20109, BRUIA
 - 4, 16, 20121, PINATI
 - 4, 19, 20128, CNANCTARUM
 - 4, 22, 20137, ps
 - 4, 24, 20144, CNIUIAM
-- 4, 29, 20164, Hae-
 - 4, 31, 20168, RRATIONABILIUS
 - 4, 44, 20201, TSLTERIS
 - 4, 54, 20227, quis
@@ -159,7 +147,7 @@ Places where the commentary's type follows Thomas's for 10 lines without a 'Comm
 - 3, 66, 10243
 - 3, 95, 10349
 
-### ornament_dropped (310)
+### ornament_dropped (328)
 
 Marks dropped as part of a big initial's ornament
 
@@ -167,11 +155,11 @@ Marks dropped as part of a big initial's ornament
 - 77, AVA
 - 77, I
 - 88, :
-- 97, .
 - 102, .
 - 102, /
 - 102, p
 - 102, 6n
+- 118, j
 - 118, :
 - 118, de
 - 123, :
@@ -196,8 +184,6 @@ Marks dropped as part of a big initial's ornament
 - 187, —
 - 187, pe
 - 188, in
-- 192, |
-- 192, ID
 - 198, i
 - 198, ut
 - 203, A
@@ -207,6 +193,11 @@ Marks dropped as part of a big initial's ornament
 - 211, Species
 - 212, -
 - 216, »
+- 222, e.
+- 222, f
+- 222, W
+- 222, Non.
+- 228, s
 - 235, D.
 - 235, p
 - 237, :
@@ -218,7 +209,6 @@ Marks dropped as part of a big initial's ornament
 - 247, L
 - 247, |B
 - 250, J
-- 253, x
 - 278, b
 - 283, J
 - 283, B.
@@ -243,7 +233,6 @@ Marks dropped as part of a big initial's ornament
 - 308, :
 - 308, Vult
 - 325, M———
-- 328, my
 - 332, :
 - 332, E
 - 335, de
@@ -291,6 +280,11 @@ Marks dropped as part of a big initial's ornament
 - 502, III
 - 502, if
 - 502, 1v),fol.
+- 508, .
+- 508, t
+- 508, W
+- 508, .
+- 508, ex
 - 511, a
 - 511, Sensus
 - 514, a
@@ -302,20 +296,23 @@ Marks dropped as part of a big initial's ornament
 - 547, Videtur
 - 554, Averr.Com-
 - 567, A
-- 594, ]
 - 594, A
 - 607, |
 - 608, p
 - 614, -—
+- 631, G.
 - 637, )
-- 642, »
 - 645, E
 - 645, .
 - 645, S
 - 645, Sensibilia
 - 652, .
 - 652, |.
+- 668, L.
+- 668, e
+- 668, g
 - 668, Cum
+- 674, n.
 - 10058, I
 - 10058, e
 - 10064, .t
@@ -331,9 +328,13 @@ Marks dropped as part of a big initial's ornament
 - 10097, V
 - 10097, —
 - 10107, /
+- 10125, (
 - 10139, -
 - 10140, Invent,,
 - 10140, m,
+- 10144, N
+- 10144, R
+- 10144, A
 - 10144, -
 - 10144, Item.
 - 10146, 2s
@@ -345,6 +346,8 @@ Marks dropped as part of a big initial's ornament
 - 10182, e
 - 10182, f
 - 10182, B
+- 10194, j
+- 10194, si
 - 10199, B
 - 10199, ;
 - 10199, Quod
@@ -352,6 +355,7 @@ Marks dropped as part of a big initial's ornament
 - 10208, :
 - 10208, !
 - 10215, !
+- 10215, ex
 - 10217, E
 - 10217, V
 - 10217, (
@@ -359,7 +363,6 @@ Marks dropped as part of a big initial's ornament
 - 10233, :
 - 10238, :
 - 10264, Divina
-- 10269, Iam
 - 10279, Homine,lib.
 - 10279, Prov.,
 - 10279, Quarum
@@ -375,9 +378,8 @@ Marks dropped as part of a big initial's ornament
 - 10332, a
 - 10332, .
 - 10332, m
+- 10332, Nam
 - 10341, £j
-- 10354, :
-- 10354, ]
 - 10354, Ostensum
 - 10365, N
 - 10365, .
@@ -389,6 +391,8 @@ Marks dropped as part of a big initial's ornament
 - 10423, .
 - 10427, .
 - 10440, €
+- 10444, A.
+- 10444, e
 - 10445, w
 - 10454, N
 - 10454, Est
@@ -415,9 +419,9 @@ Marks dropped as part of a big initial's ornament
 - 10512, 2e
 - 10515, Eiusdem
 - 10520, in
-- 10521, à
 - 10525, .
 - 10525, L
+- 10529, (s
 - 20063, |
 - 20063, Bh
 - 20067, ;
@@ -427,7 +431,6 @@ Marks dropped as part of a big initial's ornament
 - 20071, &
 - 20071, Cum
 - 20083, b
-- 20101, )
 - 20109, (O
 - 20121, Dicitur
 - 20126, et
@@ -439,31 +442,16 @@ Marks dropped as part of a big initial's ornament
 - 20153, A
 - 20155, E
 - 20163, )
+- 20164, e
+- 20164, (
+- 20164, Hae-
 - 20167, rd
 - 20188, j)
 - 20198, :
 - 20198, )
 - 20198, ex
 - 20202, D
-- 20212, :
-- 20217, .
-- 20217, ),
-- 20217, «
-- 20224, p
-- 20248, &
-- 20270, BR
-- 20270, N
-- 20272, j
-- 20274, c
-- 20277, Ut
-- 20295, )
-- 20298, |
-- 20302, b
-- 20302, ,
-- 20306, ND.
-- 20306, ,
-- 20306, Aa
-- ... 10 more
+- ... 28 more
 
 ### short_chapter (3)
 

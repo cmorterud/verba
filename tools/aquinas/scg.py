@@ -75,6 +75,22 @@ def load_config():
     return cfg
 
 
+REREAD = {}
+REREAD_WORDS = set()   # (leaf, x0, y0) of every word read again by scg_reread.py
+
+
+def reread_lines():
+    """sources/aquinas-scg/reread.json: lines the page's OCR skipped, read again from a crop
+    (tools/aquinas/scg_reread.py); not while finding the places to read again."""
+    if "pages" not in REREAD:
+        REREAD["pages"] = {}
+        path = os.path.join(SRC, "reread.json")
+        if os.path.exists(path) and not os.environ.get("SCG_NO_REREAD"):
+            with open(path, encoding="utf-8") as f:
+                REREAD["pages"] = json.load(f)["pages"]
+    return REREAD["pages"]
+
+
 def load_page(leaf, scale):
     path = os.path.join(OCR, f"{leaf:04d}.json")
     if not os.path.exists(path):
@@ -82,6 +98,10 @@ def load_page(leaf, scale):
     with open(path, encoding="utf-8") as f:
         page = json.load(f)
     page["pitch_scale"] = scale
+    for line in reread_lines().get(str(leaf), []):
+        page["lines"].append({"bbox": line["bbox"], "words": [list(w) for w in line["words"]]})
+        for w in line["words"]:
+            REREAD_WORDS.add((leaf, w[1], w[2]))
     return bands_at_headings(merge_split_lines(in_columns(page)))
 
 
@@ -205,12 +225,42 @@ def is_apparatus(text):
     return bool(re.match(r"^\W*\d{1,2}\s", text) and APP_WORDS.search(text) and SIGLA.search(text))
 
 
-def thomas_lines(lines, seg, kinds):
+NOTE_WORDS = re.compile(r"\b(A solus|[Ff]ragment\w*|[Cc]odex|codices|Var\.|om|Om|0m|signa\w*|legit|legunt|Ita)\b")
+SIGLUM = re.compile(r"\b(?![IVXLC]+\b)[A-Z]{2,7}[a-z]{0,2}\b")
+
+
+def note_like(text):
+    """A line of the editors' notes that has no "lemma]" ("12 Secunda. Ab hoc verbo
+    incipit codex Autographus", "47 orbis Finis fragmenti A.", "DWPc. 11 Sciendum ...")."""
+    if is_apparatus(text):
+        return True
+    starts = re.match(r"^\W*\d{1,2}\s", text)
+    return bool((starts or SIGLUM.match(text.strip())) and NOTE_WORDS.search(text))
+
+
+def thomas_lines(lines, seg, kinds, scale=1.0):
     """Thomas's lines and the editors' readings below them. The readings are set across
     the foot of Thomas's text, so in each column everything from the first line of
     readings down is notes; a column with none takes the highest such line of the other.
     Without any line of readings, trailing lines in the notes' type are notes."""
     tops = {}
+    # the notes start after a wider space than Thomas's lines leave, and run closer
+    gap_tops = {}
+    by_col = defaultdict(list)
+    for i, _ in seg:
+        by_col[lines[i].get("block")].append(lines[i])
+    for blk, ls in by_col.items():
+        ls = sorted(ls, key=lambda l: l["bbox"][1])
+        for a in range(len(ls) - 1):
+            if (ls[a + 1]["bbox"][1] - ls[a]["bbox"][1]) * scale <= 75:
+                continue
+            below = ls[a + 1:]
+            steps = [(y2["bbox"][1] - y1["bbox"][1]) * scale for y1, y2 in zip(below, below[1:])]
+            steps.sort()
+            small = steps and steps[len(steps) // 2] < 46
+            if small or (len(below) <= 2 and any(note_like(line_text(l)) or SIGLUM.search(line_text(l)) for l in below)):
+                gap_tops[blk] = below[0]["bbox"][1]
+                break
     for j, (i, _) in enumerate(seg):
         line = lines[i]
         if not is_apparatus(line_text(line)):
@@ -219,25 +269,40 @@ def thomas_lines(lines, seg, kinds):
         nxt = [k for k in range(j + 1, len(seg)) if lines[seg[k][0]].get("block") == blk][:3]
         ok = not nxt or any(is_apparatus(line_text(lines[seg[k][0]])) or kinds[k] in ("notes", None) for k in nxt)
         if ok and blk not in tops:
-            tops[blk] = line["bbox"][1]
+            # the readings' first lines may have no "]" ("12 Secunda. Ab hoc verbo incipit
+            # codex Autographus"): go up while the lines are as close as the notes' type
+            col = sorted((lines[i2]["bbox"][1], lines[i2]["bbox"][3]) for i2, _ in seg
+                         if lines[i2].get("block") == blk and lines[i2]["bbox"][1] < line["bbox"][1])
+            top = line["bbox"][1]
+            col_text = {lines[i2]["bbox"][1]: line_text(lines[i2]) for i2, _ in seg if lines[i2].get("block") == blk}
+            for y0, y1 in reversed(col):
+                gap = (top - y0) * (scale or 1)
+                if gap < 46 or (gap < 120 and note_like(col_text.get(y0, ""))):
+                    top = y0
+                else:
+                    break
+            tops[blk] = top
+    for blk, y in gap_tops.items():
+        tops[blk] = min(y, tops.get(blk, y))
     if tops:
         top_all = min(tops.values())
         out = []
         for j, (i, _) in enumerate(seg):
             line = lines[i]
             top = tops.get(line.get("block"), top_all)
-            out.append((i, "notes" if line["bbox"][1] >= top - 8 else "thomas"))
+            out.append((i, "notes" if line["bbox"][1] >= top - 8 or is_apparatus(line_text(line)) else "thomas"))
         return out
-    last_t = max((k for k, c in enumerate(kinds) if c == "thomas"), default=-1)
+    last_t = max((k for k, c in enumerate(kinds) if c == "thomas" and not note_like(line_text(lines[seg[k][0]]))), default=-1)
     notes_from = None
     for k in range(last_t + 1, len(seg)):
-        if kinds[k] == "notes":
+        if kinds[k] == "notes" or note_like(line_text(lines[seg[k][0]])):
             notes_from = k
             break
-    return [(i, "notes" if notes_from is not None and k >= notes_from else "thomas") for k, (i, _) in enumerate(seg)]
+    return [(i, "notes" if notes_from is not None and k >= notes_from or is_apparatus(line_text(lines[i])) else "thomas")
+            for k, (i, _) in enumerate(seg)]
 
 
-def resolve_segment(leaf, lines, seg, state, report):
+def resolve_segment(leaf, lines, seg, state, report, scale=1.0):
     kinds = [c for _, c in seg]
     if state == "thomas":
         run, switch_at = 0, None
@@ -250,7 +315,7 @@ def resolve_segment(leaf, lines, seg, state, report):
             elif c == "thomas":
                 run = 0
         head = seg if switch_at is None else seg[:switch_at]
-        out = thomas_lines(lines, head, kinds[:len(head)])
+        out = thomas_lines(lines, head, kinds[:len(head)], scale)
         if switch_at is not None:
             report["missed_ferrariensis_heading"].append((leaf, line_text(lines[seg[switch_at][0]])[:60]))
             out += [(i, "ferr-missed") for i, _ in seg[switch_at:]]
@@ -271,7 +336,7 @@ def resolve_segment(leaf, lines, seg, state, report):
     t0 = switch_at
     while t0 > 0 and caps_ratio(line_text(lines[seg[t0 - 1][0]])) > 0.7 and len(line_text(lines[seg[t0 - 1][0]])) < 90:
         t0 -= 1
-    rest = thomas_lines(lines, seg[switch_at:], kinds[switch_at:])
+    rest = thomas_lines(lines, seg[switch_at:], kinds[switch_at:], scale)
     if t0 == switch_at:
         # no title: Thomas's text goes on after a stretch of commentary (the Leonine prints
         # the commentary on a long chapter in parts)
@@ -339,7 +404,7 @@ def walk(st, report):
         def flush():
             if not seg:
                 return []
-            out = resolve_segment(leaf, lines, seg, state, report)
+            out = resolve_segment(leaf, lines, seg, state, report, page_scale(page))
             seg.clear()
             return out
 
@@ -538,6 +603,9 @@ def build_book(cfg):
             blk = line.get("block")
             col = bounds.get(blk)
             toks, dropped = line_tokens(leaf, line, col)
+            for t in toks:
+                if (leaf, t["bbox"][0], t["bbox"][1]) in REREAD_WORDS:
+                    t.setdefault("rule", "reread")
             # the gutter's line numbers ("5", "10", read as "s", "lo") outside the column
             if col and toks:
                 toks = [t for t in toks if not (t["bbox"][2] < col[0] + 6 and len(LETTERS.findall(t["t"])) <= 2)]

@@ -11,6 +11,7 @@
 //
 // usage: node tools/aquinas/summa_swaps.js   (after summa.py build; writes
 //        sources/aquinas-st/summa-swaps.json; then run summa.py build again)
+//        node tools/aquinas/summa_swaps.js scg   (the same for scg.py: sources/aquinas-scg/scg-swaps.json)
 const fs = require("fs");
 const path = require("path");
 const ROOT = path.join(__dirname, "..", "..");
@@ -68,21 +69,36 @@ function swap(w) {
   return null;
 }
 
-const idx = JSON.parse(fs.readFileSync(path.join(ROOT, "summa", "index.json")));
-for (const p of idx.parts) for (const [q] of p.qs) {
-  const d = JSON.parse(fs.readFileSync(path.join(ROOT, "summa", p.id, q + ".json")));
-  const texts = [d.intro || ""];
-  for (const a of d.arts) for (const [, t] of a.secs) texts.push(t);
-  for (const t of texts) for (const w of t.match(/[\p{L}]+/gu) || []) freq.set(w, (freq.get(w) || 0) + 1);
+// The texts: the Summa (default), or the Summa contra Gentiles ("scg", tools/aquinas/scg.py):
+// each a list of [scan map, [[paragraph key, text], ...]].
+const which = process.argv[2] || "summa";
+function units() {
+  const out = [];
+  if (which === "scg") {
+    const idx = JSON.parse(fs.readFileSync(path.join(ROOT, "scg", "index.json")));
+    for (const b of idx.books) for (const [c] of b.chs) {
+      const d = JSON.parse(fs.readFileSync(path.join(ROOT, "scg", String(b.n), c + ".json")));
+      const map = JSON.parse(fs.readFileSync(path.join(ROOT, "scg", "scan", "aquinas-scg", `${b.n}-${c}.json`))).words;
+      out.push([map, d.paras.map((t, k) => [`p${k + 1}`, t])]);
+    }
+    return out;
+  }
+  const idx = JSON.parse(fs.readFileSync(path.join(ROOT, "summa", "index.json")));
+  for (const p of idx.parts) for (const [q] of p.qs) {
+    const d = JSON.parse(fs.readFileSync(path.join(ROOT, "summa", p.id, q + ".json")));
+    const map = JSON.parse(fs.readFileSync(path.join(ROOT, "summa", "scan", "aquinas-st", `${p.id}-${q}.json`))).words;
+    const secs = [];
+    if (d.intro) secs.push(["i", d.intro]);
+    for (const a of d.arts) for (const [k, t] of a.secs) secs.push([`a${a.n}.${k}`, t]);
+    out.push([map, secs]);
+  }
+  return out;
 }
+const all = units();
+for (const [, secs] of all) for (const [, t] of secs) for (const w of t.match(/[\p{L}]+/gu) || []) freq.set(w, (freq.get(w) || 0) + 1);
 const fixes = {};
 let seen = 0;
-for (const p of idx.parts) for (const [q] of p.qs) {
-  const d = JSON.parse(fs.readFileSync(path.join(ROOT, "summa", p.id, q + ".json")));
-  const map = JSON.parse(fs.readFileSync(path.join(ROOT, "summa", "scan", "aquinas-st", `${p.id}-${q}.json`))).words;
-  const secs = [];
-  if (d.intro) secs.push(["i", d.intro]);
-  for (const a of d.arts) for (const [k, t] of a.secs) secs.push([`a${a.n}.${k}`, t]);
+for (const [map, secs] of all) {
   for (const [k, t] of secs) {
     const ws = t.match(/[\p{L}]+/gu) || [];
     ws.forEach((w, i) => {
@@ -95,7 +111,8 @@ for (const p of idx.parts) for (const [q] of p.qs) {
     });
   }
 }
-const out = path.join(ROOT, "sources", "aquinas-st", "summa-swaps.json");
+const out = which === "scg" ? path.join(ROOT, "sources", "aquinas-scg", "scg-swaps.json")
+  : path.join(ROOT, "sources", "aquinas-st", "summa-swaps.json");
 fs.writeFileSync(out, JSON.stringify(fixes, null, 0).replace(/},"/g, '},\n"') + "\n");
 const byRule = {};
 for (const f of Object.values(fixes)) byRule[f.rule] = (byRule[f.rule] || 0) + 1;
