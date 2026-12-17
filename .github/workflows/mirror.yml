@@ -24,12 +24,6 @@ on:
         description: "Upload even from a branch other than main (to test the R2 setup)"
         type: boolean
         default: false
-  push:
-    paths:
-      - "sources/*/manifest.json"
-      - "sources/*/scan-manifest.json"
-      - "tools/mirror/**"
-      - ".github/workflows/mirror.yml"
 
 permissions:
   contents: read
@@ -50,24 +44,17 @@ jobs:
     env:
       PYTHONUNBUFFERED: "1"
       INPUT_SOURCE: ${{ inputs.source }}
-      BEFORE: ${{ github.event.before }}
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      # A manual run names its source; a push mirrors the source whose manifest changed
-      # (the first one, if several did), else the Confessions. The Vulgate's manifests
-      # are scan-manifest.json (older) or manifest.json; both count.
+      # Runs are started by hand and name their source (ocr.yml mirrors the pages it reads
+      # itself). The Vulgate's manifests are scan-manifest.json (older) or manifest.json.
       - name: Choose the source
         id: which
         run: |
-          source="$INPUT_SOURCE"
-          if [ -z "$source" ]; then
-            source=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null \
-              | sed -nE 's#^sources/([^/]+)/(scan-)?manifest\.json$#\1#p' | head -1 || true)
-          fi
-          source=${source:-confessions}
+          source=${INPUT_SOURCE:-confessions}
           manifest=$(ls sources/$source/manifest.json sources/$source/scan-manifest.json 2>/dev/null | head -1 || true)
           [ -n "$manifest" ] || { echo "::error::sources/$source has no manifest"; exit 1; }
           echo "source: $source ($manifest)"

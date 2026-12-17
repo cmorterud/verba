@@ -57,8 +57,7 @@ git clone https://github.com/BibleGet-I-O/Clementine-Vulgate
 python3 tools/convert_vulgate.py Clementine-Vulgate/src/utf8 bible
 
 # Confessions text: built from the OCR of the 1837 scan (ocr/confessions-1837) and its
-# corrections log; see PROVENANCE.md. (tools/convert_confessions.py, which converted the
-# earlier Migne transcription from Wikisource, is kept for reference only.)
+# corrections log; see PROVENANCE.md.
 python3 tools/ocr/site_text.py build confessions
 
 # Texts from scans (OCR), for provenance: see PROVENANCE.md
@@ -67,7 +66,8 @@ python3 tools/ocr/tune_ocr.py sources/confessions/manifest.json scans/confession
 python3 tools/ocr/ocr_pages.py sources/confessions/manifest.json scans/confessions ocr/confessions
 python3 tools/ocr/second_opinion.py sources/confessions/manifest.json ocr/confessions
 node tools/ocr/build_words.js sources/confessions/manifest.json ocr/confessions
-python3 tools/ocr/compare_text.py sources/confessions/manifest.json ocr/confessions
+python3 tools/ocr/crosscheck.py sources/confessions-1837/manifest.json ocr/confessions-1837 \
+    sources/confessions/manifest.json ocr/confessions ocr/confessions
 
 # Bible check: rerun after changing the dictionary or the engine (takes a few minutes)
 node tools/check_vulgate.js Clementine-Vulgate/src/utf8

@@ -3,8 +3,8 @@
 """Make review sheets: every doubtful word cropped from its page image, in context.
 
 Takes the words build_words.js flagged, plus the scan words behind every place where
-compare_text.py found the scan and the current text disagree (except text this
-printing simply doesn't have). Each item shows its line from the page with the word
+a compare-*.json report in <ocr-dir>, if any, found the scan and the current text
+disagree (except text this printing simply doesn't have). Each item shows its line from the page with the word
 boxed in red, a number, and what the OCR read. A reviewer reads the image and records
 the reading in sources/<id>/corrections.json, copying leaf, bbox and ocr from
 <out-dir>/items.json.

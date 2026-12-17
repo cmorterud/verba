@@ -6,7 +6,7 @@ The reader's word popup uses these maps to show the printed word: a crop of the 
 page around it, with the word boxed, and a link to the whole page at the library.
 
 For each text (today the Confessions) and each scan of it, this lines up the site's
-words with the OCR words (the same alignment as compare_text.py) and writes:
+words with the OCR words (ignoring case, punctuation, i/j, u/v and ligatures) and writes:
 
   <text-dir>/scan/index.json        the scans, primary first: edition, library item,
                                     where the web copies of the pages are, and for each
