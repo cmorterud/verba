@@ -1,0 +1,175 @@
+// Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+// Grammar marks in the readers: a switch above each text (off by default) colors every noun,
+// adjective, pronoun and participle by its case, and can write a short hint under the word
+// ("abl sg f · 1st": case, number, gender, declension). Nothing is guessed from context: a form
+// that could be several cases (rosae: gen/dat sg, nom pl) gets a striped underline of each case's
+// color and a hint naming them all. The marks come from the same lookup as the word popup.
+// The page loads this file after lookup.js; describe() also runs under Node for tests.
+(function (root) {
+  const V = root.VerbaLookup || require("./lookup.js");
+  const norm = (root.LatinEngine || require("./engine.js")).norm;
+  const ORDER = ["NOM", "GEN", "DAT", "ACC", "ABL", "VOC", "LOC"];
+  const NOMINAL = new Set(["N", "ADJ", "PRON", "VPAR", "NUM"]);
+  const DECL = { 1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th" };
+  let en = null;
+
+  // one reading -> { c: case, n: "sg"|"pl"|"", g: ["m","f","n"] or null for any, d: declension label }
+  function reading(it) {
+    const x = it.x, e = it.e;
+    if (!x || !e || !NOMINAL.has(x.pos)) return null;
+    const a = x.a || {};
+    if (!a.case) return null;
+    const pos = x.pos === "VPAR" ? "VPAR" : e.pos;
+    let g = a.gender;
+    if (pos === "N" && (g === "C" || g === "X" || !g)) g = e.a.gender;
+    const genders = g === "M" ? ["m"] : g === "F" ? ["f"] : g === "N" ? ["n"] : g === "C" ? ["m", "f"] : null;
+    let d = "";
+    if (pos === "N") d = DECL[e.a.which] || (e.a.which === "9" ? "indecl" : "");
+    else if (pos === "ADJ") d = e.a.which === "1" || e.a.which === "2" ? "1st/2nd" : e.a.which === "3" ? "3rd" : "";
+    else if (pos === "PRON") d = "pron";
+    else if (pos === "VPAR") d = "ptc";
+    else if (pos === "NUM") d = "num";
+    return { c: a.case, n: a.num === "S" ? "sg" : a.num === "P" ? "pl" : "", g: genders, d };
+  }
+
+  // What to show for one word: { cases: ["GEN", "DAT", "NOM"], hint: "gen/dat sg, nom pl · f · 1st" },
+  // { cases: [], hint: "indecl" } for an indeclinable noun, or null for a verb, adverb, unknown word...
+  function describe(word, engine) {
+    const E = engine || en;
+    const res = E.analyze(word);
+    if (!res.length) return null;
+    // the word the popup puts first (Maria is not also "seas", from mare), and any that score the same;
+    // if one of those is a verb or an interjection (ave), it may not be a noun at all: no mark
+    const groups = V.groupResults(res);
+    const tops = groups.filter((g) => g.best === groups[0].best);
+    let rs = [];
+    for (const g of tops) {
+      const mine = g.items.map((it) => [it, reading(it)]).filter(([, r]) => r);
+      if (!mine.length) return null;
+      rs.push(...mine);
+    }
+    // rare endings (Deum as "of the gods", caelum as a genitive plural) only when nothing common fits
+    const common = rs.filter(([it]) => !it.x.freq || it.x.freq <= "B");
+    rs = (common.length ? common : rs).map(([, r]) => r);
+    // the vocative and locative look like the nominative and genitive/ablative almost everywhere:
+    // name them only when nothing else fits
+    if (rs.some((r) => r.c !== "VOC" && r.c !== "LOC" && r.c !== "X")) rs = rs.filter((r) => r.c !== "VOC" && r.c !== "LOC");
+    if (rs.every((r) => r.c === "X")) return { cases: [], hint: rs[0].d === "indecl" ? "indecl" : "" };
+    rs = rs.filter((r) => r.c !== "X");
+    const cases = ORDER.filter((c) => rs.some((r) => r.c === c));
+    // group by number: "gen/dat sg, nom pl", with the genders each number allows
+    const byNum = new Map();
+    for (const r of rs) {
+      if (!byNum.has(r.n)) byNum.set(r.n, { cases: new Set(), g: new Set(), any: false, d: new Set() });
+      const b = byNum.get(r.n);
+      b.cases.add(r.c);
+      if (r.g) r.g.forEach((x) => b.g.add(x)); else b.any = true;
+      if (r.d) b.d.add(r.d);
+    }
+    const gLabel = (b) => (b.any || b.g.size === 3 ? "" : ["m", "f", "n"].filter((x) => b.g.has(x)).join("/"));
+    const parts = [...byNum.entries()].sort((a, b) => (a[0] === "pl") - (b[0] === "pl"));
+    const gs = parts.map(([, b]) => gLabel(b));
+    const sameG = gs.every((x) => x === gs[0]);
+    const decls = [...new Set(parts.flatMap(([, b]) => [...b.d]))];
+    let hint = parts.map(([n, b], i) => {
+      const cs = ORDER.filter((c) => b.cases.has(c)).map((c) => c.toLowerCase()).join("/");
+      return [cs, n, sameG ? "" : gs[i]].filter(Boolean).join(" ");
+    }).join(", ");
+    // "\u00a0· ": a line of the hint may break after the dot, never before it
+    if (sameG && gs[0]) hint += "\u00a0· " + gs[0];
+    if (decls.length) hint += "\u00a0· " + decls.join(", ");
+    return { cases, hint };
+  }
+
+  const api = { describe, setEngine(e) { en = e; if (typeof document !== "undefined") apply(); } };
+  root.VerbaMarks = api;
+  if (typeof module !== "undefined") module.exports = api;
+  if (typeof document === "undefined") return;
+
+  // ---------- in the page ----------
+  // mode: "" (off), "c" (colors), "h" (colors and hints); kept between visits
+  let mode = "";
+  try { mode = localStorage.getItem("verba-marks") || ""; } catch (e) {}
+  if (!/^[ch]?$/.test(mode)) mode = "";
+  const html = document.documentElement;
+  const cache = new Map();
+  const LABEL = { NOM: "nom", GEN: "gen", DAT: "dat", ACC: "acc", ABL: "abl", VOC: "voc", LOC: "loc" };
+  const NAME = { NOM: "nominative", GEN: "genitive", DAT: "dative", ACC: "accusative", ABL: "ablative", VOC: "vocative", LOC: "locative" };
+
+  function stripes(cases) {
+    if (cases.length === 1) return `linear-gradient(var(--k-${cases[0]}),var(--k-${cases[0]}))`;
+    const w = 100 / cases.length;
+    return "linear-gradient(90deg," + cases.map((c, i) => `var(--k-${c}) ${(i * w).toFixed(1)}% ${((i + 1) * w).toFixed(1)}%`).join(",") + ")";
+  }
+  function markOne(el) {
+    el.dataset.mk = "1";
+    const w = el.textContent, k = norm(w);
+    let d = cache.get(k);
+    if (d === undefined) {
+      try { d = describe(w); } catch (e) { d = null; }
+      cache.set(k, d);
+    }
+    if (!d) return;
+    if (d.hint) el.dataset.h = d.hint;
+    if (d.cases.length) {
+      // the underline goes on the word itself, so it stays under the word when a hint widens the box
+      if (el.childNodes.length === 1 && el.firstChild.nodeType === 3) { const t = document.createElement("span"); t.className = "wt"; t.textContent = w; el.replaceChildren(t); }
+      el.dataset.k = d.cases.length === 1 ? d.cases[0] : "many";
+      el.style.setProperty("--kg", stripes(d.cases));
+    }
+  }
+  // words not yet marked, a slice at a time so a long question of the Summa doesn't freeze the page
+  let busy = false;
+  function apply() {
+    if (!mode || !en || busy) return;
+    busy = true;
+    const todo = Array.from(document.querySelectorAll(".rtext .w:not([data-mk])"));
+    let i = 0;
+    const step = () => {
+      // hints make lines taller: keep the paragraph at the top of the screen where it was
+      const anchor = Array.from(document.querySelectorAll(".rtext .v")).find((p) => p.offsetParent && p.getBoundingClientRect().bottom > 0);
+      const before = anchor && anchor.getBoundingClientRect().top;
+      const end = Math.min(todo.length, i + 400);
+      for (; i < end; i++) markOne(todo[i]);
+      if (anchor && window.scrollY > 0) window.scrollBy(0, anchor.getBoundingClientRect().top - before);
+      if (i < todo.length) setTimeout(step, 0);
+      else { busy = false; if (document.querySelector(".rtext .w:not([data-mk])")) apply(); }
+    };
+    step();
+  }
+
+  // the switch, under each reader's menus, and the key to the colors
+  function controls() {
+    const legend = ORDER.slice(0, 6).map((c) => `<span class="mkkey" data-k="${c}" title="${NAME[c]}">${LABEL[c]}</span>`).join("");
+    return `<span class="mkbar" role="group" aria-label="Grammar marks"><span class="mklbl">Cases:</span>` +
+      [["", "Off"], ["c", "Colors"], ["h", "Colors + hints"]].map(([m, t]) => `<button type="button" data-mkmode="${m}" aria-pressed="${m === mode}">${t}</button>`).join("") +
+      `</span><span class="mklegend">${legend}<span class="mkkey mkmany">striped: could be any of these</span></span>`;
+  }
+  function setMode(m) {
+    mode = m;
+    try { localStorage.setItem("verba-marks", m); } catch (e) {}
+    html.classList.toggle("mk-c", !!m);
+    html.classList.toggle("mk-h", m === "h");
+    document.querySelectorAll("[data-mkmode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mkmode === m)));
+    apply();
+  }
+  function init() {
+    document.querySelectorAll(".rhint").forEach((p) => {
+      if (p.nextElementSibling && p.nextElementSibling.classList.contains("mkrow")) return;
+      const row = document.createElement("div");
+      row.className = "mkrow";
+      row.innerHTML = controls();
+      p.after(row);
+    });
+    document.addEventListener("click", (ev) => {
+      const b = ev.target.closest && ev.target.closest("[data-mkmode]");
+      if (b) setMode(b.dataset.mkmode);
+    });
+    // a reader draws a new chapter: mark it
+    const obs = new MutationObserver(() => { if (mode) apply(); });
+    document.querySelectorAll(".rtext").forEach((t) => obs.observe(t, { childList: true }));
+    setMode(mode);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})(typeof window !== "undefined" ? window : globalThis);

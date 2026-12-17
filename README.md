@@ -9,6 +9,7 @@ Live site: https://verbalatin.org/ (it was at codymorterud.com/verba/ until Dece
 - **Dictionary.** Type any inflected Latin word (`estis`, `amavit`, `senatusque`) and get the dictionary entry, what form it is, a rough literal translation of that exact form, and a plain-English explanation of each grammar term. Full conjugation and declension tables show stems and endings. No macrons or Latin keyboard needed; typos get "did you mean" suggestions. English-to-Latin search is included.
 - **Read the Bible.** The full Clementine Vulgate, chapter by chapter, as printed in Hetzenauer's 1914 edition and read from its scan. Tap any word for an inline lookup; "Full entry and tables" opens the dictionary with a link back to the verse.
 - **Confessions.** All 13 books of St. Augustine's *Confessiones* in the Leipzig (Tauchnitz) edition of 1837, read word by word from a scan of the printed book, organized by book and chapter with tap-to-look-up on every word. Each word links to the spot on the printed page it was read from (see `PROVENANCE.md`).
+- **Case colors.** A switch above each text (off by default) colors every noun, adjective, pronoun and participle by its case, and can add a short hint under each word, such as *abl sg · f · 1st*. A form that could be several cases (*rosae*) gets a striped underline and a hint naming every possibility; nothing is guessed from context.
 - **Declensions.** Charts of all five noun declensions and the adjective patterns, generated from the same data as the lookups.
 - **Ending finder.** Type an ending such as `-ibus` to see every case, number and declension it can be.
 - **Bible check.** A report of how much of the Vulgate the dictionary recognizes (96.9% of all words; nearly all the rest are proper names), with every missing word and its references.
@@ -40,6 +41,7 @@ Everything runs in the browser; there is no server. The app is one page (`index.
 | `app.js`, `app.css` | The interface: views, addresses, the readers, the word popup |
 | `site.js` | Addresses and the readers' HTML, shared by the app and the page generator |
 | `lookup.js` | A dictionary lookup drawn as HTML (cards, labels, tables), shared by the app and the page generator |
+| `marks.js` | The readers' optional grammar marks: words colored by case, with a short hint under each (case, number, gender, declension) |
 | `engine.js` | Morphology engine: splits a word into stem and ending, checks it against the dictionary, handles enclitics, spelling variants, shortened perfects, prefixes and suffixes (ported from Whitaker's WORDS) |
 | `english.js` | Plain-English explanations and rough translations of each form |
 | `grammar.js` | Declension guidance, reference charts and the ending finder |

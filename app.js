@@ -1104,6 +1104,7 @@ async function load() {
     const text = new TextDecoder().decode(await new Blob(chunks).arrayBuffer());
     en = new LatinEngine(JSON.parse(text));
     VerbaLookup.setEngine(en);
+    VerbaMarks.setEngine(en);
     $("status").textContent = "Type a word above to begin.";
     if (isReading()) {
       // drawn already; a word tapped while the dictionary loaded gets its lookup now
