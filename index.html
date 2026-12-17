@@ -48,6 +48,7 @@
       <button type="button" data-view="read">Read the Bible</button>
       <button type="button" data-view="conf">Confessions</button>
       <button type="button" data-view="summa">Summa</button>
+      <button type="button" data-view="scg">Contra Gentiles</button>
       <button type="button" data-view="decl">Grammar</button>
       <button type="button" data-view="end">Ending finder</button>
       <button type="button" data-view="bible">Bible check</button>
@@ -109,6 +110,18 @@
       <nav class="rfoot" aria-label="Questions"><a id="sPrev2" rel="prev">‹ Previous question</a><a id="sNext2" rel="next">Next question ›</a></nav>
       <p class="note">Text: St. Thomas Aquinas, <i>Summa Theologiae</i>, in the Leonine edition, <i>Opera omnia iussu impensaque Leonis XIII P. M. edita</i>, tomes IV to XII (Rome, 1888 to 1906; public domain), read from the scans of the University of Toronto's copy at the Internet Archive. The Leonine pages print Cardinal Cajetan's commentary and the editors' notes with Thomas's text; only Thomas's text is shown here, told apart by its larger type. The Supplement, which the Leonine edition sets in smaller type, is included. The page images were read with Tesseract OCR and have not yet been checked word by word, so expect OCR mistakes. Tap a word and open “See it on the printed page” to see where it was read. <a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the text was made</a>.</p>
     </div>
+    <div id="vScg" hidden>
+      <div class="rbar">
+        <label class="sr" for="gBook">Book</label><select id="gBook"></select>
+        <label class="sr" for="gCh">Chapter</label><select id="gCh"></select>
+        <span class="rnav"><button type="button" id="gPrev" aria-label="Previous chapter">‹ Prev</button><button type="button" id="gNext" aria-label="Next chapter">Next ›</button></span>
+      </div>
+      <p class="rhint">Tap any word to look it up.</p>
+      <h2 class="vh" id="gTitle"></h2>
+      <div id="gText" class="rtext" lang="la" aria-live="polite"></div>
+      <nav class="rfoot" aria-label="Chapters"><a id="gPrev2" rel="prev">‹ Previous chapter</a><a id="gNext2" rel="next">Next chapter ›</a></nav>
+      <p class="note">Text: St. Thomas Aquinas, <i>Summa contra Gentiles</i>, in the Leonine edition, <i>Opera omnia iussu impensaque Leonis XIII P. M. edita</i>, tomes XIII to XV (Rome, 1918 to 1930; public domain in the United States), read from the scans at the Internet Archive (tome XIII from the University of Toronto's copy). The Leonine pages print the commentary of Francis Sylvester of Ferrara and the editors' notes on the manuscripts with Thomas's text; only Thomas's text is shown here, told apart by its larger type. Where the Leonine edition prints two chapters as one (as I, 51–52), so does this text. Paragraph numbers count the printed paragraphs of each chapter; they are not the Marietti numbers. The page images were read with Tesseract OCR and have only been partly checked by hand, so expect OCR mistakes. Tap a word and open “See it on the printed page” to see where it was read. <a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the text was made</a>.</p>
+    </div>
     <div id="pop" class="pop" hidden role="dialog" aria-label="Word lookup"></div>
     <div id="tip" class="pop tip" hidden role="dialog" aria-label="What this label means"></div>
     <div id="vBible" hidden><p class="note">Loading the Bible check…</p></div>
@@ -133,6 +146,7 @@
       <dt>Bible</dt><dd>Clementine Vulgate, ed. Hetzenauer (Ratisbon and Rome: Pustet, 1914). <a href="https://archive.org/details/bibliasacravulga00helzuoft">Scan</a>. Verses placed with the <a href="https://vulsearch.sourceforge.net/">Clementine Vulgate Project</a>'s text.</dd>
       <dt>Confessions</dt><dd>St. Augustine, <i>Confessiones</i> (Leipzig: Tauchnitz, 1837). <a href="https://archive.org/details/saureliiaugustin00augu">Scan</a></dd>
       <dt>Summa</dt><dd>St. Thomas Aquinas, <i>Summa Theologiae</i>, Leonine edition (Rome, 1888 to 1906). Scans of tomes <a href="https://archive.org/details/operaomniaiussui04thom">IV</a> <a href="https://archive.org/details/operaomniaiussu05thom">V</a> <a href="https://archive.org/details/operaomniaiussui06thom">VI</a> <a href="https://archive.org/details/operaomniaiussui07thom">VII</a> <a href="https://archive.org/details/operaomniaiussui08thom">VIII</a> <a href="https://archive.org/details/operaomniaiussui09thom">IX</a> <a href="https://archive.org/details/operaomniaiussui10thom">X</a> <a href="https://archive.org/details/operaomniaiussui11thom">XI</a> <a href="https://archive.org/details/operaomniaiussui12thom">XII</a></dd>
+      <dt>Contra Gentiles</dt><dd>St. Thomas Aquinas, <i>Summa contra Gentiles</i>, Leonine edition (Rome, 1918 to 1930). Scans of tomes <a href="https://archive.org/details/operaomniaiussui13thom">XIII</a> <a href="https://archive.org/details/ilide.info-sancti-thomae-aquinatis-doctoris-angelici-opera-omnia-iussu-impensaqu">XIV</a> <a href="https://archive.org/details/sanctithomaeaqui0015unse">XV</a></dd>
     </dl>
     <p class="fnote"><a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the texts were made</a> · <a href="https://github.com/cmorterud/verba/issues">Report a mistake</a></p>
     <p class="fnote fsmall">English glosses are rough, literal guides; read them in context. Dictionary: Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (<a href="https://github.com/cmorterud/verba/blob/main/WHITAKER-LICENCE.txt">free-use licence</a>). Code: <a href="https://github.com/cmorterud/verba">GitHub</a>, <a href="https://github.com/cmorterud/verba/blob/main/LICENSE">GPLv3</a>.</p>
