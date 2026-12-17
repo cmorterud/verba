@@ -3,21 +3,21 @@
 Compared with the site's text at `b34bd49`, word by word (labels such as <Aleph> left out). Spelling is compared loosely (i/j, u/v, æ/ae and the like are the same word).
 
 - Words in the old text: 612029
-- Words in the new text: 612496
-- The same word: 605798 (99.0%)
-- Places that differ only in spacing: 704
-- Places that differ only in spelling: 2195
-- Places where the words differ: 3796 (all listed below); 1699 of them read the same on the second 1914 copy
+- Words in the new text: 613132
+- The same word: 606306 (99.1%)
+- Places that differ only in spacing: 705
+- Places that differ only in spelling: 2202
+- Places where the words differ: 3447 (all listed below); 1694 of them read the same on the second 1914 copy
 
 ### Left out of the page (not Scripture text)
 
 | What | Words |
 | --- | ---: |
-| footnote | 23237 |
-| margin | 19539 |
-| section title | 12015 |
-| not Scripture text | 3850 |
-| speck | 323 |
+| footnote | 23230 |
+| margin | 18635 |
+| section title | 12014 |
+| not Scripture text | 3877 |
+| speck | 479 |
 | hyphen half read with the word before | 127 |
 | reference | 90 |
 | signature | 35 |
@@ -28,7 +28,7 @@ Verses with no word read from the scan (the OCR missed their lines; they are emp
 
 | Old text | This printing | Times |
 | --- | --- | ---: |
-| quatuor | quattuor | 220 |
+| quatuor | quattuor | 222 |
 | hæreditatem | hereditatem | 80 |
 | nuntios | nuncios | 55 |
 | hæreditas | hereditas | 45 |
@@ -65,12 +65,12 @@ Verses with no word read from the scan (the OCR missed their lines; they are emp
 | nuntiatumque | nunciatumque | 12 |
 | ecce | aecce | 12 |
 | solliciti | soliciti | 12 |
+| exsurgens | exurgens | 12 |
 | hæreditabunt | hereditabunt | 12 |
 | sollicitudine | solicitudine | 12 |
 | annuntians | annuncians | 12 |
 | solemnitate | sollemnitate | 11 |
 | exsultavit | exultavit | 11 |
-| exsurgens | exurgens | 11 |
 | exsultent | exultent | 11 |
 | exstruxit | extruxit | 11 |
 | hæreditabit | hereditabit | 11 |
@@ -79,15 +79,15 @@ Verses with no word read from the scan (the OCR missed their lines; they are emp
 | annuntiet | annunciet | 10 |
 | exsultate | exultate | 10 |
 | annuntiabo | annunciabo | 10 |
-| exsultationis | exultationis | 10 |
 | solemnitatis | sollemnitatis | 9 |
 | nuntiorum | nunciorum | 9 |
 | solemni | sollemni | 9 |
+| caritatis | charitatis | 9 |
 | exsultabo | exultabo | 9 |
+| exsultationis | exultationis | 9 |
 | judææ | iudæ | 9 |
+| ego | aego | 8 |
 | nuntiis | nunciis | 8 |
-| sollicite | solicite | 8 |
-| nuntiare | nunciare | 8 |
 
 ### Where the words differ
 
@@ -122,28 +122,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Gn 14:4 | enim annis [servierunt] Chodorlahomor et | enim annis [servierant] Chodorlahomor et | [35](https://archive.org/details/bibliasacravulga00helzuoft/page/n35/mode/1up) |  | agrees |
 | Gn 14:5 | eis et [Emim] in Save | eis et [Enim] in Save | [35](https://archive.org/details/bibliasacravulga00helzuoft/page/n35/mode/1up) | Emim → letter-swap | agrees |
 | Gn 14:18 | vallis regis [At] vero Melchisedech | vallis regis [bAt] vero Melchisedech | [35](https://archive.org/details/bibliasacravulga00helzuoft/page/n35/mode/1up) |  | agrees |
-| Gn 14:22 | respondit ei [Levo] manum meam | respondit ei [] manum meam | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 14:23 | ex omnibus [quæ] tua sunt | ex omnibus [] tua sunt | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 14:24 | et Mambre [isti] accipient partes | et Mambre [] accipient partes | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 15:2 | absque liberis [et] filius procuratoris | absque liberis [] filius procuratoris | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 15:3 | Addiditque Abram [Mihi] autem non | Addiditque Abram [] autem non | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 15:7 | ut darem [tibi] terram istam | ut darem [] terram istam | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 15:8 | scire possum [quod] possessurus sim | scire possum [] possessurus sim | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 15:9 | turturem quoque [et] columbam Qui | turturem quoque [] columbam Qui | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 15:12 | occumberet sopor [irruit] super Abram | occumberet sopor [] super Abram | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 15:13 | eum Dictumque [est] ad eum | eum Dictumque [] ad eum | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 15:13 | in terra [non] sua et | in terra [] sua et | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 15:17 | occubuisset sol [facta] est caligo | occubuisset sol [] est caligo | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 15:17 | ignis transiens [inter] divisiones illas | ignis transiens [] divisiones illas | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 15:19 | Euphraten Cinæos [et] Cenezæos Cedmonæos | Euphraten Cinæos [] Cenezæos Cedmonæos | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
 | Gn 16:3 | tulit Agar [ægyptiam] ancillam suam | tulit Agar [gyptiam] ancillam suam | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  | agrees |
-| Gn 16:3 | suam post [annos] decem quam | suam post [] decem quam | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 16:4 | despexit dominam [suam] Dixitque Sarai | despexit dominam [] Dixitque Sarai | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 16:5 | ancillam meam [in] sinum tuum | ancillam meam [] sinum tuum | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 16:5 | judicet Dominus [inter] me et | iudicet Dominus [] me et | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 16:6 | tua est [utere] ea ut | tua est [] ea ut | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 16:7 | Cumque invenisset [eam] angelus Domini | Cumque invenisset [] angelus Domini | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
-| Gn 16:8 | Quæ respondit [A] facie Sarai | quæ respondit [] facie Sarai | [36](https://archive.org/details/bibliasacravulga00helzuoft/page/n36/mode/1up) |  |  |
 | Gn 17:7 | generationibus suis [fœdere] sempiterno ut | generationibus suis [tædere] sempiterno ut | [37](https://archive.org/details/bibliasacravulga00helzuoft/page/n37/mode/1up) | fædere → letter-swap | agrees |
 | Gn 17:17 | filius et [Sara] nonagenaria pariet | filius et [Sata] nonagenaria pariet | [37](https://archive.org/details/bibliasacravulga00helzuoft/page/n37/mode/1up) | Sara → letter-swap | agrees |
 | Gn 17:19 | ad Abraham [Sara] uxor tua | ad Abraham [eS ara] uxor tua | [37](https://archive.org/details/bibliasacravulga00helzuoft/page/n37/mode/1up) | eSara → split; eSara → split | agrees |
@@ -172,45 +151,15 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Gn 21:12 | ejus quia [in] Isaac vocabitur | eius quia [bin] Isaac vocabitur | [41](https://archive.org/details/bibliasacravulga00helzuoft/page/n41/mode/1up) |  | agrees |
 | Gn 21:25 | quem vi [abstulerunt] servi ejus | quem vi [abstulerant] servi eius | [41](https://archive.org/details/bibliasacravulga00helzuoft/page/n41/mode/1up) |  | agrees |
 | Gn 22:3 | ducens secum [duos] juvenes et | ducens secum [] iuvenes et | [41](https://archive.org/details/bibliasacravulga00helzuoft/page/n41/mode/1up) |  |  |
-| Gn 22:18 | suorum et [benedicentur] in semine | suorum et [aBENEDICENTUR] in semine | [42](https://archive.org/details/bibliasacravulga00helzuoft/page/n42/mode/1up) |  | agrees |
 | Gn 22:18 | voci meæ [] Reversus est | voci meæ [em] Reversus est | [42](https://archive.org/details/bibliasacravulga00helzuoft/page/n42/mode/1up) |  | reads myetiurm |
 | Gn 22:19 | Bersabee simul [et] habitavit ibi | Bersabee simul [] habitavit ibi | [42](https://archive.org/details/bibliasacravulga00helzuoft/page/n42/mode/1up) |  |  |
 | Gn 23:1 | Vixit autem [Sara] centum viginti | Vixit autem [Sata] centum vigintiseptem | [42](https://archive.org/details/bibliasacravulga00helzuoft/page/n42/mode/1up) | Sara → letter-swap | agrees |
 | Gn 24:1 | Dominus in [] cunctis benedixerat | Dominus in [Procuratori] cunctis benedixerat | [43](https://archive.org/details/bibliasacravulga00helzuoft/page/n43/mode/1up) |  | reads Prouratori |
 | Gn 24:5 | de quo [] egressus es | de quo [tu] egressus es | [43](https://archive.org/details/bibliasacravulga00helzuoft/page/n43/mode/1up) |  | agrees |
-| Gn 24:32 | locum camelis [Et] introduxit eum | locum camelis [] introduxit eum | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:32 | et fœnum [et] aquam ad | et fœnum [] aquam ad | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:33 | Et appositus [est in] conspectu ejus | Et appositus [] conspectu eius | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
 | Gn 24:36 | Et peperit [Sara] uxor domini | Et peperit [Sata] uxor domini | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) | Sara → letter-swap | agrees |
-| Gn 24:36 | uxor domini [mei] filium domino | uxor domini [] filium domino | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:38 | perges et [de] cognatione mea | perges et [] cognatione mea | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:39 | domino meo [Quid] si noluerit | domino meo [] si noluerit | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:40 | conspectu ambulo [mittet] angelum suum | conspectu ambulo [] angelum suum | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:40 | filio meo [de] cognatione mea | filio meo [] cognatione mea | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:41 | maledictione mea [cum] veneris ad | maledictione mea [] veneris ad | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:42 | ad fontem [aquæ] et dixi | ad fontem [] et dixi | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:42 | in qua [nunc] ambulo ecce | in qua [] ambulo ecce | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:44 | hydria tua [et] dixerit mihi | hydria tua [] dixerit mihi | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:45 | scapula descenditque [ad] fontem et | scapula descenditque [] fontem et | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
 | Gn 24:46 | paululum bibere [Quæ] festinans deposuit | paululum bibere [QuÀ] festinans deposuit | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  | agrees |
-| Gn 24:47 | dixi Cujus [es] filia Quæ | dixi Cuius [] filia Quæ | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:47 | in manibus [ejus] Pronusque adoravi | in manibus [] Pronusque adoravi | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:49 | mei filio [ejus Quam ob rem] si facitis | mei filio [Quamobrem] si facitis | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  | agrees |
-| Gn 24:49 | meo indicate [mihi] sin autem | meo indicate [] sin autem | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
 | Gn 24:49 | vadam ad [dextram] sive ad | vadam ad [dexteram] sive ad | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  | agrees |
-| Gn 24:50 | est sermo [non] possumus extra | est sermo [] possumus extra | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:51 | En Rebecca [coram] te est | En Rebecca [] te est | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:53 | ea Rebeccæ [pro] munere fratribus | ea Rebeccæ [] munere fratribus | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:54 | ad dominum [meum] Responderuntque fratres | ad dominum [] Responderuntque fratres | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:55 | saltem decem [dies] apud nos | saltem decem [] apud nos | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:56 | quia Dominus [direxit] viam meam | quia Dominus [] viam meam | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:59 | Dimiserunt ergo [eam] et nutricem | Dimiserunt ergo [] et nutricem | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:61 | et puellæ [illius] ascensis camelis | et puellæ [] ascensis camelis | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:61 | ad dominum [suum Eo] autem tempore | ad dominum [] autem tempore | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:62 | ad puteum [cujus] nomen est | ad Puteum [] nomen est | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:63 | elevasset oculos [vidit] camelos venientes | elevasset oculos [] camelos venientes | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:64 | Isaac descendit [de] camelo et | Isaac descendit [] camelo et | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
-| Gn 24:65 | in occursum [nobis] Dixitque ei | in occursum [] Dixitque ei | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
+| Gn 24:62 | dominum suum [Eo] autem tempore | dominum suum [] autem tempore | [44](https://archive.org/details/bibliasacravulga00helzuoft/page/n44/mode/1up) |  |  |
 | Gn 25:2 | nomine Ceturam [quæ] peperit ei | nomine Ceturam [aquæ] peperit ei | [45](https://archive.org/details/bibliasacravulga00helzuoft/page/n45/mode/1up) |  | agrees |
 | Gn 25:3 | Latusim et [Loomin] At vero | Latusim et [Loomim] At vero | [45](https://archive.org/details/bibliasacravulga00helzuoft/page/n45/mode/1up) |  | agrees |
 | Gn 25:8 | plenus dierum [] congregatusque est | plenus dierum [et] congregatusque est | [45](https://archive.org/details/bibliasacravulga00helzuoft/page/n45/mode/1up) |  | not lined up |
@@ -297,9 +246,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ex 14:24 | vigilia matutina [et] ecce respiciens | vigilia matutina [] ecce respiciens | [82](https://archive.org/details/bibliasacravulga00helzuoft/page/n82/mode/1up) |  |  |
 | Ex 14:25 | enim pugnat [pro] eis contra | enim pugnat [] eis contra | [82](https://archive.org/details/bibliasacravulga00helzuoft/page/n82/mode/1up) |  |  |
 | Ex 14:26 | tuam super [mare] ut revertantur | tuam super [] ut revertantur | [82](https://archive.org/details/bibliasacravulga00helzuoft/page/n82/mode/1up) |  |  |
-| Ex 14:27 | ad priorem [locum] fugientibusque Ægyptiis | ad priorem [] fugientibusque Ægyptiis | [82](https://archive.org/details/bibliasacravulga00helzuoft/page/n82/mode/1up) |  |  |
-| Ex 14:27 | Dominus in [mediis] fluctibus Reversæque | Dominus in [] fluctibus Reversæque | [82](https://archive.org/details/bibliasacravulga00helzuoft/page/n82/mode/1up) |  |  |
-| Ex 14:28 | quidem superfuit [ex eis] Filii autem | quidem superfuit [] Filii autem | [82](https://archive.org/details/bibliasacravulga00helzuoft/page/n82/mode/1up) |  |  |
+| Ex 14:28 | quidem superfuit [ex] eis Filii | quidem superfuit [] eis Filii | [82](https://archive.org/details/bibliasacravulga00helzuoft/page/n82/mode/1up) |  |  |
 | Ex 14:29 | eis erant [quasi] pro muro | eis erant [] pro muro | [82](https://archive.org/details/bibliasacravulga00helzuoft/page/n82/mode/1up) |  |  |
 | Ex 14:30 | illa Israël [de] manu Ægyptiorum | illa Israel [] manu Ægyptiorum | [82](https://archive.org/details/bibliasacravulga00helzuoft/page/n82/mode/1up) |  |  |
 | Ex 15:8 | unda fluens [congregata] sunt abyssi | unda fluens [congregatæ] sunt abyssi | [82](https://archive.org/details/bibliasacravulga00helzuoft/page/n82/mode/1up) |  | agrees |
@@ -309,21 +256,8 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ex 16:19 | Moyses ad [eos] Nullus relinquat | Moyses ad [] Nullus relinquat | [84](https://archive.org/details/bibliasacravulga00helzuoft/page/n84/mode/1up) |  |  |
 | Ex 18:10 | de manu [Ægypti] Nunc cognovi | de manu [Zgypti] Nunc cognovi | [85](https://archive.org/details/bibliasacravulga00helzuoft/page/n85/mode/1up) |  | agrees |
 | Ex 23:13 | deorum non [jurabitis] neque audietur | deorum non [] neque audietur | [89](https://archive.org/details/bibliasacravulga00helzuoft/page/n89/mode/1up) |  |  |
-| Ex 23:19 | lacte matris [suæ] Ecce ego | lacte matris [] Ecce ego | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  |  |
-| Ex 23:20 | in via [et] introducat in | in via [] introducat in | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  |  |
-| Ex 23:21 | nomen meum [in] illo Quod | nomen meum [] illo Quod | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  |  |
-| Ex 23:22 | loquor inimicus [ero] inimicis tuis | loquor inimicus [] inimicis tuis | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  |  |
-| Ex 23:23 | angelus meus [et] introducet te | Angelus meus [] introducet te | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  |  |
-| Ex 23:23 | Pherezæum Chananæumque [et] Hevæum et | Pherezæum Chananæumque [] Hevæum et | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  |  |
-| Ex 23:28 | fugabunt Hevæum [et] Chananæum et | fugabunt Hevæum [] Chananæum et | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  |  |
+| Ex 23:19 | lacte matris [suæ] Ecce ego | lacte matris [su] Ecce ego | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  | agrees |
 | Ex 23:29 | contra te [bestiæ] Paulatim expellam | contra te [bestim] Paulatim expellam | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  | agrees |
-| Ex 23:31 | deserto usque [ad] fluvium tradam | deserto usque [] fluvium tradam | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  |  |
-| Ex 23:33 | tibi certe [erit] in scandalum | tibi certe [] in scandalum | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  |  |
-| Ex 24:2 | ascendet cum [eo] Venit ergo | ascendet cum [] Venit ergo | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  |  |
-| Ex 24:7 | quæ locutus [est] Dominus faciemus | quæ locutus [] Dominus faciemus | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  |  |
-| Ex 24:10 | lapidis sapphirini [et] quasi cælum | lapidis sapphirini [] quasi cælum | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  |  |
-| Ex 24:13 | in montem [Dei] senioribus ait | in montem [] senioribus ait | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  |  |
-| Ex 24:14 | Aaron et [Hur] vobiscum si | Aaron et [] vobiscum si | [90](https://archive.org/details/bibliasacravulga00helzuoft/page/n90/mode/1up) |  |  |
 | Ex 25:3 | quæ accipere [debeatis] aurum et | quæ accipere [debetis] Aurum et | [91](https://archive.org/details/bibliasacravulga00helzuoft/page/n91/mode/1up) |  | agrees |
 | Ex 25:23 | altitudine cubitum [et] semissem Et | altitudine cubitum [ac] semissem Et | [91](https://archive.org/details/bibliasacravulga00helzuoft/page/n91/mode/1up) |  | agrees |
 | Ex 27:1 | habebit quinque [cubitus] in longitudine | habebit quinque [cubitos] in longitudine | [92](https://archive.org/details/bibliasacravulga00helzuoft/page/n92/mode/1up) |  | agrees |
@@ -332,29 +266,8 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ex 28:33 | bis tincto [mistis] in medio | bis tincto [mixtis] in medio | [94](https://archive.org/details/bibliasacravulga00helzuoft/page/n94/mode/1up) |  | agrees |
 | Ex 29:1 | sacerdotio consecrentur [Tolle] vitulum de | sacerdotio consecrentur [PTolle] vitulum de | [94](https://archive.org/details/bibliasacravulga00helzuoft/page/n94/mode/1up) |  | agrees |
 | Ex 29:24 | ponesque omnia [super] manus Aaron | ponesque omnia [] manus Aaron | [95](https://archive.org/details/bibliasacravulga00helzuoft/page/n95/mode/1up) |  |  |
-| Ex 29:46 | ego Dominus [Deus] eorum qui | ego Dominus [] eorum qui | [95](https://archive.org/details/bibliasacravulga00helzuoft/page/n95/mode/1up) |  |  |
-| Ex 29:46 | ego Dominus [Deus] ipsorum Facies | ego Dominus [] ipsorum Facies | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:2 | duos cubitos [in] altitudine Cornua | duos cubitos [] altitudine Cornua | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:5 | de lignis [setim] et inaurabis | de lignis [] et inaurabis | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:10 | quod oblatum [est pro] peccato et | quod oblatum [] peccato et | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:10 | Sanctum sanctorum [erit] Domino Locutusque | Sanctum sanctorum [] Domino Locutusque | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:12 | suis Domino [et non] erit plaga | suis Domino [] erit plaga | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:13 | qui transit [ad] nomen dimidium | qui transit [] nomen dimidium | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:13 | obolos habet [media] pars sicli | obolos habet [] pars sicli | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:14 | annis et [supra] dabit pretium | annis et [] dabit pretium | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:16 | propitietur animabus [eorum] Locutusque est | propitietur animabus [] Locutusque est | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:18 | labrum æneum [cum] basi sua | labrum æneum [] basi sua | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:18 | et altare [Et] missa aqua | et altare [] missa aqua | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:21 | legitimum sempiternum [erit] ipsi et | legitimum sempiternum [] ipsi et | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:24 | autem quingentos [siclos] in pondere | autem quingentos [] in pondere | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:25 | faciesque unctionis [oleum] sanctum unguentum | faciesque unctionis [] sanctum unguentum | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
 | Ex 30:27 | vasis suis [et] candelabrum et | vasis suis [] candelabrum et | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:29 | et erunt [Sancta] sanctorum qui | et erunt [] sanctorum qui | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:31 | Israël dices [Hoc] oleum unctionis | Israel dices [] oleum unctionis | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:32 | Caro hominis [non] ungetur ex | Caro hominis [] ungetur ex | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
-| Ex 30:33 | et dederit [ex eo] alieno exterminabitur | et dederit [] alieno exterminabitur | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
 | Ex 30:35 | opere unguentarii [mistum] diligenter et | opere unguentarii [mixtum] diligenter et | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  | agrees |
-| Ex 30:35 | et purum [et] sanctificatione dignissimum | et purum [] sanctificatione dignissimum | [96](https://archive.org/details/bibliasacravulga00helzuoft/page/n96/mode/1up) |  |  |
 | Ex 31:2 | ex nomine [Beseleel] filium Uri | ex nomine [] filium Uri | [97](https://archive.org/details/bibliasacravulga00helzuoft/page/n97/mode/1up) |  |  |
 | Ex 31:3 | et implevi [] spiritu Dei | et implevi [eum] spiritu Dei | [97](https://archive.org/details/bibliasacravulga00helzuoft/page/n97/mode/1up) |  | agrees |
 | Ex 31:4 | argento et [ære] marmore et | argento et [re] marmore et | [97](https://archive.org/details/bibliasacravulga00helzuoft/page/n97/mode/1up) |  | agrees |
@@ -371,10 +284,8 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ex 35:30 | filios Israël [Ecce] vocavit Dominus | filios Israel [SEcce] vocavit Dominus | [101](https://archive.org/details/bibliasacravulga00helzuoft/page/n101/mode/1up) |  | agrees |
 | Ex 38:2 | procedebant operuitque [illum] laminis æneis | procedebant operuitque [illud] laminis æneis | [103](https://archive.org/details/bibliasacravulga00helzuoft/page/n103/mode/1up) |  | agrees |
 | Ex 39:22 | vermiculo ac [bysso] retorta et | vermiculo ac [] retorta et | [104](https://archive.org/details/bibliasacravulga00helzuoft/page/n104/mode/1up) |  |  |
-| Ex 40:2 | primo prima [] die mensis | primo prima [nun] die mensis | [104](https://archive.org/details/bibliasacravulga00helzuoft/page/n104/mode/1up) |  | reads Dommi |
 | Lv 2:11 | oblatio quæ [offeretur] Domino absque | oblatio quæ [offertur] Domino absque | [107](https://archive.org/details/bibliasacravulga00helzuoft/page/n107/mode/1up) |  | agrees |
 | Lv 5:3 | hominis juxta [omnem] impuritatem qua | hominis iuxta [] impuritatem qua | [108](https://archive.org/details/bibliasacravulga00helzuoft/page/n108/mode/1up) |  |  |
-| Lv 7:22 | populis suis [Locutusque] est Dominus | populis suis [ocutusque] est Dominus | [110](https://archive.org/details/bibliasacravulga00helzuoft/page/n110/mode/1up) |  | agrees |
 | Lv 8:8 | aptavit rationali [in] quo erat | aptavit rationali [] quo erat | [111](https://archive.org/details/bibliasacravulga00helzuoft/page/n111/mode/1up) |  |  |
 | Lv 11:5 | immunda reputabitis [Chœrogryllus] qui ruminat | immunda reputabitis [Chorogryllus] qui ruminat | [113](https://archive.org/details/bibliasacravulga00helzuoft/page/n113/mode/1up) |  | agrees |
 | Lv 11:7 | dividit Et [sus] qui cum | dividit Et [csus] qui cum | [113](https://archive.org/details/bibliasacravulga00helzuoft/page/n113/mode/1up) |  | agrees |
@@ -482,7 +393,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Nm 24:12 | Balaam ad [Balac] Nonne nuntiis | Balaam ad [Balae] Nonne nunciis | [155](https://archive.org/details/bibliasacravulga00helzuoft/page/n155/mode/1up) | Balac: → letter-swap | agrees |
 | Nm 24:13 | me dixi [Si] dederit mihi | me dixi [eSi] dederit mihi | [155](https://archive.org/details/bibliasacravulga00helzuoft/page/n155/mode/1up) |  | agrees |
 | Nm 24:13 | dederit mihi [Balac] plenam domum | dederit mihi [Balae] plenam domum | [155](https://archive.org/details/bibliasacravulga00helzuoft/page/n155/mode/1up) | Balac → letter-swap | agrees |
-| Nm 24:17 | non prope [Orietur] stella ex | non prope [aORIETUR] STELLA ex | [156](https://archive.org/details/bibliasacravulga00helzuoft/page/n156/mode/1up) |  | agrees |
 | Nm 24:25 | locum suum [Balac] quoque via | locum suum [Balae] quoque via | [156](https://archive.org/details/bibliasacravulga00helzuoft/page/n156/mode/1up) | Balac → letter-swap | agrees |
 | Nm 25:4 | ad Moysen [Tolle] cunctos principes | ad Moysen [aTolle] cunctos principes | [156](https://archive.org/details/bibliasacravulga00helzuoft/page/n156/mode/1up) |  | agrees |
 | Nm 25:9 | occisi sunt [viginti quatuor] millia hominum | occisi sunt [vigintiquattuor] millia hominum | [156](https://archive.org/details/bibliasacravulga00helzuoft/page/n156/mode/1up) |  | agrees |
@@ -540,6 +450,8 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Dt 21:15 | odiosam genuerintque [] ex eo | odiosam genuerintque [primozmiti que] ex eo | [185](https://archive.org/details/bibliasacravulga00helzuoft/page/n185/mode/1up) |  | reads prtmogonitt |
 | Dt 21:16 | volueritque substantiam [] inter filios | volueritque substantiam [scvanaa] inter filios | [185](https://archive.org/details/bibliasacravulga00helzuoft/page/n185/mode/1up) |  | not lined up |
 | Dt 21:17 | debentur primogenita [] Si genuerit | debentur primogenita [S] Si genuerit | [186](https://archive.org/details/bibliasacravulga00helzuoft/page/n186/mode/1up) |  | reads üiuscntn |
+| Dt 21:22 | adjudicatus morti [] appensus fuerit | adiudicatus morti [sepeliendus] appensus fuerit | [186](https://archive.org/details/bibliasacravulga00helzuoft/page/n186/mode/1up) |  | not lined up |
+| Dt 21:23 | in possessionem [] Non videbis | in possessionem [E] Non videbis | [186](https://archive.org/details/bibliasacravulga00helzuoft/page/n186/mode/1up) |  | reads proximo |
 | Dt 22:8 | præceps ruente [] Non seres | præceps ruente [derebusnon] Non seres | [186](https://archive.org/details/bibliasacravulga00helzuoft/page/n186/mode/1up) |  | reads derbusnon |
 | Dt 22:21 | medio tui [Si] dormierit vir | medio tui [adulterio eSi] dormierit vir | [186](https://archive.org/details/bibliasacravulga00helzuoft/page/n186/mode/1up) |  | agrees |
 | Dt 22:28 | et apprehendens [concubuerit] cum illa | et apprehendens [et] cum illa | [187](https://archive.org/details/bibliasacravulga00helzuoft/page/n187/mode/1up) | st → by Claude Haiku 5.5 (read from the page image) | not lined up |
@@ -548,8 +460,11 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Dt 23:7 | est nec [Ægyptium] quia advena | est nec [Zgyptium] quia advena | [187](https://archive.org/details/bibliasacravulga00helzuoft/page/n187/mode/1up) |  | agrees |
 | Dt 23:9 | te ab [] omni re | te ab [e] omni re | [187](https://archive.org/details/bibliasacravulga00helzuoft/page/n187/mode/1up) |  | not lined up |
 | Dt 24:15 | reddes ei [] pretium laboris | reddes ei [Hetat] pretium laboris | [188](https://archive.org/details/bibliasacravulga00helzuoft/page/n188/mode/1up) |  | not lined up |
+| Dt 24:18 | hanc rem [] Quando messueris | hanc rem [dexiieilceio] Quando messueris | [188](https://archive.org/details/bibliasacravulga00helzuoft/page/n188/mode/1up) |  | reads despiiegio |
 | Dt 25:3 | frater tuus [Non] ligabis os | frater tuus [bove triturante eNon] ligabis os | [188](https://archive.org/details/bibliasacravulga00helzuoft/page/n188/mode/1up) | bove → by Claude Haiku 5.5 (read from the page image); tr. → by Claude Haiku 5.5 (read from the page image) | reads debow ii |
+| Dt 25:5 | liberis mortuus [] fuerit uxor | liberis mortuus [moeu] fuerit uxor | [188](https://archive.org/details/bibliasacravulga00helzuoft/page/n188/mode/1up) |  | not lined up |
 | Dt 25:11 | rixari cœperit [] volensque uxor | rixari cœperit [verendorum] volensque uxor | [188](https://archive.org/details/bibliasacravulga00helzuoft/page/n188/mode/1up) |  | agrees |
+| Dt 25:15 | et modius [] æqualis et | et modius [pondere] æqualis et | [188](https://archive.org/details/bibliasacravulga00helzuoft/page/n188/mode/1up) |  | not lined up |
 | Dt 25:17 | ex Ægypto [] quomodo occurrerit | ex Ægypto [de] quomodo occurrerit | [189](https://archive.org/details/bibliasacravulga00helzuoft/page/n189/mode/1up) | de → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | Dt 26:1 | tibi daturus [] est possidendam | tibi daturus [de] est possidendam | [189](https://archive.org/details/bibliasacravulga00helzuoft/page/n189/mode/1up) |  | reads doobiatione |
 | Dt 26:12 | anno decimarum [tertio] dabis Levitæ | anno decimarum [] dabis Levitæ | [189](https://archive.org/details/bibliasacravulga00helzuoft/page/n189/mode/1up) |  |  |
@@ -565,9 +480,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Dt 30:13 | transfretare mare [et] illud ad | transfretare mare [] illud ad | [193](https://archive.org/details/bibliasacravulga00helzuoft/page/n193/mode/1up) |  |  |
 | Dt 30:15 | bonum et [e] contrario mortem | bonum et [] contrario mortem | [194](https://archive.org/details/bibliasacravulga00helzuoft/page/n194/mode/1up) |  |  |
 | Dt 31:26 | Tollite librum [istum] et ponite | Tollite librum [] et ponite | [195](https://archive.org/details/bibliasacravulga00helzuoft/page/n195/mode/1up) |  |  |
-| Dt 32:13 | fructus agrorum [ut] sugeret mel | fructus agrorum [] sugeret mel | [195](https://archive.org/details/bibliasacravulga00helzuoft/page/n195/mode/1up) |  |  |
-| Dt 32:21 | vanitatibus suis [et ego] provocabo eos | vanitatibus suis [aego] provocabo eos | [196](https://archive.org/details/bibliasacravulga00helzuoft/page/n196/mode/1up) |  | agrees |
-| Dt 32:27 | hostes eorum [et] dicerent Manus | hostes eorum [] dicerent Manus | [196](https://archive.org/details/bibliasacravulga00helzuoft/page/n196/mode/1up) |  |  |
 | Dt 32:43 | inimicorum capitis [Laudate] gentes populum | inimicorum capitis [aLaudate] gentes populum | [197](https://archive.org/details/bibliasacravulga00helzuoft/page/n197/mode/1up) |  | agrees |
 | Dt 32:43 | suorum ulciscetur [] et vindictam | suorum ulciscetur [laudandus] et vindictam | [197](https://archive.org/details/bibliasacravulga00helzuoft/page/n197/mode/1up) |  | reads taudandus |
 | Dt 32:43 | propitius erit [terræ] populi sui | propitius erit [terrm] populi sui | [197](https://archive.org/details/bibliasacravulga00helzuoft/page/n197/mode/1up) |  | agrees |
@@ -777,22 +689,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | 2Rg 21:20 | liciatorium texentium [Quartum] bellum fuit | liciatorium texentium [Ouartum] bellum fuit | [301](https://archive.org/details/bibliasacravulga00helzuoft/page/n301/mode/1up) |  | not lined up |
 | 2Rg 21:20 | fuit in [Geth] in quo | fuit in [Seth] in quo | [301](https://archive.org/details/bibliasacravulga00helzuoft/page/n301/mode/1up) | Geth: → letter-swap | agrees |
 | 2Rg 21:22 | Arapha in [Geth] et ceciderunt | arapha in [Seth] et ceciderunt | [301](https://archive.org/details/bibliasacravulga00helzuoft/page/n301/mode/1up) | Geth, → letter-swap | agrees |
-| 2Rg 22:18 | meo potentissimo [et] ab his | meo potentissimo [] ab his | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
-| 2Rg 22:19 | afflictionis meæ [et] factus est | afflictionis meæ [] factus est | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
-| 2Rg 22:22 | vias Domini [et] non egi | vias Domini [] non egi | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
-| 2Rg 22:23 | conspectu meo [et] præcepta ejus | conspectu meo [] præcepta eius | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
-| 2Rg 22:24 | cum eo [et] custodiam me | cum eo [] custodiam me | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
 | 2Rg 22:25 | justitiam meam [et secundum munditiam manuum mearum in conspectu oculorum suorum] Cum sancto | iustitiam meam [] Cum sancto | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
-| 2Rg 22:26 | sanctus eris [et] cum robusto | sanctus eris [] cum robusto | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
-| 2Rg 22:27 | electus eris [et] cum perverso | electus eris [] cum perverso | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
-| 2Rg 22:29 | mea Domine [et] tu Domine | mea Domine [] tu Domine | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
-| 2Rg 22:30 | curram accinctus [in] Deo meo | curram accinctus [] Deo meo | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
-| 2Rg 22:32 | præter Dominum [et] quis fortis | præter Dominum [] quis fortis | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
-| 2Rg 22:33 | me fortitudine [et] complanavit perfectam | me fortitudine [] complanavit perfectam | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
-| 2Rg 22:34 | meos cervis [et] super excelsa | meos cervis [] super excelsa | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
-| 2Rg 22:35 | ad prælium [et] componens quasi | ad prælium [] componens quasi | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
-| 2Rg 22:36 | salutis tuæ [et] mansuetudo tua | salutis tuæ [] mansuetudo tua | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
-| 2Rg 22:38 | et conteram [et] non convertar | et conteram [] non convertar | [302](https://archive.org/details/bibliasacravulga00helzuoft/page/n302/mode/1up) |  |  |
 | 2Rg 23:9 | illuc in [prælium] Cumque ascendissent | illuc in [prlium] Cumque ascendissent | [303](https://archive.org/details/bibliasacravulga00helzuoft/page/n303/mode/1up) |  | reads prælium |
 | 2Rg 23:11 | post hunc [Semma] filius Age | post hunc [Semina] filius Age | [304](https://archive.org/details/bibliasacravulga00helzuoft/page/n304/mode/1up) | Semma → letter-swap | agrees |
 | 2Rg 23:25 | de Bethlehem [Semma] de Harodi | de Bethlehem [Semina] de Harodi | [304](https://archive.org/details/bibliasacravulga00helzuoft/page/n304/mode/1up) | Semma → letter-swap | agrees |
@@ -851,51 +748,20 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | 3Rg 21:21 | conspectu Domini [Ecce] ego inducam | conspectu Domini [bEcce] ego inducam | [333](https://archive.org/details/bibliasacravulga00helzuoft/page/n333/mode/1up) |  | agrees |
 | 3Rg 21:22 | sicut domum [Baasa] filii Ahia | sicut domum [aBaasa] filii Ahia | [333](https://archive.org/details/bibliasacravulga00helzuoft/page/n333/mode/1up) |  | agrees |
 | 3Rg 21:29 | ejus sed [in] diebus filii | eius sed [tin] diebus filii | [333](https://archive.org/details/bibliasacravulga00helzuoft/page/n333/mode/1up) |  | agrees |
-| 3Rg 22:2 | Israël In [anno] autem tertio | Israel In [] autem tertio | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:3 | Israël Dixitque [rex] Israël ad | Israel Dixitque [] Israel ad | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:3 | et negligimus [tollere] eam de | et negligimus [] eam de | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:5 | Sicut ego [sum] ita et | Sicut ego [] ita et | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:5 | mei equites [tui] Dixitque Josaphat | mei equites [] Dixitque Iosaphat | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:6 | et ait [ad] eos Ire | et ait [] eos Ire | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:7 | autem Josaphat [Non] est hic | autem Iosaphat [] est hic | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:8 | ait rex [Israël] ad Josaphat | ait rex [] ad Iosaphat | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:8 | interrogare Dominum [sed] ego odi | interrogare Dominum [] ego odi | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:8 | filius Jemla [Cui] Josaphat ait | filius Iemla [] Iosaphat ait | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:9 | Israël eunuchum [quemdam et] dixit ei | Israel eunuchum [quendam] dixit ei | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  | agrees |
-| 3Rg 22:10 | et Josaphat [rex] Juda sedebant | et Iosaphat [] Iuda sedebant | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:10 | juxta ostium [portæ] Samariæ et | iuxta ostium [] Samariæ et | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:11 | dicit Dominus [His] ventilabis Syriam | dicit Dominus [] ventilabis Syriam | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:12 | tradet Dominus [in] manus regis | tradet Dominus [] manus regis | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:13 | est ad [eum] dicens Ecce | est ad [] dicens Ecce | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:13 | sit ergo [sermo] tuus similis | sit ergo [] tuus similis | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:15 | Ramoth Galaad [ad] præliandum an | Ramoth Galaad [] præliandum an | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:15 | et tradet [eam] Dominus in | et tradet [] Dominus in | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:16 | atque iterum [adjuro] te ut | atque iterum [] te ut | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:17 | Domini Et [ille] ait Vidi | Domini Et [] ait Vidi | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:17 | revertatur unusquisque [in] domum suam | revertatur unusquisque [] domum suam | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:18 | Numquid non [dixi] tibi quia | Numquid non [] tibi quia | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:19 | vero addens [ait] Propterea audi | vero addens [] Propterea audi | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:19 | super solium [suum] et omnem | super solium [] et omnem | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:21 | est Dominus [In] quo Et | est Dominus [] quo Et | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:22 | omnium prophetarum [ejus] Et dixit | omnium prophetarum [] Et dixit | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:23 | ita Nunc [igitur] ecce dedit | ita Nunc [] ecce dedit | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:23 | prophetarum tuorum [qui hic] sunt et | prophetarum tuorum [] sunt et | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:24 | autem Sedecias [filius] Chanaana et | autem Sedecias [] Chanaana et | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
+| 3Rg 22:9 | Israël eunuchum [quemdam] et dixit | Israel eunuchum [quendam] et dixit | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  | agrees |
 | 3Rg 22:26 | maneat apud [Amon] principem civitatis | maneat apud [Amen] principem civitatis | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) | Amon → letter-swap | agrees |
-| 3Rg 22:27 | filium Amelech [et] dicite eis | filium Amelech [] dicite eis | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:27 | sustentate eum [pane] tribulationis et | sustentate eum [] tribulationis et | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:28 | Dixitque Michæas [Si] reversus fueris | Dixitque Michæas [] reversus fueris | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:28 | Audite populi [omnes] Ascendit itaque | Audite populi [] Ascendit itaque | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:30 | Galaad Dixit [itaque] rex Israël | Galaad Dixit [] rex Israel | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:30 | induere vestibus [tuis] Porro rex | induere vestibus [] porro rex | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
-| 3Rg 22:31 | bellum Rex [autem] Syriæ præceperat | bellum Rex [] Syriæ præceperat | [334](https://archive.org/details/bibliasacravulga00helzuoft/page/n334/mode/1up) |  |  |
 | 3Rg 22:39 | domus eburnea [] quam ædificavit | domus eburnea [reliqua historia] quam ædificavit | [335](https://archive.org/details/bibliasacravulga00helzuoft/page/n335/mode/1up) | fliqua → by Claude Opus 5.5 (read from the page image); fliqua → by Claude Opus 5.5 (read from the page image) | reads qus in |
 | 3Rg 22:39 | scripta sunt [] in libro | scripta sunt [gum] in Libro | [335](https://archive.org/details/bibliasacravulga00helzuoft/page/n335/mode/1up) |  | agrees |
 | 3Rg 22:42 | cum regnare [cœpisset] et viginti | cum regnare [ccpisset] et vigintiquinque | [335](https://archive.org/details/bibliasacravulga00helzuoft/page/n335/mode/1up) |  | reads cepisset |
 | 3Rg 22:47 | et reliquias [] effeminatorum qui | et reliquias [reum] effeminatorum qui | [335](https://archive.org/details/bibliasacravulga00helzuoft/page/n335/mode/1up) |  | not lined up |
 | 4Rg 1:8 | Thesbites est [] Misitque ad | Thesbites est [n] Misitque ad | [336](https://archive.org/details/bibliasacravulga00helzuoft/page/n336/mode/1up) |  | not lined up |
 | 4Rg 1:18 | hæc scripta [] sunt in | hæc scripta [Isradi] sunt in | [336](https://archive.org/details/bibliasacravulga00helzuoft/page/n336/mode/1up) |  | not lined up |
+| 4Rg 3:1 | duodecim annis [] Et fecit | duodecim annis [malus] Et fecit | [338](https://archive.org/details/bibliasacravulga00helzuoft/page/n338/mode/1up) | nalus, → letter-swap | agrees |
+| 4Rg 3:3 | ab eis [] Porro Mesa | ab eis [fuma] Porro Mesa | [338](https://archive.org/details/bibliasacravulga00helzuoft/page/n338/mode/1up) |  | reads id |
+| 4Rg 3:9 | circuierunt per [] viam septem | circuierunt per [ab] viam septem | [338](https://archive.org/details/bibliasacravulga00helzuoft/page/n338/mode/1up) |  | agrees |
+| 4Rg 3:9 | sequebantur eos [] Dixitque rex | sequebantur eos [din] Dixitque rex | [338](https://archive.org/details/bibliasacravulga00helzuoft/page/n338/mode/1up) |  | reads ripitu |
 | 4Rg 3:15 | mihi psaltem [] Cumque caneret | mihi psaltem [ges] Cumque caneret | [338](https://archive.org/details/bibliasacravulga00helzuoft/page/n338/mode/1up) |  | reads pnn |
+| 4Rg 3:16 | ait Hæc [] dicit Dominus | ait Hæc [victoriæ] dicit Dominus | [338](https://archive.org/details/bibliasacravulga00helzuoft/page/n338/mode/1up) | victorie → letter-swap | not lined up |
 | 4Rg 4:8 | Eliseus per [Sunam] erat autem | Eliseus per [Sumam] erat autem | [339](https://archive.org/details/bibliasacravulga00helzuoft/page/n339/mode/1up) | Sunam: → letter-swap | agrees |
 | 4Rg 7:1 | dicit Dominus [] In tempore | dicit Dominus [ac] In tempore | [342](https://archive.org/details/bibliasacravulga00helzuoft/page/n342/mode/1up) |  | agrees |
 | 4Rg 8:11 | morte morietur [Stetique] cum eo | morte morietur [Stetitque] cum eo | [343](https://archive.org/details/bibliasacravulga00helzuoft/page/n343/mode/1up) |  | agrees |
@@ -1164,7 +1030,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Esr 4:14 | nuntiavimus regi [] ut recenseas | nunciavimus regi [et] ut recenseas | [428](https://archive.org/details/bibliasacravulga00helzuoft/page/n428/mode/1up) |  | not lined up |
 | Esr 5:3 | trans flumen [et] Stharbuzanai et | trans Flumen [] Stharbuzanai et | [428](https://archive.org/details/bibliasacravulga00helzuoft/page/n428/mode/1up) |  |  |
 | Esr 6:11 | lignum de [domum] ipsius et | lignum de [domo] ipsius et | [429](https://archive.org/details/bibliasacravulga00helzuoft/page/n429/mode/1up) |  | agrees |
-| Esr 6:22 | Dei Israël [] Post hæc | Dei Israel [Esdras cum comitibus] Post hæc | [430](https://archive.org/details/bibliasacravulga00helzuoft/page/n430/mode/1up) | psanscm → by Claude Haiku 5.5 (read from the page image); psanscm → by Claude Haiku 5.5 (read from the page image); psanscm → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | Esr 7:2 | filii Helciæ [filii] Sellum filii | filii Helciæ [] Sellum filii | [430](https://archive.org/details/bibliasacravulga00helzuoft/page/n430/mode/1up) |  |  |
 | Esr 8:3 | Secheniæ filiis [Pharos] Zacharias et | Secheniæ filiis [Phares] Zacharias et | [431](https://archive.org/details/bibliasacravulga00helzuoft/page/n431/mode/1up) | Pharos, → letter-swap | agrees |
 | Esr 8:14 | viri De [filii] Begui Uthai | viri De [filiis] Begui Uthai | [431](https://archive.org/details/bibliasacravulga00helzuoft/page/n431/mode/1up) |  | agrees |
@@ -1184,11 +1049,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Neh 5:9 | Dei nostri [ambulastis] ne exprobretur | Dei nostri [ambulatis] ne exprobretur | [438](https://archive.org/details/bibliasacravulga00helzuoft/page/n438/mode/1up) |  | agrees |
 | Neh 5:11 | potius et [centesimum] pecuniæ frumenti | potius et [centesimam] pecuniæ frumenti | [438](https://archive.org/details/bibliasacravulga00helzuoft/page/n438/mode/1up) |  | agrees |
 | Neh 6:10 | sum domum [Semaiæ] filii Dalaiæ | sum domum [Semais] filii Dalaiæ | [439](https://archive.org/details/bibliasacravulga00helzuoft/page/n439/mode/1up) |  | agrees |
-| Neh 7:3 | contra domum [suam] Civitas autem | contra domum [] Civitas autem | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  |  |
-| Neh 7:4 | medio ejus [et] non erant | medio eius [] non erant | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  |  |
 | Neh 7:8 | Israël filii [Pharos] duo millia | Israel Filii [Phares] duo millia | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) | Pharos, → letter-swap | agrees |
-| Neh 7:8 | centum septuaginta [duo] filii Saphatia | centum septuaginta [] Filii Saphatia | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  |  |
-| Neh 7:11 | millia octingenti [decem] et octo | millia octingenti [] et octo | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  |  |
 | Neh 7:12 | mille ducenti [quinquaginta quatuor] filii Zethua | mille ducenti [quinquagintaquattuor] Filii Zethua | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  | agrees |
 | Neh 7:23 | Besai trecenti [viginti quatuor] filii Hareph | Besai trecenti [vigintiquattuor] Filii Hareph | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  | agrees |
 | Neh 7:30 | Rama et [Geba] sexcenti viginti | Rama et [Seba] sexcenti vigintiunus | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) | Geba, → letter-swap | agrees |
@@ -1196,14 +1057,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Neh 7:34 | duo Viri [Ælam] alterius mille | quinquagintaduo Viri [lam] alterius mille | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  | agrees |
 | Neh 7:34 | mille ducenti [quinquaginta quatuor] Filii Harem | mille ducenti [quinquagintaquattuor] Filii Harem | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  | agrees |
 | Neh 7:44 | filiorum Oduiæ [septuaginta quatuor] Cantores filii | filiorum Oduiæ [septuagintaquattuor] Cantores Filii | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  | agrees |
-| Neh 7:46 | filii Sellum [filii] Ater filii | filii Sellum [] Ater filii | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  |  |
-| Neh 7:48 | filii Siaa [filii] Phadon filii | filii Siaa [] Phadon filii | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  |  |
-| Neh 7:49 | filii Geddel [filii] Gaher filii | filii Geddel [] Gaher filii | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  |  |
-| Neh 7:52 | filii Phasea [filii] Besai filii | filii Phasea [] Besai filii | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  |  |
-| Neh 7:54 | filii Harhur [filii] Besloth filii | filii Harhur [] Besloth filii | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  |  |
-| Neh 7:59 | Phochereth qui [erat] ortus ex | Phochereth qui [] ortus ex | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  |  |
-| Neh 7:61 | Cherub Addon [et] Emmer et | Cherub Addon [] Emmer et | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  |  |
-| Neh 7:63 | qui accepit [de] filiabus Berzellai | qui accepit [] filiabus Berzellai | [440](https://archive.org/details/bibliasacravulga00helzuoft/page/n440/mode/1up) |  |  |
 | Neh 8:7 | Jamin Accub [Septhai] Odia Maasia | in Accub [Sephthai] Odia Maasia | [441](https://archive.org/details/bibliasacravulga00helzuoft/page/n441/mode/1up) |  | agrees |
 | Neh 9:5 | Odaia Sebnia [Phathathia] Surgite benedicite | Odaia Sebnia [Phathahia] Surgite benedicite | [442](https://archive.org/details/bibliasacravulga00helzuoft/page/n442/mode/1up) |  | agrees |
 | Neh 10:14 | Capita populi [Pharos] Phahathmoab Ælam | Capita populi [Phares] Phahathmoab lam | [443](https://archive.org/details/bibliasacravulga00helzuoft/page/n443/mode/1up) | Pharos, → letter-swap | agrees |
@@ -1264,26 +1117,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Jdt 10:3 | unxit se [myro] optimo et | unxit se [mvro] optimo et | [464](https://archive.org/details/bibliasacravulga00helzuoft/page/n464/mode/1up) | myro → letter-swap | agrees |
 | Jdt 10:11 | diei occurrerunt [ei] exploratores Assyriorum | diei occurrerunt [Ab] exploratores Assyriorum | [465](https://archive.org/details/bibliasacravulga00helzuoft/page/n465/mode/1up) |  | agrees |
 | Jdt 12:16 | Cor autem [Holofernes] concussum est | Cor autem [Holofernis] concussum est | [466](https://archive.org/details/bibliasacravulga00helzuoft/page/n466/mode/1up) |  | agrees |
-| Jdt 14:14 | cum fletu [et] scidit vestimenta | cum fletu [] scidit vestimenta | [467](https://archive.org/details/bibliasacravulga00helzuoft/page/n467/mode/1up) |  |  |
-| Jdt 14:15 | invenit eam [et] exiliit foras | invenit eam [] exiliit foras | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 14:16 | confusionem in [domo] regis Nabuchodonosor | confusionem in [] regis Nabuchodonosor | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 14:16 | ejus non [est in] illo Quod | eius non [] illo Quod | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 14:17 | turbati sunt [animi] eorum valde | turbati sunt [] eorum valde | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:2 | sumunt ita [ut] nullus loqueretur | sumunt ita [] nullus loqueretur | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:3 | secuti sunt [illos] Descenderuntque clangentes | secuti sunt [] Descenderuntque clangentes | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:4 | Et quoniam [Assyrii] non adunati | Et quoniam [] non adunati | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:6 | regio omnisque [urbs] electam juventutem | regio omnisque [] electam iuventutem | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:6 | in ore [gladii] quousque pervenirent | in ore [] quousque pervenirent | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:8 | sunt valde [Hi] vero qui | sunt valde [] vero qui | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:8 | illorum attulerunt [secum] ita ut | illorum attulerunt [] ita ut | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:8 | universis mobilibus [eorum] ut a | universis mobilibus [] ut a | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:8 | de prædationibus [eorum] Joacim autem | de prædationibus [] Ioacim autem | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:10 | illum benedixerunt [eam] omnes una | illum benedixerunt [] omnes una | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:11 | tuum eo [quod] castitatem amaveris | tuum eo [] castitatem amaveris | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:12 | populus Fiat [fiat] Per dies | populus fiat [] Per dies | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:13 | a populo [Israël] Porro autem | a populo [] Porro autem | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:14 | omni supellectili [et] tradita sunt | omni supellectili [] tradita sunt | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
-| Jdt 15:15 | cum mulieribus [et] virginibus et | cum mulieribus [] virginibus et | [468](https://archive.org/details/bibliasacravulga00helzuoft/page/n468/mode/1up) |  |  |
 | Jdt 16:26 | Israël Erat [enim] virtuti castitas | Israel Erat [etiam] virtuti castitas | [469](https://archive.org/details/bibliasacravulga00helzuoft/page/n469/mode/1up) |  | agrees |
 | Est 1:8 | quod vellet [] Vasthi quoque | quod vellet [virs] Vasthi quoque | [470](https://archive.org/details/bibliasacravulga00helzuoft/page/n470/mode/1up) |  | not lined up |
 | Est 2:2 | regis ac [] ministri ejus | regis ac [adducuntur] ministri eius | [471](https://archive.org/details/bibliasacravulga00helzuoft/page/n471/mode/1up) |  | agrees |
@@ -1302,6 +1135,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Est 9:17 | omnes interfectionis [] fuit et | omnes interfectionis [Susis udei] fuit et | [476](https://archive.org/details/bibliasacravulga00helzuoft/page/n476/mode/1up) |  | reads die Iusi |
 | Est 9:17 | constituerunt esse [solemnem] ut in | constituerunt esse [sollemnem quiescunt ac lætantur] ut in | [476](https://archive.org/details/bibliasacravulga00helzuoft/page/n476/mode/1up) | an. → by Claude Haiku 5.5 (read from the page image); an. → by Claude Haiku 5.5 (read from the page image); an. → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | Est 9:18 | Et idcirco [eumdem] diem constituerunt | Et idcirco [eundem] diem constituerunt | [476](https://archive.org/details/bibliasacravulga00helzuoft/page/n476/mode/1up) |  | agrees |
+| Est 9:20 | misit ad [] Judæos qui | misit ad [s] Iudæos qui | [476](https://archive.org/details/bibliasacravulga00helzuoft/page/n476/mode/1up) |  | reads latentur |
 | Est 11:1 | attulerunt Dosithæus [] qui se | attulerunt Dosithæus [libe] qui se | [477](https://archive.org/details/bibliasacravulga00helzuoft/page/n477/mode/1up) |  | reads Itreer |
 | Est 12:6 | fuerant interfecti [] Et diripuerunt | fuerant interfecti [wcusque prommium Quæ sequuntur in eo loco posita erant ubi scriptum est Àn volumine] Et diripuerunt | [478](https://archive.org/details/bibliasacravulga00helzuoft/page/n478/mode/1up) |  | not lined up |
 | Est 12:6 | substantias eorum [] Epistolæ autem | substantias eorum [Quæ n sola vulgata editione reperimus] Epistolæ autem | [478](https://archive.org/details/bibliasacravulga00helzuoft/page/n478/mode/1up) |  | agrees |
@@ -1312,41 +1146,54 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Job 1:4 | in die [] suo Et | in die [pro] suo Et | [481](https://archive.org/details/bibliasacravulga00helzuoft/page/n481/mode/1up) |  | agrees |
 | Job 1:13 | biberent vinum [] in domo | biberent vinum [pos] in domo | [481](https://archive.org/details/bibliasacravulga00helzuoft/page/n481/mode/1up) |  | not lined up |
 | Job 1:14 | Boves arabant [] et asinæ | Boves arabant [eum] et asinæ | [481](https://archive.org/details/bibliasacravulga00helzuoft/page/n481/mode/1up) |  | agrees |
-| Job 2:8 | in sterquilinio [] Dixit autem | in sterquilinio [usts] Dixit autem | [482](https://archive.org/details/bibliasacravulga00helzuoft/page/n482/mode/1up) |  | reads muq |
-| Job 2:10 | non suscipiamus [] In omnibus | non suscipiamus [peccat] in omnibus | [482](https://archive.org/details/bibliasacravulga00helzuoft/page/n482/mode/1up) | peocat. → letter-swap | agrees |
-| Job 3:3 | est homo [] Dies ille | est homo [nativitatis] Dies ille | [482](https://archive.org/details/bibliasacravulga00helzuoft/page/n482/mode/1up) |  | not lined up |
 | Job 3:4 | in tenebras [] non requirat | in tenebras [conceptionis maledicens] non requirat | [482](https://archive.org/details/bibliasacravulga00helzuoft/page/n482/mode/1up) | n:non → by Claude Opus 5.5 (read from the page image); n:non → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Job 3:9 | lucem et [non] videat nec | lucem et [pon] videat nec | [482](https://archive.org/details/bibliasacravulga00helzuoft/page/n482/mode/1up) |  | agrees |
 | Job 3:11 | statim perii [] Quare exceptus | statim perii [mor] Quare exceptus | [482](https://archive.org/details/bibliasacravulga00helzuoft/page/n482/mode/1up) |  | agrees |
 | Job 3:24 | rugitus meus [] quia timor | rugitus meus [quare] Quia timor | [483](https://archive.org/details/bibliasacravulga00helzuoft/page/n483/mode/1up) |  | not lined up |
 | Job 5:11 | sublime et [mœrentes] erigit sospitate | sublime et [morentes] erigit sospitate | [484](https://archive.org/details/bibliasacravulga00helzuoft/page/n484/mode/1up) |  | agrees |
-| Job 6:4 | spiritum meum [et] terrores Domini | spiritum meum [] terrores Domini | [484](https://archive.org/details/bibliasacravulga00helzuoft/page/n484/mode/1up) |  |  |
+| Job 8:19 | alii germinentur [] Deus non | alii germinentur [rem] Deus non | [486](https://archive.org/details/bibliasacravulga00helzuoft/page/n486/mode/1up) |  | reads prn |
+| Job 9:20 | me comprobabit [] Etiam si | me comprobabit [cwoo] Etiam si | [486](https://archive.org/details/bibliasacravulga00helzuoft/page/n486/mode/1up) |  | not lined up |
 | Job 9:21 | me vitæ [meæ] Unum est | me vitæ [mem] Unum est | [486](https://archive.org/details/bibliasacravulga00helzuoft/page/n486/mode/1up) |  | agrees |
 | Job 10:8 | sic repente [præcipitas] me Memento | sic repente [] me Memento | [487](https://archive.org/details/bibliasacravulga00helzuoft/page/n487/mode/1up) |  |  |
 | Job 10:20 | me ut [plangam] paululum dolorem | me ut [] paululum dolorem | [487](https://archive.org/details/bibliasacravulga00helzuoft/page/n487/mode/1up) |  |  |
 | Job 11:6 | tibi secreta [sapientiæ] et quod | tibi secreta [sapientim] et quod | [487](https://archive.org/details/bibliasacravulga00helzuoft/page/n487/mode/1up) |  | agrees |
+| Job 11:13 | manus tuas [] Si iniquitatem | manus tuas [ts] Si iniquitatem | [488](https://archive.org/details/bibliasacravulga00helzuoft/page/n488/mode/1up) |  | reads Ea |
 | Job 12:3 | morietur sapientia [Et] mihi est | morietur sapientia [bEt] mihi est | [488](https://archive.org/details/bibliasacravulga00helzuoft/page/n488/mode/1up) |  | agrees |
+| Job 12:8 | pisces maris [] Quis ignorat | pisces maris [bruta narrant] Quis ignorat | [488](https://archive.org/details/bibliasacravulga00helzuoft/page/n488/mode/1up) | bruta.9 → by Claude Opus 5.5 (read from the page image); bruta.9 → by Claude Opus 5.5 (read from the page image) | reads D4 D4 |
 | Job 12:11 | carnis hominis [Nonne] auris verba | carnis hominis [aNonne] auris verba | [488](https://archive.org/details/bibliasacravulga00helzuoft/page/n488/mode/1up) |  | agrees |
 | Job 12:14 | et intelligentiam [Si] destruxerit nemo | et intelligentiam [eSi] destruxerit nemo | [488](https://archive.org/details/bibliasacravulga00helzuoft/page/n488/mode/1up) |  | agrees |
-| Job 14:13 | somno suo [Quis mihi hoc tribuat ut in inferno protegas me et abscondas me donec] pertranseat furor | somno suo [] pertranseat furor | [490](https://archive.org/details/bibliasacravulga00helzuoft/page/n490/mode/1up) |  |  |
+| Job 14:13 | somno suo [Quis mihi hoc tribuat ut in inferno protegas me et abscondas me donec] pertranseat furor | somno suo [vitam se] pertranseat furor | [490](https://archive.org/details/bibliasacravulga00helzuoft/page/n490/mode/1up) |  | not lined up |
+| Job 14:13 | furor tuus [] et constituas | furor tuus [ner] et constituas | [490](https://archive.org/details/bibliasacravulga00helzuoft/page/n490/mode/1up) | Dner → note-mark | not lined up |
 | Job 21:22 | dimidietur Numquid [Deus] docebit quispiam | dimidietur Numquid [Deum] docebit quispiam | [495](https://archive.org/details/bibliasacravulga00helzuoft/page/n495/mode/1up) |  | agrees |
 | Job 21:26 | operient eos [] Certe novi | operient eos [NrN e] Certe novi | [495](https://archive.org/details/bibliasacravulga00helzuoft/page/n495/mode/1up) |  | not lined up |
 | Job 22:2 | fuerit scientiæ [] Quid prodest | fuerit scientiæ [Iob] Quid prodest | [495](https://archive.org/details/bibliasacravulga00helzuoft/page/n495/mode/1up) |  | reads Iobiuste |
 | Job 23:2 | Job ait [Nunc] quoque in | Iob ait [] quoque in | [496](https://archive.org/details/bibliasacravulga00helzuoft/page/n496/mode/1up) |  |  |
+| Job 24:12 | non patitur [] Ipsi fuerunt | non patitur [mM] Ipsi fuerunt | [496](https://archive.org/details/bibliasacravulga00helzuoft/page/n496/mode/1up) |  | not lined up |
 | Job 24:23 | vitæ suæ [Dedit] ei Deus | vitæ suæ [aDedit] ei Deus | [497](https://archive.org/details/bibliasacravulga00helzuoft/page/n497/mode/1up) |  | agrees |
+| Job 27:10 | omni tempore [] Docebo vos | omni tempore [I] Docebo vos | [498](https://archive.org/details/bibliasacravulga00helzuoft/page/n498/mode/1up) |  | reads m |
 | Job 27:13 | violentorum quam [ob] Omnipotente suscipient | violentorum quam [ab] Omnipotente suscipient | [498](https://archive.org/details/bibliasacravulga00helzuoft/page/n498/mode/1up) |  | agrees |
+| Job 28:1 | in quo [] conflatur Ferrum | in quo [absconditos] conflatur Ferrum | [498](https://archive.org/details/bibliasacravulga00helzuoft/page/n498/mode/1up) |  | agrees |
+| Job 28:2 | æs vertitur [] Tempus posuit | æs vertitur [producunt] Tempus posuit | [498](https://archive.org/details/bibliasacravulga00helzuoft/page/n498/mode/1up) |  | reads prodneunt |
 | Job 28:3 | ipse considerat [lapidem] quoque caliginis | ipse considerat [apidem] quoque caliginis | [498](https://archive.org/details/bibliasacravulga00helzuoft/page/n498/mode/1up) |  | not lined up |
-| Job 28:12 | locus intelligentiæ [] Nescit homo | locus intelligentiæ [E] Nescit homo | [498](https://archive.org/details/bibliasacravulga00helzuoft/page/n498/mode/1up) |  | not lined up |
+| Job 28:11 | lucem produxit [] Sapientia vero | lucem produxit [sapientiam Sapientia] Sapientia vero | [498](https://archive.org/details/bibliasacravulga00helzuoft/page/n498/mode/1up) | sapien- → by Claude Opus 5.5 (read from the page image); sapien- → by Claude Opus 5.5 (read from the page image) | reads Hied sspien |
+| Job 28:13 | suaviter viventium [] Abyssus dicit | suaviter viventium [pretiosissimam non] Abyssus dicit | [498](https://archive.org/details/bibliasacravulga00helzuoft/page/n498/mode/1up) |  | not lined up |
 | Job 29:24 | in terram [] Si voluissem | in terram [INrt] Si voluissem | [499](https://archive.org/details/bibliasacravulga00helzuoft/page/n499/mode/1up) |  | not lined up |
 | Job 31:13 | eradicans genimina [Si] contempsi subire | eradicans genimina [] contempsi subire | [501](https://archive.org/details/bibliasacravulga00helzuoft/page/n501/mode/1up) |  |  |
+| Job 32:2 | de cognatione [] Ram iratus | de cognatione [Eliu loquatur Ram] Ram iratus | [502](https://archive.org/details/bibliasacravulga00helzuoft/page/n502/mode/1up) | Ello304- → by Claude Haiku 5.5 (read from the page image); Ello304- → by Claude Haiku 5.5 (read from the page image); Ello304- → by Claude Haiku 5.5 (read from the page image) | not lined up |
+| Job 32:22 | factor meus [] Audi igitur | Factor meus [Iopumsipi] Audi igitur | [502](https://archive.org/details/bibliasacravulga00helzuoft/page/n502/mode/1up) |  | reads Ibumsibi89 |
+| Job 33:7 | tibi gravis [] Dixisti ergo | tibi gravis [Repetit assertionem] Dixisti ergo | [502](https://archive.org/details/bibliasacravulga00helzuoft/page/n502/mode/1up) | Uti → by Claude Haiku 5.5 (read from the page image); Uti → by Claude Haiku 5.5 (read from the page image) | not lined up |
+| Job 33:9 | in me [] Quia querelas | in me [pati] Quia querelas | [502](https://archive.org/details/bibliasacravulga00helzuoft/page/n502/mode/1up) |  | reads delictopati |
 | Job 33:19 | marcescere facit [] Abominabilis ei | marcescere facit [Der] Abominabilis ei | [503](https://archive.org/details/bibliasacravulga00helzuoft/page/n503/mode/1up) |  | not lined up |
 | Job 34:18 | vocat duces [impios] qui non | vocat duces [imptos] Qui non | [503](https://archive.org/details/bibliasacravulga00helzuoft/page/n503/mode/1up) |  | not lined up |
+| Job 34:30 | peccata populi [] Quia ergo | peccata populi [cooc] Quia ergo | [504](https://archive.org/details/bibliasacravulga00helzuoft/page/n504/mode/1up) |  | reads bum |
+| Job 35:8 | justitia tua [] Propter multitudinem | iustitia tua [Lan] Propter multitudinem | [504](https://archive.org/details/bibliasacravulga00helzuoft/page/n504/mode/1up) |  | reads homie |
 | Job 36:16 | habente fundamentum [] subter se | habente fundamentum [crz] subter se | [505](https://archive.org/details/bibliasacravulga00helzuoft/page/n505/mode/1up) |  | not lined up |
 | Job 36:32 | lucem et [præcepit] ei ut | lucem et [præcipit] ei ut | [505](https://archive.org/details/bibliasacravulga00helzuoft/page/n505/mode/1up) |  | agrees |
 | Job 38:4 | responde mihi [Ubi] eras quando | responde mihi [Dbi] eras quando | [506](https://archive.org/details/bibliasacravulga00helzuoft/page/n506/mode/1up) |  | not lined up |
 | Job 38:24 | et belli [Per] quam viam | et belli [Der] quam viam | [506](https://archive.org/details/bibliasacravulga00helzuoft/page/n506/mode/1up) |  | agrees |
 | Job 42:9 | Sophar Naamathites [et] fecerunt sicut | Sophar Naamathites [] fecerunt sicut | [509](https://archive.org/details/bibliasacravulga00helzuoft/page/n509/mode/1up) |  |  |
 | Ps 1:3 | ac nocte [Et] erit tamquam | ac nocte [bEt] erit tamquam | [510](https://archive.org/details/bibliasacravulga00helzuoft/page/n510/mode/1up) |  | agrees |
+| Ps 1:6 | impiorum peribit [] Quare fremuerunt | impiorum peribit [ni] Quare fremuerunt | [510](https://archive.org/details/bibliasacravulga00helzuoft/page/n510/mode/1up) |  | not lined up |
 | Ps 3:1 | filii sui [] Domine quid | filii sui [III Inimicis circumdatus] Domine quid | [510](https://archive.org/details/bibliasacravulga00helzuoft/page/n510/mode/1up) | III. → by Claude Opus 5.5 (read from the page image); ni.2Domine → by Claude Opus 5.5 (read from the page image); ni.2Domine → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Ps 3:4 | Deo ejus [Tu autem] Domine susceptor | Deo eius [Ii atem] Domine susceptor | [511](https://archive.org/details/bibliasacravulga00helzuoft/page/n511/mode/1up) |  | not lined up |
 | Ps 3:4 | caput meum [] Voce mea | caput meum [Domino] Voce mea | [511](https://archive.org/details/bibliasacravulga00helzuoft/page/n511/mode/1up) | Domino → by Claude Opus 5.5 (read from the page image) | not lined up |
@@ -1391,7 +1238,8 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ps 9:1 | Psalmus David [] Confitebor tibi | Psalmus David [IX] Confitebor tibi | [513](https://archive.org/details/bibliasacravulga00helzuoft/page/n513/mode/1up) |  | agrees |
 | Ps 9:9 | in justitia [] Et factus | in iustitia [ie] Et factus | [513](https://archive.org/details/bibliasacravulga00helzuoft/page/n513/mode/1up) |  | not lined up |
 | Ps 9:16 | quem fecerunt [in laqueo isto quem] absconderunt comprehensus | quem fecerunt [ur to uera] absconderunt comprehensus | [513](https://archive.org/details/bibliasacravulga00helzuoft/page/n513/mode/1up) | quera → note-mark | not lined up |
-| Ps 10:1 | Psalmus David [] In Domino | Psalmus David [X] In Domino | [514](https://archive.org/details/bibliasacravulga00helzuoft/page/n514/mode/1up) |  | agrees |
+| Ps 9:21 | homines sunt [] Ut quid | homines sunt [ia] Ut quid | [514](https://archive.org/details/bibliasacravulga00helzuoft/page/n514/mode/1up) |  | not lined up |
+| Ps 10:1 | Psalmus David [] In Domino | Psalmus David [X ia] In Domino | [514](https://archive.org/details/bibliasacravulga00helzuoft/page/n514/mode/1up) |  | not lined up |
 | Ps 10:3 | in obscuro [rectos] corde quoniam | in obscuro [récis] corde Quoniam | [514](https://archive.org/details/bibliasacravulga00helzuoft/page/n514/mode/1up) |  | not lined up |
 | Ps 10:4 | quæ perfecisti [destruxerunt] justus autem | quæ perfecisti [deruxerunt] iustus autem | [514](https://archive.org/details/bibliasacravulga00helzuoft/page/n514/mode/1up) |  | reads destruxerunt |
 | Ps 11:1 | Psalmus David [] Salvum me | Psalmus David [XI] Salvum me | [515](https://archive.org/details/bibliasacravulga00helzuoft/page/n515/mode/1up) |  | agrees |
@@ -1421,6 +1269,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ps 19:1 | Psalmus David [] Exaudiat te | Psalmus David [XIX] Exaudiat te | [519](https://archive.org/details/bibliasacravulga00helzuoft/page/n519/mode/1up) |  | agrees |
 | Ps 19:2 | Dei Jacob [] Mittat tibi | Dei Iacob [Vota] Mittat tibi | [519](https://archive.org/details/bibliasacravulga00helzuoft/page/n519/mode/1up) | Vofa → letter-swap | reads Voepopui |
 | Ps 20:1 | Psalmus David [] Domine in | Psalmus David [XX] Domine in | [520](https://archive.org/details/bibliasacravulga00helzuoft/page/n520/mode/1up) | XxX. → by Claude Haiku 5.5 (read from the page image) | agrees |
+| Ps 20:9 | te oderunt [] Pones eos | te oderunt [imploratur] Pones eos | [520](https://archive.org/details/bibliasacravulga00helzuoft/page/n520/mode/1up) |  | reads 1e |
 | Ps 21:1 | Psalmus David [] Deus Deus | Psalmus David [XXI] Deus Deus | [520](https://archive.org/details/bibliasacravulga00helzuoft/page/n520/mode/1up) |  | not lined up |
 | Ps 21:24 | glorificate eum [] Timeat eum | glorificate eum [ts] Timeat eum | [521](https://archive.org/details/bibliasacravulga00helzuoft/page/n521/mode/1up) |  | reads t |
 | Ps 21:32 | ventura et [annuntiabunt cæli] justitiam ejus | ventura et [annunciabunt cli] iustitiam eius | [521](https://archive.org/details/bibliasacravulga00helzuoft/page/n521/mode/1up) |  | agrees |
@@ -1429,22 +1278,23 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ps 23:8 | potens in [prælio] Attollite portas | potens in [pr lio] Attollite portas | [521](https://archive.org/details/bibliasacravulga00helzuoft/page/n521/mode/1up) |  | not lined up |
 | Ps 24:1 | Psalmus David [] Ad te | Psalmus David [XXIIII] Ad te | [522](https://archive.org/details/bibliasacravulga00helzuoft/page/n522/mode/1up) |  | agrees |
 | Ps 24:7 | memineris Secundum [misericordiam] tuam memento | memineris Secundum [miseritantur cordiam] tuam memento | [522](https://archive.org/details/bibliasacravulga00helzuoft/page/n522/mode/1up) | cordiam → by Claude Haiku 5.5 (read from the page image) | reads eordiam |
-| Ps 25:1 | Psalmus David [] Judica me | Psalmus David [XXV] Iudica me | [522](https://archive.org/details/bibliasacravulga00helzuoft/page/n522/mode/1up) |  | agrees |
+| Ps 25:1 | Psalmus David [] Judica me | Psalmus David [XXV a] Iudica me | [522](https://archive.org/details/bibliasacravulga00helzuoft/page/n522/mode/1up) |  | reads mn |
 | Ps 25:1 | in Domino [] sperans non | in Domino [mino] sperans non | [522](https://archive.org/details/bibliasacravulga00helzuoft/page/n522/mode/1up) |  | agrees |
 | Ps 26:1 | priusquam liniretur [] Dominus illuminatio | priusquam liniretur [XXVI] Dominus illuminatio | [523](https://archive.org/details/bibliasacravulga00helzuoft/page/n523/mode/1up) |  | reads XXVL |
 | Ps 26:1 | Dominus protector [vitæ] meæ a | Dominus protector [vit] meæ a | [523](https://archive.org/details/bibliasacravulga00helzuoft/page/n523/mode/1up) |  | not lined up |
 | Ps 26:8 | exaudi me [Tibi] dixit cor | exaudi me [] dixit cor | [523](https://archive.org/details/bibliasacravulga00helzuoft/page/n523/mode/1up) |  |  |
 | Ps 27:1 | ipsi David [] Ad te | ipsi David [XXVII] Ad te | [523](https://archive.org/details/bibliasacravulga00helzuoft/page/n523/mode/1up) |  | not lined up |
 | Ps 28:1 | consummatione tabernaculi [] Afferte Domino | consummatione tabernaculi [XVIII] Afferte Domino | [524](https://archive.org/details/bibliasacravulga00helzuoft/page/n524/mode/1up) |  | not lined up |
-| Ps 29:1 | domus David [] Exaltabo te | domus David [XXIX] Exaltabo te | [524](https://archive.org/details/bibliasacravulga00helzuoft/page/n524/mode/1up) |  | agrees |
+| Ps 29:1 | in pace [] Psalmus cantici | in pace [Oo] Psalmus Cantici | [524](https://archive.org/details/bibliasacravulga00helzuoft/page/n524/mode/1up) |  | not lined up |
+| Ps 29:1 | domus David [] Exaltabo te | domus David [XXIX p] Exaltabo te | [524](https://archive.org/details/bibliasacravulga00helzuoft/page/n524/mode/1up) |  | reads Domium |
 | Ps 30:1 | pro extasi [] In te | pro extasi [XXX] In te | [524](https://archive.org/details/bibliasacravulga00helzuoft/page/n524/mode/1up) | XXN. → by Claude Haiku 5.5 (read from the page image) | agrees |
 | Ps 30:21 | abscondito faciei [tuæ] a conturbatione | abscondito faciei [tub] a conturbatione | [525](https://archive.org/details/bibliasacravulga00helzuoft/page/n525/mode/1up) |  | agrees |
 | Ps 31:1 | David intellectus [] Beati quorum | David intellectus [XXXI] Beati quorum | [525](https://archive.org/details/bibliasacravulga00helzuoft/page/n525/mode/1up) |  | agrees |
 | Ps 31:6 | Verumtamen in [diluvio] aquarum multarum | Verumtamen in [] aquarum multarum | [525](https://archive.org/details/bibliasacravulga00helzuoft/page/n525/mode/1up) |  |  |
 | Ps 31:11 | Psalmus David [Exsultate] justi in | Psalmus David [XXXII Exultate] iusti in | [526](https://archive.org/details/bibliasacravulga00helzuoft/page/n526/mode/1up) | X → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Ps 32:1 | decet collaudatio [] Confitemini Domino | decet collaudatio [Confitemini] Confitemini Domino | [526](https://archive.org/details/bibliasacravulga00helzuoft/page/n526/mode/1up) | m2 → by Claude Opus 5.5 (read from the page image) | not lined up |
-| Ps 33:1 | dimisit eum [et] abiit Benedicam | dimisit eum [] abiit XXXIII | [526](https://archive.org/details/bibliasacravulga00helzuoft/page/n526/mode/1up) |  |  |
-| Ps 33:1 | et abiit [] Benedicam Dominum | eum abiit [XXXIII] Benedicam Dominum | [526](https://archive.org/details/bibliasacravulga00helzuoft/page/n526/mode/1up) |  | agrees |
+| Ps 32:12 | hæreditatem sibi [] De cælo | hereditatem sibi [a] De cælo | [526](https://archive.org/details/bibliasacravulga00helzuoft/page/n526/mode/1up) |  | not lined up |
+| Ps 33:1 | et abiit [] Benedicam Dominum | et abiit [XXXIII] Benedicam Dominum | [526](https://archive.org/details/bibliasacravulga00helzuoft/page/n526/mode/1up) |  | agrees |
 | Ps 34:1 | Ipsi David [Judica] Domine nocentes | Ipsi David [XXXIIII Tudica] Domine nocentes | [527](https://archive.org/details/bibliasacravulga00helzuoft/page/n527/mode/1up) |  | not lined up |
 | Ps 35:1 | ipsi David [] Dixit injustus | ipsi David [XXXV] Dixit iniustus | [528](https://archive.org/details/bibliasacravulga00helzuoft/page/n528/mode/1up) |  | not lined up |
 | Ps 35:12 | pes superbiæ [] et manus | pes superbiæ [w] et manus | [528](https://archive.org/details/bibliasacravulga00helzuoft/page/n528/mode/1up) |  | not lined up |
@@ -1458,11 +1308,34 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ps 39:7 | mihi Holocaustum [] et pro | mihi Holocaustum [sratiss] et pro | [531](https://archive.org/details/bibliasacravulga00helzuoft/page/n531/mode/1up) |  | not lined up |
 | Ps 40:1 | ipsi David [] Beatus qui | ipsi David [XL] Beatus qui | [531](https://archive.org/details/bibliasacravulga00helzuoft/page/n531/mode/1up) |  | agrees |
 | Ps 40:2 | liberabit eum [Dominus] Dominus conservet | liberabit eum [] Dominus conservet | [531](https://archive.org/details/bibliasacravulga00helzuoft/page/n531/mode/1up) |  |  |
+| Ps 40:11 | me supplantationem [Tu] autem Domine | me supplantationem [] autem Domine | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 40:12 | retribuam eis [In hoc] cognovi quoniam | retribuam eis [] cognovi quoniam | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 40:12 | meus super [me] Me autem | meus super [] me autem | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 41:1 | Fiat fiat [In] finem Intellectus | fiat fiat [] finem Intellectus | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
 | Ps 41:1 | filiis Core [] Quemadmodum desiderat | filiis Core [NLI] Quemadmodum desiderat | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  | not lined up |
-| Ps 42:1 | Psalmus David [] Judica me | Psalmus David [XLII] Iudica me | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  | agrees |
+| Ps 41:3 | te Deus [Sitivit] anima mea | te Deus [] anima mea | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 41:4 | faciem Dei [Fuerunt] mihi lacrimæ | faciem Dei [] mihi lacrymæ | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 41:5 | Deus tuus [Hæc] recordatus sum | Deus tuus [] recordatus sum | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 41:5 | domum Dei [in voce exsultationis] et confessionis | domum Dei [exultationis] et confessionis | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  | agrees |
+| Ps 41:6 | sonus epulantis [Quare] tristis es | sonus epulantis [] tristis es | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 41:6 | conturbas me [Spera] in Deo | conturbas me [] in Deo | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 41:7 | Deus meus [Ad] meipsum anima | Deus meus [] meipsum anima | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 41:8 | monte modico [Abyssus] abyssum invocat | monte modico [] abyssum invocat | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 41:9 | me transierunt [In die] mandavit Dominus | me transierunt [] mandavit Dominus | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 41:10 | vitæ meæ [Dicam] Deo Susceptor | vitæ meæ [] Deo Susceptor | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 41:11 | me inimicus [Dum] confringuntur ossa | me inimicus [] confringuntur ossa | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 41:12 | Deus tuus [Quare] tristis es | Deus tuus [] tristis es | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 41:12 | conturbas me [Spera in] Deo quoniam | conturbas me [] Deo quoniam | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 42:1 | Psalmus David [Judica] me Deus | Psalmus David [XLII] me Deus | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  | agrees |
+| Ps 42:2 | erue me [Quia tu] es Deus | erue me [] es Deus | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 42:3 | me inimicus [Emitte] lucem tuam | me inimicus [] lucem tuam | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 42:4 | tabernacula tua [Et] introibo ad | tabernacula tua [] introibo ad | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 42:5 | Deus meus [Quare] tristis es | Deus meus [] tristis es | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
+| Ps 42:5 | conturbas me [Spera] in Deo | conturbas me [] in Deo | [532](https://archive.org/details/bibliasacravulga00helzuoft/page/n532/mode/1up) |  |  |
 | Ps 43:1 | ad intellectum [] Deus auribus | ad intellectum [XLIII] Deus auribus | [533](https://archive.org/details/bibliasacravulga00helzuoft/page/n533/mode/1up) |  | agrees |
 | Ps 43:19 | via tua [] quoniam humiliasti | via tua [demptionem] Quoniam humiliasti | [533](https://archive.org/details/bibliasacravulga00helzuoft/page/n533/mode/1up) | tua:d → by Claude Opus 5.5 (read from the page image) | reads drtiaem |
 | Ps 44:1 | pro dilecto [] Eructavit cor | pro dilecto [XLIIIT] Eructavit cor | [533](https://archive.org/details/bibliasacravulga00helzuoft/page/n533/mode/1up) |  | agrees |
+| Ps 44:10 | circumdata varietate [] Audi filia | circumdata varietate [I] Audi filia | [534](https://archive.org/details/bibliasacravulga00helzuoft/page/n534/mode/1up) |  | not lined up |
 | Ps 45:1 | arcanis Psalmus [] Deus noster | arcanis Psalmus [XLV] Deus noster | [534](https://archive.org/details/bibliasacravulga00helzuoft/page/n534/mode/1up) |  | agrees |
 | Ps 46:1 | Core Psalmus [] Omnes gentes | Core Psalmus [XLVI] Omnes Gentes | [534](https://archive.org/details/bibliasacravulga00helzuoft/page/n534/mode/1up) |  | agrees |
 | Ps 46:6 | voce tubæ [] Psallite Deo | voce tubæ [E] Psallite Deo | [535](https://archive.org/details/bibliasacravulga00helzuoft/page/n535/mode/1up) |  | reads r |
@@ -1493,8 +1366,11 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ps 65:1 | psalmi resurrectionis [] Jubilate Deo | Psalmi resurrectionis [LXV] Iubilate Deo | [543](https://archive.org/details/bibliasacravulga00helzuoft/page/n543/mode/1up) |  | agrees |
 | Ps 66:1 | cantici David [] Deus misereatur | Cantici David [LXVI] Deus misereatur | [543](https://archive.org/details/bibliasacravulga00helzuoft/page/n543/mode/1up) |  | agrees |
 | Ps 67:1 | ipsi David [Exsurgat] Deus et | ipsi David [LVII Exurgat] Deus et | [544](https://archive.org/details/bibliasacravulga00helzuoft/page/n544/mode/1up) | LVITI. → by Claude Haiku 5.5 (read from the page image) | agrees |
+| Ps 67:8 | in deserto [] terra mota | in deserto [deduxit Terra] Terra mota | [544](https://archive.org/details/bibliasacravulga00helzuoft/page/n544/mode/1up) | dedu- → by Claude Haiku 5.5 (read from the page image); dedu- → by Claude Haiku 5.5 (read from the page image) | not lined up |
+| Ps 67:9 | Dei Israël [] Pluviam voluntariam | Dei Israel [adiuvit] Pluviam voluntariam | [544](https://archive.org/details/bibliasacravulga00helzuoft/page/n544/mode/1up) | adiu- → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Ps 67:19 | Dominum Deum [] Benedictus Dominus | Dominum Deum [nostrorum] Benedictus Dominus | [544](https://archive.org/details/bibliasacravulga00helzuoft/page/n544/mode/1up) |  | not lined up |
 | Ps 67:20 | Deus salutarium [nostrorum] Deus noster | Deus salutarium [] Deus noster | [544](https://archive.org/details/bibliasacravulga00helzuoft/page/n544/mode/1up) |  |  |
+| Ps 67:24 | ab ipso [] Viderunt ingressus | ab ipso [Viieque] Viderunt ingressus | [544](https://archive.org/details/bibliasacravulga00helzuoft/page/n544/mode/1up) |  | not lined up |
 | Ps 68:1 | commutabuntur David [] Salvum me | commutabuntur David [LXVIIT] Salvum me | [545](https://archive.org/details/bibliasacravulga00helzuoft/page/n545/mode/1up) |  | reads LXVIII |
 | Ps 68:2 | animam meam [] Infixus sum | animam meam [In] Infixus sum | [545](https://archive.org/details/bibliasacravulga00helzuoft/page/n545/mode/1up) |  | agrees |
 | Ps 68:14 | In multitudine [] misericordiæ tuæ | In multitudine [liberationem suam titudine] misericordiæ tuæ | [545](https://archive.org/details/bibliasacravulga00helzuoft/page/n545/mode/1up) | mul.ibem → by Claude Haiku 5.5 (read from the page image); mul.ibem → by Claude Haiku 5.5 (read from the page image) | not lined up |
@@ -1503,13 +1379,17 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ps 70:1 | priorum captivorum [] In te | priorum captivorum [LXX] In te | [546](https://archive.org/details/bibliasacravulga00helzuoft/page/n546/mode/1up) |  | agrees |
 | Ps 70:15 | tuum Quoniam [] non cognovi | tuum Quoniam [sempe] non cognovi | [547](https://archive.org/details/bibliasacravulga00helzuoft/page/n547/mode/1up) |  | not lined up |
 | Ps 71:1 | in Salomonem [] Deus judicium | In Salomonem [LXXI] Deus iudicium | [547](https://archive.org/details/bibliasacravulga00helzuoft/page/n547/mode/1up) |  | agrees |
-| Ps 72:1 | Psalmus Asaph [] Quam bonus | Psalmus Asaph [LXXII] Quam bonus | [548](https://archive.org/details/bibliasacravulga00helzuoft/page/n548/mode/1up) |  | agrees |
-| Ps 73:1 | Intellectus Asaph [] Ut quid | Intellectus Asaph [LXXIIT] Ut quid | [548](https://archive.org/details/bibliasacravulga00helzuoft/page/n548/mode/1up) |  | not lined up |
+| Ps 72:1 | Psalmus Asaph [] Quam bonus | Psalmus Asaph [LXXII peccatorum Quam] Quam bonus | [548](https://archive.org/details/bibliasacravulga00helzuoft/page/n548/mode/1up) | nca- → by Claude Haiku 5.5 (read from the page image); nca- → by Claude Haiku 5.5 (read from the page image) | reads V m |
+| Ps 72:15 | tuorum reprobavi [] Existimabam ut | tuorum reprobavi [miserabilis] Existimabam ut | [548](https://archive.org/details/bibliasacravulga00helzuoft/page/n548/mode/1up) |  | agrees |
+| Ps 73:1 | Intellectus Asaph [] Ut quid | Intellectus Asaph [LXXIIT Ad] Ut quid | [548](https://archive.org/details/bibliasacravulga00helzuoft/page/n548/mode/1up) |  | not lined up |
 | Ps 74:1 | cantici Asaph [] Confitebimur tibi | Cantici Asaph [LXXIIII] Confitebimur tibi | [549](https://archive.org/details/bibliasacravulga00helzuoft/page/n549/mode/1up) |  | reads LxxIm |
 | Ps 75:1 | ad Assyrios [] Notus in | ad Assyrios [LXXV] Notus in | [549](https://archive.org/details/bibliasacravulga00helzuoft/page/n549/mode/1up) |  | agrees |
-| Ps 76:1 | Psalmus Asaph [] Voce mea | Psalmus Asaph [LXXVI] Voce mea | [550](https://archive.org/details/bibliasacravulga00helzuoft/page/n550/mode/1up) |  | agrees |
+| Ps 75:8 | ira tua [] De cælo | ira tua [stupentibus] De cælo | [550](https://archive.org/details/bibliasacravulga00helzuoft/page/n550/mode/1up) |  | not lined up |
+| Ps 76:1 | Psalmus Asaph [] Voce mea | Psalmus Asaph [LXXVI tri] Voce mea | [550](https://archive.org/details/bibliasacravulga00helzuoft/page/n550/mode/1up) |  | not lined up |
 | Ps 76:9 | suam abscindet [a] generatione in | suam abscindet [] generatione in | [550](https://archive.org/details/bibliasacravulga00helzuoft/page/n550/mode/1up) |  |  |
+| Ps 76:10 | misericordias suas [] Et dixi | misericordias suas [miabilium] Et dixi | [550](https://archive.org/details/bibliasacravulga00helzuoft/page/n550/mode/1up) |  | not lined up |
 | Ps 77:1 | Intellectus Asaph [] Attendite popule | Intellectus Asaph [LXXVII] Attendite popule | [550](https://archive.org/details/bibliasacravulga00helzuoft/page/n550/mode/1up) |  | agrees |
+| Ps 77:1 | oris mei [] Aperiam in | oris mei [praam] Aperiam in | [550](https://archive.org/details/bibliasacravulga00helzuoft/page/n550/mode/1up) |  | not lined up |
 | Ps 77:12 | campo Taneos [] Interrupit mare | campo Taneos [itineris] Interrupit mare | [551](https://archive.org/details/bibliasacravulga00helzuoft/page/n551/mode/1up) | itincis → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Ps 77:21 | populo suo [Ideo] audivit Dominus | populo suo [eIdeo] audivit Dominus | [551](https://archive.org/details/bibliasacravulga00helzuoft/page/n551/mode/1up) |  | agrees |
 | Ps 77:43 | posuit in [Ægypto] signa sua | posuit in [Zgypto] signa sua | [551](https://archive.org/details/bibliasacravulga00helzuoft/page/n551/mode/1up) |  | agrees |
@@ -1549,6 +1429,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ps 90:1 | cantici David [] Qui habitat | Cantici David [XC] Qui habitat | [559](https://archive.org/details/bibliasacravulga00helzuoft/page/n559/mode/1up) |  | agrees |
 | Ps 90:6 | in die [a] negotio perambulante | in die [] negotio perambulante | [559](https://archive.org/details/bibliasacravulga00helzuoft/page/n559/mode/1up) |  |  |
 | Ps 91:1 | die sabbati [] Bonum est | die sabbati [XCI] Bonum est | [559](https://archive.org/details/bibliasacravulga00helzuoft/page/n559/mode/1up) |  | not lined up |
+| Ps 91:10 | operantur iniquitatem [] Et exaltabitur | operantur iniquitatem [vero] Et exaltabitur | [560](https://archive.org/details/bibliasacravulga00helzuoft/page/n560/mode/1up) |  | not lined up |
 | Ps 92:1 | est terra [] Dominus regnavit | est terra [XCII] Dominus regnavit | [560](https://archive.org/details/bibliasacravulga00helzuoft/page/n560/mode/1up) |  | agrees |
 | Ps 93:1 | quarta sabbati [] Deus ultionum | Quarta sabbati [NCIIIT] Deus ultionum | [560](https://archive.org/details/bibliasacravulga00helzuoft/page/n560/mode/1up) |  | not lined up |
 | Ps 94:1 | ipsi David [] Venite exsultemus | ipsi David [XCIIII] Venite exultemus | [561](https://archive.org/details/bibliasacravulga00helzuoft/page/n561/mode/1up) |  | agrees |
@@ -1588,10 +1469,11 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ps 107:1 | ipsi David [] Paratum cor | ipsi David [CVII] Paratum cor | [569](https://archive.org/details/bibliasacravulga00helzuoft/page/n569/mode/1up) |  | not lined up |
 | Ps 107:14 | inimicos nostros [] In finem | inimicos nostros [aIob] In finem | [569](https://archive.org/details/bibliasacravulga00helzuoft/page/n569/mode/1up) |  | agrees |
 | Ps 108:1 | Psalmus David [] Deus laudem | Psalmus David [CVIII] Deus laudem | [570](https://archive.org/details/bibliasacravulga00helzuoft/page/n570/mode/1up) |  | not lined up |
+| Ps 108:5 | dilectione mea [] Constitue super | dilectione mea [madicio] Constitue super | [570](https://archive.org/details/bibliasacravulga00helzuoft/page/n570/mode/1up) |  | reads s |
 | Ps 108:11 | habitationibus suis [Scrutetur fœnerator] omnem substantiam | habitationibus suis [Serutetur fænerator] omnem substantiam | [570](https://archive.org/details/bibliasacravulga00helzuoft/page/n570/mode/1up) |  | agrees |
 | Ps 108:21 | animam meam [Et] tu Domine | animam meam [] tu Domine | [570](https://archive.org/details/bibliasacravulga00helzuoft/page/n570/mode/1up) |  |  |
 | Ps 108:21 | suavis est [] misericordia tua | suavis est [E] misericordia tua | [570](https://archive.org/details/bibliasacravulga00helzuoft/page/n570/mode/1up) |  | reads ouem |
-| Ps 109:1 | Psalmus David [] Dixit Dominus | Psalmus David [CIN sa] Dixit Dominus | [570](https://archive.org/details/bibliasacravulga00helzuoft/page/n570/mode/1up) |  | not lined up |
+| Ps 109:1 | Psalmus David [] Dixit Dominus | Psalmus David [CIN Rex et sa] Dixit Dominus | [570](https://archive.org/details/bibliasacravulga00helzuoft/page/n570/mode/1up) | Rex.et → split; Rex.et → split | not lined up |
 | Ps 109:2 | pedum tuorum [Virgam] virtutis tuæ | pedum tuorum [Viream] virtutis tuæ | [570](https://archive.org/details/bibliasacravulga00helzuoft/page/n570/mode/1up) |  | not lined up |
 | Ps 109:7 | caput Alleluja [] Confitebor tibi | caput Alleluia [CX] Confitebor tibi | [571](https://archive.org/details/bibliasacravulga00helzuoft/page/n571/mode/1up) |  | agrees |
 | Ps 111:1 | et Zachariæ [] Beatus vir | et Zachariæ [CXI] Beatus vir | [571](https://archive.org/details/bibliasacravulga00helzuoft/page/n571/mode/1up) |  | agrees |
@@ -1599,12 +1481,12 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ps 112:3 | in sæculum [A] solis ortu | in sæculum [cA] solis ortu | [571](https://archive.org/details/bibliasacravulga00helzuoft/page/n571/mode/1up) |  | agrees |
 | Ps 113:1 | lætantem Alleluja [] In exitu | lætantem Alleluia [CXIII] In sexitu | [572](https://archive.org/details/bibliasacravulga00helzuoft/page/n572/mode/1up) | CXIII. → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Ps 113:1 | Alleluja In [exitu] Israël de | CXIII In [sexitu] Israel de | [572](https://archive.org/details/bibliasacravulga00helzuoft/page/n572/mode/1up) |  | agrees |
-| Ps 113:8 | fontes aquarum [] Non nobis | fontes aquarum [E] NON NOBIS | [572](https://archive.org/details/bibliasacravulga00helzuoft/page/n572/mode/1up) |  | not lined up |
+| Ps 113:8 | fontes aquarum [] Non nobis | fontes aquarum [E I] NON NOBIS | [572](https://archive.org/details/bibliasacravulga00helzuoft/page/n572/mode/1up) |  | not lined up |
 | Ps 113:12 | et aurum [] opera manuum | et aurum [w] opera manuum | [572](https://archive.org/details/bibliasacravulga00helzuoft/page/n572/mode/1up) |  | not lined up |
 | Ps 113:13 | manuum hominum [Os] habent et | manuum hominum [cOs] habent et | [572](https://archive.org/details/bibliasacravulga00helzuoft/page/n572/mode/1up) |  | agrees |
 | Ps 113:23 | et terram [] Cælum cæli | et terram [n] Cælum cæli | [572](https://archive.org/details/bibliasacravulga00helzuoft/page/n572/mode/1up) |  | not lined up |
 | Ps 113:25 | filiis hominum [Non] mortui laudabunt | filiis hominum [aNon] mortui laudabunt | [572](https://archive.org/details/bibliasacravulga00helzuoft/page/n572/mode/1up) |  | agrees |
-| Ps 114:1 | sæculum Alleluja [] Dilexi quoniam | sæculum Alleluia [CXIIII] Dilexi quoniam | [572](https://archive.org/details/bibliasacravulga00helzuoft/page/n572/mode/1up) |  | not lined up |
+| Ps 114:1 | sæculum Alleluja [] Dilexi quoniam | sæculum Alleluia [CXIIII eu] Dilexi quoniam | [572](https://archive.org/details/bibliasacravulga00helzuoft/page/n572/mode/1up) |  | not lined up |
 | Ps 115:1 | vivorum Alleluja [] Credidi propter | vivorum Alleluia [CXV] Credidi propter | [573](https://archive.org/details/bibliasacravulga00helzuoft/page/n573/mode/1up) |  | agrees |
 | Ps 116:1 | Jerusalem Alleluja [] Laudate Dominum | Ierusalem Alleluia [CXVI] Laudate Dominum | [573](https://archive.org/details/bibliasacravulga00helzuoft/page/n573/mode/1up) |  | not lined up |
 | Ps 116:2 | misericordia ejus [et] veritas Domini | misericordia eius [det] veritas Domini | [573](https://archive.org/details/bibliasacravulga00helzuoft/page/n573/mode/1up) |  | agrees |
@@ -1616,10 +1498,12 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ps 118:115 | mandata Dei [mei] Suscipe me | mandata Dei [mel] Suscipe me | [576](https://archive.org/details/bibliasacravulga00helzuoft/page/n576/mode/1up) |  | not lined up |
 | Ps 118:148 | eloquia tua [] Vocem meam | eloquia tua [o] Vocem meam | [577](https://archive.org/details/bibliasacravulga00helzuoft/page/n577/mode/1up) |  | not lined up |
 | Ps 118:157 | tribulant me [a] testimoniis tuis | tribulant me [] testimoniis tuis | [578](https://archive.org/details/bibliasacravulga00helzuoft/page/n578/mode/1up) |  |  |
+| Ps 118:168 | conspectu tuo [] Appropinquet deprecatio | conspectu tuo [adiuvans] Appropinquet deprecatio | [578](https://archive.org/details/bibliasacravulga00helzuoft/page/n578/mode/1up) | adians → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | Ps 118:169 | juxta eloquium [] tuum da | iuxta eloquium [M] tuum da | [578](https://archive.org/details/bibliasacravulga00helzuoft/page/n578/mode/1up) |  | reads É |
 | Ps 119:1 | Canticum graduum [] Ad Dominum | Canticum graduum [CXIX] Ad Dominum | [578](https://archive.org/details/bibliasacravulga00helzuoft/page/n578/mode/1up) |  | agrees |
 | Ps 119:5 | habitantibus Cedar [] multum incola | habitantibus Cedar [atr] multum incola | [578](https://archive.org/details/bibliasacravulga00helzuoft/page/n578/mode/1up) |  | not lined up |
-| Ps 119:7 | Canticum graduum [] Levavi oculos | Canticum graduum [CXX] Levavi oculos | [578](https://archive.org/details/bibliasacravulga00helzuoft/page/n578/mode/1up) | CXKX. → by Claude Opus 5.5 (read from the page image) | agrees |
+| Ps 120:1 | Canticum graduum [] Levavi oculos | Canticum graduum [CXX certa] Levavi oculos | [578](https://archive.org/details/bibliasacravulga00helzuoft/page/n578/mode/1up) | CXKX. → by Claude Opus 5.5 (read from the page image); certa. → by Claude Opus 5.5 (read from the page image) | not lined up |
+| Ps 120:4 | custodit Israël [] Dominus custodit | custodit Israel [multiplex] Dominus custodit | [578](https://archive.org/details/bibliasacravulga00helzuoft/page/n578/mode/1up) |  | not lined up |
 | Ps 121:1 | Canticum graduum [] Lætatus sum | Canticum graduum [CXXI] Lætatus sum | [579](https://archive.org/details/bibliasacravulga00helzuoft/page/n579/mode/1up) |  | agrees |
 | Ps 121:9 | Canticum graduum [] Ad te | Canticum graduum [CXXII] Ad te | [579](https://archive.org/details/bibliasacravulga00helzuoft/page/n579/mode/1up) |  | not lined up |
 | Ps 123:1 | Canticum graduum [] Nisi quia | Canticum graduum [CXXIII] Nisi quia | [579](https://archive.org/details/bibliasacravulga00helzuoft/page/n579/mode/1up) |  | not lined up |
@@ -1643,8 +1527,9 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ps 135:26 | misericordia ejus [Confitemini] Domino dominorum | misericordia eius [] Domino dominorum | [583](https://archive.org/details/bibliasacravulga00helzuoft/page/n583/mode/1up) |  |  |
 | Ps 136:1 | Psalmus David [Jeremiæ] Super flumina | Psalmus David [Hieremiæ CXXXVI] Super flumina | [583](https://archive.org/details/bibliasacravulga00helzuoft/page/n583/mode/1up) | CXXXVI. → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | Ps 137:1 | Ipsi David [] Confitebor tibi | Ipsi David [CXXXVII] Confitebor tibi | [583](https://archive.org/details/bibliasacravulga00helzuoft/page/n583/mode/1up) |  | reads CXXXVIL |
-| Ps 138:1 | psalmus David [] Domine probasti | Psalmus David [CXXXVIII] Domine probasti | [584](https://archive.org/details/bibliasacravulga00helzuoft/page/n584/mode/1up) |  | not lined up |
+| Ps 138:1 | psalmus David [] Domine probasti | Psalmus David [CXXXVIII Daomi] Domine probasti | [584](https://archive.org/details/bibliasacravulga00helzuoft/page/n584/mode/1up) |  | not lined up |
 | Ps 138:3 | Intellexisti cogitationes [] meas de | Intellexisti cogitationes [tationes] meas de | [584](https://archive.org/details/bibliasacravulga00helzuoft/page/n584/mode/1up) |  | agrees |
+| Ps 138:12 | lumen ejus [] Quia tu | lumen eius [homi] Quia tu | [584](https://archive.org/details/bibliasacravulga00helzuoft/page/n584/mode/1up) |  | not lined up |
 | Ps 139:1 | Psalmus David [] Eripe me | Psalmus David [CXXXIX] Eripe me | [584](https://archive.org/details/bibliasacravulga00helzuoft/page/n584/mode/1up) |  | agrees |
 | Ps 140:1 | Psalmus David [] Domine clamavi | Psalmus David [CXL] Domine clamavi | [585](https://archive.org/details/bibliasacravulga00helzuoft/page/n585/mode/1up) |  | agrees |
 | Ps 140:8 | secus infernum [Quia ad te Domine Domine oculi mei in te speravi non auferas animam meam] Custodi me | secus infernum [] Custodi me | [585](https://archive.org/details/bibliasacravulga00helzuoft/page/n585/mode/1up) |  |  |
@@ -1659,6 +1544,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ps 146:1 | generationem Alleluja [] Laudate Dominum | generationem Alleluia [CXLVI] Laudate Dominum | [587](https://archive.org/details/bibliasacravulga00helzuoft/page/n587/mode/1up) |  | agrees |
 | Ps 146:2 | decoraque laudatio [Ædificans] Jerusalem Dominus | decoraque laudatio [IKdificans] Ierusalem Dominus | [588](https://archive.org/details/bibliasacravulga00helzuoft/page/n588/mode/1up) |  | not lined up |
 | Ps 146:7 | ad terram [Præcinite] Domino in | ad terram [Præeinite] Domino in | [588](https://archive.org/details/bibliasacravulga00helzuoft/page/n588/mode/1up) |  | agrees |
+| Ps 146:7 | in cithara [] Qui operit | in cithara [S] Qui operit | [588](https://archive.org/details/bibliasacravulga00helzuoft/page/n588/mode/1up) |  | reads dx |
 | Ps 147:1 | ejus Alleluja [] Lauda Jerusalem | eius Alleluia [CXLVII] Lauda Ierusalem | [588](https://archive.org/details/bibliasacravulga00helzuoft/page/n588/mode/1up) |  | agrees |
 | Ps 147:1 | tuum Sion [] Quoniam confortavit | tuum Sion [Er] Quoniam confortavit | [588](https://archive.org/details/bibliasacravulga00helzuoft/page/n588/mode/1up) |  | reads unin |
 | Ps 148:1 | Alleluja Alleluja [] Laudate Dominum | Alleluia Alleluia [CXLVIII] Laudate Dominum | [588](https://archive.org/details/bibliasacravulga00helzuoft/page/n588/mode/1up) |  | not lined up |
@@ -1666,12 +1552,14 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ps 149:1 | Alleluja Alleluja [] Cantate Domino | Alleluia Alleluia [CXLIX] Cantate Domino | [588](https://archive.org/details/bibliasacravulga00helzuoft/page/n588/mode/1up) |  | agrees |
 | Ps 149:6 | manibus eorum [] ad faciendam | manibus eorum [gentes] Ad faciendam | [589](https://archive.org/details/bibliasacravulga00helzuoft/page/n589/mode/1up) | entes → by Claude Opus 5.5 (read from the page image) | reads id |
 | Ps 150:1 | Alleluja Alleluja [] Laudate Dominum | Alleluia Alleluia [CL] Laudate Dominum | [589](https://archive.org/details/bibliasacravulga00helzuoft/page/n589/mode/1up) |  | not lined up |
+| Pr 1:7 | stulti despiciunt [] Audi fili | stulti despiciunt [sanus] Audi fili | [590](https://archive.org/details/bibliasacravulga00helzuoft/page/n590/mode/1up) |  | not lined up |
 | Pr 2:7 | salutem et [proteget] gradientes simpliciter | salutem et [protezet] gradientes simpliciter | [591](https://archive.org/details/bibliasacravulga00helzuoft/page/n591/mode/1up) |  | agrees |
 | Pr 2:8 | servans semitas [justitiæ] et vias | servans semitas [iustitim] et vias | [591](https://archive.org/details/bibliasacravulga00helzuoft/page/n591/mode/1up) |  | agrees |
 | Pr 3:31 | mali fecerit [Ne] æmuleris hominem | mali fecerit [aNe] æmuleris hominem | [592](https://archive.org/details/bibliasacravulga00helzuoft/page/n592/mode/1up) |  | agrees |
 | Pr 5:10 | domo aliena [] et gemas | domo aliena [l] et gemas | [593](https://archive.org/details/bibliasacravulga00helzuoft/page/n593/mode/1up) |  | reads aftet |
 | Pr 5:22 | considerat Iniquitates [suas] capiunt impium | considerat Iniquitates [suæ] capiunt impium | [593](https://archive.org/details/bibliasacravulga00helzuoft/page/n593/mode/1up) |  | agrees |
 | Pr 7:5 | tuam ut [custodiant] te a | tuam ut [custodiat] te a | [594](https://archive.org/details/bibliasacravulga00helzuoft/page/n594/mode/1up) |  | agrees |
+| Pr 9:12 | portabis malum [] Mulier stulta | portabis malum [I] Mulier stulta | [596](https://archive.org/details/bibliasacravulga00helzuoft/page/n596/mode/1up) |  | reads stita |
 | Pr 10:30 | Justus in [æternum] non commovebitur | Iustus in [ternum] non commovebitur | [597](https://archive.org/details/bibliasacravulga00helzuoft/page/n597/mode/1up) |  | agrees |
 | Pr 11:31 | et peccator [] Qui diligit | et peccator [Aphorismi varii] Qui diligit | [598](https://archive.org/details/bibliasacravulga00helzuoft/page/n598/mode/1up) | app15.. → by Claude Opus 5.5 (read from the page image); app15.. → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Pr 12:11 | impiorum crudelia [Qui] operatur terram | impiorum crudelia [eQui] operatur terram | [598](https://archive.org/details/bibliasacravulga00helzuoft/page/n598/mode/1up) |  | agrees |
@@ -1690,7 +1578,24 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Pr 26:26 | ejus in [consilio] Qui fodit | eius in [concilio] Qui fodit | [609](https://archive.org/details/bibliasacravulga00helzuoft/page/n609/mode/1up) |  | agrees |
 | Pr 27:15 | similis erit [] Tecta perstillantia | similis erit [a] Tecta perstillantia | [610](https://archive.org/details/bibliasacravulga00helzuoft/page/n610/mode/1up) |  | agrees |
 | Pr 28:12 | scrutabitur eum [In exsultatione] justorum multa | scrutabitur eum [Tn exultatione] iustorum multa | [610](https://archive.org/details/bibliasacravulga00helzuoft/page/n610/mode/1up) |  | agrees |
+| Pr 29:27 | perditionem erit [] Verba Congregantis | perditionem erit [rér] Verba Congregantis | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | not lined up |
+| Pr 30:1 | filii Vomentis [] Visio quam | filii Vomentis [Bowtio] Visio quam | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | reads B |
 | Pr 30:6 | in se [Ne] addas quidquam | in se [bne] addas quidquam | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | agrees |
+| Pr 30:6 | inveniarisque mendax [] Duo rogavi | inveniarisque mendax [sncrias] Duo rogavi | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | reads fncrt |
+| Pr 30:7 | antequam moriar [] vanitatem et | antequam moriar [critas p] Vanitatem et | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) | critas → by Claude Opus 5.5 (read from the page image) | reads eitas |
+| Pr 30:8 | a me [] mendicitatem et | a me [tnu] Mendicitatem et | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | reads wn |
+| Pr 30:9 | Dei mei [] Ne accuses | Dei mei [suvus non] Ne accuses | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | not lined up |
+| Pr 30:10 | et corruas [] Generatio quæ | et corruas [gneraio] Generatio quæ | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | reads generatio |
+| Pr 30:14 | ex hominibus [] Sanguisugæ duæ | ex hominibus [quattuo] Sanguisugæ duæ | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | reads guatuor |
+| Pr 30:15 | Affer affer [] Tria sunt | Affer Affer [bilia] Tria sunt | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | agrees |
+| Pr 30:17 | filii aquilæ [] Tria sunt | filii aquilæ [quattuo] Tria sunt | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | reads quatur |
+| Pr 30:20 | operata malum [] Per tria | operata malum [ín] Per tria | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | reads wnatur |
+| Pr 30:24 | suæ Quatuor [] sunt minima | suæ quatuor [Quattuor] sunt minima | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | agrees |
+| Pr 30:24 | sapientiora sapientibus [] formicæ populus | sapientiora sapientibus [pientia] Formicæ populus | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | reads sapientia |
+| Pr 30:28 | ædibus regis [] Tria sunt | ædibus regis [quattuor] Tria sunt | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | not lined up |
+| Pr 30:29 | incedit feliciter [] leo fortissimus | incedit feliciter [dientes] Leo fortissimus | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | reads dienes |
+| Pr 30:31 | resistat ei [] Est qui | resistat ei [snium] Est qui | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | reads siontium |
+| Pr 30:32 | enim intellexisset [] ori suo | enim intellexisset [ponendum] ori suo | [612](https://archive.org/details/bibliasacravulga00helzuoft/page/n612/mode/1up) |  | agrees |
 | Ecl 1:11 | in novissimo [] Ego Ecclesiastes | in novissimo [á] Ego Ecclesiastes | [614](https://archive.org/details/bibliasacravulga00helzuoft/page/n614/mode/1up) |  | not lined up |
 | Ecl 2:3 | meam ut [animam meam] transferrem ad | meam ut [animum meum] transferrem ad | [614](https://archive.org/details/bibliasacravulga00helzuoft/page/n614/mode/1up) |  | agrees |
 | Ecl 2:18 | sole studiosissime [laboravi] habiturus hæredem | sole studiosissime [divitiæ] habiturus heredem | [615](https://archive.org/details/bibliasacravulga00helzuoft/page/n615/mode/1up) | dixitie → by Claude Opus 5.5 (read from the page image) | not lined up |
@@ -1710,19 +1615,35 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ct 4:1 | tui columbarum [] absque eo | tui columbarum [Pulchritudo] absque eo | [623](https://archive.org/details/bibliasacravulga00helzuoft/page/n623/mode/1up) |  | reads ulchritudo |
 | Ct 4:8 | cubilibus leonum [de] montibus pardorum | cubilibus leonum [wde] montibus pardorum | [623](https://archive.org/details/bibliasacravulga00helzuoft/page/n623/mode/1up) |  | agrees |
 | Ct 5:5 | et digiti [] mei pleni | et digiti [a] mei pleni | [623](https://archive.org/details/bibliasacravulga00helzuoft/page/n623/mode/1up) |  | reads dh |
+| Ct 5:7 | custodes murorum [] Adjuro vos | custodes murorum [gms] Adiuro vos | [624](https://archive.org/details/bibliasacravulga00helzuoft/page/n624/mode/1up) |  | not lined up |
 | Ct 5:9 | amore langueo [Qualis] est dilectus | amore langueo [Oualis] est dilectus | [624](https://archive.org/details/bibliasacravulga00helzuoft/page/n624/mode/1up) |  | agrees |
 | Ct 6:8 | suæ electa [genetrici] suæ Viderunt | suæ electa [genitrici] suæ Viderunt | [624](https://archive.org/details/bibliasacravulga00helzuoft/page/n624/mode/1up) |  | agrees |
 | Ct 7:9 | illius ad [ruminandum] Ego dilecto | illius ad [rumi] Ego dilecto | [625](https://archive.org/details/bibliasacravulga00helzuoft/page/n625/mode/1up) |  | agrees |
-| Ct 8:14 | montes aromatum []  | montes aromatum [f]  | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  | not lined up |
+| Sap 1:3 | in illum [Perversæ] enim cogitationes | in illum [] enim cogitationes | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  |  |
+| Sap 1:4 | corripit insipientes [Quoniam] in malevolam | corripit insipientes [] in malevolam | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  |  |
+| Sap 1:5 | subdito peccatis [Spiritus] enim sanctus | subdito peccatis [] enim sanctus | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  |  |
 | Sap 1:6 | enim spiritus [sapientiæ] et non | enim spiritus [sapientim] et non | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  | agrees |
+| Sap 1:8 | habet vocis [Propter] hoc qui | habet vocis [] hoc qui | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  |  |
+| Sap 1:9 | corripiens judicium [In] cogitationibus enim | corripiens iudicium [] cogitationibus enim | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  |  |
+| Sap 1:11 | parcite linguæ [quoniam] sermo obscurus | parcite linguæ [] sermo obscurus | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  |  |
+| Sap 1:12 | occidit animam [Nolite] zelare mortem | occidit animam [] zelare mortem | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  |  |
+| Sap 1:14 | perditione vivorum [Creavit] enim ut | perditione vivorum [] enim ut | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  |  |
+| Sap 1:14 | orbis terrarum [et non] est in | orbis terrarum [] est in | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  |  |
+| Sap 1:15 | in terra [Justitia] enim perpetua | in terra [] enim perpetua | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  |  |
+| Sap 1:16 | et immortalis [Impii] autem manibus | et immortalis [] autem manibus | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  |  |
+| Sap 1:16 | amicam defluxerunt [et] sponsiones posuerunt | amicam defluxerunt [] sponsiones posuerunt | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  |  |
+| Sap 2:1 | vitæ nostræ [et non] est refrigerium | vitæ nostræ [] est refrigerium | [626](https://archive.org/details/bibliasacravulga00helzuoft/page/n626/mode/1up) |  |  |
 | Sap 2:18 | novissima illius [Si] enim est | novissima illius [eSi] enim est | [627](https://archive.org/details/bibliasacravulga00helzuoft/page/n627/mode/1up) |  | agrees |
 | Sap 2:22 | mercedem speraverunt [justitiæ] nec judicaverunt | mercedem speraverunt [iustitim] nec iudicaverunt | [627](https://archive.org/details/bibliasacravulga00helzuoft/page/n627/mode/1up) |  | agrees |
+| Sap 3:9 | electis ejus [] Impii autem | electis eius [vero] Impii autem | [628](https://archive.org/details/bibliasacravulga00helzuoft/page/n628/mode/1up) |  | reads ee |
 | Sap 4:10 | vita immaculata [Placens] Deo factus | vita immaculata [ePlacens] Deo factus | [628](https://archive.org/details/bibliasacravulga00helzuoft/page/n628/mode/1up) |  | agrees |
 | Sap 5:4 | similitudinem improperii [Nos] insensati vitam | similitudinem improperii [aNos] insensati vitam | [629](https://archive.org/details/bibliasacravulga00helzuoft/page/n629/mode/1up) |  | agrees |
 | Sap 5:7 | et perditionis [et] ambulavimus vias | et perditionis [] ambulavimus vias | [629](https://archive.org/details/bibliasacravulga00helzuoft/page/n629/mode/1up) |  |  |
 | Sap 6:8 | tormenta patientur [Non] enim subtrahet | tormenta patientur [aNon] enim subtrahet | [630](https://archive.org/details/bibliasacravulga00helzuoft/page/n630/mode/1up) |  | agrees |
 | Sap 6:8 | verebitur magnitudinem [ejus] cujusquam quoniam | verebitur magnitudinem [] cuiusquam quoniam | [630](https://archive.org/details/bibliasacravulga00helzuoft/page/n630/mode/1up) |  |  |
 | Sap 6:17 | ostendit se [] hilariter et | ostendit se [illis] hilariter et | [630](https://archive.org/details/bibliasacravulga00helzuoft/page/n630/mode/1up) |  | agrees |
+| Sap 7:21 | me sapientia [] Est enim | me sapientia [Imago bo] est enim | [632](https://archive.org/details/bibliasacravulga00helzuoft/page/n632/mode/1up) |  | not lined up |
+| Sap 8:2 | mihi eam [] assumere et | mihi eam [introductus] assumere et | [632](https://archive.org/details/bibliasacravulga00helzuoft/page/n632/mode/1up) |  | not lined up |
 | Sap 8:2 | factus sum [formæ] illius Generositatem | factus sum [form] illius Generositatem | [632](https://archive.org/details/bibliasacravulga00helzuoft/page/n632/mode/1up) |  | agrees |
 | Sap 8:3 | et omnium [Dominus] dilexit illam | et omnium [Dodemonstrat minus] dilexit illam | [632](https://archive.org/details/bibliasacravulga00helzuoft/page/n632/mode/1up) |  | agrees |
 | Sap 9:13 | patris mei [Quis] enim hominum | patris mei [eQuis] enim hominum | [633](https://archive.org/details/bibliasacravulga00helzuoft/page/n633/mode/1up) |  | agrees |
@@ -1730,9 +1651,49 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Sap 10:2 | creatus custodivit [et] eduxit illum | creatus custodivit [bet] eduxit illum | [634](https://archive.org/details/bibliasacravulga00helzuoft/page/n634/mode/1up) |  | agrees |
 | Sap 10:14 | in foveam [et] in vinculis | in foveam [iet] in vinculis | [634](https://archive.org/details/bibliasacravulga00helzuoft/page/n634/mode/1up) |  | agrees |
 | Sap 11:5 | quæ enim [pœnas] passi sunt | quæ enim [ponas] passi sunt | [635](https://archive.org/details/bibliasacravulga00helzuoft/page/n635/mode/1up) |  | agrees |
+| Sap 11:27 | esset conservaretur [Parcis] autem omnibus | esset conservaretur [] autem omnibus | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:2 | in omnibus [Ideoque] eos qui | in omnibus [] eos qui | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:3 | te Domine [Illos] enim antiquos | te Domine [] enim antiquos | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:5 | sine misericordia [et] comestores viscerum | sine misericordia [] comestores viscerum | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:6 | sacramento tuo [et] auctores parentes | sacramento tuo [] auctores parentes | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:7 | parentum nostrorum [ut] dignam perciperent | parentum nostrorum [] dignam perciperent | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:8 | est terra [Sed et] his tamquam | est terra [] his tamquam | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:9 | paulatim exterminarent [Non] quia impotens | paulatim exterminarent [] quia impotens | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:10 | simul exterminare [sed] partibus judicans | simul exterminare [] partibus iudicans | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:10 | malitia ipsorum [et] quoniam non | malitia ipsorum [] quoniam non | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:11 | ab initio [nec] timens aliquem | ab initio [] timens aliquem | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:12 | peccatis illorum [Quis] enim dicet | peccatis illorum [] enim dicet | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:12 | judicium tuum [aut] quis in | iudicium tuum [] quis in | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:13 | tu fecisti [Non] enim est | tu fecisti [] enim est | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:14 | judicas judicium [Neque] rex neque | iudicas iudicium [] rex neque | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:15 | quos perdidisti [Cum] ergo sis | quos perdidisti [] ergo sis | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:16 | tua virtute [Virtus] enim tua | tua virtute [] enim tua | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
 | Sap 12:16 | hoc quod [] Dominus es | hoc quod [omnium] Dominus es | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  | agrees |
+| Sap 12:18 | audaciam traducis [Tu] autem dominator | audaciam traducis [] autem dominator | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:19 | et humanum [et bonæ] spei fecisti | et humanum [] spei fecisti | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:20 | peccatis pœnitentiæ [Si enim] inimicos servorum | peccatis pœnitentiæ [] inimicos servorum | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:21 | a malitia [cum] quanta diligentia | a malitia [] quanta diligentia | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:22 | bonarum promissionum [Cum] ergo das | bonarum promissionum [] ergo das | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:23 | misericordiam tuam [Unde et] illis qui | misericordiam tuam [] illis qui | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 12:24 | summa tormenta [Etenim] in erroris | summa tormenta [] in erroris | [636](https://archive.org/details/bibliasacravulga00helzuoft/page/n636/mode/1up) |  |  |
+| Sap 14:2 | lignum invocat [Illud] enim cupiditas | lignum invocat [] enim cupiditas | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:3 | fabricavit sua [Tua] autem Pater | fabricavit sua [] autem Pater | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:5 | adeat mare [Sed ut] non essent | adeat mare [] non essent | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:6 | liberati sunt [Sed et] ab initio | liberati sunt [] ab initio | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:11 | tormenta patietur [Propter] hoc et | tormenta patietur [] hoc et | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:11 | factæ sunt [et in] tentationem animabus | factæ sunt [] tentationem animabus | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:12 | pedibus insipientium [Initium] enim fornicationis | pedibus insipientium [] enim fornicationis | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:13 | vitæ est [neque] enim erant | vitæ est [] enim erant | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:15 | est inventus [Acerbo] enim luctu | est inventus [] enim luctu | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:15 | fecit imaginem [et] illum qui | fecit imaginem [] illum qui | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:16 | et sacrificia [Deinde] interveniente tempore | et sacrificia [] interveniente tempore | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:17 | colebantur figmenta [Et hos] quos in | colebantur figmenta [] quos in | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:19 | eximia diligentia [Ille] enim volens | eximia diligentia [] enim volens | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:21 | deum æstimaverunt [Et hæc] fuit vitæ | deum æstimaverunt [] fuit vitæ | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
 | Sap 14:21 | aut regibus [deservientes] homines incommunicabile | aut regibus [deserlibet vientes] homines incommunicabile | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) | deserlibet. → by Claude Haiku 5.5 (read from the page image) | not lined up |
-| Sap 14:23 | pacem appellant [] Aut enim | pacem appellant [a] Aut enim | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  | not lined up |
+| Sap 14:22 | lignis imposuerunt [Et non] suffecerat errasse | lignis imposuerunt [] suffecerat errasse | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:23 | pacem appellant [Aut] enim filios | pacem appellant [] enim filios | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
+| Sap 14:24 | vigilias habentes [neque] vitam neque | vigilias habentes [] vitam neque | [638](https://archive.org/details/bibliasacravulga00helzuoft/page/n638/mode/1up) |  |  |
 | Sap 14:31 | sed peccantium [pœna] perambulat semper | sed peccantium [poma] perambulat semper | [639](https://archive.org/details/bibliasacravulga00helzuoft/page/n639/mode/1up) | pona → letter-swap | agrees |
 | Sap 15:12 | et æstimaverunt [ludum] esse vitam | et æstimaverunt [lusum] esse vitam | [639](https://archive.org/details/bibliasacravulga00helzuoft/page/n639/mode/1up) |  | agrees |
 | Sap 15:15 | deos æstimaverunt [quibus] neque oculorum | deos æstimaverunt [bquibus] neque oculorum | [639](https://archive.org/details/bibliasacravulga00helzuoft/page/n639/mode/1up) |  | agrees |
@@ -1748,6 +1709,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Sir 2:18 | illius et [qui] diligunt illum | illius et [equi] diligunt illum | [646](https://archive.org/details/bibliasacravulga00helzuoft/page/n646/mode/1up) |  | agrees |
 | Sir 3:19 | gloriam diligeris [] Quanto magnus | gloriam diligeris [mansuetudo et humilitas] Quanto magnus | [647](https://archive.org/details/bibliasacravulga00helzuoft/page/n647/mode/1up) | mansuctudo → by Claude Haiku 5.5 (read from the page image); mansuctudo → by Claude Haiku 5.5 (read from the page image); mansuctudo → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | Sir 3:26 | in vanitate [detinuit] sensus illorum | in vanitate [detnuit] sensus illorum | [647](https://archive.org/details/bibliasacravulga00helzuoft/page/n647/mode/1up) |  | agrees |
+| Sir 3:32 | successus habebit [] Ignem ardentem | successus habebit [misericordia adhibenda] Ignem ardentem | [648](https://archive.org/details/bibliasacravulga00helzuoft/page/n648/mode/1up) | miseicordia → by Claude Haiku 5.5 (read from the page image); miseicordia → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | Sir 4:12 | in via [justitiæ] Et qui | in via [tustiti] et qui | [648](https://archive.org/details/bibliasacravulga00helzuoft/page/n648/mode/1up) |  | not lined up |
 | Sir 4:17 | in confirmatione [creaturæ] illius quoniam | in confirmatione [creatur] illius quoniam | [648](https://archive.org/details/bibliasacravulga00helzuoft/page/n648/mode/1up) |  | agrees |
 | Sir 4:19 | et credat [animæ] illius Et | et credat [anim] illius Et | [648](https://archive.org/details/bibliasacravulga00helzuoft/page/n648/mode/1up) |  | agrees |
@@ -1793,8 +1755,10 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Sir 23:20 | tuæ maledicas [Homo] assuetus in | tuæ maledicas [cHomo] assuetus in | [665](https://archive.org/details/bibliasacravulga00helzuoft/page/n665/mode/1up) |  | agrees |
 | Sir 23:25 | et dicens [Quis] me videt | et dicens [aQuis] me videt | [666](https://archive.org/details/bibliasacravulga00helzuoft/page/n666/mode/1up) |  | agrees |
 | Sir 23:38 | ab eo [] Sapientia laudabit | ab eo [sapientias] Sapientia laudabit | [666](https://archive.org/details/bibliasacravulga00helzuoft/page/n666/mode/1up) |  | not lined up |
+| Sir 24:4 | benedicetur dicens [] Ego ex | benedicetur dicens [primogenitam] Ego ex | [666](https://archive.org/details/bibliasacravulga00helzuoft/page/n666/mode/1up) | primogeni- → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | Sir 24:13 | mitte radices [Ab] initio et | mitte radices [in cAb] initio et | [666](https://archive.org/details/bibliasacravulga00helzuoft/page/n666/mode/1up) |  | agrees |
 | Sir 25:7 | sapientia et [gloriosus] intellectus et | sapientia et [gloriosis] intellectus et | [668](https://archive.org/details/bibliasacravulga00helzuoft/page/n668/mode/1up) |  | agrees |
+| Sir 25:17 | nequitia mulieris [] Et omnem | nequitia mulieris [declinanda] Et omnem | [668](https://archive.org/details/bibliasacravulga00helzuoft/page/n668/mode/1up) |  | reads dcclinanda |
 | Sir 25:28 | homini quieto [Ne] respicias in | homini quieto [aNe] respicias in | [668](https://archive.org/details/bibliasacravulga00helzuoft/page/n668/mode/1up) |  | agrees |
 | Sir 26:13 | illius agnoscetur [In] filia non | illius agnoscetur [aIn] filia non | [669](https://archive.org/details/bibliasacravulga00helzuoft/page/n669/mode/1up) |  | agrees |
 | Sir 26:22 | domus ejus [Lucerna] splendens super | domus eius [Jucerna] splendens super | [669](https://archive.org/details/bibliasacravulga00helzuoft/page/n669/mode/1up) |  | reads lucerna |
@@ -1810,7 +1774,9 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Sir 33:20 | vita tua [et] non dederis | vita tua [in] non dederis | [675](https://archive.org/details/bibliasacravulga00helzuoft/page/n675/mode/1up) |  | agrees |
 | Sir 33:20 | ne forte [pœniteat] te et | ne forte [ponite at] te et | [675](https://archive.org/details/bibliasacravulga00helzuoft/page/n675/mode/1up) | poniteat → split; poniteat → split | agrees |
 | Sir 33:26 | quærit requiescere [laxa] manus illi | quærit requiescere [axa] manus illi | [675](https://archive.org/details/bibliasacravulga00helzuoft/page/n675/mode/1up) |  | reads saxa |
+| Sir 33:33 | illum nescis [] Vana spes | illum nescis [o] Vana spes | [676](https://archive.org/details/bibliasacravulga00helzuoft/page/n676/mode/1up) |  | not lined up |
 | Sir 34:20 | casus exaltans [animam] et illuminans | casus exaltans [znimam] et illuminans | [676](https://archive.org/details/bibliasacravulga00helzuoft/page/n676/mode/1up) |  | agrees |
+| Sir 34:20 | et benedictionem [] Immolantis ex | et benedictionem [oblatione maculata] Immolantis ex | [676](https://archive.org/details/bibliasacravulga00helzuoft/page/n676/mode/1up) | oblatione → by Claude Haiku 5.5 (read from the page image); oblatione → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | Sir 34:27 | effundit sanguinem [et] qui fraudem | effundit sanguinem [det] qui fraudem | [676](https://archive.org/details/bibliasacravulga00helzuoft/page/n676/mode/1up) |  | agrees |
 | Sir 34:31 | quis exaudiet [] Qui conservat | quis exaudiet [saciio] Qui conservat | [676](https://archive.org/details/bibliasacravulga00helzuoft/page/n676/mode/1up) |  | not lined up |
 | Sir 35:22 | non elongabit [et] judicabit justos | non elongabit [sed] iudicabit iustos | [677](https://archive.org/details/bibliasacravulga00helzuoft/page/n677/mode/1up) |  | agrees |
@@ -1829,9 +1795,11 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Sir 43:29 | sermonum ipse [est] in omnibus | sermonum ipse [] in omnibus | [685](https://archive.org/details/bibliasacravulga00helzuoft/page/n685/mode/1up) |  |  |
 | Sir 43:35 | enim comprehendetis [Quis] videbit eum | enim comprehendetis [aQuis] videbit eum | [685](https://archive.org/details/bibliasacravulga00helzuoft/page/n685/mode/1up) |  | agrees |
 | Sir 44:16 | gentibus pœnitentiam [Noë] inventus est | gentibus pœnitentiam [tentiam bNoe] inventus est | [686](https://archive.org/details/bibliasacravulga00helzuoft/page/n686/mode/1up) |  | agrees |
+| Sir 44:20 | caro Abraham [] magnus pater | caro Abraham [aAbraham] magnus pater | [686](https://archive.org/details/bibliasacravulga00helzuoft/page/n686/mode/1up) |  | reads 4Abraham |
 | Sir 44:21 | testamentum et [in] tentatione inventus | testamentum et [tin] tentatione inventus | [686](https://archive.org/details/bibliasacravulga00helzuoft/page/n686/mode/1up) |  | agrees |
 | Sir 45:27 | ejus et [hæreditas Phinees] filius Eleazari | eius et [hereditas cPhinees] filius Eleazari | [687](https://archive.org/details/bibliasacravulga00helzuoft/page/n687/mode/1up) |  | agrees |
 | Sir 46:2 | insurgentes hostes [ut] consequeretur hæreditatem | insurgentes hostes [wut] consequeretur hereditatem | [687](https://archive.org/details/bibliasacravulga00helzuoft/page/n687/mode/1up) |  | agrees |
+| Sir 46:12 | sancto Deo [] Et judices | sancto Deo [iudicibus] Et iudices | [688](https://archive.org/details/bibliasacravulga00helzuoft/page/n688/mode/1up) |  | not lined up |
 | Sir 47:1 | Post hæc [surrexit] Nathan propheta | Post hæc [asurrexit] Nathan propheta | [688](https://archive.org/details/bibliasacravulga00helzuoft/page/n688/mode/1up) |  | agrees |
 | Sir 47:20 | Collegisti quasi [auricalcum] aurum et | Collegisti quasi [aurichaleum] aurum et | [689](https://archive.org/details/bibliasacravulga00helzuoft/page/n689/mode/1up) |  | agrees |
 | Sir 47:23 | imperium bipartitum [et] ex Ephraim | imperium bipartitum [bet] ex Ephraim | [689](https://archive.org/details/bibliasacravulga00helzuoft/page/n689/mode/1up) |  | agrees |
@@ -1840,7 +1808,10 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Sir 48:14 | verbum aliquod [et] mortuum prophetavit | verbum aliquod [ket] mortuum prophetavit | [689](https://archive.org/details/bibliasacravulga00helzuoft/page/n689/mode/1up) |  | agrees |
 | Sir 48:19 | aquam puteum [In] diebus ipsius | aquam puteum [e di aIn] diebus ipsius | [689](https://archive.org/details/bibliasacravulga00helzuoft/page/n689/mode/1up) |  | not lined up |
 | Sir 48:26 | conspectu Dei [In] diebus ipsius | conspectu Dei [cIn] diebus ipsius | [690](https://archive.org/details/bibliasacravulga00helzuoft/page/n690/mode/1up) |  | agrees |
+| Sir 49:9 | et renovare [] Ezechiel qui | et renovare [Ezechiele] Ezechiel qui | [690](https://archive.org/details/bibliasacravulga00helzuoft/page/n690/mode/1up) | Ezcchicle, → by Claude Haiku 5.5 (read from the page image) | not lined up |
+| Sir 49:11 | rectas vias [] Et duodecim | rectas vias [dnen] Et duodecim | [690](https://archive.org/details/bibliasacravulga00helzuoft/page/n690/mode/1up) |  | not lined up |
 | Sir 49:15 | Nehemias in [memoriam] multi temporis | Nehemias in [memoria] multi temporis | [690](https://archive.org/details/bibliasacravulga00helzuoft/page/n690/mode/1up) |  | agrees |
+| Sir 49:15 | domos nostras [] Nemo natus | domos nostras [Heno] Nemo natus | [690](https://archive.org/details/bibliasacravulga00helzuoft/page/n690/mode/1up) |  | not lined up |
 | Sir 50:29 | filius Sirach [Jerosolymita] qui renovavit | filius Sirach [lerosolymita] qui renovavit | [691](https://archive.org/details/bibliasacravulga00helzuoft/page/n691/mode/1up) |  | agrees |
 | Sir 50:29 | corde suo [] Beatus qui | corde suo [et commendatur] Beatus qui | [691](https://archive.org/details/bibliasacravulga00helzuoft/page/n691/mode/1up) | ctcommen30 → by Claude Haiku 5.5 (read from the page image); ctcommen30 → by Claude Haiku 5.5 (read from the page image) | reads commen20 |
 | Sir 51:21 | eam Inclinavi [modico] aurem meam | eam Inclinavi [modice] aurem meam | [692](https://archive.org/details/bibliasacravulga00helzuoft/page/n692/mode/1up) |  | agrees |
@@ -1864,19 +1835,26 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Is 13:21 | requiescent ibi [bestiæ] et replebuntur | requiescent ibi [bestim] et replebuntur | [703](https://archive.org/details/bibliasacravulga00helzuoft/page/n703/mode/1up) |  | agrees |
 | Is 14:1 | humum suam [adjungetur] advena ad | humum suam [] advena ad | [703](https://archive.org/details/bibliasacravulga00helzuoft/page/n703/mode/1up) |  |  |
 | Is 14:6 | virgam dominantium [cædentem] populos in | virgam dominantium [c dentem] populos in | [703](https://archive.org/details/bibliasacravulga00helzuoft/page/n703/mode/1up) |  | reads eo cdentem |
+| Is 14:9 | adventus tui [] suscitavit tibi | adventus tui [Baby] suscitavit tibi | [704](https://archive.org/details/bibliasacravulga00helzuoft/page/n704/mode/1up) |  | not lined up |
+| Is 14:16 | teque prospicient [] Numquid iste | teque prospicient [eiusattonti] Numquid iste | [704](https://archive.org/details/bibliasacravulga00helzuoft/page/n704/mode/1up) |  | not lined up |
+| Is 14:24 | exercituum dicens [] Si non | exercituum dicens [Palæstina] Si non | [704](https://archive.org/details/bibliasacravulga00helzuoft/page/n704/mode/1up) |  | not lined up |
+| Is 14:29 | percussoris tui [] de radice | percussoris tui [secura] de radice | [704](https://archive.org/details/bibliasacravulga00helzuoft/page/n704/mode/1up) |  | not lined up |
 | Is 15:8 | ad puteum [Elim] clamor ejus | ad Puteum [Olim] clamor eius | [705](https://archive.org/details/bibliasacravulga00helzuoft/page/n705/mode/1up) | Elim → letter-swap | agrees |
 | Is 17:1 | acervus lapidum [in] ruina Derelictæ | acervus lapidum [] ruina Derelictæ | [706](https://archive.org/details/bibliasacravulga00helzuoft/page/n706/mode/1up) |  |  |
 | Is 18:7 | a gente [exspectante exspectante] et conculcata | a gente [expectante expectante honorabunt] et conculcata | [707](https://archive.org/details/bibliasacravulga00helzuoft/page/n707/mode/1up) | expectante, → by Claude Haiku 5.5 (read from the page image); expectante → by Claude Haiku 5.5 (read from the page image); t → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | Is 19:16 | illa erit [Ægyptus] quasi mulieres | illa erit [Zgyptus] quasi mulieres | [707](https://archive.org/details/bibliasacravulga00helzuoft/page/n707/mode/1up) |  | agrees |
 | Is 19:19 | in medio [terræ] Ægypti et | in medio [Terr] Ægypti et | [707](https://archive.org/details/bibliasacravulga00helzuoft/page/n707/mode/1up) |  | agrees |
 | Is 19:20 | a facie [tribulationis] et mittet | a facie [tribulantis] et mittet | [707](https://archive.org/details/bibliasacravulga00helzuoft/page/n707/mode/1up) |  | agrees |
+| Is 19:22 | sanabit eos [] In die | sanabit eos [deptuset] In die | [708](https://archive.org/details/bibliasacravulga00helzuoft/page/n708/mode/1up) |  | not lined up |
 | Is 19:23 | intrabit Assyrius [Ægyptum] et Ægyptius | intrabit Assyrius [Zgyptum] et ægyptius | [708](https://archive.org/details/bibliasacravulga00helzuoft/page/n708/mode/1up) |  | agrees |
-| Is 21:12 | de nocte [] Dixit custos | de nocte [Y] Dixit custos | [708](https://archive.org/details/bibliasacravulga00helzuoft/page/n708/mode/1up) |  | not lined up |
+| Is 19:24 | medio terræ [] cui benedixit | medio terræ [Dei] cui benedixit | [708](https://archive.org/details/bibliasacravulga00helzuoft/page/n708/mode/1up) |  | reads Dortunt |
+| Is 21:11 | de nocte [] Dixit custos | de nocte [statim Y] Dixit custos | [708](https://archive.org/details/bibliasacravulga00helzuoft/page/n708/mode/1up) |  | not lined up |
 | Is 21:16 | in anno [] mercenarii et | in anno [ga] mercenarii et | [709](https://archive.org/details/bibliasacravulga00helzuoft/page/n709/mode/1up) |  | not lined up |
 | Is 22:15 | Sobnam præpositum [] templi et | Sobnam præpositum [remot onem] templi et | [709](https://archive.org/details/bibliasacravulga00helzuoft/page/n709/mode/1up) |  | not lined up |
 | Is 22:19 | deponam te [] Et erit | deponam te [Eliacim] Et erit | [710](https://archive.org/details/bibliasacravulga00helzuoft/page/n710/mode/1up) |  | not lined up |
 | Is 24:11 | deserta est [omnia] lætitia translatum | deserta est [omnis] lætitia translatum | [711](https://archive.org/details/bibliasacravulga00helzuoft/page/n711/mode/1up) |  | agrees |
 | Is 24:23 | fuerit glorificatus [] Domine Deus | fuerit glorificatus [Deum salvatorem laudant] Domine Deus | [712](https://archive.org/details/bibliasacravulga00helzuoft/page/n712/mode/1up) | Deumsalva-25, → by Claude Opus 5.5 (read from the page image); Deumsalva-25, → by Claude Opus 5.5 (read from the page image); Deumsalva-25, → by Claude Opus 5.5 (read from the page image) | not lined up |
+| Is 25:5 | marcescere facies [] Et faciet | marcescere facies [cumu] Et faciet | [712](https://archive.org/details/bibliasacravulga00helzuoft/page/n712/mode/1up) |  | agrees |
 | Is 26:9 | spiritu meo [in] præcordiis meis | spiritu meo [] præcordiis meis | [712](https://archive.org/details/bibliasacravulga00helzuoft/page/n712/mode/1up) |  |  |
 | Is 28:5 | devorabit illud [In] die illa | devorabit illud [n] die illa | [714](https://archive.org/details/bibliasacravulga00helzuoft/page/n714/mode/1up) |  | not lined up |
 | Is 28:8 | Omnes enim [mensæ] repletæ sunt | Omnes enim [mens] repletæ sunt | [714](https://archive.org/details/bibliasacravulga00helzuoft/page/n714/mode/1up) |  | agrees |
@@ -1898,10 +1876,9 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Is 34:13 | domibus ejus [spinæ] et urticæ | domibus eius [spinm] et urticæ | [721](https://archive.org/details/bibliasacravulga00helzuoft/page/n721/mode/1up) |  | agrees |
 | Is 36:1 | ascendit Sennacherib [] rex Assyriorum | ascendit Sennacherib [Blaspnemiss] rex Assyriorum | [721](https://archive.org/details/bibliasacravulga00helzuoft/page/n721/mode/1up) |  | reads Dlaspembe |
 | Is 37:21 | Dominus Deus [] Israël Pro | Dominus Deus [rer] Israel Pro | [723](https://archive.org/details/bibliasacravulga00helzuoft/page/n723/mode/1up) |  | agrees |
-| Is 37:37 | rex Assyriorum [et] habitavit in | rex Assyriorum [] habitavit in | [724](https://archive.org/details/bibliasacravulga00helzuoft/page/n724/mode/1up) |  |  |
-| Is 38:2 | ad parietem [et] oravit ad | ad parietem [] oravit ad | [724](https://archive.org/details/bibliasacravulga00helzuoft/page/n724/mode/1up) |  |  |
-| Is 38:21 | super vulnus [et] sanaretur Et | super vulnus [] sanaretur Et | [724](https://archive.org/details/bibliasacravulga00helzuoft/page/n724/mode/1up) |  |  |
 | Is 40:18 | ergo similem [fecisti] Deum aut | ergo similem [fecistis] Deum aut | [726](https://archive.org/details/bibliasacravulga00helzuoft/page/n726/mode/1up) |  | agrees |
+| Is 40:20 | non moveatur [] Numquid non | non moveatur [minus] Numquid non | [726](https://archive.org/details/bibliasacravulga00helzuoft/page/n726/mode/1up) | Dminus → note-mark | reads inu |
+| Is 40:26 | reliquum fuit [] Quare dicis | reliquum fuit [Iza] Quare dicis | [726](https://archive.org/details/bibliasacravulga00helzuoft/page/n726/mode/1up) |  | reads aquo |
 | Is 41:4 | Ego Dominus [primus] et novissimus | Ego Dominus [bprimus] et novissimus | [726](https://archive.org/details/bibliasacravulga00helzuoft/page/n726/mode/1up) |  | agrees |
 | Is 41:9 | vocavi te [] et dixi | vocavi te [rp] et dixi | [727](https://archive.org/details/bibliasacravulga00helzuoft/page/n727/mode/1up) |  | not lined up |
 | Is 41:9 | et dixi [tibi] Servus meus | et dixi [tibiz] Servus meus | [727](https://archive.org/details/bibliasacravulga00helzuoft/page/n727/mode/1up) |  | agrees |
@@ -1945,32 +1922,12 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Is 65:12 | nolui elegistis [] Propter hoc | nolui elegistis [I] Propter hoc | [747](https://archive.org/details/bibliasacravulga00helzuoft/page/n747/mode/1up) |  | not lined up |
 | Is 65:24 | cum eis [Eritque] antequam clament | cum eis [cEritque] antequam clament | [747](https://archive.org/details/bibliasacravulga00helzuoft/page/n747/mode/1up) |  | agrees |
 | Is 65:25 | pascentur simul [leo] et bos | pascentur simul [eo] et bos | [747](https://archive.org/details/bibliasacravulga00helzuoft/page/n747/mode/1up) |  | agrees |
+| Is 66:1 | pedum meorum [] Quæ est | pedum meorum [sed internus] quæ est | [748](https://archive.org/details/bibliasacravulga00helzuoft/page/n748/mode/1up) | $inemus → by Claude Opus 5.5 (read from the page image); $inemus → by Claude Opus 5.5 (read from the page image) | reads internis |
+| Is 66:14 | inimicis suis [] Quia ecce | inimicis suis [cnsumptio] Quia ecce | [748](https://archive.org/details/bibliasacravulga00helzuoft/page/n748/mode/1up) |  | reads eomptio |
 | Is 66:19 | ad insulas [] longe ad | ad insulas [orum] longe ad | [748](https://archive.org/details/bibliasacravulga00helzuoft/page/n748/mode/1up) | 2onge, → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Is 66:19 | meam Et [annuntiabunt] gloriam meam | meam Et [annum ciabunt] gloriam meam | [748](https://archive.org/details/bibliasacravulga00helzuoft/page/n748/mode/1up) | annun66, → letter-swap | agrees |
-| Jr 1:1 | in Anathoth [in] terra Benjamin | in Anathoth [] Terra Beniamin | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:2 | diebus Josiæ [filii Amon] regis Juda | diebus Iosiæ [Amen] regis Iuda | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) | Amon → letter-swap | agrees |
-| Jr 1:3 | in diebus [Joakim] filii Josiæ | in diebus [] filii Iosiæ | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:3 | anni Sedeciæ [filii] Josiæ regis | anni Sedeciæ [] Iosiæ regis | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:5 | te formarem [in] utero novi | te formarem [] utero novi | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:6 | puer ego [sum] Et dixit | puer ego [] Et dixit | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:7 | omnia quæ [mittam] te ibis | omnia quæ [] te ibis | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:8 | Ne timeas [a facie] eorum quia | Ne timeas [] eorum quia | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:9 | misit Dominus [manum] suam et | misit Dominus [] suam et | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:9 | verba mea [in ore] tuo ecce | verba mea [] tuo ecce | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
+| Jr 1:2 | Josiæ filii [Amon] regis Juda | Iosiæ filii [Amen] regis Iuda | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) | Amon → letter-swap | agrees |
 | Jr 1:10 | super regna [ut] evellas et | super regna [aut] evellas et | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) | aut → by Claude Haiku 5.5 (read from the page image) | reads eut |
-| Jr 1:11 | Jeremia Et [dixi] Virgam vigilantem | Ieremia Et [] Virgam vigilantem | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:12 | vidisti quia [vigilabo] ego super | vidisti quia [] ego super | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:13 | verbum Domini [secundo] ad me | verbum Domini [] ad me | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:13 | video et [faciem] ejus a | video et [] eius a | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:14 | aquilone pandetur [malum] super omnes | Aquilone pandetur [] super omnes | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:15 | solium suum [in] introitu portarum | solium suum [] introitu portarum | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:16 | omnem malitiam [eorum] qui dereliquerunt | omnem malitiam [] qui dereliquerunt | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:16 | opus manuum [suarum] Tu ergo | opus manuum [] Tu ergo | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:18 | vultum eorum [Ego] quippe dedi | vultum eorum [] quippe dedi | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:18 | ferream et [in] murum æreum | ferream et [] murum æreum | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 1:19 | prævalebunt quia [ego] tecum sum | prævalebunt quia [] tecum sum | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 2:2 | miserans adolescentiam [tuam] et caritatem | miserans adolescentiam [] et charitatem | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
-| Jr 2:2 | in terra [quæ] non seminatur | in terra [] non seminatur | [750](https://archive.org/details/bibliasacravulga00helzuoft/page/n750/mode/1up) |  |  |
 | Jr 2:14 | est in [prædam] Super eum | est in [prpdam] Super eum | [751](https://archive.org/details/bibliasacravulga00helzuoft/page/n751/mode/1up) |  | agrees |
 | Jr 3:8 | eo quod [mœchata] esset aversatrix | eo quod [mochata] esset aversatrix | [752](https://archive.org/details/bibliasacravulga00helzuoft/page/n752/mode/1up) |  | agrees |
 | Jr 4:18 | dicit Dominus [Viæ] tuæ et | dicit Dominus [cViæ] tuæ et | [753](https://archive.org/details/bibliasacravulga00helzuoft/page/n753/mode/1up) |  | agrees |
@@ -1985,34 +1942,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Jr 10:6 | nec bene [Non] est similis | nec bene [eNon] est similis | [758](https://archive.org/details/bibliasacravulga00helzuoft/page/n758/mode/1up) |  | agrees |
 | Jr 10:7 | in fortitudine [Quis] non timebit | in fortitudine [tQuis] non timebit | [758](https://archive.org/details/bibliasacravulga00helzuoft/page/n758/mode/1up) |  | agrees |
 | Jr 11:2 | Juda et [ad] habitatores Jerusalem | Iuda et [] habitatores Ierusalem | [759](https://archive.org/details/bibliasacravulga00helzuoft/page/n759/mode/1up) |  |  |
-| Jr 11:14 | orare pro [populo] hoc et | orare pro [] hoc et | [759](https://archive.org/details/bibliasacravulga00helzuoft/page/n759/mode/1up) |  |  |
-| Jr 11:15 | sanctæ auferent [a te] malitias tuas | sanctæ auferent [] malitias tuas | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 11:16 | exarsit ignis [in ea] et combusta | exarsit ignis [] et combusta | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 11:17 | plantavit te [locutus] est super | plantavit te [] est super | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 11:17 | quæ fecerunt [sibi ad] irritandum me | quæ fecerunt [] irritandum me | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 11:18 | ostendisti mihi [studia] eorum Et | ostendisti mihi [] eorum Et | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 11:19 | victimam et [non] cognovi quia | victimam et [] cognovi quia | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 11:19 | lignum in [panem] ejus et | lignum in [] eius et | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 11:20 | renes et [corda] videam ultionem | renes et [] videam ultionem | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 11:21 | animam tuam [et] dicunt Non | animam tuam [] dicunt Non | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 11:23 | Et reliquiæ [non] erunt ex | Et reliquiæ [] erunt ex | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 11:23 | annum visitationis [eorum] Justus quidem | annum visitationis [] Iustus quidem | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:1 | verumtamen justa [loquar] ad te | verumtamen iusta [] ad te | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:3 | Domine nosti [me] vidisti me | Domine nosti [] vidisti me | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:3 | ad victimam [et] sanctifica eos | ad victimam [] sanctifica eos | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:5 | cum equis [cum] autem in | cum equis [] autem in | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:6 | Jordanis Nam [et] fratres tui | Iordanis Nam [] fratres tui | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:7 | dilectam animam [meam] in manu | dilectam animam [] in manu | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:8 | in silva [dedit] contra me | in silva [] contra me | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:9 | hæreditas mea [mihi] numquid avis | hereditas mea [] numquid avis | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:12 | omnes vias [deserti] venerunt vastatores | omnes vias [] venerunt vastatores | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:12 | extremo terræ [usque] ad extremum | extremo terræ [] ad extremum | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:13 | Seminaverunt triticum [et] spinas messuerunt | Seminaverunt triticum [] spinas messuerunt | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:13 | proderit Confundemini [a] fructibus vestris | proderit confundemini [] fructibus vestris | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:14 | de terra [sua et] domum Juda | de terra [] domum Iuda | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:15 | eos convertar [et] miserebor eorum | eos convertar [] miserebor eorum | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:15 | virum in [terram] suam Et | virum in [] suam Et | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
-| Jr 12:16 | in nomine [meo] Vivit Dominus | in nomine [] Vivit Dominus | [760](https://archive.org/details/bibliasacravulga00helzuoft/page/n760/mode/1up) |  |  |
 | Jr 13:12 | Israël Omnis [laguncula] implebitur vino | Israel Omnis [] implebitur vino | [761](https://archive.org/details/bibliasacravulga00helzuoft/page/n761/mode/1up) |  |  |
 | Jr 14:8 | Exspectatio Israël [] salvator ejus | Expectatio Israel [suscipiuntur] salvator eius | [762](https://archive.org/details/bibliasacravulga00helzuoft/page/n762/mode/1up) | suscipiuntu.salvator → by Claude Opus 5.5 (read from the page image) | reads nsciniuntur |
 | Jr 14:14 | isto Et [dicit] Dominus ad | isto Et [dixit] Dominus ad | [762](https://archive.org/details/bibliasacravulga00helzuoft/page/n762/mode/1up) |  | agrees |
@@ -2072,10 +2001,8 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Jr 33:5 | quos percussi [] in furore | quos percussi [ductorum] in furore | [779](https://archive.org/details/bibliasacravulga00helzuoft/page/n779/mode/1up) |  | not lined up |
 | Jr 33:8 | in quibus [dereliquerunt] mihi et | in quibus [deliquerunt] mihi et | [779](https://archive.org/details/bibliasacravulga00helzuoft/page/n779/mode/1up) |  | agrees |
 | Jr 33:15 | tempore illo [] germinare faciam | tempore illo [sacerdottum nr] germinare faciam | [779](https://archive.org/details/bibliasacravulga00helzuoft/page/n779/mode/1up) |  | not lined up |
-| Jr 33:22 | ministros meos [] Et factum | ministros meos [poenit] Et factum | [780](https://archive.org/details/bibliasacravulga00helzuoft/page/n780/mode/1up) |  | not lined up |
 | Jr 34:1 | Domino quando [Nabuchodonosor] rex Babylonis | Domino quando [NabuchoIeremia donosor] rex Babylonis | [780](https://archive.org/details/bibliasacravulga00helzuoft/page/n780/mode/1up) |  | agrees |
 | Jr 34:7 | urbes munitæ [] Verbum quod | urbes munitæ [ppu] Verbum quod | [780](https://archive.org/details/bibliasacravulga00helzuoft/page/n780/mode/1up) |  | not lined up |
-| Jr 34:13 | dicens Hæc [] dicit Dominus | dicens Hæc [populus] dicit Dominus | [780](https://archive.org/details/bibliasacravulga00helzuoft/page/n780/mode/1up) |  | not lined up |
 | Jr 34:14 | servitutis dicens [Cum] completi fuerint | servitutis dicens [aCum] completi fuerint | [780](https://archive.org/details/bibliasacravulga00helzuoft/page/n780/mode/1up) |  | agrees |
 | Jr 36:10 | in gazophylacio [Gamariæ] filii Saphan | in gazophylacio [Samariæ] filii Saphan | [782](https://archive.org/details/bibliasacravulga00helzuoft/page/n782/mode/1up) | Gamariæ → letter-swap | agrees |
 | Jr 36:11 | Michæas filius [Gamariæ] filii Saphan | Michæas filius [Samariæ] filii Saphan | [782](https://archive.org/details/bibliasacravulga00helzuoft/page/n782/mode/1up) | Gamariæ → letter-swap | agrees |
@@ -2088,10 +2015,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Jr 39:8 | et murum [] Jerusalem subverterunt | et murum [ataue] Ierusalem subverterunt | [785](https://archive.org/details/bibliasacravulga00helzuoft/page/n785/mode/1up) |  | agrees |
 | Jr 39:15 | in vestibulo [] carceris dicens | in vestibulo [In] carceris dicens | [785](https://archive.org/details/bibliasacravulga00helzuoft/page/n785/mode/1up) |  | agrees |
 | Jr 39:16 | dic Abdemelech [Æthiopi] dicens Hæc | dic Abdemelech [Zthiopi] dicens Hæc | [785](https://archive.org/details/bibliasacravulga00helzuoft/page/n785/mode/1up) |  | agrees |
-| Jr 40:7 | Ahicam terræ [] et quod | Ahicam terræ [pattun] et quod | [786](https://archive.org/details/bibliasacravulga00helzuoft/page/n786/mode/1up) |  | not lined up |
-| Jr 40:12 | multam nimis [] Johanan autem | multam nimis [Irnum] Iohanan autem | [786](https://archive.org/details/bibliasacravulga00helzuoft/page/n786/mode/1up) |  | reads T |
-| Jr 40:14 | Scito quod [] Baalis rex | Scito quod [credentem] Baalis rex | [786](https://archive.org/details/bibliasacravulga00helzuoft/page/n786/mode/1up) |  | agrees |
-| Jr 41:4 | autem die [] postquam occiderat | autem die [captivos] postquam occiderat | [786](https://archive.org/details/bibliasacravulga00helzuoft/page/n786/mode/1up) |  | not lined up |
 | Jr 43:2 | ut habitetis [illuc] Sed Baruch | ut habitetis [illic] Sed Baruch | [788](https://archive.org/details/bibliasacravulga00helzuoft/page/n788/mode/1up) | illic. → by Claude Haiku 5.5 (read from the page image) | reads illi |
 | Jr 44:17 | sacrificemus reginæ [cæli] et libemus | sacrificemus reginæ [cli] et libemus | [789](https://archive.org/details/bibliasacravulga00helzuoft/page/n789/mode/1up) |  | agrees |
 | Jr 44:26 | omni terra [Ægypti] Ecce ego | omni Terra [Zgypti] Ecce ego | [790](https://archive.org/details/bibliasacravulga00helzuoft/page/n790/mode/1up) |  | agrees |
@@ -2153,8 +2076,10 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Lam 3:34 | hominum Ut [conteret] sub pedibus | hominum Ut [contereret] sub pedibus | [805](https://archive.org/details/bibliasacravulga00helzuoft/page/n805/mode/1up) |  | agrees |
 | Lam 3:37 | Dominus ignoravit [Quis] est iste | Dominus ignoravit [aQuis] est iste | [805](https://archive.org/details/bibliasacravulga00helzuoft/page/n805/mode/1up) |  | agrees |
 | Lam 3:50 | Dominus de [cælis] Oculus meus | Dominus de [c lis] Oculus meus | [806](https://archive.org/details/bibliasacravulga00helzuoft/page/n806/mode/1up) |  | not lined up |
+| Lam 4:1 | omnium platearum [] Filii Sion | omnium platearum [peccato] Filii Sion | [806](https://archive.org/details/bibliasacravulga00helzuoft/page/n806/mode/1up) |  | agrees |
 | Lam 4:6 | peccato Sodomorum [quæ] subversa est | peccato Sodomorum [aquæ] subversa est | [807](https://archive.org/details/bibliasacravulga00helzuoft/page/n807/mode/1up) |  | agrees |
 | Lam 4:15 | habitet in [eis] Facies Domini | habitet in [] Facies Domini | [807](https://archive.org/details/bibliasacravulga00helzuoft/page/n807/mode/1up) |  |  |
+| Lam 4:20 | in gentibus [] Gaude et | in Gentibus [de] Gaude et | [808](https://archive.org/details/bibliasacravulga00helzuoft/page/n808/mode/1up) | de → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Bar 1:11 | nostri et [] orate pro | nostri et [iibio] orate pro | [809](https://archive.org/details/bibliasacravulga00helzuoft/page/n809/mode/1up) |  | not lined up |
 | Bar 2:30 | terra captivitatis [suæ] et scient | terra captivitatis [sum] et scient | [810](https://archive.org/details/bibliasacravulga00helzuoft/page/n810/mode/1up) |  | agrees |
 | Bar 2:34 | et dominabuntur [ejus] et multiplicabo | et dominabuntur [eis] et multiplicabo | [810](https://archive.org/details/bibliasacravulga00helzuoft/page/n810/mode/1up) |  | agrees |
@@ -2176,29 +2101,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ez 14:21 | Deus Quod [etsi quatuor] judicia mea | Deus Quod [et si quattuor] iudicia mea | [825](https://archive.org/details/bibliasacravulga00helzuoft/page/n825/mode/1up) |  | agrees |
 | Ez 16:61 | recordaberis viarum [] tuarum et | recordaberis viarum [tr] tuarum et | [827](https://archive.org/details/bibliasacravulga00helzuoft/page/n827/mode/1up) |  | reads m |
 | Ez 17:12 | domum exasperantem [Nescitis] quid ista | domum exasperantem [] quid ista | [827](https://archive.org/details/bibliasacravulga00helzuoft/page/n827/mode/1up) |  |  |
-| Ez 17:19 | Dominus Deus [Vivo] ego quoniam | Dominus Deus [] ego quoniam | [827](https://archive.org/details/bibliasacravulga00helzuoft/page/n827/mode/1up) |  |  |
-| Ez 17:20 | et comprehendetur [in] sagena mea | et comprehendetur [] sagena mea | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 17:20 | in prævaricatione [qua] despexit me | in prævaricatione [] despexit me | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 17:21 | Dominus locutus [sum] Hæc dicit | Dominus locutus [] Hæc dicit | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 17:22 | et ponam [de] vertice ramorum | et ponam [] vertice ramorum | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 17:22 | montem excelsum [et] eminentem In | montem excelsum [] eminentem In | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 17:23 | in germen [et] faciet fructum | in germen [] faciet fructum | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 17:23 | omnes volucres [et] universum volatile | omnes volucres [] universum volatile | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 17:24 | scient omnia [ligna] regionis quia | scient omnia [] regionis quia | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 18:3 | Dominus Deus [si] erit ultra | Dominus Deus [] erit ultra | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 18:4 | omnes animæ [meæ] sunt ut | omnes animæ [] sunt ut | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 18:6 | uxorem proximi [sui] non violaverit | uxorem proximi [] non violaverit | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 18:7 | et hominem [non] contristaverit pignus | et hominem [] contristaverit pignus | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 18:8 | non commodaverit [et] amplius non | non commodaverit [] amplius non | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 18:10 | fecerit unum [de] istis et | fecerit unum [] istis et | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 18:11 | montibus comedentem [et] uxorem proximi | montibus comedentem [] uxorem proximi | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 18:15 | oculos suos [non] levaverit ad | oculos suos [] levaverit ad | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 18:17 | patris sui [sed] vita vivet | patris sui [] vita vivet | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 18:19 | Videlicet quia [filius] judicium et | Videlicet quia [] iudicium et | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 18:19 | et fecit [illa] vivet vita | et fecit [] vivet vita | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 18:20 | super eum [erit] et impietas | super eum [] et impietas | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 18:21 | quæ operatus [est] et custodierit | quæ operatus [] et custodierit | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
-| Ez 18:21 | vita vivet [et] non morietur | vita vivet [] non morietur | [828](https://archive.org/details/bibliasacravulga00helzuoft/page/n828/mode/1up) |  |  |
 | Ez 18:24 | Omnes justitiæ [] ejus quas | omnes iustitiæ [ps] eius quas | [829](https://archive.org/details/bibliasacravulga00helzuoft/page/n829/mode/1up) |  | reads Imoriottr |
 | Ez 18:29 | Non est [æqua] via Domini | Non est [qua] via Domini | [829](https://archive.org/details/bibliasacravulga00helzuoft/page/n829/mode/1up) |  | agrees |
 | Ez 18:31 | omnes prævaricationes [vestras] in quibus | omnes prævaricationes [] in quibus | [829](https://archive.org/details/bibliasacravulga00helzuoft/page/n829/mode/1up) |  |  |
@@ -2256,46 +2158,10 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Ez 36:38 | sanctum ut [gregem] Jerusalem in | sanctum ut [] Ierusalem in | [847](https://archive.org/details/bibliasacravulga00helzuoft/page/n847/mode/1up) |  |  |
 | Ez 37:16 | sume tibi [] lignum unum | sume tibi [re] lignum unum | [847](https://archive.org/details/bibliasacravulga00helzuoft/page/n847/mode/1up) |  | reads deobus |
 | Ez 37:25 | habitabunt super [] terram quam | habitabunt super [nabitabunt] terram quam | [847](https://archive.org/details/bibliasacravulga00helzuoft/page/n847/mode/1up) |  | not lined up |
-| Ez 37:26 | illis fœdus [pacis] pactum sempiternum | illis fœdus [] pactum sempiternum | [847](https://archive.org/details/bibliasacravulga00helzuoft/page/n847/mode/1up) |  |  |
-| Ez 37:27 | erit tabernaculum [meum] in eis | erit tabernaculum [] in eis | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 37:28 | gentes quia [ego] Dominus sanctificator | Gentes quia [] Dominus sanctificator | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 37:28 | medio eorum [in] perpetuum Et | medio eorum [] perpetuum Et | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:2 | pone faciem [tuam] contra Gog | pone faciem [] contra Gog | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
 | Ez 38:2 | Gog terram [Magog] principem capitis | Gog terram [Magos] principem capitis | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) | Magog, → letter-swap | agrees |
-| Ez 38:2 | et vaticinare [de eo] Et dices | et vaticinare [] et dices | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
 | Ez 38:3 | ad eum [Hæc] dicit Dominus | ad eum [Hc] dicit Dominus | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  | agrees |
-| Ez 38:3 | Gog principem [capitis] Mosoch et | Gog principem [] Mosoch et | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:4 | maxillis tuis [et] educam te | maxillis tuis [] educam te | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
 | Ez 38:6 | et galeati [Gomer] et universa | et galeati [Gomor] et universa | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) | Gomer, → letter-swap | agrees |
-| Ez 38:6 | universa agmina [ejus] domus Thogorma | universa agmina [] domus Thogorma | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:6 | ejus domus [] Thogorma latera | agmina domus [Thogorma] Thogorma latera | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) | damu- → by Claude Haiku 5.5 (read from the page image) | not lined up |
-| Ez 38:6 | populique multi [tecum] Præpara et | populique multi [] Præpara et | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:7 | quæ coacervata [est ad] te et | quæ coacervata [] te et | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:8 | de populis [multis] ad montes | de populis [] ad montes | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:8 | educta est [et] habitabunt in | educta est [] habitabunt in | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:9 | quasi tempestas [venies] et quasi | quasi tempestas [] et quasi | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:9 | populi multi [tecum] Hæc dicit | populi multi [] Hæc dicit | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:10 | cor tuum [et] cogitabis cogitationem | cor tuum [] cogitabis cogitationem | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:11 | muro vectes [et] portæ non | muro vectes [] portæ non | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:12 | inferas manum [tuam] super eos | inferas manum [] super eos | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:13 | tibi Numquid [ad] sumenda spolia | tibi Numquid [] sumenda spolia | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:13 | congregasti multitudinem [tuam] ut tollas | congregasti multitudinem [] ut tollas | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:13 | atque substantiam [et] diripias manubias | atque substantiam [] diripias manubias | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:14 | dices ad [Gog] Hæc dicit | dices ad [] Hæc dicit | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:14 | habitaverit populus [meus] Israël confidenter | habitaverit populus [] Israel confidenter | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:15 | aquilonis tu [et] populi multi | Aquilonis tu [] populi multi | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:16 | ut sciant [gentes] me cum | ut sciant [] me cum | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:17 | qui prophetaverunt [in] diebus illorum | qui prophetaverunt [] diebus illorum | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:18 | illa in [die] adventus Gog | illa in [] adventus Gog | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:18 | ascendet indignatio [mea in] furore meo | ascendet indignatio [] furore meo | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:19 | in die [illa] erit commotio | in die [] erit commotio | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:20 | facie mea [pisces] maris et | facie mea [] maris et | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:20 | subvertentur montes [et] cadent sepes | subvertentur montes [] cadent sepes | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:21 | convocabo adversus [eum in] cunctis montibus | convocabo adversus [] cunctis montibus | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:21 | gladius uniuscujusque [in] fratrem suum | gladius uniuscuiusque [] fratrem suum | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:22 | imbre vehementi [et] lapidibus immensis | imbre vehementi [] lapidibus immensis | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:22 | exercitum ejus [et] super populos | exercitum eius [] super populos | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
-| Ez 38:23 | et sanctificabor [et] notus ero | et sanctificabor [] notus ero | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) |  |  |
+| Ez 38:6 | ejus domus [] Thogorma latera | eius domus [Thogorma] Thogorma latera | [848](https://archive.org/details/bibliasacravulga00helzuoft/page/n848/mode/1up) | damu- → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | Ez 40:1 | hac die [facta] est super | hac die [] est super | [849](https://archive.org/details/bibliasacravulga00helzuoft/page/n849/mode/1up) |  |  |
 | Ez 40:47 | latitudine centum [] cubitorum per | latitudine centum [et] cubitorum per | [851](https://archive.org/details/bibliasacravulga00helzuoft/page/n851/mode/1up) |  | agrees |
 | Ez 42:1 | et contra [ædem] vergentem ad | et contra [dem] vergentem ad | [852](https://archive.org/details/bibliasacravulga00helzuoft/page/n852/mode/1up) |  | agrees |
@@ -2381,12 +2247,11 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Dn 13:62 | adversus proximum [ut] facerent secundum | adversus proximum [but] facerent secundum | [876](https://archive.org/details/bibliasacravulga00helzuoft/page/n876/mode/1up) |  | agrees |
 | Dn 14:22 | templum ejus [Et] erat draco | templum eius [Kt] erat draco | [877](https://archive.org/details/bibliasacravulga00helzuoft/page/n877/mode/1up) |  | agrees |
 | Dn 14:32 | pulmentum et [] intriverat panes | pulmentum et [a ome] intriverat panes | [877](https://archive.org/details/bibliasacravulga00helzuoft/page/n877/mode/1up) |  | not lined up |
+| Os 1:1 | regis Israël [] Principium loquendi | regis Israel [uxor] Principium loquendi | [878](https://archive.org/details/bibliasacravulga00helzuoft/page/n878/mode/1up) |  | reads Gomruxr |
 | Os 1:3 | et accepit [Gomer] filiam Debelaim | et accepit [Gomor] filiam Debelaim | [878](https://archive.org/details/bibliasacravulga00helzuoft/page/n878/mode/1up) | Gomer → letter-swap | agrees |
 | Os 2:14 | et loquar [] ad cor | et loquar [sed] ad cor | [879](https://archive.org/details/bibliasacravulga00helzuoft/page/n879/mode/1up) | loquarsed → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Os 2:18 | nominis eorum [Et] percutiam cum | nominis eorum [ft] percutiam cum | [879](https://archive.org/details/bibliasacravulga00helzuoft/page/n879/mode/1up) |  | agrees |
 | Os 3:4 | ephod et [sine] theraphim Et | ephod et [] theraphim et | [879](https://archive.org/details/bibliasacravulga00helzuoft/page/n879/mode/1up) |  |  |
-| Os 4:15 | in Galgala [et] ne ascenderitis | in Galgala [] ne ascenderitis | [880](https://archive.org/details/bibliasacravulga00helzuoft/page/n880/mode/1up) |  |  |
-| Os 4:16 | quasi agnum [in] latitudine Particeps | quasi agnum [] latitudine Particeps | [880](https://archive.org/details/bibliasacravulga00helzuoft/page/n880/mode/1up) |  |  |
 | Os 5:11 | judicio quoniam [cœpit] abire post | iudicio quoniam [copit] abire post | [880](https://archive.org/details/bibliasacravulga00helzuoft/page/n880/mode/1up) |  | reads ecpit |
 | Os 5:14 | ego quasi [leæna] Ephraim et | ego quasi [lemna] Ephraim et | [881](https://archive.org/details/bibliasacravulga00helzuoft/page/n881/mode/1up) |  | agrees |
 | Os 6:1 | revertamur ad [] Dominum quia | revertamur ad [revertentur] Dominum quia | [881](https://archive.org/details/bibliasacravulga00helzuoft/page/n881/mode/1up) |  | reads rDreriontur |
@@ -2396,8 +2261,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Os 10:8 | dicent montibus [Operite] nos et | dicent montibus [cOperite] nos et | [883](https://archive.org/details/bibliasacravulga00helzuoft/page/n883/mode/1up) |  | agrees |
 | Os 10:10 | corripiam eos [congregabuntur] super eos | corripiam eos [] super eos | [883](https://archive.org/details/bibliasacravulga00helzuoft/page/n883/mode/1up) |  |  |
 | Os 11:1 | eum et [ex] Ægypto vocavi | eum et [bex] Ægypto vocavi | [884](https://archive.org/details/bibliasacravulga00helzuoft/page/n884/mode/1up) |  | agrees |
-| Os 11:4 | in vinculis [caritatis et] ero eis | in vinculis [charitatis] ero eis | [884](https://archive.org/details/bibliasacravulga00helzuoft/page/n884/mode/1up) |  | agrees |
-| Os 11:6 | electos ejus [et] comedet capita | electos eius [] comedet capita | [884](https://archive.org/details/bibliasacravulga00helzuoft/page/n884/mode/1up) |  |  |
 | Os 12:3 | reddet ei [In] utero supplantavit | reddet ei [aIn] utero supplantavit | [884](https://archive.org/details/bibliasacravulga00helzuoft/page/n884/mode/1up) |  | agrees |
 | Os 12:12 | sulcos agri [Fugit] Jacob in | sulcos agri [eFugit] Iacob in | [884](https://archive.org/details/bibliasacravulga00helzuoft/page/n884/mode/1up) |  | agrees |
 | Os 13:1 | mortuus est [] Et nunc | mortuus est [d] Et nunc | [885](https://archive.org/details/bibliasacravulga00helzuoft/page/n885/mode/1up) |  | not lined up |
@@ -2407,7 +2270,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Joel 2:19 | replebimini eis [] et non | replebimini eis [abundabunt] et non | [887](https://archive.org/details/bibliasacravulga00helzuoft/page/n887/mode/1up) | eis:,,unt. → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | Joel 2:28 | vestri et [filiæ] vestræ senes | vestri et [filim] vestræ senes | [888](https://archive.org/details/bibliasacravulga00helzuoft/page/n888/mode/1up) |  | agrees |
 | Joel 3:13 | in circuitu [Mittite] falces quoniam | in circuitu [aMittite] falces quoniam | [889](https://archive.org/details/bibliasacravulga00helzuoft/page/n889/mode/1up) |  | agrees |
-| Am 1:1 | super Israël [in] diebus Oziæ | super Israel [] diebus Oziæ | [890](https://archive.org/details/bibliasacravulga00helzuoft/page/n890/mode/1up) |  |  |
 | Am 2:10 | possideretis terram [Amorrhæi] Et suscitavi | possideretis Terram [Amorrhs i] Et suscitavi | [891](https://archive.org/details/bibliasacravulga00helzuoft/page/n891/mode/1up) |  | not lined up |
 | Am 4:8 | dicit Dominus [] Percussi vos | dicit Dominus [a] Percussi vos | [892](https://archive.org/details/bibliasacravulga00helzuoft/page/n892/mode/1up) |  | not lined up |
 | Am 4:12 | tibi Israël [] postquam autem | tibi Israel [A] postquam autem | [893](https://archive.org/details/bibliasacravulga00helzuoft/page/n893/mode/1up) |  | not lined up |
@@ -2416,6 +2278,8 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Am 5:18 | dicit Dominus [Væ] desiderantibus diem | dicit Dominus [eVæ] desiderantibus diem | [893](https://archive.org/details/bibliasacravulga00helzuoft/page/n893/mode/1up) |  | agrees |
 | Am 5:18 | non lux [] Quomodo si | non lux [LM] Quomodo si | [893](https://archive.org/details/bibliasacravulga00helzuoft/page/n893/mode/1up) |  | not lined up |
 | Am 6:2 | descendite in [Geth Palæstinorum] et ad | descendite in [Seth Palæsthinorum] et ad | [894](https://archive.org/details/bibliasacravulga00helzuoft/page/n894/mode/1up) | Geth → letter-swap | agrees |
+| Am 6:11 | nominis Domini [] Quia ecce | nominis Domini [qui] Quia ecce | [894](https://archive.org/details/bibliasacravulga00helzuoft/page/n894/mode/1up) |  | reads muibus |
+| Am 7:5 | Et dixi [Domine] Deus quiesce | Et dixi [Dominetur] Deus quiesce | [895](https://archive.org/details/bibliasacravulga00helzuoft/page/n895/mode/1up) | Domine → joined | reads Domine |
 | Am 8:2 | pomorum Et [] dixit Quid | pomorum Et [Finis] dixit Quid | [895](https://archive.org/details/bibliasacravulga00helzuoft/page/n895/mode/1up) | EtFinis → by Claude Opus 5.5 (read from the page image) | reads ronii |
 | Am 8:5 | venundabimus merces [et] sabbatum et | venundabimus merces [] sabbatum et | [895](https://archive.org/details/bibliasacravulga00helzuoft/page/n895/mode/1up) |  |  |
 | Am 8:7 | finem omnia [] opera eorum | finem omnia [at me] opera eorum | [895](https://archive.org/details/bibliasacravulga00helzuoft/page/n895/mode/1up) | ,atme.. → split; ,atme.. → split | agrees |
@@ -2431,7 +2295,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Mch 1:8 | et nudus [] faciam planctum | et nudus [A] faciam planctum | [900](https://archive.org/details/bibliasacravulga00helzuoft/page/n900/mode/1up) |  | reads tiitatm |
 | Mch 1:10 | Jerusalem In [Geth] nolite annuntiare | Ierusalem In [Seth] nolite annunciare | [900](https://archive.org/details/bibliasacravulga00helzuoft/page/n900/mode/1up) | Geth → letter-swap | agrees |
 | Mch 1:14 | emissarios super [hæreditatem Geth] domus mendacii | emissarios super [hereditatem Seth] domus Mendacii | [900](https://archive.org/details/bibliasacravulga00helzuoft/page/n900/mode/1up) | Geth: → letter-swap | agrees |
-| Mch 1:14 | domus mendacii [in] deceptionem regibus | domus Mendacii [] deceptionem regibus | [900](https://archive.org/details/bibliasacravulga00helzuoft/page/n900/mode/1up) |  |  |
 | Mch 2:8 | graditur et [e] contrario populus | graditur Et [] contrario populus | [901](https://archive.org/details/bibliasacravulga00helzuoft/page/n901/mode/1up) |  |  |
 | Mch 2:12 | medio caularum [tumultuabuntur] a multitudine | medio caularum [] a multitudine | [901](https://archive.org/details/bibliasacravulga00helzuoft/page/n901/mode/1up) |  |  |
 | Mch 3:7 | operient omnes [vultos] suos quia | operient omnes [vultus] suos quia | [901](https://archive.org/details/bibliasacravulga00helzuoft/page/n901/mode/1up) |  | agrees |
@@ -2464,6 +2327,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Zach 8:3 | in medio [] Jerusalem et | in medio [observanda] Ierusalem et | [918](https://archive.org/details/bibliasacravulga00helzuoft/page/n918/mode/1up) |  | reads obrvant |
 | Zach 8:16 | quæ facietis [loquimini] veritatem unusquisque | quæ facietis [aLoquimini] veritatem unusquisque | [919](https://archive.org/details/bibliasacravulga00helzuoft/page/n919/mode/1up) |  | agrees |
 | Zach 8:19 | et in [solemnitates] præclaras Veritatem | et in [sollemnitates gaudium et lætitiam] præclaras veritatem | [919](https://archive.org/details/bibliasacravulga00helzuoft/page/n919/mode/1up) | £dum → by Claude Haiku 5.5 (read from the page image); £dum → by Claude Haiku 5.5 (read from the page image); £dum → by Claude Haiku 5.5 (read from the page image) | not lined up |
+| Zach 10:2 | eis pastor [] Super pastores | eis pastor [nuo] Super pastores | [920](https://archive.org/details/bibliasacravulga00helzuoft/page/n920/mode/1up) |  | not lined up |
 | Zach 10:3 | iratus est [furor] meus et | iratus est [fuor] meus et | [920](https://archive.org/details/bibliasacravulga00helzuoft/page/n920/mode/1up) |  | agrees |
 | Zach 11:5 | Benedictus Dominus [] divites facti | Benedictus Dominus [e] divites facti | [921](https://archive.org/details/bibliasacravulga00helzuoft/page/n921/mode/1up) |  | not lined up |
 | Zach 11:6 | non parcam [] ultra super | non parcam [non] ultra super | [921](https://archive.org/details/bibliasacravulga00helzuoft/page/n921/mode/1up) |  | not lined up |
@@ -2495,52 +2359,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | 1Mcc 4:61 | eum ad [custodiendum] Bethsuram ut | eum ad [custodiendam] Bethsuram ut | [933](https://archive.org/details/bibliasacravulga00helzuoft/page/n933/mode/1up) |  | agrees |
 | 1Mcc 5:41 | extra flumen [transfretamus] ad eos | extra flumen [transfretemus] ad eos | [935](https://archive.org/details/bibliasacravulga00helzuoft/page/n935/mode/1up) |  | agrees |
 | 1Mcc 6:11 | in potestate [mea] Nunc vero | in potestate [meal] Nunc vero | [936](https://archive.org/details/bibliasacravulga00helzuoft/page/n936/mode/1up) |  | agrees |
-| 1Mcc 6:37 | et Indus [magister] bestiæ Et | et Indus [] bestiæ Et | [936](https://archive.org/details/bibliasacravulga00helzuoft/page/n936/mode/1up) |  |  |
-| 1Mcc 6:38 | duas partes [tubis] exercitum commovere | duas partes [] exercitum commovere | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:39 | ejus Et [ut refulsit] sol in | eius Et [] sol in | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:40 | per montes [excelsos et] alia per | per montes [] alia per | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:41 | Et commovebantur [omnes] inhabitantes terram | Et commovebantur [] inhabitantes terram | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:41 | et collisione [armorum] erat enim | et collisione [] erat enim | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:42 | appropiavit Judas [et exercitus] ejus in | appropiavit Iudas [] eius in | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:43 | viri Et [vidit] Eleazar filius | viri Et [] Eleazar filius | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:43 | erat eminens [super ceteras] bestias et | erat eminens [] bestias et | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:44 | ut liberaret [populum] suum et | ut liberaret [] suum et | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:45 | eam audacter [in medio] legionis interficiens | eam audacter [] legionis interficiens | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:45 | huc atque [illuc Et] ivit sub | huc atque [] ivit sub | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:46 | et cecidit [in terram] super ipsum | et cecidit [] super ipsum | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:47 | et impetum [exercitus] ejus diverterunt | et impetum [] eius diverterunt | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:48 | et applicuerunt [castra regis] ad Judæam | et applicuerunt [] ad Iudæam | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:49 | qui erant [in Bethsura] et exierunt | qui erant [] et exierunt | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:49 | conclusis quia [sabbata] erant terræ | conclusis quia [] erant terræ | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:50 | illic custodiam [servare eam Et] convertit castra | illic custodiam [] convertit castra | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:51 | statuit illic [ballistas et] machinas et | statuit illic [] machinas et | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:51 | et spicula [et scorpios] ad mittendas | et spicula [] ad mittendas | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:52 | ipsi machinas [adversus] machinas eorum | ipsi machinas [] machinas eorum | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:53 | non erant [in civitate] eo quod | non erant [] eo quod | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:54 | in sanctis [viri pauci] quoniam obtinuerat | in sanctis [] quoniam obtinuerat | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:54 | in locum [suum Et] audivit Lysias | in locum [] audivit Lysias | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:55 | Antiochus cum [adhuc] viveret ut | Antiochus cum [] viveret ut | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:56 | reversus esset [a Perside] et Media | reversus esset [] et Media | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:56 | quærebat suscipere [regni] negotia festinavit | quærebat suscipere [] negotia festinavit | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:57 | exercitus Deficimus [quotidie et] esca nobis | exercitus Deficimus [] esca nobis | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:58 | hominibus istis [et faciamus] cum illis | hominibus istis [] cum illis | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:59 | constituamus illis [ut ambulent] in legitimis | constituamus illis [] in legitimis | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:59 | ipsorum quæ [despeximus] irati sunt | ipsorum quæ [] irati sunt | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:60 | in conspectu [regis et] principum et | in conspectu [] principum et | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:61 | Et juravit [illis rex et] principes et | Et iuravit [] principes et | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:62 | de munitione [Et] intravit rex | de munitione [] intravit rex | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:63 | in gyro [Et] discessit festinanter | in gyro [] discessit festinanter | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 6:63 | invenit Philippum [dominantem] civitati et | invenit Philippum [] civitati et | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 7:1 | Seleuci filius [ab urbe] Roma et | Seleuci filius [] Roma et | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 7:1 | et regnavit [illic Et] factum est | et regnavit [] factum est | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 7:2 | suorum comprehendit [exercitus] Antiochum et | suorum comprehendit [] Antiochum et | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 7:3 | ei innotuit [et ait] Nolite mihi | ei innotuit [] Nolite mihi | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 7:4 | Et sedit [Demetrius] super sedem | Et sedit [] super sedem | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 7:5 | regni sui [Et] venerunt ad | regni sui [] venerunt ad | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 7:5 | dux eorum [qui volebat] fieri sacerdos | dux eorum [] fieri sacerdos | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 7:6 | regem dicentes [Perdidit] Judas et | regem dicentes [] Iudas et | [937](https://archive.org/details/bibliasacravulga00helzuoft/page/n937/mode/1up) |  |  |
-| 1Mcc 7:7 | adjutores eorum [] Et elegit | adiutores eorum [Rd] Et elegit | [938](https://archive.org/details/bibliasacravulga00helzuoft/page/n938/mode/1up) |  | not lined up |
-| 1Mcc 7:8 | flumen magnum [] in regno | flumen magnum [sacerdotem] in regno | [938](https://archive.org/details/bibliasacravulga00helzuoft/page/n938/mode/1up) |  | not lined up |
 | 1Mcc 7:11 | exercitu magno [] Et convenerunt | exercitu magno [tadtm] Et convenerunt | [938](https://archive.org/details/bibliasacravulga00helzuoft/page/n938/mode/1up) |  | not lined up |
 | 1Mcc 7:17 | scriptum est [Carnes] sanctorum tuorum | scriptum est [aCarnes] sanctorum tuorum | [938](https://archive.org/details/bibliasacravulga00helzuoft/page/n938/mode/1up) |  | agrees |
 | 1Mcc 8:21 | conspectu eorum [] Et hoc | conspectu eorum [us] Et hoc | [940](https://archive.org/details/bibliasacravulga00helzuoft/page/n940/mode/1up) |  | not lined up |
@@ -2553,38 +2371,12 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | 1Mcc 9:43 | Jordanis in [] virtute magna | Iordanis in [mile] virtute magna | [941](https://archive.org/details/bibliasacravulga00helzuoft/page/n941/mode/1up) |  | not lined up |
 | 1Mcc 9:48 | retro et [desiliit] Jonathas et | retro et [dissiliit] Ionathas et | [941](https://archive.org/details/bibliasacravulga00helzuoft/page/n941/mode/1up) |  | agrees |
 | 1Mcc 9:50 | in Judæa [] munitionem quæ | in Iudæa [aui] munitionem quæ | [941](https://archive.org/details/bibliasacravulga00helzuoft/page/n941/mode/1up) |  | agrees |
-| 1Mcc 9:53 | apparatum escarum [et] accepit filios | apparatum escarum [] accepit filios | [941](https://archive.org/details/bibliasacravulga00helzuoft/page/n941/mode/1up) |  |  |
-| 1Mcc 9:53 | in Jerusalem [in] custodiam Et | in Ierusalem [] custodiam Et | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:54 | præcepit Alcimus [destrui] muros domus | præcepit Alcimus [] muros domus | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:55 | opera illius [et] occlusum est | opera illius [] occlusum est | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:55 | loqui verbum [et] mandare de | loqui verbum [] mandare de | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:56 | cum tormento [magno] Et vidit | cum tormento [] Et vidit | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:57 | ad regem [Et] siluit terra | ad regem [] siluit terra | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:58 | eo sunt [in] silentio habitant | eo sunt [] silentio habitant | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:58 | et comprehendet [eos] omnes una | et comprehendet [E] omnes una | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  | not lined up |
-| 1Mcc 9:60 | Et surrexit [ut] veniret cum | Et surrexit [] veniret cum | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:60 | erant in [Judæa] ut comprehenderent | erant in [] ut comprehenderent | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:60 | non potuerunt [quia] innotuit eis | non potuerunt [] innotuit eis | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:61 | malitiæ quinquaginta [viros] et occidit | malitiæ quinquaginta [] et occidit | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:63 | multitudinem suam [et his] qui de | multitudinem suam [] qui de | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:67 | qui cum [ipso] erant exierunt | qui cum [] erant exierunt | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:68 | et pugnaverunt [contra] Bacchidem et | et pugnaverunt [] Bacchidem et | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:69 | in regionem [suam] Et cognovit | in regionem [] Et cognovit | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:70 | cum ipso [et] reddere ei | cum ipso [] reddere ei | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:71 | verba ejus [et] juravit se | verba eius [] iuravit se | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 9:72 | in terram [suam] et non | in terram [] et non | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
+| 1Mcc 9:58 | et comprehendet [] eos omnes | et comprehendet [E] eos omnes | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  | reads woni5 |
+| 1Mcc 9:60 | consilium eorum [] Et apprehendit | consilium eorum [roma] Et apprehendit | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) | rona. → letter-swap | reads a.itn |
+| 1Mcc 9:69 | regionem suam [] Et cognovit | regionem suam [ee] Et cognovit | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  | reads im |
 | 1Mcc 9:73 | Jonathas in [Machmas] et cœpit | Ionathas in [Machinas] et copit | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) | Machmas, → letter-swap | agrees |
 | 1Mcc 9:73 | Machmas et [cœpit] Jonathas ibi | Machinas et [copit] Ionathas ibi | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  | not lined up |
-| 1Mcc 10:1 | et regnavit [illic] Et audivit | et regnavit [] Et audivit | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 10:2 | valde et [exivit] obviam illi | valde et [] obviam illi | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 10:4 | magnificaret eum [Dixit] enim Anticipemus | magnificaret eum [] enim Anticipemus | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 10:5 | eum et [in] fratrem ejus | eum et [] fratrem eius | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 10:6 | congregandi exercitum [et] fabricare arma | congregandi exercitum [] fabricare arma | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 10:6 | arce jussit [tradi] ei Et | arce iussit [] ei Et | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 10:7 | omnis populi [et] eorum qui | omnis populi [] eorum qui | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 10:8 | quoniam audierunt [quod] dedit ei | quoniam audierunt [] dedit ei | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 10:10 | in Jerusalem [et] cœpit ædificare | in Ierusalem [] cœpit ædificare | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  |  |
-| 1Mcc 10:11 | opera ut [exstruerent muros] et montem | opera ut [extruerent] et montem | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) |  | agrees |
+| 1Mcc 10:1 | et regnavit [] illic Et | et regnavit [Demetrium] illic Et | [942](https://archive.org/details/bibliasacravulga00helzuoft/page/n942/mode/1up) | Donm → by Claude Haiku 5.5 (read from the page image) | agrees |
 | 1Mcc 10:11 | et ita [fecerunt] Et fugerunt | et ita [lecerunt] Et fugerunt | [943](https://archive.org/details/bibliasacravulga00helzuoft/page/n943/mode/1up) |  | reads fecerunt |
 | 1Mcc 10:38 | additæ sunt [Judææ] ex regione | additæ sunt [Iudæm] ex regione | [943](https://archive.org/details/bibliasacravulga00helzuoft/page/n943/mode/1up) |  | agrees |
 | 1Mcc 10:46 | sermones istos [non] crediderunt eis | sermones istos [anon] crediderunt eis | [944](https://archive.org/details/bibliasacravulga00helzuoft/page/n944/mode/1up) |  | agrees |
@@ -2614,6 +2406,9 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | 1Mcc 13:2 | Jerusalem et [] congregavit populum | Ierusalem et [Simon] congregavit populum | [949](https://archive.org/details/bibliasacravulga00helzuoft/page/n949/mode/1up) |  | agrees |
 | 1Mcc 13:14 | loco fratris [sui] Jonathæ et | loco fratris [su] Ionathæ et | [949](https://archive.org/details/bibliasacravulga00helzuoft/page/n949/mode/1up) |  | not lined up |
 | 1Mcc 13:28 | pyramidas unam [contra] unam patri | pyramidas unam [entra] unam patri | [950](https://archive.org/details/bibliasacravulga00helzuoft/page/n950/mode/1up) |  | reads contra |
+| 1Mcc 13:31 | dolo occidit [] eum et | dolo occidit [Antiochum] eum Et | [950](https://archive.org/details/bibliasacravulga00helzuoft/page/n950/mode/1up) |  | reads Aiait |
+| 1Mcc 13:42 | principe Judæorum [] In diebus | principe Iudæorum [Alienigenas] In diebus | [950](https://archive.org/details/bibliasacravulga00helzuoft/page/n950/mode/1up) |  | not lined up |
+| 1Mcc 13:43 | castris et [] fecit machinas | castris et [eicit] fecit machinas | [950](https://archive.org/details/bibliasacravulga00helzuoft/page/n950/mode/1up) |  | not lined up |
 | 1Mcc 14:1 | rex Demetrius [] exercitum suum | rex Demetrius [iam] exercitum suum | [951](https://archive.org/details/bibliasacravulga00helzuoft/page/n951/mode/1up) | tiam → note-mark | not lined up |
 | 1Mcc 14:1 | ut expugnaret [Tryphonem] Et audivit | ut expugnaret [et] Et audivit | [951](https://archive.org/details/bibliasacravulga00helzuoft/page/n951/mode/1up) | et → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | 1Mcc 14:9 | et juvenes [induebant] se gloriam | et iuvenes [] se gloriam | [951](https://archive.org/details/bibliasacravulga00helzuoft/page/n951/mode/1up) |  |  |
@@ -2670,8 +2465,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | 2Mcc 9:26 | subjecta sunt [Ora] itaque vos | subiecta sunt [Oro] itaque vos | [967](https://archive.org/details/bibliasacravulga00helzuoft/page/n967/mode/1up) |  | agrees |
 | 2Mcc 10:6 | in montibus [] et in | in montibus [dedicationis] et in | [967](https://archive.org/details/bibliasacravulga00helzuoft/page/n967/mode/1up) |  | reads uont |
 | 2Mcc 10:11 | regni Lysiam [quemdam] Phœnicis et | regni Lysiam [quendam] Phœnicis et | [968](https://archive.org/details/bibliasacravulga00helzuoft/page/n968/mode/1up) |  | agrees |
-| 2Mcc 10:23 | millia peremit [] At Timotheus | millia peremit [Timotheum] At Timotheus | [968](https://archive.org/details/bibliasacravulga00helzuoft/page/n968/mode/1up) |  | reads Tiotheuum |
-| 2Mcc 10:24 | convocato exercitu [] peregrinæ multitudinis | convocato exercitu [ameratum] peregrinæ multitudinis | [968](https://archive.org/details/bibliasacravulga00helzuoft/page/n968/mode/1up) |  | not lined up |
 | 2Mcc 10:28 | animum habebant [] Sed cum | animum habebant [bant] Sed cum | [968](https://archive.org/details/bibliasacravulga00helzuoft/page/n968/mode/1up) |  | agrees |
 | 2Mcc 11:19 | vobis causa [esset] tentabo De | vobis causa [esse] tentabo De | [969](https://archive.org/details/bibliasacravulga00helzuoft/page/n969/mode/1up) |  | agrees |
 | 2Mcc 11:36 | confestim aliquem [mittere] diligentius inter | confestim aliquem [mittite] diligentius inter | [970](https://archive.org/details/bibliasacravulga00helzuoft/page/n970/mode/1up) |  | agrees |
@@ -2723,27 +2516,8 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Mt 12:46 | foris quærentes [] loqui ei | foris quærentes [tes] loqui ei | [988](https://archive.org/details/bibliasacravulga00helzuoft/page/n988/mode/1up) |  | agrees |
 | Mt 13:2 | ita ut [] naviculam ascendens | ita ut [in] naviculam ascendens | [989](https://archive.org/details/bibliasacravulga00helzuoft/page/n989/mode/1up) |  | agrees |
 | Mt 13:5 | quia non [] habebant altitudinem | quia non [Prpour] habebant altitudinem | [989](https://archive.org/details/bibliasacravulga00helzuoft/page/n989/mode/1up) |  | reads Proponur |
-| Mt 13:32 | minimum quidem [est] omnibus seminibus | minimum quidem [] omnibus seminibus | [989](https://archive.org/details/bibliasacravulga00helzuoft/page/n989/mode/1up) |  |  |
-| Mt 13:32 | et fit [arbor] ita ut | et fit [] ita ut | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:33 | cælorum fermento [quod] acceptum mulier | cælorum fermento [] acceptum mulier | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:36 | eum discipuli [ejus] dicentes Edissere | eum discipuli [] dicentes Edissere | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:37 | respondens ait [illis] Qui seminat | respondens ait [] Qui seminat | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:41 | angelos suos [et] colligent de | angelos suos [] colligent de | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:44 | qui invenit [homo] abscondit et | qui invenit [] abscondit et | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:44 | et emit [agrum] illum Iterum | et emit [] illum Iterum | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:46 | vendidit omnia [quæ] habuit et | vendidit omnia [] habuit et | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:50 | et mittent [eos in] caminum ignis | et mittent [] caminum ignis | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:52 | omnis scriba [doctus] in regno | omnis scriba [] in regno | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:52 | de thesauro [suo] nova et | de thesauro [] nova et | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:54 | transiit inde [Et] veniens in | transiit inde [] veniens in | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:54 | ut mirarentur [et] dicerent Unde | ut mirarentur [] dicerent Unde | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:55 | Simon et [Judas] et sorores | Simon et [] et sorores | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:57 | omnia ista [Et] scandalizabantur in | omnia ista [] scandalizabantur in | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 13:57 | sine honore [nisi in] patria sua | sine honore [] patria sua | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 14:2 | ait pueris [suis] Hic est | ait pueris [] Hic est | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 14:2 | virtutes operantur [in eo] Herodes enim | virtutes operantur [] Herodes enim | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 14:3 | carcerem propter [Herodiadem] uxorem fratris | carcerem propter [] uxorem fratris | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
-| Mt 14:4 | tibi habere [eam] Et volens | tibi habere [] Et volens | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  |  |
+| Mt 13:35 | constitutione mundi [] Tunc dimissis | constitutione mundi [erapas] Tunc dimissis | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  | not lined up |
+| Mt 13:50 | stridor dentium [] Intellexistis hæc | stridor dentium [miisna] Intellexistis hæc | [990](https://archive.org/details/bibliasacravulga00helzuoft/page/n990/mode/1up) |  | reads iena |
 | Mt 14:25 | ventus Quarta [enim] vigilia noctis | ventus Quarta [autem] vigilia noctis | [991](https://archive.org/details/bibliasacravulga00helzuoft/page/n991/mode/1up) |  | agrees |
 | Mt 15:1 | sunt Tunc [accesserunt] ad eum | sunt Tunc [faccesserunt] ad eum | [991](https://archive.org/details/bibliasacravulga00helzuoft/page/n991/mode/1up) |  | agrees |
 | Mt 15:24 | missus nisi [ad] oves quæ | missus nisi [fad] oves quæ | [992](https://archive.org/details/bibliasacravulga00helzuoft/page/n992/mode/1up) |  | agrees |
@@ -2768,34 +2542,11 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Mt 20:30 | et clamaverunt [] dicentes Domine | et clamaverunt [cis] dicentes Domine | [997](https://archive.org/details/bibliasacravulga00helzuoft/page/n997/mode/1up) |  | not lined up |
 | Mt 21:9 | præcedebant et [] quæ sequebantur | præcedebant et [triumphans] quæ sequebantur | [997](https://archive.org/details/bibliasacravulga00helzuoft/page/n997/mode/1up) |  | agrees |
 | Mt 21:19 | civitatem esuriit [Et] videns fici | Civitatem esuriit [IEt] videns fici | [997](https://archive.org/details/bibliasacravulga00helzuoft/page/n997/mode/1up) |  | agrees |
-| Mt 21:21 | dixeritis Tolle [et] jacta te | dixeritis Tolle [] iacta te | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:23 | et quis [tibi] dedit hanc | Et quis [] dedit hanc | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:24 | sermonem quem [si] dixeritis mihi | sermonem quem [] dixeritis mihi | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:25 | facio Baptismus [Joannis] unde erat | facio Baptismus [] unde erat | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:25 | ex hominibus [At] illi cogitabant | ex hominibus [] illi cogitabant | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:26 | nobis Quare [ergo] non credidistis | nobis Quare [] non credidistis | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:26 | timemus turbam [omnes] enim habebant | timemus turbam [] enim habebant | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:28 | et accedens [ad] primum dixit | et accedens [] primum dixit | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:29 | autem respondens [ait] Nolo Postea | autem respondens [] Nolo Postea | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:30 | ad alterum [dixit] similiter At | ad alterum [] similiter At | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:31 | ex duobus [fecit] voluntatem patris | ex duobus [] voluntatem patris | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:32 | vos Joannes [in via] justitiæ et | vos Ioannes [] iustitiæ et | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:32 | crediderunt ei [vos] autem videntes | crediderunt ei [] autem videntes | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:33 | plantavit vineam [et] sepem circumdedit | plantavit vineam [] sepem circumdedit | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:33 | et locavit [eam] agricolis et | et locavit [] agricolis et | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:37 | similiter Novissime [autem] misit ad | similiter Novissime [] misit ad | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:38 | meum Agricolæ [autem] videntes filium | meum Agricolæ [] videntes filium | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:38 | occidamus eum [et] habebimus hæreditatem | occidamus eum [] habebimus hereditatem | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
+| Mt 21:19 | continuo ficulnea [] Et videntes | continuo ficulnea [die] Et videntes | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  | not lined up |
+| Mt 21:22 | credentes accipietis [] Et cum | credentes accipietis [Undeit p] Et cum | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  | not lined up |
+| Mt 21:27 | dixerunt Nescimus [] Ait illis | dixerunt Nescimus [Iesus] Ait illis | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  | reads dn |
 | Mt 21:39 | ejus Et [apprehensum] eum ejecerunt | eius Et [apprehesumn] eum eiecerunt | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  | agrees |
-| Mt 21:39 | extra vineam [et] occiderunt Cum | extra vineam [] occiderunt Cum | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:41 | qui reddant [ei] fructum temporibus | qui reddant [] fructum temporibus | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:42 | caput anguli [a] Domino factum | caput anguli [] Domino factum | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:43 | genti facienti [fructus] ejus Et | genti facienti [] eius Et | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 21:44 | super quem [vero] ceciderit conteret | super quem [] ceciderit conteret | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 22:3 | Et misit [servos] suos vocare | Et misit [] suos vocare | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 22:4 | misit alios [servos] dicens Dicite | misit alios [] dicens Dicite | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 22:4 | et altilia [occisa] sunt et | et altilia [] sunt et | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
-| Mt 22:5 | et abierunt [alius] in villam | et abierunt [] in villam | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  |  |
+| Mt 21:46 | eum habebant [] Et respondens | eum habebant [nuptiarum] Et respondens | [998](https://archive.org/details/bibliasacravulga00helzuoft/page/n998/mode/1up) |  | not lined up |
 | Mt 22:13 | obmutuit Tunc [dicit] rex ministris | obmutuit Tunc [dixit] rex ministris | [999](https://archive.org/details/bibliasacravulga00helzuoft/page/n999/mode/1up) |  | agrees |
 | Mt 22:15 | vero electi [Tunc] abeuntes pharisæi | vero electi [PTunc] abeuntes Pharisæi | [999](https://archive.org/details/bibliasacravulga00helzuoft/page/n999/mode/1up) |  | agrees |
 | Mt 22:21 | ait illis [Reddite] ergo quæ | ait illis [cReddite] ergo quæ | [999](https://archive.org/details/bibliasacravulga00helzuoft/page/n999/mode/1up) |  | agrees |
@@ -2821,6 +2572,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Mt 26:3 | in atrium [] principis sacerdotum | in atrium [D] principis sacerdotum | [1003](https://archive.org/details/bibliasacravulga00helzuoft/page/n1003/mode/1up) |  | not lined up |
 | Mt 26:21 | illis dixit [Amen] dico vobis | illis dixit [PAmen] dico vobis | [1004](https://archive.org/details/bibliasacravulga00helzuoft/page/n1004/mode/1up) |  | agrees |
 | Mt 26:26 | Tu dixisti [Cœnantibus] autem eis | Tu dixisti [aC nantibus] autem eis | [1004](https://archive.org/details/bibliasacravulga00helzuoft/page/n1004/mode/1up) | aC]nantibus → split; aC]nantibus → split | agrees |
+| Mt 26:28 | remissionem peccatorum [] Dico autem | remissionem peccatorum [cenam] Dico autem | [1004](https://archive.org/details/bibliasacravulga00helzuoft/page/n1004/mode/1up) |  | reads nceru |
 | Mt 26:44 | oravit tertio [eumdem] sermonem dicens | oravit tertio [eundem] sermonem dicens | [1004](https://archive.org/details/bibliasacravulga00helzuoft/page/n1004/mode/1up) |  | agrees |
 | Mt 26:55 | non me [] tenuistis Hoc | non me [en] tenuistis Hoc | [1005](https://archive.org/details/bibliasacravulga00helzuoft/page/n1005/mode/1up) |  | not lined up |
 | Mt 26:56 | factum est [ut] adimplerentur Scripturæ | factum est [cut] adimplerentur Scripturæ | [1005](https://archive.org/details/bibliasacravulga00helzuoft/page/n1005/mode/1up) |  | agrees |
@@ -2891,14 +2643,9 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Mc 9:41 | me bonum [] est ei | me bonum [de] est ei | [1019](https://archive.org/details/bibliasacravulga00helzuoft/page/n1019/mode/1up) |  | agrees |
 | Mc 10:2 | uxorem dimittere [] tentantes eum | uxorem dimittere [matrimonii] tentantes eum | [1019](https://archive.org/details/bibliasacravulga00helzuoft/page/n1019/mode/1up) |  | not lined up |
 | Mc 10:11 | ait illis [Quicumque] dimiserit uxorem | ait illis [PQuicumque] dimiserit uxorem | [1019](https://archive.org/details/bibliasacravulga00helzuoft/page/n1019/mode/1up) |  | agrees |
-| Mc 10:23 | qui pecunias [] habent in | qui pecunias [voluntaria] habent in | [1020](https://archive.org/details/bibliasacravulga00helzuoft/page/n1020/mode/1up) | volun- → by Claude Haiku 5.5 (read from the page image) | not lined up |
-| Mc 10:24 | in verbis [] ejus At | in verbis [loquitur] eius At | [1020](https://archive.org/details/bibliasacravulga00helzuoft/page/n1020/mode/1up) | loqui- → by Claude Opus 5.5 (read from the page image) | not lined up |
-| Mc 10:32 | cœpit illis [] dicere quæ | cœpit illis [diet] dicere quæ | [1020](https://archive.org/details/bibliasacravulga00helzuoft/page/n1020/mode/1up) |  | reads Oredicit |
 | Mc 10:34 | die resurget [] Et accedunt | die resurget [Zebedæi] Et accedunt | [1020](https://archive.org/details/bibliasacravulga00helzuoft/page/n1020/mode/1up) | zedei → by Claude Opus 5.5 (read from the page image) | reads Am |
-| Mc 10:35 | dicentes Magister [] volumus ut | dicentes Magister [retentibus] volumus ut | [1020](https://archive.org/details/bibliasacravulga00helzuoft/page/n1020/mode/1up) |  | reads petentius |
 | Mc 10:40 | paratum est [] Et audientes | paratum est [idt] Et audientes | [1020](https://archive.org/details/bibliasacravulga00helzuoft/page/n1020/mode/1up) |  | not lined up |
 | Mc 10:41 | audientes decem [cœperunt] indignari de | audientes decem [coperunt] indignari de | [1020](https://archive.org/details/bibliasacravulga00helzuoft/page/n1020/mode/1up) |  | reads ceperunt |
-| Mc 10:42 | Joanne Jesus [] autem vocans | Ioanne Iesus [primatum] autem vocans | [1020](https://archive.org/details/bibliasacravulga00helzuoft/page/n1020/mode/1up) | pri- → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Mc 10:42 | gentibus dominantur [] eis et | gentibus dominantur [minantur] eis et | [1020](https://archive.org/details/bibliasacravulga00helzuoft/page/n1020/mode/1up) |  | agrees |
 | Mc 11:9 | sequebantur clamabant [] dicentes Hosanna | sequebantur clamabant [tiumphans] dicentes Hosanna | [1021](https://archive.org/details/bibliasacravulga00helzuoft/page/n1021/mode/1up) |  | reads triumphans |
 | Mc 11:15 | Et veniunt [in] Jerosolymam Et | Et veniunt [] Ierosolymam Et | [1021](https://archive.org/details/bibliasacravulga00helzuoft/page/n1021/mode/1up) |  |  |
@@ -2962,7 +2709,9 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Mc 16:20 | et sermonem [] confirmante sequentibus | et sermonem [pe] confirmante sequentibus | [1029](https://archive.org/details/bibliasacravulga00helzuoft/page/n1029/mode/1up) |  | reads p |
 | Mc 16:20 | sequentibus signis []  | sequentibus signis [aLc]  | [1029](https://archive.org/details/bibliasacravulga00helzuoft/page/n1029/mode/1up) |  | agrees |
 | Lc 1:17 | virtute Eliæ [ut] convertat corda | virtute Eliæ [cut] convertat corda | [1030](https://archive.org/details/bibliasacravulga00helzuoft/page/n1030/mode/1up) |  | agrees |
+| Lc 1:24 | suam post [] hos autem | suam post [conapit] hos autem | [1030](https://archive.org/details/bibliasacravulga00helzuoft/page/n1030/mode/1up) |  | not lined up |
 | Lc 1:25 | inter homines [] In mense | inter homines [virgo] In mense | [1030](https://archive.org/details/bibliasacravulga00helzuoft/page/n1030/mode/1up) |  | not lined up |
+| Lc 1:26 | civitatem Galilææ [] cui nomen | civitatem Galilææ [Spiritu] cui nomen | [1030](https://archive.org/details/bibliasacravulga00helzuoft/page/n1030/mode/1up) | Spiritu → by Claude Opus 5.5 (read from the page image) | reads Santo |
 | Lc 1:55 | patres nostros [Abraham] et semini | patres nostros [tAbraham] et semini | [1031](https://archive.org/details/bibliasacravulga00helzuoft/page/n1031/mode/1up) |  | agrees |
 | Lc 1:69 | pueri sui [] sicut locutus | pueri sui [bPs] Sicut locutus | [1031](https://archive.org/details/bibliasacravulga00helzuoft/page/n1031/mode/1up) |  | agrees |
 | Lc 2:4 | quæ vocatur [Bethlehem] eo quod | quæ vocatur [eBethlehem] eo quod | [1032](https://archive.org/details/bibliasacravulga00helzuoft/page/n1032/mode/1up) |  | agrees |
@@ -2971,6 +2720,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Lc 2:41 | Jerusalem in [die solemni Paschæ] Et cum | Paschæ in [] Et cum | [1033](https://archive.org/details/bibliasacravulga00helzuoft/page/n1033/mode/1up) |  |  |
 | Lc 2:51 | Et mater [] ejus conservabat | Et mater [parentibus] eius conservabat | [1033](https://archive.org/details/bibliasacravulga00helzuoft/page/n1033/mode/1up) | rparentibus → note-mark | agrees |
 | Lc 3:1 | procurante Pontio [] Pilato Judæam | procurante Pontio [im] Pilato Iudæam | [1033](https://archive.org/details/bibliasacravulga00helzuoft/page/n1033/mode/1up) |  | reads Preaicat |
+| Lc 3:11 | faciemus Respondens [] autem dicebat | faciemus Respondens [respondet] autem dicebat | [1034](https://archive.org/details/bibliasacravulga00helzuoft/page/n1034/mode/1up) |  | agrees |
 | Lc 3:18 | evangelizabat populo [] Herodes autem | evangelizabat populo [et ante comprehensionem] Herodes autem | [1034](https://archive.org/details/bibliasacravulga00helzuoft/page/n1034/mode/1up) | c → by Claude Opus 5.5 (read from the page image); c → by Claude Opus 5.5 (read from the page image); c → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Lc 3:22 | te complacui [mihi] Et ipse | te complacui [m hi] Et ipse | [1034](https://archive.org/details/bibliasacravulga00helzuoft/page/n1034/mode/1up) |  | not lined up |
 | Lc 3:28 | qui fuit [Elmadan] qui fuit | qui fuit [Elmadam] qui fuit | [1034](https://archive.org/details/bibliasacravulga00helzuoft/page/n1034/mode/1up) | EImadam, → by Claude Haiku 5.5 (read from the page image) | agrees |
@@ -2991,7 +2741,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Lc 6:32 | illis similiter [Et] si diligitis | illis similiter [nEt] si diligitis | [1038](https://archive.org/details/bibliasacravulga00helzuoft/page/n1038/mode/1up) |  | agrees |
 | Lc 6:40 | foveam cadunt [Non] est discipulus | foveam cadunt [INon] est discipulus | [1038](https://archive.org/details/bibliasacravulga00helzuoft/page/n1038/mode/1up) |  | agrees |
 | Lc 7:25 | hominem mollibus [vestibus] indutum Ecce | hominem mollibus [vestimentis] indutum Ecce | [1039](https://archive.org/details/bibliasacravulga00helzuoft/page/n1039/mode/1up) |  | agrees |
-| Lc 7:30 | ab eo [] Ait autem | ab eo [genemtis] Ait autem | [1040](https://archive.org/details/bibliasacravulga00helzuoft/page/n1040/mode/1up) |  | reads a |
 | Lc 7:31 | autem Dominus [Cui] ergo similes | autem Dominus [aCui] ergo similes | [1040](https://archive.org/details/bibliasacravulga00helzuoft/page/n1040/mode/1up) |  | agrees |
 | Lc 7:38 | pedes ejus [lacrimis cœpit] rigare pedes | pedes eius [lacrymis copit] rigare pedes | [1040](https://archive.org/details/bibliasacravulga00helzuoft/page/n1040/mode/1up) |  | reads cepit |
 | Lc 7:43 | Simon dixit [Æstimo] quia is | Simon dixit [Istimo] quia is | [1040](https://archive.org/details/bibliasacravulga00helzuoft/page/n1040/mode/1up) |  | agrees |
@@ -3015,41 +2764,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Lc 9:30 | Et ecce [] duo viri | Et ecce [t] duo viri | [1043](https://archive.org/details/bibliasacravulga00helzuoft/page/n1043/mode/1up) |  | reads relendet |
 | Lc 9:37 | monte occurrit [illis] turba multa | monte occurrit [Puer] turba multa | [1043](https://archive.org/details/bibliasacravulga00helzuoft/page/n1043/mode/1up) | Fucr → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | Lc 9:38 | turba multa [Et] ecce vir | turba multa [iEt] ecce vir | [1043](https://archive.org/details/bibliasacravulga00helzuoft/page/n1043/mode/1up) |  | agrees |
-| Lc 9:48 | se et [ait illis] Quicumque susceperit | se et [] Quicumque susceperit | [1043](https://archive.org/details/bibliasacravulga00helzuoft/page/n1043/mode/1up) |  |  |
-| Lc 9:48 | vos omnes [hic] major est | vos omnes [] maior est | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
 | Lc 9:49 | Præceptor vidimus [quemdam] in nomine | Præceptor vidimus [quendam] in nomine | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  | agrees |
-| Lc 9:49 | in nomine [tuo] ejicientem dæmonia | in nomine [] eiicientem dæmonia | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 9:50 | nobiscum Et [ait ad] illum Jesus | nobiscum Et [] illum Iesus | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 9:51 | ipse faciem [suam] firmavit ut | ipse faciem [] firmavit ut | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 9:52 | in Jerusalem [Et] misit nuntios | in Ierusalem [] misit nuncios | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 9:53 | ejus erat [euntis in] Jerusalem Cum | eius erat [] Ierusalem Cum | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 9:54 | et Joannes [dixerunt] Domine vis | et Ioannes [] Domine vis | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 9:55 | consumat illos [Et] conversus increpavit | consumat illos [] conversus increpavit | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 9:56 | estis Filius [hominis] non venit | estis Filius [] non venit | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 9:57 | illum Sequar [te] quocumque ieris | illum Sequar [] quocumque ieris | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 9:58 | volucres cæli [nidos] Filius autem | volucres cæli [] Filius autem | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 9:59 | ad alterum [Sequere] me ille | ad alterum [] me ille | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 9:59 | sepelire patrem [meum] Dixitque ei | sepelire patrem [] Dixitque ei | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 9:60 | tu autem [vade et annuntia] regnum Dei | tu autem [annuncia] regnum Dei | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  | agrees |
-| Lc 9:61 | sed permitte [mihi] primum renuntiare | sed permitte [] primum renuntiare | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 9:62 | Nemo mittens [manum] suam ad | Nemo mittens [] suam ad | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:1 | duos et [misit] illos binos | duos et [] illos binos | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:1 | erat ipse [venturus Et] dicebat illis | erat ipse [] dicebat illis | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:2 | Rogate ergo [dominum] messis ut | Rogate ergo [] messis ut | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:3 | mitto vos [sicut] agnos inter | mitto vos [] agnos inter | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:4 | neque calceamenta [et] neminem per | neque calceamenta [] neminem per | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:5 | intraveritis primum [dicite] Pax huic | intraveritis primum [] pax huic | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:6 | illum pax [vestra] sin autem | illum pax [] sin autem | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:7 | manete edentes [et] bibentes quæ | manete edentes [] bibentes quæ | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:7 | sua Nolite [transire] de domo | sua Nolite [] de domo | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:9 | qui in [illa sunt] et dicite | qui in [] et dicite | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:10 | In quamcumque [autem] civitatem intraveritis | In quamcumque [] civitatem intraveritis | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:10 | plateas ejus [dicite] Etiam pulverem | plateas eius [] Etiam pulverem | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:11 | extergimus in [vos] tamen hoc | extergimus in [] tamen hoc | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:12 | vobis quia [Sodomis] in die | vobis quia [] in die | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:13 | factæ fuissent [virtutes] quæ factæ | factæ fuissent [] quæ factæ | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:16 | demergeris Qui [vos] audit me | demergeris Qui [] audit me | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
-| Lc 10:16 | spernit spernit [eum qui] misit me | spernit spernit [] misit me | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
 | Lc 10:17 | Domine etiam [dæmonia] subjiciuntur nobis | Domine etiam [] subiiciuntur nobis | [1044](https://archive.org/details/bibliasacravulga00helzuoft/page/n1044/mode/1up) |  |  |
 | Lc 10:18 | Satanam sicut [fulgor] de cælo | satanam sicut [fulgur] de cælo | [1045](https://archive.org/details/bibliasacravulga00helzuoft/page/n1045/mode/1up) |  | agrees |
 | Lc 10:21 | in cælis [In] ipsa hora | in cælis [aIn] ipsa hora | [1045](https://archive.org/details/bibliasacravulga00helzuoft/page/n1045/mode/1up) |  | agrees |
@@ -3083,37 +2798,16 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Lc 18:15 | exaltabitur Afferebant [] autem ad | exaltabitur Afferebant [ferebant] autem ad | [1054](https://archive.org/details/bibliasacravulga00helzuoft/page/n1054/mode/1up) | fferebant → note-mark | not lined up |
 | Lc 18:20 | Mandata nosti [non] occides non | Mandata nosti [aNon] occides Non | [1054](https://archive.org/details/bibliasacravulga00helzuoft/page/n1054/mode/1up) |  | agrees |
 | Lc 19:37 | turbæ discipulorum [] gaudentes laudare | turbæ discipulorum [t umpbans] gaudentes laudare | [1055](https://archive.org/details/bibliasacravulga00helzuoft/page/n1055/mode/1up) |  | not lined up |
+| Lc 19:48 | audiens illum [] Et factum | audiens illum [po] Et factum | [1056](https://archive.org/details/bibliasacravulga00helzuoft/page/n1056/mode/1up) |  | agrees |
+| Lc 20:7 | unde esset [] Et Jesus | unde esset [Iesus] Et Iesus | [1056](https://archive.org/details/bibliasacravulga00helzuoft/page/n1056/mode/1up) |  | reads nequleus |
 | Lc 20:27 | esse resurrectionem [] et interrogaverunt | esse resurrectionem [Sadducæis propositum] et interrogaverunt | [1056](https://archive.org/details/bibliasacravulga00helzuoft/page/n1056/mode/1up) | er → by Claude Opus 5.5 (read from the page image); er → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Lc 20:46 | a scribis [qui] volunt ambulare | a Scribis [] volunt ambulare | [1057](https://archive.org/details/bibliasacravulga00helzuoft/page/n1057/mode/1up) |  |  |
 | Lc 21:5 | donis ornatum [esset] dixit Hæc | donis ornatum [Iesus] dixit Hæc | [1057](https://archive.org/details/bibliasacravulga00helzuoft/page/n1057/mode/1up) | Iesus → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Lc 21:8 | meo dicentes [] quia ego | meo dicentes [signa] quia ego | [1057](https://archive.org/details/bibliasacravulga00helzuoft/page/n1057/mode/1up) |  | agrees |
-| Lc 21:23 | super terram [et ira] populo huic | super terram [] populo huic | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 21:24 | omnes gentes [et] Jerusalem calcabitur | omnes Gentes [] Ierusalem calcabitur | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 21:26 | præ timore [et exspectatione] quæ supervenient | præ timore [expectatione] quæ supervenient | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) | expectatione, → by Claude Haiku 5.5 (read from the page image) | not lined up |
-| Lc 21:27 | cælorum movebuntur [et] tunc videbunt | cælorum movebuntur [] tunc videbunt | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 21:30 | scitis quoniam [prope] est æstas | scitis quoniam [] est æstas | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 21:32 | donec omnia [fiant] Cælum et | donec omnia [] Cælum et | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 21:34 | et ebrietate [et] curis hujus | et ebrietate [] curis huius | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 21:35 | tamquam laqueus [enim] superveniet in | tamquam laqueus [] superveniet in | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 21:36 | Vigilate itaque [omni] tempore orantes | Vigilate itaque [] tempore orantes | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 21:36 | sunt et [stare] ante Filium | sunt et [] ante Filium | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 21:37 | morabatur in [monte] qui vocatur | morabatur in [] qui vocatur | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 21:38 | in templo [audire] eum Appropinquabat | in templo [] eum Ee | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 21:38 | audire eum [] Appropinquabat autem | templo eum [Ee] Appropinquabat cautem | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  | not lined up |
+| Lc 21:38 | audire eum [] Appropinquabat autem | audire eum [Ee] Appropinquabat cautem | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  | not lined up |
 | Lc 22:1 | eum Appropinquabat [autem] dies festus | Ee Appropinquabat [cautem] dies festus | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  | agrees |
 | Lc 22:2 | dicitur Pascha [et] quærebant principes | dicitur Pascha [] quærebant principes | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 22:3 | Iscariotes unum [de] duodecim et | Iscariotes unum [] duodecim et | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 22:6 | illi dare [Et] spopondit et | illi dare [] spopondit quærebat | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 22:6 | Et spopondit [et] quærebat opportunitatem | dare spopondit [] quærebat opportunitatem | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 22:9 | manducemus At [illi] dixerunt Ubi | manducemus At [] dixerunt Ubi | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 22:10 | sequimini eum [in] domum in | sequimini eum [] domum in | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 22:11 | tibi Magister [Ubi est] diversorium ubi | tibi Magister [] diversorium ubi | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 22:12 | ipse ostendet [vobis] cœnaculum magnum | ipse ostendet [] cœnaculum magnum | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 22:13 | autem invenerunt [sicut] dixit illis | autem invenerunt [] dixit illis | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 22:15 | vobiscum antequam [patiar] Dico enim | vobiscum antequam [] Dico enim | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 22:16 | donec impleatur [in] regno Dei | donec impleatur [] regno Dei | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 22:17 | dividite inter [vos] Dico enim | dividite inter [] dico enim | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
-| Lc 22:18 | regnum Dei [veniat] Et accepto | regnum Dei [] Et accepto | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) |  |  |
+| Lc 22:15 | vobiscum antequam [] patiar Dico | vobiscum antequam [hanc cenam ultimam] patiar Dico | [1058](https://archive.org/details/bibliasacravulga00helzuoft/page/n1058/mode/1up) | umonampatiar. → by Claude Opus 5.5 (read from the page image); umonampatiar. → by Claude Opus 5.5 (read from the page image); umonampatiar. → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Lc 22:20 | commemorationem Similiter [et] calicem postquam | commemorationem Similiter [] calicem postquam | [1059](https://archive.org/details/bibliasacravulga00helzuoft/page/n1059/mode/1up) |  |  |
 | Lc 22:20 | calicem postquam [cœnavit] dicens Hic | calicem postquam [conavit] dicens Hic | [1059](https://archive.org/details/bibliasacravulga00helzuoft/page/n1059/mode/1up) |  | agrees |
 | Lc 22:22 | Et quidem [] Filius hominis | Et quidem [pditorm] Filius hominis | [1059](https://archive.org/details/bibliasacravulga00helzuoft/page/n1059/mode/1up) |  | reads prodorm |
@@ -3122,20 +2816,22 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Lc 22:32 | tu aliquando [] conversus confirma | tu aliquando [nctionem] conversus confirma | [1059](https://archive.org/details/bibliasacravulga00helzuoft/page/n1059/mode/1up) |  | reads negationem |
 | Lc 22:36 | qui habet [sacculum] tollat similiter | qui habet [] tollat similiter | [1059](https://archive.org/details/bibliasacravulga00helzuoft/page/n1059/mode/1up) |  |  |
 | Lc 22:36 | suam et [] emat gladium | suam et [rr] emat gladium | [1059](https://archive.org/details/bibliasacravulga00helzuoft/page/n1059/mode/1up) |  | reads tionem |
+| Lc 23:7 | illis diebus [] Herodes autem | illis diebus [Herodem] Herodes autem | [1060](https://archive.org/details/bibliasacravulga00helzuoft/page/n1060/mode/1up) |  | not lined up |
+| Lc 23:8 | ex multo [] tempore videre | ex multo [respondens] tempore videre | [1060](https://archive.org/details/bibliasacravulga00helzuoft/page/n1060/mode/1up) |  | reads rpondens |
 | Lc 23:19 | Barabbam qui [] erat propter | Barabbam qui [Barabbe] erat propter | [1061](https://archive.org/details/bibliasacravulga00helzuoft/page/n1061/mode/1up) |  | reads rbst |
 | Lc 23:26 | apprehenderunt Simonem [quemdam] Cyrenensem venientem | apprehenderunt Simonem [quendam] Cyrenensem venientem | [1061](https://archive.org/details/bibliasacravulga00helzuoft/page/n1061/mode/1up) |  | agrees |
 | Lc 23:35 | eis dicentes [Alios] salvos fecit | eis dicentes [] salvos fecit | [1061](https://archive.org/details/bibliasacravulga00helzuoft/page/n1061/mode/1up) |  |  |
 | Lc 23:44 | terram usque [ad] horam nonam | terram usque [in] horam nonam | [1061](https://archive.org/details/bibliasacravulga00helzuoft/page/n1061/mode/1up) |  | agrees |
-| Lc 23:46 | dicens expiravit [] Videns autem | dicens expiravit [oRatio] Videns autem | [1062](https://archive.org/details/bibliasacravulga00helzuoft/page/n1062/mode/1up) | KoRatio → note-mark | not lined up |
-| Lc 23:48 | sua revertebantur [] Stabant autem | sua revertebantur [longe] Stabant autem | [1062](https://archive.org/details/bibliasacravulga00helzuoft/page/n1062/mode/1up) |  | agrees |
-| Lc 23:51 | justus hic [] non consenserat | iustus hic [ua] non consenserat | [1062](https://archive.org/details/bibliasacravulga00helzuoft/page/n1062/mode/1up) |  | reads iriato |
 | Lc 24:2 | a monumento [] Et ingressæ | a monumento [venientipus] Et ingressæ | [1062](https://archive.org/details/bibliasacravulga00helzuoft/page/n1062/mode/1up) |  | reads venientibus3 |
 | Lc 24:36 | fractione panis [Dum] autem hæc | fractione panis [aDum] autem hæc | [1063](https://archive.org/details/bibliasacravulga00helzuoft/page/n1063/mode/1up) |  | agrees |
 | Lc 24:36 | eis Pax [] vobis ego | eis Pax [diipulis] vobis ego | [1063](https://archive.org/details/bibliasacravulga00helzuoft/page/n1063/mode/1up) |  | reads inenem |
 | Lc 24:50 | benedixit eis [] Et factum | benedixit eis [benedictio] et ascensio | [1063](https://archive.org/details/bibliasacravulga00helzuoft/page/n1063/mode/1up) | di → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Lc 24:50 | eis Et [] factum est | benedictio et [ascensio eEt] factum est | [1063](https://archive.org/details/bibliasacravulga00helzuoft/page/n1063/mode/1up) | di → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Lc 24:53 | et erant [semper] in templo | et erant [conversatio] in templo | [1063](https://archive.org/details/bibliasacravulga00helzuoft/page/n1063/mode/1up) | conversatio → by Claude Haiku 5.5 (read from the page image) | not lined up |
+| Jo 1:1 | Deus erat [] Verbum Hoc | Deus erat [divinum] verbum Hoc | [1064](https://archive.org/details/bibliasacravulga00helzuoft/page/n1064/mode/1up) |  | agrees |
 | Jo 1:6 | non comprehenderunt [Fuit] homo missus | non comprehenderunt [aFuit] homo missus | [1064](https://archive.org/details/bibliasacravulga00helzuoft/page/n1064/mode/1up) |  | agrees |
+| Jo 1:11 | non receperunt [] Quotquot autem | non receperunt [uis] quotquot autem | [1064](https://archive.org/details/bibliasacravulga00helzuoft/page/n1064/mode/1up) | Guis → note-mark | reads ub |
+| Jo 1:14 | gloriam ejus [] gloriam quasi | gloriam eius [factum] gloriam quasi | [1064](https://archive.org/details/bibliasacravulga00helzuoft/page/n1064/mode/1up) |  | reads et |
 | Jo 1:18 | ipse enarravit [] Et hoc | ipse enarravit [emenium A da] Et hoc | [1064](https://archive.org/details/bibliasacravulga00helzuoft/page/n1064/mode/1up) |  | not lined up |
 | Jo 1:26 | Joannes dicens [Ego] baptizo in | Ioannes dicens [gzEgo] baptizo in | [1064](https://archive.org/details/bibliasacravulga00helzuoft/page/n1064/mode/1up) |  | reads gEgo |
 | Jo 1:29 | agnus Dei [] ecce qui | agnus Dei [testimonium] ecce qui | [1065](https://archive.org/details/bibliasacravulga00helzuoft/page/n1065/mode/1up) | Dei.tcstimonium → by Claude Opus 5.5 (read from the page image) | not lined up |
@@ -3230,12 +2926,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Act 1:8 | in vos [et] eritis mihi | in vos [det] eritis mihi | [1089](https://archive.org/details/bibliasacravulga00helzuoft/page/n1089/mode/1up) |  | agrees |
 | Act 1:12 | est juxta [Jerusalem] sabbati habens | est iuxta [] sabbati habens | [1089](https://archive.org/details/bibliasacravulga00helzuoft/page/n1089/mode/1up) |  |  |
 | Act 1:16 | impleri Scripturam [quam] prædixit Spiritus | impleri Scripturam [equam] prædixit Spiritus | [1089](https://archive.org/details/bibliasacravulga00helzuoft/page/n1089/mode/1up) |  | agrees |
-| Act 1:20 | accipiat alter [] Oportet ergo | accipiat alter [nati] Oportet ergo | [1090](https://archive.org/details/bibliasacravulga00helzuoft/page/n1090/mode/1up) |  | not lined up |
-| Act 1:22 | ex istis [] Et statuerunt | ex istis [turba duos proponit] Et statuerunt | [1090](https://archive.org/details/bibliasacravulga00helzuoft/page/n1090/mode/1up) | du → by Claude Haiku 5.5 (read from the page image); du → by Claude Haiku 5.5 (read from the page image); du → by Claude Haiku 5.5 (read from the page image) | not lined up |
-| Act 2:11 | magnalia Dei [] Stupebant autem | magnalia Dei [stupent] Stupebant autem | [1090](https://archive.org/details/bibliasacravulga00helzuoft/page/n1090/mode/1up) |  | not lined up |
-| Act 2:12 | dicentes Quidnam [] vult hoc | dicentes Quidnam [irrident] vult hoc | [1090](https://archive.org/details/bibliasacravulga00helzuoft/page/n1090/mode/1up) |  | not lined up |
 | Act 2:13 | sunt isti [] Stans autem | sunt isti [IreRienr] Stans autem | [1090](https://archive.org/details/bibliasacravulga00helzuoft/page/n1090/mode/1up) |  | not lined up |
-| Act 2:21 | salvus erit [] Viri Israëlitæ | salvus erit [rcunci] Viri Israelitæ | [1090](https://archive.org/details/bibliasacravulga00helzuoft/page/n1090/mode/1up) |  | not lined up |
 | Act 2:22 | virum approbatum [a] Deo in | virum approbatum [exaltatione] Deo in | [1090](https://archive.org/details/bibliasacravulga00helzuoft/page/n1090/mode/1up) |  | not lined up |
 | Act 2:34 | autem ipse [Dixit] Dominus Domino | autem ipse [eDixit] Dominus Domino | [1091](https://archive.org/details/bibliasacravulga00helzuoft/page/n1091/mode/1up) |  | agrees |
 | Act 3:6 | non est [mihi] quod autem | non est [] quod autem | [1091](https://archive.org/details/bibliasacravulga00helzuoft/page/n1091/mode/1up) |  |  |
@@ -3243,14 +2934,9 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Act 4:16 | conferebant ad [] invicem dicentes | conferebant ad [dic] invicem icentes | [1093](https://archive.org/details/bibliasacravulga00helzuoft/page/n1093/mode/1up) |  | not lined up |
 | Act 4:16 | ad invicem [dicentes] Quid faciemus | dic invicem [icentes] Quid faciemus | [1093](https://archive.org/details/bibliasacravulga00helzuoft/page/n1093/mode/1up) |  | not lined up |
 | Act 5:1 | Saphira uxore [suo] vendidit agrum | Saphira uxore [sua] vendidit agrum | [1094](https://archive.org/details/bibliasacravulga00helzuoft/page/n1094/mode/1up) |  | agrees |
-| Act 5:2 | partem quamdam [] ad pedes | partem quamdam [mendacium] ad pedes | [1094](https://archive.org/details/bibliasacravulga00helzuoft/page/n1094/mode/1up) |  | not lined up |
-| Act 5:6 | efferentes sepelierunt [] Factum est | efferentes sepelierunt [txor] Factum est | [1094](https://archive.org/details/bibliasacravulga00helzuoft/page/n1094/mode/1up) |  | reads d |
-| Act 5:11 | audierunt hæc [] Per manus | audierunt hæc [e] Per manus | [1094](https://archive.org/details/bibliasacravulga00helzuoft/page/n1094/mode/1up) |  | not lined up |
 | Act 5:15 | in lectulis [et] grabatis ut | in lectulis [ac] grabatis ut | [1094](https://archive.org/details/bibliasacravulga00helzuoft/page/n1094/mode/1up) |  | agrees |
-| Act 5:16 | curabantur omnes [Exsurgens] autem princeps | curabantur omnes [In custodia publica Exurgens] autem princeps | [1094](https://archive.org/details/bibliasacravulga00helzuoft/page/n1094/mode/1up) | inceii → by Claude Opus 5.5 (read from the page image); inceii → by Claude Opus 5.5 (read from the page image); inceii → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Act 5:21 | erant convocaverunt [] concilium et | erant convocaverunt [adducuntur] concilium et | [1094](https://archive.org/details/bibliasacravulga00helzuoft/page/n1094/mode/1up) | adducuntur, → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | Act 5:22 | invenissent illos [reversi nuntiaverunt] dicentes Carcerem | invenissent illos [nunciaverunt] dicentes Carcerem | [1094](https://archive.org/details/bibliasacravulga00helzuoft/page/n1094/mode/1up) |  | agrees |
-| Act 5:27 | eos princeps [] sacerdotum dicens | eos princeps [sacerdotum] sacerdotum dicens | [1094](https://archive.org/details/bibliasacravulga00helzuoft/page/n1094/mode/1up) |  | reads reprenen |
 | Act 5:35 | Viri Israëlitæ [] attendite vobis | Viri Israelitæ [occiduntur] attendite vobis | [1095](https://archive.org/details/bibliasacravulga00helzuoft/page/n1095/mode/1up) | occiduntur, → by Claude Haiku 5.5 (read from the page image) | reads 0unr |
 | Act 6:1 | In diebus [] illis crescente | In diebus [autem] illis crescente | [1095](https://archive.org/details/bibliasacravulga00helzuoft/page/n1095/mode/1up) |  | agrees |
 | Act 6:1 | est murmur [] Græcorum adversus | est murmur [Ilist] Græcorum adversus | [1095](https://archive.org/details/bibliasacravulga00helzuoft/page/n1095/mode/1up) |  | reads fe |
@@ -3309,9 +2995,13 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Act 17:13 | Berœæ prædicatum [est] a Paulo | Berœæ prædicatum [] a Paulo | [1109](https://archive.org/details/bibliasacravulga00helzuoft/page/n1109/mode/1up) |  |  |
 | Act 18:2 | et inveniens [quemdam] Judæum nomine | et inveniens [quendam Paulus] Iudæum nomine | [1109](https://archive.org/details/bibliasacravulga00helzuoft/page/n1109/mode/1up) | Faulus → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Act 18:2 | quod præcepisset [Claudius] discedere omnes | quod præcepisset [Clandus] discedere omnes | [1109](https://archive.org/details/bibliasacravulga00helzuoft/page/n1109/mode/1up) |  | reads Claudius |
+| Act 18:9 | sed loquere [] et ne | sed loquere [confortatus] et ne | [1110](https://archive.org/details/bibliasacravulga00helzuoft/page/n1110/mode/1up) |  | reads menses |
 | Act 18:13 | hic persuadet [] hominibus colere | hic persuadet [A] hominibus colere | [1110](https://archive.org/details/bibliasacravulga00helzuoft/page/n1110/mode/1up) |  | agrees |
 | Act 18:18 | qui sibi [totonderat] in Cenchris | qui sibi [atotonderat] in Cenchris | [1110](https://archive.org/details/bibliasacravulga00helzuoft/page/n1110/mode/1up) |  | agrees |
-| Act 18:23 | ordine Galaticam [] regionem et | ordine Galaticam [laticam] regionem et | [1110](https://archive.org/details/bibliasacravulga00helzuoft/page/n1110/mode/1up) |  | agrees |
+| Act 18:23 | ordine Galaticam [] regionem et | ordine Galaticam [Phrygiam laticam] regionem et | [1110](https://archive.org/details/bibliasacravulga00helzuoft/page/n1110/mode/1up) |  | agrees |
+| Act 18:23 | omnes discipulos [] Judæus autem | omnes discipulos [perampurt] Iudæus autem | [1110](https://archive.org/details/bibliasacravulga00helzuoft/page/n1110/mode/1up) |  | reads eir |
+| Act 18:26 | viam Domini [] Cum autem | viam Domini [acna] Cum autem | [1110](https://archive.org/details/bibliasacravulga00helzuoft/page/n1110/mode/1up) |  | not lined up |
+| Act 19:2 | discipulos dixitque [] ad eos | Discipulos dixitque [ct] ad eos | [1110](https://archive.org/details/bibliasacravulga00helzuoft/page/n1110/mode/1up) |  | reads contrmat |
 | Act 19:8 | tres menses [disputans] et suadens | tres menses [per] et suadens | [1111](https://archive.org/details/bibliasacravulga00helzuoft/page/n1111/mode/1up) | rer → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Act 19:17 | qui habitabant [] Ephesi et | qui habitabant [quare] Ephesi et | [1111](https://archive.org/details/bibliasacravulga00helzuoft/page/n1111/mode/1up) | quarc → letter-swap | not lined up |
 | Act 19:17 | nomen Domini [Jesu] Multique credentium | nomen Domini [Tesu] Multique credentium | [1111](https://archive.org/details/bibliasacravulga00helzuoft/page/n1111/mode/1up) |  | agrees |
@@ -3319,6 +3009,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Act 20:3 | insidiæ a [Judæis] navigaturo in | insidiæ a [Iudis] navigaturo in | [1112](https://archive.org/details/bibliasacravulga00helzuoft/page/n1112/mode/1up) |  | agrees |
 | Act 20:15 | alia applicuimus [Samum] et sequenti | alia applicuimus [Sanum] et sequenti | [1112](https://archive.org/details/bibliasacravulga00helzuoft/page/n1112/mode/1up) | Samum, → letter-swap | agrees |
 | Act 20:20 | subtraxerim utilium [quominus annuntiarem] vobis et | subtraxerim utilium [quo minus annunciarem] vobis et | [1112](https://archive.org/details/bibliasacravulga00helzuoft/page/n1112/mode/1up) |  | agrees |
+| Act 20:31 | monens unumquemque [] vestrum Et | monens unumquemque [commendat] Vestrum Et | [1112](https://archive.org/details/bibliasacravulga00helzuoft/page/n1112/mode/1up) |  | agrees |
 | Act 20:33 | et aurum [] aut vestem | et aurum [bsine] aut vestem | [1113](https://archive.org/details/bibliasacravulga00helzuoft/page/n1113/mode/1up) |  | reads bin |
 | Act 20:34 | mihi opus [erant] et his | mihi opus [] et his | [1113](https://archive.org/details/bibliasacravulga00helzuoft/page/n1113/mode/1up) |  |  |
 | Act 20:37 | autem fletus [] factus est | autem fletus [i] factus est | [1113](https://archive.org/details/bibliasacravulga00helzuoft/page/n1113/mode/1up) |  | not lined up |
@@ -3365,32 +3056,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Rom 5:12 | mors et [ita] in omnes | mors et [ta] In omnes | [1125](https://archive.org/details/bibliasacravulga00helzuoft/page/n1125/mode/1up) |  | agrees |
 | Rom 5:12 | quo omnes [peccaverunt] Usque ad | quo omnes [] Usque ad | [1125](https://archive.org/details/bibliasacravulga00helzuoft/page/n1125/mode/1up) |  |  |
 | Rom 5:14 | prævaricationis Adæ [] qui est | prævaricationis Adæ [bis] qui est | [1125](https://archive.org/details/bibliasacravulga00helzuoft/page/n1125/mode/1up) | dbis → note-mark | reads etiam |
-| Rom 5:15 | hominis Jesu [Christi] in plures | hominis Iesu [] in plures | [1125](https://archive.org/details/bibliasacravulga00helzuoft/page/n1125/mode/1up) |  |  |
-| Rom 5:16 | et donum [Nam] judicium quidem | et donum [] iudicium quidem | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 5:16 | multis delictis [in] justificationem Si | multis delictis [] iustificationem Si | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 5:17 | regnabunt per [unum] Jesum Christum | regnabunt per [] Iesum Christum | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 5:18 | in justificationem [vitæ] Sicut enim | in iustificationem [] Sicut enim | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 5:19 | constituti sunt [multi] ita et | constituti sunt [] ita et | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 5:20 | delictum superabundavit [gratia] ut sicut | delictum superabundavit [] ut sicut | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 5:21 | per justitiam [in] vitam æternam | per iustitiam [] vitam æternam | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:6 | crucifixus est [ut] destruatur corpus | crucifixus est [] destruatur corpus | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:7 | enim mortuus [est] justificatus est | enim mortuus [] iustificatus est | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:8 | Christo credimus [quia] simul etiam | CHRISTO credimus [] simul etiam | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:10 | enim mortuus [est] peccato mortuus | enim mortuus [] peccato mortuus | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:11 | vos existimate [vos] mortuos quidem | vos existimate [] mortuos quidem | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:11 | Jesu Domino [nostro] Non ergo | Iesu Domino [] Non ergo | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:13 | arma justitiæ [Deo] Peccatum enim | arma iustitiæ [] Peccatum enim | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:14 | sed sub [gratia] Quid ergo | sed sub [] Quid ergo | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:17 | Gratias autem [Deo] quod fuistis | Gratias autem [] quod fuistis | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:17 | formam doctrinæ [in] quam traditi | formam doctrinæ [] quam traditi | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:19 | exhibuistis membra [vestra] servire immunditiæ | exhibuistis membra [] servire immunditiæ | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:19 | exhibete membra [vestra] servire justitiæ | exhibete membra [] servire iustitiæ | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:20 | essetis peccati [liberi] fuistis justitiæ | essetis peccati [] fuistis iustitiæ | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:22 | peccato servi [autem] facti Deo | peccato servi [] facti Deo | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 6:23 | æterna in [Christo] Jesu Domino | æterna in [] Iesu Domino | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
 | Rom 7:2 | tempore vivit [Nam] quæ sub | tempore vivit [aNam] quæ sub | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  | agrees |
-| Rom 7:3 | mortuus fuerit [vir] ejus liberata | mortuus fuerit [] eius liberata | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
-| Rom 7:4 | viro Itaque [fratres] mei et | viro Itaque [] mei et | [1126](https://archive.org/details/bibliasacravulga00helzuoft/page/n1126/mode/1up) |  |  |
 | Rom 9:22 | iram et [notum] facere potentiam | iram et [notam] facere potentiam | [1129](https://archive.org/details/bibliasacravulga00helzuoft/page/n1129/mode/1up) |  | agrees |
 | Rom 9:22 | potentiam suam [] sustinuit in | potentiam suam [vocationem] sustinuit in | [1129](https://archive.org/details/bibliasacravulga00helzuoft/page/n1129/mode/1up) |  | agrees |
 | Rom 9:24 | et vocavit [] nos non | et vocavit [em] nos non | [1129](https://archive.org/details/bibliasacravulga00helzuoft/page/n1129/mode/1up) |  | reads m |
@@ -3478,10 +3144,15 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | 2Cor 3:7 | gloria ita [] ut non | gloria ita [u] ut non | [1149](https://archive.org/details/bibliasacravulga00helzuoft/page/n1149/mode/1up) |  | not lined up |
 | 2Cor 3:9 | ministerium justitiæ [] in gloria | ministerium iustitiæ [testamenti] in gloria | [1149](https://archive.org/details/bibliasacravulga00helzuoft/page/n1149/mode/1up) |  | agrees |
 | 2Cor 3:18 | speculantes in [eamdem] imaginem transformamur | speculantes in [eandem] imaginem transformamur | [1149](https://archive.org/details/bibliasacravulga00helzuoft/page/n1149/mode/1up) | eandem → by Claude Haiku 5.5 (read from the page image) | reads andem |
+| 2Cor 3:18 | Domini Spiritu [] Ideo habentes | Domini Spiritu [Esngettm] Ideo habentes | [1150](https://archive.org/details/bibliasacravulga00helzuoft/page/n1150/mode/1up) |  | not lined up |
+| 2Cor 4:6 | Christi Jesu [] Habemus autem | Christi Iesu [carne] Habemus autem | [1150](https://archive.org/details/bibliasacravulga00helzuoft/page/n1150/mode/1up) | carme. → letter-swap | reads e |
+| 2Cor 4:7 | sit virtutis [] Dei et | sit virtutis [ac] Dei et | [1150](https://archive.org/details/bibliasacravulga00helzuoft/page/n1150/mode/1up) |  | agrees |
 | 2Cor 4:13 | Habentes autem [eumdem] spiritum fidei | Habentes autem [eundem] spiritum fidei | [1150](https://archive.org/details/bibliasacravulga00helzuoft/page/n1150/mode/1up) |  | agrees |
 | 2Cor 4:13 | scriptum est [Credidi] propter quod | scriptum est [aCredidi] Propter quod | [1150](https://archive.org/details/bibliasacravulga00helzuoft/page/n1150/mode/1up) |  | agrees |
 | 2Cor 4:16 | est noster [] homo corrumpatur | est noster [contemplans] homo corrumpatur | [1150](https://archive.org/details/bibliasacravulga00helzuoft/page/n1150/mode/1up) | eon-homo → by Claude Opus 5.5 (read from the page image) | not lined up |
+| 2Cor 5:1 | hujus habitationis [] dissolvatur quod | huius habitationis [glorificatum] dissolvatur quod | [1150](https://archive.org/details/bibliasacravulga00helzuoft/page/n1150/mode/1up) |  | reads desiderans |
 | 2Cor 5:3 | superindui cupientes [si] tamen vestiti | superindui cupientes [bsi] tamen vestiti | [1150](https://archive.org/details/bibliasacravulga00helzuoft/page/n1150/mode/1up) |  | agrees |
+| 2Cor 5:10 | sive malum [] Scientes ergo | sive malum [glortam] Scientes ergo | [1150](https://archive.org/details/bibliasacravulga00helzuoft/page/n1150/mode/1up) |  | not lined up |
 | 2Cor 5:17 | omnia nova [] Omnia autem | omnia nova [eo] Omnia autem | [1150](https://archive.org/details/bibliasacravulga00helzuoft/page/n1150/mode/1up) |  | not lined up |
 | 2Cor 5:18 | dedit nobis [] ministerium reconciliationis | dedit nobis [reconciliare] ministerium reconciliationis | [1150](https://archive.org/details/bibliasacravulga00helzuoft/page/n1150/mode/1up) |  | reads reconciliar |
 | 2Cor 6:13 | visceribus vestris [eamdem] autem habentes | visceribus vestris [eandem] autem remunerationem | [1151](https://archive.org/details/bibliasacravulga00helzuoft/page/n1151/mode/1up) |  | agrees |
@@ -3506,6 +3177,9 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | 2Cor 10:8 | etsi amplius [] aliquid gloriatus | si amplius [m] aliquid gloriatus | [1153](https://archive.org/details/bibliasacravulga00helzuoft/page/n1153/mode/1up) |  | reads etiam |
 | 2Cor 10:12 | qui seipsos [commendant] sed ipsi | qui seipsos [Non] sed ipsi | [1153](https://archive.org/details/bibliasacravulga00helzuoft/page/n1153/mode/1up) |  | agrees |
 | 2Cor 11:1 | sed et [supportare] me æmulor | sed et [supportate] me Æmulor | [1154](https://archive.org/details/bibliasacravulga00helzuoft/page/n1154/mode/1up) |  | agrees |
+| 2Cor 11:15 | opera ipsorum [] Iterum dico | opera ipsorum [Improbitate] Iterum dico | [1154](https://archive.org/details/bibliasacravulga00helzuoft/page/n1154/mode/1up) |  | not lined up |
+| 2Cor 11:16 | velut insipientem [] accipite me | velut insipientem [insolentia] accipite me | [1154](https://archive.org/details/bibliasacravulga00helzuoft/page/n1154/mode/1up) |  | not lined up |
+| 2Cor 11:33 | manus ejus [] Si gloriari | manus eius [tertum] Si gloriari | [1154](https://archive.org/details/bibliasacravulga00helzuoft/page/n1154/mode/1up) |  | not lined up |
 | 2Cor 12:10 | necessitatibus in [persecutionibus] in angustiis | necessitatibus in [persequutionibus] in angustiis | [1155](https://archive.org/details/bibliasacravulga00helzuoft/page/n1155/mode/1up) | persequutionibus, → by Claude Haiku 5.5 (read from the page image) | reads petsequutionibus |
 | 2Cor 12:14 | Non enim [quæro] quæ vestra | Non enim [] quæ vestra | [1155](https://archive.org/details/bibliasacravulga00helzuoft/page/n1155/mode/1up) |  |  |
 | 2Cor 13:3 | parcam An [] experimentum quæritis | parcam An [et] experimentum quæritis | [1155](https://archive.org/details/bibliasacravulga00helzuoft/page/n1155/mode/1up) | An't → by Claude Opus 5.5 (read from the page image) | not lined up |
@@ -3523,6 +3197,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Gal 4:24 | testamenta Unum [] quidem in | testamenta Unum [t d] quidem in | [1159](https://archive.org/details/bibliasacravulga00helzuoft/page/n1159/mode/1up) |  | reads fdm no |
 | Gal 4:28 | habet virum [Nos] autem fratres | habet virum [aNos] autem fratres | [1159](https://archive.org/details/bibliasacravulga00helzuoft/page/n1159/mode/1up) |  | agrees |
 | Gal 5:1 | iterum jugo [servitutis] contineri Ecce | iterum iugo [servi In tutis] contineri Ecce | [1159](https://archive.org/details/bibliasacravulga00helzuoft/page/n1159/mode/1up) |  | agrees |
+| Gal 6:6 | catechizat in [] omnibus bonis | catechizat in [benetficentia] omnibus bonis | [1160](https://archive.org/details/bibliasacravulga00helzuoft/page/n1160/mode/1up) |  | reads beneficentia |
 | Eph 1:8 | ejus quæ [superabundavit] in nobis | eius quæ [] in nobis | [1161](https://archive.org/details/bibliasacravulga00helzuoft/page/n1161/mode/1up) |  |  |
 | Eph 2:1 | adimpletur Et [vos] cum essetis | adimpletur Et [dvos] cum essetis | [1161](https://archive.org/details/bibliasacravulga00helzuoft/page/n1161/mode/1up) |  | agrees |
 | Eph 4:1 | in Domino [ut] digne ambuletis | in Domino [aut] digne ambuletis | [1163](https://archive.org/details/bibliasacravulga00helzuoft/page/n1163/mode/1up) | aut → by Claude Haiku 5.5 (read from the page image) | reads eut |
@@ -3530,32 +3205,12 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Eph 4:25 | sanctitate veritatis [Propter] quod deponentes | sanctitate veritatis [IPropter] quod deponentes | [1163](https://archive.org/details/bibliasacravulga00helzuoft/page/n1163/mode/1up) |  | agrees |
 | Eph 4:26 | et nolite [] peccare sol | et nolite [abstineant] peccare sol | [1163](https://archive.org/details/bibliasacravulga00helzuoft/page/n1163/mode/1up) |  | reads abtineant |
 | Eph 5:2 | odorem suavitatis [] Fornicatio autem | odorem suavitatis [ab immunditiis] Fornicatio autem | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) | x → by Claude Haiku 5.5 (read from the page image); x → by Claude Haiku 5.5 (read from the page image) | reads a5 n |
-| Eph 5:3 | nominetur in [] vobis sicut | nominetur in [long] vobis sicut | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | reads loge |
 | Eph 5:4 | aut scurrilitas [] quæ ad | aut scurrilitas [wpar] quæ ad | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | reads separentur |
-| Eph 5:5 | et Dei [] Nemo vos | et Dei [seductoribus ne] Nemo vos | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) | nr → by Claude Haiku 5.5 (read from the page image); nr → by Claude Haiku 5.5 (read from the page image) | not lined up |
-| Eph 5:6 | in filios [] diffidentiæ Nolite | in filios [participes] diffidentiæ Nolite | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | agrees |
-| Eph 5:7 | participes eorum [] Eratis enim | participes eorum [sint neve operibus] Eratis enim | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) | néee → by Claude Opus 5.5 (read from the page image); néee → by Claude Opus 5.5 (read from the page image); néee → by Claude Opus 5.5 (read from the page image) | not lined up |
-| Eph 5:8 | filii lucis [] ambulate fructus | filii lucis [bus tenebrarum] ambulate fructus | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) | bus → by Claude Opus 5.5 (read from the page image); tenebra-ambulate: → by Claude Opus 5.5 (read from the page image) | reads i tencbr |
+| Eph 5:8 | filii lucis [] ambulate fructus | filii lucis [tenebrarum] ambulate fructus | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) | tenebra-ambulate: → by Claude Opus 5.5 (read from the page image) | not lined up |
 | Eph 5:10 | veritate probantes [] quid sit | veritate probantes [bantes] quid sit | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | agrees |
-| Eph 5:14 | te Christus [] Videte itaque | te Christus [rinrr] Videte itaque | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | not lined up |
-| Eph 5:15 | quasi insipientes [] sed ut | quasi insipientes [santo] sed ut | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | reads Qnuo |
-| Eph 5:17 | sunt Propterea [] nolite fieri | sunt Propterea [impleantur] nolite fieri | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) | iplcantur. → by Claude Haiku 5.5 (read from the page image) | reads penntr |
-| Eph 5:20 | et Patri [] subjecti invicem | et Patri [Mulieres] Subiecti invicem | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | not lined up |
-| Eph 5:22 | subditæ sint [] sicut Domino | subditæ sint [sue] sicut Domino | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | reads subdite |
 | Eph 5:23 | est Ecclesiæ [] ipse salvator | est Ecclesiæ [clesim] Ipse salvator | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | agrees |
-| Eph 5:24 | est Christo [] ita et | est Christo [Christo] ita et | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | agrees |
-| Eph 5:24 | in omnibus [] Viri diligite | in omnibus [viri uxores diligant] Viri diligite | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) | virsores → by Claude Opus 5.5 (read from the page image); virsores → by Claude Opus 5.5 (read from the page image); virsores → by Claude Opus 5.5 (read from the page image) | not lined up |
-| Eph 5:25 | et seipsum [] tradidit pro | et seipsum [sicut] tradidit pro | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) | sicut → by Claude Haiku 5.5 (read from the page image) | reads st |
-| Eph 5:26 | verbo vitæ [] ut exhiberet | verbo vitæ [sus] ut exhiberet | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | reads na |
-| Eph 5:28 | seipsum diligit [] Nemo enim | seipsum diligit [ratiori] Nemo enim | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | reads ihie |
-| Eph 5:29 | fovet eam [] sicut et | fovet eam [est imago] sicut et | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | agrees |
-| Eph 5:30 | carne ejus [] et de | carne eius [Ou] et de | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | reads Gitonis |
-| Eph 5:31 | suam et [] adhærebit uxori | suam et [edes in] adhærebit uxori | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) | edesin. → split; edesin. → split | not lined up |
-| Eph 6:2 | est Honora [] patrem tuum | est Honora [obediant ora] patrem tuum | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) | obediant, → by Claude Haiku 5.5 (read from the page image); nora → note-mark | not lined up |
-| Eph 6:3 | super terram [] Et vos | super terram [perens] Et vos | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | reads p |
-| Eph 6:4 | sed educate [] illos in | sed educate [educent] illos in | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | agrees |
-| Eph 6:4 | correptione Domini [Servi] obedite dominis | correptione Domini [christiane IS ervi] obedite dominis | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) | ehristiare → by Claude Opus 5.5 (read from the page image); IServi → split; IServi → split | not lined up |
-| Eph 6:5 | in simplicitate [] cordis vestri | in simplicitate [srviant] cordis vestri | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) |  | reads serviant |
+| Eph 6:2 | est Honora [] patrem tuum | est Honora [ora] patrem tuum | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) | nora → note-mark | reads nora |
+| Eph 6:5 | correptione Domini [Servi] obedite dominis | correptione Domini [IS ervi] obedite dominis | [1164](https://archive.org/details/bibliasacravulga00helzuoft/page/n1164/mode/1up) | IServi → split; IServi → split | agrees |
 | Eph 6:10 | virtutis ejus [] Induite vos | virtutis eius [Punar] Induite vos | [1165](https://archive.org/details/bibliasacravulga00helzuoft/page/n1165/mode/1up) |  | reads urmn |
 | Eph 6:17 | ignea extinguere [et] galeam salutis | ignea extinguere [bet] galeam salutis | [1165](https://archive.org/details/bibliasacravulga00helzuoft/page/n1165/mode/1up) |  | agrees |
 | Eph 6:18 | omni tempore [in] spiritu et | omni tempore [et] spiritu et | [1165](https://archive.org/details/bibliasacravulga00helzuoft/page/n1165/mode/1up) | ct → by Claude Opus 5.5 (read from the page image) | reads et.oraaIn |
@@ -3610,7 +3265,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | 2Thes 2:15 | per sermonem [] sive per | per sermonem [in] sive per | [1177](https://archive.org/details/bibliasacravulga00helzuoft/page/n1177/mode/1up) |  | agrees |
 | 2Thes 3:4 | malo Confidimus [] autem de | malo Confidimus [p] autem de | [1177](https://archive.org/details/bibliasacravulga00helzuoft/page/n1177/mode/1up) |  | not lined up |
 | 2Thes 3:4 | quoniam quæ [præcepimus] et facitis | quoniam quæ [præcipimus] et facitis | [1177](https://archive.org/details/bibliasacravulga00helzuoft/page/n1177/mode/1up) |  | agrees |
-| 1Tim 2:1 | orationes postulationes [] gratiarum actiones | orationes postulationes [lationes] gratiarum actiones | [1178](https://archive.org/details/bibliasacravulga00helzuoft/page/n1178/mode/1up) |  | agrees |
+| 1Tim 2:1 | orationes postulationes [] gratiarum actiones | orationes postulationes [hominibus lationes] gratiarum actiones | [1178](https://archive.org/details/bibliasacravulga00helzuoft/page/n1178/mode/1up) | hominibu: → by Claude Opus 5.5 (read from the page image) | not lined up |
 | 1Tim 2:2 | omni pietate [] et castitate | omni pietate [Impr] et castitate | [1178](https://archive.org/details/bibliasacravulga00helzuoft/page/n1178/mode/1up) |  | not lined up |
 | 1Tim 2:13 | in silentio [Adam] enim primus | in silentio [cAdam] enim primus | [1179](https://archive.org/details/bibliasacravulga00helzuoft/page/n1179/mode/1up) |  | agrees |
 | 1Tim 3:8 | non turpe [] lucrum sectantes | non turpe [qualitates diaconorum] lucrum sectantes | [1179](https://archive.org/details/bibliasacravulga00helzuoft/page/n1179/mode/1up) | turpe,dulitates. → by Claude Opus 5.5 (read from the page image); turpe,dulitates. → by Claude Opus 5.5 (read from the page image) | not lined up |
@@ -3620,14 +3275,21 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | 1Tim 4:3 | a cibis [quod] Deus creavit | a cibis [quos] Deus creavit | [1179](https://archive.org/details/bibliasacravulga00helzuoft/page/n1179/mode/1up) |  | agrees |
 | 1Tim 4:3 | percipiendum cum [gratiarum] actione fidelibus | percipiendum cum [gra credantur tiarum] actione fidelibus | [1179](https://archive.org/details/bibliasacravulga00helzuoft/page/n1179/mode/1up) |  | agrees |
 | 1Tim 4:6 | enutritus verbis [] fidei et | enutritus verbis [Timotheus] fidei et | [1179](https://archive.org/details/bibliasacravulga00helzuoft/page/n1179/mode/1up) |  | reads Tnen |
+| 1Tim 4:16 | te audiunt [] Seniorem ne | te audiunt [seniort] Seniorem ne | [1180](https://archive.org/details/bibliasacravulga00helzuoft/page/n1180/mode/1up) |  | not lined up |
+| 1Tim 5:4 | aut nepotes [] habet discat | aut nepotes [ecclesia] habet discat | [1180](https://archive.org/details/bibliasacravulga00helzuoft/page/n1180/mode/1up) |  | not lined up |
+| 1Tim 5:4 | reddere parentibus [] hoc enim | reddere parentibus [sustentandis] hoc enim | [1180](https://archive.org/details/bibliasacravulga00helzuoft/page/n1180/mode/1up) | sustitn- → by Claude Haiku 5.5 (read from the page image) | reads sustentan |
+| 1Tim 5:16 | sunt sufficiat [] Qui bene | sunt sufficiat [de ne] Qui bene | [1180](https://archive.org/details/bibliasacravulga00helzuoft/page/n1180/mode/1up) | dene. → split; dene. → split | reads prts |
 | 1Tim 5:18 | enim Scriptura [Non] alligabis os | enim Scriptura [aNon] alligabis os | [1180](https://archive.org/details/bibliasacravulga00helzuoft/page/n1180/mode/1up) |  | agrees |
 | 1Tim 6:17 | in incerto [] divitiarum sed | in incerto [A] divitiarum sed | [1181](https://archive.org/details/bibliasacravulga00helzuoft/page/n1181/mode/1up) |  | reads E |
 | 1Tim 6:21 | tecum Amen []  | tecum Amen [aLc Salutatio apostolica]  | [1181](https://archive.org/details/bibliasacravulga00helzuoft/page/n1181/mode/1up) | dae. → by Claude Haiku 5.5 (read from the page image); dae. → by Claude Haiku 5.5 (read from the page image) | not lined up |
 | 2Tim 1:2 | Domino nostro [] Gratias ago | Domino nostro [oann] Gratias ago | [1182](https://archive.org/details/bibliasacravulga00helzuoft/page/n1182/mode/1up) |  | reads acum |
-| 2Tim 1:9 | secundum opera [nostra] sed secundum | secundum opera [Dostra] sed secundum | [1182](https://archive.org/details/bibliasacravulga00helzuoft/page/n1182/mode/1up) |  | agrees |
+| 2Tim 1:6 | est in [] te per | est in [evan ve] te per | [1182](https://archive.org/details/bibliasacravulga00helzuoft/page/n1182/mode/1up) |  | reads gelium vel |
+| 2Tim 1:9 | secundum opera [nostra] sed secundum | secundum opera [depositum Dostra] sed secundum | [1182](https://archive.org/details/bibliasacravulga00helzuoft/page/n1182/mode/1up) |  | agrees |
 | 2Tim 1:15 | est Phigellus [] et Hermogenes | est Phigellus [lus] et Hermogenes | [1182](https://archive.org/details/bibliasacravulga00helzuoft/page/n1182/mode/1up) |  | agrees |
+| 2Tim 1:17 | Romam venisset [sollicite] me quæsivit | Romam venisset [recordetur solicite] me quæsivit | [1182](https://archive.org/details/bibliasacravulga00helzuoft/page/n1182/mode/1up) | rcordetur. → by Claude Haiku 5.5 (read from the page image) | reads reoráetur |
 | 2Tim 1:18 | melius nosti [] Tu ergo | melius nosti [en] Tu ergo | [1182](https://archive.org/details/bibliasacravulga00helzuoft/page/n1182/mode/1up) |  | not lined up |
 | 2Tim 2:2 | qui idonei [erant] et alios | qui idonei [erunt] et alios | [1182](https://archive.org/details/bibliasacravulga00helzuoft/page/n1182/mode/1up) |  | agrees |
+| 2Tim 2:7 | omnibus intellectum [] Memor esto | omnibus intellectum [mercedem] Memor esto | [1182](https://archive.org/details/bibliasacravulga00helzuoft/page/n1182/mode/1up) |  | reads mecdem |
 | 2Tim 2:22 | fidem spem [caritatem] et pacem | fidem spem [charitatem ætatem] et pacem | [1183](https://archive.org/details/bibliasacravulga00helzuoft/page/n1183/mode/1up) | chari- → by Claude Opus 5.5 (read from the page image); tatem, → letter-swap | not lined up |
 | 2Tim 3:1 | tempora periculosa [] erunt homines | tempora periculosa [o] erunt homines | [1183](https://archive.org/details/bibliasacravulga00helzuoft/page/n1183/mode/1up) |  | reads Hon |
 | 2Tim 3:3 | criminatores incontinentes [] immites sine | criminatores incontinentes [timentes] immites sine | [1183](https://archive.org/details/bibliasacravulga00helzuoft/page/n1183/mode/1up) | tinentes, → letter-swap | agrees |
@@ -3638,23 +3300,20 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | 2Tim 4:19 | Aquilam et [Onesiphori] domum Erastus | Aquilam et [bOnesiphori] domum Erastus | [1184](https://archive.org/details/bibliasacravulga00helzuoft/page/n1184/mode/1up) |  | agrees |
 | Tit 1:5 | et constituas [per] civitates presbyteros | et constituas [] civitates presbyteros | [1185](https://archive.org/details/bibliasacravulga00helzuoft/page/n1185/mode/1up) |  |  |
 | Tit 1:12 | semper mendaces [malæ] bestiæ ventres | semper mendaces [] bestiæ ventres | [1185](https://archive.org/details/bibliasacravulga00helzuoft/page/n1185/mode/1up) |  |  |
+| Tit 2:15 | te contemnat [] Admone illos | te contemnat [inculcentur Obedientes] Admone illos | [1186](https://archive.org/details/bibliasacravulga00helzuoft/page/n1186/mode/1up) |  | not lined up |
+| Tit 3:8 | bonis operibus [] præesse qui | bonis operibus [commonendum] præesse qui | [1186](https://archive.org/details/bibliasacravulga00helzuoft/page/n1186/mode/1up) |  | not lined up |
 | Tit 3:8 | credunt Deo [Hæc] sunt bona | credunt Deo [H c] sunt bona | [1186](https://archive.org/details/bibliasacravulga00helzuoft/page/n1186/mode/1up) |  | not lined up |
+| Tit 3:9 | pugnas legis [] devita sunt | pugnas legis [inutiles] devita sunt | [1186](https://archive.org/details/bibliasacravulga00helzuoft/page/n1186/mode/1up) |  | agrees |
+| Tit 3:14 | sint infructuosi [] Salutant te | sint infructuosi [satutationes] Salutant te | [1186](https://archive.org/details/bibliasacravulga00helzuoft/page/n1186/mode/1up) |  | reads sautations |
 | Tit 3:15 | vobis Amen []  | vobis Amen [Tim]  | [1186](https://archive.org/details/bibliasacravulga00helzuoft/page/n1186/mode/1up) |  | agrees |
 | Phlm 1:9 | ut Paulus [senex] nunc autem | ut Paulus [] nunc autem | [1187](https://archive.org/details/bibliasacravulga00helzuoft/page/n1187/mode/1up) |  |  |
 | Phlm 1:24 | Marcus Aristarchus [] Demas et | Marcus Aristarchus [salutationes] Demas et | [1187](https://archive.org/details/bibliasacravulga00helzuoft/page/n1187/mode/1up) | Aristarchus,alutationes, → by Claude Haiku 5.5 (read from the page image) | not lined up |
-| Phlm 1:25 | vestro Amen []  | vestro Amen [Excellentia Christi]  | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) | Excellentia → by Claude Opus 5.5 (read from the page image); Excellentia → by Claude Opus 5.5 (read from the page image) | agrees |
-| Hbr 1:1 | in prophetis [] novissime diebus | in Prophetis [ee] novissime diebus | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) |  | reads Oit |
 | Hbr 1:4 | illis nomen [hæreditavit] Cui enim | illis nomen [hereditavit Christus est filius Dei] Cui enim | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) | C.ns → by Claude Haiku 5.5 (read from the page image); C.ns → by Claude Haiku 5.5 (read from the page image); C.ns → by Claude Haiku 5.5 (read from the page image); C.ns → by Claude Haiku 5.5 (read from the page image) | not lined up |
-| Hbr 1:5 | aliquando angelorum [] Filius meus | aliquando Angelorum [nec non rex] Filius meus | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) |  | agrees |
-| Hbr 1:5 | in filium [] Et cum | in filium [anreli ern] Et cum | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) |  | not lined up |
-| Hbr 1:6 | Et adorent [] eum omnes | Et adorent [minisri] eum omnes | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) |  | reads ministi |
+| Hbr 1:5 | aliquando angelorum [] Filius meus | aliquando Angelorum [rex] Filius meus | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) |  | agrees |
+| Hbr 1:5 | in filium [] Et cum | in filium [ern] Et cum | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) |  | not lined up |
 | Hbr 1:7 | quidem dicit [Qui] facit angelos | quidem dicit [eQui] facit Angelos | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) |  | agrees |
-| Hbr 1:14 | capient salutis [] Propterea abundantius | capient salutis [eruo nara] Propterea abundantius | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) |  | not lined up |
-| Hbr 2:1 | audivimus ne [] forte pereffluamus | audivimus ne [abundan] forte pereffluamus | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) |  | agrees |
 | Hbr 2:2 | est firmus [] et omnis | est firmus [snaa] et omnis | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) |  | reads ebrvenas |
-| Hbr 2:2 | mercedis retributionem [] quomodo nos | mercedis retributionem [est quam] quomodo nos | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) |  | reads vetu jx |
-| Hbr 2:3 | cum initium [] accepisset enarrari | cum initium [per angelos] accepisset enarrari | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) |  | not lined up |
-| Hbr 2:3 | confirmata est [] contestante Deo | confirmata est [ordinata] contestante Deo | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) | ordinata; → by Claude Haiku 5.5 (read from the page image) | not lined up |
+| Hbr 2:3 | cum initium [] accepisset enarrari | cum initium [angelos] accepisset enarrari | [1188](https://archive.org/details/bibliasacravulga00helzuoft/page/n1188/mode/1up) |  | reads ne |
 | Hbr 2:7 | coronasti eum [] et constituisti | coronasti eum [e] et constituisti | [1189](https://archive.org/details/bibliasacravulga00helzuoft/page/n1189/mode/1up) |  | reads atetum |
 | Hbr 2:14 | participavit eisdem [ut] per mortem | participavit eisdem [gut] per mortem | [1189](https://archive.org/details/bibliasacravulga00helzuoft/page/n1189/mode/1up) |  | agrees |
 | Hbr 3:12 | malum incredulitatis [discedendi] a Deo | malum incredulitatis [] a Deo | [1189](https://archive.org/details/bibliasacravulga00helzuoft/page/n1189/mode/1up) |  |  |
@@ -3687,10 +3346,8 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Hbr 11:29 | quod experti [Ægyptii] devorati sunt | quod experti [Zgypti] devorati sunt | [1195](https://archive.org/details/bibliasacravulga00helzuoft/page/n1195/mode/1up) |  | agrees |
 | Hbr 11:31 | cum incredulis [excipiens] exploratores cum | cum incredulis [rexcipiens] exploratores cum | [1195](https://archive.org/details/bibliasacravulga00helzuoft/page/n1195/mode/1up) |  | agrees |
 | Hbr 11:38 | in montibus [in] speluncis et | in montibus [et] speluncis et | [1195](https://archive.org/details/bibliasacravulga00helzuoft/page/n1195/mode/1up) |  | agrees |
-| Hbr 11:38 | cavernis terræ [Et] hi omnes | cavernis terræ [bietute t] hi omnes | [1196](https://archive.org/details/bibliasacravulga00helzuoft/page/n1196/mode/1up) |  | not lined up |
-| Hbr 11:40 | nobis consummarentur [] Ideoque et | nobis consummarentur [spectabant] Ideoque et | [1196](https://archive.org/details/bibliasacravulga00helzuoft/page/n1196/mode/1up) |  | agrees |
+| Hbr 11:39 | cavernis terræ [Et] hi omnes | cavernis terræ [t] hi omnes | [1196](https://archive.org/details/bibliasacravulga00helzuoft/page/n1196/mode/1up) |  | not lined up |
 | Hbr 12:3 | vestris deficientes [] Nondum enim | vestris deficientes [idnina] Nondum enim | [1196](https://archive.org/details/bibliasacravulga00helzuoft/page/n1196/mode/1up) |  | not lined up |
-| Hbr 12:4 | peccatum repugnantes [] et obliti | peccatum repugnantes [aa] et obliti | [1196](https://archive.org/details/bibliasacravulga00helzuoft/page/n1196/mode/1up) |  | reads clntinna |
 | Hbr 12:16 | aut profanus [ut] Esau qui | aut profanus [dut] Esau qui | [1196](https://archive.org/details/bibliasacravulga00helzuoft/page/n1196/mode/1up) |  | agrees |
 | Hbr 12:18 | ignem et [] turbinem et | ignem et [novi] turbinem et | [1196](https://archive.org/details/bibliasacravulga00helzuoft/page/n1196/mode/1up) |  | agrees |
 | Hbr 13:2 | hospitalitatem nolite [] oblivisci per | hospitalitatem nolite [li] oblivisci per | [1197](https://archive.org/details/bibliasacravulga00helzuoft/page/n1197/mode/1up) |  | reads o |
@@ -3715,8 +3372,10 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Jac 4:2 | occiditis et [zelatis] et non | occiditis et [relatis] et non | [1200](https://archive.org/details/bibliasacravulga00helzuoft/page/n1200/mode/1up) |  | agrees |
 | Jac 4:8 | vobis Appropinquate [] Deo et | vobis Appropinquate [propinquate] Deo et | [1200](https://archive.org/details/bibliasacravulga00helzuoft/page/n1200/mode/1up) |  | agrees |
 | Jac 4:13 | judicas proximum [] Ecce nunc | iudicas proximum [suum] Ecce nunc | [1200](https://archive.org/details/bibliasacravulga00helzuoft/page/n1200/mode/1up) |  | not lined up |
+| Jac 4:13 | et faciemus [] ibi quidem | et faciemus [divina] ibi quidem | [1200](https://archive.org/details/bibliasacravulga00helzuoft/page/n1200/mode/1up) |  | agrees |
 | Jac 5:3 | testimonium vobis [] erit et | testimonium vobis [increpantur] erit et | [1200](https://archive.org/details/bibliasacravulga00helzuoft/page/n1200/mode/1up) |  | agrees |
 | Jac 5:7 | Ecce agricola [exspectat] pretiosum fructum | Ecce agricola [xpectat] pretiosum fructum | [1200](https://archive.org/details/bibliasacravulga00helzuoft/page/n1200/mode/1up) |  | not lined up |
+| Jac 5:7 | accipiat temporaneum [] et serotinum | accipiat temporaneum [mendatur] et serotinum | [1200](https://archive.org/details/bibliasacravulga00helzuoft/page/n1200/mode/1up) |  | agrees |
 | Jac 5:13 | vestrum oret [Æquo] animo est | vestrum oret [quo] animo est | [1201](https://archive.org/details/bibliasacravulga00helzuoft/page/n1201/mode/1up) |  | agrees |
 | Jac 5:16 | ut salvemini [] multum enim | ut salvemini [iusti] multum enim | [1201](https://archive.org/details/bibliasacravulga00helzuoft/page/n1201/mode/1up) |  | reads lian |
 | Jac 5:20 | multitudinem peccatorum []  | multitudinem peccatorum [aMt b Rg]  | [1201](https://archive.org/details/bibliasacravulga00helzuoft/page/n1201/mode/1up) |  | agrees |
@@ -3799,10 +3458,35 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Apc 2:18 | habet oculos [] tamquam flammam | habet oculos [ngdus] tamquam flammam | [1217](https://archive.org/details/bibliasacravulga00helzuoft/page/n1217/mode/1up) |  | reads i |
 | Apc 2:20 | se dicit [] propheten docere | se dicit [viteur] propheten docere | [1217](https://archive.org/details/bibliasacravulga00helzuoft/page/n1217/mode/1up) |  | reads viturertur |
 | Apc 2:21 | et non [vult pœnitere] a fornicatione | et non [ponitere] a fornicatione | [1217](https://archive.org/details/bibliasacravulga00helzuoft/page/n1217/mode/1up) |  | agrees |
-| Apc 2:21 | fornicatione sua [] Ecce mittam | fornicatione sua [jittat aNm] Ecce mittam | [1217](https://archive.org/details/bibliasacravulga00helzuoft/page/n1217/mode/1up) |  | not lined up |
-| Apc 3:3 | et pœnitentiam [] age Si | et pœnitentiam [tentiam] age Si | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | agrees |
+| Apc 2:21 | fornicatione sua [] Ecce mittam | fornicatione sua [jittat aNm nerc] Ecce mittam | [1217](https://archive.org/details/bibliasacravulga00helzuoft/page/n1217/mode/1up) |  | not lined up |
+| Apc 2:22 | in tribulatione [] maxima erunt | in tribulatione [converei] maxima erunt | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | reads covers |
+| Apc 2:23 | ejus interficiam [] in morte | eius interficiam [punn] in morte | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | reads puntentu |
+| Apc 2:24 | non habent [] doctrinam hanc | non habent [servabuntur] doctrinam hanc | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) | servabun- → by Claude Haiku 5.5 (read from the page image) | reads sevabun |
+| Apc 2:25 | donec veniam [] Et qui | donec veniam [vincenti] Et qui | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) | snnti → by Claude Haiku 5.5 (read from the page image) | reads mn |
+| Apc 2:26 | illi potestatem [] super gentes | illi potestatem [et stella] super Gentes | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | not lined up |
+| Apc 2:26 | super gentes [] et reget | super Gentes [abiur] et reget | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | reads u |
+| Apc 2:29 | dicat ecclesiis [] Et angelo | dicat Ecclesiis [Anerius] Et Angelo | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | not lined up |
+| Apc 3:1 | septem stellas [] Scio opera | septem stellas [spiritualiter] Scio opera | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | reads d |
+| Apc 3:2 | Esto vigilans [] et confirma | Esto vigilans [mortuus membra] et confirma | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | agrees |
+| Apc 3:2 | plena coram [] Deo meo | plena coram [e] Deo meo | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | reads iun |
+| Apc 3:3 | et pœnitentiam [] age Si | et pœnitentiam [confirmavit tentiam] age Si | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) | con. → by Claude Opus 5.5 (read from the page image) | not lined up |
+| Apc 3:3 | nescies qua [] hora veniam | nescies qua [firmavit] hora veniam | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | not lined up |
+| Apc 3:3 | ad te [] Sed habes | ad te [a] Sed habes | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | not lined up |
 | Apc 3:4 | vestimenta sua [] et ambulabunt | vestimenta sua [manserunt] et ambulabunt | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | agrees |
+| Apc 3:4 | digni sunt [] Qui vicerit | digni sunt [vincenti] Qui vicerit | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | not lined up |
+| Apc 3:5 | ejus de [] libro vitæ | eius de [et nomen] Libro vitæ | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | agrees |
+| Apc 3:5 | angelis ejus [] Qui habet | angelis eius [gloriosum womittun] Qui habet | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | not lined up |
+| Apc 3:6 | dicat ecclesiis [] Et angelo | dicat Ecclesiis [tur rn] Et Angelo | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | not lined up |
 | Apc 3:7 | et Verus [qui] habet clavem | et Verus [equi] habet clavem | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | agrees |
+| Apc 3:7 | nemo aperit [] Scio opera | nemo aperit [se] Scio opera | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | not lined up |
+| Apc 3:8 | nemo potest [] claudere quia | nemo potest [mum] claudere quia | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | agrees |
+| Apc 3:9 | se Judæos [] esse et | se Iudæos [tur] esse et | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | reads tu |
+| Apc 3:11 | coronam tuam [] Qui vicerit | coronam tuam [ineen] Qui vicerit | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | reads yren |
+| Apc 3:12 | non egredietur [] amplius et | non egredietur [tempi] amplius et | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | agrees |
+| Apc 3:12 | mei novæ [] Jerusalem quæ | mei novæ [inst] Ierusalem quæ | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | reads In |
+| Apc 3:14 | creaturæ Dei [] Scio opera | creaturæ Dei [tepidus est] Scio opera | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | not lined up |
+| Apc 3:16 | ore meo [] quia dicis | ore meo [paure] quia dicis | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | not lined up |
+| Apc 3:17 | nescis quia [] tu es | nescis quia [nudus] tu es | [1218](https://archive.org/details/bibliasacravulga00helzuoft/page/n1218/mode/1up) |  | reads nudu |
 | Apc 3:21 | sedi cum [] Patre meo | sedi cum [throno] patre meo | [1219](https://archive.org/details/bibliasacravulga00helzuoft/page/n1219/mode/1up) |  | agrees |
 | Apc 4:2 | posita erat [in] cælo et | posita erat [] cælo et | [1219](https://archive.org/details/bibliasacravulga00helzuoft/page/n1219/mode/1up) |  |  |
 | Apc 4:4 | sedis sedilia [viginti quatuor] et super | sedis sedilia [vigintiquattuor] et super | [1219](https://archive.org/details/bibliasacravulga00helzuoft/page/n1219/mode/1up) |  | agrees |
@@ -3812,39 +3496,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Apc 4:10 | sæculorum procidebant [viginti quatuor] seniores ante | sæculorum procidebant [vigintiquattuor] seniores ante | [1219](https://archive.org/details/bibliasacravulga00helzuoft/page/n1219/mode/1up) |  | agrees |
 | Apc 5:8 | animalia et [viginti quatuor] seniores ceciderunt | animalia et [vigintiquattuor] seniores ceciderunt | [1219](https://archive.org/details/bibliasacravulga00helzuoft/page/n1219/mode/1up) |  | agrees |
 | Apc 5:8 | aureas plenas [odoramentorum] quæ sunt | aureas plenas [odo et] quæ sunt | [1219](https://archive.org/details/bibliasacravulga00helzuoft/page/n1219/mode/1up) |  | agrees |
-| Apc 5:9 | et populo [et] natione et | et populo [] natione et | [1219](https://archive.org/details/bibliasacravulga00helzuoft/page/n1219/mode/1up) |  |  |
-| Apc 5:10 | et regnabimus [super] terram Et | et regnabimus [] terram Et | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 5:11 | throni et [animalium] et seniorum | throni et [aniangelorum] et seniorum | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  | agrees |
-| Apc 5:12 | dicentium voce [magna] Dignus est | dicentium voce [] Dignus est | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 5:13 | terra et [quæ] sunt in | terra et [] sunt in | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 5:14 | sæculorum Et [quatuor animalia] dicebant Amen | sæculorum Et [quattuor] dicebant Amen | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  | agrees |
-| Apc 5:14 | facies suas [et] adoraverunt viventem | facies suas [] adoraverunt viventem | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:1 | audivi unum [de quatuor] animalibus dicens | audivi unum [quattuor] animalibus dicens | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  | agrees |
-| Apc 6:2 | et vide [Et vidi] et ecce | et vide [] Et ecce | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:2 | data est [ei] corona et | data est [] corona et | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:3 | animal dicens [Veni et] vide Et | animal dicens [] vide Et | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:4 | illum datum [est ei ut] sumeret pacem | illum datum [] sumeret pacem | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:4 | ei gladius [magnus] Et cum | ei gladius [] Et cum | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:5 | dicens Veni [et vide] Et ecce | dicens Veni [] Et ecce | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:5 | in manu [sua] Et audivi | in manu [] Et audivi | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:6 | dicentium Bilibris [tritici] denario et | dicentium Bilibris [] denario et | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:7 | animalis dicentis [Veni et] vide Et | animalis dicentis [] vide Et | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:8 | illi Mors [et] infernus sequebatur | illi Mors [] infernus sequebatur | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:9 | animas interfectorum [propter] verbum Dei | animas interfectorum [] verbum Dei | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:10 | et clamabant [voce] magna dicentes | et clamabant [] magna dicentes | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:10 | et non [vindicas] sanguinem nostrum | et non [] sanguinem nostrum | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:11 | sunt illis [singulæ] stolæ albæ | sunt illis [] stolæ albæ | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:11 | tempus modicum [donec] compleantur conservi | tempus modicum [] compleantur conservi | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:11 | sicut et [illi Et] vidi cum | sicut Et [] vidi cum | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:12 | magnus factus [est et] sol factus | magnus factus [] sol factus | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:12 | est sicut [sanguis] et stellæ | est sicut [] et stellæ | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:13 | emittit grossos [suos] cum a | emittit grossos [] cum a | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:14 | involutus et [omnis] mons et | involutus et [] mons et | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:15 | et principes [et] tribuni et | et principes [] tribuni et | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:16 | petris montium [et] dicunt montibus | petris montium [] dicunt montibus | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 6:16 | abscondite nos [a] facie sedentis | abscondite nos [] facie sedentis | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
-| Apc 7:1 | angulos terræ [tenentes quatuor] ventos terræ | angulos terræ [quattuor] ventos terræ | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  | agrees |
-| Apc 7:1 | mare neque [in ullam] arborem Et | mare neque [] arborem Et | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) |  |  |
+| Apc 5:11 | throni et [animalium] et seniorum | throni et [aniangelorum alium] et seniorum | [1220](https://archive.org/details/bibliasacravulga00helzuoft/page/n1220/mode/1up) | malium, → note-mark | reads malium |
 | Apc 7:9 | in conspectu [] Agni amicti | in conspectu [Deo] Agni amicti | [1221](https://archive.org/details/bibliasacravulga00helzuoft/page/n1221/mode/1up) |  | agrees |
 | Apc 7:10 | voce magna [] dicentes Salus | voce magna [bediunt] dicentes Salus | [1221](https://archive.org/details/bibliasacravulga00helzuoft/page/n1221/mode/1up) |  | reads n^ticnt |
 | Apc 7:14 | Et dixit [] mihi Hi | Et dixit [in] mihi Hi | [1221](https://archive.org/details/bibliasacravulga00helzuoft/page/n1221/mode/1up) |  | reads gaudium |
@@ -3854,7 +3506,7 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Apc 8:5 | fulgura et [terræmotus] magnus Et | fulgura et [terrbmotus] magnus Et | [1221](https://archive.org/details/bibliasacravulga00helzuoft/page/n1221/mode/1up) |  | agrees |
 | Apc 8:13 | cæli dicentis [voce] magna Væ | cæli dicentis [VOCO] magna Væ | [1222](https://archive.org/details/bibliasacravulga00helzuoft/page/n1222/mode/1up) |  | agrees |
 | Apc 9:12 | nomen Exterminans [Væ] unum abiit | nomen Exterminans [V] unum abiit | [1222](https://archive.org/details/bibliasacravulga00helzuoft/page/n1222/mode/1up) |  | agrees |
-| Apc 9:21 | suis neque [a] veneficiis suis | suis neque [] veneficiis suis | [1222](https://archive.org/details/bibliasacravulga00helzuoft/page/n1222/mode/1up) |  |  |
+| Apc 10:1 | amictum nube [] et iris | amictum nube [tonitruorum] et iris | [1222](https://archive.org/details/bibliasacravulga00helzuoft/page/n1222/mode/1up) |  | not lined up |
 | Apc 11:4 | Domini terræ [stantes] Et si | Domini terræ [] Et si | [1223](https://archive.org/details/bibliasacravulga00helzuoft/page/n1223/mode/1up) |  |  |
 | Apc 11:11 | Et steterunt [] super pedes | Et steterunt [reure] super pedes | [1223](https://archive.org/details/bibliasacravulga00helzuoft/page/n1223/mode/1up) |  | reads reurgt |
 | Apc 11:12 | eos Et [audierunt] vocem magnam | eos Et [au ierunt] vocem magnam | [1223](https://archive.org/details/bibliasacravulga00helzuoft/page/n1223/mode/1up) | dierunt → note-mark | not lined up |
@@ -3870,7 +3522,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Apc 14:8 | a vino [iræ] fornicationis suæ | a vino [] fornicationis suæ | [1225](https://archive.org/details/bibliasacravulga00helzuoft/page/n1225/mode/1up) |  |  |
 | Apc 14:12 | fidem Jesu [] Et audivi | fidem Iesu [pe vn] Et audivi | [1225](https://archive.org/details/bibliasacravulga00helzuoft/page/n1225/mode/1up) |  | not lined up |
 | Apc 14:16 | est terra [] Et alius | est terra [rneure] Et alius | [1226](https://archive.org/details/bibliasacravulga00helzuoft/page/n1226/mode/1up) |  | not lined up |
-| Apc 15:1 | angelos septem [] habentes plagas | Angelos septem [novissimas] habentes plagas | [1226](https://archive.org/details/bibliasacravulga00helzuoft/page/n1226/mode/1up) |  | reads norisimas |
 | Apc 16:9 | magno et [blasphemaverunt] nomen Dei | magno et [blasphemap verunt] nomen Dei | [1226](https://archive.org/details/bibliasacravulga00helzuoft/page/n1226/mode/1up) |  | not lined up |
 | Apc 17:3 | plenam nominibus [blasphemiæ] habentem capita | plenam nominibus [] habentem capita | [1227](https://archive.org/details/bibliasacravulga00helzuoft/page/n1227/mode/1up) |  |  |
 | Apc 17:7 | sacramentum mulieris [et] bestiæ quæ | sacramentum mulieris [] bestiæ quæ | [1227](https://archive.org/details/bibliasacravulga00helzuoft/page/n1227/mode/1up) |  |  |

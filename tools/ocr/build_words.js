@@ -242,6 +242,18 @@ for (let i = 0; i < words.length; i++) {
   if (!letters(lw)) continue; // numbers, marks
   w.ia = secondOpinion(w);
   if (RAW) continue;
+  // a name the OCR broke in two after a capital that is itself a word ("Is maelis")
+  {
+    const nx = words[i + 1];
+    if (nx && !nx.merged && nx.leaf === w.leaf && !assigned.has(i + 1) && /^\p{Lu}\p{Ll}*$/u.test(w.ocr)) {
+      const b = core(nx.ocr);
+      if (/^\p{Ll}{2,}$/u.test(b) && !isWord(b) && common(w.ocr + b, 5)) {
+        w.text = reword(w.ocr + nx.ocr, w.ocr + b); w.rule = "joined";
+        nx.text = ""; nx.merged = true; nx.rule = "joined";
+        continue;
+      }
+    }
+  }
   if (lw.length > 1 && parse(lw) === "ok") continue;
   const looseForm = parse(lw) === "loose"; // maybe a real derived word: only flag it
 
@@ -251,7 +263,7 @@ for (let i = 0; i < words.length; i++) {
     const [a, b] = [core(w.ocr), core(next.ocr)];
     const joined = a + b;
     if (/^\p{L}+$/u.test(joined) && a.length > 1 && b.length > 1 && /^\p{Ll}+$/u.test(b) && !/[.;:!?]$/.test(w.ocr) &&
-        isWord(joined) && common(joined) && !(isWord(a) && isWord(b))) {
+        (isWord(joined) || /^\p{Lu}/u.test(a)) && common(joined) && !(isWord(a) && isWord(b))) {
       w.text = reword(w.ocr + next.ocr, joined); w.rule = "joined";
       next.text = ""; next.merged = true; next.rule = "joined";
       continue;
@@ -273,7 +285,8 @@ for (let i = 0; i < words.length; i++) {
     const nm = w.ocr.match(/^([a-zA-Z]|[^\p{L}(\[]{1,2})(\p{L}{2,})([^\p{L}]*)$/u);
     // a lower-case letter before a capitalized word ("aIncenderunt") is a mark; before a
     // lower-case word the rest must be common, since "e contrario" is also read as one word
-    const upperRest = nm && /^\p{Ll}$/u.test(nm[1]) && /^\p{Lu}\p{Ll}/u.test(nm[2]) && isWord(nm[2]);
+    const upperRest = nm && /^\p{Ll}$/u.test(nm[1]) && (/^\p{Lu}\p{Ll}/u.test(nm[2]) && isWord(nm[2]) ||
+      /^\p{Lu}{3,}$/u.test(nm[2]) && isWord(nm[2].toLowerCase()));
     const lowerRest = nm && nm[2].length >= 3 && /^\p{Ll}/u.test(nm[2]) && isWord(nm[2]) &&
       common(nm[2], nm[2].length >= 6 ? 2 : 10);
     if (nm && !common(lw, 1) && (upperRest || lowerRest || nm[2] === "et" || (!/\p{L}/u.test(nm[1]) && isWord(nm[2]) && common(nm[2])))) {

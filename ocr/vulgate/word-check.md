@@ -1,8 +1,8 @@
 ## vulgate: OCR checked with the Verba engine
 
-- Words: 632441. Parse as Latin: 604852 (95.6%).
-- Automatic fixes: 2040 note-mark, 771 letter-swap, 290 ligature, 366 split, 12 joined. Reviewed against the page image: 9680 (see corrections.json for who read each).
-- Flagged for review: 54801 (low confidence 18977, grammar 10332, may run on to the next line 1326, unusual form 2715, not Latin 7004, name? 17870, could be 4687, hyphen not joined 118).
+- Words: 632422. Parse as Latin: 604844 (95.6%).
+- Automatic fixes: 2042 note-mark, 771 letter-swap, 31 joined, 290 ligature, 366 split. Reviewed against the page image: 9680 (see corrections.json for who read each).
+- Flagged for review: 54786 (low confidence 18966, grammar 10330, may run on to the next line 1326, unusual form 2714, not Latin 6988, name? 17876, could be 4687, hyphen not joined 118).
 - **69 corrections in corrections.json matched no word.**
 
 ### Automatic fixes
@@ -19,6 +19,7 @@
 | 27 | cet | et | note-mark |
 | 27 | eSap | Sap | note-mark |
 | 27 | iudieis, | iudicis, | letter-swap |
+| 27 | A | Abel, | joined |
 | 29 | dccretum | decretum | letter-swap |
 | 29 | pænitet | pœnitet | ligature |
 | 29 | cænacula, | cœnacula, | ligature |
@@ -102,6 +103,7 @@
 | 41 | fædus | fœdus | ligature |
 | 42 | bPer | Per | note-mark |
 | 42 | cpossidebit | possidebit | note-mark |
+| 42 | aBENEDICENTUR | BENEDICENTUR | note-mark |
 | 42 | Sara | Sata | letter-swap |
 | 42 | aIac | Iac | note-mark |
 | 43 | fæni | fœni | ligature |
@@ -307,10 +309,8 @@
 | 91 | fæderis, | fœderis, | ligature |
 | 91 | biuxta | iuxta | note-mark |
 | 91 | cAct | Act | note-mark |
-| 92 | aEt | Et | note-mark |
-| 94 | seinvicem | se invicem | split |
 
-...and 3179 more in words.json.
+...and 3200 more in words.json.
 
 ### Flagged for review
 
@@ -426,8 +426,7 @@
 | 27 | l'entatio |  | unusual form, low confidence | lentat io |
 | 27 | e |  | could be "de", "me", "ne" |  |
 | 27 | Cain |  | name? |  |
-| 27 | A |  | low confidence |  |
-| 27 | bel, |  | not Latin, low confidence |  |
+| 27 | Abel, |  | name? |  |
 | 28 | Cainitæ, |  | name? |  |
 | 28 | Cainan, |  | name? |  |
 | 28 | Malaleel |  | name? |  |
@@ -716,5 +715,6 @@
 | 32 | Sem: |  | name? |  |
 | 32 | Assur, |  | name? |  |
 | 32 | Arphaxad, |  | name? |  |
+| 32 | Us, |  | name? |  |
 
-...and 54401 more in words.json.
+...and 54386 more in words.json.

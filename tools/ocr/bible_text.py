@@ -108,7 +108,7 @@ def page_layout(leaf):
     small = [l["bbox"] for l in lines if l["bbox"][3] - l["bbox"][1] < small_h
              and not NUM.match(line_text(l)) and len(WORD.findall(line_text(l))[0] if WORD.findall(line_text(l)) else "") > 1]
     r_notes = [b[0] for b in small if b[0] > 0.8 * W]
-    l_notes = [b[2] for b in small if b[2] < 0.2 * W]
+    l_notes = [b[2] for b in small if b[2] < 0.2 * W and b[0] < left - 40]
     m_right = min(r_notes) - 8 if len(r_notes) >= 2 else W + 1
     m_left = max(l_notes) + 8 if len(l_notes) >= 2 else -1
     text_right = max([l["bbox"][2] for l in long_lines if l["bbox"][2] < m_right] or [W])
@@ -146,7 +146,7 @@ def page_layout(leaf):
         ws = [w for w in line["words"] if (leaf, *w[1:5]) not in out]
         if len(ws) >= 3:
             ends.append(ws[-1][3])
-            begins.append(next((w[1] for w in ws if not NUM.match(w[0])), ws[0][1]))
+            begins.append(ws[0][1])
     if ends:
         if recto:
             R = edge([e for e in ends if e > 0.75 * W] or ends)
