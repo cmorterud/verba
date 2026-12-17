@@ -185,6 +185,7 @@ table.guide td,table.guide th{white-space:normal}
 .rtext .v{margin:0 0 6px;scroll-margin-top:80px;border-radius:6px;padding:2px 4px;margin-left:-4px}
 .rtext .v.hl{background:var(--soft)}
 .rtext .vn{font-family:"Source Sans 3",sans-serif;font-size:13px;font-weight:700;color:var(--red);text-decoration:none;vertical-align:super;margin-right:4px}
+.rtext .slbl{vertical-align:baseline;margin-right:6px}
 .rtext .poem{padding-left:1.4em}
 .rtext .pb{display:block;height:10px}
 .rtext .lbl{font-family:"Source Sans 3",sans-serif;font-size:14px;font-weight:700;color:var(--gold);display:block;margin-top:6px}

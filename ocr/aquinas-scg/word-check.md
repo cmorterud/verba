@@ -1,14 +1,15 @@
 ## aquinas-scg: OCR checked with the Verba engine
 
-- Words: 1612454. Parse as Latin: 1509946 (93.6%).
-- Automatic fixes: 5219 letter-swap, 1489 split, 190 joined. Reviewed against the page image: 0 (see corrections.json for who read each).
-- Flagged for review: 165070 (not Latin 74992, low confidence 48752, could be 36016, name? 9269, unusual form 18247, may run on to the next line 4549, hyphen not joined 1504, at the page edge 707).
+- Words: 1612418. Parse as Latin: 1510034 (93.7%).
+- Automatic fixes: 5305 letter-swap, 1489 split, 200 joined. Reviewed against the page image: 0 (see corrections.json for who read each).
+- Flagged for review: 164970 (not Latin 74873, low confidence 48731, could be 36080, name? 9268, unusual form 18243, may run on to the next line 4541, hyphen not joined 1504, at the page edge 703).
 
 
 ### Automatic fixes
 
 | Leaf | OCR read | Now reads | Rule |
 | ---: | --- | --- | --- |
+| 17 | 9stu. | 9æstu. | letter-swap |
 | 20 | cius | eius | letter-swap |
 | 20 | cpus | opus | letter-swap |
 | 20 | Thoma | Thema | letter-swap |
@@ -28,6 +29,7 @@
 | 22 | quaternus | qua ternus | split |
 | 22 | Qnaere | Quaere | letter-swap |
 | 23 | vel.in | vel in | split |
+| 23 | L | Litterae | joined |
 | 23 | remissiva | remissivs | letter-swap |
 | 23 | Iucem | Lucem | letter-swap |
 | 24 | potrà | petrà | letter-swap |
@@ -43,6 +45,7 @@
 | 26 | thoma | thema | letter-swap |
 | 26 | thoma | thema | letter-swap |
 | 27 | thoma | thema | letter-swap |
+| 27 | memorie | memoriæ | letter-swap |
 | 27 | bibl. | bibi. | letter-swap |
 | 27 | thoma | thema | letter-swap |
 | 28 | reate | rea te | split |
@@ -67,6 +70,7 @@
 | 29 | bibl. | bibi. | letter-swap |
 | 29 | bibl. | bibi. | letter-swap |
 | 29 | bibl. | bibi. | letter-swap |
+| 29 | Andree | Andreæ | letter-swap |
 | 29 | bibl. | bibi. | letter-swap |
 | 29 | bibl. | bibi. | letter-swap |
 | 29 | bibl. | bibi. | letter-swap |
@@ -93,6 +97,7 @@
 | 35 | lituras.sibi | lituras sibi | split |
 | 35 | potius.quam | potius quam | split |
 | 35 | tili-. | fili-. | letter-swap |
+| 35 | tatem | ætatem | letter-swap |
 | 35 | agenre | agente | letter-swap |
 | 35 | negligentiac | negligenti ac | split |
 | 35 | practer | praeter | letter-swap |
@@ -180,11 +185,13 @@
 | 72 | dete. | de te. | split |
 | 72 | parenthesin. | parenthes in. | split |
 | 77 | nomi& | noni& | letter-swap |
+| 77 | tatis, | ætatis, | letter-swap |
 | 78 | nomi- | noni- | letter-swap |
 | 79 | Verun* | Verum* | letter-swap |
 | 80 | quandam | quamdam | letter-swap |
 | 80 | quandam | quamdam | letter-swap |
 | 80 | quandam | quamdam | letter-swap |
+| 80 | tate | ætate | letter-swap |
 | 82 | testimo5 | testimonium | joined |
 | 83 | quandam | quamdam | letter-swap |
 | 83 | resultantiam. | resultant iam. | split |
@@ -207,9 +214,11 @@
 | 91 | audie- | audio- | letter-swap |
 | 92 | Iuna | Luna | letter-swap |
 | 92 | illu* | illuminatio | joined |
+| 93 | tatem | ætatem | letter-swap |
 | 93 | raliter | taliter | letter-swap |
 | 94 | Quaerationem | Quae rationem | split |
 | 95 | persiste: | persis te: | split |
+| 96 | tatis | ætatis | letter-swap |
 | 96 | to4 | totius | joined |
 | 97 | .sse | esse | letter-swap |
 | 100 | quandam | quamdam | letter-swap |
@@ -250,6 +259,7 @@
 | 125 | pos5 | possibile | joined |
 | 125 | pot* | potest | joined |
 | 127 | nalis | malis | letter-swap |
+| 128 | tatem | ætatem | letter-swap |
 | 128 | magnise | magni se | split |
 | 129 | quandam | quamdam | letter-swap |
 | 131 | ComV. | Cornv. | letter-swap |
@@ -299,18 +309,8 @@
 | 149 | essentiac. | essenti ac. | split |
 | 150 | ge£ | genere, | joined |
 | 151 | quandam | quamdam | letter-swap |
-| 152 | quandam | quamdam | letter-swap |
-| 152 | propo* | prope* | letter-swap |
-| 153 | uauum | uanum | letter-swap |
-| 153 | esee | osee | letter-swap |
-| 153 | 'Thoma | 'Thema | letter-swap |
-| 153 | Thoma | Thema | letter-swap |
-| 153 | quaest., | qua est., | split |
-| 154 | AtRespondetur | At Respondetur | split |
-| 155 | quandam | quamdam | letter-swap |
-| 155 | quandam | quamdam | letter-swap |
 
-...and 6598 more in words.json.
+...and 6694 more in words.json.
 
 ### Flagged for review
 
@@ -325,7 +325,7 @@
 | 4 | Internet |  | unusual form | Inter net |
 | 4 | with |  | not Latin |  |
 | 4 | funding |  | not Latin |  |
-| 4 | from |  | not Latin | frem |
+| 4 | from |  | not Latin | frem, frœm |
 | 4 | University |  | name? |  |
 | 4 | of |  | not Latin |  |
 | 4 | Toronto |  | name? | torento |
@@ -664,7 +664,7 @@
 | 17 | ga |  | not Latin, low confidence |  |
 | 17 | uput |  | not Latin, low confidence |  |
 | 17 | bo |  | low confidence |  |
-| 17 | ve |  | low confidence |  |
+| 17 | ve |  | low confidence, could be "væ" |  |
 | 17 | zw |  | not Latin, low confidence |  |
 | 17 | B |  | not Latin, low confidence |  |
 | 17 | d |  | not Latin, low confidence |  |
@@ -717,4 +717,4 @@
 | 17 | di |  | low confidence |  |
 | 17 | mtatut. |  | not Latin, low confidence |  |
 
-...and 164670 more in words.json.
+...and 164570 more in words.json.

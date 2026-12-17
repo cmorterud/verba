@@ -19,6 +19,7 @@ on:
       - "*.json"
       - "bible/**"
       - "confessions/**"
+      - "summa/**"
       - "tools/site/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -43,6 +44,7 @@ jobs:
             assets
             bible
             confessions
+            summa
             tools/site
 
       - uses: actions/setup-node@v4

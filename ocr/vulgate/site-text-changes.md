@@ -3,11 +3,11 @@
 Compared with the site's text at `b34bd49`, word by word (labels such as <Aleph> left out). Spelling is compared loosely (i/j, u/v, æ/ae and the like are the same word).
 
 - Words in the old text: 612029
-- Words in the new text: 612219
-- The same word: 608098 (99.4%)
+- Words in the new text: 612288
+- The same word: 608239 (99.4%)
 - Places that differ only in spacing: 713
-- Places that differ only in spelling: 2234
-- Places where the words differ: 685 (all listed below); 529 of them read the same on the second 1914 copy
+- Places that differ only in spelling: 2167
+- Places where the words differ: 679 (all listed below); 529 of them read the same on the second 1914 copy
 
 ### Left out of the page (not Scripture text)
 
@@ -16,13 +16,13 @@ Compared with the site's text at `b34bd49`, word by word (labels such as <Aleph>
 | footnote | 23230 |
 | margin | 18635 |
 | section title | 12014 |
-| not Scripture text | 3877 |
+| not Scripture text | 3790 |
 | speck | 479 |
 | hyphen half read with the word before | 126 |
 | reference | 90 |
 | signature | 35 |
 
-Verses with no word read from the scan (the OCR missed their lines; they are empty on the site until read): dn 3:83, dn 3:85, dn 3:86, dn 3:87, hab 3:1
+Verses with no word read from the scan (the OCR missed their lines; they are empty on the site until read): none
 
 ### Spelling: the 60 most common pairs (old → this printing)
 
@@ -47,7 +47,6 @@ Verses with no word read from the scan (the OCR missed their lines; they are emp
 | hæreditatis | hereditatis | 22 |
 | solemnitatem | sollemnitatem | 20 |
 | exsurge | exurge | 20 |
-| et | eet | 19 |
 | simulacra | simulachra | 19 |
 | annuntiate | annunciate | 19 |
 | nuntii | nuncii | 18 |
@@ -64,7 +63,6 @@ Verses with no word read from the scan (the OCR missed their lines; they are emp
 | lacrimas | lacrymas | 13 |
 | exsultabunt | exultabunt | 13 |
 | sollicitudine | solicitudine | 13 |
-| ecce | aecce | 12 |
 | solliciti | soliciti | 12 |
 | exsurgens | exurgens | 12 |
 | hæreditabunt | hereditabunt | 12 |
@@ -87,7 +85,9 @@ Verses with no word read from the scan (the OCR missed their lines; they are emp
 | exsultationis | exultationis | 9 |
 | judææ | iudæ | 9 |
 | exspectantes | expectantes | 9 |
-| ego | aego | 8 |
+| nuntiis | nunciis | 8 |
+| sollicite | solicite | 8 |
+| nuntiare | nunciare | 8 |
 
 ### Where the words differ
 
@@ -530,9 +530,9 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Sir 35:22 | non elongabit [et] judicabit justos | non elongabit [sed] iudicabit iustos | [677](https://archive.org/details/bibliasacravulga00helzuoft/page/n677/mode/1up) | sed → by Claude Haiku 5.5 (read from the page image) | agrees |
 | Sir 43:18 | tonitrui ejus [verberavit] terram tempestas | tonitrui eius [verberabit] terram tempestas | [684](https://archive.org/details/bibliasacravulga00helzuoft/page/n684/mode/1up) | verberabit → by Claude Haiku 5.5 (read from the page image) | agrees |
 | Sir 44:16 | gentibus pœnitentiam [] Noë inventus | gentibus pœnitentiam [tentiam] Noe inventus | [686](https://archive.org/details/bibliasacravulga00helzuoft/page/n686/mode/1up) | tentiam. → by Claude Haiku 5.5 (read from the page image) | agrees |
-| Sir 44:20 | caro Abraham [] magnus pater | caro Abraham [aAbraham] magnus pater | [686](https://archive.org/details/bibliasacravulga00helzuoft/page/n686/mode/1up) | aAbraham → by Claude Haiku 5.5 (read from the page image) | reads 4Abraham |
+| Sir 44:19 | omnis caro [] Abraham magnus | omnis caro [Abraham] Abraham magnus | [686](https://archive.org/details/bibliasacravulga00helzuoft/page/n686/mode/1up) |  | agrees |
 | Sir 48:6 | reges ad [pernicem] et confregisti | reges ad [perniciem] et confregisti | [689](https://archive.org/details/bibliasacravulga00helzuoft/page/n689/mode/1up) | perniciem, → by Claude Haiku 5.5 (read from the page image) | agrees |
-| Sir 48:19 | aquam puteum [In] diebus ipsius | aquam puteum [e di aIn] diebus ipsius | [689](https://archive.org/details/bibliasacravulga00helzuoft/page/n689/mode/1up) |  | not lined up |
+| Sir 48:19 | aquam puteum [] In diebus | aquam puteum [e di] In diebus | [689](https://archive.org/details/bibliasacravulga00helzuoft/page/n689/mode/1up) |  | not lined up |
 | Sir 49:15 | Nehemias in [memoriam] multi temporis | Nehemias in [memoria] multi temporis | [690](https://archive.org/details/bibliasacravulga00helzuoft/page/n690/mode/1up) | memoria → by Claude Haiku 5.5 (read from the page image) | agrees |
 | Sir 51:21 | eam Inclinavi [modico] aurem meam | eam Inclinavi [modice] aurem meam | [692](https://archive.org/details/bibliasacravulga00helzuoft/page/n692/mode/1up) | modice → by Claude Haiku 5.5 (read from the page image) | agrees |
 | Is 1:25 | excoquam ad [puram] scoriam tuam | excoquam ad [purum] scoriam tuam | [694](https://archive.org/details/bibliasacravulga00helzuoft/page/n694/mode/1up) | purum → by Claude Haiku 5.5 (read from the page image) | agrees |
@@ -599,11 +599,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Dn 3:72 | in sæcula [Benedicite lux et tenebræ Domino] laudate et | in sæcula [] laudate et | [863](https://archive.org/details/bibliasacravulga00helzuoft/page/n863/mode/1up) |  |  |
 | Dn 3:73 | in sæcula [Benedicite fulgura et nubes Domino] laudate et | in sæcula [] laudate et | [863](https://archive.org/details/bibliasacravulga00helzuoft/page/n863/mode/1up) |  |  |
 | Dn 3:74 | in sæcula [Benedicat terra Dominum] laudet et | in sæcula [] laudet et | [863](https://archive.org/details/bibliasacravulga00helzuoft/page/n863/mode/1up) |  |  |
-| Dn 3:81 | in sæcula [Benedicite filii hominum Domino] laudate et | in sæcula [sæcula sæcula sæcula sæcula] laudate et | [864](https://archive.org/details/bibliasacravulga00helzuoft/page/n864/mode/1up) | sæcula. → by Claude Sonnet 5.5 (read from the page image); sæcula. → by Claude Sonnet 5.5 (read from the page image); sæcula. → by Claude Sonnet 5.5 (read from the page image); sæcula. → by Claude Sonnet 5.5 (read from the page image) | agrees |
-| Dn 3:83 | in sæcula [Benedicat Israël Dominum laudet et superexaltet eum in sæcula Benedicite sacerdotes Domini Domino] laudate et | in sæcula [] laudate et | [864](https://archive.org/details/bibliasacravulga00helzuoft/page/n864/mode/1up) |  |  |
-| Dn 3:85 | in sæcula [Benedicite servi Domini Domino] laudate et | in sæcula [] laudate et | [864](https://archive.org/details/bibliasacravulga00helzuoft/page/n864/mode/1up) |  |  |
-| Dn 3:86 | in sæcula [Benedicite spiritus et animæ justorum Domino laudate et superexaltate eum in sæcula Benedicite sancti et humiles corde Domino laudate et superexaltate eum in sæcula Benedicite Anania Azaria Misaël Domino laudate et superexaltate eum in sæcula quia eruit nos de inferno] et salvos | in sæcula [] et salvos | [864](https://archive.org/details/bibliasacravulga00helzuoft/page/n864/mode/1up) |  |  |
-| Dn 3:88 | manu mortis [et liberavit nos de medio ardentis flammæ] et de | manu mortis [] et de | [864](https://archive.org/details/bibliasacravulga00helzuoft/page/n864/mode/1up) |  |  |
 | Dn 8:3 | Et levavi [oculus] meos et | Et levavi [oculos] meos et | [870](https://archive.org/details/bibliasacravulga00helzuoft/page/n870/mode/1up) | oculos → by Claude Haiku 5.5 (read from the page image) | agrees |
 | Dn 8:16 | fac intelligere [istam] visionem Et | fac intelligere [istum] visionem Et | [870](https://archive.org/details/bibliasacravulga00helzuoft/page/n870/mode/1up) | istum → by Claude Haiku 5.5 (read from the page image) | agrees |
 | Am 5:11 | eis vineas [plantabis] amantissimas et | eis vineas [plantabitis] amantissimas et | [893](https://archive.org/details/bibliasacravulga00helzuoft/page/n893/mode/1up) | plantabitis → by Claude Haiku 5.5 (read from the page image) | agrees |
@@ -612,7 +607,6 @@ The scan is the authority. "Checked" names the logged correction behind the new 
 | Am 9:13 | et omnes [colli] culti erunt | et omnes [colles] culti erunt | [896](https://archive.org/details/bibliasacravulga00helzuoft/page/n896/mode/1up) | colles → by Claude Haiku 5.5 (read from the page image) | agrees |
 | Jon 4:7 | paravit Deus [vermen] ascensu diluculi | paravit Deus [vermem] ascensu diluculi | [899](https://archive.org/details/bibliasacravulga00helzuoft/page/n899/mode/1up) | vermem → by Claude Haiku 5.5 (read from the page image) | agrees |
 | Mch 3:7 | operient omnes [vultos] suos quia | operient omnes [vultus] suos quia | [901](https://archive.org/details/bibliasacravulga00helzuoft/page/n901/mode/1up) | vultus → by Claude Haiku 5.5 (read from the page image) | agrees |
-| Hab 3:1 | omnis terra [Oratio Habacuc prophetæ pro ignorantiis] Domine audivi | omnis terra [] Domine audivi | [908](https://archive.org/details/bibliasacravulga00helzuoft/page/n908/mode/1up) |  |  |
 | Zach 1:7 | secundo Darii [factum] est verbum | secundo Darii [] est verbum | [915](https://archive.org/details/bibliasacravulga00helzuoft/page/n915/mode/1up) |  |  |
 | Zach 7:7 | Jerusalem habitaretur [ut] esset opulenta | Ierusalem habitaretur [et] esset opulenta | [918](https://archive.org/details/bibliasacravulga00helzuoft/page/n918/mode/1up) | et → by Claude Haiku 5.5 (read from the page image) | agrees |
 | Zach 10:3 | iratus est [furor] meus et | iratus est [fuor] meus et | [920](https://archive.org/details/bibliasacravulga00helzuoft/page/n920/mode/1up) | fuor → by Claude Haiku 5.5 (read from the page image) | agrees |
