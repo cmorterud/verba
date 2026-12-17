@@ -624,8 +624,9 @@ function popHTML(word) {
 }
 
 // ---------- Where a word was read: the printed page ----------
-// confessions/scan/ and bible/scan/ (tools/ocr/scan_map.py) place every word of the text on each scan of
-// the printed edition; the page images are web copies in the R2 bucket
+// confessions/scan/ and bible/scan/ (tools/ocr/scan_map.py), summa/scan/ and scg/scan/ (summa.py,
+// scg.py, and tools/aquinas/copy_maps.py for the other copies) place every word of the text on each
+// scan of the printed edition; the page images are web copies in the R2 bucket
 // (tools/mirror/web_pages.py). The popup shows a crop of the primary scan around the word,
 // then the same spot in the other scans of the edition.
 const scanIdx = new Map(), scanBooks = new Map();
@@ -704,7 +705,7 @@ async function fillScan(box, at) {
   if (!idx || !idx.scans.length) { box.innerHTML = `<p class="pn">No scan of the printed edition is linked to this text yet.</p>`; return; }
   const base = idx.image_base || "";
   const maps = await Promise.all(idx.scans.map((s) => scanBook(at.text, s.id, at.book)));
-  let h = "";
+  let h = "", others = false;
   idx.scans.forEach((scan, n) => {
     const words = maps[n] && maps[n].words[at.k];
     if (!words) return;
@@ -726,7 +727,8 @@ async function fillScan(box, at) {
     if (n === 0) {
       h += `<div class="sprim">${img}<p class="pc">${cite}, ${page || "no page"}${scan.role === "primary" ? " (the printing this text is checked against)" : ""}.</p>${note ? `<p class="pn">${note}</p>` : ""}</div>`;
     } else {
-      if (n === 1) h += `<p class="pc sother">Other copies</p>`;
+      // a copy with no map for this chapter (a volume it doesn't have) is left out above
+      if (!others) { others = true; h += `<p class="pc sother">Other copies</p>`; }
       h += `<div class="salt">${img}<p class="pn">${cite}, ${page || "no page"}. ${note}</p></div>`;
     }
   });

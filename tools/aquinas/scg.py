@@ -10,6 +10,8 @@ Thomas's words only, in order, with the books, chapters and paragraphs marked.
         the structure report only (ocr/aquinas-scg/scg-report.md)
   python3 tools/aquinas/scg.py build
         writes scg/ (the reader's files) and ocr/aquinas-scg/scg-report.md
+        (then run tools/aquinas/copy_maps.py scg: build rewrites scg/scan/index.json with
+        the main scan only, and the popup's other copies come back with that step)
 
 The Leonine pages of the Summa contra Gentiles are made like its Summa Theologiae pages
 (tools/aquinas/summa.py, whose steps this reuses): each chapter opens with its heading

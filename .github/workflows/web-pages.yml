@@ -1,0 +1,139 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Make the reader's web copies of scan pages (grayscale WebP, tools/mirror/web_pages.py)
+# and upload them to <bucket>/web/<source>/, where the word popup loads them from.
+# mirror.yml does this too, but in one job that downloads every page of the manifest;
+# the Archive serves about one page in 10 s, so the Leonine volumes (thousands of pages)
+# would outrun any job. This runs in parallel shards and, given a text, makes only the
+# pages that text's popup uses (<text>/scan/index.json). Pages already in the bucket are
+# skipped, so a rerun fills only what a stalled shard missed.
+#
+# Runs by hand on main (the r2-mirror environment holds the bucket's secrets and only
+# main may use it).
+name: Web copies of scan pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Folder under sources/ whose pages to copy"
+        required: true
+      text:
+        description: "Only the pages this text's popup uses (summa, scg, bible, confessions); empty: every page"
+        default: ""
+      shards:
+        description: "Parallel jobs"
+        default: "12"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-pages-${{ inputs.source }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    environment: r2-mirror
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    env:
+      SOURCE: ${{ inputs.source }}
+      TEXT: ${{ inputs.text }}
+      SHARDS: ${{ inputs.shards }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: List the pages the bucket already has
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
+        run: |
+          aws s3 ls "s3://$R2_BUCKET/web/$SOURCE/" --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
+            > /tmp/existing.txt || true
+          echo "$(grep -c '\.webp$' /tmp/existing.txt || true) web copies already in the bucket"
+
+      - name: Plan the shards
+        id: plan
+        run: |
+          manifest=$(ls sources/$SOURCE/manifest.json sources/$SOURCE/scan-manifest.json 2>/dev/null | head -1)
+          [ -n "$manifest" ] || { echo "::error::sources/$SOURCE has no manifest"; exit 1; }
+          mkdir -p /tmp/plan
+          echo "$manifest" > /tmp/plan/manifest.txt
+          echo "shards=$(python3 tools/mirror/web_plan.py "$manifest" "$SOURCE" "$TEXT" /tmp/existing.txt "$SHARDS" /tmp/plan/shards.json)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-plan
+          path: /tmp/plan
+
+  make:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-24.04
+    environment: r2-mirror
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.shards) }}
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+    env:
+      PYTHONUNBUFFERED: "1"
+      SOURCE: ${{ inputs.source }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-plan
+          path: /tmp/plan
+
+      - name: Install poppler and the Python packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends poppler-utils
+          pip install -q -r tools/ocr/requirements.txt
+
+      - name: Download this shard's pages and check their hashes
+        run: |
+          python3 tools/ocr/shard.py split "$(cat /tmp/plan/manifest.txt)" /tmp/plan/shards.json ${{ matrix.shard }} /tmp/shard.json
+          # a page that fails is reported at the end; the others still get their copies
+          python3 tools/ocr/fetch_scans.py /tmp/shard.json scans || echo "::warning::some pages failed to download; rerun to fill them"
+          python3 - <<'EOF'
+          import json, os
+          m = json.load(open("/tmp/shard.json"))
+          m["pages"] = [p for p in m["pages"] if p.get("file") and os.path.exists(os.path.join("scans", p["file"]))]
+          json.dump(m, open("/tmp/shard.json", "w"))
+          print(len(m["pages"]), "pages downloaded")
+          EOF
+
+      - name: Make the web copies
+        run: python3 tools/mirror/web_pages.py /tmp/shard.json scans /tmp/web
+
+      - name: Upload them to Cloudflare R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
+        run: |
+          endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          aws s3 sync /tmp/web "s3://$R2_BUCKET/web/$SOURCE" --endpoint-url "$endpoint" \
+            --exclude "*" --include "*.webp" \
+            --cache-control "public, max-age=2592000" --content-type image/webp
+          # each shard's list of what it made (source file, sha256, size), beside the copies
+          aws s3 cp /tmp/web/web-pages.json "s3://$R2_BUCKET/web/$SOURCE/web-pages/${{ github.run_id }}-${{ matrix.shard }}.json" \
+            --endpoint-url "$endpoint"
+          first=$(ls /tmp/web/*.webp | head -1); first=${first##*/}
+          url="https://verba-scans.codymorterud.com/web/$SOURCE/$first"
+          if curl -sfI "$url" | grep -qi "content-type: image/webp"; then echo "Served: $url"
+          else echo "::warning::$url is not served as a WebP image yet"; fi
