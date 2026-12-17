@@ -462,18 +462,16 @@ function goConfBook(delta) {
   window.scrollTo({ top: 0 });
 }
 // ---------- Summa Theologiae reader ----------
-// summa/index.json lists the parts and their questions; summa/<part>/<q>.json holds a question:
-// its title, its prologue (intro) and its articles, each a list of [section, text], where the
-// section is o1, o2 ... (objections), sc (sed contra), r (respondeo), ad1, ad2 ... (replies).
-// Question 0 of a part is the part's prologue. tools/aquinas/summa.py makes these files.
+// One question at a time (summa/<part>/<q>.json; see site.js). A generated question page arrives
+// drawn, marked data-q="<part>-<q>", and is kept as it is.
 let summaIdx = null, sPart = "ia", sQ = 1;
 const summaCache = new Map();
-const SUMMA_AB = { ia: "Ia", iaiiae: "Ia-IIae", iiaiiae: "IIa-IIae", iiia: "IIIa", suppl: "Suppl." };
+const SUMMA_AB = VerbaSite.SUMMA_AB;
 try { const saved = JSON.parse(localStorage.getItem("verba-summa") || "null"); if (saved && saved.p) { sPart = saved.p; sQ = saved.q || 0; } } catch (e) {}
 async function loadSumma() {
   if (summaIdx) return summaIdx;
   summaIdx = await getJSON("summa/index.json");
-  $("sPart").innerHTML = summaIdx.parts.map((p) => `<option value="${p.id}">${esc(p.la)} (${esc(SUMMA_AB[p.id] || p.id)})</option>`).join("");
+  if (!$("sPart").options.length) $("sPart").innerHTML = VerbaSite.summaPartOptions(summaIdx);
   return summaIdx;
 }
 async function getSummaQ(p, q) {
@@ -481,43 +479,37 @@ async function getSummaQ(p, q) {
   if (!summaCache.has(k)) summaCache.set(k, getJSON("summa/" + k + ".json").catch((e) => { summaCache.delete(k); throw e; }));
   return summaCache.get(k);
 }
-function summaLabel(key) {
-  const m = /^([a-z]+)(\d*)/.exec(key);
-  if (m[1] === "o") return "Obj. " + m[2];
-  if (m[1] === "sc") return m[2] ? "Sed contra " + m[2] : "Sed contra";
-  if (m[1] === "r") return "Resp.";
-  if (m[1] === "ad") return "Ad " + m[2];
-  return key;
-}
 async function renderSumma(art) {
   const idx = await loadSumma();
   const part = idx.parts.find((p) => p.id === sPart) || idx.parts[0];
   sPart = part.id;
   if (!part.qs.some((q) => q[0] === sQ)) sQ = part.qs[0][0];
+  const q = sQ, key = part.id + "-" + q;
   $("sPart").value = part.id;
-  $("sQ").innerHTML = part.qs.map(([n, t]) => `<option value="${n}">${n ? "Q. " + n + " — " + esc(t.length > 48 ? t.slice(0, 48) + "…" : t) : "Prologus"}</option>`).join("");
-  $("sQ").value = String(sQ);
-  const ab = SUMMA_AB[part.id] || part.id;
-  $("sText").innerHTML = `<p class="note">Loading…</p>`;
-  let d;
-  try { d = await getSummaQ(part.id, sQ); } catch (e) { $("sText").innerHTML = `<p class="note">This question could not load (${esc(e.message)}).</p>`; return; }
-  $("sTitle").textContent = sQ ? `${ab}, q. ${sQ}${d.title ? ": " + d.title : ""}` : `${ab}, Prologus`;
-  $("sArt").innerHTML = d.arts.map((a) => `<option value="${a.n}">Art. ${a.n}${a.title ? " — " + esc(a.title.length > 48 ? a.title.slice(0, 48) + "…" : a.title) : ""}</option>`).join("");
-  $("sArt").hidden = !d.arts.length;
-  const intro = d.intro ? `<p class="v" data-k="i">${VerbaSite.verseHTML(norm, d.intro, false)[0]}</p>` : "";
-  $("sText").innerHTML = intro + d.arts.map((a) => {
-    const hd = `<h3 class="chhd" id="sa-${a.n}">Articulus ${a.n}</h3>` + (a.title ? `<p class="chsub">${esc(a.title)}</p>` : "");
-    const body = a.secs.map(([key, t]) => `<p class="v" data-k="a${a.n}.${esc(key)}"><a class="vn slbl" href="${routeURL(`summa-${part.id}-${sQ}-${a.n}`)}" title="Link to this article">${summaLabel(key)}</a>${VerbaSite.verseHTML(norm, t, false)[0]}</p>`).join("");
-    return hd + body;
-  }).join("");
-  const qi = part.qs.findIndex((q) => q[0] === sQ), pi = idx.parts.indexOf(part);
+  if ($("sQ").dataset.p !== part.id) { $("sQ").innerHTML = VerbaSite.summaQOptions(part); $("sQ").dataset.p = part.id; }
+  $("sQ").value = String(q);
+  const entry = part.qs.find((x) => x[0] === q);
+  if (view === "summa") document.title = VerbaSite.title.summa(part, q, entry[1]);
+  const qi = part.qs.indexOf(entry), pi = idx.parts.indexOf(part);
   const at = (pj, qj) => `summa-${idx.parts[pj].id}-${idx.parts[pj].qs[qj][0]}`;
   setNav(["sPrev", "sPrev2"], qi > 0 ? at(pi, qi - 1) : pi > 0 ? at(pi - 1, idx.parts[pi - 1].qs.length - 1) : null);
   setNav(["sNext", "sNext2"], qi < part.qs.length - 1 ? at(pi, qi + 1) : pi < idx.parts.length - 1 ? at(pi + 1, 0) : null);
   try { localStorage.setItem("verba-summa", JSON.stringify({ p: sPart, q: sQ })); } catch (e) {}
   closePop();
+  if ($("sText").dataset.q !== key) {
+    $("sText").dataset.q = "";
+    $("sText").innerHTML = `<p class="note">Loading…</p>`;
+    let d;
+    try { d = await getSummaQ(part.id, q); } catch (e) { $("sText").innerHTML = `<p class="note">This question could not load (${esc(e.message)}).</p>`; return; }
+    if (sPart !== part.id || sQ !== q) return; // moved on meanwhile
+    $("sTitle").textContent = VerbaSite.summaHeading(part, q, d.title);
+    $("sArt").innerHTML = VerbaSite.summaArtOptions(d);
+    $("sArt").hidden = !d.arts.length;
+    $("sText").innerHTML = VerbaSite.summaHTML(norm, part.id, q, d);
+    $("sText").dataset.q = key;
+  }
   if (art) {
-    const el = document.getElementById("sa-" + art);
+    const el = document.getElementById("a" + art);
     if (el) { el.scrollIntoView({ block: "start" }); $("sArt").value = String(art); }
   }
 }
@@ -762,7 +754,7 @@ const navClick = (go) => (ev) => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey |
 $("cBook").addEventListener("change", () => { cBook = $("cBook").value; setHash("conf-" + cBook, true); renderConf(); window.scrollTo({ top: 0 }); });
 $("sPart").addEventListener("change", () => { sPart = $("sPart").value; sQ = -1; renderSumma().then(() => setHash("summa-" + sPart + "-" + sQ, true)); window.scrollTo({ top: 0 }); });
 $("sQ").addEventListener("change", () => { sQ = +$("sQ").value; setHash("summa-" + sPart + "-" + sQ, true); renderSumma(); window.scrollTo({ top: 0 }); });
-$("sArt").addEventListener("change", () => { const el = document.getElementById("sa-" + $("sArt").value); if (el) el.scrollIntoView({ block: "start" }); });
+$("sArt").addEventListener("change", () => { const el = document.getElementById("a" + $("sArt").value); if (el) el.scrollIntoView({ block: "start" }); });
 ["sPrev", "sPrev2"].forEach((id) => $(id).addEventListener("click", navClick(() => goSumma(-1))));
 ["sNext", "sNext2"].forEach((id) => $(id).addEventListener("click", navClick(() => goSumma(1))));
 $("cCap").addEventListener("change", () => { const el = document.getElementById("ccap-" + $("cCap").value); if (el) el.scrollIntoView({ block: "start" }); });
@@ -927,6 +919,8 @@ function fromHash(force) {
     const [, p, q, a] = h.split("-");
     if (p && /^[a-z]+$/.test(p)) sPart = p;
     if (q && /^\d+$/.test(q)) sQ = +q;
+    // the question's own address (old links: #summa-ia-2-3)
+    if (q) setHash("summa-" + sPart + "-" + sQ + (a ? "-" + a : ""));
     restore(showView("summa", a && y === null ? +a : undefined));
     return true;
   }
