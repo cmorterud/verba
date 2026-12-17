@@ -55,16 +55,12 @@ function parse(word) {
   cache.set(n, r);
   return r;
 }
-// How often each form occurs in the Vulgate (bible/*.json): an automatic fix may only
-// produce forms that really occur in Latin text, not every form the engine can build.
-// (A different text from the one being checked, so no readings are copied from it.)
-const attested = new Map();
-for (const f of fs.readdirSync(path.join(__dirname, "..", "..", "bible"))) {
-  if (!f.endsWith(".json") || f === "books.json") continue;
-  const book = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "bible", f), "utf8"));
-  for (const ch of book.ch) for (const [, text] of ch)
-    for (const t of text.split(/\s+/)) { const n = norm(t); if (n) attested.set(n, (attested.get(n) || 0) + 1); }
-}
+// How often each form occurs in the Vulgate: an automatic fix may only produce forms that
+// really occur in Latin text, not every form the engine can build. The counts are from the
+// Clementine Vulgate Project transcription (tools/ocr/vulgate-forms.json), kept apart from
+// bible/*.json because the site's Vulgate is now itself built from this OCR. (A different
+// text from the one being checked, so no readings are copied from it.)
+const attested = new Map(Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, "vulgate-forms.json"), "utf8")).forms));
 const common = (s, min = 3) => (attested.get(norm(s)) || 0) >= min;
 const ONE_LETTER = new Set(["a", "e", "o"]);
 const isWord = (s) => s.length > 1 ? parse(s) === "ok" : ONE_LETTER.has(s.toLowerCase());
@@ -177,6 +173,8 @@ const CONFUSIONS = [
   ["t", "f"], ["c", "o"], ["o", "c"], ["e", "o"], ["o", "e"], ["cl", "d"], ["d", "cl"], ["r", "t"],
   ["t", "r"], ["s", "g"], ["g", "s"], ["n", "m"], ["m", "n"], ["a", "s"], ["0", "o"], ["5", "s"],
   ["8", "s"], ["ſ", "s"], ["fi", "h"], ["tl", "d"], ["ri", "n"], ["v", "y"], ["y", "v"], ["k", "h"],
+  // the ligatures, which the OCR reads as one of their letters or another round letter
+  ["o", "œ"], ["c", "œ"], ["e", "æ"],
 ];
 function swaps(s) {
   const out = new Set();
@@ -244,6 +242,18 @@ for (let i = 0; i < words.length; i++) {
   if (!letters(lw)) continue; // numbers, marks
   w.ia = secondOpinion(w);
   if (RAW) continue;
+  // a name the OCR broke in two after a capital that is itself a word ("Is maelis")
+  {
+    const nx = words[i + 1];
+    if (nx && !nx.merged && nx.leaf === w.leaf && !assigned.has(i + 1) && /^\p{Lu}\p{Ll}*$/u.test(w.ocr)) {
+      const b = core(nx.ocr);
+      if (/^\p{Ll}{2,}$/u.test(b) && !isWord(b) && common(w.ocr + b, 5)) {
+        w.text = reword(w.ocr + nx.ocr, w.ocr + b); w.rule = "joined";
+        nx.text = ""; nx.merged = true; nx.rule = "joined";
+        continue;
+      }
+    }
+  }
   if (lw.length > 1 && parse(lw) === "ok") continue;
   const looseForm = parse(lw) === "loose"; // maybe a real derived word: only flag it
 
@@ -253,7 +263,7 @@ for (let i = 0; i < words.length; i++) {
     const [a, b] = [core(w.ocr), core(next.ocr)];
     const joined = a + b;
     if (/^\p{L}+$/u.test(joined) && a.length > 1 && b.length > 1 && /^\p{Ll}+$/u.test(b) && !/[.;:!?]$/.test(w.ocr) &&
-        isWord(joined) && common(joined) && !(isWord(a) && isWord(b))) {
+        (isWord(joined) || /^\p{Lu}/u.test(a)) && common(joined) && !(isWord(a) && isWord(b))) {
       w.text = reword(w.ocr + next.ocr, joined); w.rule = "joined";
       next.text = ""; next.merged = true; next.rule = "joined";
       continue;
@@ -267,6 +277,22 @@ for (let i = 0; i < words.length; i++) {
       isWord(iaw) && common(iaw) && editDistance(norm(iaw), norm(lw)) <= 2) {
     w.text = reword(w.ocr, capLike(lt, letters(core(w.ia)))); w.rule = "second-opinion";
     continue;
+  }
+  // a footnote letter or a mark from the facing page glued to the front of a word
+  // ("bFiat", "daridam", "wquem"): only for printings whose manifest says they have them,
+  // and only when the rest is a common Vulgate form and the whole is not
+  if (manifest.note_marks) {
+    const nm = w.ocr.match(/^([a-zA-Z]|[^\p{L}(\[]{1,2})(\p{L}{2,})([^\p{L}]*)$/u);
+    // a lower-case letter before a capitalized word ("aIncenderunt") is a mark; before a
+    // lower-case word the rest must be common, since "e contrario" is also read as one word
+    const upperRest = nm && /^\p{Ll}$/u.test(nm[1]) && (/^\p{Lu}\p{Ll}/u.test(nm[2]) && isWord(nm[2]) ||
+      /^\p{Lu}{3,}$/u.test(nm[2]) && isWord(nm[2].toLowerCase()));
+    const lowerRest = nm && nm[2].length >= 3 && /^\p{Ll}/u.test(nm[2]) && isWord(nm[2]) &&
+      common(nm[2], nm[2].length >= 6 ? 2 : 10);
+    if (nm && !common(lw, 1) && (upperRest || lowerRest || nm[2] === "et" || (!/\p{L}/u.test(nm[1]) && isWord(nm[2]) && common(nm[2])))) {
+      w.text = nm[2] + nm[3]; w.rule = "note-mark";
+      continue;
+    }
   }
   // Every Latin reading within one OCR slip, and whether each is safe to apply alone:
   // a "strong" reading only produces forms that occur in the Vulgate.
@@ -295,6 +321,13 @@ for (let i = 0; i < words.length; i++) {
     if (/^\p{L}{4,}$/u.test(lw))
       for (const c of swaps(lw.toLowerCase()))
         if (/^\p{L}+$/u.test(c) && isWord(c)) found.set(c, { rule: "letter-swap", text: reword(w.ocr, capLike(lt, c)), strong: common(c) });
+    // a capital Æ read as A, I, J or JE, or lost: Agypti, Jgypti, gypti -> Ægypti
+    for (const lead of ["", "a", "i", "j", "je", "e"]) {
+      const low = lw.toLowerCase();
+      if (!low.startsWith(lead) || !/^\p{L}{3,}$/u.test(lw)) continue;
+      const c = "æ" + low.slice(lead.length);
+      if (isWord(c) && common(c)) found.set(c, { rule: "letter-swap", text: reword(w.ocr, capLike(lt, c)), strong: true });
+    }
     // a mark read in place of a first letter: »mnia -> omnia, "ine -> sine
     const mark = w.ocr.match(/^([^\p{L}([])(\p{L}{3,})([^\p{L}]*)$/u);
     if (mark && !isWord(mark[2]))
@@ -307,6 +340,24 @@ for (let i = 0; i < words.length; i++) {
   const strong = [...found.values()].filter((f) => f.strong);
   if (strong.length === 1) { w.text = strong[0].text; w.rule = strong[0].rule; continue; }
   if (found.size) w.candidates = [...found.keys()].slice(0, 6);
+}
+
+// ---- the œ ligature, which the OCR reads as æ ----------------------------------------------
+// The two ligatures differ by a hairline, and the model reads nearly every œ as æ
+// ("fædus", "cæpit" where the 1914 Vulgate prints fœdus, cœpit). Where the form with œ
+// occurs in the Vulgate and the form with æ (almost) never does, the word gets œ.
+if (!RAW) for (const w of words) {
+  if (w.merged || w.heading || w.rule || !/[æÆ]/.test(w.text || "")) continue;
+  const t = w.text, pos = [...t].map((c, i) => (/[æÆ]/.test(c) ? i : -1)).filter((i) => i >= 0);
+  const count = (s) => attested.get(norm(s)) || 0;
+  let best = null;
+  for (let mask = 1; mask < 1 << pos.length; mask++) {
+    const chars = [...t];
+    pos.forEach((p, k) => { if (mask & (1 << k)) chars[p] = chars[p] === "Æ" ? "Œ" : "œ"; });
+    const c = chars.join("");
+    if (count(c) >= 3 && count(t) * 5 < count(c) && (!best || count(c) > count(best))) best = c;
+  }
+  if (best) { w.text = best; w.rule = "ligature"; }
 }
 
 // ---- flag what a person should look at --------------------------------------------------

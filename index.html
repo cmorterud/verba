@@ -298,7 +298,7 @@ table.guide td,table.guide th{white-space:normal}
       <h2 class="vh" id="rTitle"></h2>
       <div id="rText" class="rtext" aria-live="polite"></div>
       <div class="rfoot"><button type="button" id="rPrev2">‹ Previous chapter</button><button type="button" id="rNext2">Next chapter ›</button></div>
-      <p class="note">Text: Clementine Vulgate (Clementine Vulgate Project, public domain). Psalms follow the Vulgate's numbering, which is usually one lower than most English Bibles from Psalm 10 to 147.</p>
+      <p class="note">Text: the Clementine Vulgate as printed in Hetzenauer's edition (Ratisbon and Rome: Pustet, 1914), public domain, read word by word from <a href="https://archive.org/details/bibliasacravulga00helzuoft">its scan at the Internet Archive</a> (<a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">how</a>). Tap a word to see it on the printed page. Psalms follow the Vulgate's numbering, which is usually one lower than most English Bibles from Psalm 10 to 147.</p>
     </div>
     <div id="vConf" hidden>
       <div class="rbar">
@@ -335,7 +335,7 @@ footer .srcline{margin:10px 0 0}
 </style>
 <footer>
   <div class="wrap">
-    Dictionary and grammar data come from William Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (about 39,000 entries), which he released freely for any use. The Bible text is the public domain Latin text of the <a href="https://vulsearch.sourceforge.net/">Clementine Vulgate Project</a>. St. Augustine's <i>Confessiones</i> is the public domain Leipzig (Tauchnitz) edition of 1837, read word by word from <a href="https://archive.org/details/saureliiaugustin00augu">its scan at the Internet Archive</a> (<a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">how</a>). The English translations are rough, literal guides built from each entry's first meaning. Always read them in context.
+    Dictionary and grammar data come from William Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (about 39,000 entries), which he released freely for any use. The Bible text is the Clementine Vulgate in Michael Hetzenauer's public domain edition (Ratisbon and Rome: Pustet, 1914), read word by word from <a href="https://archive.org/details/bibliasacravulga00helzuoft">its scan at the Internet Archive</a>; the chapters and verses were first placed by lining it up with the <a href="https://vulsearch.sourceforge.net/">Clementine Vulgate Project</a>'s text. St. Augustine's <i>Confessiones</i> is the public domain Leipzig (Tauchnitz) edition of 1837, read word by word from <a href="https://archive.org/details/saureliiaugustin00augu">its scan at the Internet Archive</a> (<a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">how</a>). The English translations are rough, literal guides built from each entry's first meaning. Always read them in context.
     <p class="srcline"><a href="https://github.com/cmorterud/verba">Source code on GitHub</a> · Code: <a href="https://github.com/cmorterud/verba/blob/main/LICENSE">GPLv3</a> · Dictionary: <a href="https://github.com/cmorterud/verba/blob/main/WHITAKER-LICENCE.txt">Whitaker's free-use licence</a> · Bible: public domain · Confessions: public domain (1837 edition) · Found a mistake? <a href="https://github.com/cmorterud/verba/issues">Report it</a></p>
   </div>
 </footer>
@@ -918,7 +918,7 @@ async function renderRead(verse) {
     poem = p;
     const lead = h.match(/^(<span class="lbl">[^<]*<\/span>)+/);
     const lbl = lead ? lead[0] : "";
-    return `<p class="v${cls}" id="v${v}">${lbl}<a class="vn" href="#bible-${b.id}-${rCh}-${v}" title="Link to this verse">${v}</a>${h.slice(lbl.length)}</p>`;
+    return `<p class="v${cls}" id="v${v}" data-k="${rCh}:${v}">${lbl}<a class="vn" href="#bible-${b.id}-${rCh}-${v}" title="Link to this verse">${v}</a>${h.slice(lbl.length)}</p>`;
   }).join("");
   const first = (data.ch[rCh - 1] || [])[0];
   const isFirst = b.id === books[0].id && rCh === 1, isLast = b.id === books[books.length - 1].id && rCh === b.chapters;
@@ -1032,7 +1032,7 @@ function popHTML(word) {
 }
 
 // ---------- Where a word was read: the printed page ----------
-// confessions/scan/ (tools/ocr/scan_map.py) places every word of the text on each scan of
+// confessions/scan/ and bible/scan/ (tools/ocr/scan_map.py) place every word of the text on each scan of
 // the printed edition; the page images are web copies in the R2 bucket
 // (tools/mirror/web_pages.py). The popup shows a crop of the primary scan around the word,
 // then the same spot in the other scans of the edition.
@@ -1049,10 +1049,14 @@ async function scanBook(text, src, book) {
   return scanBooks.get(k);
 }
 function wordPlace(span) {
-  // the paragraph key and the word's index among its words, as scan_map.py counts them
+  // the paragraph key (a section, or "chapter:verse" in the Bible) and the word's index
+  // among its words, as scan_map.py counts them
   const p = span.closest("[data-k]");
-  if (!p || !$("cText").contains(p)) return null;
-  return { text: "confessions", book: cBook, k: p.dataset.k, i: [...p.querySelectorAll(".w")].indexOf(span), word: span.textContent };
+  if (!p) return null;
+  const i = [...p.querySelectorAll(".w")].indexOf(span);
+  if ($("cText").contains(p)) return { text: "confessions", book: cBook, k: p.dataset.k, i, word: span.textContent };
+  if ($("rText").contains(p)) return { text: "bible", book: rBook, k: p.dataset.k, i, word: span.textContent };
+  return null;
 }
 function cropHTML(scan, base, e, near, big) {
   const pg = scan.pages[e[0]];
@@ -1078,6 +1082,8 @@ const FIX_RULES = {
   joined: "joined with the word the OCR broke off",
   "second-opinion": "the Internet Archive's own OCR of the same spot (a second opinion)",
   "letter-swap": "the only Latin word one common OCR confusion away",
+  ligature: "œ, which the OCR reads as æ",
+  "note-mark": "a footnote letter or a mark printed through from the other side of the page, removed",
 };
 function fixNote(fix, scan, word) {
   const log = `<a href="https://github.com/cmorterud/verba/blob/main/sources/${esc(scan.id)}/corrections.json" target="_blank" rel="noopener">correction log</a>`;

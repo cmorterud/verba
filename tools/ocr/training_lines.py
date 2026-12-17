@@ -14,7 +14,11 @@ every line with its page, position and text, so the training data can be traced 
 to the scan and to corrections.json.
 
 usage: python3 tools/ocr/training_lines.py <manifest.json> <ocr-dir> <scans-dir> <out-dir>
-           [--holdout 30,37,43]
+           [--holdout 30,37,43] [--leaves 25-69,101,...]
+
+A reviewed reading is trusted only when it is what the word's own box shows: readings that
+add a word the OCR missed ("the OCR missed the next word"), or that put several printed
+words on one OCR box, are not used, and neither is any line holding them.
 """
 import argparse
 import json
@@ -44,8 +48,13 @@ def main():
     ap.add_argument("scans_dir")
     ap.add_argument("out_dir")
     ap.add_argument("--holdout", default="30,37,43")
+    ap.add_argument("--leaves", default="", help="only these leaves: 25-69,101,...")
     a = ap.parse_args()
     holdout = {int(x) for x in a.holdout.split(",") if x}
+    only = set()
+    for part in filter(None, a.leaves.split(",")):
+        lo, _, hi = part.partition("-")
+        only.update(range(int(lo), int(hi or lo) + 1))
 
     manifest = load_manifest(a.manifest)
     words = json.load(open(ensure_local(os.path.join(a.ocr_dir, "words.json"))))["words"]
@@ -65,8 +74,10 @@ def main():
     untrusted = set()
     for i, w in enumerate(words):
         note = (w.get("review") or {}).get("note", "")
-        if "cut off" in note:
+        if "cut off" in note or "missed the next" in note:
             untrusted.add(i)
+        if w.get("rule") == "review" and " " in (w.get("text") or "").strip():
+            untrusted.add(i)  # several printed words read onto one OCR box
         if w.get("rule") == "review" and w.get("text") == "":
             untrusted.add(i)  # second half of a word hyphenated across lines
             j = i - 1         # ... and the word that was completed with it
@@ -83,7 +94,7 @@ def main():
         dropped[why] = dropped.get(why, 0) + 1
 
     for page in manifest["pages"]:
-        if page.get("role") != "text":
+        if page.get("role") != "text" or (only and page["leaf"] not in only):
             continue
         leaf = page["leaf"]
         data = json.load(open(ensure_local(os.path.join(a.ocr_dir, f"{leaf:04d}.json"))))

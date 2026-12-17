@@ -1,22 +1,19 @@
 # Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Retrain the OCR model for the Vulgate, mainly so it reads the ligatures æ and œ.
-# Training lines: Genesis lines from the first Vulgate pass, labeled where the OCR and
-# the Clementine text provably agree (tools/vulgate/label_lines.py), plus the same checked
-# Confessions lines the current model was trained on (ocr/confessions/train/lines.json),
-# so it keeps reading that book. Scores stock, current and new models on held-out lines
+# Retrain the OCR model for the Vulgate.
+# Training lines: whole printed lines of the Vulgate scan whose every word was either read
+# by the OCR and not flagged, or read from the page image by a reviewer
+# (sources/vulgate/corrections.json), cut by tools/ocr/training_lines.py from the PAGES
+# pages with the most reviewed words; plus the checked Confessions lines the current model
+# was trained on (ocr/confessions/train/lines.json), so it keeps reading that book.
+# (Version 1 trained on Genesis lines labeled from the Clementine text: tools/vulgate/label_lines.py.)
+# Scores stock, current and new models on held-out lines
 # of both books. Publishes the model as a release; adopting it is a separate step
 # (sources/vulgate/model.json for the Vulgate, tools/ocr/model.json for everything).
 name: Train OCR model for the Vulgate
 
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths:
-      - "tools/vulgate/label_lines.py"
-      - "tools/vulgate/cut_lines.py"
-      - ".github/workflows/ocr-vulgate-train.yml"
 
 permissions:
   contents: write
@@ -33,10 +30,10 @@ jobs:
         shell: bash -eo pipefail {0}
     env:
       PYTHONUNBUFFERED: "1"
-      ITERATIONS: "10000"
-      LEAVES: "25-69"          # Genesis
-      HOLDOUT: "30,45,60"
-      RELEASE_TAG: ocr-model-lat-verba-vulgate-1
+      ITERATIONS: "20000"
+      PAGES: "200"             # pages with the most reviewed words; every 20th is held out
+      SKIP_LEAVES: "511,512"   # torn in this copy
+      RELEASE_TAG: ocr-model-lat-verba-vulgate-2
       # pinned inputs, as in ocr-train.yml
       TESSTRAIN_COMMIT: 405346a3a67d8e4e049341d1da6a4b752e0b8351
       LAT_BEST_SHA256: 60054dd32ac03ebd9b4f87d0665bd491a7ffe0d3ee99ceb91aefaf348b65e94f
@@ -49,13 +46,23 @@ jobs:
           sudo apt-get install -y -q --no-install-recommends tesseract-ocr tesseract-ocr-lat make wget
           pip install -q -r tools/ocr/requirements.txt
 
-      - name: List the pages needed (Genesis; the Confessions pages of the old training lines)
+      - name: List the pages needed (most reviewed Vulgate pages; the Confessions pages of the old training lines)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'EOF'
-          import json, os
-          lo, hi = map(int, os.environ["LEAVES"].split("-"))
+          import collections, json, os, sys
+          sys.path.insert(0, "tools/ocr")
+          from bulk import ensure_local
+          words = json.load(open(ensure_local("ocr/vulgate/words.json")))["words"]
+          skip = {int(x) for x in os.environ["SKIP_LEAVES"].split(",") if x}
+          n = collections.Counter(w["leaf"] for w in words if w.get("rule") == "review" and w.get("text") and w["leaf"] not in skip)
+          leaves = sorted(l for l, _ in n.most_common(int(os.environ["PAGES"])))
+          holdout = leaves[10::20]
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"LEAVES={','.join(map(str, leaves))}\nHOLDOUT={','.join(map(str, holdout))}\n")
           m = json.load(open("sources/vulgate/scan-manifest.json"))
-          m["pages"] = [p for p in m["pages"] if p["role"] == "text" and lo <= p["leaf"] <= hi]
+          m["pages"] = [p for p in m["pages"] if p["role"] == "text" and p["leaf"] in set(leaves)]
           json.dump(m, open("/tmp/vulgate-gn.json", "w"))
           leaves = {l["leaf"] for l in json.load(open("ocr/confessions/train/lines.json"))["lines"]}
           c = json.load(open("sources/confessions/manifest.json"))
@@ -85,7 +92,7 @@ jobs:
 
       - name: Make training lines
         run: |
-          python3 tools/vulgate/label_lines.py /tmp/vulgate-gn.json ocr/vulgate scans/vulgate bible /tmp/gt_v \
+          python3 tools/ocr/training_lines.py /tmp/vulgate-gn.json ocr/vulgate scans/vulgate /tmp/gt_v \
             --leaves "$LEAVES" --holdout "$HOLDOUT"
           python3 tools/vulgate/cut_lines.py /tmp/confessions-train.json ocr/confessions/train/lines.json scans/confessions /tmp/gt_c
           mkdir -p /tmp/gt/train
@@ -99,7 +106,7 @@ jobs:
           mkdir -p /tmp/tessdata_best /tmp/current
           wget -q -O /tmp/tessdata_best/lat.traineddata https://github.com/tesseract-ocr/tessdata_best/raw/main/lat.traineddata
           echo "$LAT_BEST_SHA256  /tmp/tessdata_best/lat.traineddata" | sha256sum -c
-          eval "$(python3 -c 'import json; m = json.load(open("tools/ocr/model.json")); print("\n".join(f"M_{k.upper()}={v}" for k, v in m.items() if k != "about"))')"
+          eval "$(python3 -c 'import json; m = json.load(open("sources/vulgate/model.json")); print("\n".join(f"M_{k.upper()}={v}" for k, v in m.items() if k != "about"))')"
           gh release download "$M_RELEASE_TAG" -p "$M_ASSET" -D /tmp/current
           echo "$M_SHA256  /tmp/current/$M_ASSET" | sha256sum -c
           git clone -q https://github.com/tesseract-ocr/tesstrain /tmp/tesstrain
@@ -135,7 +142,7 @@ jobs:
               "start_model": {"name": "tessdata_best lat", "sha256": os.environ["LAT_BEST_SHA256"]},
               "tesstrain_commit": os.environ["TESSTRAIN_COMMIT"],
               "iterations": int(os.environ["ITERATIONS"]),
-              "trained_on": ["ocr/vulgate/train/lines-vulgate.json (set: train)",
+              "trained_on": ["ocr/vulgate/train/lines-vulgate.json (set: train): lines whose words are OCR-read and unflagged or reviewed (sources/vulgate/corrections.json)",
                              "ocr/confessions/train/lines.json (set: train)"],
               "scored_on": "held-out lines of both (set: eval): eval-v.json (Vulgate), eval-c.json (Confessions)",
               "run": f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
@@ -151,8 +158,8 @@ jobs:
         run: |
           gh release delete "$RELEASE_TAG" -y --cleanup-tag 2>/dev/null || true
           gh release create "$RELEASE_TAG" /tmp/model/lat_verba.traineddata --target "$GITHUB_SHA" \
-            --title "OCR model lat_verba (Vulgate ligatures)" \
-            --notes "Tesseract Latin model fine-tuned on Genesis lines of the Hetzenauer 1914 Vulgate scan and the checked Confessions lines. Run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID; scores in ocr/vulgate/train/. sha256 $(sha256sum /tmp/model/lat_verba.traineddata | cut -c1-64)"
+            --title "OCR model lat_verba (Vulgate, trained on reviewed lines)" \
+            --notes "Tesseract Latin model fine-tuned on reviewed lines of the Hetzenauer 1914 Vulgate scan and the checked Confessions lines. Run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID; scores in ocr/vulgate/train/. sha256 $(sha256sum /tmp/model/lat_verba.traineddata | cut -c1-64)"
 
       - name: Commit the scores
         run: |

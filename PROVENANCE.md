@@ -18,11 +18,17 @@ printed edition. Each text is traced back to page images of that edition:
    (`ocr`), the final reading (`text`) and, where they differ, why (`rule`):
    - `split` / `joined`: words the OCR ran together or broke apart ("ethomo" to "et homo")
    - `letter-swap`: the only common Latin word one typical OCR confusion away
-     ("invocahunt" to "invocabunt"), checked with the Verba engine and the forms that
-     occur in the Vulgate
+     ("invocahunt" to "invocabunt", "Agypti" to "Ægypti"), checked with the Verba engine
+     and the forms that occur in the Clementine Vulgate Project's text
+     (`tools/ocr/vulgate-forms.json`, counts only)
    - `second-opinion`: the Internet Archive's own OCR of the same spot, when it parses
      and is within two letters of ours (that OCR is only ever a second opinion;
      `ocr/<id>/ia/source.json` names the file)
+   - `ligature`: œ for æ, where the form with œ occurs in the Vulgate and the one with æ
+     (almost) never does: the OCR reads nearly every œ of the 1914 printing as æ
+   - `note-mark`: a footnote letter or a mark printed through from the other side of the
+     leaf, read glued to the front of a word ("bFiat", "wquem"); only for printings whose
+     manifest sets `"note_marks"` (the 1914 Vulgate), and only when the rest is a word
    - `review`: a person's reading, from `sources/<id>/corrections.json`
    Anything doubtful is flagged rather than changed: words that don't parse, words the
    two OCRs read differently, and words Tesseract was unsure of. The text can always
@@ -65,10 +71,10 @@ reports and the reader's scan maps stay in git. Files committed before this (up 
 | --- | --- | --- | --- | --- |
 | *Confessions* (primary; **the site's text**) | Leipzig: Tauchnitz, 1837 (first printing) | Internet Archive `saureliiaugustin00augu`, leaves 27-314 (`sources/confessions-1837`) | done, Books 1-13 | yes: flagged words, disputes with the 1886 scan, and every place that differs from Migne |
 | *Confessions* (cross-check) | Leipzig: Tauchnitz, 1886, same plates | Internet Archive `saureliiaugustin0000carh`, leaves 27-316 (`sources/confessions`) | done, Books 1-13 | Book 1 |
-| Vulgate | Ratisbon/Rome: Pustet, 1914 (Hetzenauer) | Internet Archive `bibliasacravulga00helzuoft` (`sources/vulgate`) | first pass | not yet |
+| Vulgate (primary; **the site's text**) | Ratisbon/Rome: Pustet, 1914 (Hetzenauer) | Internet Archive `bibliasacravulga00helzuoft`, leaves 25-1232 (`sources/vulgate`) | done | disputes with the second copy where the earlier text sided with neither scan or with the second; not yet: the places in `ocr/vulgate/site-text-changes.md` |
+| Vulgate (cross-check) | the same 1914 printing, another copy | Internet Archive `biblia_sacra_vulgatae_etitionis_1914`, leaves 23-1230 (`sources/vulgate-1914b`) | done | (used to cross-check) |
 
-Until a text is reviewed, the site's text still comes from the transcriptions credited
-in the README. The *Confessions* on the site is now built from the 1837 scan (below).
+The *Confessions* and the Vulgate on the site are both built from their scans (below).
 
 ## The site's text, built from the scan
 
@@ -102,6 +108,36 @@ Each of those was checked on the page image: either the print reads so (an editi
 difference, logged in `corrections.json` as a confirmed reading, or in
 `migne-only-checked.json` where the print has no word), or it was an OCR error, corrected
 and logged.
+
+### The Vulgate
+
+`tools/ocr/bible_text.py build` writes `bible/<book>.json` from `ocr/vulgate/words.json`
+and `sources/vulgate/structure.json` alone, the same way. A page of the 1914 printing holds
+more than Scripture, and the script sorts it by its place on the page
+(`page_layout`): the Scripture text, with its chapter numbers and superscript verse numbers
+(used to place the verses, not shown as text); the editor's section titles ("Creatio cæli
+et terræ, 1, 1—2, 3.", "26(27). Protector derelicti."), his summaries in the outer margin,
+the footnotes of cross-references, his references in parentheses in Psalm titles, and the
+printer's signature, all left out. Lines of the text column in which no word is in the
+Clementine text at all are left out too, as titles or notes the layout rules missed;
+`structure.json` lists them (`left_out_lines`) and the report counts every word left out
+and why. The poetical books are set one line of verse to a printed line, run-over lines
+indented: the site keeps those line breaks. Labels the printing sets as headings before a
+verse (ALEPH., BETH. in Lamentations and Psalm 118) become the reader's labels.
+
+`structure.json` holds where every verse starts, as the first word of each on the scan. It
+was made once (`bible_text.py structure <git-rev>`) by lining the OCR up with the
+Clementine Vulgate Project's text, which has the same chapters and verses, and then
+moving each start to the printed verse number next to it: 33,594 of 35,809 verses start
+at their printed number, 2,209 by the words alone, and 6 have no word read from the scan
+(the OCR missed their lines). The chapters and verse numbers are the printing's; the
+Clementine text only helped find them.
+
+`bible/scan/vulgate/<book>.json` places every word exactly on the page it was read from,
+and `scan_map.py bible` lines up the second copy of the printing. `bible_text.py changes
+<git-rev>` writes `ocr/vulgate/site-text-changes.md`: every place where the built text
+differs from the Clementine Vulgate Project's, with the page, the logged correction and
+what the second copy reads.
 
 ## Mirroring scans to Cloudflare R2 (optional)
 
