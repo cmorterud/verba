@@ -1,261 +1,261 @@
 {
- "lines": 67,
+ "lines": 193,
  "models": {
   "stock_best": {
    "tessdata": "/tmp/tessdata_best",
    "lang": "lat",
-   "char_error_rate": 0.0336,
-   "char_error_rate_ignoring_spaces": 0.0385,
-   "word_error_rate": 0.1456,
-   "chars": 4645,
-   "words": 735,
+   "char_error_rate": 0.0541,
+   "char_error_rate_ignoring_spaces": 0.058,
+   "word_error_rate": 0.1642,
+   "chars": 10653,
+   "words": 1693,
    "worst_lines": [
     {
-     "line": "v0030_28",
-     "truth": "et cataractæ cæli apertæ sunt: 12 et facta est pluvia super terram quadraginta",
-     "read": "et cataractz ezeli apertze sunt; 9 ei facta est pluvia super terram quadraginta"
+     "line": "1096_45",
+     "truth": "Iacob. Tremefactus autem Moyses, non audebat considerare. 33 Dixit autem",
+     "read": "isis ARM ANILO AM MR A HM QM MM UL"
     },
     {
-     "line": "v0030_26",
-     "truth": "dies, aquæ diluvii inundaverunt super terram. 11 Anno sexcentesimo vitæ Noë,",
-     "read": "dies, aquze diluvii inundaverunt super terram. \"' Anno sexcentesimo vitz, Noe,"
+     "line": "0732_16",
+     "truth": "Babylonii : . . . . .",
+     "read": "Babylon ^ 00.0 2500054937 13-371 S 260] WU ges LNpsus su unii HOC"
     },
     {
-     "line": "v0030_52",
-     "truth": "sunt aquæ. 2 Et clausi sunt fontes abyssi, et cataractæ cæli: et prohibitæ sunt",
-     "read": "sunt aqui. ? Et clausi sunt fontes abyssi, et cataractz cceli: et prohibitze sunt"
+     "line": "0626_43",
+     "truth": "Impii immortalitatem 2, 1 Dixerunt enim cogitantes apud se non recte: Exiguum, et cum tædio",
+     "read": "uri un. 2. ! Dixerunt enim eogitantes apud se non recte: — zExiguum, et eum tedio"
     },
     {
-     "line": "v0045_25",
-     "truth": "Cedma. 16 Isti sunt filii Ismaëlis: et hæc nomina per castella et oppida eorum,",
-     "read": "Cedma. ?!9 Isti sunt filii Ismaelis: et haec nomina per castella et oppida eorum,"
+     "line": "1009_09",
+     "truth": "propheta:",
+     "read": "propheta : ; oxi à : ;* T baptizat,"
     },
     {
-     "line": "v0060_26",
-     "truth": "20 quæ, devoratis et consumptis prioribus, 21 nullum saturitatis dedere vestigium:",
-     "read": "^? quie, devoratis et consumptis prioribus, ?' nullum saturitatis dedere vestigium:"
+     "line": "0532_10",
+     "truth": ". . . . . /",
+     "read": "- 41039-— PmpPECAT rris xd A1 /"
     },
     {
-     "line": "v0030_25",
-     "truth": "masculus et femina, sicut præceperat Dominus Noë. 10 Cumque transissent septem",
-     "read": "masculus et femina, sicut praeceperat Dominus Noe. Ro Cumque transissent septem"
+     "line": "1179_14",
+     "truth": "2 Oportet ergo episcopum irreprehensibilem esse, unius uxoris virum, sobrium,",
+     "read": ": *Oportet ergo episcopum irreprehensibilem esse, unius uxoris virum, sobrium, necessarie,"
     },
     {
-     "line": "v0030_41",
-     "truth": "19 Et aquæ prævaluerunt nimis super terram: opertique sunt omnes montes excelsi",
-     "read": "!? Et aquze privaluerunt nimis super terram: opertique sunt omnes montes excelsi"
+     "line": "1179_22",
+     "truth": "8 Diaconos similiter pudicos, non bilingues, non multo vino deditos, non turpe",
+     "read": "* Diaconos similitez pudicos, non bilingues, non multo vino deditos, non turpe, duiitates."
     },
     {
-     "line": "v0060_36",
-     "truth": "vento urente percussæ: septem anni venturæ sunt famis. 28 Qui hoc ordine comple-",
-     "read": "vento urente pereussz: septem anni venture sunt famis. ?* Qui hoc ordine comple-"
+     "line": "0066_53",
+     "truth": "ram emit, nostrum quod deficiente pecunia, pecora simul defecerunt: nec clam te est, quod",
+     "read": "7\" nostrum quod deficiente pecunia, pecora simul defecerunt: nee elam te est, quod"
     },
     {
-     "line": "v0060_47",
-     "truth": "in urbibus. 36 Et præparetur futuræ septem annorum fami, quæ oppressura est",
-     "read": "in urbibus. ?5 Et preparetur futurz septem annorum fami, quz oppressura est"
+     "line": "0626_01",
+     "truth": "—————",
+     "read": "ISI Sf S Sf"
     },
     {
-     "line": "v0030_38",
-     "truth": "17 Factumque est diluvium quadraginta diebus super terram: et multiplicatæ",
-     "read": "\" Faetumque est diluvium quadraginta diebus super terram: et multiplicat"
+     "line": "0135_53",
+     "truth": "perium Domini per manum Moysi.",
+     "read": "purum Doni per emn Moysi."
     },
     {
-     "line": "v0030_54",
-     "truth": "minui post centum quinquaginta dies. 4 Requievitque arca mense septimo, vigesimo",
-     "read": "minui post centum quinquaginta dies. E. hRequievitque area mense septimo, vigesimo"
+     "line": "1009_05",
+     "truth": "————9 9————",
+     "read": "——]á eG"
     },
     {
-     "line": "v0045_19",
-     "truth": "puteum nomine Viventis et videntis.",
-     "read": "puteum nomine Viventis et videntis. 1 s"
+     "line": "1179_47",
+     "truth": "quæ nunc est, et futuræ. 9 Fidelis sermo, et omni acceptione dignus. 10 In hoc",
+     "read": "qui nune est, et future. ? Fidelis sermo, et omni acceptione dignus. !?\" In hoe"
     },
     {
-     "line": "v0045_24",
-     "truth": "ma quoque, et Duma, et Massa, 15 Hadar, et Thema, et Iethur, et Naphis, et",
-     "read": "ma quoque, et Duma, et Massa, ?!^ Hadar, et Thema, et lethur, et Naphis, et"
+     "line": "1179_50",
+     "truth": "12 Nemo adolescentiam tuam contemnat: sed exemplum esto fidelium in verbo, ...5.,",
+     "read": "? Nemo adolescentiam tuam contemnat: sed exemplum esto fidelium in verbo, px um"
     },
     {
-     "line": "v0045_37",
-     "truth": "dedit conceptum Rebeccæ. 22 Sed collidebantur in utero eius parvuli; quæ ait:",
-     "read": "dedit conceptum Rebecca. ?? Sed collidebantur in utero eius parvuli; quz ait:"
+     "line": "0135_19",
+     "truth": "21 L Locutusque est Dominus ad Moysen. dicens: 22 Tolle summam etiam filiorum",
+     "read": "?! Loeutusque est Dominus ad Moysen. dicens: ?? Tolle summam etiam filiorum"
     },
     {
-     "line": "v0060_03",
-     "truth": "2 de quo ascendebant septem boves, pulchræ et crassæ nimis: et pascebantur in",
-     "read": "? de quo ascendebant. septem boves, pulchre et crasse nimis: et pascebantur in"
+     "line": "0884_38",
+     "truth": "et fœdus cum Assyriis iniit, et oleum in Ægyptum ferebat.",
+     "read": "et feedus eum Assyriis iniit, — et oleum in /Egyptum ferebat."
     }
    ]
   },
   "current": {
    "tessdata": "/tmp/current",
    "lang": "lat_verba",
-   "char_error_rate": 0.034,
-   "char_error_rate_ignoring_spaces": 0.0387,
-   "word_error_rate": 0.1633,
-   "chars": 4645,
-   "words": 735,
+   "char_error_rate": 0.0258,
+   "char_error_rate_ignoring_spaces": 0.0278,
+   "word_error_rate": 0.0721,
+   "chars": 10653,
+   "words": 1693,
    "worst_lines": [
     {
-     "line": "v0030_28",
-     "truth": "et cataractæ cæli apertæ sunt: 12 et facta est pluvia super terram quadraginta",
-     "read": "et cataracta cli apertze sunt; ? el lacta est pluvia super terram quadraginta"
+     "line": "1096_45",
+     "truth": "Iacob. Tremefactus autem Moyses, non audebat considerare. 33 Dixit autem",
+     "read": "lq M"
     },
     {
-     "line": "v0030_26",
-     "truth": "dies, aquæ diluvii inundaverunt super terram. 11 Anno sexcentesimo vitæ Noë,",
-     "read": "dies, aquze diluvii inundaverunt super terram. ? Anno sexcentesimo vitze Noe,"
+     "line": "0532_10",
+     "truth": ". . . . . /",
+     "read": ". 199- df' —— ———— 4- A1 /"
     },
     {
-     "line": "v0060_35",
-     "truth": "tenues atque macilentæ, quæ ascenderunt post eas, et septem spicæ tenues, et",
-     "read": "tenues atque macilentze,, quiz ascenderunt post eas, et septem spicae tenues, et"
+     "line": "1009_09",
+     "truth": "propheta:",
+     "read": "propheta : ; . 19 baptizat,"
     },
     {
-     "line": "v0030_25",
-     "truth": "masculus et femina, sicut præceperat Dominus Noë. 10 Cumque transissent septem",
-     "read": "masculus et Temina, sicut praeceperat Dominus Noe. do Cumque transissent septem"
+     "line": "0626_43",
+     "truth": "Impii immortalitatem 2, 1 Dixerunt enim cogitantes apud se non recte: Exiguum, et cum tædio",
+     "read": "Impi in- 2. 1 Dixerunt enim cogitantes apud se non recte: wzExiguum, et cum tædio"
     },
     {
-     "line": "v0030_52",
-     "truth": "sunt aquæ. 2 Et clausi sunt fontes abyssi, et cataractæ cæli: et prohibitæ sunt",
-     "read": "sunt aquz. ? Et clausi sunt fontes abyssi, et cataracte celi: et prohibitee sunt"
+     "line": "1179_22",
+     "truth": "8 Diaconos similiter pudicos, non bilingues, non multo vino deditos, non turpe",
+     "read": "8 Diaconos similitez pudicos, non bilingues, non multo vino deditos, non turpe,qualitate"
     },
     {
-     "line": "v0045_25",
-     "truth": "Cedma. 16 Isti sunt filii Ismaëlis: et hæc nomina per castella et oppida eorum,",
-     "read": "Cedma. 79 Isti sunt. filii Ismaelis: et haec nomina per castella et oppida eorum,"
+     "line": "0135_53",
+     "truth": "perium Domini per manum Moysi.",
+     "read": "prm Donii pnr m Moysi."
     },
     {
-     "line": "v0060_47",
-     "truth": "in urbibus. 36 Et præparetur futuræ septem annorum fami, quæ oppressura est",
-     "read": "in urbibus. ?5 Et preparetur futurz septem annorum fami, quaz oppressura est"
+     "line": "0732_16",
+     "truth": "Babylonii : . . . . .",
+     "read": "Babylonii 5. 29131.4. .. m."
     },
     {
-     "line": "v0030_41",
-     "truth": "19 Et aquæ prævaluerunt nimis super terram: opertique sunt omnes montes excelsi",
-     "read": "1? Et aqua prazvaluerunt nimis super terram: opertique sunt omnes montes exeelsi"
+     "line": "0066_53",
+     "truth": "ram emit, nostrum quod deficiente pecunia, pecora simul defecerunt: nec clam te est, quod",
+     "read": ", 07 nostrum quod deficiente pecunia, pecora simul defecerunt: nec clam te est, quod"
     },
     {
-     "line": "v0060_26",
-     "truth": "20 quæ, devoratis et consumptis prioribus, 21 nullum saturitatis dedere vestigium:",
-     "read": "2? quie, devoratis et consumptis prioribus, ?' nullum saturitatis dedere vestigium:"
+     "line": "1179_14",
+     "truth": "2 Oportet ergo episcopum irreprehensibilem esse, unius uxoris virum, sobrium,",
+     "read": "2 \"Oportet ergo episcopum irreprehensibilem esse, unius uxoris virum, sobrium, uari,"
     },
     {
-     "line": "v0045_08",
-     "truth": "Saba, et Dadan. Filii Dadan fuerunt Assurim, et Latusim, et Loomin. 4 At vero",
-     "read": "Saba, et Dadan. Filii Dadan fuerunt Assurim. et Latusim. et Loomim. ^ At vero"
+     "line": "1179_50",
+     "truth": "12 Nemo adolescentiam tuam contemnat: sed exemplum esto fidelium in verbo, ...5.,",
+     "read": "12 Nemo adolescentiam tuam contemnat: sed exemplum esto fidelium in verbo, e m"
     },
     {
-     "line": "v0045_19",
-     "truth": "puteum nomine Viventis et videntis.",
-     "read": "puteum nomine Viventis et videntis. 1 m"
+     "line": "0626_01",
+     "truth": "—————",
+     "read": ""
     },
     {
-     "line": "v0045_37",
-     "truth": "dedit conceptum Rebeccæ. 22 Sed collidebantur in utero eius parvuli; quæ ait:",
-     "read": "dedit conceptum Rebecca. ?? Sed collidebantur in utero eius parvuli; que ait:"
+     "line": "1009_05",
+     "truth": "————9 9————",
+     "read": "———9 ——"
     },
     {
-     "line": "v0060_15",
-     "truth": "principis militum: 11 ubi una nocte uterque vidimus somnium præsagum futurorum.",
-     "read": "principis militum : ?! ubi una nocte uterque vidimus somnium prasagum futurorum."
+     "line": "1009_40",
+     "truth": "post me, et faciam vos fieri piscatores hominum. 18 Et protinus relictis retibus, vocat,",
+     "read": "post me, et faciam vos fieri piscatores hominum. 18 Et protinus relictis retibus, t,"
     },
     {
-     "line": "v0060_23",
-     "truth": "18 et. septem boves de amne conscendere, pulchras nimis, et obesis carnibus: quæ",
-     "read": "75 et septem boves de amne conscendere, pulchras nimis, et obesis carnibus: qua"
+     "line": "1179_51",
+     "truth": "in conversatione, in charitate, in fide, in castitate. 13 Dum venio, attende lectioni, fidelium",
+     "read": "in conversatione, in charitate, in fide, in castitate. 13 Dum venio, attende lectioni, fctium"
     },
     {
-     "line": "v0060_28",
-     "truth": "somnium: Septem spicæ pullulabant in culmo uno plenæ atque pulcherrimæ.",
-     "read": "somnium: Septem spice pullulabant in eulmo uno plene atque pulcherrima."
+     "line": "0532_38",
+     "truth": "[0^",
+     "read": "s"
     }
    ]
   },
   "new": {
    "tessdata": "/tmp/model",
    "lang": "lat_verba",
-   "char_error_rate": 0.0073,
-   "char_error_rate_ignoring_spaces": 0.0078,
-   "word_error_rate": 0.0354,
-   "chars": 4645,
-   "words": 735,
+   "char_error_rate": 0.016,
+   "char_error_rate_ignoring_spaces": 0.0163,
+   "word_error_rate": 0.0461,
+   "chars": 10653,
+   "words": 1693,
    "worst_lines": [
     {
-     "line": "v0030_28",
-     "truth": "et cataractæ cæli apertæ sunt: 12 et facta est pluvia super terram quadraginta",
-     "read": "et cataractæ cæli apertæ sunt. et facta est pluvia super terram quadraginta"
+     "line": "0626_43",
+     "truth": "Impii immortalitatem 2, 1 Dixerunt enim cogitantes apud se non recte: Exiguum, et cum tædio",
+     "read": "2. 1 Dixerunt enim cogitantes apud se non recte: Exiguum, et cum tædio"
     },
     {
-     "line": "v0045_19",
-     "truth": "puteum nomine Viventis et videntis.",
-     "read": "puteum nomine Viventis et videntis. 1 E"
+     "line": "1096_45",
+     "truth": "Iacob. Tremefactus autem Moyses, non audebat considerare. 33 Dixit autem",
+     "read": "laceb qremaetus. utem Moyses, non udebat consderare t Dixit antem"
     },
     {
-     "line": "v0030_25",
-     "truth": "masculus et femina, sicut præceperat Dominus Noë. 10 Cumque transissent septem",
-     "read": "masculus et femina, sicut præceperat Dominus Noe. do Cumque transissent septem"
+     "line": "1009_09",
+     "truth": "propheta:",
+     "read": "propheta : :. 1. DaDza,"
     },
     {
-     "line": "v0030_22",
-     "truth": "est Noë et filii eius, uxor eius et uxores filiorum eius cum eo in arcam propter aquas",
-     "read": "est Noe et filii eius, uxor eius et uxores filiorum eius cum eo In arcam propter aquas"
+     "line": "0532_10",
+     "truth": ". . . . . /",
+     "read": "d : .. ... . 4 A1 ,"
     },
     {
-     "line": "v0030_54",
-     "truth": "minui post centum quinquaginta dies. 4 Requievitque arca mense septimo, vigesimo",
-     "read": "minui post centum quinquaginta dies. E. Requievitque arca mense septimo, vigesimo"
+     "line": "1179_22",
+     "truth": "8 Diaconos similiter pudicos, non bilingues, non multo vino deditos, non turpe",
+     "read": "8 Diaconos similitez pudicos, non bilingues, non multo vino deditos, non turpe,duaitates"
     },
     {
-     "line": "v0060_07",
-     "truth": "5 rursum dormivit, et vidit alterum somnium: Septem spicæ pullulabant in culmo",
-     "read": ": rursum dormivit, et. vidit alterum somnium: Septem spicæ pullulabant in culmo"
+     "line": "0066_53",
+     "truth": "ram emit, nostrum quod deficiente pecunia, pecora simul defecerunt: nec clam te est, quod",
+     "read": "(75 nostrum quod deficiente pecunia, pecora simul defecerunt: nec clam te est, quod"
     },
     {
-     "line": "v0060_17",
-     "truth": "13 audivimus quidquid postea rei probavit eventus. ego enim redditus sum officio",
-     "read": "i audivimus quidquid postea rei probavit eventus. ego enim redditus sum officio"
+     "line": "0135_53",
+     "truth": "perium Domini per manum Moysi.",
+     "read": "prum Doint pr n Moysi."
     },
     {
-     "line": "v0060_48",
-     "truth": "Ægyptum, et non consumetur terra inopia.",
-     "read": "AJgyptum, et non consumetur terra inopia."
+     "line": "1179_50",
+     "truth": "12 Nemo adolescentiam tuam contemnat: sed exemplum esto fidelium in verbo, ...5.,",
+     "read": "12 Nemo adolescentiam tuam contemnat: sed exemplum esto fidelium in verbo, lum"
     },
     {
-     "line": "v0030_17",
-     "truth": "et septena, masculum et feminam: ut salvetur semen super faciem universæ terræ.",
-     "read": "et septena, masculum et feminam: ut salvetur semen super faciem universæ terr|."
+     "line": "0626_01",
+     "truth": "—————",
+     "read": "."
     },
     {
-     "line": "v0030_19",
-     "truth": "et quadraginta noctibus: et delebo omnem substantiam, quam feci, de superficie",
-     "read": "et. quadraginta noctibus: et delebo omnem substantiam, quam feci, de superficie"
+     "line": "1009_05",
+     "truth": "————9 9————",
+     "read": "—— .————————"
     },
     {
-     "line": "v0030_23",
-     "truth": "diluvii. 8 De animantibus quoque mundis et immundis, et de volucribus, et ex",
-     "read": "diluvii. 8 De animantibus quoque mundís et immundis, et de volucribus, et ex"
+     "line": "1009_40",
+     "truth": "post me, et faciam vos fieri piscatores hominum. 18 Et protinus relictis retibus, vocat,",
+     "read": "post me, et faciam vos fieri piscatores hominum. 18 Et protinus relictis retibus, ,"
     },
     {
-     "line": "v0030_26",
-     "truth": "dies, aquæ diluvii inundaverunt super terram. 11 Anno sexcentesimo vitæ Noë,",
-     "read": "dies, aquæ diluvii inundaverunt super terram. 11 Anno sexcentesimo vitæ Noe,"
+     "line": "1179_14",
+     "truth": "2 Oportet ergo episcopum irreprehensibilem esse, unius uxoris virum, sobrium,",
+     "read": "2 Oportet ergo episcopum irreprehensibilem esse, unius uxoris virum, sobrium, ris,"
     },
     {
-     "line": "v0030_30",
-     "truth": "et Cham, et Iapheth filii eius: uxor illius, et tres uxores filiorum eius cum eis in",
-     "read": "et Cham, et Iapheth filii eius: uxor iilius, et tres uxores filiorum eius cum eis in"
+     "line": "0732_16",
+     "truth": "Babylonii : . . . . .",
+     "read": "Babylonii . 1 . . ... ."
     },
     {
-     "line": "v0045_04",
-     "truth": "ut dolorem, qui ex morte matris eius acciderat, temperaret.",
-     "read": "ut. dolorem, qui ex morte matris eius acciderat, temperaret."
+     "line": "0532_38",
+     "truth": "[0^",
+     "read": "s"
     },
     {
-     "line": "v0045_08",
-     "truth": "Saba, et Dadan. Filii Dadan fuerunt Assurim, et Latusim, et Loomin. 4 At vero",
-     "read": "Saba, et Dadan. Filii Dadan fuerunt Assurim, et Latusim, et Loomim. 4 At vero"
+     "line": "1179_51",
+     "truth": "in conversatione, in charitate, in fide, in castitate. 13 Dum venio, attende lectioni, fidelium",
+     "read": "in conversatione, in charitate, in fide, in castitate. 13 Dum venio, attende lectioni, elium"
     }
    ]
   }
