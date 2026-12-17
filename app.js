@@ -683,6 +683,7 @@ const FIX_RULES = {
   mark: "a note number or reference mark printed beside the word, removed",
   abbreviation: "the abbreviation of a cited work that the OCR misreads the same way throughout (Efhic. for Ethic.)",
   initial: "the large ornamented initial, which the OCR doesn't read as a letter",
+  reread: "a line the first OCR pass skipped, read again from a crop of the page",
 };
 function fixNote(fix, scan, word) {
   const log = `<a href="https://github.com/cmorterud/verba/blob/main/sources/${esc(scan.id)}/corrections.json" target="_blank" rel="noopener">correction log</a>`;

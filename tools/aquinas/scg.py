@@ -772,9 +772,59 @@ def cmd_check():
     return bk
 
 
+OPENINGS = {}
+
+
+def load_openings():
+    OPENINGS.clear()
+    path = os.path.join(SRC, "openings.json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            OPENINGS.update(json.load(f)["chapters"])
+
+
+def apply_opening(out, words, fix, rep):
+    """A chapter opening read again from the page image (sources/aquinas-scg/openings.json):
+    the OCR's leading text of the first paragraph replaced by the printed words. The new
+    words point at the place of the words they replace, marked with the OCR and rule
+    "review"."""
+    if not fix:
+        return
+    if fix.get("title"):
+        out["title"] = fix["title"]
+    for _ in range(fix.get("drop_paras", 0)):
+        if len(out["paras"]) > 1:
+            out["paras"].pop(0)
+            for k in range(1, len(out["paras"]) + 2):
+                words[f"p{k}"] = words.pop(f"p{k + 1}", None)
+            words.pop(f"p{len(out['paras']) + 1}", None)
+    if not out["paras"] or "ocr" not in fix:
+        return
+    text, places = out["paras"][0], words.get("p1") or []
+    ocr, reading = fix["ocr"], fix["reading"].strip()
+    if not text.startswith(ocr):
+        rep["opening_not_applied"].append((out["book"], out["ch"], ocr, text[:40]))
+        return
+    rest = text[len(ocr):].lstrip()
+    if reading and rest and not re.match(r"[,.;:!?)]", rest):
+        reading += " "
+    n_old = len(WORD.findall(ocr))
+    n_new = len(WORD.findall(reading))
+    at = places[:n_old] or places[:1]
+    if not at:
+        return
+    new = []
+    for i in range(n_new):
+        e = at[min(i, len(at) - 1)][:5]
+        new.append(e + [0, [ocr or "(not read)", "review", fix.get("by", "")]])
+    out["paras"][0] = reading + rest
+    words["p1"] = new + places[n_old:]
+
+
 def cmd_build():
     cfg = load_config()
     load_reviewed()
+    load_openings()
     bk = build_book(cfg)
     check_book(bk, cfg)
     proper = chapter_proper_nouns(bk)
@@ -807,6 +857,7 @@ def cmd_build():
                     continue
                 out["paras"].append(text)
                 words[f"p{len(out['paras'])}"] = places
+            apply_opening(out, words, OPENINGS.get(f"{b}-{c['n']}"), bk.report)
             for v in words.values():
                 used_leaves.update(e[0] for e in v)
             save_json(os.path.join(SITE, str(b), f"{c['n']}.json"), out)
@@ -851,6 +902,7 @@ def write_report(bk, cfg):
         "missing_chapter": "Chapters not found: book, numbers",
         "missed_ferrariensis_heading": "Places where the commentary's type follows Thomas's for 10 lines without a 'Commentaria Ferrariensis' heading (taken as commentary)",
         "missed_chapter_heading": "Places where Thomas's type follows the commentary's for 12 lines without a chapter heading (taken as Thomas)",
+        "opening_not_applied": "Chapter-opening fixes whose OCR text no longer begins the chapter: book, chapter, ocr, text",
         "initial_not_restored": "Chapters whose first word could not be completed with its big initial: book, chapter, leaf, OCR",
         "ornament_dropped": "Marks dropped as part of a big initial's ornament",
         "short_chapter": "Chapters with fewer than 80 words: book, chapter, leaf, words",

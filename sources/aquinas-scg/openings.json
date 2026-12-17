@@ -1,0 +1,979 @@
+{
+ "about": "Chapter openings read again from the page images: the big ornamented initial and the lines beside it, which the OCR often misread or skipped. For each chapter (book-chapter), the leading text 'ocr' of its first paragraph is replaced by 'reading'; 'title' replaces a title the OCR lost; 'drop_paras' drops that many leading paragraphs that were not Thomas's text. Applied by tools/aquinas/scg.py build.",
+ "chapters": {
+  "1-5": {
+   "ocr": "Detur",
+   "reading": "Videtur",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-6": {
+   "ocr": "Iusmodi",
+   "reading": "Huiusmodi",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-10": {
+   "ocr": "Mae.",
+   "reading": "Haec",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-12": {
+   "ocr": "",
+   "reading": "Est",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-16": {
+   "ocr": "",
+   "reading": "Si",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-17": {
+   "ocr": "DoPPARET",
+   "reading": "Apparet",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-21": {
+   "ocr": "Ss x",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-26": {
+   "ocr": "Phis",
+   "reading": "Ex his",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-27": {
+   "ocr": "srENso",
+   "reading": "Ostenso",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-30": {
+   "ocr": "cxhis",
+   "reading": "Ex his",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-34": {
+   "ocr": "awc",
+   "reading": "Sic",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-39": {
+   "ocr": "",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-40": {
+   "ocr": "",
+   "reading": "Ostenditur etiam ex praedictis quod Deus",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-42": {
+   "ocr": "eocautem",
+   "reading": "Hoc autem",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-46": {
+   "ocr": "",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-50": {
+   "ocr": "Comment.",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-51": {
+   "ocr": "De",
+   "reading": "Sed",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-60": {
+   "ocr": "",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-62": {
+   "ocr": "",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-63": {
+   "ocr": "Sunt.autem. quidam qui.",
+   "reading": "Sunt autem quidam qui",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-65": {
+   "ocr": "",
+   "reading": "Primo",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-68": {
+   "ocr": "tD EINDE",
+   "reading": "Deinde",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-69": {
+   "ocr": "Esr",
+   "reading": "Post",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-71": {
+   "ocr": "Tunc",
+   "reading": "Nunc",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-72": {
+   "ocr": "xPEDITIS",
+   "reading": "Expeditis",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-78": {
+   "ocr": "",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-79": {
+   "ocr": "Vwr",
+   "reading": "Si",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-80": {
+   "ocr": "",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-81": {
+   "ocr": "Dendo",
+   "reading": "Si autem divina voluntas est divinae bonitatis et divini esse ex necessitate, posset alicui videri quod etiam aliorum ex necessitate esset: cum omnia alia velit volendo",
+   "by": "Opus 5.5, checked against the page image"
+  },
+  "1-85": {
+   "ocr": "",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-88": {
+   "ocr": "àx",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-94": {
+   "ocr": "eE",
+   "reading": "De",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-97": {
+   "ocr": "Ex his autem quae iam ostensa sunt,",
+   "reading": "Ex his autem quae iam ostensa sunt, de",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-102": {
+   "ocr": "Sterius autem praemissis considerari A",
+   "reading": "Ulterius autem ex praemissis considerari",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-1": {
+   "ocr": "Ee",
+   "reading": "Rei",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-2": {
+   "ocr": "hEUUswoDr",
+   "reading": "Huiusmodi",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-3": {
+   "ocr": "—Sretiam",
+   "reading": "Est etiam",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-4": {
+   "ocr": "Cf ANIFESTUM",
+   "reading": "Manifestum",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-5": {
+   "ocr": "Nam",
+   "reading": "Erit",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-6": {
+   "ocr": "Esupponentes",
+   "reading": "Supponentes",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-10": {
+   "ocr": "Qnuia",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-12": {
+   "ocr": "Eg UIUSMoDr",
+   "reading": "Huiusmodi",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-18": {
+   "ocr": "Il Y x",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-24": {
+   "ocr": "",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-26": {
+   "ocr": "xxim. ——UoNAM",
+   "reading": "Quoniam",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-27": {
+   "ocr": "Phis",
+   "reading": "Ex his",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-35": {
+   "ocr": "Portet",
+   "reading": "Oportet",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-39": {
+   "ocr": "",
+   "reading": "Expeditis",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-44": {
+   "ocr": "Tunc",
+   "reading": "Nunc",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-45": {
+   "ocr": "Ea srENDI autem",
+   "reading": "Ostendi autem ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-46": {
+   "ocr": "",
+   "reading": "Hac",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-47": {
+   "ocr": "As",
+   "reading": "Has",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-50": {
+   "ocr": "De x",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-53": {
+   "ocr": "ex",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-56": {
+   "ocr": "sqq. —UM",
+   "reading": "Cum",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-57": {
+   "ocr": "Iv.. ba. 9x",
+   "reading": "Ex",
+   "by": "Opus 5.5, checked against the page image"
+  },
+  "2-58": {
+   "ocr": "praec., OTEST",
+   "reading": "Potest",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-59": {
+   "ocr": "his UERUNT",
+   "reading": "Fuerunt",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-60": {
+   "ocr": "Si s",
+   "reading": "His",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-64": {
+   "ocr": "Ali",
+   "reading": "Similis",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-66": {
+   "ocr": "ps",
+   "reading": "His",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-67": {
+   "ocr": "Huc",
+   "reading": "Huic",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-75": {
+   "ocr": "nD",
+   "reading": "Ad",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-76": {
+   "ocr": "ex",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-77": {
+   "ocr": "ozidebitur",
+   "reading": "Videbitur",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-78": {
+   "ocr": "Tura",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-86": {
+   "ocr": "",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-88": {
+   "ocr": "Ant",
+   "reading": "Sunt",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-89": {
+   "ocr": "coD",
+   "reading": "Ad",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-92": {
+   "ocr": "Snciendum",
+   "reading": "Sciendum",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-98": {
+   "ocr": "Eo r",
+   "reading": "Si autem substantiae separatae intelligunt",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-100": {
+   "ocr": "eSUIA.",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-101": {
+   "ocr": "vero ntellectus",
+   "reading": "Quia vero intellectus",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-1": {
+   "ocr": "In RNUM",
+   "reading": "Unum",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-2": {
+   "ocr": "De STENDENDUM",
+   "reading": "Ostendendum",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-5": {
+   "ocr": "Owunt",
+   "reading": "Sunt",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-10": {
+   "ocr": "",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-12": {
+   "ocr": "jj ATET autem",
+   "reading": "Patet autem ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-16": {
+   "ocr": "",
+   "reading": "Si",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-24": {
+   "ocr": "",
+   "reading": "Si",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-26": {
+   "ocr": "Pla",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-28": {
+   "ocr": "",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-31": {
+   "ocr": "Imliter",
+   "reading": "Similiter",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-32": {
+   "ocr": "gENUOD",
+   "reading": "Quod",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-37": {
+   "ocr": "",
+   "reading": "Si",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-39": {
+   "ocr": "",
+   "reading": "Rursus,",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-40": {
+   "ocr": "Est gutem",
+   "reading": "Est autem",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-41": {
+   "ocr": "Aset autem e",
+   "reading": "Habet autem et",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-42": {
+   "ocr": "Qua",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-43": {
+   "ocr": "qSUl",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-45": {
+   "ocr": "Qu",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-46": {
+   "ocr": "Edetur",
+   "reading": "Videtur",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-47": {
+   "ocr": "In",
+   "reading": "Si",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-48": {
+   "ocr": "Om",
+   "reading": "Si",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-50": {
+   "ocr": "SAoN",
+   "reading": "Non",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-54": {
+   "ocr": "BuciET",
+   "reading": "Obiiciet",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-55": {
+   "ocr": "Ps U",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-58": {
+   "ocr": "In UIA",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-59": {
+   "ocr": "Pla",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-60": {
+   "ocr": "SqUM",
+   "reading": "Cum",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-62": {
+   "ocr": "",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-66": {
+   "ocr": "Iv a marg. inf.,, et lin. laterculi. hoc",
+   "reading": "Ex hoc",
+   "title": "Quod nihil dat esse nisi inquantum agit in virtute divina",
+   "by": "Opus 5.5, checked against the page image"
+  },
+  "3-70": {
+   "drop_paras": 1,
+   "ocr": "xuUspaM",
+   "reading": "Quibusdam",
+   "title": "Quomodo idem effectus sit a Deo et a natura agente",
+   "by": "Opus 5.5, checked against the page image"
+  },
+  "3-72": {
+   "ocr": "Tur",
+   "reading": "Sicut",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-76": {
+   "ocr": "Esuidam",
+   "reading": "Quidam",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-85": {
+   "ocr": "Ex:",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-87": {
+   "ocr": "Tra- sT",
+   "reading": "Est",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-88": {
+   "ocr": "In",
+   "reading": "Non",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-89": {
+   "ocr": "De UIDAM",
+   "reading": "Quidam",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-92": {
+   "ocr": "Ex his autem apparere potest quomodo Deo: potest contingere aliquid praeter intentio",
+   "reading": "Ex his autem apparere potest quomodo",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-95": {
+   "ocr": "Cap. xcv: A v a. — Cap. xcvr: A 69v b. AMONSIDERARE",
+   "reading": "Considerare",
+   "title": "Quod immobilitas divinae providentiae utilitatem orationis non excludit",
+   "by": "Opus 5.5, checked against the page image"
+  },
+  "3-97": {
+   "ocr": "Ex his autem quae praemissa sunt, maEnifst videri potest quod quae",
+   "reading": "Ex his autem quae praemissa sunt, manifeste videri potest quod ea quae",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-98": {
+   "ocr": "Eo x",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-101": {
+   "ocr": "Nec",
+   "reading": "Haec",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-102": {
+   "ocr": "Ex praemissis autem ostendi potest quod Adhuc. Subiectum in quod agitur, ordinem",
+   "reading": "Ex praemissis autem ostendi potest quod",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-103": {
+   "ocr": "Xrr.",
+   "reading": "Fuit",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-104": {
+   "ocr": "Si UERUNT",
+   "reading": "Fuerunt",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-106": {
+   "ocr": "",
+   "reading": "Est",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-107": {
+   "ocr": "In",
+   "reading": "Non",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-108": {
+   "ocr": "Ex",
+   "reading": "Si",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-110": {
+   "ocr": "",
+   "reading": "Sic ergo quae obiecta sunt, non difficile",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-116": {
+   "ocr": "Bnn UA",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-117": {
+   "ocr": "Ex.hoc autem sequitur. quod. divina de -",
+   "reading": "Ex hoc autem sequitur quod divina lex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-118": {
+   "ocr": "",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-119": {
+   "ocr": "Pla",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-121": {
+   "ocr": "Tur",
+   "reading": "Sicut",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-122": {
+   "ocr": "Ex hoc autem apparet vanam esse ratio. suum consequatur: malum autem eius est quod nem",
+   "reading": "Ex hoc autem apparet vanam esse rationem",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-123": {
+   "ocr": "Vir I",
+   "reading": "Si",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-124": {
+   "ocr": "Et NONSIDERANDUM",
+   "reading": "Considerandum",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-125": {
+   "ocr": "RoOPTER",
+   "reading": "Propter",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-126": {
+   "ocr": "Ut",
+   "reading": "Sicut",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-127": {
+   "ocr": "SyicUT",
+   "reading": "Sicut",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-128": {
+   "ocr": "Phis",
+   "reading": "Ex his",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-130": {
+   "ocr": "Quia vero optimum bominis",
+   "reading": "Quia vero optimum hominis",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-133": {
+   "ocr": "Et",
+   "reading": "Ut",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-135": {
+   "ocr": "Ps osr",
+   "reading": "Post",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-138": {
+   "ocr": "suiBUsbAM",
+   "reading": "Quibusdam",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-142": {
+   "ocr": "Cum autem divina iustitia id exigat quod, edes",
+   "reading": "Cum autem divina iustitia id exigat quod, ad",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-146": {
+   "ocr": "Alia",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-147": {
+   "ocr": "sqq. UtA vero ex superioribus manifestum est quod divina providentia aliter disponit N. p",
+   "reading": "Quia vero ex superioribus manifestum est quod divina providentia aliter disponit",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-148": {
+   "ocr": "Esset",
+   "reading": "Posset",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-151": {
+   "ocr": "Mj X",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-152": {
+   "ocr": "Ex hoc autem quod divina gratia caritatem in nobis causat t",
+   "reading": "Ex hoc autem quod divina gratia caritatem in nobis causat",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-153": {
+   "ocr": "Ex eisdem etiam ostendi potest qued",
+   "reading": "Ex eisdem etiam ostendi potest quod",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-154": {
+   "ocr": "Quia vero ea quae homo per se non videt, cognoscere non potest nisi",
+   "reading": "Quia vero ea quae homo per se non videt, cognoscere non potest nisi ea",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-155": {
+   "ocr": "Indiget etiam homo divinae gratiae au, Xilio",
+   "reading": "Indiget etiam homo divinae gratiae auxilio",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-157": {
+   "ocr": "Ex eisdem etiam ostendi potest quod homo a peccato mortali resurgere non esi",
+   "reading": "Ex eisdem etiam ostendi potest quod homo a peccato mortali resurgere non",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-158": {
+   "ocr": "Qui",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-159": {
+   "ocr": "Cum autem, sicut ex praemissis habetur,",
+   "reading": "Cum autem, sicut ex praemissis habetur, in",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-160": {
+   "ocr": "As UoD",
+   "reading": "Quod",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-162": {
+   "ocr": "Quamvis autem quosdam peccatores Deus pad se non convertat, sed in peccatis,) secundum eorum meerita,",
+   "reading": "Quamvis autem quosdam peccatores Deus ad se non convertat, sed in peccatis, secundum eorum merita,",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-163": {
+   "ocr": "Quia ergo ostensum est quod divina operatione aliqui diriguntur in ultimum) finem per gratiam",
+   "reading": "Quia ergo ostensum est quod divina operatione aliqui diriguntur in ultimum finem per gratiam adiuti,",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-1": {
+   "ocr": "Intellectus humanus,a rebus sensibilibus perveniatur. Et quia in summo. rerum vertice",
+   "reading": "Intellectus humanus, a rebus sensibilibus",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-2": {
+   "ocr": "Mj RINCIPIUM aütem",
+   "reading": "Principium autem",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-4": {
+   "ocr": "Eg us",
+   "reading": "Huius",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-5": {
+   "ocr": "vero",
+   "reading": "Quia vero",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-8": {
+   "ocr": "Quia vero veritas veritati contraria esse non potest, manifestum est ea quae ex j.",
+   "reading": "Quia vero veritas veritati contraria esse non potest, manifestum est ea quae ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-9": {
+   "ocr": "Eg. x",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-10": {
+   "ocr": "Us",
+   "reading": "Omnibus",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-11": {
+   "ocr": "Principium autem huius intentionist hinc vita plantarum, quanto operatio huius vitae magis",
+   "reading": "Principium autem huius intentionis hinc",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-12": {
+   "ocr": "Dsua vero",
+   "reading": "Quia vero ea",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-13": {
+   "ocr": "efUlA",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-14": {
+   "ocr": "Bruia",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-16": {
+   "ocr": "Pinati",
+   "reading": "Opinati",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-18": {
+   "ocr": "Sed quia quidam Spiritum Sanctum asserunt non esse personam subsistenPili ut quidam Macedonieani",
+   "reading": "Sed quia quidam Spiritum Sanctum asserunt non esse personam subsistentem, sed vel ipsam divinitatem Patris et Filii, ut quidam Macedoniani",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-19": {
+   "ocr": "Cnanctarum igitur Scripturarum testimoniis edocti, hoc firmiter de Spiritu Sancto NW",
+   "reading": "Sanctarum igitur Scripturarum testimoniis edocti, hoc firmiter de Spiritu Sancto",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-20": {
+   "ocr": "De PORTET",
+   "reading": "Oportet",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-22": {
+   "ocr": "ps igitur considetatis",
+   "reading": "His igitur consideratis",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-24": {
+   "ocr": "Cniuiam vero circa Spiritus Sancti pro: E b cessionem errare inveniuntur, dicentes A",
+   "reading": "Quidam vero circa Spiritus Sancti processionem errare inveniuntur, dicentes",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-31": {
+   "ocr": "Rrationabilius",
+   "reading": "Irrationabilius",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-34": {
+   "ocr": "Ex praemissis igitur apparet quod Chri- errorem Manichaei atque Valentini; nec etiam sto",
+   "reading": "Ex praemissis igitur apparet quod Christo",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-35": {
+   "ocr": "Quia ergo, sicut multipliciter ostensum )p est?,",
+   "reading": "Quia ergo, sicut multipliciter ostensum est,",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-40": {
+   "ocr": "Sed contra hanc Catholicae fidei senten! tiam",
+   "reading": "Sed contra hanc Catholicae fidei sententiam",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-41": {
+   "ocr": "Ad horum igitur solutionem consideran- 4num subiecto. — Et quia individuum in genere ( dam,",
+   "reading": "Ad horum igitur solutionem considerandam,",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-44": {
+   "ocr": "Tslteris",
+   "reading": "Ulterius",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-49": {
+   "ocr": "Pr igitur habitis, ea quae contra Incar- Verbum inquantum est Verbum: sed solum nationis",
+   "reading": "His igitur habitis, ea quae contra Incarnationis",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-50": {
+   "ocr": "Qq ISTENSUM",
+   "reading": "Ostensum",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-53": {
+   "ocr": "Qq",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-54": {
+   "ocr": "quis autem diligenter et pie Incarnatio- Simul etiam per hoc homini auferuntur impedinis mysteria",
+   "reading": "Si quis autem diligenter et pie Incarnationis mysteria",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-55": {
+   "ocr": "Ly A",
+   "reading": "Ea",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-57": {
+   "ocr": "Ea» EINDE",
+   "reading": "Deinde",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-58": {
+   "ocr": "Alia",
+   "reading": "Quia",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-62": {
+   "ocr": "Ap IcUT",
+   "reading": "Sicut",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-64": {
+   "ocr": "Ps",
+   "reading": "His",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-66": {
+   "ocr": "Eg Is",
+   "reading": "His",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-74": {
+   "ocr": "Xix, ANIFESTUM",
+   "reading": "Manifestum",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-77": {
+   "ocr": "jo x",
+   "reading": "Ex",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-80": {
+   "ocr": "Ewunt autem quaedam quae resurrectio- Impossibile est igitur quod esse hominis idem nis",
+   "reading": "Sunt autem quaedam quae resurrectionis",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-85": {
+   "ocr": "Sruamvis",
+   "reading": "Quamvis",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-86": {
+   "ocr": "UAMVvIS",
+   "reading": "Quamvis",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-91": {
+   "ocr": "his",
+   "reading": "Ex his",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-93": {
+   "ocr": "Tcimiliter etiam et animae quae statim Adhuc. Voluntatem a peccato mutari in bonum",
+   "reading": "Similiter etiam et animae quae statim",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-94": {
+   "ocr": "Eeed quia quaedam animae sunt quae sta: tim post separationem ad beatitudinem d",
+   "reading": "Sed quia quaedam animae sunt quae statim post separationem ad beatitudinem",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-97": {
+   "ocr": "Tracto",
+   "reading": "Peracto",
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  }
+ }
+}
