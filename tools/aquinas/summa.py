@@ -9,6 +9,8 @@ with the parts, questions, articles and their sections marked.
         into account; for checking the separation
   python3 tools/aquinas/summa.py build
         writes summa/ (the reader's files) and ocr/aquinas-st/summa-report.md
+        (then run tools/aquinas/copy_maps.py summa: build rewrites summa/scan/index.json with
+        the main scan only, and the popup's other copies come back with that step)
 
 Steps:
   1. Separate (summa_layout.classify_page, then the order of the book): from a question's

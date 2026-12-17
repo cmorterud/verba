@@ -45,3 +45,12 @@ the mirror, without downloading it a second time. It uses the repo secrets above
 them the upload is skipped with a notice. `mirror.yml` is still there for a one-off
 mirror of a small source (it downloads every page in one job, too slow for the Vulgate),
 and accepts `scan-manifest.json` as well as `manifest.json`.
+
+## Web copies for the reader
+
+The word popup loads grayscale WebP copies of the pages from `<bucket>/web/<source>/`
+(`web_pages.py`). `mirror.yml` makes them for a whole manifest in one job, which is fine
+for one small book. For large sources run `.github/workflows/web-pages.yml` on main: it
+splits the pages into parallel shards, makes only the pages a text's popup uses when given
+`text` (from `<text>/scan/index.json`, planned by `web_plan.py`), and skips pages already
+in the bucket, so a rerun fills only the gaps.
