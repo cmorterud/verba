@@ -7,6 +7,7 @@
 //   bible-lc-1, bible-lc-1-28   -> bible/lc/1/, bible/lc/1/#v28
 //   conf-1, conf-1-5            -> confessions/1/, confessions/1/#s5
 //   summa-ia-2, summa-ia-2-3    -> summa/ia/2/, summa/ia/2/#a3 (question 0 is a part's prologue)
+//   scg-1-13, scg-1-13-4        -> scg/1/13/, scg/1/13/#p4 (Contra Gentiles book, chapter, paragraph)
 //   word/<slug>/                -> the dictionary lookup of <slug> (a generated word page)
 //   anything else (gratia, declensions-3, endings-ibus, bible-check) -> ./#name
 // Addresses are relative to the site's root, which every page names in <base href>.
@@ -19,6 +20,7 @@
     if ((m = /^bible-([0-9a-z]+)-(\d+)(?:-(\d+))?$/.exec(name))) return `bible/${m[1]}/${m[2]}/` + (m[3] ? "#v" + m[3] : "");
     if ((m = /^conf-(\d+)(?:-(\d+))?$/.exec(name))) return `confessions/${m[1]}/` + (m[2] ? "#s" + m[2] : "");
     if ((m = /^summa-([a-z]+)-(\d+)(?:-(\d+))?$/.exec(name))) return `summa/${m[1]}/${m[2]}/` + (m[3] ? "#a" + m[3] : "");
+    if ((m = /^scg-([1-4])-(\d+)(?:-(\d+))?$/.exec(name))) return `scg/${m[1]}/${m[2]}/` + (m[3] ? "#p" + m[3] : "");
     return name ? "./#" + name : "./";
   }
   // rel: the path below the site root ("", "index.html", "bible/lc/1/"); hash: location.hash.
@@ -39,6 +41,10 @@
     if ((m = /^summa\/([a-z]+)\/(\d+)\/(?:index\.html)?$/.exec(rel))) {
       const a = /^a(\d+)$/.exec(h);
       return `summa-${m[1]}-${m[2]}` + (a ? "-" + a[1] : "");
+    }
+    if ((m = /^scg\/([1-4])\/(\d+)\/(?:index\.html)?$/.exec(rel))) {
+      const p = /^p(\d+)$/.exec(h);
+      return `scg-${m[1]}-${m[2]}` + (p ? "-" + p[1] : "");
     }
     if ((m = /^word\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(rel))) return m[1];
     return null;
@@ -123,6 +129,20 @@
     }).join("");
   }
 
+  // ---------- Summa contra Gentiles ----------
+  // scg/index.json lists the books and their chapters ([n, title, paragraphs, n2?], n2 where the
+  // Leonine prints two chapters as one); scg/<book>/<ch>.json holds a chapter: title, motto (the
+  // verse under a book's first chapter) and paragraphs. tools/aquinas/scg.py makes these files.
+  const ROMAN4 = ["", "I", "II", "III", "IV"];
+  const scgChLabel = (c) => (c[3] ? c[0] + "–" + c[3] : String(c[0]));
+  const scgHeading = (book, entry, title) => `Liber ${ROMAN4[book.n]}, cap. ${scgChLabel(entry)}${title ? ": " + title : ""}`;
+  const scgBookOptions = (idx) => idx.books.map((b) => `<option value="${b.n}">${esc(b.la)} (${ROMAN4[b.n]})</option>`).join("");
+  const scgChOptions = (book) => book.chs.map((c) => `<option value="${c[0]}">Cap. ${scgChLabel(c)}${c[1] ? " — " + esc(short(c[1], 48)) : ""}</option>`).join("");
+  function scgHTML(norm, bookN, ch, d) {
+    const motto = d.motto ? `<p class="chsub"><i>${esc(d.motto)}</i></p>` : "";
+    return motto + d.paras.map((t, k) => `<p class="v" data-k="p${k + 1}" id="p${k + 1}"><a class="vn" href="${routeURL(`scg-${bookN}-${ch}-${k + 1}`)}" title="Link to this paragraph">${k + 1}</a>${verseHTML(norm, t, false)[0]}</p>`).join("");
+  }
+
   const confTitle = (b) => "Confessions, " + b.en + " (" + b.la + ")";
   // the browser tab title of each kind of page (the generator writes the same ones)
   const title = {
@@ -131,6 +151,7 @@
     conf: (b) => "Augustine's Confessions, " + b.en + " in Latin | Verba",
     word: (q) => q + ": Latin meaning and grammar | Verba",
     summa: (part, q, title) => "Summa Theologiae " + summaHeading(part, q, title) + " | Verba",
+    scg: (book, entry, title) => "Summa contra Gentiles " + scgHeading(book, entry, title) + " | Verba",
   };
   // the readers' menus
   const bookOptions = (books) => [["OT", "Old Testament"], ["NT", "New Testament"]].map(([t, label]) =>
@@ -145,6 +166,7 @@
   }
 
   root.VerbaSite = { esc, slugWord, routeURL, parseRoute, psalmHebrew, chapterTitle, verseHTML, chapterHTML, confHTML, bookOptions, chapterOptions, confBookOptions, confCapOptions, confTitle, title,
-    SUMMA_AB, summaLabel, summaHeading, summaPartOptions, summaQOptions, summaArtOptions, summaHTML };
+    SUMMA_AB, summaLabel, summaHeading, summaPartOptions, summaQOptions, summaArtOptions, summaHTML,
+    ROMAN4, scgChLabel, scgHeading, scgBookOptions, scgChOptions, scgHTML };
   if (typeof module !== "undefined") module.exports = root.VerbaSite;
 })(typeof window !== "undefined" ? window : globalThis);
