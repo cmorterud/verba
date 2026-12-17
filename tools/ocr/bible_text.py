@@ -358,7 +358,76 @@ def tokens_of_print(words, left_out_lines=()):
                 continue
         out.append(toks[i])
         i += 1
-    return out, layout
+    return clean_marks(out, words, layout), layout
+
+
+# ---- marks the OCR read into the words ------------------------------------------------
+# The printing sets small verse numbers, footnote numbers and letters against the words
+# ("⁴ ᵈAbel", "volu-²⁴" at a line end), and the OCR reads some of them into the word
+# ("4Abel", "volu24"). Digits are never part of a Latin word, so they come off; a word that
+# was broken at a line end is joined with its other half when the whole is a Vulgate form.
+# The scan maps mark these words with the rule "mark".
+DIGITS_IN = re.compile(r"(?<=[^\W\d_])\d+(?=[^\W\d_])")
+DIGITS_FRONT = re.compile(r"^(\W*)\d+(?=[^\W\d_])")
+DIGITS_BACK = re.compile(r"(?<=[^\W\d_])\d+(?=\W*$)")
+DIGITS_AFTER_STOP = re.compile(r"(?<=[.,;:?!])\d+(?=\W*$)")
+# what is left of the editor's references after the numbers ("18—22,", "2—88", "1—14,")
+REFERENCE_LEFT = re.compile(r"^[\d\s—–.,;:-]*$")
+_FORMS = None
+
+
+def vulgate_form(w):
+    global _FORMS
+    if _FORMS is None:
+        _FORMS = load(os.path.join(ROOT, "tools", "ocr", "vulgate-forms.json"))["forms"]
+    return _FORMS.get(norm_token(w), 0)
+
+
+def clean_marks(toks, words, layout):
+    out = []
+    for t in toks:
+        s0 = t["t"]
+        # ^ and [ ] are never printed in this text ([ ] is the reader's mark for poetry): marks showing through
+        s = DIGITS_IN.sub("", re.sub(r"[\^\[\]]", "", s0))
+        s = DIGITS_FRONT.sub(r"\1", s)
+        back = bool(DIGITS_BACK.search(s))
+        s = DIGITS_AFTER_STOP.sub("", DIGITS_BACK.sub("", s))
+        if re.search(r"\d", s0) and REFERENCE_LEFT.match(s):
+            layout[key(words[t["r"]])] = "reference"
+            continue
+        # an æ the OCR read as É inside a word (cÉlos, MachabÉus), or as æÉ (ignorantiæÉ)
+        s = re.sub(r"æÉ", "æ", s)
+        s = re.sub(r"(?<=[a-zæœ])É(?=[a-zæœ])", "æ", s)
+        prev = out[-1] if out else None
+        # "quæ" read as "qua eA" ("tuæ" as "tua eA", "quæ" as "qua eX")
+        if prev and re.fullmatch(r"e[AX]\W*", s) and re.search(r"[^\W\d_]a$", prev["t"]) and vulgate_form(prev["t"][:-1] + "ae"):
+            prev["mark"] = prev.get("mark", prev["t"]) + " " + s0
+            prev["t"] = prev["t"][:-1] + "æ" + s[2:]
+            layout[key(words[t["r"]])] = "half of a word read as two"
+            continue
+        # a capital in the middle of a lower-case word (qUam), where the word in lower case is a Vulgate form
+        core = re.sub(r"\W", "", s)
+        if re.search(r"[a-zæœ][A-ZÆŒ]", core) and core[:1].islower() and vulgate_form(core.lower()):
+            s = s.replace(core, core.lower())
+        # the second half of a word broken at the line end, with a note number at the break (volu24 cribus)
+        if prev is not None and prev.get("broken") and re.fullmatch(r"[a-zæœ]+\W*", s) and vulgate_form(prev["t"].rstrip(",.-") + re.sub(r"\W", "", s)):
+            prev["t"] = prev["t"].rstrip(",.-") + s
+            prev["mark"] += " " + s0
+            del prev["broken"]
+            layout[key(words[t["r"]])] = "half of a word read as two"
+            continue
+        if s != s0:
+            t = dict(t, t=s, mark=s0)
+            # (the hyphen at the break is sometimes read as a comma: "Re9," for "Re-")
+            if back and re.fullmatch(r"[^\W\d_]+[,.-]?", s) and not vulgate_form(s.rstrip(",.-")):
+                t["broken"] = True
+        if prev is not None:
+            prev.pop("broken", None)
+        if re.search(r"\w", s) or not re.search(r"\d", s0):
+            out.append(t)
+    if out:
+        out[-1].pop("broken", None)
+    return out
 
 
 def clementine(rev):
@@ -517,9 +586,11 @@ def make_structure(rev):
 RUN_OVER = 150  # pixels: a line indented this far past the column's edge continues a verse line
 
 
-def scan_entry(rec):
+def scan_entry(rec, tok=None):
     e = list(key(rec))
-    if rec.get("rule"):
+    if tok is not None and "mark" in tok and not rec.get("rule"):
+        e += [0, [tok["mark"], "mark"]]
+    elif rec.get("rule"):
         fix = [rec["ocr"], rec["rule"]]
         if rec.get("review", {}).get("by"):
             fix.append(rec["review"]["by"])
@@ -591,7 +662,7 @@ def build():
             if w0["leaf"] in ROW_COLUMNS and w0["bbox"][1] >= ROW_COLUMNS[w0["leaf"]][1]:
                 poem = False  # the prose after a canticle set in rows on the same page
             vt = verse_text(vtoks, poem)
-            entries = [scan_entry(words[t["r"]]) for t in vtoks for _ in WORD.findall(t["t"])]
+            entries = [scan_entry(words[t["r"]], t) for t in vtoks for _ in WORD.findall(t["t"])]
             if len(entries) != len(site_words(vt)):
                 sys.exit(f"{bid} {c}:{v}: word count mismatch")
             stats["poetry verses"] += poem
