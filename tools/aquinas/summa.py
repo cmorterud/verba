@@ -189,10 +189,42 @@ def resolve_segment(leaf, lines, seg, state, small, report):
         (i, "thomas-missed" if w == "thomas" else w) for i, w in rest]
 
 
+APPARATUS_WORDS = re.compile(r"\b(om|Om|Omittit|omittit|codices|codd|ceteri|legunt|addit|addunt|ponit|ponunt|"
+                             r"Pro|post|ante|ed\.\s?[ab])\b")
+SIGLA = re.compile(r"(?<![\w])(?![IL]+\b)[pPs]?[A-HIKLP]{1,8}[abcps]{0,3}(?![\w])")
+SIGNATURE = re.compile(r"S\W?[uU]\W?M\W?M\W?A\W?E\W+T\W?[hHnu]?\W?E\W?O", re.I)  # "SuMMAE TuEor. D. TuomAE T. III."
+
+
+def is_apparatus(text):
+    """A line of the editors' readings at the foot of Thomas's text ("x) quaedam. — Om.
+    codices. — Pro seq. doctrina, scriptura E"), which can be set as large as the text."""
+    if NOTE_START.match(text) or SIGNATURE.search(text):
+        return True
+    if not re.search(r"\s[—–]\s|\s-\s", text):
+        return False
+    return bool(APPARATUS_WORDS.search(text) and SIGLA.search(text)) or len(SIGLA.findall(text)) >= 2
+
+
 def thomas_lines(lines, seg, kinds):
     """Thomas's lines and the editors' notes below them: the notes are the lines after
     the last line of Thomas's type, from the first that is in the notes' type or opens
     like a note ("a) ...")."""
+    # the readings, column by column: from the first line that reads like them, when the
+    # line after it in that column does too (or is in the notes' type)
+    readings = set()
+    by_block = defaultdict(list)
+    for j, (i, _) in enumerate(seg):
+        by_block[lines[i].get("block")].append(j)
+    for js in by_block.values():
+        app = [is_apparatus(line_text(lines[seg[j][0]])) for j in js]
+        for k in range(len(js)):
+            if app[k] and (k + 1 >= len(js) or any(app[k + 1:k + 4]) or kinds[js[k + 1]] == "notes"):
+                readings.update(js[k:])
+                break
+    if readings:
+        rest = [j for j in range(len(seg)) if j not in readings]
+        out = dict(thomas_lines(lines, [seg[j] for j in rest], [kinds[j] for j in rest])) if rest else {}
+        return [(i, "notes" if j in readings else out[i]) for j, (i, _) in enumerate(seg)]
     last_t = max((k for k, c in enumerate(kinds) if c == "thomas"), default=-1)
     notes_from = None
     if any(c == "notes" for c in kinds[last_t + 1:]):
