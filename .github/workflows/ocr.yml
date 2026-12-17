@@ -350,10 +350,6 @@ jobs:
       - name: Grammar check with a Latin parser (Stanza, ITTB), then rebuild the word list with its flags
         if: env.MIRROR_ONLY != 'true' && env.AQUINAS != 'true'
         timeout-minutes: 120
-        env:
-          # Stanza's ITTB models (from Stanza's own model repository) are pickles in the
-          # pre-1.6 format, which PyTorch 2.6+ won't load with its default weights_only=True
-          TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD: "1"
         run: |
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q stanza==1.15.1
