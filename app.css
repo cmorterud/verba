@@ -247,3 +247,21 @@ footer .fsrc dd{margin:0}
 #vPage .lwords{columns:3 11em;padding-left:0;list-style:none;font-size:16px}
 #vPage .lwords li{margin:0 0 4px;break-inside:avoid}
 #vPage .lwords i{color:var(--mute);font-size:14px}
+/* grammar marks in the readers (marks.js): words colored by case, hints under them */
+:root{--k-NOM:light-dark(#1d5fc4,#7fa9ff);--k-GEN:light-dark(#8338b5,#c79bf0);--k-DAT:light-dark(#b85a00,#f2a24e);--k-ACC:light-dark(#18804a,#6fd197);--k-ABL:light-dark(#b8235a,#f27aa5);--k-VOC:light-dark(#5f6670,#b4b9c1);--k-LOC:light-dark(#8a6a2a,#d8b56a)}
+.mkrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:-6px 0 14px;font-size:15px}
+.mkbar{display:inline-flex;align-items:center;gap:4px}
+.mklbl{color:var(--mute);margin-right:2px}
+.mkbar button{font:inherit;font-size:14px;min-height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.mkbar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.mklegend{display:none;flex-wrap:wrap;gap:4px 10px;font-size:14px}
+.mk-c .mklegend{display:flex}
+.mkkey{font-weight:700;color:var(--k-NOM);border-bottom:3px solid}
+.mkkey[data-k=GEN]{color:var(--k-GEN)}.mkkey[data-k=DAT]{color:var(--k-DAT)}.mkkey[data-k=ACC]{color:var(--k-ACC)}.mkkey[data-k=ABL]{color:var(--k-ABL)}.mkkey[data-k=VOC]{color:var(--k-VOC)}
+.mkkey.mkmany{font-weight:400;color:var(--mute);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--k-NOM) 0 33%,var(--k-GEN) 33% 66%,var(--k-DAT) 66%) 1}
+.mk-c .rtext .w[data-k]>.wt{background-image:var(--kg);background-size:100% 3px;background-position:0 100%;background-repeat:no-repeat}
+.mk-c .rtext .w[data-k=NOM]{color:var(--k-NOM)}.mk-c .rtext .w[data-k=GEN]{color:var(--k-GEN)}.mk-c .rtext .w[data-k=DAT]{color:var(--k-DAT)}.mk-c .rtext .w[data-k=ACC]{color:var(--k-ACC)}.mk-c .rtext .w[data-k=ABL]{color:var(--k-ABL)}.mk-c .rtext .w[data-k=VOC]{color:var(--k-VOC)}.mk-c .rtext .w[data-k=LOC]{color:var(--k-LOC)}
+.mk-c .rtext .w.sel{color:#fff}
+.mk-h .rtext{line-height:1.5}
+.mk-h .rtext .w[data-h]{display:inline-block;text-align:center;vertical-align:top;line-height:1.35}
+.mk-h .rtext .w[data-h]::after{content:attr(data-h);display:block;max-width:7.5em;margin:1px auto 2px;font:400 11px/1.2 "Source Sans 3",system-ui,sans-serif;color:var(--mute);white-space:normal}
