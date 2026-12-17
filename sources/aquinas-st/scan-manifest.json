@@ -1,5 +1,6 @@
 {
  "id": "aquinas-st",
+ "max_shards": 48,
  "edition": {
   "work": "Thomas Aquinas, Summa Theologiae (with Cajetan's commentary)",
   "title": "Sancti Thomae Aquinatis Doctoris Angelici Opera omnia iussu impensaque Leonis XIII P. M. edita, tomi IV-XII: Summa Theologiae cum commentariis Thomae de Vio Caietani",

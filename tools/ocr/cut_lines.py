@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 """Cut training lines listed in a lines.json (from tools/ocr/training_lines.py) out of
-the scans again, so a new model can be trained on the same checked lines as before.
+the scans again, so a new model can be trained on the same checked lines as before
+(ocr-train.yml's also_train_on: another book's lines, so the new model keeps reading it).
 
-usage: python3 tools/vulgate/cut_lines.py <manifest> <lines.json> <scans-dir> <out-dir>
+usage: python3 tools/ocr/cut_lines.py <manifest> <lines.json> <scans-dir> <out-dir>
 """
 import json
 import os
