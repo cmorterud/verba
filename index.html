@@ -1175,6 +1175,7 @@ const FIX_RULES = {
   ligature: "œ, which the OCR reads as æ",
   "note-mark": "a footnote letter or a mark printed through from the other side of the page, removed",
   mark: "a note number or reference mark printed beside the word, removed",
+  abbreviation: "the abbreviation of a cited work that the OCR misreads the same way throughout (Efhic. for Ethic.)",
   initial: "the large ornamented initial, which the OCR doesn't read as a letter",
 };
 function fixNote(fix, scan, word) {

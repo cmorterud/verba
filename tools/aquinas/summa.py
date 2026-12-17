@@ -749,6 +749,12 @@ def section_key(k):
     return (SEC_ORDER.get(m.group(1), 9), int(m.group(2) or 0))
 
 
+SWAPS = {}  # sources/aquinas-st/summa-swaps.json (tools/aquinas/summa_swaps.js), loaded by build
+# sources/aquinas-st/corrections.json: readings checked on the page images (the review of
+# the places where the second scan disagrees), by "<leaf>:<x0>:<y0>"; loaded by build
+REVIEWED = {}
+
+
 def tokens_text(tokens):
     """The text of a section and, for every word in it as the reader counts words, its
     place on the scan: [leaf, x0, y0, x1, y1] or [..., 0, [ocr, rule]] where the reading
@@ -761,10 +767,21 @@ def tokens_text(tokens):
         if not WORD.search(text) and parts and re.fullmatch(r"[.,;:!?)»]+", text):
             parts[-1] += text  # punctuation the OCR set apart
             continue
+        key = f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}"
+        rev = REVIEWED.get(key)
+        if rev and rev["ocr"] in text:
+            if rev["reading"] == "":
+                continue  # not Thomas's text (the printer's signature)
+            text = text.replace(rev["ocr"], rev["reading"], 1)
+            t["rule"], t["by"] = "review", rev["by"]
+        fix = SWAPS.get(key)
+        if fix and fix["ocr"] in text and not t.get("rule"):
+            text = text.replace(fix["ocr"], fix["t"], 1)
+            t["rule"] = fix["rule"]
         parts.append(text)
         e = [t["leaf"], *t["bbox"]]
         if t.get("rule") and t["rule"] != "case":
-            e += [0, [t["ocr"], t["rule"]]]
+            e += [0, [t["ocr"], t["rule"]] + ([t["by"]] if t.get("by") else [])]
         for _ in WORD.findall(text):
             places.append(e)
     text = " ".join(parts)
@@ -818,6 +835,15 @@ def save_json(path, obj, indent=None):
 
 def cmd_build():
     cfg = load_config()
+    swaps = os.path.join(os.path.dirname(CONFIG), "summa-swaps.json")
+    if os.path.exists(swaps):
+        with open(swaps, encoding="utf-8") as f:
+            SWAPS.update(json.load(f))
+    reviewed = os.path.join(os.path.dirname(CONFIG), "corrections.json")
+    if os.path.exists(reviewed):
+        with open(reviewed, encoding="utf-8") as f:
+            for c in json.load(f):
+                REVIEWED[f"{c['leaf']}:{c['bbox'][0]}:{c['bbox'][1]}"] = c
     book = build_book(cfg)
     check_book(book, cfg)
     proper = proper_nouns(book)

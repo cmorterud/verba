@@ -213,7 +213,7 @@ Articles started from 'AD n-UM SIC PROCEDITUR' with no heading read
 - suppl, 99, 16, 1, 80715
 - suppl, 99, 17, 2, 80716
 
-### first_objection_unmarked (336)
+### first_objection_unmarked (335)
 
 Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur quod'
 
@@ -362,7 +362,6 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 80151, CD TERTIUM sic PROCEDITUR. Videtur quod
 - 80159, videtur quod non sit de necessitate huius sacra-
 - 80162, Iv cap. Eccl. Hier., videtur Eucharistia non esse
-- 80173, Sed Christus videtur hoc sacramentum instituisse
 - 80209, in alio loco altaris. Videtur etiam ibi esse cir-
 - 80212, (OD SEPTIMUM siC PROCEDITUR. Videtur quod
 - 80223, D QUINTUM SIC PROCEDITUR *. Videtur quod
@@ -1031,14 +1030,16 @@ Places where Cajetan's type follows Thomas's for 10 lines without a 'Commentaria
 - suppl, 98, 80703
 - suppl, 99, 80707
 
-### no_respondeo (116)
+### no_respondeo (129)
 
 Articles with no RESPONDEO found: part, question, article, leaf
 
+- 1, 14, 4, 189
 - 1, 26, 3, 321
 - 1, 27, 3, 329
 - 1, 48, 6, 515
 - 1, 61, 1, 10116
+- 1, 65, 4, 10162
 - 1, 84, 1, 10323
 - 1, 105, 5, 10487
 - 1, 107, 5, 10505
@@ -1049,16 +1050,20 @@ Articles with no RESPONDEO found: part, question, article, leaf
 - 1-2, 17, 1, 20130
 - 1-2, 19, 5, 20157
 - 1-2, 21, 4, 20179
+- 1-2, 23, 1, 20185
 - 1-2, 27, 2, 20205
 - 1-2, 31, 5, 20231
 - 1-2, 40, 3, 20279
 - 1-2, 42, 1, 20288
+- 1-2, 42, 5, 20291
 - 1-2, 47, 2, 20313
 - 1-2, 50, 1, 20329
 - 1-2, 58, 2, 20385
+- 1-2, 60, 3, 20401
 - 1-2, 82, 3, 30104
 - 1-2, 87, 5, 30134
 - 1-2, 102, 2, 30237
+- 1-2, 104, 2, 30267
 - 2-2, 1, 9, 40070
 - 2-2, 2, 2, 40075
 - 2-2, 4, 1, 40091
@@ -1070,8 +1075,11 @@ Articles with no RESPONDEO found: part, question, article, leaf
 - 2-2, 24, 9, 40239
 - 2-2, 31, 3, 40294
 - 2-2, 35, 4, 40335
+- 2-2, 39, 1, 40354
 - 2-2, 44, 1, 40379
 - 2-2, 47, 11, 40407
+- 2-2, 48, 1, 40413
+- 2-2, 49, 7, 40420
 - 2-2, 56, 1, 40453
 - 2-2, 58, 5, 50045
 - 2-2, 58, 7, 50046
@@ -1080,17 +1088,21 @@ Articles with no RESPONDEO found: part, question, article, leaf
 - 2-2, 64, 6, 50104
 - 2-2, 66, 9, 50127
 - 2-2, 72, 4, 50163
+- 2-2, 74, 2, 50172
 - 2-2, 78, 3, 50197
 - 2-2, 85, 2, 50248
 - 2-2, 88, 9, 50293
 - 2-2, 95, 1, 50343
 - 2-2, 95, 8, 50358
+- 2-2, 107, 1, 50436
 - 2-2, 107, 2, 50437
 - 2-2, 107, 3, 50437
+- 2-2, 118, 7, 50494
 - 2-2, 124, 1, 60069
 - 2-2, 138, 1, 60156
 - 2-2, 164, 1, 60376
 - 2-2, 173, 3, 60430
+- 2-2, 182, 1, 60482
 - 2-2, 184, 4, 60497
 - 2-2, 187, 5, 60558
 - 3, 4, 1, 70127
@@ -1152,12 +1164,13 @@ Articles with no RESPONDEO found: part, question, article, leaf
 - suppl, 99, 3, 80712
 - suppl, 99, 8, 80714
 
-### no_sed_contra (198)
+### no_sed_contra (209)
 
 Articles with no SED CONTRA found: part, question, article, leaf
 
 - 1, 3, 3, 57
 - 1, 10, 1, 112
+- 1, 14, 4, 189
 - 1, 17, 4, 241
 - 1, 19, 12, 268
 - 1, 29, 1, 345
@@ -1169,6 +1182,7 @@ Articles with no SED CONTRA found: part, question, article, leaf
 - 1, 52, 1, 10030
 - 1, 58, 7, 10100
 - 1, 61, 1, 10116
+- 1, 65, 4, 10162
 - 1, 69, 1, 10184
 - 1, 70, 1, 10187
 - 1, 70, 2, 10188
@@ -1181,12 +1195,15 @@ Articles with no SED CONTRA found: part, question, article, leaf
 - 1-2, 12, 2, 20107
 - 1-2, 17, 1, 20130
 - 1-2, 21, 2, 20177
+- 1-2, 23, 1, 20185
 - 1-2, 26, 1, 20200
 - 1-2, 31, 5, 20231
 - 1-2, 41, 4, 20286
+- 1-2, 42, 5, 20291
 - 1-2, 43, 2, 20294
 - 1-2, 57, 4, 20379
 - 1-2, 59, 2, 20393
+- 1-2, 60, 3, 20401
 - 1-2, 61, 4, 20408
 - 1-2, 68, 4, 20462
 - 1-2, 71, 6, 30016
@@ -1195,6 +1212,7 @@ Articles with no SED CONTRA found: part, question, article, leaf
 - 1-2, 95, 4, 30185
 - 1-2, 98, 5, 30205
 - 1-2, 100, 2, 30215
+- 1-2, 104, 2, 30267
 - 2-2, 1, 8, 40069
 - 2-2, 2, 1, 40074
 - 2-2, 2, 2, 40075
@@ -1211,10 +1229,12 @@ Articles with no SED CONTRA found: part, question, article, leaf
 - 2-2, 29, 2, 40285
 - 2-2, 30, 4, 40291
 - 2-2, 34, 3, 40325
+- 2-2, 39, 1, 40354
 - 2-2, 45, 5, 40391
 - 2-2, 46, 1, 40393
 - 2-2, 48, 1, 40413
 - 2-2, 49, 1, 40415
+- 2-2, 49, 7, 40420
 - 2-2, 50, 1, 40422
 - 2-2, 55, 7, 40450
 - 2-2, 57, 2, 50037
@@ -1223,6 +1243,7 @@ Articles with no SED CONTRA found: part, question, article, leaf
 - 2-2, 64, 4, 50102
 - 2-2, 71, 2, 50156
 - 2-2, 71, 3, 50157
+- 2-2, 74, 2, 50172
 - 2-2, 80, 1, 50206
 - 2-2, 83, 9, 50233
 - 2-2, 83, 17, 50242
@@ -1232,6 +1253,7 @@ Articles with no SED CONTRA found: part, question, article, leaf
 - 2-2, 107, 3, 50437
 - 2-2, 109, 3, 50450
 - 2-2, 110, 2, 50455
+- 2-2, 118, 7, 50494
 - 2-2, 122, 2, 50507
 - 2-2, 122, 3, 50508
 - 2-2, 122, 4, 50509
@@ -1295,6 +1317,7 @@ Articles with no SED CONTRA found: part, question, article, leaf
 - 3, 51, 3, 70545
 - 3, 52, 6, 70555
 - 3, 57, 3, 70586
+- 3, 61, 4, 80041
 - 3, 64, 4, 80069
 - 3, 65, 2, 80082
 - 3, 74, 5, 80175
