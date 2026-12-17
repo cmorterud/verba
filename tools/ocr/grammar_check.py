@@ -107,7 +107,11 @@ def resave_legacy_models(model_dir):
             try:
                 torch.load(path, map_location="cpu", weights_only=True)
             except pickle.UnpicklingError:
-                torch.save(torch.load(path, map_location="cpu", weights_only=False), path)
+                # the downloaded file can be a read-only link into the download cache:
+                # write a new file beside it and put that in its place
+                tmp = path + ".resaved"
+                torch.save(torch.load(path, map_location="cpu", weights_only=False), tmp)
+                os.replace(tmp, path)
                 print(f"re-saved {os.path.relpath(path, model_dir)} in the current PyTorch format")
 
 
