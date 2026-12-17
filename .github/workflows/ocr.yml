@@ -282,8 +282,12 @@ jobs:
           for d in /tmp/art/ocr-$SOURCE-*; do
             find "$d/ocr" -maxdepth 1 -name '[0-9]*.json' -exec cp {} ocr/$SOURCE/ \;
           done
-          # every job records the same settings, Tesseract and model: keep one
-          cp "$(ls /tmp/art/ocr-$SOURCE-*/ocr/run.json | head -1)" ocr/$SOURCE/run.json
+          # every job records the same settings, Tesseract and model: keep one, but only
+          # when this run read pages (a "missing" run with nothing left to read keeps the
+          # record of the run that read them)
+          if ls /tmp/art/ocr-$SOURCE-*/ocr/[0-9]*.json >/dev/null 2>&1; then
+            cp "$(ls /tmp/art/ocr-$SOURCE-*/ocr/run.json | head -1)" ocr/$SOURCE/run.json
+          fi
           python3 tools/ocr/shard.py merge "$manifest" /tmp/art/ocr-$SOURCE-*/shard.json 2>&1 | tee -a "$LOG"
           jobs=$(python3 -c "import json; print(len(json.load(open('/tmp/plan/$SOURCE/shards.json'))))")
           got=$(ls -d /tmp/art/ocr-$SOURCE-* | wc -l)

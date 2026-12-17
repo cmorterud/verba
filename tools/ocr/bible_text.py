@@ -229,6 +229,59 @@ def manifest_leaves():
     return [p["leaf"] for p in m["pages"] if p["role"] == "text"]
 
 
+# Pages where the printing sets lines of verse in two columns side by side, each verse a
+# row: its first half on the left (with its run-over lines below, indented), its second
+# half on the right ("Benedicite ... Domino: | laudate et superexaltate eum in sæcula.",
+# the canticle of Dn 3:79-90). The OCR reads the columns one after the other; these are
+# read row by row instead. leaf -> (x where the right column starts, y where the rows end)
+ROW_COLUMNS = {864: (1320, 1530)}
+
+
+def reading_order(words):
+    """Indexes of `words` in reading order: as the OCR gave them, except on ROW_COLUMNS
+    pages, where the rows are read left half then right half. A row starts at each line
+    of the left column that isn't indented (a run-over line belongs to the row above)."""
+    order = list(range(len(words)))
+    for leaf, (split, bottom) in ROW_COLUMNS.items():
+        margin, _, _ = page_layout(leaf)
+        region = [i for i, w in enumerate(words) if w["leaf"] == leaf and not w.get("heading")
+                  and w["bbox"][1] < bottom and key(w) not in margin]
+        if not region:
+            continue
+        lefts = [words[i]["bbox"] for i in region if words[i]["bbox"][2] <= split
+                 and words[i]["bbox"][1] > 200]  # below the running head
+        x_left = min(b[0] for b in lefts)
+        # row starts: the top of each unindented left line (its first word starts near the edge)
+        tops = sorted({b[1] for b in lefts if b[0] - x_left < 80})
+        rows = []
+        for t in tops:
+            if not rows or t - rows[-1] > 30:
+                rows.append(t)
+
+        # each word's row and column; within them, its printed line (words whose middles
+        # are within half a line of each other), then left to right
+        cell = defaultdict(list)
+        for i in region:
+            b = words[i]["bbox"]
+            cy = (b[1] + b[3]) / 2
+            row = max([n for n, t in enumerate(rows) if t - 20 <= cy] or [0])
+            cell[(row, 0 if b[2] <= split else 1)].append((cy, b[0], i))
+        ordered = []
+        for c in sorted(cell):
+            lines = []
+            for cy, x, i in sorted(cell[c]):
+                if not lines or cy - lines[-1][0][0] > 25:
+                    lines.append([])
+                lines[-1].append((cy, x, i))
+            for ln in lines:
+                ordered += [i for _, _, i in sorted(ln, key=lambda t: t[1])]
+        first = order.index(region[0])
+        inside = set(region)
+        rest = [i for i in order if i not in inside]
+        order = rest[:first] + ordered + rest[first:]
+    return order
+
+
 def tokens_of_print(words, left_out_lines=()):
     """The Scripture tokens of the printing, in reading order, as dicts:
       t     the text ("Fiat", "lux.")
@@ -250,7 +303,8 @@ def tokens_of_print(words, left_out_lines=()):
         if k in starts:
             drop_lines.add((k[0], starts[k][0]))
     toks = []
-    for i, w in enumerate(words):
+    for i in reading_order(words):
+        w = words[i]
         if w.get("heading"):
             continue
         k = key(w)
@@ -532,7 +586,10 @@ def build():
             if not label:
                 before = [t["label"] for t in toks[max(0, t0 - 3):t0] if "label" in t]
                 label = before[-1] if before else None
-            poem = POETRY.get(words[toks[t0]["r"]]["leaf"], False)
+            w0 = words[toks[t0]["r"]]
+            poem = POETRY.get(w0["leaf"], False)
+            if w0["leaf"] in ROW_COLUMNS and w0["bbox"][1] >= ROW_COLUMNS[w0["leaf"]][1]:
+                poem = False  # the prose after a canticle set in rows on the same page
             vt = verse_text(vtoks, poem)
             entries = [scan_entry(words[t["r"]]) for t in vtoks for _ in WORD.findall(t["t"])]
             if len(entries) != len(site_words(vt)):

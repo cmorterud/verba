@@ -84,6 +84,10 @@ function isFurniture(data, li) {
   return !!manifest.signature.short_right && line.words.length <= 2 && x0 > 0.45 * width;
 }
 
+const CAPS_TEXT = (() => {
+  const p = path.join(path.dirname(manifestPath), "caps-text.json");
+  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")).lines : [];
+})();
 const words = []; // {leaf, bbox, conf, ocr}
 const pageWidth = new Map();
 let carry = null;
@@ -95,7 +99,10 @@ for (const page of manifest.pages.filter((p) => p.role === "text")) {
     if (!ws.length) continue;
     // running heads and chapter numbers ("AURELII AUGUSTINI", "C. V.") are mostly capitals
     const caps = letters(ws.map((w) => w[0]).join("")); 
-    if (caps.length >= 1 && caps.replace(/\P{Lu}/gu, "").length / caps.length >= 0.7
+    // lines of the text printed in capitals ("ORATIO HABACUC PROPHETÆ ...", Hab 3:1) are
+    // listed by leaf and the top of the line in caps-text.json beside the manifest
+    const capsText = CAPS_TEXT.some(([leaf, top]) => leaf === page.leaf && Math.abs(line.bbox[1] - top) <= 15);
+    if (!capsText && caps.length >= 1 && caps.replace(/\P{Lu}/gu, "").length / caps.length >= 0.7
         || isFurniture(data, li)) {
       for (const w of ws) words.push({ leaf: page.leaf, bbox: w.slice(1, 5), conf: w[5], ocr: w[0], heading: true });
       continue;
@@ -252,6 +259,16 @@ for (let i = 0; i < words.length; i++) {
         nx.text = ""; nx.merged = true; nx.rule = "joined";
         continue;
       }
+    }
+  }
+  // a lower-case footnote letter glued to the front of a capitalized word ("eEt", "aEcce",
+  // "hQui", "aET"): checked before the word is parsed, since the parser ignores case and reads
+  // some of these whole ("eet", "aecce" pass as forms)
+  if (manifest.note_marks) {
+    const nm = w.ocr.match(/^([a-z])([A-ZÆŒ](?:[a-zæœ]+|[A-ZÆŒ]+))([^\p{L}]*)$/u);
+    if (nm && (isWord(nm[2]) || common(nm[2], 1) || /^\p{Lu}+$/u.test(nm[2]) && isWord(nm[2].toLowerCase()))) {
+      w.text = nm[2] + nm[3]; w.rule = "note-mark";
+      continue;
     }
   }
   if (lw.length > 1 && parse(lw) === "ok") continue;

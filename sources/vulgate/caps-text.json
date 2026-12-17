@@ -1,0 +1,6 @@
+{
+ "note": "Lines of Scripture text that the printing sets in capitals, which build_words.js would otherwise take for headings (running heads, book titles): [leaf, top of the line on the page image]. Checked on the page image.",
+ "lines": [
+  [908, 3114]
+ ]
+}
