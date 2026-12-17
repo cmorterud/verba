@@ -88,6 +88,12 @@ const CAPS_TEXT = (() => {
   const p = path.join(path.dirname(manifestPath), "caps-text.json");
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")).lines : [];
 })();
+// per-source switches for the automatic fixes, in word-rules.json beside the manifest
+// (kept apart from the manifest, which a re-collected run replaces with its own copy)
+const RULES = (() => {
+  const p = path.join(path.dirname(manifestPath), "word-rules.json");
+  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {};
+})();
 const words = []; // {leaf, bbox, conf, ocr}
 const pageWidth = new Map();
 let carry = null;
@@ -290,7 +296,7 @@ for (let i = 0; i < words.length; i++) {
   // second opinion: the Archive's OCR reads a real word here, close to ours
   // (one word, a common form, as long as ours or one letter longer, and really different)
   const iaw = w.ia ? core(w.ia.trim()) : "";
-  if (iaw && !/\s/.test(iaw) && norm(iaw) !== norm(lw) && letters(iaw).length >= lt.length && letters(iaw).length <= lt.length + 1 &&
+  if (RULES.second_opinion_fixes !== false && iaw && !/\s/.test(iaw) && norm(iaw) !== norm(lw) && letters(iaw).length >= lt.length && letters(iaw).length <= lt.length + 1 &&
       isWord(iaw) && common(iaw) && editDistance(norm(iaw), norm(lw)) <= 2) {
     w.text = reword(w.ocr, capLike(lt, letters(core(w.ia)))); w.rule = "second-opinion";
     continue;

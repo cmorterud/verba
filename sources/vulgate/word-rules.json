@@ -1,0 +1,4 @@
+{
+ "note": "Switches for tools/ocr/build_words.js on this source. second_opinion_fixes false: the Internet Archive's OCR is kept as a flag (\"Archive OCR differs\") for review, but never replaces a word. On the Vulgate it changed 46 places of the site text in December 2026, nearly all wrongly: æ/œ words respelled (fœderis to foederis), names misread (Semei to Semel, Reu to Heu), and specks read as letters.",
+ "second_opinion_fixes": false
+}
