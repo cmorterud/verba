@@ -114,6 +114,26 @@ def page_furniture(source, words):
     return out
 
 
+# misreadings the reviews left: a note number glued to a word ("si1", "2in"), a capital I
+# for l or a stray capital inside a lowercase word ("doIores", "inSectabantur"), I for 1 in
+# a reference ("Matth. I9")
+def clean_part(part):
+    m = re.fullmatch(r"\(?(I)([2-9])([.,;)]*)", part)
+    if m:
+        return part.replace("I", "1", 1), "letter-swap"
+    m = re.fullmatch(r"(\(?)(\d)(Cor|Reg|Thess|Tim|Petr|Ioan)(\W*)", part)
+    if m:
+        return f"{m.group(1)}{m.group(2)} {m.group(3)}{m.group(4)}", "joined"
+    m = re.fullmatch(r"(\W*)\d+([^\W\d_][a-z]+)(\W*)|(\W*)([^\W\d_][a-z]+)\d+(\W*)", part)
+    if m:
+        return re.sub(r"\d+", "", part), "mark"
+    if re.search(r"[a-z][A-Z]+[a-z]", part) and re.fullmatch(r"\W*[^\W\d_]+\W*", part):
+        new = re.sub(r"(?<=[a-z])I(?=[a-z])", "l", part)
+        new = re.sub(r"(?<=[a-z])([A-Z])(?=[a-z])", lambda m: m.group(1).lower(), new)
+        return new, "letter-swap"
+    return part, None
+
+
 def body_tokens(words, skip=()):
     """(token, record index) for every word of the body text: running heads, page numbers
     and book headings (marked `heading` by build_words.js) are left out, and so are words
@@ -128,6 +148,9 @@ def body_tokens(words, skip=()):
             part = NOT_PRINTED.sub("", part)
             if not part:
                 continue
+            part, rule = clean_part(part)
+            if rule and not w.get("rule"):
+                words[i] = w = dict(w, rule=rule)
             x0, y0, x1, y1 = w["bbox"]
             if (out and PUNCT_ONLY.match(part) and ")" not in part and max(x1 - x0, y1 - y0) < 20
                     and re.search(r"[,;:.?!]$", out[-1][0])):
