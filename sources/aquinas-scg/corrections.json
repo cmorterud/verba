@@ -1,0 +1,418 @@
+[
+ {
+  "leaf": 80,
+  "bbox": [
+   2218,
+   2260,
+   2481,
+   2302
+  ],
+  "ocr": "nom",
+  "reading": "non",
+  "copy2": "non",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 102,
+  "bbox": [
+   1576,
+   2741,
+   1761,
+   2787
+  ],
+  "ocr": "nomens",
+  "reading": "nomen",
+  "copy2": "nomen",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 104,
+  "bbox": [
+   2183,
+   2976,
+   2296,
+   3002
+  ],
+  "ocr": "mne",
+  "reading": "omne",
+  "copy2": "omne",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   1403,
+   2812,
+   1545,
+   2850
+  ],
+  "ocr": "dcorpus",
+  "reading": "corpus",
+  "copy2": "corpus",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 155,
+  "bbox": [
+   1434,
+   3408,
+   1616,
+   3446
+  ],
+  "ocr": "enimalia",
+  "reading": "animalia",
+  "copy2": "animalia",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 160,
+  "bbox": [
+   2313,
+   375,
+   2374,
+   411
+  ],
+  "ocr": "bic",
+  "reading": "hic",
+  "copy2": "n",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 190,
+  "bbox": [
+   1385,
+   2233,
+   1493,
+   2274
+  ],
+  "ocr": "west",
+  "reading": "est",
+  "copy2": "est",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 190,
+  "bbox": [
+   730,
+   2466,
+   943,
+   2548
+  ],
+  "ocr": "stensum",
+  "reading": "ostensum",
+  "copy2": "ostensum",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 218,
+  "bbox": [
+   931,
+   2936,
+   1250,
+   2975
+  ],
+  "ocr": "distinctioner",
+  "reading": "distinctionem",
+  "copy2": "distinctionem",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 306,
+  "bbox": [
+   1822,
+   3357,
+   2054,
+   3434
+  ],
+  "ocr": "simplitter",
+  "reading": "simpliciter",
+  "copy2": "simpliciter",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 307,
+  "bbox": [
+   554,
+   744,
+   789,
+   793
+  ],
+  "ocr": "inqguantum",
+  "reading": "inquantum",
+  "copy2": "inquantum",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 314,
+  "bbox": [
+   1056,
+   3165,
+   1320,
+   3211
+  ],
+  "ocr": "immutobilis",
+  "reading": "immutabilis",
+  "copy2": "immutabilis",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 325,
+  "bbox": [
+   2115,
+   3067,
+   2344,
+   3115
+  ],
+  "ocr": "inqguantum",
+  "reading": "inquantum",
+  "copy2": "inquantum",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 337,
+  "bbox": [
+   1461,
+   1866,
+   1653,
+   1916
+  ],
+  "ocr": "Amnplius",
+  "reading": "Amplius",
+  "copy2": "Amplius",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 369,
+  "bbox": [
+   1416,
+   945,
+   1511,
+   992
+  ],
+  "ocr": "gnis",
+  "reading": "ignis",
+  "copy2": "ignis",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 384,
+  "bbox": [
+   1412,
+   1729,
+   1530,
+   1766
+  ],
+  "ocr": "Noulla",
+  "reading": "Nulla",
+  "copy2": "Nulla",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 388,
+  "bbox": [
+   1391,
+   1068,
+   1514,
+   1116
+  ],
+  "ocr": "rpatris",
+  "reading": "patris",
+  "copy2": "patris",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 420,
+  "bbox": [
+   1596,
+   1615,
+   1713,
+   1652
+  ],
+  "ocr": "Ntnc",
+  "reading": "Nunc",
+  "copy2": "Nunc",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 420,
+  "bbox": [
+   1969,
+   1735,
+   2070,
+   1760
+  ],
+  "ocr": "nc",
+  "reading": "nunc",
+  "copy2": "nunc",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 427,
+  "bbox": [
+   739,
+   2624,
+   853,
+   2660
+  ],
+  "ocr": "nihio",
+  "reading": "nihilo",
+  "copy2": "nihilo",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 428,
+  "bbox": [
+   423,
+   1403,
+   556,
+   1433
+  ],
+  "ocr": "nnum",
+  "reading": "unum",
+  "copy2": "unum",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 428,
+  "bbox": [
+   1599,
+   1768,
+   1811,
+   1801
+  ],
+  "ocr": "etterram",
+  "reading": "et terram",
+  "copy2": "terram",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 432,
+  "bbox": [
+   1355,
+   1238,
+   1438,
+   1267
+  ],
+  "ocr": "wut",
+  "reading": "ut",
+  "copy2": "ut",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 443,
+  "bbox": [
+   1064,
+   3245,
+   1167,
+   3290
+  ],
+  "ocr": "Iuna",
+  "reading": "luna",
+  "copy2": "luna",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 481,
+  "bbox": [
+   574,
+   1065,
+   687,
+   1114
+  ],
+  "ocr": "fgitur",
+  "reading": "igitur",
+  "copy2": "igitur",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 534,
+  "bbox": [
+   1407,
+   1156,
+   1649,
+   1206
+  ],
+  "ocr": "mpossibile",
+  "reading": "Impossibile",
+  "copy2": "Impossibile",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 536,
+  "bbox": [
+   2200,
+   1177,
+   2274,
+   1214
+  ],
+  "ocr": "guo",
+  "reading": "quo",
+  "copy2": "quo",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 573,
+  "bbox": [
+   1245,
+   1945,
+   1385,
+   1982
+  ],
+  "ocr": "saniltas",
+  "reading": "sanitas",
+  "copy2": "sanitas",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 623,
+  "bbox": [
+   240,
+   3313,
+   466,
+   3361
+  ],
+  "ocr": "corporumi",
+  "reading": "corporum,",
+  "copy2": "m",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 623,
+  "bbox": [
+   2074,
+   964,
+   2289,
+   1000
+  ],
+  "ocr": "Intelleétus",
+  "reading": "Intellectus",
+  "copy2": "n",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 642,
+  "bbox": [
+   744,
+   3244,
+   974,
+   3293
+  ],
+  "ocr": "defiitiones",
+  "reading": "definitiones",
+  "copy2": "definitiones",
+  "by": "Opus 5.5, both scans compared"
+ },
+ {
+  "leaf": 654,
+  "bbox": [
+   544,
+   1441,
+   713,
+   1479
+  ],
+  "ocr": "foomam",
+  "reading": "formam",
+  "copy2": "formam",
+  "by": "Opus 5.5, both scans compared"
+ }
+]
