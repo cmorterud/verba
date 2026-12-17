@@ -753,6 +753,11 @@ SWAPS = {}  # sources/aquinas-st/summa-swaps.json (tools/aquinas/summa_swaps.js)
 # sources/aquinas-st/corrections.json: readings checked on the page images (the review of
 # the places where the second scan disagrees), by "<leaf>:<x0>:<y0>"; loaded by build
 REVIEWED = {}
+LETTER_SPAN = re.compile(r"[^\W\d_](?:.*[^\W\d_])?")
+
+
+def letters(s):
+    return "".join(WORD.findall(s))
 
 
 def tokens_text(tokens):
@@ -769,10 +774,15 @@ def tokens_text(tokens):
             continue
         key = f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}"
         rev = REVIEWED.get(key)
+        if rev and rev["reading"] == "":
+            continue  # not Thomas's text (ornament, note mark, printer's signature, show-through)
         if rev and rev["ocr"] in text:
-            if rev["reading"] == "":
-                continue  # not Thomas's text (the printer's signature)
             text = text.replace(rev["ocr"], rev["reading"], 1)
+            t["rule"], t["by"] = "review", rev["by"]
+        elif rev and letters(text).lower() == letters(rev["ocr"]).lower():
+            # the token as the reader has it lost a digit or changed case ("De0" -> "De.")
+            span = LETTER_SPAN.search(text)
+            text = text[:span.start()] + rev["reading"] + text[span.end():]
             t["rule"], t["by"] = "review", rev["by"]
         fix = SWAPS.get(key)
         if fix and fix["ocr"] in text and not t.get("rule"):
