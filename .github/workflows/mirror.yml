@@ -24,6 +24,10 @@ on:
         description: "Upload even from a branch other than main (to test the R2 setup)"
         type: boolean
         default: false
+      web_only:
+        description: "Only make and upload the reader's web copies (the OCR run already mirrors the originals; packing a large book can outrun the time limit)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -88,15 +92,19 @@ jobs:
           key: scans-${{ env.SOURCE }}-${{ hashFiles(env.MANIFEST) }}-${{ github.run_id }}
 
       - name: Pack the pages the manifest names
+        if: ${{ !inputs.web_only }}
         run: python3 tools/mirror/mirror_scans.py pack "$MANIFEST" scans/$SOURCE /tmp/mirror sources/$SOURCE/mirror.json --measure
 
       - name: Prove every packed object rebuilds its original
+        if: ${{ !inputs.web_only }}
         run: python3 tools/mirror/mirror_scans.py restore sources/$SOURCE/mirror.json /tmp/mirror /tmp/restored
 
       - name: Put the index beside the objects, so the mirror explains itself
+        if: ${{ !inputs.web_only }}
         run: cp "sources/$SOURCE/mirror.json" /tmp/mirror/mirror.json
 
       - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.web_only }}
         with:
           name: mirror-${{ env.SOURCE }}
           path: /tmp/mirror
@@ -121,6 +129,7 @@ jobs:
       SOURCE: ${{ needs.pack.outputs.source }}
     steps:
       - uses: actions/download-artifact@v4
+        if: ${{ !inputs.web_only }}
         with:
           name: mirror-${{ env.SOURCE }}
           path: /tmp/art
@@ -145,7 +154,7 @@ jobs:
             exit 0
           fi
           endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
-          aws s3 sync /tmp/art "s3://$R2_BUCKET/$SOURCE" --size-only --endpoint-url "$endpoint"
+          [ -d /tmp/art ] && aws s3 sync /tmp/art "s3://$R2_BUCKET/$SOURCE" --size-only --endpoint-url "$endpoint"
           # web copies: read by the site, so they carry a cache lifetime for Cloudflare's cache
           aws s3 sync /tmp/web "s3://$R2_BUCKET/web/$SOURCE" --endpoint-url "$endpoint" \
             --exclude "*" --include "*.webp" \
