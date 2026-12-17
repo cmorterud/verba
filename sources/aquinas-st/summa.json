@@ -1,0 +1,22 @@
+{
+ "about": "Where the Summa Theologiae is in the Leonine volumes (sources/aquinas-st/scan-manifest.json): the leaves read by tools/aquinas/summa.py, in reading order, and the part each stretch belongs to. Leaves are as in ocr/aquinas-st (volume index x 10000 + leaf). Everything before and after (the editors' prefaces, Leo XIII's letters, title pages, Cajetan's separate quaestiones and responsiones, the indices) is left out. Checked on the scans' headings: each stretch starts at the heading of its first question or prologue and ends with the last article's commentary. In the Supplement (Leonine XII) the text is set in the smaller type the other volumes use for Cajetan, and there is no commentary.",
+ "stretches": [
+  {"part": "1", "tomus": 4, "leaves": [23, 521], "first_question": 1, "last_question": 49},
+  {"part": "1", "tomus": 5, "leaves": [10013, 10589], "first_question": 50, "last_question": 119},
+  {"part": "1-2", "tomus": 6, "leaves": [20017, 20476], "first_question": 1, "last_question": 70},
+  {"part": "1-2", "tomus": 7, "leaves": [30011, 30364], "first_question": 71, "last_question": 114},
+  {"part": "2-2", "tomus": 8, "leaves": [40053, 40454], "first_question": 1, "last_question": 56},
+  {"part": "2-2", "tomus": 9, "leaves": [50035, 50519], "first_question": 57, "last_question": 122},
+  {"part": "2-2", "tomus": 10, "leaves": [60045, 60596], "first_question": 123, "last_question": 189},
+  {"part": "3", "tomus": 11, "leaves": [70061, 70604], "first_question": 1, "last_question": 59},
+  {"part": "3", "tomus": 12, "leaves": [80027, 80362], "first_question": 60, "last_question": 90},
+  {"part": "suppl", "tomus": 12, "leaves": [80463, 80716], "first_question": 1, "last_question": 99, "small_type": true}
+ ],
+ "parts": {
+  "1": {"la": "Prima Pars", "en": "First Part"},
+  "1-2": {"la": "Prima Secundae", "en": "First Part of the Second Part"},
+  "2-2": {"la": "Secunda Secundae", "en": "Second Part of the Second Part"},
+  "3": {"la": "Tertia Pars", "en": "Third Part"},
+  "suppl": {"la": "Supplementum Tertiae Partis", "en": "Supplement to the Third Part"}
+ }
+}

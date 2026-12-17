@@ -143,6 +143,45 @@ and `scan_map.py bible` lines up the second copy of the printing. `bible_text.py
 differs from the Clementine Vulgate Project's, with the page, the logged correction and
 what the second copy reads.
 
+### The Summa Theologiae
+
+`tools/aquinas/summa.py build` writes `summa/` from the Leonine OCR page files
+(`ocr/aquinas-st/<leaf>.json`, tomes IV to XII; leaf = volume index x 10000 + leaf in that
+volume's Internet Archive item). The stretches of each tome that hold the Summa, and the
+question each starts at, are in `sources/aquinas-st/summa.json`. Nothing on the Leonine
+pages but Thomas's text is kept, and the script sorts each page in four steps:
+
+1. Reading order: every page is re-read from its word boxes by
+   `tools/ocr/reorder_columns.py`, with a line set across the gutter kept whole only if it
+   looks like a heading (capitals, or the references under an article's title).
+2. Whose text: Thomas is set larger than Cardinal Cajetan's commentary, and the editors'
+   notes and readings at the foot of the page are smaller still. The line pitch of each
+   column tells them apart (`tools/aquinas/summa_layout.py`: about 53 px for Thomas, 44 for
+   Cajetan, 35 for the notes, at the width of tome IV's scans), helped by the book's
+   order: the commentary of an article starts under the heading "Commentaria Cardinalis
+   Caietani" and lasts until the next ARTICULUS. Running heads, marginal references and the
+   note marks in the text (digits, asterisks, raised letters) are left out. The Supplement
+   (end of tome XII) has no commentary and is set in the smaller type, with run-in article
+   heads ("ART. IV. UTRUM ...") and line numbers between the columns.
+3. Structure: QUAESTIO and ARTICULUS headings (the OCR's misreadings matched by edit
+   distance and their ordinal numbers parsed), the article's title (UTRUM ...), and its
+   sections: the objections (AD PRIMUM SIC PROCEDITUR, PRAETEREA), SED CONTRA, RESPONDEO
+   DICENDUM and the replies (AD PRIMUM ERGO DICENDUM). Where the OCR lost a heading, an
+   article is started from its first line, or from an objection that follows replies.
+   Hand fixes checked on the page images are in `sources/aquinas-st/summa-fixes.json`.
+4. Every word keeps its place on the scan: `summa/scan/aquinas-st/<part>-<question>.json`
+   boxes each word exactly where it was read, so the reader's "See it on the printed page"
+   shows it. A word split by a hyphen at a line end is joined (logged with the rule
+   "joined"); marks removed from a word, the restored "Ad" of an ornamented initial, and
+   similar changes are logged per word with their rule.
+
+`ocr/aquinas-st/summa-report.md` counts the questions and articles of each part against
+the Summa's (Ia 119 questions, 584 articles; Ia-IIae 114, 619; IIa-IIae 189, 917; IIIa 90,
+549; Supplement 99) and lists every place the script was unsure of. Nothing of the Summa is
+missing from the Leonine tomes IV to XII: tome XII ends IIIa at question 90 and prints the
+Supplement after it. The text has not yet been checked word by word against the second
+scans (`ocr/aquinas-st-copy2`, which has no copy of tomes IX and X).
+
 ## Mirroring scans to Cloudflare R2 (optional)
 
 If a library ever removes a scan, a mirror keeps the evidence. To turn it on, create an
