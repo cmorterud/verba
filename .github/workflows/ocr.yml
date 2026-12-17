@@ -2,7 +2,7 @@
 #
 # OCR Latin texts from public domain scans, so every word on the site can be traced
 # to a page image. One workflow for every source under sources/ (the Confessions, the
-# Vulgate, ...), read in parallel jobs:
+# Vulgate, Aquinas's opera omnia, ...), read in parallel jobs:
 #
 #   plan     find the pages (first run only), split them into jobs, and pick OCR
 #            settings on a few sample pages (first run only)
@@ -14,6 +14,16 @@
 # Scans are downloaded onto the runners (and the pages read are mirrored to Cloudflare R2);
 # they are never committed. Each source's results stay in its own ocr/<id>/ folder.
 # The site's current texts (confessions/, bible/) are never changed by this workflow.
+#
+# Aquinas sources (aquinas-*) are printed in two columns and are far bigger: collect puts
+# their pages into reading order (tools/ocr/reorder_columns.py), writes plain text per
+# volume (tools/aquinas/page_text.py), and skips the Archive's OCR and the grammar check.
+# Their manifests ask for up to 48 jobs ("max_shards").
+#
+# Other kinds of run (inputs below): "missing" reads only pages with no OCR yet;
+# "mirror_only" copies pages to the R2 scan mirror without reading them (with "missing":
+# only pages the mirror lacks); "collect_run" collects an earlier run's jobs again
+# (e.g. after its collect job failed, or to redo the word check with newer tools).
 name: OCR from scans
 
 on:
@@ -22,6 +32,20 @@ on:
       sources:
         description: "Folders under sources/ to process, separated by spaces"
         default: confessions-1837
+      max_shards:
+        description: "At most this many OCR jobs per source (blank: the manifest's max_shards, else 24)"
+        default: ""
+      missing:
+        description: "Only pages with no OCR yet (with mirror_only: only pages the mirror lacks)"
+        type: boolean
+        default: false
+      mirror_only:
+        description: "Only copy the pages to the R2 scan mirror; no OCR"
+        type: boolean
+        default: false
+      collect_run:
+        description: "Run id: collect that run's OCR jobs again instead of reading pages"
+        default: ""
 
 permissions:
   contents: write
@@ -32,6 +56,7 @@ concurrency:
 
 env:
   PYTHONUNBUFFERED: "1"
+  MIRROR_ONLY: ${{ inputs.mirror_only && 'true' || 'false' }}
 
 defaults:
   run:
@@ -59,20 +84,43 @@ jobs:
           echo "sources: $sources"
           echo "list=$sources" >> "$GITHUB_OUTPUT"
 
+      - name: List the pages the scan mirror has already (mirror_only + missing)
+        if: inputs.mirror_only && inputs.missing
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
+        run: |
+          mkdir -p /tmp/mirrored
+          for src in ${{ steps.which.outputs.list }}; do
+            aws s3 cp "s3://$R2_BUCKET/$src/mirror.json" "/tmp/mirrored/$src.json" \
+              --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" || echo "$src: no mirror index yet"
+          done
+
       - name: Find the pages and split them into jobs
         id: plan
+        env:
+          MAX_SHARDS: ${{ inputs.max_shards }}
         run: |
           pip install -q -r tools/ocr/requirements.txt
-          python3 tools/ocr/plan_run.py /tmp/plan ${{ steps.which.outputs.list }} | tee -a "$GITHUB_OUTPUT"
+          opts=()
+          [ -n "$MAX_SHARDS" ] && opts+=(--max-shards "$MAX_SHARDS")
+          [ "${{ inputs.missing }}" = true ] && opts+=(--missing)
+          [ "$MIRROR_ONLY" = true ] && opts+=(--mirror-only --mirrored /tmp/mirrored)
+          python3 tools/ocr/plan_run.py /tmp/plan "${opts[@]}" ${{ steps.which.outputs.list }} | tee -a "$GITHUB_OUTPUT"
 
       - name: Set up OCR (only to pick settings)
-        if: steps.plan.outputs.tune == 'true'
+        if: steps.plan.outputs.tune == 'true' && inputs.collect_run == ''
         uses: ./.github/actions/ocr-setup
         with:
           token: ${{ github.token }}
 
       - name: Pick OCR settings on sample pages, scored by the Verba engine (first run only)
-        if: steps.plan.outputs.tune == 'true'
+        if: steps.plan.outputs.tune == 'true' && inputs.collect_run == ''
         timeout-minutes: 40
         run: |
           for sample in /tmp/plan/*/sample.json; do
@@ -91,8 +139,9 @@ jobs:
 
   ocr:
     needs: plan
+    if: inputs.collect_run == ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 340
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
@@ -106,9 +155,13 @@ jobs:
           name: plan
           path: /tmp/plan
       - uses: ./.github/actions/ocr-setup
+        if: env.MIRROR_ONLY != 'true'
         with:
           token: ${{ github.token }}
           source: ${{ matrix.source }}
+      - name: Python packages (mirror only, so no OCR set up)
+        if: env.MIRROR_ONLY == 'true'
+        run: pip install -q -r tools/ocr/requirements.txt
 
       - name: List this job's pages
         run: python3 tools/ocr/shard.py split /tmp/plan/$SOURCE/manifest.json /tmp/plan/$SOURCE/shards.json $SHARD /tmp/shard.json
@@ -137,6 +190,7 @@ jobs:
           key: scans-${{ env.SOURCE }}-${{ env.SHARD }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: OCR
+        if: env.MIRROR_ONLY != 'true'
         run: |
           mkdir -p /tmp/out/ocr
           # settings picked in this run's plan, else the ones committed for this source
@@ -148,11 +202,12 @@ jobs:
 
       # The scan mirror (tools/mirror): each job packs the pages it just read, compactly and
       # byte-exact, and proves every object rebuilds its original; collect merges the
-      # jobs' indexes. A mirror problem never fails the OCR.
+      # jobs' indexes. A mirror problem never fails the OCR (it does fail a mirror_only run).
       - name: Pack this job's pages for the scan mirror, and prove each rebuilds its original
         id: mirror-pack
-        continue-on-error: true
+        continue-on-error: ${{ !inputs.mirror_only }}
         run: |
+          mkdir -p /tmp/out
           sudo apt-get install -y -q --no-install-recommends libjxl-tools zstd
           python3 tools/mirror/mirror_scans.py pack /tmp/shard.json scans/$SOURCE /tmp/mirror /tmp/out/mirror.json
           python3 tools/mirror/mirror_scans.py restore /tmp/out/mirror.json /tmp/mirror /tmp/restored
@@ -165,7 +220,7 @@ jobs:
 
       - name: Upload this job's pages to the scan mirror (Cloudflare R2)
         if: steps.mirror-pack.outcome == 'success'
-        continue-on-error: true
+        continue-on-error: ${{ !inputs.mirror_only }}
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -177,6 +232,7 @@ jobs:
         run: |
           if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
             echo "::notice::R2 secrets aren't set; scan pages not mirrored."
+            [ "$MIRROR_ONLY" = true ] && exit 1
             exit 0
           fi
           aws s3 sync /tmp/mirror "s3://$R2_BUCKET/$SOURCE" --size-only \
@@ -186,7 +242,7 @@ jobs:
     needs: [plan, ocr]
     if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
@@ -194,18 +250,26 @@ jobs:
     env:
       SOURCE: ${{ matrix.source }}
       LOG: /tmp/ocr-run.log
+      # two-column Aquinas pages: reading order and plain text; no Archive OCR or grammar check
+      AQUINAS: ${{ startsWith(matrix.source, 'aquinas-') }}
     steps:
       - uses: actions/checkout@v5
+      # this run's jobs, or with collect_run, an earlier run's (a token is needed only for that)
       - uses: actions/download-artifact@v4
         with:
           name: plan
           path: /tmp/plan
+          run-id: ${{ inputs.collect_run || github.run_id }}
+          github-token: ${{ inputs.collect_run != '' && github.token || '' }}
       - uses: actions/download-artifact@v4
         with:
           pattern: ocr-${{ matrix.source }}-*
           path: /tmp/art
+          run-id: ${{ inputs.collect_run || github.run_id }}
+          github-token: ${{ inputs.collect_run != '' && github.token || '' }}
 
       - name: Merge the jobs' pages, hashes and settings
+        if: env.MIRROR_ONLY != 'true'
         run: |
           manifest=$(ls sources/$SOURCE/manifest.json sources/$SOURCE/scan-manifest.json 2>/dev/null | head -1 || true)
           echo "MANIFEST=$manifest" >> "$GITHUB_ENV"
@@ -213,18 +277,24 @@ jobs:
           [ -f /tmp/plan/$SOURCE/discovery.json ] && cp /tmp/plan/$SOURCE/discovery.json sources/$SOURCE/
           mkdir -p ocr/$SOURCE
           [ -f /tmp/plan/$SOURCE/settings/settings.json ] && cp /tmp/plan/$SOURCE/settings/settings.json ocr/$SOURCE/
+          # pages read by earlier runs (a "missing" run reads only the rest); this run's replace them
+          python3 tools/ocr/bulk.py fetch ocr/$SOURCE 2>&1 | tee -a "$LOG"
           for d in /tmp/art/ocr-$SOURCE-*; do
             find "$d/ocr" -maxdepth 1 -name '[0-9]*.json' -exec cp {} ocr/$SOURCE/ \;
           done
-          # every job records the same settings, Tesseract and model: keep one
-          cp "$(ls /tmp/art/ocr-$SOURCE-*/ocr/run.json | head -1)" ocr/$SOURCE/run.json
+          # every job records the same settings, Tesseract and model: keep one, but only
+          # when this run read pages (a "missing" run with nothing left to read keeps the
+          # record of the run that read them)
+          if ls /tmp/art/ocr-$SOURCE-*/ocr/[0-9]*.json >/dev/null 2>&1; then
+            cp "$(ls /tmp/art/ocr-$SOURCE-*/ocr/run.json | head -1)" ocr/$SOURCE/run.json
+          fi
           python3 tools/ocr/shard.py merge "$manifest" /tmp/art/ocr-$SOURCE-*/shard.json 2>&1 | tee -a "$LOG"
           jobs=$(python3 -c "import json; print(len(json.load(open('/tmp/plan/$SOURCE/shards.json'))))")
           got=$(ls -d /tmp/art/ocr-$SOURCE-* | wc -l)
           [ "$got" = "$jobs" ] || echo "::warning title=Missing OCR jobs::$SOURCE: $got of $jobs jobs finished; their pages keep their earlier OCR, if any"
 
       - name: Index the scan mirror (this run's jobs plus what the bucket already had)
-        continue-on-error: true
+        continue-on-error: ${{ !inputs.mirror_only }}
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -236,6 +306,7 @@ jobs:
         run: |
           if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
             echo "::notice::R2 secrets aren't set; no mirror index uploaded."
+            [ "$MIRROR_ONLY" = true ] && exit 1
             exit 0
           fi
           endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
@@ -246,14 +317,28 @@ jobs:
           aws s3 ls "s3://$R2_BUCKET/$SOURCE/" --endpoint-url "$endpoint" --summarize | tail -3
 
       - name: Get the Internet Archive's own OCR as a second opinion
+        if: env.MIRROR_ONLY != 'true' && env.AQUINAS != 'true'
         continue-on-error: true
         run: python3 tools/ocr/second_opinion.py "$MANIFEST" ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
+      - name: Put two-column pages into reading order; plain text per volume
+        if: env.MIRROR_ONLY != 'true' && env.AQUINAS == 'true'
+        run: |
+          python3 tools/ocr/reorder_columns.py ocr/$SOURCE 2>&1 | tee -a "$LOG"
+          python3 tools/aquinas/page_text.py "$MANIFEST" ocr/$SOURCE 2>&1 | tee -a "$LOG" \
+            || echo "::warning title=Plain text not written::$SOURCE"
+
       - name: Build the word list; check and fix words with the Verba engine
+        if: env.MIRROR_ONLY != 'true'
+        # for Aquinas, a failed word check still commits the OCR and its plain text
+        continue-on-error: ${{ startsWith(matrix.source, 'aquinas-') }}
+        env:
+          NODE_OPTIONS: --max-old-space-size=12288
         run: node tools/ocr/build_words.js "$MANIFEST" ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
       # the parser, PyTorch and the Latin models are downloaded once and then cached
       - name: Restore the parser and its Latin models
+        if: env.MIRROR_ONLY != 'true' && env.AQUINAS != 'true'
         id: parser-cache
         uses: actions/cache/restore@v4
         with:
@@ -263,6 +348,7 @@ jobs:
           key: stanza-1.15.1-ittb-v2
 
       - name: Grammar check with a Latin parser (Stanza, ITTB), then rebuild the word list with its flags
+        if: env.MIRROR_ONLY != 'true' && env.AQUINAS != 'true'
         timeout-minutes: 120
         run: |
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
@@ -271,7 +357,7 @@ jobs:
           node tools/ocr/build_words.js "$MANIFEST" ocr/$SOURCE 2>&1 | tee -a "$LOG"
 
       - name: Save the parser cache
-        if: always() && steps.parser-cache.outputs.cache-hit != 'true'
+        if: always() && steps.parser-cache.outcome == 'success' && steps.parser-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: |
@@ -283,6 +369,7 @@ jobs:
       # 1837 OCR itself (tools/ocr/site_text.py), and the 1886 printing is cross-checked
       # against it below.
       - name: Compare with the site's current text (reports only)
+        if: env.MIRROR_ONLY != 'true'
         run: |
           if [[ "$SOURCE" == vulgate* ]]; then
             python3 tools/vulgate/compare_vulgate.py "$MANIFEST" ocr/$SOURCE bible 2>&1 | tee -a "$LOG"
@@ -294,7 +381,7 @@ jobs:
       # compare the two passes word by word. Agreement = trusted, disagreement = review.
       - name: Cross-check with the first scan's OCR (reports only)
         # also after a failed grammar check: the cross-check needs only the OCR
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && env.MIRROR_ONLY != 'true' }}
         run: |
           other=$(python3 -c "import json; print(json.load(open('$MANIFEST')).get('crosscheck_with', ''))")
           if [ -z "$other" ]; then echo "no cross-check configured for $SOURCE"; exit 0; fi
@@ -316,7 +403,7 @@ jobs:
           echo "::error title=OCR of $SOURCE failed::${msg:-no output captured}"
 
       - name: Commit results
-        if: always()
+        if: always() && env.MIRROR_ONLY != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

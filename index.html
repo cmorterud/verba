@@ -825,7 +825,7 @@ async function renderBible() {
   ];
   const kinds = Object.entries(S.tricks).sort((a, b) => b[1].tokens - a[1].tokens);
   box.innerHTML = `<h2 class="vh">Bible check</h2>
-    <p class="lead">Every word of the Latin Bible (the <b>Clementine Vulgate</b>, ${nf(S.tokens)} words) run through this dictionary, checked ${esc(bible.checked)}. A word counts as found if the dictionary can identify it, including through the spelling and word-building rules that Whitaker's WORDS uses.</p>
+    <p class="lead">Every word of the Latin Bible (the <b>Clementine Vulgate</b> as printed in Hetzenauer's 1914 edition, ${nf(S.tokens)} words) run through this dictionary, checked ${esc(bible.checked)}. A word counts as found if the dictionary can identify it, including through the spelling and word-building rules that Whitaker's WORDS uses.</p>
     <div class="stats">
       <div class="stat"><b data-k="pct">${pct(known, S.tokens)}</b><span>of all words in the text are recognized</span></div>
       <div class="stat"><b>${nf(S.word.unique + S.spelling.unique)}</b><span>distinct ordinary words not found (${nf(S.word.tokens + S.spelling.tokens)} occurrences)</span></div>
@@ -844,7 +844,7 @@ async function renderBible() {
       <input id="bq" type="search" placeholder="Filter the list" aria-label="Filter the list">
     </div>
     <div id="blist"></div>
-    <p class="note" style="margin-top:18px">Text: the Clementine Vulgate Project's public domain edition. To rerun after the dictionary changes: <code>node tools/check_vulgate.js &lt;folder of .lat files&gt;</code>, which writes this page's <code>vulgate-check.json</code>.</p>`;
+    <p class="note" style="margin-top:18px">Text: the site's Bible text (Hetzenauer's 1914 edition, read from its scan). To rerun after the dictionary or the text changes: <code>node tools/check_vulgate.js</code>, which writes this page's <code>vulgate-check.json</code>.</p>`;
   renderBList();
 }
 function renderBList() {

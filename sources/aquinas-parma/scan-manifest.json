@@ -1,5 +1,6 @@
 {
  "id": "aquinas-parma",
+ "max_shards": 48,
  "edition": {
   "work": "Thomas Aquinas, works not in the public domain Leonine volumes (I-XV): Sentences commentary, disputed questions, Quodlibeta, Catena aurea and Scripture commentaries, opuscula, further Aristotle commentaries",
   "title": "Sancti Thomae Aquinatis Doctoris Angelici Ordinis Praedicatorum Opera omnia ad fidem optimarum editionum accurate recognita",

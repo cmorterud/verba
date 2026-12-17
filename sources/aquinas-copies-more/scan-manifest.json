@@ -1,5 +1,6 @@
 {
  "id": "aquinas-copies-more",
+ "max_shards": 48,
  "edition": {
   "work": "Thomas Aquinas, Leonine edition: more second scanned copies, for cross-checking aquinas-aristotle (tomi I-II), aquinas-st (tomus V) and aquinas-scg (tomus XIII)",
   "title": "Sancti Thomae Aquinatis Doctoris Angelici Opera omnia iussu impensaque Leonis XIII P. M. edita, tomi I, II, V, XIII",

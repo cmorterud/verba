@@ -10,13 +10,25 @@ For each source under sources/<id>/ (manifest.json, or scan-manifest.json for ol
   - write a sample manifest of the pages tune_ocr.py scores, for a source that has no
     ocr/<id>/settings.json yet.
 
+Options:
+  --max-shards N   split each source into at most N jobs (default: the manifest's
+                   "max_shards", else 24; the Aquinas manifests say 48, so each job of
+                   their big volumes stays within its time limit)
+  --missing        plan only the pages with no OCR yet (on disk, or pinned in
+                   ocr/<id>/pages.ref.json), e.g. after jobs that stalled on downloads
+  --mirror-only    the run only copies pages to the scan mirror (no OCR): no settings
+                   are picked; with --missing, only pages that <mirrored-dir>/<id>.json
+                   (the bucket's mirror.json, if downloaded) doesn't list are planned
+  --mirrored DIR   where the bucket's mirror indexes were downloaded (for --mirror-only)
+
 Writes, under <plan-dir>/<id>/: manifest.json, shards.json, sample.json (if tuning is
 needed) and discovery.json (if pages were found now). Prints the job matrix as JSON
 ({"include": [{"source": id, "shard": i}, ...]}), the list of sources, and whether any
 source needs its OCR settings picked, for $GITHUB_OUTPUT.
 
-usage: python3 tools/ocr/plan_run.py <plan-dir> <source>...
+usage: python3 tools/ocr/plan_run.py <plan-dir> [options] <source>...
 """
+import argparse
 import contextlib
 import json
 import os
@@ -41,7 +53,21 @@ def manifest_path(source):
     sys.exit(f"sources/{source} has no manifest.json")
 
 
-def plan_source(source, plan_dir):
+def done_leaves(source, mirror_only, mirrored):
+    """Leaves that need no job in a --missing run."""
+    if mirror_only:
+        path = os.path.join(mirrored or "", f"{source}.json")
+        if not mirrored or not os.path.exists(path):
+            return set()
+        return {e["leaf"] for e in json.load(open(path))["files"]}
+    ocr_dir = os.path.join("ocr", source)
+    ref = os.path.join(ocr_dir, "pages.ref.json")
+    pinned = set(json.load(open(ref))["files"]) if os.path.exists(ref) else set()
+    on_disk = set(os.listdir(ocr_dir)) if os.path.isdir(ocr_dir) else set()
+    return {int(n[:-5]) for n in pinned | on_disk if n[:-5].isdigit() and n.endswith(".json")}
+
+
+def plan_source(source, plan_dir, max_shards=None, missing=False, mirror_only=False, mirrored=None):
     src_path = manifest_path(source)
     out = os.path.join(plan_dir, source)
     os.makedirs(out, exist_ok=True)
@@ -64,13 +90,18 @@ def plan_source(source, plan_dir):
         manifest = load_manifest(path)
 
     leaves = [p["leaf"] for p in manifest["pages"]]
+    if missing:
+        done = done_leaves(source, mirror_only, mirrored)
+        leaves = [leaf for leaf in leaves if leaf not in done]
+        print(f"{source}: {len(leaves)} pages still to {'mirror' if mirror_only else 'read'}", file=sys.stderr)
     per = int(manifest.get("shard_pages", SHARD_PAGES))
-    n = max(1, min(MAX_SHARDS, -(-len(leaves) // per)))
-    size = -(-len(leaves) // n)
-    shards = [leaves[i:i + size] for i in range(0, len(leaves), size)]
+    max_shards = max_shards or int(manifest.get("max_shards", MAX_SHARDS))
+    n = max(1, min(max_shards, -(-len(leaves) // per)))
+    size = -(-len(leaves) // n) or 1
+    shards = [leaves[i:i + size] for i in range(0, len(leaves), size)] or [[]]
     save_json(os.path.join(out, "shards.json"), shards, indent=None)
 
-    if not os.path.exists(os.path.join("ocr", source, "settings.json")):
+    if not mirror_only and not os.path.exists(os.path.join("ocr", source, "settings.json")):
         text = [p for p in manifest["pages"] if p["role"] == "text"]
         step = max(1, len(text) // tune_ocr.SAMPLE)
         sample = dict(manifest, pages=text[::step][:tune_ocr.SAMPLE])
@@ -79,10 +110,19 @@ def plan_source(source, plan_dir):
     return [{"source": source, "shard": i} for i in range(len(shards))]
 
 
-def main(plan_dir, *sources):
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("plan_dir")
+    ap.add_argument("sources", nargs="+")
+    ap.add_argument("--max-shards", type=int)
+    ap.add_argument("--missing", action="store_true")
+    ap.add_argument("--mirror-only", action="store_true")
+    ap.add_argument("--mirrored")
+    a = ap.parse_args(argv)
+    plan_dir, sources = a.plan_dir, a.sources
     include = []
     for source in sources:
-        include += plan_source(source, plan_dir)
+        include += plan_source(source, plan_dir, a.max_shards, a.missing, a.mirror_only, a.mirrored)
     tune = any(os.path.exists(os.path.join(plan_dir, s, "sample.json")) for s in sources)
     print(f"matrix={json.dumps({'include': include})}")
     print(f"tune={'true' if tune else 'false'}")
@@ -90,4 +130,4 @@ def main(plan_dir, *sources):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    main(sys.argv[1:])

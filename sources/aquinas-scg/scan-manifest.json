@@ -1,5 +1,6 @@
 {
  "id": "aquinas-scg",
+ "max_shards": 48,
  "edition": {
   "work": "Thomas Aquinas, Summa contra Gentiles (with Francis Sylvester of Ferrara's commentary)",
   "title": "Sancti Thomae Aquinatis Doctoris Angelici Opera omnia iussu edita Leonis XIII P. M., tomi XIII-XV: Summa contra Gentiles",
