@@ -2,7 +2,7 @@
 
 - Words: 627506. Parse as Latin: 602069 (95.9%).
 - Automatic fixes: 979 note-mark, 379 letter-swap, 309 ligature, 350 split, 11 joined. Reviewed against the page image: 13693 (see corrections.json for who read each).
-- Flagged for review: 79366 (Archive OCR differs 45574, grammar 9501, may run on to the next line 1295, unusual form 2542, low confidence 8195, name? 18390, could be 4323, not Latin 4505, hyphen not joined 79).
+- Flagged for review: 79371 (Archive OCR differs 45574, grammar 9505, may run on to the next line 1295, unusual form 2542, low confidence 8195, name? 18390, could be 4323, not Latin 4505, hyphen not joined 79).
 - **38 corrections in corrections.json matched no word.**
 
 ### Automatic fixes
@@ -717,4 +717,4 @@
 | 30 | aquæ | aquie | Archive OCR differs |  |
 | 30 | prævaluerunt | przvaluerunt | Archive OCR differs |  |
 
-...and 78966 more in words.json.
+...and 78971 more in words.json.
