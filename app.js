@@ -528,18 +528,16 @@ function goSumma(delta) {
   window.scrollTo({ top: 0 });
 }
 // ---------- Summa contra Gentiles reader ----------
-// scg/index.json lists the books and their chapters ([n, title, paragraphs, n2?], n2 where
-// the Leonine prints two chapters as one); scg/<book>/<chapter>.json holds a chapter: its
-// title, the verse under a book's first chapter (motto), and its paragraphs.
-// tools/aquinas/scg.py makes these files.
+// One chapter at a time (scg/<book>/<ch>.json; see site.js). A generated chapter page arrives
+// drawn, marked data-g="<book>-<ch>", and is kept as it is.
 let scgIdx = null, gBook = 1, gCh = 1;
 const scgCache = new Map();
-const ROMAN4 = ["", "I", "II", "III", "IV"];
+const ROMAN4 = VerbaSite.ROMAN4;
 try { const saved = JSON.parse(localStorage.getItem("verba-scg") || "null"); if (saved && saved.b) { gBook = saved.b; gCh = saved.c || 1; } } catch (e) {}
 async function loadScg() {
   if (scgIdx) return scgIdx;
   scgIdx = await getJSON("scg/index.json");
-  $("gBook").innerHTML = scgIdx.books.map((b) => `<option value="${b.n}">${esc(b.la)} (${ROMAN4[b.n]})</option>`).join("");
+  if (!$("gBook").options.length) $("gBook").innerHTML = VerbaSite.scgBookOptions(scgIdx);
   return scgIdx;
 }
 async function getScgCh(b, c) {
@@ -547,30 +545,38 @@ async function getScgCh(b, c) {
   if (!scgCache.has(k)) scgCache.set(k, getJSON("scg/" + k + ".json").catch((e) => { scgCache.delete(k); throw e; }));
   return scgCache.get(k);
 }
-const scgChLabel = (c) => c[3] ? c[0] + "–" + c[3] : String(c[0]);
 async function renderScg(para) {
   const idx = await loadScg();
   const book = idx.books.find((b) => b.n === gBook) || idx.books[0];
   gBook = book.n;
+  // the second of two chapters the Leonine prints as one (III 6 -> III 5-6)
+  const merged = book.chs.find((c) => c[3] === gCh);
+  if (merged) { gCh = merged[0]; if (view === "scg") setHash("scg-" + book.n + "-" + gCh + (para ? "-" + para : "")); }
   if (!book.chs.some((c) => c[0] === gCh)) gCh = book.chs[0][0];
+  const ch = gCh, key = book.n + "-" + ch;
   $("gBook").value = String(book.n);
-  $("gCh").innerHTML = book.chs.map((c) => `<option value="${c[0]}">Cap. ${scgChLabel(c)}${c[1] ? " — " + esc(c[1].length > 48 ? c[1].slice(0, 48) + "…" : c[1]) : ""}</option>`).join("");
-  $("gCh").value = String(gCh);
-  $("gText").innerHTML = `<p class="note">Loading…</p>`;
-  let d;
-  try { d = await getScgCh(book.n, gCh); } catch (e) { $("gText").innerHTML = `<p class="note">This chapter could not load (${esc(e.message)}).</p>`; return; }
-  const entry = book.chs.find((c) => c[0] === gCh);
-  $("gTitle").textContent = `Liber ${ROMAN4[book.n]}, cap. ${scgChLabel(entry)}${d.title ? ": " + d.title : ""}`;
-  const motto = d.motto ? `<p class="chsub"><i>${esc(d.motto)}</i></p>` : "";
-  $("gText").innerHTML = motto + d.paras.map((t, k) => `<p class="v" data-k="p${k + 1}" id="gp-${k + 1}"><a class="vn" href="${routeURL(`scg-${book.n}-${gCh}-${k + 1}`)}" title="Link to this paragraph">${k + 1}</a>${VerbaSite.verseHTML(norm, t, false)[0]}</p>`).join("");
+  if ($("gCh").dataset.b !== String(book.n)) { $("gCh").innerHTML = VerbaSite.scgChOptions(book); $("gCh").dataset.b = String(book.n); }
+  $("gCh").value = String(ch);
+  const entry = book.chs.find((c) => c[0] === ch);
+  if (view === "scg") document.title = VerbaSite.title.scg(book, entry, entry[1]);
   const bi = idx.books.indexOf(book), ci = book.chs.indexOf(entry);
   const at = (bj, cj) => `scg-${idx.books[bj].n}-${idx.books[bj].chs[cj][0]}`;
   setNav(["gPrev", "gPrev2"], ci > 0 ? at(bi, ci - 1) : bi > 0 ? at(bi - 1, idx.books[bi - 1].chs.length - 1) : null);
   setNav(["gNext", "gNext2"], ci < book.chs.length - 1 ? at(bi, ci + 1) : bi < idx.books.length - 1 ? at(bi + 1, 0) : null);
   try { localStorage.setItem("verba-scg", JSON.stringify({ b: gBook, c: gCh })); } catch (e) {}
   closePop();
+  if ($("gText").dataset.g !== key) {
+    $("gText").dataset.g = "";
+    $("gText").innerHTML = `<p class="note">Loading…</p>`;
+    let d;
+    try { d = await getScgCh(book.n, ch); } catch (e) { $("gText").innerHTML = `<p class="note">This chapter could not load (${esc(e.message)}).</p>`; return; }
+    if (gBook !== book.n || gCh !== ch) return; // moved on meanwhile
+    $("gTitle").textContent = VerbaSite.scgHeading(book, entry, d.title);
+    $("gText").innerHTML = VerbaSite.scgHTML(norm, book.n, ch, d);
+    $("gText").dataset.g = key;
+  }
   if (para) {
-    const el = document.getElementById("gp-" + para);
+    const el = document.getElementById("p" + para);
     if (el) el.scrollIntoView({ block: "start" });
   }
 }
@@ -999,6 +1005,8 @@ function fromHash(force) {
     const [, b, c, k] = h.split("-");
     if (b && /^[1-4]$/.test(b)) gBook = +b;
     if (c && /^\d+$/.test(c)) gCh = +c;
+    // the chapter's own address (old links: #scg-1-2-3)
+    if (c) setHash("scg-" + gBook + "-" + gCh + (k ? "-" + k : ""));
     restore(showView("scg", k && y === null ? +k : undefined));
     return true;
   }

@@ -54,10 +54,10 @@ Everything runs in the browser; there is no server. The app is one page (`index.
 
 `.github/workflows/pages.yml` builds the site on every push to `main` and publishes it with GitHub Pages (Settings > Pages > Source must be "GitHub Actions"). The build, `node tools/site/build.js _site`, takes about 15 seconds and writes:
 
-- the app's files, and a page per Bible chapter (`bible/ps/22/`), Confessions book (`confessions/10/`), question of the Summa (`summa/ia/2/`, articles at `#a3`) and dictionary word (`word/amo/`: headwords Whitaker marks as common, and the 3,000 commonest forms in the texts), with its own title, description, canonical link and structured data (schema.org), and the text already drawn, so it shows before any script runs;
-- lists that link them all (`bible/`, `confessions/`, `summa/`, `words/a/`...), `sitemap.xml`, and `404.html`, which sends old or mistyped chapter addresses to the main page.
+- the app's files, and a page per Bible chapter (`bible/ps/22/`), Confessions book (`confessions/10/`), question of the Summa (`summa/ia/2/`, articles at `#a3`), chapter of the Summa contra Gentiles (`scg/1/13/`, paragraphs at `#p4`) and dictionary word (`word/amo/`: headwords Whitaker marks as common, and the 3,000 commonest forms in the texts), with its own title, description, canonical link and structured data (schema.org), and the text already drawn, so it shows before any script runs;
+- lists that link them all (`bible/`, `confessions/`, `summa/`, `scg/`, `words/a/`...), `sitemap.xml`, and `404.html`, which sends old or mistyped chapter addresses to the main page.
 
-About 11,100 pages, 550 MB. The generated pages stay out of git (`_site/` is ignored). To add a kind of page (the Summa, say), add a file to `tools/site/collections/`; `build.js` explains the interface.
+About 11,550 pages, 575 MB. The generated pages stay out of git (`_site/` is ignored). To add a kind of page (the Summa, say), add a file to `tools/site/collections/`; `build.js` explains the interface.
 
 ## Rebuilding the data
 

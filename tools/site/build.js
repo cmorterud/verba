@@ -79,11 +79,12 @@ function showView(html, v) {
   html = swap(html, '<div id="vRead" hidden>', v === "read" ? '<div id="vRead">' : '<div id="vRead" hidden>');
   html = swap(html, '<div id="vConf" hidden>', v === "conf" ? '<div id="vConf">' : '<div id="vConf" hidden>');
   html = swap(html, '<div id="vSumma" hidden>', v === "summa" ? '<div id="vSumma">' : '<div id="vSumma" hidden>');
+  html = swap(html, '<div id="vScg" hidden>', v === "scg" ? '<div id="vScg">' : '<div id="vScg" hidden>');
   if (v !== "dict") {
     html = swap(html, '<div id="dictCtl">', '<div id="dictCtl" hidden>');
     html = swap(html, '<p id="status">', '<p id="status" hidden>');
   }
-  const tab = { dict: "dict", read: "read", conf: "conf", summa: "summa" }[v];
+  const tab = { dict: "dict", read: "read", conf: "conf", summa: "summa", scg: "scg" }[v];
   html = swap(html, '<button type="button" data-view="dict" aria-current="page">', '<button type="button" data-view="dict">');
   if (tab) html = swap(html, `<button type="button" data-view="${tab}">`, `<button type="button" data-view="${tab}" aria-current="page">`);
   // the page's own heading is its h1; the site's name links home
@@ -137,6 +138,19 @@ const page = {
     h = swap(h, '<div id="sText" class="rtext" lang="la" aria-live="polite"></div>', `<div id="sText" class="rtext" lang="la" aria-live="polite" data-q="${esc(p.key)}">${p.text}</div>`);
     h = navLink(h, "sPrev2", p.prev);
     h = navLink(h, "sNext2", p.next);
+    return h;
+  },
+  // a chapter of the Summa contra Gentiles: { path, title, description, h1, text, key "<book>-<ch>", books, chs (menu html), prev, next, jsonld }
+  scg(p) {
+    let h = head(template, p);
+    h = showView(h, "scg");
+    const [book, ch] = p.key.split("-");
+    h = swap(h, '<select id="gBook"></select>', `<select id="gBook">${p.books.replace(`value="${book}"`, "$& selected")}</select>`);
+    h = swap(h, '<select id="gCh"></select>', `<select id="gCh" data-b="${esc(book)}">${p.chs.replace(`value="${ch}"`, "$& selected")}</select>`);
+    h = swap(h, '<h2 class="vh" id="gTitle"></h2>', `<h1 class="vh" id="gTitle">${esc(p.h1)}</h1>`);
+    h = swap(h, '<div id="gText" class="rtext" lang="la" aria-live="polite"></div>', `<div id="gText" class="rtext" lang="la" aria-live="polite" data-g="${esc(p.key)}">${p.text}</div>`);
+    h = navLink(h, "gPrev2", p.prev);
+    h = navLink(h, "gNext2", p.next);
     return h;
   },
   // a dictionary lookup: { path, title, description, word, slug, out (html of the lookup), jsonld }
@@ -242,6 +256,8 @@ function notFound() {
   var rel = p.slice(base.length).replace(/index\\.html$/, ""), m, to = null;
   if ((m = /^bible\\/([0-9a-z]+)\\/?(\\d+)?\\/?$/.exec(rel))) to = "#bible-" + m[1] + (m[2] ? "-" + m[2] : "") + (/^#v\\d+$/.test(location.hash) ? "-" + location.hash.slice(2) : "");
   else if ((m = /^confessions\\/(\\d+)\\/?$/.exec(rel))) to = "#conf-" + m[1] + (/^#s\\d+$/.test(location.hash) ? "-" + location.hash.slice(2) : "");
+  else if ((m = /^summa\\/([a-z]+)\\/(\\d+)\\/?$/.exec(rel))) to = "#summa-" + m[1] + "-" + m[2];
+  else if ((m = /^scg\\/([1-4])\\/(\\d+)\\/?$/.exec(rel))) to = "#scg-" + m[1] + "-" + m[2] + (/^#p\\d+$/.test(location.hash) ? "-" + location.hash.slice(2) : "");
   else if ((m = /^words?\\/([^\\/]+)\\/?$/.exec(rel))) to = "#" + m[1];
   if (to) location.replace(base + to);
 })();
