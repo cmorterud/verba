@@ -254,6 +254,16 @@ for (let i = 0; i < words.length; i++) {
       }
     }
   }
+  // a lower-case footnote letter glued to the front of a capitalized word ("eEt", "aEcce",
+  // "hQui"): checked before the word is parsed, since the parser ignores case and reads
+  // some of these whole ("eet", "aecce" pass as forms)
+  if (manifest.note_marks) {
+    const nm = w.ocr.match(/^([a-z])([A-ZÆŒ][a-zæœ]+)([^\p{L}]*)$/u);
+    if (nm && isWord(nm[2])) {
+      w.text = nm[2] + nm[3]; w.rule = "note-mark";
+      continue;
+    }
+  }
   if (lw.length > 1 && parse(lw) === "ok") continue;
   const looseForm = parse(lw) === "loose"; // maybe a real derived word: only flag it
 
