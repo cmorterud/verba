@@ -40,7 +40,7 @@ parallel jobs of about 25 pages (at most 24 jobs; `shard_pages` in a manifest ch
 the size). Each job downloads, checks and reads only its own pages, and one collect job
 per source merges them, runs the word and grammar checks, writes the comparison and
 commits to `ocr/<id>/`. Run it by hand with a list of sources (for example
-`confessions-1837 vulgate`); a push runs the sources whose manifest changed.
+`confessions-1837 vulgate`). Pushes don't start it, and `mirror.yml` is manual too.
 
 ## Where the per-word data is kept
 
@@ -124,8 +124,8 @@ a link to the whole page at the Internet Archive, and the same spot in the other
 the edition ("Other copies"), each marked as agreeing or reading the word differently.
 Where the OCR's reading was changed by a logged rule, the popup says so.
 
-- `tools/ocr/scan_map.py` lines up the site's words with each scan's OCR (as
-  `compare_text.py` does) and writes `confessions/scan/index.json` (the scans, primary
+- `tools/ocr/scan_map.py` lines up the site's words with each scan's OCR (the
+  same alignment the OCR checks use) and writes `confessions/scan/index.json` (the scans, primary
   first, with each page's size and text column) and `confessions/scan/<source>/<book>.json`
   (every word's page and box, paragraph by paragraph, in the reader's word order). The OCR
   workflow reruns it. A word the alignment can't place shows its neighbours' spot instead,
