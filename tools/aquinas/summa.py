@@ -772,13 +772,13 @@ def tokens_text(tokens):
         text = NOT_PRINTED.sub("", t["t"]).strip()
         if not text:
             continue
-        if not WORD.search(text) and parts and re.fullmatch(r"[.,;:!?)»]+", text):
-            parts[-1] += text  # punctuation the OCR set apart
-            continue
         key = f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}"
         rev = REVIEWED.get(key)
         if rev and rev["reading"] == "":
             continue  # not Thomas's text (ornament, note mark, printer's signature, show-through)
+        if not WORD.search(text) and parts and re.fullmatch(r"[.,;:!?)»]+", text):
+            parts[-1] += text  # punctuation the OCR set apart
+            continue
         if rev and rev["ocr"] in text:
             text = text.replace(rev["ocr"], rev["reading"], 1)
             t["rule"], t["by"] = "review", rev["by"]

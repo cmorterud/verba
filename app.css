@@ -30,7 +30,35 @@ form{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{background:none;border:0;color:#f6dcd8;padding:10px 14px;min-height:44px;border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:600}
 .tabs button[aria-current=page]{color:#fff;border-bottom-color:#fff}
 .tabs button:hover{color:#fff}
-@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px}.tabs button{flex:none;padding:10px 10px}}
+/* away from the dictionary the header is just the name and the tabs; the search button stands in for the box */
+header .wrap{position:relative}
+header:has(#dictCtl[hidden]){padding-bottom:0}
+header:has(#dictCtl[hidden]) .intro{display:none}
+header:has(#dictCtl[hidden]) .tabs{margin:14px 0 0;border-bottom:0}
+.tsearch{display:none;position:absolute;top:4px;right:0;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #ffffff80;color:#fff;text-decoration:none;font-weight:600}
+.tsearch:hover{background:#ffffff1f}
+header:has(#dictCtl[hidden]) .tsearch{display:inline-flex}
+@media(max-width:600px){
+  header{padding:16px 16px 20px}
+  header p.intro{font-size:15px;line-height:1.45;margin:4px 0 12px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px;margin-bottom:14px}
+  .tabs.tfade{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),#0000);mask-image:linear-gradient(to right,#000 calc(100% - 48px),#0000)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;padding:10px 10px}
+  header:has(#dictCtl[hidden]) .tabs{margin-top:8px}
+  form{flex-wrap:nowrap}
+  #q{flex:1 1 0;font-size:18px;min-height:48px;padding:10px 12px}
+  #go{min-height:48px;padding:0 14px}
+  .modes{margin-top:10px}
+  .modes button{min-height:40px}
+  .hint{display:none}
+  .ex{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px}
+  .ex::-webkit-scrollbar{display:none}
+  .ex button{flex:none}
+  .tsearch{top:0;padding:0;width:44px;justify-content:center}
+  .tsearch span{display:none}
+  .rbar select{flex:1 1 100%}
+}
 main{padding:22px 16px 40px}
 #status{color:var(--mute);font-size:15px;margin:0 0 14px}
 .bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:8px;max-width:320px}

@@ -59,6 +59,20 @@ document.addEventListener("mouseout", (ev) => {
 });
 document.addEventListener("focusin", (ev) => { const chip = ev.target.closest && ev.target.closest(".chip[data-chip]"); if (chip) showTip(chip); });
 
+// On phones the tabs scroll sideways: keep the current one in sight
+function showTab() {
+  const nav = document.querySelector(".tabs"), cur = nav && nav.querySelector("[aria-current]");
+  if (!cur || nav.scrollWidth <= nav.clientWidth) return tabFade();
+  const l = cur.offsetLeft - nav.offsetLeft, r = l + cur.offsetWidth;
+  if (l < nav.scrollLeft + 16) nav.scrollLeft = l - 16;
+  else if (r > nav.scrollLeft + nav.clientWidth - 48) nav.scrollLeft = r - nav.clientWidth + 48;
+  tabFade();
+}
+// fade the right edge while more tabs are out of sight
+function tabFade() { const nav = document.querySelector(".tabs"); if (nav) nav.classList.toggle("tfade", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4); }
+document.querySelector(".tabs").addEventListener("scroll", tabFade, { passive: true });
+window.addEventListener("resize", tabFade);
+showTab();
 function showView(v, sub) {
   view = v;
   $("vDict").hidden = v !== "dict";
@@ -76,6 +90,7 @@ function showView(v, sub) {
   $("dictCtl").hidden = v !== "dict";
   $("status").hidden = v !== "dict";
   document.querySelectorAll(".tabs button").forEach((b) => (b.dataset.view === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+  showTab();
   // the readers need no dictionary until a word is tapped
   if (v === "read") return renderRead(sub);
   if (v === "conf") return renderConf(sub);
@@ -226,7 +241,7 @@ function renderDecl() {
     </section>`;
   }
   $("vDecl").innerHTML = `<h2 class="vh">Grammar guide</h2>
-    <p class="lead">What Verba's labels mean, and how Latin endings work. Jump to: <a href="${routeURL("declensions-verbs")}">verb labels</a> · <a href="${routeURL("declensions-nouns")}">noun labels</a> · <a href="${routeURL("declensions-summary")}">declension charts</a> · <a href="${routeURL("declensions-adj")}">adjectives</a></p>
+    <p class="lead">What Verba's labels mean, and how Latin endings work. Jump to: <a href="${routeURL("declensions-verbs")}">verb labels</a> · <a href="${routeURL("declensions-nouns")}">noun labels</a> · <a href="${routeURL("declensions-summary")}">declension charts</a> · <a href="${routeURL("declensions-adj")}">adjectives</a>. Tools: <a href="${routeURL("endings")}" data-view="end">ending finder</a> · <a href="${routeURL("bible-check")}" data-view="bible">Bible check</a></p>
     ${verbGuide}${nounGuide}
     <h2 class="vh" style="margin-top:34px">Declensions</h2>
     <p class="lead">Latin nouns change their endings to show their job in the sentence: subject, object, "of", "to/for", and so on. These jobs are called <b>cases</b>. Every noun belongs to one of five groups, called <b>declensions</b>, and each group has its own set of endings. To tell which group a noun is in, look at the <b>genitive singular</b>: the second word of its dictionary entry.</p>
@@ -406,9 +421,10 @@ function goChapter(delta) {
 }
 
 // ---------- Confessions reader ----------
-let confBooks = null, cBook = "1";
+let confBooks = null, cBook = "1", cSec = ""; // cSec: the section last read in cBook, so the tab returns there
 const confCache = new Map();
-try { const saved = JSON.parse(localStorage.getItem("verba-conf") || "null"); if (saved && saved.b) cBook = saved.b; } catch (e) {}
+try { const saved = JSON.parse(localStorage.getItem("verba-conf") || "null"); if (saved && saved.b) { cBook = saved.b; cSec = saved.s || ""; } } catch (e) {}
+function saveConf() { try { localStorage.setItem("verba-conf", JSON.stringify({ b: cBook, s: cSec })); } catch (e) {} }
 async function loadConfBooks() {
   if (confBooks) return confBooks;
   confBooks = await getJSON("confessions/books.json");
@@ -429,7 +445,8 @@ async function renderConf(section) {
   if (view === "conf") document.title = VerbaSite.title.conf(b);
   setNav(["cPrev", "cPrev2"], idx > 0 && "conf-" + bs[idx - 1].id);
   setNav(["cNext", "cNext2"], idx < bs.length - 1 && "conf-" + bs[idx + 1].id);
-  try { localStorage.setItem("verba-conf", JSON.stringify({ b: cBook })); } catch (e) {}
+  if (section) cSec = String(section);
+  saveConf();
   closePop();
   if ($("cText").dataset.book !== b.id) {
     $("cText").dataset.book = "";
@@ -459,6 +476,7 @@ function goConfBook(delta) {
   const next = confBooks[i + delta];
   if (!next) return;
   cBook = next.id;
+  cSec = "";
   setHash("conf-" + cBook, true);
   renderConf();
   window.scrollTo({ top: 0 });
@@ -744,6 +762,7 @@ function openPop(span) {
   if (selW) selW.classList.remove("sel");
   selW = span;
   span.classList.add("sel");
+  if (view === "conf") { const v = span.closest(".v"); if (v && v.id) { cSec = v.id.slice(1); saveConf(); } }
   const pop = $("pop");
   pop.innerHTML = en ? popHTML(span.textContent) + scanSection(span)
     : `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3>${esc(span.textContent)}</h3><p class="pg">Loading the dictionary…</p>`;
@@ -834,11 +853,39 @@ $("gBook").addEventListener("change", () => { gBook = +$("gBook").value; gCh = -
 $("gCh").addEventListener("change", () => { gCh = +$("gCh").value; setHash("scg-" + gBook + "-" + gCh, true); renderScg(); window.scrollTo({ top: 0 }); });
 ["gPrev", "gPrev2"].forEach((id) => $(id).addEventListener("click", navClick(() => goScg(-1))));
 ["gNext", "gNext2"].forEach((id) => $(id).addEventListener("click", navClick(() => goScg(1))));
-$("cCap").addEventListener("change", () => { const el = document.getElementById("ccap-" + $("cCap").value); if (el) el.scrollIntoView({ block: "start" }); });
+$("cCap").addEventListener("change", () => {
+  const el = document.getElementById("ccap-" + $("cCap").value);
+  if (!el) return;
+  el.scrollIntoView({ block: "start" });
+  let v = el.nextElementSibling;
+  while (v && !(v.classList.contains("v") && v.id)) v = v.nextElementSibling;
+  if (v) { cSec = v.id.slice(1); saveConf(); }
+});
 ["cPrev", "cPrev2"].forEach((id) => $(id).addEventListener("click", navClick(() => goConfBook(-1))));
 ["cNext", "cNext2"].forEach((id) => $(id).addEventListener("click", navClick(() => goConfBook(1))));
+// Keyboard: each text is one tab stop. Enter there looks up the first word in sight; while a word
+// is looked up, the arrow keys move word by word and Escape returns to the text.
+const TEXTS = ["rText", "cText", "sText", "gText"];
+TEXTS.forEach((id) => { const t = $(id); t.tabIndex = 0; t.setAttribute("aria-description", "Press Enter to look up words; then the left and right arrow keys move word by word."); });
+function wordStep(ev) {
+  const t = document.activeElement && TEXTS.includes(document.activeElement.id) ? document.activeElement : null;
+  if (!t && !(selW && ($("pop").contains(document.activeElement) || document.activeElement === document.body))) return false;
+  if (!selW && t && (ev.key === "Enter" || ev.key === " ")) {
+    const first = [...t.querySelectorAll(".w")].find((w) => w.getBoundingClientRect().top >= 0);
+    if (first) { ev.preventDefault(); openPop(first); }
+    return true;
+  }
+  if (selW && (ev.key === "ArrowLeft" || ev.key === "ArrowRight") && !ev.altKey && !ev.metaKey && !ev.ctrlKey) {
+    const box = selW.closest(".rtext"), ws = [...box.querySelectorAll(".w")], i = ws.indexOf(selW) + (ev.key === "ArrowRight" ? 1 : -1);
+    ev.preventDefault();
+    if (ws[i]) { ws[i].scrollIntoView({ block: "nearest" }); openPop(ws[i]); }
+    return true;
+  }
+  return false;
+}
 document.addEventListener("keydown", (ev) => {
-  if (ev.key === "Escape") { closePop(); hideTip(true); }
+  if (ev.key === "Escape") { const box = selW && selW.closest(".rtext"); closePop(); hideTip(true); if (box) box.focus({ preventScroll: true }); }
+  if (wordStep(ev)) return;
   if (view === "read" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
     if (ev.key === "ArrowLeft") goChapter(-1);
     if (ev.key === "ArrowRight") goChapter(1);
@@ -870,18 +917,23 @@ document.addEventListener("click", (ev) => {
   const tv = ev.target.closest("[data-view]");
   if (tv) {
     const v = tv.dataset.view;
+    if (tv.tagName === "A") {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button > 0) return; // opens in a new tab or window
+      ev.preventDefault();
+    }
     typingEntry = false;
     saveScroll();
     if (v === "decl") setHash("declensions", true);
     else if (v === "bible") setHash("bible-check", true);
     else if (v === "read") setHash("bible-" + rBook + "-" + rCh, true);
-    else if (v === "conf") setHash("conf-" + cBook, true);
+    else if (v === "conf") setHash("conf-" + cBook + (cSec ? "-" + cSec : ""), true);
     else if (v === "summa") setHash("summa-" + sPart + "-" + sQ, true);
     else if (v === "scg") setHash("scg-" + gBook + "-" + gCh, true);
     else if (v === "end") setHash($("eq").value ? "endings-" + slugWord($("eq").value) : "endings", true);
-    showView(v);
+    const back = v === "conf" && cSec ? cSec : undefined;
+    Promise.resolve(showView(v, back)).then(() => { if (back === undefined) window.scrollTo({ top: 0 }); });
     if (v === "dict") run($("q").value, true);
-    window.scrollTo({ top: 0 });
+    if (tv.hasAttribute("data-focus")) { $("q").focus(); $("q").select(); }
     return;
   }
   const chipB = ev.target.closest(".chip[data-chip]");
@@ -997,7 +1049,7 @@ function fromHash(force) {
   if (h === "confessions" || h === "conf" || h.startsWith("conf-")) {
     readReturn = null;
     const [, b, s] = h.split("-");
-    if (b && /^(?:[1-9]|1[0-3])$/.test(b)) cBook = b;
+    if (b && /^(?:[1-9]|1[0-3])$/.test(b) && b !== cBook) { cBook = b; cSec = ""; }
     setHash("conf-" + cBook + (s ? "-" + s : ""));
     restore(showView("conf", s && y === null ? +s : undefined));
     return true;
