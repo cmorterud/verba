@@ -7,7 +7,7 @@ Live site: https://codymorterud.com/verba/
 ## What it does
 
 - **Dictionary.** Type any inflected Latin word (`estis`, `amavit`, `senatusque`) and get the dictionary entry, what form it is, a rough literal translation of that exact form, and a plain-English explanation of each grammar term. Full conjugation and declension tables show stems and endings. No macrons or Latin keyboard needed; typos get "did you mean" suggestions. English-to-Latin search is included.
-- **Read the Bible.** The full Clementine Vulgate, book by book, as printed in Hetzenauer's 1914 edition and read from its scan. Tap any word for an inline lookup; "Full entry and tables" opens the dictionary with a link back to the verse.
+- **Read the Bible.** The full Clementine Vulgate, chapter by chapter, as printed in Hetzenauer's 1914 edition and read from its scan. Tap any word for an inline lookup; "Full entry and tables" opens the dictionary with a link back to the verse.
 - **Confessions.** All 13 books of St. Augustine's *Confessiones* in the Leipzig (Tauchnitz) edition of 1837, read word by word from a scan of the printed book, organized by book and chapter with tap-to-look-up on every word. Each word links to the spot on the printed page it was read from (see `PROVENANCE.md`).
 - **Declensions.** Charts of all five noun declensions and the adjective patterns, generated from the same data as the lookups.
 - **Ending finder.** Type an ending such as `-ibus` to see every case, number and declension it can be.
@@ -19,23 +19,27 @@ Every view has its own link, so other sites (for example a rosary or prayer page
 
 | Link | Opens |
 | --- | --- |
-| `https://codymorterud.com/verba/#gratia` | Dictionary lookup of *gratia* |
-| `https://codymorterud.com/verba/#bible-lc-1` | Luke, chapter 1 |
-| `https://codymorterud.com/verba/#bible-lc-1-28` | Luke 1:28, highlighted |
-| `https://codymorterud.com/verba/#conf-1` | *Confessions*, Book 1 |
-| `https://codymorterud.com/verba/#conf-1-1` | *Confessions*, Book 1 §1, highlighted |
+| `https://codymorterud.com/verba/#gratia` | Dictionary lookup of any form, here *gratia* |
+| `https://codymorterud.com/verba/word/gratia/` | The page for *gratia* (common words and the commonest forms have their own pages; see below) |
+| `https://codymorterud.com/verba/bible/lc/1/` | Luke, chapter 1 |
+| `https://codymorterud.com/verba/bible/lc/1/#v28` | Luke 1:28, highlighted |
+| `https://codymorterud.com/verba/confessions/1/` | *Confessions*, Book 1 |
+| `https://codymorterud.com/verba/confessions/1/#s1` | *Confessions*, Book 1 §1, highlighted |
 | `https://codymorterud.com/verba/#declensions-3` | 3rd declension chart |
 | `https://codymorterud.com/verba/#endings-ibus` | Ending finder for *-ibus* |
 
-Book ids are the Vulgate abbreviations in lower case (`gn`, `ps`, `mt`, `jo`, `1cor`, `apc`); see `bible/books.json`. Psalms use the Vulgate numbering.
+Book ids are the Vulgate abbreviations in lower case (`gn`, `ps`, `mt`, `jo`, `1cor`, `apc`); see `bible/books.json`. Psalms use the Vulgate numbering. The older one-page links (`#bible-lc-1-28`, `#conf-1-1`) still work and move to the new addresses.
 
 ## How it works
 
-Everything runs in the browser; there is no server and no build step. GitHub Pages serves the files as they are.
+Everything runs in the browser; there is no server. The app is one page (`index.html`), and for search engines (and fast first visits) every Bible chapter, Confessions book and common dictionary word also has a page of its own, written out in HTML when the site is deployed (below).
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The page and its interface |
+| `index.html` | The page, and the template for the generated pages |
+| `app.js`, `app.css` | The interface: views, addresses, the readers, the word popup |
+| `site.js` | Addresses and the readers' HTML, shared by the app and the page generator |
+| `lookup.js` | A dictionary lookup drawn as HTML (cards, labels, tables), shared by the app and the page generator |
 | `engine.js` | Morphology engine: splits a word into stem and ending, checks it against the dictionary, handles enclitics, spelling variants, shortened perfects, prefixes and suffixes (ported from Whitaker's WORDS) |
 | `english.js` | Plain-English explanations and rough translations of each form |
 | `grammar.js` | Declension guidance, reference charts and the ending finder |
@@ -44,6 +48,16 @@ Everything runs in the browser; there is no server and no build step. GitHub Pag
 | `confessions/` | St. Augustine's *Confessiones*, one JSON file per book (Books 1–13), plus `books.json` |
 | `vulgate-check.json` | Results of the Bible check (`tools/check_vulgate.js` over `bible/`) |
 | `tools/` | Scripts that rebuild the data (below) |
+| `tools/site/` | The page generator and its collections (`collections/bible.js`, `confessions.js`, `words.js`) |
+
+### The published site
+
+`.github/workflows/pages.yml` builds the site on every push to `main` and publishes it with GitHub Pages (Settings > Pages > Source must be "GitHub Actions"). The build, `node tools/site/build.js _site`, takes about 15 seconds and writes:
+
+- the app's files, and a page per Bible chapter (`bible/ps/22/`), Confessions book (`confessions/10/`) and dictionary word (`word/amo/`: headwords Whitaker marks as common, and the 3,000 commonest forms in the texts), with its own title, description, canonical link and structured data (schema.org), and the text already drawn, so it shows before any script runs;
+- lists that link them all (`bible/`, `confessions/`, `words/a/`...), `sitemap.xml`, and `404.html`, which sends old or mistyped chapter addresses to the main page.
+
+About 10,500 pages, 390 MB. The generated pages stay out of git (`_site/` is ignored). To add a kind of page (the Summa, say), add a file to `tools/site/collections/`; `build.js` explains the interface.
 
 ## Rebuilding the data
 
@@ -82,6 +96,14 @@ To try the site locally, serve the folder (the page loads its data with `fetch`,
 ```sh
 python3 -m http.server 8000
 # then open http://localhost:8000/
+```
+
+That serves the app alone. To try the generated pages too, build them under the site's path:
+
+```sh
+node tools/site/build.js /tmp/www/verba
+cd /tmp/www && python3 -m http.server 8000
+# then open http://localhost:8000/verba/bible/ps/22/
 ```
 
 ## Link previews and GitHub social preview
