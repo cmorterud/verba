@@ -90,92 +90,6 @@
   "current": {
    "tessdata": "/tmp/current",
    "lang": "lat_verba",
-   "char_error_rate": 0.0051,
-   "char_error_rate_ignoring_spaces": 0.0017,
-   "word_error_rate": 0.0489,
-   "chars": 1384,
-   "words": 225,
-   "worst_lines": [
-    {
-     "line": "c0030_11",
-     "truth": "Domine, quis sustinebit? (Ps. 130, 3.)",
-     "read": "Do mine, quis sustin ebit? (Ps : 130, 3.)"
-    },
-    {
-     "line": "c0030_29",
-     "truth": "dabas. Dare enim mihi per ordinatum affectum vole-",
-     "read": "dabas. Dare enim m ihi per ordinatum affectum vole-"
-    },
-    {
-     "line": "c0037_11",
-     "truth": "Domine Iesu, confitens in remissionem peccatorum,",
-     "read": "Domine lesu, confitens in remissionem peccatorum,"
-    },
-    {
-     "line": "c0037_23",
-     "truth": "Rogo te, Deus meus, vellem scire, si tu etiam velles:",
-     "read": "Rogo te, Deus meus, vellem scire, si tu etiam velles :"
-    },
-    {
-     "line": "c0037_01",
-     "truth": "in te. Vidisti, Domine, cum adhuc puer essem, et",
-     "read": "in te. Vidisti, Domine, cum adhuc puer essem, et"
-    },
-    {
-     "line": "c0037_02",
-     "truth": "quodam die pressu stomachi repente aestuarem",
-     "read": "quodam die pressu stomachi repente aestuarem"
-    },
-    {
-     "line": "c0037_03",
-     "truth": "paene moriturus; vidisti, Deus meus, quoniam cu-",
-     "read": "paene moriturus; vidisti, Deus meus, quoniam cu-"
-    },
-    {
-     "line": "c0037_04",
-     "truth": "stos meus iam eras: quo motu animi et qua fide ba-",
-     "read": "stos meus iam eras: quo motu animi et qua fide ba-"
-    },
-    {
-     "line": "c0037_05",
-     "truth": "ptismum Christi tui, Dei et Domini mei, flagitavi a",
-     "read": "ptismum Christi tui, Dei et Domini mei, flagitavi a"
-    },
-    {
-     "line": "c0037_07",
-     "truth": "clesiae tuae. Et conturbata mater carnis meae, quo-",
-     "read": "clesiae tuae. Et conturbata mater carnis meae, quo-"
-    },
-    {
-     "line": "c0037_08",
-     "truth": "niam et sempiternam salutem meam carius parturie-",
-     "read": "niam et sempiternam salutem meam carius parturie-"
-    },
-    {
-     "line": "c0037_10",
-     "truth": "ut sacramentis salutaribus initiarer et abluerer, te,",
-     "read": "ut sacramentis salutaribus initiarer et abluerer, te,"
-    },
-    {
-     "line": "c0037_15",
-     "truth": "maior et periculosior in sordibus delictorum reatus",
-     "read": "maior et periculosior in sordibus delictorum reatus"
-    },
-    {
-     "line": "c0037_16",
-     "truth": "foret. Ita iam credebam, et illa et omnis domus, nisi",
-     "read": "foret. Ita iam credebam, et illa et omnis domus, nisi"
-    },
-    {
-     "line": "c0037_18",
-     "truth": "pietatis, quo minus in Christum crederem, sicut ille",
-     "read": "pietatis, quo minus in Christum crederem, sicut ille"
-    }
-   ]
-  },
-  "new": {
-   "tessdata": "/tmp/model",
-   "lang": "lat_verba",
    "char_error_rate": 0.0065,
    "char_error_rate_ignoring_spaces": 0.0042,
    "word_error_rate": 0.0489,
@@ -241,6 +155,92 @@
      "line": "c0037_10",
      "truth": "ut sacramentis salutaribus initiarer et abluerer, te,",
      "read": "ut sacramentis salutaribus initiarer et abluerer, te,"
+    },
+    {
+     "line": "c0037_15",
+     "truth": "maior et periculosior in sordibus delictorum reatus",
+     "read": "maior et periculosior in sordibus delictorum reatus"
+    },
+    {
+     "line": "c0037_16",
+     "truth": "foret. Ita iam credebam, et illa et omnis domus, nisi",
+     "read": "foret. Ita iam credebam, et illa et omnis domus, nisi"
+    },
+    {
+     "line": "c0037_18",
+     "truth": "pietatis, quo minus in Christum crederem, sicut ille",
+     "read": "pietatis, quo minus in Christum crederem, sicut ille"
+    }
+   ]
+  },
+  "new": {
+   "tessdata": "/tmp/model",
+   "lang": "lat_verba",
+   "char_error_rate": 0.0051,
+   "char_error_rate_ignoring_spaces": 0.0025,
+   "word_error_rate": 0.0444,
+   "chars": 1384,
+   "words": 225,
+   "worst_lines": [
+    {
+     "line": "c0030_11",
+     "truth": "Domine, quis sustinebit? (Ps. 130, 3.)",
+     "read": "Do mine, quis sustin ebit? (Ps i 130, 3.)"
+    },
+    {
+     "line": "c0030_29",
+     "truth": "dabas. Dare enim mihi per ordinatum affectum vole-",
+     "read": "dabas. Dare enim m ihi per ordinatum affectum vole-"
+    },
+    {
+     "line": "c0037_03",
+     "truth": "paene moriturus; vidisti, Deus meus, quoniam cu-",
+     "read": "paene moriturus; vidisti, Deus meus, quoniam cu-."
+    },
+    {
+     "line": "c0037_23",
+     "truth": "Rogo te, Deus meus, vellem scire, si tu etiam velles:",
+     "read": "Hogo te, Deus meus, vellem scire, si tu etiam velles:"
+    },
+    {
+     "line": "c0037_01",
+     "truth": "in te. Vidisti, Domine, cum adhuc puer essem, et",
+     "read": "in te. Vidisti, Domine, cum adhuc puer essem, et"
+    },
+    {
+     "line": "c0037_02",
+     "truth": "quodam die pressu stomachi repente aestuarem",
+     "read": "quodam die pressu stomachi repente aestuarem"
+    },
+    {
+     "line": "c0037_04",
+     "truth": "stos meus iam eras: quo motu animi et qua fide ba-",
+     "read": "stos meus iam eras: quo motu animi et qua fide ba-"
+    },
+    {
+     "line": "c0037_05",
+     "truth": "ptismum Christi tui, Dei et Domini mei, flagitavi a",
+     "read": "ptismum Christi tui, Dei et Domini mei, flagitavi a"
+    },
+    {
+     "line": "c0037_07",
+     "truth": "clesiae tuae. Et conturbata mater carnis meae, quo-",
+     "read": "clesiae tuae. Et conturbata mater carnis meae, quo-"
+    },
+    {
+     "line": "c0037_08",
+     "truth": "niam et sempiternam salutem meam carius parturie-",
+     "read": "niam et sempiternam salutem meam carius parturie-"
+    },
+    {
+     "line": "c0037_10",
+     "truth": "ut sacramentis salutaribus initiarer et abluerer, te,",
+     "read": "ut sacramentis salutaribus initiarer et abluerer, te,"
+    },
+    {
+     "line": "c0037_11",
+     "truth": "Domine Iesu, confitens in remissionem peccatorum,",
+     "read": "Domine Iesu, confitens in remissionem peccatorum,"
     },
     {
      "line": "c0037_15",

@@ -1,7 +1,7 @@
 {
- "about": "The OCR model ocr-vulgate.yml uses for the Vulgate (overrides tools/ocr/model.json). Trained by ocr-vulgate-train.yml on Genesis lines labeled from the Clementine text plus the checked Confessions lines; scored in ocr/vulgate/train/eval-v.txt (Vulgate held-out CER 3.40% -> 0.73%, WER 16.3% -> 3.5% vs the current model). Trained by https://github.com/cmorterud/verba/actions/runs/49713434369",
+ "about": "The OCR model ocr.yml uses for the Vulgate (overrides tools/ocr/model.json). Version 2, trained by ocr-vulgate-train.yml on 5,101 Vulgate lines whose every word is unflagged OCR or a reviewer's reading (sources/vulgate/corrections.json), from the 200 most-reviewed pages, plus the checked Confessions lines. Held-out Vulgate lines: CER 2.58% -> 1.60%, WER 7.2% -> 4.6% vs version 1 (ocr/vulgate/train/eval-v.txt); Confessions 0.65% -> 0.51%. Trained by https://github.com/cmorterud/verba/actions/runs/49951778794",
  "lang": "lat_verba",
  "asset": "lat_verba.traineddata",
- "sha256": "7ccff0f1791b06fa246523ee529f8b5e6ab1671e7d59f694f13e7c841867cc52",
- "release_tag": "ocr-model-lat-verba-vulgate-1"
+ "sha256": "43f20c5922016b03f004d17f9d636ee87553764f9ded3ada9ad9a5d4f6cf377c",
+ "release_tag": "ocr-model-lat-verba-vulgate-2"
 }
