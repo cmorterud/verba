@@ -1,5 +1,5 @@
 {
-  "about": "Corrections applied on top of Whitaker's WORDS data by tools/build_dictionary.py. Each entry matches dictionary lines by first stem and part of speech (and, optionally, the start of the original meaning) and replaces the fields given. freq is Whitaker's letter: A very common, B common, C fairly common, D uncommon, E rare, F very rare.",
+  "about": "Corrections applied on top of Whitaker's WORDS data by tools/build_dictionary.py. Each entry matches dictionary lines by first stem and part of speech (and, optionally, the start of the original meaning) and replaces the fields given. freq is Whitaker's letter: A very common, B common, C fairly common, D uncommon, E rare, F very rare. rank adds points to the entry's score in engine.js, to break a tie that frequency alone can't.",
   "corrections": [
     {
       "match": {
@@ -115,6 +115,37 @@
         "mean": "all, every; the whole of; each, every one (of a number); all (pl.);"
       },
       "why": "Whitaker leads with 'each', so omne read 'each'; James 1:2 omne gaudium = all joy"
+    },
+    {
+      "match": {
+        "stem": "ave",
+        "pos": "INTERJ"
+      },
+      "set": {
+        "freq": "A"
+      },
+      "why": "The angel's greeting (Luke 1:28 Ave gratia plena) and the Ave Maria: in Biblical and Church Latin Ave is almost always 'hail'. Rated C, it lost to the vocative of avus (grandfather) and avis (bird)."
+    },
+    {
+      "match": {
+        "stem": "peccat",
+        "pos": "N"
+      },
+      "set": {
+        "freq": "A"
+      },
+      "why": "peccatum, 'sin', is one of the commonest nouns of the Vulgate and the Fathers (Jn 1:29 qui tollit peccatum mundi); rated C, its forms were read as participles or the supine of pecco."
+    },
+    {
+      "match": {
+        "stem": "utrum",
+        "pos": "ADV"
+      },
+      "set": {
+        "freq": "A",
+        "rank": 3
+      },
+      "why": "'whether' opens every article of the Summa (Utrum Deus sit) and many questions in the Vulgate; Whitaker rates it B. Even at A it ties uter's neuter (80 points each), so rank 3 breaks the tie."
     }
   ]
 }

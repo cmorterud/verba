@@ -85,6 +85,13 @@ const FORMS = [
   ["anima", "anima, animae", "the soul (as the subject)"],
   ["essentia", "essentia, essentiae", "the essence (as the subject)"],
   ["veritas", "veritas, veritatis", "the truth (as the subject)"],
+  // the Biblical and Church sense first (tools/corrections.json)
+  ["Ave", "ave", null],
+  ["peccatum", "peccatum, peccati", "the sin (as the subject)"],
+  ["peccata", "peccatum, peccati"],
+  ["peccatorum", "peccatum, peccati", "of the sins"],
+  ["peccatis", "peccatum, peccati"],
+  ["Utrum", "utrum", "whether"],
 ];
 
 for (const [form, head, english, tag] of FORMS) {
@@ -100,11 +107,7 @@ for (const [form, head, english, tag] of FORMS) {
 // Known to be wrong today, for the Biblical and Church Latin reading. They run but don't fail
 // (todo); when one starts passing, move it up into FORMS.
 const WANTED = [
-  ["Ave", "ave", "hail (the greeting), not the vocative of avus, grandfather"],
-  ["peccatum", "peccatum, peccati", "sin, the noun, not the supine of pecco"],
-  ["peccata", "peccatum, peccati", "sins, not the participle of pecco"],
-  ["peccatorum", "peccatum, peccati", "of sins, not the participle of pecco"],
-  ["utrum", "utrum", "whether, as the Summa's articles open, not uter"],
+  // [form, headword, why]
 ];
 for (const [form, head, why] of WANTED) {
   test(`lookup: ${form} should be first read as ${head} (${why})`, { todo: true }, () => {
