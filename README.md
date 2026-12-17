@@ -2,7 +2,7 @@
 
 A Latin-to-English dictionary that understands every form of a word, plus the complete Latin Bible and St. Augustine's *Confessions* with tap-to-look-up.
 
-Live site: https://codymorterud.com/verba/
+Live site: https://verbalatin.org/ (it was at codymorterud.com/verba/ until December 2026; old links forward)
 
 ## What it does
 
@@ -19,14 +19,14 @@ Every view has its own link, so other sites (for example a rosary or prayer page
 
 | Link | Opens |
 | --- | --- |
-| `https://codymorterud.com/verba/#gratia` | Dictionary lookup of any form, here *gratia* |
-| `https://codymorterud.com/verba/word/gratia/` | The page for *gratia* (common words and the commonest forms have their own pages; see below) |
-| `https://codymorterud.com/verba/bible/lc/1/` | Luke, chapter 1 |
-| `https://codymorterud.com/verba/bible/lc/1/#v28` | Luke 1:28, highlighted |
-| `https://codymorterud.com/verba/confessions/1/` | *Confessions*, Book 1 |
-| `https://codymorterud.com/verba/confessions/1/#s1` | *Confessions*, Book 1 §1, highlighted |
-| `https://codymorterud.com/verba/#declensions-3` | 3rd declension chart |
-| `https://codymorterud.com/verba/#endings-ibus` | Ending finder for *-ibus* |
+| `https://verbalatin.org/#gratia` | Dictionary lookup of any form, here *gratia* |
+| `https://verbalatin.org/word/gratia/` | The page for *gratia* (common words and the commonest forms have their own pages; see below) |
+| `https://verbalatin.org/bible/lc/1/` | Luke, chapter 1 |
+| `https://verbalatin.org/bible/lc/1/#v28` | Luke 1:28, highlighted |
+| `https://verbalatin.org/confessions/1/` | *Confessions*, Book 1 |
+| `https://verbalatin.org/confessions/1/#s1` | *Confessions*, Book 1 §1, highlighted |
+| `https://verbalatin.org/#declensions-3` | 3rd declension chart |
+| `https://verbalatin.org/#endings-ibus` | Ending finder for *-ibus* |
 
 Book ids are the Vulgate abbreviations in lower case (`gn`, `ps`, `mt`, `jo`, `1cor`, `apc`); see `bible/books.json`. Psalms use the Vulgate numbering. The older one-page links (`#bible-lc-1-28`, `#conf-1-1`) still work and move to the new addresses.
 
