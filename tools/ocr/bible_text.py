@@ -630,6 +630,9 @@ def changes(rev):
                 "checked": "; ".join(how),
                 "second": second,
                 "kind": "not on the scan" if not nw else "only on the scan" if not o else "differs",
+                # the words on the scan: the new words, or for a word not on the scan the
+                # word after which it would be
+                "keys": [e[:5] for e in ents] or ([n_ent[j1 - 1][:5]] if j1 else []),
             })
     for k, kind in layout.items():
         by_kind[kind].append(k)

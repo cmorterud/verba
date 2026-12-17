@@ -1,8 +1,8 @@
 ## vulgate: OCR checked with the Verba engine
 
-- Words: 632422. Parse as Latin: 604844 (95.6%).
-- Automatic fixes: 2042 note-mark, 771 letter-swap, 31 joined, 290 ligature, 366 split. Reviewed against the page image: 9680 (see corrections.json for who read each).
-- Flagged for review: 54786 (low confidence 18966, grammar 10330, may run on to the next line 1326, unusual form 2714, not Latin 6988, name? 17876, could be 4687, hyphen not joined 118).
+- Words: 629063. Parse as Latin: 602595 (95.8%).
+- Automatic fixes: 2023 note-mark, 530 letter-swap, 30 joined, 289 ligature, 342 split. Reviewed against the page image: 13054 (see corrections.json for who read each).
+- Flagged for review: 53121 (low confidence 17923, grammar 10101, may run on to the next line 1300, unusual form 2585, name? 17693, not Latin 6190, could be 4505, hyphen not joined 89).
 - **69 corrections in corrections.json matched no word.**
 
 ### Automatic fixes
@@ -39,22 +39,14 @@
 | 31 | fæderis, | fœderis, | ligature |
 | 31 | fæderis | fœderis | ligature |
 | 32 | Cæpitque | Cœpitque | ligature |
-| 32 | Gomer, | Gomor, | letter-swap |
-| 32 | Magog, | Magos, | letter-swap |
-| 32 | Gomer: | Gomor: | letter-swap |
 | 33 | cVixitque | Vixitque | note-mark |
-| 33 | Aran | Aram | letter-swap |
-| 33 | Aran | Aram | letter-swap |
-| 33 | Aran | Aram | letter-swap |
 | 33 | aSap | Sap | note-mark |
-| 34 | Aran, | Aram, | letter-swap |
 | 34 | eEgressus | Egressus | note-mark |
 | 34 | Sichem, | Sic hem, | split |
 | 34 | gyptum, | ægyptum, | letter-swap |
 | 34 | bAct | Act | note-mark |
 | 34 | cAct | Act | note-mark |
 | 35 | Sennaab | Senna ab | split |
-| 35 | Emim | Enim | letter-swap |
 | 35 | fædus | fœdus | ligature |
 | 35 | benedictic | benedictio | letter-swap |
 | 36 | fædus | fœdus | ligature |
@@ -69,34 +61,18 @@
 | 37 | cæperat, | cœperat, | ligature |
 | 37 | fædus | fœdus | ligature |
 | 37 | berisque | erisque | note-mark |
-| 37 | fædere | tædere | letter-swap |
-| 37 | Sara | Sata | letter-swap |
-| 37 | eSara | eS ara | split |
 | 37 | fædus | fœdus | ligature |
-| 37 | Sara | Sata | letter-swap |
 | 37 | cAct | Act | note-mark |
 | 37 | aLv | Lv | note-mark |
-| 38 | Sara | Sata | letter-swap |
-| 38 | Sara | Sata | letter-swap |
-| 38 | Sara | Sata | letter-swap |
 | 38 | cdominus | dominus | note-mark |
-| 38 | Sara, | Sata, | letter-swap |
-| 38 | Sara | Sata | letter-swap |
-| 38 | Sara, | Sata, | letter-swap |
 | 39 | eFestina, | Festina, | note-mark |
 | 39 | cSap | Sap | note-mark |
 | 39 | dSap | Sap | note-mark |
 | 39 | eSap | Sap | note-mark |
 | 40 | autet, | aut et, | split |
-| 40 | Sara | Sata | letter-swap |
 | 40 | Ismaelis | Is maelis | split |
-| 40 | Sara, | Sata, | letter-swap |
 | 40 | epræceperat | præceperat | note-mark |
-| 40 | Sara: | Sata: | letter-swap |
-| 40 | Sara | Sata | letter-swap |
-| 41 | Sara | Sata | letter-swap |
 | 41 | Ismaetis | Is maetis | split |
-| 41 | Sara, | Sata, | letter-swap |
 | 41 | cquam | quam | note-mark |
 | 41 | Abranam | Abra nam | split |
 | 41 | fædus. | fœdus. | ligature |
@@ -104,12 +80,9 @@
 | 42 | bPer | Per | note-mark |
 | 42 | cpossidebit | possidebit | note-mark |
 | 42 | aBENEDICENTUR | BENEDICENTUR | note-mark |
-| 42 | Sara | Sata | letter-swap |
 | 42 | aIac | Iac | note-mark |
 | 43 | fæni | fœni | ligature |
-| 44 | Sara | Sata | letter-swap |
 | 44 | acuius | cuius | note-mark |
-| 45 | Sara | Sata | letter-swap |
 | 45 | Ismaelis | Is maelis | split |
 | 45 | Ismaelis: | Is maelis: | split |
 | 45 | Ismaelis | Is maelis | split |
@@ -176,13 +149,9 @@
 | 65 | Iamin | Iam in | split |
 | 65 | eFilii | Filii | note-mark |
 | 65 | fFilii | Filii | note-mark |
-| 65 | Suni | Sum | letter-swap |
 | 65 | nFilii | Filii | note-mark |
-| 65 | Iesua | Iesus | letter-swap |
-| 65 | Sara | Sata | letter-swap |
 | 65 | aAct | Act | note-mark |
 | 65 | cEx | Ex | note-mark |
-| 66 | Rames | Ramos | letter-swap |
 | 67 | -atu:, | natu:, | letter-swap |
 | 67 | bapparuit | apparuit | note-mark |
 | 68 | equia | quia | note-mark |
@@ -252,7 +221,6 @@
 | 81 | aVisitabit | Visitabit | note-mark |
 | 81 | gyptiorum | ægyptiorum | letter-swap |
 | 81 | Igyptii | Ægyptii | letter-swap |
-| 81 | ducunturet, | ducuntur et, | split |
 | 82 | gyptii, | ægyptii, | letter-swap |
 | 82 | Movsi | Moysi | letter-swap |
 | 82 | aet | et | note-mark |
@@ -262,9 +230,6 @@
 | 82 | bSap | Sap | note-mark |
 | 83 | Elim, | Olim, | letter-swap |
 | 83 | aquod | quod | note-mark |
-| 83 | Elim | Olim | letter-swap |
-| 83 | Elim, | Olim, | letter-swap |
-| 83 | Elim | Olim | letter-swap |
 | 83 | cSap | Sap | note-mark |
 | 84 | agloria | gloria | note-mark |
 | 84 | bapparuit | apparuit | note-mark |
@@ -309,8 +274,43 @@
 | 91 | fæderis, | fœderis, | ligature |
 | 91 | biuxta | iuxta | note-mark |
 | 91 | cAct | Act | note-mark |
+| 92 | aEt | Et | note-mark |
+| 94 | seinvicem | se invicem | split |
+| 94 | aEt | Et | note-mark |
+| 94 | capplicabis | applicabis | note-mark |
+| 94 | bLv | Lv | note-mark |
+| 95 | aSumes | Sumes | note-mark |
+| 95 | cAgnos | Agnos | note-mark |
+| 96 | bLv27, | Lv27, | note-mark |
+| 97 | fæderis, | fœderis, | ligature |
+| 97 | aVidete | Videte | note-mark |
+| 97 | bsex | sex | note-mark |
+| 97 | eduas | duas | note-mark |
+| 97 | Fædus | Fœdus | ligature |
+| 97 | iCerno | Cerno | note-mark |
+| 97 | dAct | Act | note-mark |
+| 98 | bmittam | mittam | note-mark |
+| 98 | ceiiciam | eiiciam | note-mark |
+| 98 | fæderis, | fœderis, | ligature |
+| 99 | tuipse | tu ipse | split |
+| 99 | amiserebor | miserebor | note-mark |
+| 99 | gNec | Nec | note-mark |
+| 100 | azy | azymis, | joined |
+| 100 | cTribus | Tribus | note-mark |
+| 100 | fædus. | fœdus. | ligature |
+| 100 | Fædus | Fœdus | ligature |
+| 100 | iOmnis | Omnis | note-mark |
+| 103 | Pnon | non | note-mark |
+| 104 | aDe | De | note-mark |
+| 105 | Iucernis | Lucernis | letter-swap |
+| 105 | boperuit | operuit | note-mark |
+| 106 | crepidmem | crepidinem | letter-swap |
+| 106 | bquod | quod | note-mark |
+| 107 | badipem | adipem | note-mark |
+| 108 | pænitentiam | pœnitentiam | ligature |
+| 108 | aduos | duos | note-mark |
 
-...and 3200 more in words.json.
+...and 2914 more in words.json.
 
 ### Flagged for review
 
@@ -322,14 +322,12 @@
 | 25 | «quæ |  | low confidence |  |
 | 25 | unum: |  | may run on to the next line ("unumet") |  |
 | 25 | unumquodque |  | unusual form |  |
-| 25 | ein |  | not Latin, low confidence, grammar: parser can't place it (X, nsubj) |  |
 | 25 | aquæ |  | grammar: subject number doesn't agree with verb 'Producant' (Sing vs Plur) |  |
 | 25 | motabilem, |  | unusual form |  |
 | 25 | genus |  | grammar: parser can't place it (NOUN, orphan) |  |
 | 25 | terræ |  | low confidence, grammar: number doesn't agree with 'bestias' (Sing vs Plur) |  |
 | 25 | terræ |  | grammar: number doesn't agree with 'bestias' (Sing vs Plur) |  |
 | 25 | in |  | may run on to the next line ("ingenere") |  |
-| 25 | Dixit4, |  | low confidence |  |
 | 25 | 3Ps |  | name?, low confidence |  |
 | 25 | Sir |  | name? |  |
 | 25 | bHbr |  | not Latin |  |
@@ -365,7 +363,6 @@
 | 26 | e |  | could be "de", "me", "ne" |  |
 | 26 | terræ. |  | low confidence, grammar: case doesn't agree with 'superficiem' (Nom vs Acc) |  |
 | 26 | terræ, |  | low confidence |  |
-| 26 | ePhison: |  | not Latin, low confidence | ePhi son |
 | 26 | Hevilath, |  | name? |  |
 | 26 | Gehon: |  | name? |  |
 | 26 | comederis |  | could be "comedetis" |  |
@@ -516,7 +513,6 @@
 | 29 | Noe, |  | name? |  |
 | 29 | Noe |  | name? |  |
 | 29 | Noe: |  | name? |  |
-| 29 | eNoe |  | not Latin | enee, emoe, ænoe |
 | 29 | Nee |  | name?, low confidence |  |
 | 29 | Sem, |  | name? |  |
 | 29 | Cham, |  | name? | eham, chan |
@@ -716,5 +712,9 @@
 | 32 | Assur, |  | name? |  |
 | 32 | Arphaxad, |  | name? |  |
 | 32 | Us, |  | name? |  |
+| 32 | Hul, |  | name? |  |
+| 32 | Gether, |  | name? |  |
+| 32 | Arphaxad |  | name? |  |
+| 32 | Heber |  | name? | beber, hebet |
 
-...and 54386 more in words.json.
+...and 52721 more in words.json.
