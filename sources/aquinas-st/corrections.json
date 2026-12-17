@@ -185820,5 +185820,96 @@
   "reading": "Quintum",
   "second_scan": "QGUINTUM",
   "by": "Claude Opus 5.5, second pass (from the page image)"
+ },
+ {
+  "leaf": 24,
+  "bbox": [
+   293,
+   866,
+   316,
+   891
+  ],
+  "ocr": "T",
+  "reading": "Et",
+  "second_scan": null,
+  "by": "Claude Opus 5.5, by hand from the page image (Ia q. 1)"
+ },
+ {
+  "leaf": 24,
+  "bbox": [
+   1203,
+   849,
+   1298,
+   885
+  ],
+  "ocr": "limiE",
+  "reading": "limitibus",
+  "second_scan": null,
+  "by": "Claude Opus 5.5, by hand from the page image (Ia q. 1)"
+ },
+ {
+  "leaf": 24,
+  "bbox": [
+   1164,
+   895,
+   1296,
+   966
+  ],
+  "ocr": "iprimo",
+  "reading": "primo",
+  "second_scan": null,
+  "by": "Claude Opus 5.5, by hand from the page image (Ia q. 1)"
+ },
+ {
+  "leaf": 24,
+  "bbox": [
+   1170,
+   955,
+   1230,
+   1003
+  ],
+  "ocr": "sit,",
+  "reading": "sit, et",
+  "second_scan": null,
+  "by": "Claude Opus 5.5, by hand from the page image (Ia q. 1)"
+ },
+ {
+  "leaf": 24,
+  "bbox": [
+   307,
+   1025,
+   405,
+   1062
+  ],
+  "ocr": "quae",
+  "reading": "quae se",
+  "second_scan": null,
+  "by": "Claude Opus 5.5, by hand from the page image (Ia q. 1)"
+ },
+ {
+  "leaf": 24,
+  "bbox": [
+   421,
+   1799,
+   423,
+   1801
+  ],
+  "ocr": ")",
+  "reading": "",
+  "second_scan": null,
+  "by": "Claude Opus 5.5, by hand from the page image (Ia q. 1)"
+ },
+ {
+  "leaf": 24,
+  "bbox": [
+   1063,
+   1778,
+   1298,
+   1867
+  ],
+  "ocr": "phirsonihormo",
+  "reading": "philosophicas disciplinas, aliam doctrinam haberi. Ad ea enim quae supra rationem sunt, homo",
+  "second_scan": null,
+  "by": "Claude Opus 5.5, by hand from the page image (Ia q. 1)"
  }
 ]

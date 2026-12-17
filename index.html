@@ -12,15 +12,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- seo: tools/site/build.js writes each generated page's own title, description, links and data here -->
 <title>Verba: Latin dictionary</title>
-<meta name="description" content="Look up any Latin word in any form and see what it means, what form it is, and what that form means in plain English. Read the Latin Vulgate Bible and St. Augustine's Confessions word by word, from scans of the printed editions.">
+<meta name="description" content="Look up any Latin word in any form and see what it means, what form it is, and what that form means in plain English. Read the Latin Vulgate Bible, St. Augustine's Confessions and St. Thomas Aquinas's Summa word by word, from scans of the printed editions.">
 <link rel="canonical" href="https://verbalatin.org/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Verba: Latin dictionary and Bible reader">
-<meta property="og:description" content="Look up any Latin word in any form, with plain-English grammar explanations, and read the Latin Bible word by word.">
+<meta property="og:description" content="Look up any Latin word in any form, with plain-English grammar explanations, and read the Latin Bible, Augustine and Aquinas word by word.">
 <meta property="og:url" content="https://verbalatin.org/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Verba","alternateName":"Verba: Latin dictionary","url":"https://verbalatin.org/","inLanguage":"en","description":"A Latin-to-English dictionary that understands every form of a word, with the Latin Vulgate Bible and St. Augustine's Confessions to read word by word."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Verba","alternateName":"Verba: Latin dictionary","url":"https://verbalatin.org/","inLanguage":"en","description":"A Latin-to-English dictionary that understands every form of a word, with the Latin Vulgate Bible, St. Augustine's Confessions and St. Thomas Aquinas's Summa Theologiae and Summa contra Gentiles to read word by word."}</script>
 <!-- /seo -->
-<meta name="claude:search" content="A Latin to English dictionary that parses any inflected Latin word, such as estis or amavit, and explains its grammar in plain English with a rough literal translation. Type without macrons or a Latin keyboard; misspellings get did-you-mean suggestions, and an English-to-Latin search is included. A Declensions tab charts all five noun declensions and the adjective patterns with endings highlighted, an ending finder shows every case an ending like -ibus can be, a Bible reader shows the full Latin Vulgate where tapping any word opens an inline lookup, a Confessions reader presents St. Augustine's Confessiones with tap-to-look-up, and a Bible check reports which words of the Latin Vulgate the dictionary recognizes. Pompeian red header with Roman capitals over white cards, like a study grammar.">
+<meta name="claude:search" content="A Latin to English dictionary that parses any inflected Latin word, such as estis or amavit, and explains its grammar in plain English with a rough literal translation. Type without macrons or a Latin keyboard; misspellings get did-you-mean suggestions, and an English-to-Latin search is included. A Declensions tab charts all five noun declensions and the adjective patterns with endings highlighted, an ending finder shows every case an ending like -ibus can be, a Bible reader shows the full Latin Vulgate where tapping any word opens an inline lookup, a Confessions reader presents St. Augustine's Confessiones with tap-to-look-up, Summa and Contra Gentiles readers present St. Thomas Aquinas's Summa Theologiae and Summa contra Gentiles the same way, and a Bible check reports which words of the Latin Vulgate the dictionary recognizes. Pompeian red header with Roman capitals over white cards, like a study grammar.">
 <meta name="theme-color" content="#9b1c1a">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -34,7 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=optional" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -42,16 +42,15 @@
 <header>
   <div class="wrap">
     <h1>Verba</h1>
-    <p>Look up any Latin word in any form, or read the Latin Bible and St. Augustine's Confessions and tap any word. See what it means, what form it is, and what that form means in plain English.</p>
+    <p class="intro">Look up any Latin word in any form, or read the Latin Bible, St. Augustine's Confessions and St. Thomas Aquinas and tap any word. See what it means, what form it is, and what that form means in plain English.</p>
+    <a class="tsearch" href="./" data-view="dict" data-focus aria-label="Look up a word"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Look up a word</span></a>
     <nav class="tabs" aria-label="Sections">
       <button type="button" data-view="dict" aria-current="page">Dictionary</button>
-      <button type="button" data-view="read">Read the Bible</button>
+      <button type="button" data-view="read">Bible</button>
       <button type="button" data-view="conf">Confessions</button>
       <button type="button" data-view="summa">Summa</button>
       <button type="button" data-view="scg">Contra Gentiles</button>
       <button type="button" data-view="decl">Grammar</button>
-      <button type="button" data-view="end">Ending finder</button>
-      <button type="button" data-view="bible">Bible check</button>
     </nav>
     <div id="dictCtl">
     <form id="f" autocomplete="off">
@@ -150,7 +149,8 @@
     </dl>
     <p class="fnote"><a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the texts were made</a> · <a href="https://github.com/cmorterud/verba/issues">Report a mistake</a></p>
     <p class="fnote fsmall">English glosses are rough, literal guides; read them in context. Dictionary: Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (<a href="https://github.com/cmorterud/verba/blob/main/WHITAKER-LICENCE.txt">free-use licence</a>). Code: <a href="https://github.com/cmorterud/verba">GitHub</a>, <a href="https://github.com/cmorterud/verba/blob/main/LICENSE">GPLv3</a>.</p>
-    <p class="fnote fsmall">Browse: <a href="bible/">Bible</a> · <a href="confessions/">Confessions</a> · <a href="summa/">Summa</a> · <a href="words/">Dictionary A to Z</a></p>
+    <p class="fnote fsmall">Browse: <a href="bible/">Bible</a> · <a href="confessions/">Confessions</a> · <a href="summa/">Summa</a> · <a href="scg/">Contra Gentiles</a> · <a href="words/">Dictionary A to Z</a></p>
+    <p class="fnote fsmall">Tools: <a href="#endings" data-view="end">Ending finder</a> · <a href="#bible-check" data-view="bible">Bible check</a> · <a href="#declensions" data-view="decl">Grammar guide</a></p>
   </div>
 </footer>
 
