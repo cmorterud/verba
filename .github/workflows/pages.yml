@@ -45,6 +45,7 @@ jobs:
             bible
             confessions
             summa
+            scg
             tools/site
 
       - uses: actions/setup-node@v4
