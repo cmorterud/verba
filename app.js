@@ -68,8 +68,9 @@ function showView(v, sub) {
   $("vRead").hidden = v !== "read";
   $("vConf").hidden = v !== "conf";
   $("vSumma").hidden = v !== "summa";
+  $("vScg").hidden = v !== "scg";
   if ($("vPage")) $("vPage").hidden = v !== "page";
-  if (v !== "read" && v !== "conf" && v !== "summa") closePop();
+  if (v !== "read" && v !== "conf" && v !== "summa" && v !== "scg") closePop();
   if (v === "page") document.title = firstTitle;
   else if (v !== "read" && v !== "conf" && v !== "dict") document.title = VerbaSite.title.home;
   $("dictCtl").hidden = v !== "dict";
@@ -79,6 +80,7 @@ function showView(v, sub) {
   if (v === "read") return renderRead(sub);
   if (v === "conf") return renderConf(sub);
   if (v === "summa") return renderSumma(sub);
+  if (v === "scg") return renderScg(sub);
   if (!en) return;
   if (v === "decl") {
     renderDecl();
@@ -533,6 +535,65 @@ function goSumma(delta) {
   renderSumma();
   window.scrollTo({ top: 0 });
 }
+// ---------- Summa contra Gentiles reader ----------
+// scg/index.json lists the books and their chapters ([n, title, paragraphs, n2?], n2 where
+// the Leonine prints two chapters as one); scg/<book>/<chapter>.json holds a chapter: its
+// title, the verse under a book's first chapter (motto), and its paragraphs.
+// tools/aquinas/scg.py makes these files.
+let scgIdx = null, gBook = 1, gCh = 1;
+const scgCache = new Map();
+const ROMAN4 = ["", "I", "II", "III", "IV"];
+try { const saved = JSON.parse(localStorage.getItem("verba-scg") || "null"); if (saved && saved.b) { gBook = saved.b; gCh = saved.c || 1; } } catch (e) {}
+async function loadScg() {
+  if (scgIdx) return scgIdx;
+  scgIdx = await getJSON("scg/index.json");
+  $("gBook").innerHTML = scgIdx.books.map((b) => `<option value="${b.n}">${esc(b.la)} (${ROMAN4[b.n]})</option>`).join("");
+  return scgIdx;
+}
+async function getScgCh(b, c) {
+  const k = b + "/" + c;
+  if (!scgCache.has(k)) scgCache.set(k, getJSON("scg/" + k + ".json").catch((e) => { scgCache.delete(k); throw e; }));
+  return scgCache.get(k);
+}
+const scgChLabel = (c) => c[3] ? c[0] + "–" + c[3] : String(c[0]);
+async function renderScg(para) {
+  const idx = await loadScg();
+  const book = idx.books.find((b) => b.n === gBook) || idx.books[0];
+  gBook = book.n;
+  if (!book.chs.some((c) => c[0] === gCh)) gCh = book.chs[0][0];
+  $("gBook").value = String(book.n);
+  $("gCh").innerHTML = book.chs.map((c) => `<option value="${c[0]}">Cap. ${scgChLabel(c)}${c[1] ? " — " + esc(c[1].length > 48 ? c[1].slice(0, 48) + "…" : c[1]) : ""}</option>`).join("");
+  $("gCh").value = String(gCh);
+  $("gText").innerHTML = `<p class="note">Loading…</p>`;
+  let d;
+  try { d = await getScgCh(book.n, gCh); } catch (e) { $("gText").innerHTML = `<p class="note">This chapter could not load (${esc(e.message)}).</p>`; return; }
+  const entry = book.chs.find((c) => c[0] === gCh);
+  $("gTitle").textContent = `Liber ${ROMAN4[book.n]}, cap. ${scgChLabel(entry)}${d.title ? ": " + d.title : ""}`;
+  const motto = d.motto ? `<p class="chsub"><i>${esc(d.motto)}</i></p>` : "";
+  $("gText").innerHTML = motto + d.paras.map((t, k) => `<p class="v" data-k="p${k + 1}" id="gp-${k + 1}"><a class="vn" href="${routeURL(`scg-${book.n}-${gCh}-${k + 1}`)}" title="Link to this paragraph">${k + 1}</a>${VerbaSite.verseHTML(norm, t, false)[0]}</p>`).join("");
+  const bi = idx.books.indexOf(book), ci = book.chs.indexOf(entry);
+  const at = (bj, cj) => `scg-${idx.books[bj].n}-${idx.books[bj].chs[cj][0]}`;
+  setNav(["gPrev", "gPrev2"], ci > 0 ? at(bi, ci - 1) : bi > 0 ? at(bi - 1, idx.books[bi - 1].chs.length - 1) : null);
+  setNav(["gNext", "gNext2"], ci < book.chs.length - 1 ? at(bi, ci + 1) : bi < idx.books.length - 1 ? at(bi + 1, 0) : null);
+  try { localStorage.setItem("verba-scg", JSON.stringify({ b: gBook, c: gCh })); } catch (e) {}
+  closePop();
+  if (para) {
+    const el = document.getElementById("gp-" + para);
+    if (el) el.scrollIntoView({ block: "start" });
+  }
+}
+function goScg(delta) {
+  if (!scgIdx) return;
+  let bi = scgIdx.books.findIndex((b) => b.n === gBook);
+  let ci = scgIdx.books[bi].chs.findIndex((c) => c[0] === gCh) + delta;
+  if (ci < 0) { if (bi === 0) return; bi--; ci = scgIdx.books[bi].chs.length - 1; }
+  else if (ci >= scgIdx.books[bi].chs.length) { if (bi === scgIdx.books.length - 1) return; bi++; ci = 0; }
+  gBook = scgIdx.books[bi].n;
+  gCh = scgIdx.books[bi].chs[ci][0];
+  setHash("scg-" + gBook + "-" + gCh, true);
+  renderScg();
+  window.scrollTo({ top: 0 });
+}
 let selW = null;
 function closePop() { $("pop").hidden = true; if (selW) selW.classList.remove("sel"); selW = null; }
 function popHTML(word) {
@@ -590,6 +651,7 @@ function wordPlace(span) {
   if ($("cText").contains(p)) return { text: "confessions", book: cBook, k: p.dataset.k, i, word: span.textContent };
   if ($("rText").contains(p)) return { text: "bible", book: rBook, k: p.dataset.k, i, word: span.textContent };
   if ($("sText").contains(p)) return { text: "summa", book: sPart + "-" + sQ, k: p.dataset.k, i, word: span.textContent };
+  if ($("gText").contains(p)) return { text: "scg", book: gBook + "-" + gCh, k: p.dataset.k, i, word: span.textContent };
   return null;
 }
 function cropHTML(scan, base, e, near, big) {
@@ -731,7 +793,9 @@ function run(q, push, noHash) {
     out.innerHTML = words.map((w) => wordHTML(w, words.length > 1)).join("");
   }
   if (readReturn) {
-    if (readReturn.view === "summa") {
+    if (readReturn.view === "scg") {
+      out.insertAdjacentHTML("afterbegin", `<div class="backbar"><a class="backlink" data-back href="${esc(routeURL("scg-" + readReturn.b + "-" + readReturn.c))}">‹ Back to Contra Gentiles ${ROMAN4[readReturn.b]}, cap. ${readReturn.c}</a></div>`);
+    } else if (readReturn.view === "summa") {
       out.insertAdjacentHTML("afterbegin", `<div class="backbar"><a class="backlink" data-back href="${esc(routeURL("summa-" + readReturn.p + "-" + readReturn.q))}">‹ Back to ${esc(SUMMA_AB[readReturn.p] || readReturn.p)}, q. ${readReturn.q}</a></div>`);
     } else if (readReturn.view === "conf") {
       out.insertAdjacentHTML("afterbegin", `<div class="backbar"><a class="backlink" data-back href="${esc(routeURL("conf-" + readReturn.b + (readReturn.s ? "-" + readReturn.s : "")))}">‹ Back to Confessions ${esc(readReturn.b)}${readReturn.s ? "." + readReturn.s : ""}</a></div>`);
@@ -765,6 +829,10 @@ $("sQ").addEventListener("change", () => { sQ = +$("sQ").value; setHash("summa-"
 $("sArt").addEventListener("change", () => { const el = document.getElementById("sa-" + $("sArt").value); if (el) el.scrollIntoView({ block: "start" }); });
 ["sPrev", "sPrev2"].forEach((id) => $(id).addEventListener("click", navClick(() => goSumma(-1))));
 ["sNext", "sNext2"].forEach((id) => $(id).addEventListener("click", navClick(() => goSumma(1))));
+$("gBook").addEventListener("change", () => { gBook = +$("gBook").value; gCh = -1; renderScg().then(() => setHash("scg-" + gBook + "-" + gCh, true)); window.scrollTo({ top: 0 }); });
+$("gCh").addEventListener("change", () => { gCh = +$("gCh").value; setHash("scg-" + gBook + "-" + gCh, true); renderScg(); window.scrollTo({ top: 0 }); });
+["gPrev", "gPrev2"].forEach((id) => $(id).addEventListener("click", navClick(() => goScg(-1))));
+["gNext", "gNext2"].forEach((id) => $(id).addEventListener("click", navClick(() => goScg(1))));
 $("cCap").addEventListener("change", () => { const el = document.getElementById("ccap-" + $("cCap").value); if (el) el.scrollIntoView({ block: "start" }); });
 ["cPrev", "cPrev2"].forEach((id) => $(id).addEventListener("click", navClick(() => goConfBook(-1))));
 ["cNext", "cNext2"].forEach((id) => $(id).addEventListener("click", navClick(() => goConfBook(1))));
@@ -781,6 +849,10 @@ document.addEventListener("keydown", (ev) => {
   if (view === "summa" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
     if (ev.key === "ArrowLeft") goSumma(-1);
     if (ev.key === "ArrowRight") goSumma(1);
+  }
+  if (view === "scg" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
+    if (ev.key === "ArrowLeft") goScg(-1);
+    if (ev.key === "ArrowRight") goScg(1);
   }
 });
 $("eq").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(renderEnd, 200); });
@@ -804,6 +876,7 @@ document.addEventListener("click", (ev) => {
     else if (v === "read") setHash("bible-" + rBook + "-" + rCh, true);
     else if (v === "conf") setHash("conf-" + cBook, true);
     else if (v === "summa") setHash("summa-" + sPart + "-" + sQ, true);
+    else if (v === "scg") setHash("scg-" + gBook + "-" + gCh, true);
     else if (v === "end") setHash($("eq").value ? "endings-" + slugWord($("eq").value) : "endings", true);
     showView(v);
     if (v === "dict") run($("q").value, true);
@@ -814,7 +887,7 @@ document.addEventListener("click", (ev) => {
   if (chipB) { if (tipChip === chipB && tipPinned) return hideTip(true); return showTip(chipB, true); }
   if (ev.target.closest("[data-tipclose]")) return hideTip(true);
   if (!$("tip").hidden && !ev.target.closest("#tip")) hideTip(true);
-  const wd = ev.target.closest("#rText .w, #cText .w, #sText .w");
+  const wd = ev.target.closest("#rText .w, #cText .w, #sText .w, #gText .w");
   if (wd) { ev.stopPropagation(); if (selW === wd) return closePop(); return openPop(wd); }
   if (ev.target.closest("[data-popclose]")) return closePop();
   const modified = ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button > 0;
@@ -825,6 +898,7 @@ document.addEventListener("click", (ev) => {
     const v = selW && selW.closest(".v");
     if (view === "conf") readReturn = { view: "conf", b: cBook, s: v ? v.id.slice(1) : "", y: window.scrollY };
     else if (view === "summa") readReturn = { view: "summa", p: sPart, q: sQ, y: window.scrollY };
+    else if (view === "scg") readReturn = { view: "scg", b: gBook, c: gCh, y: window.scrollY };
     else readReturn = { view: "read", b: rBook, c: rCh, v: v ? v.id.slice(1) : "", y: window.scrollY };
     closePop();
     return lookup(full.dataset.full);
@@ -836,6 +910,11 @@ document.addEventListener("click", (ev) => {
     const r = readReturn;
     readReturn = null;
     if (!r) return;
+    if (r.view === "scg") {
+      gBook = r.b; gCh = r.c;
+      setHash("scg-" + r.b + "-" + r.c, true);
+      return Promise.resolve(showView("scg")).then(() => window.scrollTo({ top: r.y || 0 }));
+    }
     if (r.view === "summa") {
       sPart = r.p; sQ = r.q;
       setHash("summa-" + r.p + "-" + r.q, true);
@@ -922,6 +1001,14 @@ function fromHash(force) {
     restore(showView("conf", s && y === null ? +s : undefined));
     return true;
   }
+  if (h === "scg" || h.startsWith("scg-")) {
+    readReturn = null;
+    const [, b, c, k] = h.split("-");
+    if (b && /^[1-4]$/.test(b)) gBook = +b;
+    if (c && /^\d+$/.test(c)) gCh = +c;
+    restore(showView("scg", k && y === null ? +k : undefined));
+    return true;
+  }
   if (h === "summa" || h.startsWith("summa-")) {
     readReturn = null;
     const [, p, q, a] = h.split("-");
@@ -941,7 +1028,7 @@ window.addEventListener("popstate", () => fromHash());
 window.addEventListener("hashchange", () => { fromHash(); countView(0); });
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
-const isReading = () => view === "read" || view === "conf" || view === "summa" || view === "page";
+const isReading = () => view === "read" || view === "conf" || view === "summa" || view === "scg" || view === "page";
 async function load() {
   try {
     const resp = await fetch("data.json");
@@ -967,7 +1054,7 @@ async function load() {
       return;
     }
     const r = currentRoute();
-    if (r === null || /^(bible|conf|summa)-/.test(r)) {
+    if (r === null || /^(bible|conf|summa|scg)-/.test(r)) {
       // left a reading page for the Dictionary before the dictionary loaded: draw it now
       showView(view);
       if (view === "dict") run(pending || $("q").value, true);
@@ -985,7 +1072,7 @@ async function load() {
 let loading = null;
 const ensureLoaded = () => loading || (loading = load());
 const wordPage = /^word\//.test(location.pathname.slice(ROOT.pathname.length));
-if (/^(bible|conf|summa)(-|$)|^confessions$/.test(lastRoute) || lastRoute === null || wordPage) {
+if (/^(bible|conf|summa|scg)(-|$)|^confessions$/.test(lastRoute) || lastRoute === null || wordPage) {
   fromHash(true);
   const soon = () => ("requestIdleCallback" in window ? requestIdleCallback(ensureLoaded, { timeout: 3000 }) : setTimeout(ensureLoaded, 1500));
   if (document.readyState === "complete") soon(); else window.addEventListener("load", soon, { once: true });

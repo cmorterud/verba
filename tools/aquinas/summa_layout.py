@@ -192,6 +192,15 @@ def is_question_heading(text):
     return heading_number(text, "QUAESTIO", "F")[0]
 
 
+def page_scale(page):
+    """The factor that brings the page's pixels to the type sizes above: the page's own
+    "pitch_scale" where the caller measured one (the Summa contra Gentiles volumes were
+    scanned at different sizes and crops: tools/aquinas/scg.py), else the scan's width."""
+    if page.get("pitch_scale"):
+        return page["pitch_scale"]
+    return REF_WIDTH / ((page.get("size") or [REF_WIDTH])[0] or REF_WIDTH)
+
+
 def pitch_by_line(page, skip=()):
     """{line index: median distance to the neighbouring lines of the same column}. Lines
     in skip (marginal notes that reorder_columns.py left in a column) are not counted."""
@@ -205,7 +214,7 @@ def pitch_by_line(page, skip=()):
             continue
         cols[b].append((y0, i))
     # in px at the usual scan width (tomus V was scanned larger)
-    scale = REF_WIDTH / ((page.get("size") or [REF_WIDTH])[0] or REF_WIDTH)
+    scale = page_scale(page)
     out = {}
     for b, ls in cols.items():
         ls.sort()
@@ -248,7 +257,7 @@ def join_split_headings(page):
     left half becomes the heading, with the whole text in line["heading_text"], and the
     right half a heading line. {line index: class}."""
     lines = page.get("lines", [])
-    scale = REF_WIDTH / ((page.get("size") or [REF_WIDTH])[0] or REF_WIDTH)
+    scale = page_scale(page)
     tall = [i for i, l in enumerate(lines) if l["words"] and max(w[4] - w[2] for w in l["words"]) * scale >= 55
             and not (l.get("block") or "").startswith("margin")]
     out = {}
@@ -322,7 +331,7 @@ def classify_page(page):
             continue
         # a heading with its number, or a bare "QUAESTIO" set large (its number on the next
         # line); a bare word in the running head's size is the running head
-        scale = REF_WIDTH / ((page.get("size") or [REF_WIDTH])[0] or REF_WIDTH)
+        scale = page_scale(page)
         tall = max((w[4] - w[2]) * scale for w in l["words"]) >= 60
         hq = heading_number(text, "QUAESTIO", "F") if QUAESTIO.match(text) else (False, None)
         ha = heading_number(text, "ARTICULUS", "M") if ARTICULUS.match(text) else (False, None)

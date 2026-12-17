@@ -182,6 +182,40 @@ missing from the Leonine tomes IV to XII: tome XII ends IIIa at question 90 and 
 Supplement after it. The text has not yet been checked word by word against the second
 scans (`ocr/aquinas-st-copy2`, which has no copy of tomes IX and X).
 
+### The Summa contra Gentiles
+
+`tools/aquinas/scg.py build` writes `scg/` from the Leonine OCR page files
+(`ocr/aquinas-scg/<leaf>.json`: tome XIII, books I and II, 1918; tome XIV, book III, 1926;
+tome XV, book IV, 1930). The stretches of each tome that hold each book are in
+`sources/aquinas-scg/scg.json`; the editors' prefaces, the appendices that reproduce the
+autograph's drafts, and the indices are left out. The Leonine pages are made like its Summa
+Theologiae pages, so the script reuses `summa.py`'s steps:
+
+1. Reading order as for the Summa, and where the column split cut a heading in two
+   ("Commentaria" | "Ferrariensis", "CAPITULUM" | "SEPTIMUM") both columns above it are
+   read before the heading and both below it after. Pieces of one printed line that the
+   OCR read as two (a run of italics) are put back together.
+2. Whose text: Thomas's text in the larger type, then the editors' readings of the
+   manuscripts ("7 ordinatorum] ordinandorum Gbcd"), then, from the heading "Commentaria
+   Ferrariensis", the commentary of Francis Sylvester of Ferrara, until the next CAPITULUM.
+   The line pitch tells the three types apart; each tome's scans are scaled to the Summa's
+   sizes (`pitch_scale` in scg.json). The editors' note under a heading on where the
+   autograph has the chapter ("A 4r a 42.", "sine titulo") is left out. The Leonine prints
+   the commentary on a long chapter in parts: Thomas's text that resumes after commentary
+   without a heading stays in the same chapter.
+3. Structure: books from the stretches; chapters from their CAPITULUM headings (ordinals
+   read by edit distance; a number the OCR cut short is taken from the order); paragraphs
+   from the printed indentation. Where the Leonine prints two chapters as one (I 51-52,
+   II 13-14, 28-29, 80-81, III 5-6, 8-9, 95-96, 136-137) the reader shows them as one. The
+   big ornamented initial that opens every chapter is not read by the OCR: the first word
+   is completed with the letter that makes it a word the volumes print elsewhere
+   ("ULTITUDINIS" -> "Multitudinis", rule "initial").
+4. Every word keeps its place on the scan in `scg/scan/aquinas-scg/<book>-<chapter>.json`.
+   Reviewed readings are in `sources/aquinas-scg/corrections.json`.
+
+`ocr/aquinas-scg/scg-report.md` counts chapters per book against the work's (102, 101, 163,
+97) and lists every place the script was unsure of.
+
 ## Mirroring scans to Cloudflare R2 (optional)
 
 If a library ever removes a scan, a mirror keeps the evidence. To turn it on, create an

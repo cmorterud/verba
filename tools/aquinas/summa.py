@@ -311,7 +311,8 @@ def line_tokens(leaf, line, col=None):
                 if p and out and not TRAIL_PUNCT.search(out[-1]["t"]):
                     out[-1]["t"] += p.group(0)
                 continue
-        elif h and base and len(LETTERS.findall(t)) <= 2 and w[4] < base - 0.3 * h and (w[4] - w[2]) < 0.7 * h:
+        elif h and base and len(LETTERS.findall(t)) <= 2 and w[4] < base - 0.3 * h and (w[4] - w[2]) < 0.7 * h \
+                and not t.endswith("-"):
             dropped.append(tok(w, leaf))  # a raised letter: a mark for the notes
             continue
         elif re.match(r"^[^\W\d_]+[\d*^]+[.,;:]*$", t) and not ROMAN.match(t):
@@ -792,18 +793,20 @@ def tokens_text(tokens):
 def proper_nouns(book):
     """Words Thomas's text capitalizes inside a sentence (Deus, Christus, Augustinus): kept
     capitalized when a heading in capitals is set as a sentence."""
+    return proper_nouns_from(t for q in book.questions for a in q["arts"] for _, toks in a["secs"] for t in toks)
+
+
+def proper_nouns_from(tokens):
+    """The words that a run of tokens capitalizes inside a sentence (also used by scg.py)."""
     seen, caps = Counter(), Counter()
-    for q in book.questions:
-        for a in q["arts"]:
-            for _, toks in a["secs"]:
-                prev = "."
-                for t in toks:
-                    w = re.sub(r"[^\w]", "", t["t"])
-                    if w and w.isalpha() and not t.get("rule") == "case" and not prev.endswith((".", "?", "!", ":")):
-                        seen[w.lower()] += 1
-                        if w[0].isupper() and not w.isupper():
-                            caps[w.lower()] += 1
-                    prev = t["t"]
+    prev = "."
+    for t in tokens:
+        w = re.sub(r"[^\w]", "", t["t"])
+        if w and w.isalpha() and not t.get("rule") == "case" and not prev.endswith((".", "?", "!", ":")):
+            seen[w.lower()] += 1
+            if w[0].isupper() and not w.isupper():
+                caps[w.lower()] += 1
+        prev = t["t"]
     return {w for w, n in seen.items() if n >= 3 and caps[w] / n > 0.8}
 
 

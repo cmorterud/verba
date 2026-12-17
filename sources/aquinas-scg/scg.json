@@ -1,0 +1,9 @@
+{
+ "about": "Where the Summa contra Gentiles is in the Leonine volumes (sources/aquinas-scg/scan-manifest.json): the leaves read by tools/aquinas/scg.py, in reading order, one stretch per book. Leaves are as in ocr/aquinas-scg (volume index x 10000 + leaf). Each stretch starts at the page with the book's first chapter heading and ends with the commentary on its last chapter; the editors' preface, the title pages and the indices are left out. pitch_scale brings each volume's line spacing to the type sizes of tools/aquinas/summa_layout.py (measured on the scans: Thomas ~54 px, the commentary ~45 px, the editors' readings ~35 px).",
+ "stretches": [
+  {"book": 1, "tomus": 13, "leaves": [77, 344], "chapters": 102, "pitch_scale": 1.01},
+  {"book": 2, "tomus": 13, "leaves": [345, 678], "chapters": 101, "pitch_scale": 1.01},
+  {"book": 3, "tomus": 14, "leaves": [10058, 10531], "chapters": 163, "pitch_scale": 1.02},
+  {"book": 4, "tomus": 15, "leaves": [20057, 20354], "chapters": 97, "pitch_scale": 0.94}
+ ]
+}

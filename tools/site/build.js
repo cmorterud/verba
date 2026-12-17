@@ -38,7 +38,7 @@ const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8
 // Everything the page loads. (bible/ and confessions/ also hold scan/, the maps from each word to
 // its place on the printed page.)
 const APP_FILES = ["app.css", "app.js", "site.js", "lookup.js", "engine.js", "english.js", "grammar.js",
-  "data.json", "vulgate-check.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "summa"];
+  "data.json", "vulgate-check.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "summa", "scg"];
 
 // ---------- the page template: index.html ----------
 const template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8")
