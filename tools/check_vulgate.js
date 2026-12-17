@@ -1,33 +1,34 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 const fs = require("fs"), path = require("path");
-// Checks every word of the Clementine Vulgate against the Verba dictionary engine.
-// Text: https://github.com/BibleGet-I-O/Clementine-Vulgate (src/utf8), from the Clementine Vulgate Project (public domain).
-// usage: node tools/check_vulgate.js <folder of Clementine Vulgate .lat files> [output.json] [engine.js] [data.json]
+// Checks every word of the site's Vulgate (bible/*.json: the Clementine Vulgate as printed in
+// Hetzenauer's 1914 edition, read from its scan; see PROVENANCE.md) against the Verba dictionary engine.
+// usage: node tools/check_vulgate.js [bible folder] [output.json] [engine.js] [data.json]
 const Engine = require(path.resolve(process.argv[4] || path.join(__dirname, "..", "engine.js")));
 const en = new Engine(JSON.parse(fs.readFileSync(process.argv[5] || path.join(__dirname, "..", "data.json"), "utf8")));
-const dir = process.argv[2];
-const files = fs.readdirSync(dir).filter((f) => f.endsWith(".lat"));
+const dir = process.argv[2] || path.join(__dirname, "..", "bible");
+const books = JSON.parse(fs.readFileSync(path.join(dir, "books.json"), "utf8"));
 const words = new Map(); // norm -> {count, lower, upper, forms:Set, refs:[]}
 let total = 0;
-for (const f of files) {
-  const book = f.replace(".lat", "");
-  for (const line of fs.readFileSync(path.join(dir, f), "utf8").split(/\r?\n/)) {
-    const m = line.match(/^(\d+:\d+)\s+(.*)$/);
-    if (!m) continue;
-    const text = m[2].replace(/<[^>]*>/g, " ").replace(/\u009c/g, "oe").replace(/\u008c/g, "Oe").replace(/[æ]/g, "ae").replace(/[Æ]/g, "Ae").replace(/œ/g, "oe").replace(/Œ/g, "Oe");
-    for (const tok of text.match(/[\p{L}]+/gu) || []) {
-      const plain = tok.normalize("NFD").replace(/[̀-ͯ]/g, "");
-      const n = Engine.norm(plain);
-      if (!n) continue;
-      total++;
-      let w = words.get(n);
-      if (!w) words.set(n, (w = { n, count: 0, lower: 0, upper: 0, forms: new Map(), refs: [] }));
-      w.count++;
-      if (/^[A-Z]/.test(plain)) w.upper++; else w.lower++;
-      w.forms.set(plain, (w.forms.get(plain) || 0) + 1);
-      if (w.refs.length < 3) w.refs.push(book + " " + m[1]);
+for (const b of books) {
+  const book = JSON.parse(fs.readFileSync(path.join(dir, b.id + ".json"), "utf8"));
+  book.ch.forEach((verses, c) => {
+    for (const [v, verse] of verses) {
+      const ref = `${b.code} ${c + 1}:${v}`;
+      const text = verse.replace(/æ/g, "ae").replace(/Æ/g, "Ae").replace(/œ/g, "oe").replace(/Œ/g, "Oe");
+      for (const tok of text.match(/[\p{L}]+/gu) || []) {
+        const plain = tok.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const n = Engine.norm(plain);
+        if (!n) continue;
+        total++;
+        let w = words.get(n);
+        if (!w) words.set(n, (w = { n, count: 0, lower: 0, upper: 0, forms: new Map(), refs: [] }));
+        w.count++;
+        if (/^[A-Z]/.test(plain)) w.upper++; else w.lower++;
+        w.forms.set(plain, (w.forms.get(plain) || 0) + 1);
+        if (w.refs.length < 3) w.refs.push(ref);
+      }
     }
-  }
+  });
 }
 console.error("tokens", total, "unique", words.size);
 const out = [];
@@ -68,5 +69,5 @@ const tokMissing = missing.reduce((a, w) => a + w.count, 0);
 const summary = { tricks, tokens: total, unique: words.size, uniqueFound: words.size - missing.length, tokensMissing: tokMissing, enclOnly: out.filter((w) => w.viaEnclitic).length };
 for (const c of ["name", "spelling", "word"]) summary[c] = { unique: missing.filter((w) => w.cat === c).length, tokens: missing.filter((w) => w.cat === c).reduce((a, w) => a + w.count, 0) };
 const outFile = process.argv[3] || path.join(__dirname, "..", "vulgate-check.json");
-fs.writeFileSync(outFile, JSON.stringify({ source: "Clementine Vulgate (Clementine Vulgate Project text)", checked: new Date().toLocaleDateString("en-CA"), summary, missing: json.sort((a, b) => b.c - a.c) }));
+fs.writeFileSync(outFile, JSON.stringify({ source: "Clementine Vulgate, Hetzenauer edition (Pustet 1914), read from its scan (bible/)", checked: new Date().toLocaleDateString("en-CA"), summary, missing: json.sort((a, b) => b.c - a.c) }));
 console.log(JSON.stringify(summary, null, 1));
