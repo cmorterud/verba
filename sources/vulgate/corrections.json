@@ -150852,10 +150852,10 @@
    766
   ],
   "ocr": "aAbraham",
-  "reading": "aAbraham",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "Abraham",
+  "by": "Claude Opus 5.5 (read from the page image)",
   "dispute": "Sir 44:20",
-  "note": "checked: printed in the text"
+  "note": "footnote letter d printed before the word, not part of it"
  },
  {
   "leaf": 686,
@@ -157011,360 +157011,6 @@
   "by": "Claude Haiku 5.5 (read from the page image)",
   "dispute": "Dn 3:78",
   "note": "the OCR missed the next word(s): Benedicite maria et flumina Domino"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   524,
-   414,
-   718,
-   454
-  ],
-  "ocr": "Domino:",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:79",
-  "note": "not Scripture text here: nine boxes in canticle main text vv 80-88"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   529,
-   529,
-   718,
-   570
-  ],
-  "ocr": "Domino:",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:79",
-  "note": "not Scripture text here: nine boxes in canticle main text vv 80-88"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   1197,
-   351,
-   1279,
-   391
-  ],
-  "ocr": "cæli",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:79",
-  "note": "not Scripture text here: nine boxes in canticle main text vv 80-88"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   1082,
-   585,
-   1279,
-   627
-  ],
-  "ocr": "Domino:",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:79",
-  "note": "not Scripture text here: nine boxes in canticle main text vv 80-88"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   707,
-   775,
-   810,
-   802
-  ],
-  "ocr": "servi",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:79",
-  "note": "not Scripture text here: nine boxes in canticle main text vv 80-88"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   522,
-   881,
-   717,
-   921
-  ],
-  "ocr": "Domino:",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:79",
-  "note": "not Scripture text here: nine boxes in canticle main text vv 80-88"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   520,
-   998,
-   716,
-   1039
-  ],
-  "ocr": "Domino:",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:79",
-  "note": "not Scripture text here: nine boxes in canticle main text vv 80-88"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   518,
-   1116,
-   715,
-   1156
-  ],
-  "ocr": "Domino:",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:79",
-  "note": "not Scripture text here: nine boxes in canticle main text vv 80-88"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   518,
-   1292,
-   704,
-   1336
-  ],
-  "ocr": "flammæ,",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:79",
-  "note": "not Scripture text here: nine boxes in canticle main text vv 80-88"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   2122,
-   240,
-   2279,
-   282
-  ],
-  "ocr": "sæcula.",
-  "reading": "sæcula. Benedicite omnes volucres cæli Domino",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Dn 3:80",
-  "note": "the OCR missed the next word(s): Benedicite omnes volucres cæli Domino"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   2121,
-   358,
-   2278,
-   399
-  ],
-  "ocr": "sæcula.",
-  "reading": "sæcula. Benedicite omnes bestiæ et pecora Domino",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Dn 3:81",
-  "note": "the OCR missed the next word(s): Benedicite omnes bestiæ et pecora Domino"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   2122,
-   591,
-   2280,
-   633
-  ],
-  "ocr": "sæcula.",
-  "reading": "sæcula.",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:81"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   2122,
-   650,
-   2279,
-   692
-  ],
-  "ocr": "sæcula.",
-  "reading": "sæcula.",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:81"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   2122,
-   709,
-   2280,
-   750
-  ],
-  "ocr": "sæcula.",
-  "reading": "sæcula.",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:81"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   2122,
-   767,
-   2280,
-   809
-  ],
-  "ocr": "sæcula.",
-  "reading": "sæcula.",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:81"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   2121,
-   826,
-   2279,
-   868
-  ],
-  "ocr": "sæcula.",
-  "reading": "laudate",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:81"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   1362,
-   820,
-   1529,
-   863
-  ],
-  "ocr": "laudate",
-  "reading": "et",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:81"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   1552,
-   828,
-   1593,
-   863
-  ],
-  "ocr": "et",
-  "reading": "superexaltate",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:81"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   1615,
-   824,
-   1919,
-   876
-  ],
-  "ocr": "superexaltate",
-  "reading": "eum",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:81"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   1942,
-   839,
-   2034,
-   866
-  ],
-  "ocr": "eum",
-  "reading": "in",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:81"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   2057,
-   826,
-   2098,
-   866
-  ],
-  "ocr": "in",
-  "reading": "sæcula.",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:81"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   2121,
-   944,
-   2279,
-   985
-  ],
-  "ocr": "sæcula.",
-  "reading": "sæcula.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Dn 3:83",
-  "note": "checked: \"Benedicat Israël Dominum laudet et superexaltet eum in sæcula Benedicite sacerdotes Domini Domino\" is not printed here"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   2122,
-   1061,
-   2280,
-   1102
-  ],
-  "ocr": "sæcula.",
-  "reading": "sæcula.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Dn 3:85",
-  "note": "checked: \"Benedicite servi Domini Domino laudate et superexaltate eum in sæcula Benedicite spiritus et animæ justorum Domino laudate et superexaltate eum in sæcula Benedicite sancti et humiles corde Domino laudate et superexaltate eum in sæcula Benedicite Anania Azaria Misaël Domino laudate et superexaltate eum in sæcula quia eruit nos de inferno\" is not printed here"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   1360,
-   1240,
-   1402,
-   1275
-  ],
-  "ocr": "et",
-  "reading": "et",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Dn 3:88",
-  "note": "checked: \"liberavit nos de medio ardentis flammæ et\" is not printed here"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   1940,
-   1251,
-   2025,
-   1279
-  ],
-  "ocr": "nos.",
-  "reading": "nos. Confitemini Domino quoniam bonus",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Dn 3:89",
-  "note": "the OCR missed the next word(s): Confitemini Domino quoniam bonus"
- },
- {
-  "leaf": 864,
-  "bbox": [
-   2182,
-   1355,
-   2278,
-   1396
-  ],
-  "ocr": "eius.",
-  "reading": "eius. Benedicite omnes religiosi Domino Deo deorum:",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Dn 3:90",
-  "note": "the OCR missed the next word(s): Benedicite omnes religiosi Domino Deo deorum:"
  },
  {
   "leaf": 865,
@@ -177331,5 +176977,128 @@
   "by": "Claude Haiku 5.5 (read from the page image)",
   "dispute": "Apc 22:21",
   "note": "not Scripture text: parallel reference line in the footnote area"
+ },
+ {
+  "leaf": 28,
+  "bbox": [
+   2110,
+   380,
+   2238,
+   431
+  ],
+  "ocr": "sUper",
+  "reading": "super",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "dispute": "Gn 4:12",
+  "note": "the s and uper sit either side of a fold in the leaf"
+ },
+ {
+  "leaf": 864,
+  "bbox": [
+   423,
+   823,
+   655,
+   863
+  ],
+  "ocr": "Denedicite",
+  "reading": "Benedicite",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "dispute": "Dn 3:79-90"
+ },
+ {
+  "leaf": 864,
+  "bbox": [
+   922,
+   821,
+   1279,
+   862
+  ],
+  "ocr": "animæiustorum",
+  "reading": "animæ iustorum",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "dispute": "Dn 3:79-90"
+ },
+ {
+  "leaf": 864,
+  "bbox": [
+   802,
+   762,
+   808,
+   768
+  ],
+  "ocr": "1.",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "dispute": "Dn 3:79-90",
+  "note": "a speck, not a word"
+ },
+ {
+  "leaf": 864,
+  "bbox": [
+   2053,
+   146,
+   2084,
+   186
+  ],
+  "ocr": "3,",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "dispute": "Dn 3:79-90",
+  "note": "running head (3, 79—4, 2), not Scripture text"
+ },
+ {
+  "leaf": 864,
+  "bbox": [
+   2112,
+   147,
+   2230,
+   188
+  ],
+  "ocr": "79—4,",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "dispute": "Dn 3:79-90",
+  "note": "running head (3, 79—4, 2), not Scripture text"
+ },
+ {
+  "leaf": 864,
+  "bbox": [
+   2259,
+   151,
+   2278,
+   183
+  ],
+  "ocr": "2",
+  "reading": "",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "dispute": "Dn 3:79-90",
+  "note": "running head (3, 79—4, 2), not Scripture text"
+ },
+ {
+  "leaf": 220,
+  "bbox": [
+   1330,
+   1950,
+   1383,
+   1990
+  ],
+  "ocr": "eE",
+  "reading": "E",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "dispute": "Jos 24:4",
+  "note": "footnote letter e printed before the word"
+ },
+ {
+  "leaf": 1120,
+  "bbox": [
+   293,
+   3496,
+   337,
+   3523
+  ],
+  "ocr": "aC",
+  "reading": "ac",
+  "by": "Claude Opus 5.5 (read from the page image)",
+  "dispute": "Act 28:15"
  }
 ]

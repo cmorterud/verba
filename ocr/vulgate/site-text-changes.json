@@ -1,13 +1,13 @@
 {
  "against": "b34bd49",
  "counts": {
-  "spelling": 2234,
+  "spelling": 2167,
   "spacing": 713,
-  "wording": 685
+  "wording": 679
  },
  "old_words": 612029,
- "new_words": 612219,
- "equal_words": 608098,
+ "new_words": 612288,
+ "equal_words": 608239,
  "wording": [
   {
    "where": "Gn 8:5",
@@ -8085,20 +8085,20 @@
    ]
   },
   {
-   "where": "Sir 44:20",
-   "old": "caro Abraham [] magnus pater",
-   "new": "caro Abraham [aAbraham] magnus pater",
+   "where": "Sir 44:19",
+   "old": "omnis caro [] Abraham magnus",
+   "new": "omnis caro [Abraham] Abraham magnus",
    "leaf": 686,
-   "checked": "aAbraham → by Claude Haiku 5.5 (read from the page image)",
-   "second": "reads 4Abraham",
+   "checked": "",
+   "second": "agrees",
    "kind": "only on the scan",
    "keys": [
     [
      686,
-     335,
-     726,
-     565,
-     766
+     113,
+     729,
+     315,
+     754
     ]
    ]
   },
@@ -8122,12 +8122,12 @@
   },
   {
    "where": "Sir 48:19",
-   "old": "aquam puteum [In] diebus ipsius",
-   "new": "aquam puteum [e di aIn] diebus ipsius",
+   "old": "aquam puteum [] In diebus",
+   "new": "aquam puteum [e di] In diebus",
    "leaf": 689,
    "checked": "",
    "second": "not lined up",
-   "kind": "differs",
+   "kind": "only on the scan",
    "keys": [
     [
      689,
@@ -8142,13 +8142,6 @@
      3347,
      2045,
      3379
-    ],
-    [
-     690,
-     321,
-     275,
-     389,
-     315
     ]
    ]
   },
@@ -9404,117 +9397,6 @@
    ]
   },
   {
-   "where": "Dn 3:81",
-   "old": "in sæcula [Benedicite filii hominum Domino] laudate et",
-   "new": "in sæcula [sæcula sæcula sæcula sæcula] laudate et",
-   "leaf": 864,
-   "checked": "sæcula. → by Claude Sonnet 5.5 (read from the page image); sæcula. → by Claude Sonnet 5.5 (read from the page image); sæcula. → by Claude Sonnet 5.5 (read from the page image); sæcula. → by Claude Sonnet 5.5 (read from the page image)",
-   "second": "agrees",
-   "kind": "differs",
-   "keys": [
-    [
-     864,
-     2122,
-     591,
-     2280,
-     633
-    ],
-    [
-     864,
-     2122,
-     650,
-     2279,
-     692
-    ],
-    [
-     864,
-     2122,
-     709,
-     2280,
-     750
-    ],
-    [
-     864,
-     2122,
-     767,
-     2280,
-     809
-    ]
-   ]
-  },
-  {
-   "where": "Dn 3:83",
-   "old": "in sæcula [Benedicat Israël Dominum laudet et superexaltet eum in sæcula Benedicite sacerdotes Domini Domino] laudate et",
-   "new": "in sæcula [] laudate et",
-   "leaf": 864,
-   "checked": "",
-   "second": "",
-   "kind": "not on the scan",
-   "keys": [
-    [
-     864,
-     2057,
-     826,
-     2098,
-     866
-    ]
-   ]
-  },
-  {
-   "where": "Dn 3:85",
-   "old": "in sæcula [Benedicite servi Domini Domino] laudate et",
-   "new": "in sæcula [] laudate et",
-   "leaf": 864,
-   "checked": "",
-   "second": "",
-   "kind": "not on the scan",
-   "keys": [
-    [
-     864,
-     2121,
-     944,
-     2279,
-     985
-    ]
-   ]
-  },
-  {
-   "where": "Dn 3:86",
-   "old": "in sæcula [Benedicite spiritus et animæ justorum Domino laudate et superexaltate eum in sæcula Benedicite sancti et humiles corde Domino laudate et superexaltate eum in sæcula Benedicite Anania Azaria Misaël Domino laudate et superexaltate eum in sæcula quia eruit nos de inferno] et salvos",
-   "new": "in sæcula [] et salvos",
-   "leaf": 864,
-   "checked": "",
-   "second": "",
-   "kind": "not on the scan",
-   "keys": [
-    [
-     864,
-     2122,
-     1061,
-     2280,
-     1102
-    ]
-   ]
-  },
-  {
-   "where": "Dn 3:88",
-   "old": "manu mortis [et liberavit nos de medio ardentis flammæ] et de",
-   "new": "manu mortis [] et de",
-   "leaf": 864,
-   "checked": "",
-   "second": "",
-   "kind": "not on the scan",
-   "keys": [
-    [
-     864,
-     1957,
-     1179,
-     2112,
-     1228
-    ]
-   ]
-  },
-  {
    "where": "Dn 8:3",
    "old": "Et levavi [oculus] meos et",
    "new": "Et levavi [oculos] meos et",
@@ -9655,24 +9537,6 @@
      2537,
      768,
      2579
-    ]
-   ]
-  },
-  {
-   "where": "Hab 3:1",
-   "old": "omnis terra [Oratio Habacuc prophetæ pro ignorantiis] Domine audivi",
-   "new": "omnis terra [] Domine audivi",
-   "leaf": 908,
-   "checked": "",
-   "second": "",
-   "kind": "not on the scan",
-   "keys": [
-    [
-     908,
-     1938,
-     2921,
-     2057,
-     2958
     ]
    ]
   },
