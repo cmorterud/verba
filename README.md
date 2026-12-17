@@ -2,7 +2,7 @@
 
 A Latin-to-English dictionary that understands every form of a word, plus the complete Latin Bible and St. Augustine's *Confessions* with tap-to-look-up.
 
-Live site: https://codymorterud.com/verba/
+Live site: https://verbalatin.org/ (it was at codymorterud.com/verba/ until December 2026; old links forward)
 
 ## What it does
 
@@ -19,14 +19,14 @@ Every view has its own link, so other sites (for example a rosary or prayer page
 
 | Link | Opens |
 | --- | --- |
-| `https://codymorterud.com/verba/#gratia` | Dictionary lookup of any form, here *gratia* |
-| `https://codymorterud.com/verba/word/gratia/` | The page for *gratia* (common words and the commonest forms have their own pages; see below) |
-| `https://codymorterud.com/verba/bible/lc/1/` | Luke, chapter 1 |
-| `https://codymorterud.com/verba/bible/lc/1/#v28` | Luke 1:28, highlighted |
-| `https://codymorterud.com/verba/confessions/1/` | *Confessions*, Book 1 |
-| `https://codymorterud.com/verba/confessions/1/#s1` | *Confessions*, Book 1 §1, highlighted |
-| `https://codymorterud.com/verba/#declensions-3` | 3rd declension chart |
-| `https://codymorterud.com/verba/#endings-ibus` | Ending finder for *-ibus* |
+| `https://verbalatin.org/#gratia` | Dictionary lookup of any form, here *gratia* |
+| `https://verbalatin.org/word/gratia/` | The page for *gratia* (common words and the commonest forms have their own pages; see below) |
+| `https://verbalatin.org/bible/lc/1/` | Luke, chapter 1 |
+| `https://verbalatin.org/bible/lc/1/#v28` | Luke 1:28, highlighted |
+| `https://verbalatin.org/confessions/1/` | *Confessions*, Book 1 |
+| `https://verbalatin.org/confessions/1/#s1` | *Confessions*, Book 1 §1, highlighted |
+| `https://verbalatin.org/#declensions-3` | 3rd declension chart |
+| `https://verbalatin.org/#endings-ibus` | Ending finder for *-ibus* |
 
 Book ids are the Vulgate abbreviations in lower case (`gn`, `ps`, `mt`, `jo`, `1cor`, `apc`); see `bible/books.json`. Psalms use the Vulgate numbering. The older one-page links (`#bible-lc-1-28`, `#conf-1-1`) still work and move to the new addresses.
 
@@ -54,10 +54,10 @@ Everything runs in the browser; there is no server. The app is one page (`index.
 
 `.github/workflows/pages.yml` builds the site on every push to `main` and publishes it with GitHub Pages (Settings > Pages > Source must be "GitHub Actions"). The build, `node tools/site/build.js _site`, takes about 15 seconds and writes:
 
-- the app's files, and a page per Bible chapter (`bible/ps/22/`), Confessions book (`confessions/10/`) and dictionary word (`word/amo/`: headwords Whitaker marks as common, and the 3,000 commonest forms in the texts), with its own title, description, canonical link and structured data (schema.org), and the text already drawn, so it shows before any script runs;
-- lists that link them all (`bible/`, `confessions/`, `words/a/`...), `sitemap.xml`, and `404.html`, which sends old or mistyped chapter addresses to the main page.
+- the app's files, and a page per Bible chapter (`bible/ps/22/`), Confessions book (`confessions/10/`), question of the Summa (`summa/ia/2/`, articles at `#a3`) and dictionary word (`word/amo/`: headwords Whitaker marks as common, and the 3,000 commonest forms in the texts), with its own title, description, canonical link and structured data (schema.org), and the text already drawn, so it shows before any script runs;
+- lists that link them all (`bible/`, `confessions/`, `summa/`, `words/a/`...), `sitemap.xml`, and `404.html`, which sends old or mistyped chapter addresses to the main page.
 
-About 10,500 pages, 390 MB. The generated pages stay out of git (`_site/` is ignored). To add a kind of page (the Summa, say), add a file to `tools/site/collections/`; `build.js` explains the interface.
+About 11,100 pages, 550 MB. The generated pages stay out of git (`_site/` is ignored). To add a kind of page (the Summa, say), add a file to `tools/site/collections/`; `build.js` explains the interface.
 
 ## Rebuilding the data
 

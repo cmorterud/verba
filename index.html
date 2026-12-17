@@ -13,12 +13,12 @@
 <!-- seo: tools/site/build.js writes each generated page's own title, description, links and data here -->
 <title>Verba: Latin dictionary</title>
 <meta name="description" content="Look up any Latin word in any form and see what it means, what form it is, and what that form means in plain English. Read the Latin Vulgate Bible and St. Augustine's Confessions word by word, from scans of the printed editions.">
-<link rel="canonical" href="https://codymorterud.com/verba/">
+<link rel="canonical" href="https://verbalatin.org/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Verba: Latin dictionary and Bible reader">
 <meta property="og:description" content="Look up any Latin word in any form, with plain-English grammar explanations, and read the Latin Bible word by word.">
-<meta property="og:url" content="https://codymorterud.com/verba/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Verba","alternateName":"Verba: Latin dictionary","url":"https://codymorterud.com/verba/","inLanguage":"en","description":"A Latin-to-English dictionary that understands every form of a word, with the Latin Vulgate Bible and St. Augustine's Confessions to read word by word."}</script>
+<meta property="og:url" content="https://verbalatin.org/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Verba","alternateName":"Verba: Latin dictionary","url":"https://verbalatin.org/","inLanguage":"en","description":"A Latin-to-English dictionary that understands every form of a word, with the Latin Vulgate Bible and St. Augustine's Confessions to read word by word."}</script>
 <!-- /seo -->
 <meta name="claude:search" content="A Latin to English dictionary that parses any inflected Latin word, such as estis or amavit, and explains its grammar in plain English with a rough literal translation. Type without macrons or a Latin keyboard; misspellings get did-you-mean suggestions, and an English-to-Latin search is included. A Declensions tab charts all five noun declensions and the adjective patterns with endings highlighted, an ending finder shows every case an ending like -ibus can be, a Bible reader shows the full Latin Vulgate where tapping any word opens an inline lookup, a Confessions reader presents St. Augustine's Confessiones with tap-to-look-up, and a Bible check reports which words of the Latin Vulgate the dictionary recognizes. Pompeian red header with Roman capitals over white cards, like a study grammar.">
 <meta name="theme-color" content="#9b1c1a">
@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:site_name" content="Verba">
-<meta property="og:image" content="https://codymorterud.com/verba/assets/og.png">
+<meta property="og:image" content="https://verbalatin.org/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Verba: a Latin dictionary showing the forms of hic, haec, hoc with hoc highlighted">
@@ -140,9 +140,17 @@
 
 <footer>
   <div class="wrap">
-    Dictionary and grammar data come from William Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (about 39,000 entries), which he released freely for any use. The Bible text is the Clementine Vulgate in Michael Hetzenauer's public domain edition (Ratisbon and Rome: Pustet, 1914), read word by word from <a href="https://archive.org/details/bibliasacravulga00helzuoft">its scan at the Internet Archive</a>; the chapters and verses were first placed by lining it up with the <a href="https://vulsearch.sourceforge.net/">Clementine Vulgate Project</a>'s text. St. Augustine's <i>Confessiones</i> is the public domain Leipzig (Tauchnitz) edition of 1837, read word by word from <a href="https://archive.org/details/saureliiaugustin00augu">its scan at the Internet Archive</a> (<a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">how</a>). St. Thomas Aquinas's <i>Summa Theologiae</i> is the public domain Leonine edition (Rome, 1888 to 1906), read from the scans at the Internet Archive. His <i>Summa contra Gentiles</i> is the Leonine edition too (Rome, 1918 to 1930), read the same way. The English translations are rough, literal guides built from each entry's first meaning. Always read them in context.
-    <p class="srcline">Browse: <a href="bible/">the Bible, chapter by chapter</a> · <a href="confessions/">the Confessions, book by book</a> · <a href="words/">the dictionary, A to Z</a></p>
-    <p class="srcline"><a href="https://github.com/cmorterud/verba">Source code on GitHub</a> · Code: <a href="https://github.com/cmorterud/verba/blob/main/LICENSE">GPLv3</a> · Dictionary: <a href="https://github.com/cmorterud/verba/blob/main/WHITAKER-LICENCE.txt">Whitaker's free-use licence</a> · Bible: public domain · Confessions: public domain (1837 edition) · Summa and Contra Gentiles: public domain (Leonine edition) · Found a mistake? <a href="https://github.com/cmorterud/verba/issues">Report it</a></p>
+    <h2 class="fhead">Where the texts come from</h2>
+    <p class="fnote">Each Latin word is read from a scan of a public domain printed edition. Tap a word and choose "See it on the printed page" to check it.</p>
+    <dl class="fsrc">
+      <dt>Bible</dt><dd>Clementine Vulgate, ed. Hetzenauer (Ratisbon and Rome: Pustet, 1914). <a href="https://archive.org/details/bibliasacravulga00helzuoft">Scan</a>. Verses placed with the <a href="https://vulsearch.sourceforge.net/">Clementine Vulgate Project</a>'s text.</dd>
+      <dt>Confessions</dt><dd>St. Augustine, <i>Confessiones</i> (Leipzig: Tauchnitz, 1837). <a href="https://archive.org/details/saureliiaugustin00augu">Scan</a></dd>
+      <dt>Summa</dt><dd>St. Thomas Aquinas, <i>Summa Theologiae</i>, Leonine edition (Rome, 1888 to 1906). Scans of tomes <a href="https://archive.org/details/operaomniaiussui04thom">IV</a> <a href="https://archive.org/details/operaomniaiussu05thom">V</a> <a href="https://archive.org/details/operaomniaiussui06thom">VI</a> <a href="https://archive.org/details/operaomniaiussui07thom">VII</a> <a href="https://archive.org/details/operaomniaiussui08thom">VIII</a> <a href="https://archive.org/details/operaomniaiussui09thom">IX</a> <a href="https://archive.org/details/operaomniaiussui10thom">X</a> <a href="https://archive.org/details/operaomniaiussui11thom">XI</a> <a href="https://archive.org/details/operaomniaiussui12thom">XII</a></dd>
+      <dt>Contra Gentiles</dt><dd>St. Thomas Aquinas, <i>Summa contra Gentiles</i>, Leonine edition (Rome, 1918 to 1930). Scans of tomes <a href="https://archive.org/details/operaomniaiussui13thom">XIII</a> <a href="https://archive.org/details/ilide.info-sancti-thomae-aquinatis-doctoris-angelici-opera-omnia-iussu-impensaqu">XIV</a> <a href="https://archive.org/details/sanctithomaeaqui0015unse">XV</a></dd>
+    </dl>
+    <p class="fnote"><a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the texts were made</a> · <a href="https://github.com/cmorterud/verba/issues">Report a mistake</a></p>
+    <p class="fnote fsmall">English glosses are rough, literal guides; read them in context. Dictionary: Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (<a href="https://github.com/cmorterud/verba/blob/main/WHITAKER-LICENCE.txt">free-use licence</a>). Code: <a href="https://github.com/cmorterud/verba">GitHub</a>, <a href="https://github.com/cmorterud/verba/blob/main/LICENSE">GPLv3</a>.</p>
+    <p class="fnote fsmall">Browse: <a href="bible/">Bible</a> · <a href="confessions/">Confessions</a> · <a href="summa/">Summa</a> · <a href="words/">Dictionary A to Z</a></p>
   </div>
 </footer>
 

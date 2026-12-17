@@ -226,7 +226,13 @@ table.guide td,table.guide th{white-space:normal}
 @media(max-width:600px){.pop{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:100%;border-radius:16px 16px 0 0;max-height:62vh;padding-bottom:calc(14px + env(safe-area-inset-bottom))}}
 footer{border-top:1px solid var(--line);padding:18px 16px 30px;color:var(--mute);font-size:14px}
 footer a{color:inherit}
-footer .srcline{margin:10px 0 0}
+footer .fhead{font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--ink);margin:0 0 6px}
+footer .fnote{margin:8px 0 0}
+footer .fsmall{font-size:13px}
+footer .fsrc{font-size:14px;display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:10px 0 0}
+footer .fsrc dt{font-weight:600;color:var(--ink)}
+footer .fsrc dd{margin:0}
+@media(max-width:600px){footer .fsrc{grid-template-columns:1fr;gap:0}footer .fsrc dd{margin:0 0 8px}}
 /* generated list pages: books and chapters, words A to Z (tools/site/build.js) */
 #vPage .lh{font-size:22px;margin:26px 0 8px}
 #vPage .lbook{margin:0 0 14px}

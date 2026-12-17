@@ -6,6 +6,7 @@
 // Addresses. Every view has a "route name" (the part after # in the old one-page links):
 //   bible-lc-1, bible-lc-1-28   -> bible/lc/1/, bible/lc/1/#v28
 //   conf-1, conf-1-5            -> confessions/1/, confessions/1/#s5
+//   summa-ia-2, summa-ia-2-3    -> summa/ia/2/, summa/ia/2/#a3 (question 0 is a part's prologue)
 //   word/<slug>/                -> the dictionary lookup of <slug> (a generated word page)
 //   anything else (gratia, declensions-3, endings-ibus, bible-check) -> ./#name
 // Addresses are relative to the site's root, which every page names in <base href>.
@@ -17,6 +18,7 @@
     let m;
     if ((m = /^bible-([0-9a-z]+)-(\d+)(?:-(\d+))?$/.exec(name))) return `bible/${m[1]}/${m[2]}/` + (m[3] ? "#v" + m[3] : "");
     if ((m = /^conf-(\d+)(?:-(\d+))?$/.exec(name))) return `confessions/${m[1]}/` + (m[2] ? "#s" + m[2] : "");
+    if ((m = /^summa-([a-z]+)-(\d+)(?:-(\d+))?$/.exec(name))) return `summa/${m[1]}/${m[2]}/` + (m[3] ? "#a" + m[3] : "");
     return name ? "./#" + name : "./";
   }
   // rel: the path below the site root ("", "index.html", "bible/lc/1/"); hash: location.hash.
@@ -33,6 +35,10 @@
     if ((m = /^confessions\/(\d+)\/(?:index\.html)?$/.exec(rel))) {
       const s = /^s(\d+)$/.exec(h);
       return `conf-${m[1]}` + (s ? "-" + s[1] : "");
+    }
+    if ((m = /^summa\/([a-z]+)\/(\d+)\/(?:index\.html)?$/.exec(rel))) {
+      const a = /^a(\d+)$/.exec(h);
+      return `summa-${m[1]}-${m[2]}` + (a ? "-" + a[1] : "");
     }
     if ((m = /^word\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(rel))) return m[1];
     return null;
@@ -90,6 +96,33 @@
       return hd + body;
     }).join("");
   }
+  // ---------- Summa Theologiae ----------
+  // summa/index.json lists the parts and their questions ([n, title, articles]); summa/<part>/<q>.json
+  // holds a question: title, intro (prologue) and articles, each a list of [section, text], the
+  // section being o1, o2 ... (objections), sc (sed contra), r (respondeo), ad1, ad2 ... (replies).
+  const SUMMA_AB = { ia: "Ia", iaiiae: "Ia-IIae", iiaiiae: "IIa-IIae", iiia: "IIIa", suppl: "Suppl." };
+  function summaLabel(key) {
+    const m = /^([a-z]+)(\d*)/.exec(key);
+    if (m[1] === "o") return "Obj. " + m[2];
+    if (m[1] === "sc") return m[2] ? "Sed contra " + m[2] : "Sed contra";
+    if (m[1] === "r") return "Resp.";
+    if (m[1] === "ad") return "Ad " + m[2];
+    return key;
+  }
+  const short = (t, n) => (t.length > n ? t.slice(0, n) + "…" : t);
+  const summaHeading = (part, q, title) => (SUMMA_AB[part.id] || part.id) + (q ? `, q. ${q}${title ? ": " + title : ""}` : ", Prologus");
+  const summaPartOptions = (idx) => idx.parts.map((p) => `<option value="${p.id}">${esc(p.la)} (${esc(SUMMA_AB[p.id] || p.id)})</option>`).join("");
+  const summaQOptions = (part) => part.qs.map(([n, t]) => `<option value="${n}">${n ? "Q. " + n + " — " + esc(short(t, 48)) : "Prologus"}</option>`).join("");
+  const summaArtOptions = (d) => d.arts.map((a) => `<option value="${a.n}">Art. ${a.n}${a.title ? " — " + esc(short(a.title, 48)) : ""}</option>`).join("");
+  function summaHTML(norm, partId, q, d) {
+    const intro = d.intro ? `<p class="v" data-k="i">${verseHTML(norm, d.intro, false)[0]}</p>` : "";
+    return intro + d.arts.map((a) => {
+      const hd = `<h2 class="chhd" id="a${a.n}">Articulus ${a.n}</h2>` + (a.title ? `<p class="chsub">${esc(a.title)}</p>` : "");
+      const body = a.secs.map(([key, t]) => `<p class="v" data-k="a${a.n}.${esc(key)}"><a class="vn slbl" href="${routeURL(`summa-${partId}-${q}-${a.n}`)}" title="Link to this article">${summaLabel(key)}</a>${verseHTML(norm, t, false)[0]}</p>`).join("");
+      return hd + body;
+    }).join("");
+  }
+
   const confTitle = (b) => "Confessions, " + b.en + " (" + b.la + ")";
   // the browser tab title of each kind of page (the generator writes the same ones)
   const title = {
@@ -97,6 +130,7 @@
     bible: (b, c) => chapterTitle(b, c) + " in Latin (Vulgate) | Verba",
     conf: (b) => "Augustine's Confessions, " + b.en + " in Latin | Verba",
     word: (q) => q + ": Latin meaning and grammar | Verba",
+    summa: (part, q, title) => "Summa Theologiae " + summaHeading(part, q, title) + " | Verba",
   };
   // the readers' menus
   const bookOptions = (books) => [["OT", "Old Testament"], ["NT", "New Testament"]].map(([t, label]) =>
@@ -110,6 +144,7 @@
     }).join("");
   }
 
-  root.VerbaSite = { esc, slugWord, routeURL, parseRoute, psalmHebrew, chapterTitle, verseHTML, chapterHTML, confHTML, bookOptions, chapterOptions, confBookOptions, confCapOptions, confTitle, title };
+  root.VerbaSite = { esc, slugWord, routeURL, parseRoute, psalmHebrew, chapterTitle, verseHTML, chapterHTML, confHTML, bookOptions, chapterOptions, confBookOptions, confCapOptions, confTitle, title,
+    SUMMA_AB, summaLabel, summaHeading, summaPartOptions, summaQOptions, summaArtOptions, summaHTML };
   if (typeof module !== "undefined") module.exports = root.VerbaSite;
 })(typeof window !== "undefined" ? window : globalThis);

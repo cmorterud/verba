@@ -10,7 +10,7 @@
 //
 // usage: node tools/site/build.js [out dir] [--site URL] [--only name,name]
 //   out dir  default _site
-//   --site   the site's public address, ending in / (default https://codymorterud.com/verba/)
+//   --site   the site's public address, ending in / (default https://verbalatin.org/)
 //   --only   build only these collections (for a quick look; the sitemap then lists only them)
 //
 // Collections: every file in tools/site/collections/ is one kind of page (bible.js, confessions.js,
@@ -23,7 +23,7 @@ const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..", "..");
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
-const SITE = opt("--site", "https://codymorterud.com/verba/").replace(/\/?$/, "/");
+const SITE = opt("--site", "https://verbalatin.org/").replace(/\/?$/, "/");
 const ONLY = (opt("--only", "") || "").split(",").filter(Boolean);
 const OUT = path.resolve(args[0] || path.join(ROOT, "_site"));
 const BASE = new URL(SITE).pathname; // e.g. /verba/
@@ -78,11 +78,12 @@ function showView(html, v) {
   html = swap(html, '<div id="vDict">', v === "dict" ? '<div id="vDict">' : '<div id="vDict" hidden>');
   html = swap(html, '<div id="vRead" hidden>', v === "read" ? '<div id="vRead">' : '<div id="vRead" hidden>');
   html = swap(html, '<div id="vConf" hidden>', v === "conf" ? '<div id="vConf">' : '<div id="vConf" hidden>');
+  html = swap(html, '<div id="vSumma" hidden>', v === "summa" ? '<div id="vSumma">' : '<div id="vSumma" hidden>');
   if (v !== "dict") {
     html = swap(html, '<div id="dictCtl">', '<div id="dictCtl" hidden>');
     html = swap(html, '<p id="status">', '<p id="status" hidden>');
   }
-  const tab = { dict: "dict", read: "read", conf: "conf" }[v];
+  const tab = { dict: "dict", read: "read", conf: "conf", summa: "summa" }[v];
   html = swap(html, '<button type="button" data-view="dict" aria-current="page">', '<button type="button" data-view="dict">');
   if (tab) html = swap(html, `<button type="button" data-view="${tab}">`, `<button type="button" data-view="${tab}" aria-current="page">`);
   // the page's own heading is its h1; the site's name links home
@@ -122,6 +123,20 @@ const page = {
     h = swap(h, '<div id="cText" class="rtext" lang="la" aria-live="polite"></div>', `<div id="cText" class="rtext" lang="la" aria-live="polite" data-book="${esc(p.book)}">${p.text}</div>`);
     h = navLink(h, "cPrev2", p.prev);
     h = navLink(h, "cNext2", p.next);
+    return h;
+  },
+  // a question of the Summa: { path, title, description, h1, text, key "<part>-<q>", parts, qs, arts (menu html), prev, next, jsonld }
+  summa(p) {
+    let h = head(template, p);
+    h = showView(h, "summa");
+    const [part, q] = p.key.split("-");
+    h = swap(h, '<select id="sPart"></select>', `<select id="sPart">${p.parts.replace(`value="${part}"`, "$& selected")}</select>`);
+    h = swap(h, '<select id="sQ"></select>', `<select id="sQ" data-p="${esc(part)}">${p.qs.replace(`value="${q}"`, "$& selected")}</select>`);
+    h = swap(h, '<select id="sArt"></select>', p.arts ? `<select id="sArt">${p.arts}</select>` : '<select id="sArt" hidden></select>');
+    h = swap(h, '<h2 class="vh" id="sTitle"></h2>', `<h1 class="vh" id="sTitle">${esc(p.h1)}</h1>`);
+    h = swap(h, '<div id="sText" class="rtext" lang="la" aria-live="polite"></div>', `<div id="sText" class="rtext" lang="la" aria-live="polite" data-q="${esc(p.key)}">${p.text}</div>`);
+    h = navLink(h, "sPrev2", p.prev);
+    h = navLink(h, "sNext2", p.next);
     return h;
   },
   // a dictionary lookup: { path, title, description, word, slug, out (html of the lookup), jsonld }
@@ -193,6 +208,8 @@ function main() {
     console.error(`${c.name}: ${urls.length} pages (${((Date.now() - t) / 1000).toFixed(1)} s)`);
   }
   writeSitemaps(maps);
+  // GitHub Pages' custom domain (set in Settings > Pages; the file records it beside the site)
+  if (BASE === "/") fs.writeFileSync(path.join(OUT, "CNAME"), new URL(SITE).hostname + "\n");
   console.error(`${total} pages, ${(bytes / 1e6).toFixed(0)} MB of HTML, in ${((Date.now() - t0) / 1000).toFixed(0)} s -> ${OUT}`);
 }
 
