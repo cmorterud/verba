@@ -1,0 +1,80 @@
+// Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+// The site's four texts as the readers draw them: every paragraph (verse, section, article part,
+// paragraph) with the key the reader gives it (data-k) and the number of tappable words in it,
+// counted by site.js itself, so the tests and the scan maps count words the way the page does.
+"use strict";
+const fs = require("fs"), path = require("path");
+
+const ROOT = path.resolve(__dirname, "..", "..");
+const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+const S = require(path.join(ROOT, "site.js"));
+const norm = require(path.join(ROOT, "engine.js")).norm;
+
+// the tappable words of a paragraph, as the reader draws them (<span class="w">)
+function words(t) {
+  const html = S.verseHTML(norm, t, false)[0];
+  return [...html.matchAll(/<span class="w">([^<]*)<\/span>/g)].map((m) => m[1]);
+}
+
+// Each text: { name, books: [{ id, paras: [{ k, t }], ... }] }. `book` is the name the scan maps
+// use for the file (bible/scan/<source>/<book>.json): a Bible book, a Confessions book, a Summa
+// question (<part>-<q>), a Contra Gentiles chapter (<book>-<ch>).
+function bible() {
+  const index = readJSON("bible/books.json");
+  const books = index.map((b) => {
+    const d = readJSON(`bible/${b.id}.json`);
+    const paras = [];
+    d.ch.forEach((verses, i) => verses.forEach(([v, t]) => paras.push({ k: `${i + 1}:${v}`, t, ch: i + 1, v })));
+    return { id: b.id, entry: b, data: d, paras };
+  });
+  return { name: "bible", index, books };
+}
+function confessions() {
+  const index = readJSON("confessions/books.json");
+  const books = index.map((b) => {
+    const d = readJSON(`confessions/${b.id}.json`);
+    const paras = [];
+    if (d.summary) paras.push({ k: "sum", t: d.summary });
+    for (const cap of d.caps) {
+      if (cap.title) paras.push({ k: "t" + cap.n, t: cap.title, title: true });
+      for (const [s, t] of cap.secs) paras.push({ k: String(s), t, cap: cap.n });
+    }
+    return { id: b.id, entry: b, data: d, paras };
+  });
+  return { name: "confessions", index, books };
+}
+function summa() {
+  const index = readJSON("summa/index.json");
+  const books = [];
+  for (const part of index.parts) {
+    for (const entry of part.qs) {
+      const q = entry[0];
+      const d = readJSON(`summa/${part.id}/${q}.json`);
+      const paras = [];
+      if (d.intro) paras.push({ k: "i", t: d.intro });
+      for (const a of d.arts) for (const [key, t] of a.secs) paras.push({ k: `a${a.n}.${key}`, t, art: a.n });
+      books.push({ id: `${part.id}-${q}`, part, entry, data: d, paras });
+    }
+  }
+  return { name: "summa", index, books };
+}
+function scg() {
+  const index = readJSON("scg/index.json");
+  const books = [];
+  for (const book of index.books) {
+    for (const entry of book.chs) {
+      const d = readJSON(`scg/${book.n}/${entry[0]}.json`);
+      books.push({ id: `${book.n}-${entry[0]}`, book, entry, data: d, paras: d.paras.map((t, i) => ({ k: "p" + (i + 1), t })) });
+    }
+  }
+  return { name: "scg", index, books };
+}
+
+const LOADERS = { bible, confessions, summa, scg };
+const cache = new Map();
+function load(name) {
+  if (!cache.has(name)) cache.set(name, LOADERS[name]());
+  return cache.get(name);
+}
+
+module.exports = { ROOT, readJSON, S, norm, words, load, NAMES: Object.keys(LOADERS) };

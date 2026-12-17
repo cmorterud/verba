@@ -86,7 +86,7 @@ def walk(st, report):
             if c in ("margin", "speck", "head"):
                 events.append((i, "skip"))
                 continue
-            if small and c in ("thomas", "cajetan", None) and re.match(r"^A\W?R\W?T\.?\s*([IVXLl1]+|UNICUS)\b", text):
+            if small and c in ("thomas", "cajetan", None) and re.match(r"^[\W\d]{0,4}A\W?R\W?T{1,2}\W{0,3}([IVXLl1]+|UNICUS)\b", text):
                 c = "articulus"  # the Supplement's run-in article heads: "ART. IV. UTRUM ..."
             if c == "caietan-heading":
                 for e in flush():
@@ -317,14 +317,17 @@ def line_tokens(leaf, line, col=None):
                 and not t.endswith("-"):
             dropped.append(tok(w, leaf))  # a raised letter: a mark for the notes
             continue
-        elif re.match(r"^[^\W\d_]+[\d*^]+[.,;:]*$", t) and not ROMAN.match(t):
-            # a mark glued to the word ("Dei*", "Cor.v1*" stays): keep the word
+        elif re.match(r"^[\"'«(]?[^\W\d_]+[\d*^]+[.,;:]*$", t) and not ROMAN.match(t.lstrip("\"'«(")):
+            # a mark glued to the word ("Dei*", "sicut4", "Cor.v1*" stays): keep the word
             k = tok(w, leaf)
             k["t"] = re.sub(r"[\d*^]+", "", t)
             k["rule"] = "mark"
             out.append(k)
             continue
-        out.append(tok(w, leaf))
+        k = tok(w, leaf)
+        if re.fullmatch(r"SsIC[.,]?", t):  # the S of "SIC" read twice
+            k["t"], k["rule"] = t.replace("Ss", "S"), "letter-swap"
+        out.append(k)
     return out, dropped
 
 
@@ -476,6 +479,11 @@ class Book:
         self.sec = self.a["secs"][-1][1]
 
 
+# the first line of an article's text ("AD SECUNDUM SsIC PROGCEDITUR. Videtur ...")
+OPENING = re.compile(r"P\W?R\W?O\W?[CG]{1,2}\W?E\W?D|(?:PRIM|SECUND|TERTI|QUART|QUINT|SEXT|SEPTIM|OCTAV|NON|DECIM)UM\W?S\W?I\W?C\b|VIDETUR")
+RUN_IN_ARTICLE = re.compile(r"^(?:[a-z]\s)?[\W\d]{0,4}A\W?R\W?['T]{1,3}[\W\d]{0,4}([IVXLl1W]+|UNICUS)\b.{0,12}UTRUM\b")
+
+
 def build_book(cfg):
     book = Book(cfg)
     rep = book.report
@@ -492,6 +500,11 @@ def build_book(cfg):
         ornament = None        # (leaf, x limit, y limit) of a big initial
         for leaf, line, what, bounds in walk(st, rep):
             text = line.get("heading_text") or line_text(line)
+            # the Supplement's run-in article heads that the layout step took for text
+            # ("ARTT. I. UTRUM ...", "ART7III. UTRUM ...", "s ART. III. UTRUM ..."); the same words at the
+            # top of a column are the running head, and stay out
+            if small and what == "thomas" and RUN_IN_ARTICLE.match(text):
+                what = "articulus"
             if what == "prologus":
                 after = "prologus"
                 book.sec = book.q["intro"] if book.q and book.q["n"] == 0 else None
@@ -514,7 +527,7 @@ def build_book(cfg):
             if what == "articulus":
                 _, v = heading_number(text, "ARTICULUS", "M")
                 if v is None and small:
-                    m = re.match(r"^\W*A\W?R\W?T\W*([IVXLl1]+|UNICUS)", text)
+                    m = re.match(r"^[\W\d]*A\W?R\W?T{1,2}\W*([IVXLl1]+|UNICUS)", text)
                     v = (1 if m.group(1) == "UNICUS" else roman_value(m.group(1))) if m else None
                 if book.a is not None and v is not None and v == book.a["n"]:
                     rep["repeated_article_heading"].append((part, qn, v, leaf))
@@ -578,7 +591,7 @@ def build_book(cfg):
                 if caps_ratio(text) > 0.7 and not re.search(r"PROCEDITUR", text.upper()):
                     book.a["title"].append(text)
                     continue
-                if not re.search(r"P\W?R\W?O\W?C\W?E\W?D", text.upper().replace(" ", "")):
+                if not OPENING.search(text.upper().replace(" ", "")):
                     book.a["refs"].append(text)
                     continue
             after = None
@@ -741,7 +754,7 @@ SITE = os.path.join(ROOT, "summa")
 SCAN_ID = "aquinas-st"
 # marks the Leonine printing doesn't use in Thomas's text, which the OCR reads from specks,
 # rules and ornaments; "/", "\\", "[" and "]" also mean something to the reader
-NOT_PRINTED = re.compile(r"[|$£€&/\\\[\]_{}<>~=+@#]")
+NOT_PRINTED = re.compile(r"[|$£€&/\\\[\]_{}<>~=+@#^]")
 SEC_ORDER = {"o": 0, "sc": 1, "r": 2, "ad": 3}
 # the parts as the reader names them (in its addresses, e.g. #summa-iaiiae-90-1, and its files)
 SLUG = {"1": "ia", "1-2": "iaiiae", "2-2": "iiaiiae", "3": "iiia", "suppl": "suppl"}
@@ -788,7 +801,8 @@ def tokens_text(tokens):
             text = text[:span.start()] + rev["reading"] + text[span.end():]
             t["rule"], t["by"] = "review", rev["by"]
         fix = SWAPS.get(key)
-        if fix and fix["ocr"] in text and not t.get("rule"):
+        # (also on a word joined across a line end: "so- Ium" -> "soIum" -> "solum")
+        if fix and fix["ocr"] in text and t.get("rule") in (None, "joined"):
             text = text.replace(fix["ocr"], fix["t"], 1)
             t["rule"] = fix["rule"]
         parts.append(text)

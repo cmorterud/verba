@@ -5,7 +5,8 @@
 # The generated pages are not kept in git; they are made here on every push to main.
 #
 # Needs, once: Settings > Pages > Build and deployment > Source: "GitHub Actions".
-# On pull requests the site is only built, to check that every page still builds.
+# On pull requests the site is only built and checked (tests/check-site.js): every page is there,
+# whole, in the sitemap, and every link inside the site leads somewhere. A failed check stops the deploy.
 name: Deploy the site
 
 on:
@@ -20,7 +21,11 @@ on:
       - "bible/**"
       - "confessions/**"
       - "summa/**"
+      - "scg/**"
       - "tools/site/**"
+      - "tests/check-site.js"
+      - "tests/lib/**"
+      - "tests/known-issues.json"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -47,6 +52,7 @@ jobs:
             summa
             scg
             tools/site
+            tests
 
       - uses: actions/setup-node@v4
         with:
@@ -54,6 +60,9 @@ jobs:
 
       - name: Build the site
         run: node tools/site/build.js _site
+
+      - name: Check the site
+        run: node tests/check-site.js _site
 
       - name: Upload the site
         if: github.event_name != 'pull_request'

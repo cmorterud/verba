@@ -51,6 +51,7 @@
   const flagsObj = (f) => ({ age: f[0], area: f[1], geo: f[2], freq: f[3], src: f[4] });
 
   function Engine(data) {
+    this.rank = data.r || {};
     this.entries = data.e.map((e, id) => ({
       id,
       stems: e[0],
@@ -510,6 +511,9 @@
     let s = (FREQ_RANK[f.freq] || 1) * 10;
     if (r.x) s += (FREQ_RANK[r.x.freq] || 1) * 3 + (r.x.age === "X" ? 2 : 0);
     if (r.direct) s += 18;
+    // a bonus set in tools/corrections.json ("rank"), for a word that must win a tie it loses on
+    // frequency alone: utrum "whether" against the neuter of uter "which of two"
+    if (r.e && this.rank[r.e.id] && !r.enclitic) s += this.rank[r.e.id];
     // A noun's own dictionary form (nominative singular) is almost always what the reader means:
     // patientia = "patience", not the neuter plural of the participle patiens.
     if (r.x && r.x.pos === "N" && r.x.a.case === "NOM" && r.x.a.num === "S" && !r.enclitic) s += 15;

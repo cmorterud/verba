@@ -1,0 +1,42 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+#
+# The tests in tests/ (node --test, no packages to install), on every pull request: the dictionary
+# lookup of common forms, the texts the readers show (counts, order, no new OCR leftovers) and the
+# scan maps behind the word popup. About ten seconds. Problems the texts already had are counted
+# in tests/known-issues.json; a change fails only where it adds to them.
+# The built site itself is checked in pages.yml (tests/check-site.js after the build).
+name: Tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # the files at the top (the app, data.json) and the texts, not the OCR data (hundreds of MB)
+      - uses: actions/checkout@v5
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            bible
+            confessions
+            summa
+            scg
+            tests
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run the tests
+        run: node --test "tests/*.test.js"

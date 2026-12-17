@@ -43,6 +43,7 @@ import os
 corr_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "corrections.json")
 if os.path.exists(corr_path):
     applied = 0
+    ranked = []  # (entry, points): "rank" in a correction, a bonus engine.js adds to the entry's score
     for c in json.load(open(corr_path, encoding="utf-8"))["corrections"]:
         m, st = c["match"], c["set"]
         hits = [e for e in entries if e[0][0] == m["stem"] and e[1] == m["pos"] and e[4].startswith(m.get("mean_starts", ""))]
@@ -53,6 +54,8 @@ if os.path.exists(corr_path):
                 e[3] = e[3][:3] + st["freq"] + e[3][4:]
             if "mean" in st:
                 e[4] = st["mean"]
+            if "rank" in st:
+                ranked.append((e, st["rank"]))
             applied += 1
     print(applied, "corrections applied")
 # esse (added in code by Whitaker's makedict)
@@ -91,5 +94,9 @@ for i, l in enumerate(A):
             pre.append([text, conn, attrs[0], attrs[1], mean])
         else:
             suf.append([text, conn, attrs, mean])
-json.dump({"e":entries,"i":infl,"u":uniq,"pre":pre,"suf":suf}, open(OUT,"w"), separators=(",",":"), ensure_ascii=False)
+rank = {}
+if os.path.exists(corr_path):
+    pos_of = {id(e): i for i, e in enumerate(entries)}
+    rank = {str(pos_of[id(e)]): pts for e, pts in ranked}
+json.dump({"e":entries,"i":infl,"u":uniq,"pre":pre,"suf":suf,"r":rank}, open(OUT,"w"), separators=(",",":"), ensure_ascii=False)
 print(len(entries), "entries,", len(infl), "inflections,", len(uniq), "unique forms ->", OUT)
