@@ -2,7 +2,7 @@
 
 - Words: 629073. Parse as Latin: 602994 (95.9%).
 - Automatic fixes: 2381 note-mark, 456 letter-swap, 517 second-opinion, 30 joined, 282 ligature, 326 split. Reviewed against the page image: 13038 (see corrections.json for who read each).
-- Flagged for review: 86142 (Archive OCR differs 46487, low confidence 17556, grammar 10103, may run on to the next line 1316, unusual form 2555, name? 17660, not Latin 5864, could be 4350, hyphen not joined 89).
+- Flagged for review: 85953 (Archive OCR differs 46487, low confidence 17556, grammar 9894, may run on to the next line 1316, unusual form 2555, name? 17660, not Latin 5864, could be 4350, hyphen not joined 89).
 - **68 corrections in corrections.json matched no word.**
 
 ### Automatic fixes
@@ -410,12 +410,13 @@
 | 26 | terræ. | terre. | Archive OCR differs, low confidence, grammar: case doesn't agree with 'superficiem' (Nom vs Acc) |  |
 | 26 | terræ, | terre, | Archive OCR differs, low confidence |  |
 | 26 | vitæ, | vitz, | Archive OCR differs |  |
+| 26 | pulchrum |  | grammar: case doesn't agree with 'lignum' (Acc vs Nom) |  |
 | 26 | vitæ | vite | Archive OCR differs |  |
 | 26 | scientiæ | scientie | Archive OCR differs |  |
 | 26 | Hevilath, |  | name? |  |
 | 26 | Gehon: |  | name? |  |
 | 26 | circumit | cireumit | Archive OCR differs |  |
-| 26 | æthiopiæ | ZEthiopize | Archive OCR differs |  |
+| 26 | æthiopiæ | ZEthiopize | Archive OCR differs, grammar: parser can't place it (X, obl) |  |
 | 26 | ergo | ereo | Archive OCR differs |  |
 | 26 | hominem, | homimem, | Archive OCR differs |  |
 | 26 | Præcepitque | Precepitque | Archive OCR differs |  |
@@ -454,24 +455,23 @@
 | 27 | quæ | que | Archive OCR differs |  |
 | 27 | dii |  | low confidence |  |
 | 27 | pulchrum | pulehrum | Archive OCR differs |  |
+| 27 | delectabile: |  | grammar: parser can't place it (ADJ, orphan) |  |
 | 27 | ^comedit: |  | grammar: parser can't place it (X, obl) |  |
 | 27 | ei: |  | low confidence |  |
 | 27 | terræ: |  | low confidence, grammar: number doesn't agree with 'bestias' (Sing vs Plur) |  |
-| 27 | cunctis | cunetis | Archive OCR differs |  |
-| 27 | vitæ | vitz | Archive OCR differs, grammar: subject number doesn't agree with verb 'dabus' (Sing vs Plur) |  |
-| 27 | tuæ. | tue. | Archive OCR differs, grammar: case doesn't agree with 'vitæ' (Dat vs Acc) |  |
+| 27 | cunctis | cunetis | Archive OCR differs, grammar: case doesn't agree with 'diebus' (Dat vs Abl) |  |
+| 27 | vitæ | vitz | Archive OCR differs |  |
+| 27 | tuæ. | tue. | Archive OCR differs, grammar: case doesn't agree with 'vitæ' (Dat vs Gen) |  |
 | 27 | ipsa |  | grammar: subject number doesn't agree with verb 'conteret' (Plur vs Sing) |  |
 | 27 | calcaneo | caleaneo | Archive OCR differs |  |
 | 27 | ærumnas | azrumnas | Archive OCR differs |  |
 | 27 | tuos: |  | grammar: case doesn't agree with 'conceptus' (Acc vs Nom) |  |
 | 27 | paries |  | could be "panes" |  |
-| 27 | et |  | grammar: parser can't place it (X, cc) |  |
 | 27 | Adæ | Ad: | Archive OCR differs |  |
-| 27 | tuæ, |  | grammar: case doesn't agree with 'uxoris' (Dat vs Gen) |  |
 | 27 | præceperam | praceperam | Archive OCR differs |  |
 | 27 | tibi, | tibl, | Archive OCR differs |  |
 | 27 | in | im | Archive OCR differs |  |
-| 27 | tuæ. | tue. | Archive OCR differs, low confidence, grammar: case doesn't agree with 'wtæ' (Nom vs Gen) |  |
+| 27 | tuæ. | tue. | Archive OCR differs, low confidence, grammar: case doesn't agree with 'vitæ' (Nom vs Gen) |  |
 | 27 | terræ. | terre. | Archive OCR differs |  |
 | 27 | terram |  | grammar: parser can't place it (NOUN, orphan) |  |
 | 27 | quia | (uia | Archive OCR differs |  |
@@ -545,6 +545,7 @@
 | 28 | Maviael, |  | name? |  |
 | 28 | Maviael |  | name? |  |
 | 28 | Mathusael, |  | name? |  |
+| 28 | Sella. |  | grammar: parser can't place it (NOUN, orphan) |  |
 | 28 | Iabel, | label, | name?, Archive OCR differs |  |
 | 28 | tentoriis | tentorii?: | Archive OCR differs, low confidence |  |
 | 28 | Iubal: |  | name? | iubai |
@@ -616,7 +617,7 @@
 | 29 | æternum, | zeternum, | Archive OCR differs |  |
 | 29 | illæque | illeque | Archive OCR differs, low confidence, grammar: subject number doesn't agree with verb 'genuerunt' (Sing vs Plur) |  |
 | 29 | sæculo | seculo | Archive OCR differs, low confidence |  |
-| 29 | multa |  | grammar: case doesn't agree with 'malitia' (Acc vs Nom) |  |
+| 29 | multa |  | grammar: number doesn't agree with 'malitia' (Plur vs Sing) |  |
 | 29 | cuncta |  | grammar: number doesn't agree with 'decretum' (Plur vs Sing) |  |
 | 29 | »cogitatio | beogitatio | Archive OCR differs, low confidence |  |
 | 29 | quod |  | low confidence |  |
@@ -715,6 +716,5 @@
 | 30 | quæ | qua | Archive OCR differs |  |
 | 30 | ingressa |  | low confidence |  |
 | 30 | masculus |  | grammar: subject number doesn't agree with verb 'introierunt' (Sing vs Plur) |  |
-| 30 | inclusit | inelusit | Archive OCR differs |  |
 
-...and 85742 more in words.json.
+...and 85553 more in words.json.
