@@ -68,8 +68,13 @@ def line_of(words, block):
             "words": words, "block": block}
 
 
-def reorder(page):
-    g = find_gutter(page)
+def reorder(page, gutter=None, is_full=None):
+    """Put the page's lines in reading order (in place). gutter: the x between the columns,
+    when the caller knows it better than find_gutter (which wants a clear valley, and
+    finds none on some pages where a wide heading or an initial crosses the gutter).
+    is_full(words): whether a line that runs across the gutter really is set across the
+    page (a heading); if it says no, the line is split at the gutter like any other."""
+    g = gutter if gutter is not None else find_gutter(page)
     if g is None:
         page["layout"] = {"gutter": None, "by": "tools/ocr/reorder_columns.py"}
         return page
@@ -81,12 +86,13 @@ def reorder(page):
         words = [w for w in line["words"] if not is_rule(w, g, tol)]
         if not words:
             continue
-        if any(w[1] < g - tol / 2 and w[3] > g + tol / 2 for w in words):
+        if any(w[1] < g - tol / 2 and w[3] > g + tol / 2 for w in words) and (is_full is None or is_full(words)):
             parts.append(("full", words))
             continue
         left = [w for w in words if (w[1] + w[3]) / 2 < g]
         right = [w for w in words if (w[1] + w[3]) / 2 >= g]
-        if left and right and not ruled and min(w[1] for w in right) - max(w[3] for w in left) < word_gap:
+        if left and right and not ruled and min(w[1] for w in right) - max(w[3] for w in left) < word_gap \
+                and (is_full is None or is_full(words)):
             parts.append(("full", words))  # e.g. a centered heading with a word space at the gutter
             continue
         if left:

@@ -1,0 +1,6 @@
+{
+  "about": "Hand fixes for tools/aquinas/summa.py, checked on the page images. question_numbers: leaf -> the number of the question whose heading is on that leaf, where the OCR misread the ordinal.",
+  "question_numbers": {
+    "70548": 52
+  }
+}
