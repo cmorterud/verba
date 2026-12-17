@@ -1,0 +1,237 @@
+// Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Builds the site for GitHub Pages: the app's own files, plus one page of plain HTML per Bible
+// chapter, Confessions book and dictionary word, each with its own address, title, description
+// and structured data, and a sitemap. Search engines read these pages; people get the same app,
+// which takes over the page once its script runs (the text is already there, drawn by the same
+// code the app uses: site.js and lookup.js).
+//
+// The pages are made when the site is deployed (.github/workflows/pages.yml), not kept in git.
+//
+// usage: node tools/site/build.js [out dir] [--site URL] [--only name,name]
+//   out dir  default _site
+//   --site   the site's public address, ending in / (default https://codymorterud.com/verba/)
+//   --only   build only these collections (for a quick look; the sitemap then lists only them)
+//
+// Collections: every file in tools/site/collections/ is one kind of page (bible.js, confessions.js,
+// words.js...). To add one (say the Summa), drop in a file that exports
+//   { name, order, pages(ctx) }  ->  pages: [{ path: "summa/1/2/3/", html, priority }]
+// and build each page's html with ctx.page.read / ctx.page.text / ctx.page.list (see below).
+"use strict";
+const fs = require("fs"), path = require("path");
+
+const ROOT = path.resolve(__dirname, "..", "..");
+const args = process.argv.slice(2);
+const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
+const SITE = opt("--site", "https://codymorterud.com/verba/").replace(/\/?$/, "/");
+const ONLY = (opt("--only", "") || "").split(",").filter(Boolean);
+const OUT = path.resolve(args[0] || path.join(ROOT, "_site"));
+const BASE = new URL(SITE).pathname; // e.g. /verba/
+
+const S = require(path.join(ROOT, "site.js"));
+const { esc } = S;
+const Engine = require(path.join(ROOT, "engine.js"));
+const norm = Engine.norm;
+const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+
+// ---------- the app's files ----------
+// Everything the page loads. (bible/ and confessions/ also hold scan/, the maps from each word to
+// its place on the printed page.)
+const APP_FILES = ["app.css", "app.js", "site.js", "lookup.js", "engine.js", "english.js", "grammar.js",
+  "data.json", "vulgate-check.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions"];
+
+// ---------- the page template: index.html ----------
+const template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8")
+  // the site's root in full, so links mean the same on every page, also to programs that don't run scripts
+  .replace('<base href="./">', `<base href="${BASE}">`);
+if (!template.includes(`<base href="${BASE}">`)) throw new Error("index.html: no <base href=\"./\">");
+
+// replace exactly one occurrence, so a change to index.html can't silently break a page
+function swap(html, find, repl) {
+  const i = html.indexOf(find);
+  if (i < 0 || html.indexOf(find, i + 1) >= 0) throw new Error("template: expected exactly one of " + JSON.stringify(find.slice(0, 80)));
+  return html.slice(0, i) + (typeof repl === "function" ? repl(find) : repl) + html.slice(i + find.length);
+}
+const abs = (p) => new URL(p, SITE).href;
+const clip = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1) > n / 2 ? s.lastIndexOf(" ", n - 1) : n - 1) + "…");
+// plain text of a verse or section (drops the reader's markup: <labels>, / \ [ ])
+const plain = (t) => t.replace(/<[^>]*>/g, " ").replace(/[\/\\\[\]]/g, " ").replace(/\s+/g, " ").trim();
+
+function head(html, p) {
+  const ld = (p.jsonld || []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n");
+  const block = `<!-- seo -->
+<title>${esc(p.title)}</title>
+<meta name="description" content="${esc(p.description)}">
+<link rel="canonical" href="${esc(abs(p.path))}">
+<meta property="og:type" content="${p.ogType || "article"}">
+<meta property="og:title" content="${esc(p.ogTitle || p.title.replace(/ \| Verba$/, ""))}">
+<meta property="og:description" content="${esc(p.description)}">
+<meta property="og:url" content="${esc(abs(p.path))}">
+${ld}
+<!-- /seo -->`;
+  const a = html.indexOf("<!-- seo:"), b = html.indexOf("<!-- /seo -->");
+  if (a < 0 || b < a) throw new Error("index.html: no <!-- seo --> block");
+  return html.slice(0, a) + block + html.slice(b + "<!-- /seo -->".length);
+}
+// show one view, as the app's showView would
+function showView(html, v) {
+  html = swap(html, '<div id="vDict">', v === "dict" ? '<div id="vDict">' : '<div id="vDict" hidden>');
+  html = swap(html, '<div id="vRead" hidden>', v === "read" ? '<div id="vRead">' : '<div id="vRead" hidden>');
+  html = swap(html, '<div id="vConf" hidden>', v === "conf" ? '<div id="vConf">' : '<div id="vConf" hidden>');
+  if (v !== "dict") {
+    html = swap(html, '<div id="dictCtl">', '<div id="dictCtl" hidden>');
+    html = swap(html, '<p id="status">', '<p id="status" hidden>');
+  }
+  const tab = { dict: "dict", read: "read", conf: "conf" }[v];
+  html = swap(html, '<button type="button" data-view="dict" aria-current="page">', '<button type="button" data-view="dict">');
+  if (tab) html = swap(html, `<button type="button" data-view="${tab}">`, `<button type="button" data-view="${tab}" aria-current="page">`);
+  // the page's own heading is its h1; the site's name links home
+  html = swap(html, "<h1>Verba</h1>", '<p class="brand"><a href="./">Verba</a></p>');
+  return html;
+}
+const navLink = (html, id, name) => swap(html, `<a id="${id}" `, name ? `<a id="${id}" href="${esc(S.routeURL(name))}" ` : `<a id="${id}" aria-disabled="true" `);
+
+const breadcrumb = (items) => ({
+  "@context": "https://schema.org", "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(p) })),
+});
+
+// ---------- kinds of page ----------
+const page = {
+  // a Bible chapter in the reader: { path, title, description, h1, text (html), key "<book>-<ch>",
+  // books (menu html), chapters (menu html), prev, next (route names), jsonld }
+  read(p) {
+    let h = head(template, p);
+    h = showView(h, "read");
+    // the menus come filled and set, so nothing moves when the script fills them
+    h = swap(h, '<select id="rBook"></select>', `<select id="rBook">${p.books.replace(`value="${p.key.split("-")[0]}"`, "$& selected")}</select>`);
+    h = swap(h, '<select id="rCh"></select>', `<select id="rCh" data-b="${esc(p.key.split("-")[0])}">${p.chapters.replace(`value="${p.key.split("-")[1]}"`, "$& selected")}</select>`);
+    h = swap(h, '<h2 class="vh" id="rTitle"></h2>', `<h1 class="vh" id="rTitle">${esc(p.h1)}</h1>`);
+    h = swap(h, '<div id="rText" class="rtext" lang="la" aria-live="polite"></div>', `<div id="rText" class="rtext" lang="la" aria-live="polite" data-ch="${esc(p.key)}">${p.text}</div>`);
+    h = navLink(h, "rPrev2", p.prev);
+    h = navLink(h, "rNext2", p.next);
+    return h;
+  },
+  // a Confessions book: { path, title, description, h1, text, book, books, caps (menu html), prev, next, jsonld }
+  conf(p) {
+    let h = head(template, p);
+    h = showView(h, "conf");
+    h = swap(h, '<select id="cBook"></select>', `<select id="cBook">${p.books.replace(`value="${p.book}"`, "$& selected")}</select>`);
+    h = swap(h, '<h2 class="vh" id="cTitle"></h2>', `<h1 class="vh" id="cTitle">${esc(p.h1)}</h1>`);
+    h = swap(h, '<select id="cCap"></select>', `<select id="cCap">${p.caps}</select>`);
+    h = swap(h, '<div id="cText" class="rtext" lang="la" aria-live="polite"></div>', `<div id="cText" class="rtext" lang="la" aria-live="polite" data-book="${esc(p.book)}">${p.text}</div>`);
+    h = navLink(h, "cPrev2", p.prev);
+    h = navLink(h, "cNext2", p.next);
+    return h;
+  },
+  // a dictionary lookup: { path, title, description, word, slug, out (html of the lookup), jsonld }
+  word(p) {
+    let h = head(template, p);
+    h = showView(h, "dict");
+    h = swap(h, '<input id="q" type="search"', `<input id="q" type="search" value="${esc(p.word)}"`);
+    h = swap(h, '<p id="status">Loading the dictionary…<span class="bar">', '<p id="status"><span class="bar" hidden>');
+    h = swap(h, '<div id="vDict"><div id="out" aria-live="polite"></div></div>',
+      `<div id="vDict"><h1 class="vh" id="dTitle" data-w="${esc(p.slug)}">${esc(p.h1)}</h1><div id="out" aria-live="polite">${p.out}</div></div>`);
+    return h;
+  },
+  // the main page: index.html with its first lookup (estis) already drawn, as the app draws it on arrival
+  home() {
+    let h = template;
+    h = swap(h, '<input id="q" type="search"', '<input id="q" type="search" value="estis"');
+    h = swap(h, '<p id="status">Loading the dictionary…<span class="bar">', '<p id="status"><span class="bar" hidden>');
+    ctx.lookup().resetChips();
+    h = swap(h, '<div id="out" aria-live="polite"></div>', `<div id="out" aria-live="polite">${ctx.lookup().wordHTML("estis", false)}</div>`);
+    return h;
+  },
+  // any other page of plain HTML (lists of chapters or words): { path, title, description, h1, body, tab, jsonld }
+  list(p) {
+    let h = head(template, Object.assign({ ogType: "website" }, p));
+    h = showView(h, "page");
+    if (p.tab) h = swap(h, `<button type="button" data-view="${p.tab}">`, `<button type="button" data-view="${p.tab}" aria-current="page">`);
+    h = swap(h, '<div id="vDict" hidden>', `<div id="vPage"><h1 class="vh">${esc(p.h1)}</h1>${p.body}</div>\n    <div id="vDict" hidden>`);
+    return h;
+  },
+};
+
+// ---------- context handed to each collection ----------
+let en = null, lookup = null;
+const ctx = {
+  ROOT, SITE, BASE, S, esc, norm, readJSON, abs, clip, plain, page, breadcrumb,
+  engine() { if (!en) en = new Engine(readJSON("data.json")); return en; },
+  lookup() {
+    if (!lookup) { lookup = require(path.join(ROOT, "lookup.js")); lookup.setEngine(ctx.engine()); }
+    return lookup;
+  },
+};
+
+// ---------- build ----------
+function main() {
+  const t0 = Date.now();
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.mkdirSync(OUT, { recursive: true });
+  for (const f of APP_FILES) fs.cpSync(path.join(ROOT, f), path.join(OUT, f), { recursive: true });
+  fs.writeFileSync(path.join(OUT, "index.html"), page.home());
+  fs.writeFileSync(path.join(OUT, "404.html"), notFound());
+
+  const dir = path.join(__dirname, "collections");
+  const cols = fs.readdirSync(dir).filter((f) => f.endsWith(".js")).map((f) => require(path.join(dir, f)))
+    .filter((c) => !ONLY.length || ONLY.includes(c.name)).sort((a, b) => (a.order || 50) - (b.order || 50));
+  const maps = [{ name: "main", urls: [{ loc: SITE, priority: 1 }] }];
+  let total = 0, bytes = 0;
+  for (const c of cols) {
+    const t = Date.now();
+    const urls = [];
+    for (const p of c.pages(ctx)) {
+      const file = path.join(OUT, p.path, "index.html");
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, p.html);
+      bytes += Buffer.byteLength(p.html);
+      urls.push({ loc: abs(p.path), priority: p.priority });
+    }
+    total += urls.length;
+    maps.push({ name: c.name, urls });
+    console.error(`${c.name}: ${urls.length} pages (${((Date.now() - t) / 1000).toFixed(1)} s)`);
+  }
+  writeSitemaps(maps);
+  console.error(`${total} pages, ${(bytes / 1e6).toFixed(0)} MB of HTML, in ${((Date.now() - t0) / 1000).toFixed(0)} s -> ${OUT}`);
+}
+
+// sitemap.xml is an index of one sitemap per collection (each at most 50,000 addresses, as the format allows)
+function writeSitemaps(maps) {
+  const files = [];
+  for (const m of maps) {
+    for (let i = 0; i < m.urls.length; i += 50000) {
+      const name = `sitemap-${m.name}${i ? "-" + (i / 50000 + 1) : ""}.xml`;
+      const body = m.urls.slice(i, i + 50000).map((u) => `<url><loc>${esc(u.loc)}</loc>${u.priority ? `<priority>${u.priority}</priority>` : ""}</url>`).join("\n");
+      fs.writeFileSync(path.join(OUT, name), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`);
+      files.push(name);
+    }
+  }
+  fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${files.map((f) => `<sitemap><loc>${esc(abs(f))}</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`);
+  // robots.txt only counts at the root of the domain; this one is for a site served at a domain's root
+  if (BASE === "/") fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${abs("sitemap.xml")}\n`);
+}
+
+// GitHub Pages serves 404.html for any address it doesn't have. Old-style and mistyped chapter
+// addresses go to the main page, which draws what they name (or the dictionary lookup of the last part).
+function notFound() {
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found | Verba</title><meta name="robots" content="noindex">
+<script>
+(function () {
+  var base = ${JSON.stringify(BASE)}, p = location.pathname;
+  if (p.indexOf(base) !== 0) return;
+  var rel = p.slice(base.length).replace(/index\\.html$/, ""), m, to = null;
+  if ((m = /^bible\\/([0-9a-z]+)\\/?(\\d+)?\\/?$/.exec(rel))) to = "#bible-" + m[1] + (m[2] ? "-" + m[2] : "") + (/^#v\\d+$/.test(location.hash) ? "-" + location.hash.slice(2) : "");
+  else if ((m = /^confessions\\/(\\d+)\\/?$/.exec(rel))) to = "#conf-" + m[1] + (/^#s\\d+$/.test(location.hash) ? "-" + location.hash.slice(2) : "");
+  else if ((m = /^words?\\/([^\\/]+)\\/?$/.exec(rel))) to = "#" + m[1];
+  if (to) location.replace(base + to);
+})();
+</script>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:40em;margin:3em auto;padding:0 16px}</style>
+</head><body><h1>Not found</h1><p>There is no page here. <a href="${esc(BASE)}">Go to Verba</a>, the Latin dictionary and Bible reader.</p></body></html>
+`;
+}
+
+main();

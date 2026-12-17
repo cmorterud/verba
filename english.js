@@ -55,8 +55,11 @@
       .replace(/~/g, "");
     let parts = m.split(/[;,]/).map((s) => s.trim()).filter(Boolean);
     let g = parts[0] || "";
-    // "be away/absent" -> "be away"; "love/like" -> "love"
-    while (/\//.test(g)) g = g.replace(/([^\s/]+)\/[^\s/]*/g, "$1");
+    // "be away/absent" -> "be away"; "love/like" -> "love". A slash left after a space, where a
+    // bracket was dropped ("singing (esp. birds)/playing"), can't be shortened that way: drop it
+    // and the word after it (this loop used to spin forever on such meanings, e.g. concentus).
+    for (let prev = ""; prev !== g && /\//.test(g);) { prev = g; g = g.replace(/([^\s/]+)\/[^\s/]*/g, "$1"); }
+    g = g.replace(/\s*\/[^\s/]*/g, "");
     g = g.replace(/\s+/g, " ").trim();
     g = g.replace(/^(to|a|an|the)\s+/i, "");
     return g;

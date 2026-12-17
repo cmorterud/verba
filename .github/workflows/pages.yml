@@ -1,0 +1,73 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Builds the site (tools/site/build.js: the app plus a page of plain HTML for every Bible chapter,
+# Confessions book and common dictionary word, and a sitemap) and publishes it with GitHub Pages.
+# The generated pages are not kept in git; they are made here on every push to main.
+#
+# Needs, once: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+# On pull requests the site is only built, to check that every page still builds.
+name: Deploy the site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "*.html"
+      - "*.js"
+      - "*.css"
+      - "*.json"
+      - "bible/**"
+      - "confessions/**"
+      - "tools/site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      # only what the site needs (the repository also holds the OCR data, hundreds of MB)
+      - uses: actions/checkout@v5
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            assets
+            bible
+            confessions
+            tools/site
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the site
+        run: node tools/site/build.js _site
+
+      - name: Upload the site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
