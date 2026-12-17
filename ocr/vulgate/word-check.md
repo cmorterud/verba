@@ -1,8 +1,8 @@
 ## vulgate: OCR checked with the Verba engine
 
-- Words: 629084. Parse as Latin: 602617 (95.8%).
-- Automatic fixes: 2389 note-mark, 530 letter-swap, 30 joined, 289 ligature, 337 split. Reviewed against the page image: 13038 (see corrections.json for who read each).
-- Flagged for review: 52948 (low confidence 17835, grammar 10103, may run on to the next line 1301, unusual form 2584, name? 17745, not Latin 6138, could be 4368, hyphen not joined 89).
+- Words: 629073. Parse as Latin: 602994 (95.9%).
+- Automatic fixes: 2381 note-mark, 456 letter-swap, 517 second-opinion, 30 joined, 282 ligature, 326 split. Reviewed against the page image: 13038 (see corrections.json for who read each).
+- Flagged for review: 86142 (Archive OCR differs 46487, low confidence 17556, grammar 10103, may run on to the next line 1316, unusual form 2555, name? 17660, not Latin 5864, could be 4350, hyphen not joined 89).
 - **68 corrections in corrections.json matched no word.**
 
 ### Automatic fixes
@@ -19,9 +19,9 @@
 | 26 | cEx | Ex | note-mark |
 | 27 | cet | et | note-mark |
 | 27 | eSap | Sap | note-mark |
-| 27 | iudieis, | iudicis, | letter-swap |
+| 27 | iudieis, | iudicis, | second-opinion |
 | 27 | A | Abel, | joined |
-| 29 | dccretum | decretum | letter-swap |
+| 29 | dccretum | decretum | second-opinion |
 | 29 | pænitet | pœnitet | ligature |
 | 29 | cænacula, | cœnacula, | ligature |
 | 29 | fædus | fœdus | ligature |
@@ -37,12 +37,13 @@
 | 31 | fæderis | fœderis | ligature |
 | 31 | iArcum | Arcum | note-mark |
 | 31 | fæderis | fœderis | ligature |
-| 31 | fæderis, | fœderis, | ligature |
+| 31 | fæderis, | foederis, | second-opinion |
 | 31 | eLv | Lv | note-mark |
 | 31 | hIs | Is | note-mark |
 | 31 | fæderis | fœderis | ligature |
 | 32 | Cæpitque | Cœpitque | ligature |
 | 33 | cVixitque | Vixitque | note-mark |
+| 33 | Reu | Heu | second-opinion |
 | 33 | aSap | Sap | note-mark |
 | 34 | eEgressus | Egressus | note-mark |
 | 34 | Sichem, | Sic hem, | split |
@@ -51,8 +52,9 @@
 | 34 | cAct | Act | note-mark |
 | 35 | Sennaab | Senna ab | split |
 | 35 | fædus | fœdus | ligature |
-| 35 | benedictic | benedictio | letter-swap |
+| 35 | benedictic | benedictio | second-opinion |
 | 36 | fædus | fœdus | ligature |
+| 36 | gar | Agar | second-opinion |
 | 36 | aSuspice | Suspice | note-mark |
 | 36 | bCredidit | Credidit | note-mark |
 | 36 | dperegrinum | peregrinum | note-mark |
@@ -73,13 +75,14 @@
 | 39 | cSap | Sap | note-mark |
 | 39 | dSap | Sap | note-mark |
 | 39 | eSap | Sap | note-mark |
-| 40 | autet, | aut et, | split |
+| 40 | autet, | aufert, | second-opinion |
 | 40 | Ismaelis | Is maelis | split |
 | 40 | epræceperat | præceperat | note-mark |
 | 41 | Ismaetis | Is maetis | split |
 | 41 | aEiice | Eiice | note-mark |
 | 41 | cquam | quam | note-mark |
 | 41 | Abranam | Abra nam | split |
+| 41 | sd | sed | second-opinion |
 | 41 | fædus. | fœdus. | ligature |
 | 41 | fædus | fœdus | ligature |
 | 42 | aExtenditque | Extenditque | note-mark |
@@ -87,6 +90,7 @@
 | 42 | cpossidebit | possidebit | note-mark |
 | 42 | aBENEDICENTUR | BENEDICENTUR | note-mark |
 | 42 | aIac | Iac | note-mark |
+| 43 | "P | "Do | second-opinion |
 | 43 | fæni | fœni | ligature |
 | 44 | acuius | cuius | note-mark |
 | 45 | Ismaelis | Is maelis | split |
@@ -96,6 +100,7 @@
 | 46 | aEdom. | Edom. | note-mark |
 | 46 | cet | et | note-mark |
 | 46 | prepter | propter | letter-swap |
+| 46 | Somm, | Sonum, | second-opinion |
 | 46 | fædus | fœdus | ligature |
 | 46 | fædus, | fœdus, | ligature |
 | 48 | aprimogenita | primogenita | note-mark |
@@ -106,11 +111,12 @@
 | 48 | cAbd | Abd | note-mark |
 | 48 | fInt | sint | letter-swap |
 | 50 | fllii | filii | letter-swap |
+| 50 | £lia; | £ilia; | second-opinion |
 | 51 | lacob | iacob | letter-swap |
 | 51 | econtrario | contrario | note-mark |
 | 52 | fodus | fœdus | letter-swap |
 | 52 | fædus: | fœdus: | ligature |
-| 52 | lacob | iacob | letter-swap |
+| 52 | lacob | Jacob | second-opinion |
 | 53 | fætas | fœtas | ligature |
 | 54 | Sichimorum, | Sic himorum, | split |
 | 54 | Sichem | Sic hem | split |
@@ -128,6 +134,9 @@
 | 55 | iitu | ii tu | split |
 | 55 | ePeperit | Peperit | note-mark |
 | 55 | lIos | hos | letter-swap |
+| 56 | Aia | Ala | second-opinion |
+| 56 | rost | post | second-opinion |
+| 56 | nabent. | habent. | second-opinion |
 | 57 | "ittunt. | mittunt. | letter-swap |
 | 57 | Sichem: | Sic hem: | split |
 | 57 | Ismaelitas | Is maelitas | split |
@@ -161,11 +170,15 @@
 | 65 | aAct | Act | note-mark |
 | 65 | cEx | Ex | note-mark |
 | 65 | aEx | Ex | note-mark |
+| 65 | g1 | ei1 | second-opinion |
+| 66 | a | ad | second-opinion |
+| 66 | vent, | venit, | second-opinion |
 | 67 | -atu:, | natu:, | letter-swap |
 | 67 | bapparuit | apparuit | note-mark |
 | 67 | aEphraim | Ephraim | note-mark |
 | 68 | equia | quia | note-mark |
 | 68 | iFilius | Filius | note-mark |
+| 69 | s. | a. | second-opinion |
 | 69 | &gypti. | &ægypti. | letter-swap |
 | 69 | csepelierunt | sepelierunt | note-mark |
 | 69 | fpascam | pascam | note-mark |
@@ -192,12 +205,14 @@
 | 72 | gypti | ægypti | letter-swap |
 | 72 | aet | et | note-mark |
 | 72 | cet | et | note-mark |
+| 73 | ttit, | sitit, | second-opinion |
 | 74 | nealogia | ne alogia | split |
 | 74 | Iamuel | Iam uel | split |
 | 74 | Iamin, | Iam in, | split |
 | 74 | cFilii | Filii | note-mark |
 | 74 | aFilii | Filii | note-mark |
 | 75 | Agyptiorum, | Ægyptiorum, | letter-swap |
+| 75 | t | et | second-opinion |
 | 75 | Agypti, | Ægypti, | letter-swap |
 | 75 | cFeceruntque | Feceruntque | note-mark |
 | 75 | Agyptii | Ægyptii | letter-swap |
@@ -222,6 +237,7 @@
 | 79 | azy | azyma | joined |
 | 79 | cætu | cœtu | ligature |
 | 79 | gyptios, | ægyptios, | letter-swap |
+| 79 | rrimogenita | primogenita | second-opinion |
 | 79 | &gypti, | &ægypti, | letter-swap |
 | 79 | cusque | usque | note-mark |
 | 79 | Agyptii | Ægyptii | letter-swap |
@@ -255,7 +271,7 @@
 | 85 | cAdvena | Advena | note-mark |
 | 85 | dsuperbe | superbe | note-mark |
 | 85 | esolus | solus | note-mark |
-| 86 | Fodus | Fœdus | letter-swap |
+| 86 | Fodus | Foedus | second-opinion |
 | 86 | asolitudinem | solitudinem | note-mark |
 | 86 | bMoyses | Moyses | note-mark |
 | 86 | eEt | Et | note-mark |
@@ -270,7 +286,9 @@
 | 89 | aQuod | Quod | note-mark |
 | 89 | aViduæ | Viduæ | note-mark |
 | 89 | eprincipi | principi | note-mark |
+| 89 | np | in | second-opinion |
 | 89 | tprimogenitum | primogenitum | note-mark |
+| 89 | qe | de | second-opinion |
 | 89 | iInsontem | Insontem | note-mark |
 | 89 | kNec | Nec | note-mark |
 | 89 | iperegrini | peregrini | note-mark |
@@ -291,45 +309,61 @@
 | 91 | cAct | Act | note-mark |
 | 92 | aEt | Et | note-mark |
 | 94 | seinvicem | se invicem | split |
-| 94 | aEt | Et | note-mark |
-| 94 | capplicabis | applicabis | note-mark |
-| 94 | bLv | Lv | note-mark |
-| 94 | eLv | Lv | note-mark |
-| 95 | aSumes | Sumes | note-mark |
-| 95 | cAgnos | Agnos | note-mark |
-| 96 | bLv27, | Lv27, | note-mark |
-| 97 | fæderis, | fœderis, | ligature |
-| 97 | aVidete | Videte | note-mark |
-| 97 | bsex | sex | note-mark |
-| 97 | eduas | duas | note-mark |
-| 97 | Fædus | Fœdus | ligature |
-| 97 | hIsti | Isti | note-mark |
-| 97 | iCerno | Cerno | note-mark |
-| 97 | dAct | Act | note-mark |
-| 98 | bmittam | mittam | note-mark |
-| 98 | ceiiciam | eiiciam | note-mark |
-| 98 | fæderis, | fœderis, | ligature |
 
-...and 3275 more in words.json.
+...and 3692 more in words.json.
 
 ### Flagged for review
 
 | Leaf | Reads | Archive OCR | Why | Possible readings |
 | ---: | --- | --- | --- | --- |
-| 25 | cæli |  | low confidence |  |
+| 25 | cæli | czli | Archive OCR differs, low confidence |  |
 | 25 | terræ, |  | low confidence |  |
+| 25 | cælum, | eclum, | Archive OCR differs |  |
+| 25 | tenebræ | tenebre | Archive OCR differs |  |
+| 25 | facta | faeta | Archive OCR differs |  |
 | 25 | Noctem: |  | grammar: number doesn't agree with 'tenebras' (Sing vs Plur) |  |
-| 25 | «quæ |  | low confidence |  |
+| 25 | quæ | quie | Archive OCR differs |  |
+| 25 | «quæ | *quie | Archive OCR differs, low confidence |  |
+| 25 | factum | faetum | Archive OCR differs |  |
+| 25 | Cælum: | Calum: | Archive OCR differs |  |
+| 25 | factum | faetum | Archive OCR differs |  |
+| 25 | aquæ, | aqui, | Archive OCR differs |  |
+| 25 | cælo | czlo | Archive OCR differs |  |
 | 25 | unum: |  | may run on to the next line ("unumet") |  |
+| 25 | congregationesque | coneregationesque | Archive OCR differs |  |
+| 25 | ait: | alt: | Archive OCR differs |  |
+| 25 | iuxta | dues | Archive OCR differs |  |
+| 25 | cuius | culus | Archive OCR differs |  |
+| 25 | sit | üt | Archive OCR differs |  |
+| 25 | lignumque | bicis | Archive OCR differs |  |
+| 25 | faciens | laciens | Archive OCR differs |  |
 | 25 | unumquodque |  | unusual form |  |
-| 25 | aquæ |  | grammar: subject number doesn't agree with verb 'Producant' (Sing vs Plur) |  |
+| 25 | cæli, | cli, | Archive OCR differs |  |
+| 25 | ac | àe | Archive OCR differs |  |
+| 25 | præesset | praesset | Archive OCR differs |  |
+| 25 | præesset | przeesset | Archive OCR differs |  |
+| 25 | cæli, | cali, | Archive OCR differs |  |
+| 25 | ac | ae | Archive OCR differs |  |
+| 25 | aquæ | aqui | Archive OCR differs, grammar: subject number doesn't agree with verb 'Producant' (Sing vs Plur) |  |
+| 25 | animæ | anima | Archive OCR differs |  |
+| 25 | cæli. | cali. | Archive OCR differs |  |
 | 25 | motabilem, |  | unusual form |  |
+| 25 | aquæ | aquas | Archive OCR differs |  |
+| 25 | secundum | seeundum | Archive OCR differs |  |
 | 25 | genus |  | grammar: parser can't place it (NOUN, orphan) |  |
-| 25 | terræ |  | low confidence, grammar: number doesn't agree with 'bestias' (Sing vs Plur) |  |
-| 25 | terræ |  | grammar: number doesn't agree with 'bestias' (Sing vs Plur) |  |
+| 25 | factum | faetum | Archive OCR differs |  |
+| 25 | terræ | terre | Archive OCR differs, low confidence, grammar: number doesn't agree with 'bestias' (Sing vs Plur) |  |
+| 25 | Factumque | Faetumque | Archive OCR differs |  |
+| 25 | terræ | terre | Archive OCR differs, grammar: number doesn't agree with 'bestias' (Sing vs Plur) |  |
+| 25 | terræ | terr: | Archive OCR differs |  |
 | 25 | in |  | may run on to the next line ("ingenere") |  |
+| 25 | præsit | presit | Archive OCR differs |  |
+| 25 | creavit | ereavit | Archive OCR differs |  |
+| 25 | masculum | maseulum | Archive OCR differs |  |
+| 25 | quæ | quie | Archive OCR differs |  |
 | 25 | 3Ps |  | name?, low confidence |  |
 | 25 | Sir |  | name? |  |
+| 25 | Act | Aet | Archive OCR differs |  |
 | 25 | bHbr |  | not Latin |  |
 | 25 | cPs |  | not Latin |  |
 | 25 | Ir |  | name? |  |
@@ -342,149 +376,226 @@
 | 25 | Mt |  | name? |  |
 | 25 | hInf |  | not Latin |  |
 | 25 | Hetzenauer, |  | name? |  |
-| 26 | intatio |  | not Latin |  |
+| 26 | intatio | tatio | not Latin, Archive OCR differs |  |
 | 26 | trasnlatio |  | not Latin |  |
 | 26 | 1camt. |  | not Latin, low confidence |  |
 | 26 | eatio |  | not Latin, low confidence | eat io |
+| 26 | nova. | Ht Va, | Archive OCR differs |  |
 | 26 | um |  | not Latin, grammar: parser can't place it (X, advcl) |  |
-| 26 | mnmaoniunm, |  | not Latin, low confidence |  |
-| 26 | »cuncta |  | low confidence |  |
+| 26 | mnmaoniunm, | mniaoniunm, | not Latin, Archive OCR differs, low confidence |  |
+| 26 | quæ | quie | Archive OCR differs |  |
+| 26 | sui, | sul, | Archive OCR differs |  |
+| 26 | terræ, | terre, | Archive OCR differs |  |
+| 26 | cæli, | czli, | Archive OCR differs |  |
+| 26 | in | m | Archive OCR differs |  |
+| 26 | factum | lactum | Archive OCR differs |  |
+| 26 | »cuncta | *euncta | Archive OCR differs, low confidence |  |
+| 26 | quæ | qui | Archive OCR differs |  |
+| 26 | Igitur | \|gitur | Archive OCR differs |  |
 | 26 | perfecti |  | grammar: subject number doesn't agree with verb 'Igitur' (Plur vs Sing) |  |
-| 26 | cæli |  | grammar: parser can't place it (X, nsubj:pass) |  |
+| 26 | cæli | cceli | Archive OCR differs, grammar: parser can't place it (X, nsubj:pass) |  |
 | 26 | et. |  | low confidence |  |
 | 26 | septimo; |  | grammar: case doesn't agree with 'diei' (Abl vs Gen) |  |
 | 26 | ipso |  | could be "ipse" |  |
 | 26 | I. |  | not Latin |  |
-| 26 | terræ, |  | low confidence |  |
-| 26 | innocentiæ |  | grammar: number doesn't agree with 'Status' (Sing vs Plur) |  |
+| 26 | cÁli | cel | Archive OCR differs |  |
+| 26 | terræ, | terrse, | Archive OCR differs, low confidence |  |
+| 26 | innocentiæ | innocentize | Archive OCR differs, grammar: number doesn't agree with 'Status' (Sing vs Plur) |  |
 | 26 | protoparentum, |  | not Latin | proto parentum |
-| 26 | Istæ |  | low confidence |  |
-| 26 | terræ, |  | low confidence |  |
+| 26 | Istæ | \|stze | Archive OCR differs, low confidence |  |
+| 26 | cæli | cxli | Archive OCR differs |  |
+| 26 | terræ, | terre, | Archive OCR differs, low confidence |  |
+| 26 | agri | aeri | Archive OCR differs |  |
 | 26 | e |  | could be "de", "me", "ne" |  |
-| 26 | terræ. |  | low confidence, grammar: case doesn't agree with 'superficiem' (Nom vs Acc) |  |
-| 26 | terræ, |  | low confidence |  |
+| 26 | terræ. | terre. | Archive OCR differs, low confidence, grammar: case doesn't agree with 'superficiem' (Nom vs Acc) |  |
+| 26 | terræ, | terre, | Archive OCR differs, low confidence |  |
+| 26 | vitæ, | vitz, | Archive OCR differs |  |
+| 26 | vitæ | vite | Archive OCR differs |  |
+| 26 | scientiæ | scientie | Archive OCR differs |  |
 | 26 | Hevilath, |  | name? |  |
 | 26 | Gehon: |  | name? |  |
+| 26 | circumit | cireumit | Archive OCR differs |  |
+| 26 | æthiopiæ | ZEthiopize | Archive OCR differs |  |
+| 26 | ergo | ereo | Archive OCR differs |  |
+| 26 | hominem, | homimem, | Archive OCR differs |  |
+| 26 | Præcepitque | Precepitque | Archive OCR differs |  |
+| 26 | scientiæ | scienti: | Archive OCR differs |  |
 | 26 | comederis |  | could be "comedetis" |  |
 | 26 | sibi. |  | low confidence |  |
 | 26 | cunctis |  | grammar: number doesn't agree with 'humo' (Plur vs Sing) |  |
+| 26 | terræ, | terre, | Archive OCR differs |  |
+| 26 | cæli, | czli, | Archive OCR differs |  |
+| 26 | animæ | anim | Archive OCR differs |  |
 | 26 | Adam |  | grammar: number doesn't agree with 'nominibus' (Sing vs Plur) |  |
-| 26 | terræ: |  | grammar: number doesn't agree with 'bestias' (Sing vs Plur) |  |
+| 26 | cæli, | czli, | Archive OCR differs |  |
+| 26 | terræ: | terrze: | Archive OCR differs, grammar: number doesn't agree with 'bestias' (Sing vs Plur) |  |
+| 26 | Adæ | Ade | Archive OCR differs |  |
+| 26 | Immisit | [mmisit | Archive OCR differs |  |
+| 26 | cumque | eumque | Archive OCR differs |  |
+| 26 | ædificavit | zdificavit | Archive OCR differs |  |
 | 26 | ;Hoc |  | low confidence |  |
+| 26 | nunc, | nune, | Archive OCR differs |  |
 | 26 | os |  | could be "eos", "uos", "vos" |  |
 | 26 | carne |  | grammar: parser can't place it (NOUN, orphan) |  |
-| 26 | suæ: |  | grammar: case doesn't agree with 'uxori' (Gen vs Dat) |  |
-| 26 | 29.aInf |  | not Latin, low confidence |  |
-| 26 | bSir |  | not Latin |  |
+| 26 | hæc | hec | Archive OCR differs |  |
+| 26 | suæ: | suc: | Archive OCR differs, grammar: case doesn't agree with 'uxori' (Gen vs Dat) |  |
+| 26 | 29.aInf | 29 aInt 9,3. | not Latin, Archive OCR differs, low confidence |  |
+| 26 | bSir | vSir | not Latin, Archive OCR differs |  |
 | 26 | Dt |  | name? |  |
 | 26 | d1 |  | not Latin, low confidence |  |
 | 26 | eSir |  | not Latin, low confidence |  |
 | 26 | 1Mt |  | name? |  |
 | 26 | Eph |  | name? |  |
 | 26 | e1 |  | low confidence, could be "de", "me", "ne" |  |
+| 27 | terræ | terrze | Archive OCR differs |  |
+| 27 | quæ | que | Archive OCR differs |  |
+| 27 | Deus | Dens | Archive OCR differs |  |
+| 27 | præcepit | precepit | Archive OCR differs |  |
+| 27 | quæ | que | Archive OCR differs |  |
 | 27 | dii |  | low confidence |  |
+| 27 | pulchrum | pulehrum | Archive OCR differs |  |
 | 27 | ^comedit: |  | grammar: parser can't place it (X, obl) |  |
 | 27 | ei: |  | low confidence |  |
 | 27 | terræ: |  | low confidence, grammar: number doesn't agree with 'bestias' (Sing vs Plur) |  |
-| 27 | vitæ |  | grammar: subject number doesn't agree with verb 'dabus' (Sing vs Plur) |  |
-| 27 | tuæ. |  | grammar: case doesn't agree with 'vitæ' (Dat vs Acc) |  |
+| 27 | cunctis | cunetis | Archive OCR differs |  |
+| 27 | vitæ | vitz | Archive OCR differs, grammar: subject number doesn't agree with verb 'dabus' (Sing vs Plur) |  |
+| 27 | tuæ. | tue. | Archive OCR differs, grammar: case doesn't agree with 'vitæ' (Dat vs Acc) |  |
 | 27 | ipsa |  | grammar: subject number doesn't agree with verb 'conteret' (Plur vs Sing) |  |
+| 27 | calcaneo | caleaneo | Archive OCR differs |  |
+| 27 | ærumnas | azrumnas | Archive OCR differs |  |
 | 27 | tuos: |  | grammar: case doesn't agree with 'conceptus' (Acc vs Nom) |  |
 | 27 | paries |  | could be "panes" |  |
 | 27 | et |  | grammar: parser can't place it (X, cc) |  |
+| 27 | Adæ | Ad: | Archive OCR differs |  |
 | 27 | tuæ, |  | grammar: case doesn't agree with 'uxoris' (Dat vs Gen) |  |
-| 27 | tuæ. |  | low confidence, grammar: case doesn't agree with 'wtæ' (Nom vs Gen) |  |
+| 27 | præceperam | praceperam | Archive OCR differs |  |
+| 27 | tibi, | tibl, | Archive OCR differs |  |
+| 27 | in | im | Archive OCR differs |  |
+| 27 | tuæ. | tue. | Archive OCR differs, low confidence, grammar: case doesn't agree with 'wtæ' (Nom vs Gen) |  |
+| 27 | terræ. | terre. | Archive OCR differs |  |
 | 27 | terram |  | grammar: parser can't place it (NOUN, orphan) |  |
+| 27 | quia | (uia | Archive OCR differs |  |
+| 27 | suæ, | suz, | Archive OCR differs |  |
+| 27 | Adæ | Ada | Archive OCR differs |  |
 | 27 | induit |  | low confidence |  |
+| 27 | sciens | seiens | Archive OCR differs |  |
 | 27 | bonum |  | may run on to the next line ("bonumet") |  |
-| 27 | æternum. |  | low confidence |  |
+| 27 | vitæ, | vitz, | Archive OCR differs |  |
+| 27 | æternum. | z:ternum. | Archive OCR differs, low confidence |  |
+| 27 | paradiso | ign | Archive OCR differs |  |
+| 27 | et | e | Archive OCR differs |  |
+| 27 | ligni | lieni | Archive OCR differs |  |
+| 27 | vitæ | vitz. | Archive OCR differs |  |
+| 27 | quæ | qua | Archive OCR differs |  |
+| 27 | concepit | coneepit | Archive OCR differs |  |
+| 27 | dicens: | dieens: | Archive OCR differs |  |
 | 27 | Abel |  | name? |  |
 | 27 | Cain |  | name? |  |
 | 27 | Cain |  | name? |  |
 | 27 | terre |  | low confidence, could be "terræ" |  |
 | 27 | 4Abel |  | name? |  |
-| 27 | Abel, |  | name? |  |
+| 27 | sui, | sul, | Archive OCR differs |  |
+| 27 | Abel, | Xbel, | name?, Archive OCR differs |  |
 | 27 | Cain |  | name? |  |
 | 27 | Cain |  | name? |  |
 | 27 | Quare |  | low confidence |  |
+| 27 | peccatum | peecatum | Archive OCR differs |  |
 | 27 | tu |  | low confidence |  |
 | 27 | Cain |  | name? |  |
 | 27 | Abel |  | name? |  |
+| 27 | Egrediamur | Eerediamur | Archive OCR differs |  |
 | 27 | foras. |  | grammar: subject number doesn't agree with verb 'Egrediamur' (Sing vs Plur) |  |
 | 27 | Cain |  | name? |  |
 | 27 | Abel, |  | name? |  |
 | 27 | interfecit |  | low confidence |  |
 | 27 | Cain: |  | name? |  |
 | 27 | Abel |  | name? |  |
-| 27 | bSir |  | not Latin |  |
+| 27 | bSir | ^Sir | not Latin, Archive OCR differs |  |
 | 27 | c1 |  | not Latin |  |
 | 27 | Mt |  | name?, grammar: parser can't place it (X, root) |  |
-| 27 | Iud |  | name?, low confidence |  |
+| 27 | Iud | lud | name?, Archive OCR differs, low confidence |  |
 | 27 | l'entatio |  | unusual form, low confidence | lentat io |
+| 27 | peccatu | atum, | Archive OCR differs |  |
 | 27 | e |  | could be "de", "me", "ne" |  |
 | 27 | Cain |  | name? |  |
 | 27 | Abel, |  | name? |  |
-| 28 | Cainitæ, |  | name? |  |
+| 28 | Cainitæ, | Cainitz, | name?, Archive OCR differs |  |
+| 28 | ac | ae | Archive OCR differs |  |
 | 28 | Cainan, |  | name? |  |
 | 28 | Malaleel |  | name? |  |
 | 28 | Num |  | could be "unum", "vnum" |  |
 | 28 | Vox |  | low confidence |  |
-| 28 | Super |  | low confidence |  |
+| 28 | Super | 5Uper | Archive OCR differs, low confidence |  |
+| 28 | quæ | quze | Archive OCR differs |  |
 | 28 | os |  | could be "eos", "uos", "vos" |  |
+| 28 | Cum | um | Archive OCR differs |  |
 | 28 | Cain |  | name? |  |
-| 28 | terræ, |  | grammar: case doesn't agree with 'facie' (Nom vs Abl) |  |
+| 28 | terræ, | terrz, | Archive OCR differs, grammar: case doesn't agree with 'facie' (Nom vs Abl) |  |
+| 28 | occidet | oecidet | Archive OCR differs |  |
 | 28 | Cain, |  | name? |  |
 | 28 | Cain |  | name? |  |
 | 28 | Cain |  | name? |  |
 | 28 | Cain |  | name? |  |
+| 28 | quæ | quie | Archive OCR differs |  |
 | 28 | et. |  | low confidence |  |
 | 28 | Henoch: |  | name? |  |
-| 28 | ædificavit |  | low confidence |  |
+| 28 | ædificavit | zdificavit | Archive OCR differs, low confidence |  |
 | 28 | Henoch |  | name? |  |
+| 28 | Irad, | lrad, | Archive OCR differs |  |
 | 28 | Maviael, |  | name? |  |
 | 28 | Maviael |  | name? |  |
 | 28 | Mathusael, |  | name? |  |
-| 28 | Iabel, |  | name? |  |
-| 28 | tentoriis |  | low confidence |  |
+| 28 | Iabel, | label, | name?, Archive OCR differs |  |
+| 28 | tentoriis | tentorii?: | Archive OCR differs, low confidence |  |
 | 28 | Iubal: |  | name? | iubai |
 | 28 | Tubalcain, |  | name? |  |
-| 28 | æris |  | low confidence |  |
+| 28 | æris | zris | Archive OCR differs, low confidence |  |
 | 28 | Tubalcain, |  | name? |  |
 | 28 | Lamech |  | name? |  |
+| 28 | Adæ | Adz | Archive OCR differs |  |
+| 28 | Sellæ: | Sellie: | Archive OCR differs |  |
 | 28 | Lamech, |  | name? |  |
 | 28 | meum, |  | may run on to the next line ("meumet") |  |
 | 28 | livorem |  | grammar: parser can't place it (NOUN, orphan) |  |
 | 28 | Cain: |  | name? |  |
 | 28 | Lamech |  | name? |  |
+| 28 | Cognovit | Coenovit | Archive OCR differs |  |
 | 28 | Abel, |  | name? |  |
-| 28 | II. |  | could be "dii" |  |
+| 28 | II. | Il. | Archive OCR differs, could be "dii" |  |
 | 28 | Vitæ |  | low confidence |  |
 | 28 | »Adam, |  | low confidence |  |
 | 28 | genuit |  | low confidence |  |
+| 28 | genuitque | cenuitque | Archive OCR differs |  |
+| 28 | nongenti | nonegenti | Archive OCR differs |  |
+| 28 | genuit | cenuit | Archive OCR differs |  |
+| 28 | facti | lacti | Archive OCR differs |  |
 | 28 | Cainan |  | name? |  |
 | 28 | Malaleel, |  | name? |  |
-| 28 | Cainan |  | name? |  |
+| 28 | Cainan | Caiman | name?, Archive OCR differs |  |
 | 28 | Malaleel, |  | name?, grammar: subject number doesn't agree with verb 'genuit' (Plur vs Sing) |  |
 | 28 | Cainan |  | name?, grammar: number doesn't agree with 'dies' (Sing vs Plur) |  |
 | 28 | Malaleel |  | name? |  |
 | 28 | Malaleel |  | name? |  |
 | 28 | Iared, |  | name? | Iar ed |
 | 28 | Et. |  | low confidence |  |
+| 28 | facti | faeti | Archive OCR differs |  |
 | 28 | Malaleel |  | name? |  |
 | 28 | Inf |  | name? |  |
 | 28 | Sir |  | name? |  |
 | 28 | 4b1 |  | not Latin |  |
-| 29 | Iared |  | name? | Iar ed |
-| 29 | Iared |  | name? | Iar ed |
+| 29 | Iared | Tared | name?, Archive OCR differs | Iar ed |
+| 29 | Et | P. | Archive OCR differs |  |
+| 29 | Iared | lared | name?, Archive OCR differs | Iar ed |
 | 29 | Henoch, |  | name? |  |
 | 29 | et. |  | low confidence |  |
 | 29 | filias. |  | low confidence |  |
-| 29 | Iared |  | name? | Iar ed |
+| 29 | Iared | lared | name?, Archive OCR differs | Iar ed |
 | 29 | Henoch |  | name? |  |
-| 29 | Henoch |  | name?, low confidence |  |
+| 29 | Henoch | Heneehs | name?, Archive OCR differs, low confidence |  |
 | 29 | Henoch |  | name? |  |
 | 29 | Mathusalam, |  | name? |  |
 | 29 | Henoch |  | name? |  |
+| 29 | cum | eum | Archive OCR differs |  |
 | 29 | Mathusala |  | name? |  |
 | 29 | Mathusala, |  | name? |  |
 | 29 | Lamech, |  | name? |  |
@@ -494,227 +605,116 @@
 | 29 | Noe, |  | name? |  |
 | 29 | Lamech, |  | name? |  |
 | 29 | Noe, |  | name? |  |
+| 29 | facti | faeti | Archive OCR differs |  |
 | 29 | Lamech, |  | name? |  |
 | 29 | Noe |  | name? |  |
 | 29 | Sem, |  | name? |  |
 | 29 | Cham, |  | name? | eham, chan |
-| 29 | Depravatio |  | low confidence, grammar: subject number doesn't agree with verb 'acceperunt' (Sing vs Plur) |  |
-| 29 | illæque |  | low confidence, grammar: subject number doesn't agree with verb 'genuerunt' (Sing vs Plur) |  |
-| 29 | sæculo |  | low confidence |  |
+| 29 | Præparatio | Preeparatio | Archive OCR differs |  |
+| 29 | Depravatio | Perravstio | Archive OCR differs, low confidence, grammar: subject number doesn't agree with verb 'acceperunt' (Sing vs Plur) |  |
+| 29 | pulchræ, | pulchre, | Archive OCR differs |  |
+| 29 | æternum, | zeternum, | Archive OCR differs |  |
+| 29 | illæque | illeque | Archive OCR differs, low confidence, grammar: subject number doesn't agree with verb 'genuerunt' (Sing vs Plur) |  |
+| 29 | sæculo | seculo | Archive OCR differs, low confidence |  |
 | 29 | multa |  | grammar: case doesn't agree with 'malitia' (Acc vs Nom) |  |
 | 29 | cuncta |  | grammar: number doesn't agree with 'decretum' (Plur vs Sing) |  |
-| 29 | »cogitatio |  | low confidence |  |
+| 29 | »cogitatio | beogitatio | Archive OCR differs, low confidence |  |
 | 29 | quod |  | low confidence |  |
 | 29 | tactus |  | could be "factus" |  |
-| 29 | terræ, |  | low confidence |  |
+| 29 | terræ, | terre, | Archive OCR differs, low confidence |  |
 | 29 | reptili |  | may run on to the next line ("reptiliusque") |  |
+| 29 | cæli. | czeli. | Archive OCR differs |  |
 | 29 | Noe |  | name? |  |
+| 29 | III. | ]HI. | Archive OCR differs |  |
 | 29 | Noe, |  | name? |  |
 | 29 | Noe |  | name? |  |
+| 29 | Hæ | He | Archive OCR differs |  |
 | 29 | Noe: |  | name? |  |
 | 29 | Nee |  | name?, low confidence |  |
+| 29 | genuit | eenuit | Archive OCR differs |  |
 | 29 | Sem, |  | name? |  |
 | 29 | Cham, |  | name? | eham, chan |
+| 29 | arcam | aram | Archive OCR differs |  |
 | 29 | Noe: |  | name? |  |
+| 29 | universæ | universe | Archive OCR differs |  |
 | 29 | difc |  | not Latin, low confidence | disc |
+| 29 | facie | facile | Archive OCR differs |  |
+| 29 | ego | eeo | Archive OCR differs |  |
+| 29 | arcam | aream | Archive OCR differs |  |
+| 29 | lævigatis: | levigatis: | Archive OCR differs |  |
+| 29 | sic | sie | Archive OCR differs |  |
+| 29 | facies | faciles | Archive OCR differs |  |
+| 29 | cubitorum | eubitorum | Archive OCR differs |  |
+| 29 | arcæ, | arce, | Archive OCR differs |  |
+| 29 | illius. | ilius. | Archive OCR differs |  |
+| 29 | arcæ | aree | Archive OCR differs |  |
 | 29 | tristega |  | grammar: subject number doesn't agree with verb 'facies' (Plur vs Sing) |  |
-| 29 | cælum: |  | low confidence |  |
+| 29 | facies | faciles | Archive OCR differs |  |
+| 29 | vitæ | vitz | Archive OCR differs |  |
+| 29 | cælum: | czelum: | Archive OCR differs, low confidence |  |
+| 29 | quæ | quz | Archive OCR differs |  |
+| 29 | fœdus | feedus | Archive OCR differs |  |
+| 29 | universæ | universe | Archive OCR differs |  |
 | 29 | aSir |  | not Latin | asit |
 | 29 | Hbr |  | name? |  |
-| 29 | PInf |  | not Latin, low confidence | pins |
+| 29 | PInf | eInf | not Latin, Archive OCR differs, low confidence | pins |
 | 29 | Mt |  | name? |  |
 | 29 | cSir |  | not Latin, low confidence |  |
-| 30 | ecam |  | low confidence |  |
+| 30 | ecam | eam | Archive OCR differs, low confidence |  |
+| 30 | Cum | Oum | Archive OCR differs |  |
 | 30 | cribus |  | not Latin | eribus, oribus, œribus |
 | 30 | genere |  | grammar: parser can't place it (NOUN, orphan) |  |
 | 30 | reptili |  | grammar: parser can't place it (ADJ, orphan) |  |
-| 30 | terræ |  | low confidence |  |
+| 30 | terræ | terra | Archive OCR differs, low confidence |  |
 | 30 | genus |  | grammar: parser can't place it (NOUN, orphan) |  |
+| 30 | quæ | quz | Archive OCR differs |  |
 | 30 | Noe |  | name? |  |
-| 30 | universæ |  | grammar: parser can't place it (X, cc) |  |
-| 30 | terræ. |  | low confidence |  |
+| 30 | quæ | quz | Archive OCR differs |  |
+| 30 | præceperat. | przceperat | Archive OCR differs |  |
+| 30 | arcam: | aream: | Archive OCR differs |  |
+| 30 | cæli | cli | Archive OCR differs |  |
+| 30 | universæ | universe | Archive OCR differs, grammar: parser can't place it (X, cc) |  |
+| 30 | terræ. | terr, | Archive OCR differs |  |
+| 30 | Adhuc | Adhue | Archive OCR differs |  |
+| 30 | ego | eco | Archive OCR differs |  |
+| 30 | terræ. | tere. | Archive OCR differs, low confidence |  |
+| 30 | ergo | ereo | Archive OCR differs |  |
 | 30 | Noe |  | name? |  |
+| 30 | quæ | quie | Archive OCR differs |  |
 | 30 | sexcentorum |  | unusual form |  |
+| 30 | aquæ | aqua | Archive OCR differs |  |
 | 30 | Noe |  | name? |  |
 | 30 | eius |  | grammar: number doesn't agree with 'filiorum' (Sing vs Plur) |  |
 | 30 | ex |  | may run on to the next line ("exomni") |  |
 | 30 | Noe |  | name? |  |
+| 30 | præceperat | preceperat | Archive OCR differs |  |
+| 30 | aquæ | aqu: | Archive OCR differs |  |
 | 30 | sexcentesimo |  | unusual form |  |
+| 30 | vitæ | vitz | Archive OCR differs |  |
 | 30 | Noe, |  | name? |  |
 | 30 | septimodecimo |  | unusual form |  |
-| 30 | magnæ, |  | low confidence |  |
+| 30 | magnæ, | magni, | Archive OCR differs, low confidence |  |
+| 30 | cataractæ | cataracte | Archive OCR differs |  |
+| 30 | cæli | celi | Archive OCR differs |  |
+| 30 | apertæ | aperte | Archive OCR differs |  |
 | 30 | Noe, |  | name? |  |
 | 30 | Sem, |  | name?, may run on to the next line ("Semet") |  |
 | 30 | Cham, |  | name? | eham, chan |
-| 30 | Iapheth |  | name? |  |
+| 30 | Iapheth | lapheth | name?, Archive OCR differs |  |
+| 30 | filii | fiit | Archive OCR differs |  |
 | 30 | eius: |  | grammar: number doesn't agree with 'filii' (Sing vs Plur) |  |
 | 30 | iumenta |  | grammar: parser can't place it (NOUN, orphan) |  |
 | 30 | in |  | may run on to the next line ("ingenere") |  |
+| 30 | secundum | seeundum | Archive OCR differs |  |
 | 30 | genus |  | grammar: parser can't place it (NOUN, orphan) |  |
-| 30 | universæ |  | low confidence, grammar: parser can't place it (X, conj) |  |
+| 30 | universæ | universe | Archive OCR differs, low confidence, grammar: parser can't place it (X, conj) |  |
+| 30 | ingressæ | ingresse | Archive OCR differs |  |
 | 30 | Noe |  | name? |  |
 | 30 | carne, |  | grammar: parser can't place it (NOUN, orphan) |  |
+| 30 | vitæ. | vitze. | Archive OCR differs |  |
+| 30 | quæ | qua | Archive OCR differs |  |
 | 30 | ingressa |  | low confidence |  |
 | 30 | masculus |  | grammar: subject number doesn't agree with verb 'introierunt' (Sing vs Plur) |  |
-| 30 | Noe |  | name? |  |
-| 30 | terræ: |  | grammar: case doesn't agree with 'superficie' (Nom vs Abl) |  |
-| 30 | quæ |  | low confidence |  |
-| 30 | Noe, |  | name? |  |
-| 30 | Noe, |  | name? |  |
-| 30 | cæli: |  | low confidence |  |
-| 30 | cælo. |  | low confidence |  |
-| 30 | Reversæque |  | low confidence |  |
-| 30 | aquæ |  | low confidence |  |
-| 30 | vigesimo |  | unusual form |  |
-| 30 | Armeniæ. |  | grammar: parser can't place it (X, det) |  |
-| 30 | At |  | grammar: parser can't place it (X, nsubj) |  |
-| 30 | aHbr |  | not Latin |  |
-| 30 | b2 |  | not Latin |  |
-| 30 | Ptr |  | name? |  |
-| 30 | eMt |  | not Latin |  |
-| 30 | Le |  | name? |  |
-| 30 | Ptr |  | name? |  |
-| 30 | Sir |  | name? |  |
-| 30 | e1 |  | could be "de", "me", "ne" |  |
-| 30 | Ptr |  | name? |  |
-| 31 | Noe |  | name? |  |
-| 31 | quam |  | low confidence |  |
-| 31 | aquæ |  | grammar: subject number doesn't agree with verb 'siccarentur' (Sing vs Plur) |  |
-| 31 | aquæ |  | grammar: parser can't place it (X, obl) |  |
-| 31 | terræ. |  | low confidence, grammar: case doesn't agree with 'faciem' (Nom vs Acc) |  |
-| 31 | olivæ |  | low confidence |  |
-| 31 | Noe |  | name? |  |
-| 31 | aquæ |  | grammar: subject number doesn't agree with verb 'cessassent' (Sing vs Plur) |  |
-| 31 | Noe |  | name? |  |
-| 31 | sexcentesimo |  | unusual form |  |
-| 31 | Noe |  | name? |  |
-| 31 | arcæ, |  | grammar: parser can't place it (X, nmod) |  |
-| 31 | terræ. |  | low confidence |  |
-| 31 | vigesimo |  | unusual form |  |
-| 31 | Noe, |  | name? |  |
-| 31 | animantia, |  | may run on to the next line ("animantiaquæ") |  |
-| 31 | Noe, |  | name? |  |
-| 31 | eius |  | grammar: number doesn't agree with 'filiorum' (Sing vs Plur) |  |
-| 31 | Noe |  | name? |  |
-| 31 | æstus, |  | low confidence |  |
-| 31 | nox |  | could be "uox", grammar: subject number doesn't agree with verb 'requiescent' (Sing vs Plur) |  |
-| 31 | Noe |  | name? |  |
-| 31 | quæ |  | low confidence |  |
-| 31 | vestræ |  | grammar: case doesn't agree with 'manui' (Nom vs Dat) |  |
-| 31 | olera |  | grammar: subject number doesn't agree with verb 'tradidi' (Plur vs Sing) |  |
-| 31 | Noe, |  | name? |  |
-| 31 | vos: |  | grammar: parser can't place it (PRON, orphan) |  |
-| 31 | diluvii, |  | may run on to the next line ("diluviineque") |  |
-| 31 | do |  | could be "de" |  |
-| 31 | mei |  | grammar: case doesn't agree with 'fæderis' (Gen vs Nom) |  |
-| 31 | universæ |  | low confidence, grammar: parser can't place it (X, obl) |  |
-| 31 | Noe: |  | name? |  |
-| 31 | fœderis, |  | grammar: parser can't place it (X, advmod) | sæderis, tæderis |
-| 31 | aSup |  | not Latin |  |
-| 31 | Inf |  | name? |  |
-| 31 | bSup |  | not Latin |  |
-| 31 | Mt |  | name? |  |
-| 31 | cSup |  | not Latin |  |
-| 31 | dSup |  | not Latin |  |
-| 31 | fMt |  | not Latin |  |
-| 31 | Apc |  | name? |  |
-| 31 | gSup |  | not Latin |  |
-| 31 | iSir |  | not Latin |  |
-| 31 | ottert, |  | not Latin, low confidence |  |
-| 32 | ic |  | could be "dic", "hic", "sic" |  |
-| 32 | longævus |  | low confidence |  |
-| 32 | IaphethitW, |  | not Latin, low confidence |  |
-| 32 | Chamitæ, |  | unusual form, low confidence | chanitæ |
-| 32 | Semitæ. |  | low confidence |  |
-| 32 | Noe, |  | name? |  |
-| 32 | Sem, |  | name? |  |
-| 32 | Cham, |  | name? | eham, chan |
-| 32 | Iapheth: |  | name? |  |
-| 32 | Cham |  | name? | eham, chan |
-| 32 | Noe: |  | name? |  |
-| 32 | Noe |  | name? |  |
-| 32 | Cham |  | name? | eham, chan |
-| 32 | suis |  | grammar: case doesn't agree with 'foras' (Dat vs Abl) |  |
-| 32 | Sem |  | name? |  |
-| 32 | suis, |  | grammar: case doesn't agree with 'humeris' (Abl vs Dat) |  |
-| 32 | aversæ |  | grammar: subject number doesn't agree with verb 'faciesque' (Plur vs Sing) |  |
-| 32 | Noe |  | name? |  |
-| 32 | suis. |  | grammar: case doesn't agree with 'fratribus' (Abl vs Dat) |  |
-| 32 | Sem, |  | name? |  |
-| 32 | Iapheth, |  | name? |  |
-| 32 | habitet |  | low confidence |  |
-| 32 | Sem, |  | name? |  |
-| 32 | Noe |  | name? |  |
-| 32 | IV. |  | not Latin |  |
-| 32 | Noe, |  | name? |  |
-| 32 | Hæ |  | low confidence |  |
-| 32 | Noe, |  | name? |  |
-| 32 | Sem, |  | name? |  |
-| 32 | Cham, |  | name? | eham, chan |
-| 32 | Iapheth: |  | name? |  |
-| 32 | Iapheth: |  | name? |  |
-| 32 | Madai, |  | name? | maclai |
-| 32 | Iavan, |  | name? |  |
-| 32 | Thubal, |  | name? | thubai |
-| 32 | Mosoch, |  | name? |  |
-| 32 | Ascenez |  | name? |  |
-| 32 | Riphath |  | name? |  |
-| 32 | Tharsis, |  | name? |  |
-| 32 | divisæ |  | low confidence |  |
-| 32 | insulæ |  | low confidence |  |
-| 32 | linguam |  | grammar: parser can't place it (NOUN, orphan) |  |
-| 32 | Cham: |  | name? | eham, chan |
-| 32 | Mesraim, |  | name? |  |
-| 32 | Phuth, |  | name? |  |
-| 32 | Saba, |  | unusual form |  |
-| 32 | Hevila, |  | name? | He vila, Hev ila |
-| 32 | Sabatha, |  | name? |  |
-| 32 | Regma, |  | name? | regina, regna |
-| 32 | Regma: |  | name? | regina, regna |
-| 32 | Saba, |  | unusual form |  |
-| 32 | Nemrod: |  | name? | Nem rod |
-| 32 | Nemrod |  | name? | Nem rod |
-| 32 | Arach, |  | name? | araeh |
-| 32 | Achad, |  | name? |  |
-| 32 | Assur, |  | name? |  |
-| 32 | Resen |  | unusual form |  |
-| 32 | Mesraim |  | name? |  |
-| 32 | Ludim, |  | name? |  |
-| 32 | Anamim, |  | name? |  |
-| 32 | Laabim, |  | name? |  |
-| 32 | Nephthuim, |  | name? |  |
-| 32 | Phetrusim, |  | name? |  |
-| 32 | Chasluim: |  | name? |  |
-| 32 | Philisthiim |  | name? |  |
-| 32 | Sidonem |  | name? | Si donem, Sido nem |
-| 32 | Hethæum, |  | name? | He thaeum, Heth aeum |
-| 32 | Iebusæum, |  | name?, low confidence |  |
-| 32 | Amorrhæum, |  | name? |  |
-| 32 | Gergesæum, |  | name?, low confidence |  |
-| 32 | Hevæum, |  | name?, low confidence | Hev aeum, Heva eum |
-| 32 | Aracæum: |  | name?, low confidence |  |
-| 32 | Sinæum, |  | name?, low confidence | Si naeum, Sin aeum, Sina eum |
-| 32 | Aradium, |  | unusual form |  |
-| 32 | Samaræum |  | name? |  |
-| 32 | Amathæum: |  | name?, grammar: parser can't place it (X, conj) | Ama thaeum, Amath aeum, Amatha eum |
-| 32 | Geraram |  | name? | Ger aram |
-| 32 | Sodomam |  | name? |  |
-| 32 | Gomorrham, |  | name? |  |
-| 32 | Adamam, |  | unusual form |  |
-| 32 | Seboim |  | name? |  |
-| 32 | Cham |  | name? | eham, chan |
-| 32 | Sem |  | name? |  |
-| 32 | Heber, |  | name? | beber, hebet |
-| 32 | fratre |  | grammar: parser can't place it (NOUN, orphan) |  |
-| 32 | Iapheth |  | name? |  |
-| 32 | Sem: |  | name? |  |
-| 32 | Assur, |  | name? |  |
-| 32 | Arphaxad, |  | name? |  |
-| 32 | Us, |  | name? |  |
-| 32 | Hul, |  | name? |  |
-| 32 | Gether, |  | name? |  |
-| 32 | Arphaxad |  | name? |  |
-| 32 | Heber |  | name? | beber, hebet |
-| 32 | Phaleg, |  | name? |  |
+| 30 | inclusit | inelusit | Archive OCR differs |  |
 
-...and 52548 more in words.json.
+...and 85742 more in words.json.

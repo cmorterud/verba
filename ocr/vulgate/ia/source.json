@@ -1,0 +1,13 @@
+{
+ "use": "second opinion only; never the text itself",
+ "file": "bibliasacravulga00helzuoft_djvu.xml",
+ "url": "https://archive.org/download/bibliasacravulga00helzuoft/bibliasacravulga00helzuoft_djvu.xml",
+ "md5": "c47cb3759e0958781fdd738a696dbfc4",
+ "sha1": "0188fee5ae1cd660cf0f342f4b10ad0bff5ea251",
+ "size": "61964664",
+ "engine": {
+  "ocr": "tesseract 5.0.0-1-g862e",
+  "ocr_module_version": "0.0.15",
+  "ocr_detected_lang": "la"
+ }
+}
