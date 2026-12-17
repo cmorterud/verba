@@ -344,8 +344,8 @@ jobs:
         with:
           path: |
             ~/.cache/pip
-            ~/stanza_resources
-          key: stanza-1.15.1-ittb-v2
+            ~/.cache/stanza
+          key: stanza-1.15.1-ittb-v3
 
       - name: Grammar check with a Latin parser (Stanza, ITTB), then rebuild the word list with its flags
         if: env.MIRROR_ONLY != 'true' && env.AQUINAS != 'true'
@@ -362,8 +362,8 @@ jobs:
         with:
           path: |
             ~/.cache/pip
-            ~/stanza_resources
-          key: stanza-1.15.1-ittb-v2
+            ~/.cache/stanza
+          key: stanza-1.15.1-ittb-v3
 
       # The Confessions sources need no comparison here: the site's text is built from the
       # 1837 OCR itself (tools/ocr/site_text.py), and the 1886 printing is cross-checked

@@ -93,6 +93,28 @@ def check_sentence(sent):
             yield w, f"parser can't place it ({w.upos}, {w.deprel})"
 
 
+def resave_legacy_models(model_dir):
+    """Some of Stanza's Latin models are saved in PyTorch's pre-1.6 file format, which Stanza
+    loads with weights_only=True and newer PyTorch refuses. Re-save those files (downloaded
+    from Stanza's own model repository) in the current format, once."""
+    import pickle
+    import torch
+    for root, _, files in os.walk(model_dir):
+        for name in files:
+            if not name.endswith(".pt"):
+                continue
+            path = os.path.join(root, name)
+            try:
+                torch.load(path, map_location="cpu", weights_only=True)
+            except pickle.UnpicklingError:
+                # the downloaded file can be a read-only link into the download cache:
+                # write a new file beside it and put that in its place
+                tmp = path + ".resaved"
+                torch.save(torch.load(path, map_location="cpu", weights_only=False), tmp)
+                os.replace(tmp, path)
+                print(f"re-saved {os.path.relpath(path, model_dir)} in the current PyTorch format")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ocr_dir")
@@ -112,7 +134,9 @@ def main():
         nlp = stanza.Pipeline("la", package=a.package, processors=procs, tokenize_pretokenized=True,
                               verbose=False, download_method=None)
     except Exception:
-        stanza.download("la", package=a.package, processors=procs, verbose=False)
+        if not os.path.exists(os.path.join(stanza.resources.common.DEFAULT_MODEL_DIR, "resources.json")):
+            stanza.download("la", package=a.package, processors=procs, verbose=False)
+        resave_legacy_models(stanza.resources.common.DEFAULT_MODEL_DIR)
         nlp = stanza.Pipeline("la", package=a.package, processors=procs, tokenize_pretokenized=True,
                               verbose=False, download_method=None)
     doc = nlp([[t for t, _, _ in s] for s in sents])

@@ -33,7 +33,12 @@ def main(manifest_path, ocr_dir):
     if scan.get("repository") != "Internet Archive":
         print("not an Internet Archive source; no second opinion")
         return
-    ident = scan["identifier"]
+    # older manifests name one item; newer ones list them under "items"
+    items = [scan] if scan.get("identifier") else scan.get("items", [])
+    if len(items) != 1:
+        print(f"{len(items)} Archive items; the second opinion reads only single-item scans")
+        return
+    ident = items[0]["identifier"]
     meta = json.loads(http_get_bytes(f"{IA}/metadata/{ident}"))
     files = {f["name"]: f for f in meta.get("files", [])}
     djvu = next((n for n in files if n.endswith("_djvu.xml")), None)
