@@ -6,33 +6,44 @@ tags put the reading the word has *in its sentence* first: *in rebus* is ablativ
 Files: `tags.js` (signatures and `apply`, used by the page), `<text>/tags/<book>.json`
 (`{ "<paragraph key>": { "<word index>": "<signature>" } }`, only words whose first reading changes).
 
-## Making them
+## Making them (Verba's own tags)
 
 ```sh
-git clone --depth 1 https://github.com/UniversalDependencies/UD_Latin-ITTB /tmp/ittb
-node tools/tags/ittb_scg.js /tmp/ittb /tmp/ittb-scg.jsonl          # line the treebank up with scg/
-node tools/tags/write_tags.js /tmp/ittb-scg.jsonl scg/tags --books 1-1,1-2 --review sources/tags/scg-review.json
-node tools/tags/measure.js /tmp/ittb-scg.jsonl --books 1-1,1-2 [--tags scg/tags]   # popup's first reading right, before/after
+# UD treebanks: the CC BY-SA ones to train on, the Index Thomisticus only to measure
+for t in LLCT CIRCSE ITTB; do git clone --depth 1 https://github.com/UniversalDependencies/UD_Latin-$t /tmp/UD_Latin-$t; done
+node tools/tags/tagger.js train /tmp/model.json.gz /tmp/UD_Latin-{LLCT,CIRCSE}/*.conllu [--site reviewed.jsonl]
+node tools/tags/tagger.js tag /tmp/model.json.gz scg /tmp/tagged.jsonl --books 1-1,1-2   # {book,k,i,w,sig,margin}
+# review the low-margin words (see below), record them in sources/tags/scg-review.json, then
+node tools/tags/write_tags.js /tmp/tagged.jsonl scg/tags --review sources/tags/scg-review.json
+# measure against the treebank
+node tools/tags/ittb_scg.js /tmp/UD_Latin-ITTB /tmp/ittb-scg.jsonl
+node tools/tags/measure.js /tmp/ittb-scg.jsonl --books 1-1,1-2 [--tags scg/tags]
 ```
 
-## The context tagger (for texts no treebank covers)
+The first round (I 1–10) used the model trained on LLCT and CIRCSE alone; the next round trains
+with `--site` on the reviewed I 1–10 (tag output with the review applied: `{book,k,i,w,sig}`).
 
-`tagger.js` is an averaged perceptron that chooses among the dictionary's own readings from the
-word, its neighbours and the readings chosen before it. Trained on UD Latin treebanks:
+## Review
 
-```sh
-node tools/tags/tagger.js train model.json.gz UD_Latin-*/*.conllu [--exclude <sentence ref regex>]
-node tools/tags/tagger.js tag model.json.gz scg out.jsonl --books 1-1   # {book,k,i,w,sig,margin}
-node tools/tags/write_tags.js out.jsonl scg/tags
-```
+Words with the lowest `margin` (the tagger's lead over its runner-up) go to review: on Book I,
+the lowest 30% hold 87% of its errors. Each is shown in its sentence with up to six numbered
+readings (the dictionary's, as the popup words them) and the reviewer answers a number, or 0 if
+none is right. Haiku reads them all; Opus rereads every word where Haiku was unsure or chose
+other than the tagger. The reviewer never sees the treebank.
 
-`margin` is its confidence: on Contra Gentiles Book I (held out of training) the lowest 10% of
-margins hold 63% of its errors, the lowest 20% hold 87%, so a review of those words catches most.
+## Measured (Contra Gentiles Book I, popup's first reading right)
 
-Measured on Contra Gentiles Book I (Dec 2026), popup's first reading right: dictionary alone
-72.9%; tagger trained on all UD Latin treebanks except that book 93.6%; tagger trained only on
-the CC BY-SA ones (LLCT, CIRCSE) 84.5%; treebank tags 100% by construction (a review of the
-disagreements found the treebank right almost everywhere).
+| | I 1–10 | I 11–102 |
+|---|---|---|
+| Dictionary alone | 74.2% | 72.8% |
+| Tagger, CC BY-SA treebanks only | 81.4% | 83.0% |
+| + model review of the least-sure 33% | 93.8% | |
+| Tagger retrained with the reviewed I 1–10 | | 86.6% |
+| (Tagger on all UD treebanks, incl. NC ones, Book I held out) | | 93.6% |
 
-Licenses: ITTB, PROIEL, Perseus and UDante are CC BY-NC-SA; LLCT and CIRCSE are CC BY-SA 4.0.
-Tags derived from an NC treebank carry its license (see PROVENANCE.md).
+On the reviewed words alone the tagger was right 50% of the time, Haiku 82%, Haiku + Opus 84%.
+
+## Licenses
+
+ITTB, PROIEL, Perseus and UDante are CC BY-NC-SA, so they are not trained on or shipped. LLCT
+and CIRCSE are CC BY-SA 4.0, which may be used under GPLv3.

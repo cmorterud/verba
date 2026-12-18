@@ -120,6 +120,27 @@ function udSequences(files) {
   return seqs;
 }
 
+// Reviewed site words as training sequences: {book, k, i, w, sig} lines (tag output with a
+// review applied); a paragraph is one sequence, and a word whose sig names no reading is untaught.
+function siteTraining(file) {
+  const byPara = new Map();
+  for (const line of fs.readFileSync(file, "utf8").trim().split("\n")) {
+    const g = JSON.parse(line);
+    const k = g.book + " " + g.k;
+    if (!byPara.has(k)) byPara.set(k, { book: g.book, k: g.k, sig: new Map() });
+    if (g.sig) byPara.get(k).sig.set(g.i, g.sig);
+  }
+  const books = new Set([...byPara.values()].map((p) => p.book));
+  const name = [...books][0].includes(":") ? "bible" : "scg";
+  const out = [];
+  for (const p of siteSequences(name, books)) {
+    const want = byPara.get(p.book + " " + p.k);
+    if (!want) continue;
+    out.push({ seq: p.seq, gold: p.seq.map((t, i) => t.r.cands.find((c) => c.sig === want.sig.get(i)) || null), ref: p.book });
+  }
+  return out;
+}
+
 function train(seqs, epochs) {
   const m = new Model();
   for (let ep = 0; ep < epochs; ep++) {
@@ -184,8 +205,12 @@ if (require.main === module) {
   const epochs = ei >= 0 ? Number(rest.splice(ei, 2)[1]) : 6;
   const xi = rest.indexOf("--exclude");
   const exclude = xi >= 0 ? new RegExp(rest.splice(xi, 2)[1]) : null;
+  const si = rest.indexOf("--site");
+  const siteFile = si >= 0 ? rest.splice(si, 2)[1] : null;
   if (cmd === "train") {
     let seqs = udSequences(rest);
+    // the site's own reviewed words count several times over: they are the kind of text to be tagged
+    if (siteFile) { const own = siteTraining(siteFile); for (let k = 0; k < 5; k++) seqs = seqs.concat(own.map((s) => Object.assign({}, s))); }
     if (exclude) seqs = seqs.filter((s) => !exclude.test(s.ref));
     console.error(`${seqs.length} sentences, ${seqs.reduce((a, s) => a + s.seq.length, 0)} words`);
     const m = train(seqs, epochs);

@@ -617,7 +617,7 @@ function closePop() { $("pop").hidden = true; if (selW) selW.classList.remove("s
 // one the dictionary alone ranks first. Loaded with the chapter; a popup opened before they
 // arrive ranks from the dictionary alone.
 const tagFiles = new Map();
-const TAGS_SOURCE = { name: "Index Thomisticus Treebank", url: "https://itreebank.marginalia.it/" };
+const TAGS_SOURCE = { url: "https://github.com/cmorterud/verba/blob/main/PROVENANCE.md#which-reading-a-word-has-in-its-sentence-context-tags" };
 function loadTags(text, book) {
   const k = text + "/" + book;
   if (!tagFiles.has(k)) {
@@ -654,7 +654,7 @@ function popHTML(word, tag) {
         items.map((it) => { const d = L.describe(it, en); const sm = many ? "" : L.summary(it); return `<div class="pt">= “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>${sm ? `<div class="pc ps">${esc(sm)}</div>` : ""}`; }).join("") +
         (g.items[0].trick || g.items[0].enclitic ? `<p class="pn">${esc(L.describe(g.items[0], en).notes[0] || "")}</p>` : "") +
         (g.items.length > items.length ? `<p class="pn">+ ${g.items.length - items.length} more possible ${g.items.length - items.length === 1 ? "form" : "forms"} (see full entry)</p>` : "") +
-        (moved && g === groups[0] ? `<p class="pn">First reading chosen for this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">${esc(TAGS_SOURCE.name)}</a>).</p>` : "") + `</div>`;
+        (moved && g === groups[0] ? `<p class="pn">First reading chosen for this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
     }).join("");
     if (groups.length > show.length) h += `<p class="pn">${groups.length - show.length} other possible ${groups.length - show.length === 1 ? "word" : "words"}</p>`;
   }

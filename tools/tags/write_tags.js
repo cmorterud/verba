@@ -6,8 +6,8 @@
 //
 // words.jsonl: {book, k, i, w, lemma, upos, feats} or {book, k, i, w, sig} lines (tools/tags/ittb_scg.js, or a parser's
 // output, or both merged with a review; see tools/tags/README.md). Replaces the files of the
-// books it has words for. A review file ({"<book> <k> <i>": {w, sig, why}}) overrides single
-// words where a reviewer found the source's reading wrong.
+// books it has words for. A review file ({"<book> <k> <i>": {w, sig, by}}) overrides single
+// words with a reviewer's reading (sig null: none of the readings is right, so no tag).
 "use strict";
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..", "..");
@@ -37,6 +37,7 @@ for (const line of fs.readFileSync(src, "utf8").trim().split("\n")) {
   // a tagger's line names its reading (sig); a treebank's line is matched to one
   const fix = review[`${g.book} ${g.k} ${g.i}`];
   if (fix && fix.w !== g.w) throw new Error(`review: ${g.book} ${g.k} ${g.i} is ${g.w}, not ${fix.w}`);
+  if (fix && !fix.sig) continue; // the reviewer found no right reading: leave the dictionary's order
   if (fix) g.sig = fix.sig;
   const fits = g.sig ? res.filter((r) => Tags.sig(en, r) === g.sig) : U.bestFits(en, res, g).fits;
   if (fix && !fits.length) throw new Error(`review: no reading of ${g.w} is ${fix.sig}`);
