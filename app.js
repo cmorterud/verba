@@ -632,9 +632,27 @@ function loadTags(text, book) {
   const k = text + "/" + book;
   if (!tagFiles.has(k)) {
     tagFiles.set(k, null);
-    getJSON(text + "/tags/" + book + ".json").then((t) => tagFiles.set(k, t), () => {});
+    // the case marks drawn before the tags arrived are redrawn with them
+    getJSON(text + "/tags/" + book + ".json").then((t) => { tagFiles.set(k, t); VerbaMarks.refresh(); }, () => {});
   }
 }
+// The words just after and before a word in its sentence (no punctuation between): "facta"
+// followed by "sunt" is one verb, "they were made".
+function neighbors(span) {
+  const step = (el, dir) => {
+    let n = el && el[dir];
+    while (n && n.nodeType === 3 && !n.textContent.trim()) n = n[dir];
+    return n && n.nodeType === 1 && n.classList.contains("w") ? n : null;
+  };
+  const next = step(span, "nextSibling"), prev = step(span, "previousSibling");
+  const out = [next ? next.textContent : "", prev ? prev.textContent : ""];
+  // the word before the previous one: in "facta sunt intellecta", sunt goes with facta
+  const before = prev && step(prev, "previousSibling");
+  out.before = before ? before.textContent : "";
+  return out;
+}
+// what the case marks need to know about a word's place (marks.js)
+VerbaMarks.setContext((el) => ({ nb: neighbors(el), tag: el.closest("#gText") ? tagAt(wordPlace(el)) : null }));
 function tagAt(at) {
   const t = at && tagFiles.get(at.text + "/" + at.book);
   return (t && t[at.k] && t[at.k][at.i]) || null;
@@ -644,6 +662,15 @@ function tagAt(at) {
 const shortGram = (d) => d.tags.map((t) => t.label.replace(/ (tense|voice|mood|case)$/, "")).filter((l) => !["positive degree", "participle", "gerund", "gerundive", "supine"].includes(l)).join(" ").replace(/ (\d\w\w person|singular|plural|masculine|feminine|neuter)/g, ", $1").replace(/^(\w+), /, "$1 ").replace("person, ", "person ");
 // "3rd conjugation" and "2nd declension" link to the Grammar page's charts
 const kindLinks = (h) => h.replace(/(\d)(st|nd|rd|th) (conjugation|declension)/, (m, n, x, k) => `<a href="${routeURL(k === "declension" ? "declensions-" + n : "declensions-conj")}">${m}</a>`);
+// "facta sunt": the participle and the form of esse are one verb
+function compoundTopHTML(word, c) {
+  const hw = en.dictionaryForm(c.r.e);
+  const mean = c.r.e.mean.split(/;/).map((x) => x.trim()).filter(Boolean).slice(0, 3).join("; ");
+  return `<p class="pbig">“${esc(c.english)}”</p>` +
+    `<p class="pkind"><b>verb</b>${kindLinks(esc((hw.note || "").split(",").slice(1).map((x) => "," + x).join("")))}</p>` +
+    `<p class="pkind">${esc(c.label)} <span class="pg">(${esc(word)} + ${esc(c.aux)}: ${c.deponent ? "a deponent verb's perfect is made this way" : "Latin makes the perfect passive this way"})</span></p>` +
+    `<p class="pg">from <b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
+}
 function popTopHTML(word, g) {
   const it = g.items.slice().sort((a, b) => b.score - a.score)[0];
   const d = L.describe(it, en);
@@ -652,6 +679,8 @@ function popTopHTML(word, g) {
   // what kind of word: "noun, masculine, 3rd declension", "verb, 3rd conjugation"; a participle
   // etc. names itself first: "participle · verb, 3rd conjugation"
   const special = it.x && { VPAR: labels.includes("gerund") ? "gerund" : labels.includes("gerundive") ? "gerundive" : "participle", SUPINE: "supine" }[it.x.pos];
+  // a verb form with a case: say what it is doing as a noun or adjective
+  const SPECIAL_W = { participle: "a verb used as an adjective", gerundive: "a verb used as an adjective", gerund: "a verb used as a noun", supine: "a verb used as a noun" };
   // a noun's gender is in its kind line already
   const nounGender = it.x && it.x.pos === "N";
   let gram = shortGram({ tags: d.tags.filter((t) => !(nounGender && /^(masculine|feminine|neuter)$/.test(t.label))) });
@@ -661,11 +690,11 @@ function popTopHTML(word, g) {
   const mean = (g.fam ? g.fam.senses.map((x) => x.mean) : [it.u ? it.u.mean : it.e.mean]).join(";").split(/;/).map((x) => x.trim()).filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 3).join("; ");
   const from = norm(hw.text.split(/[ ,/]/)[0]) !== norm(word);
   return `<p class="pbig">“${esc(d.english)}”</p>` +
-    `<p class="pkind"><b>${esc(special ? special : (hw.note || "").split(",")[0])}</b>${kindLinks(esc(special ? " · " + (hw.note || "") : (hw.note || "").split(",").slice(1).map((x) => "," + x).join("")))}</p>` +
+    `<p class="pkind"><b>${esc(special ? special : (hw.note || "").split(",")[0])}</b>${special ? ` <span class="pg">(${SPECIAL_W[special]})</span>` : ""}${kindLinks(esc(special ? " · from a " + (hw.note || "") : (hw.note || "").split(",").slice(1).map((x) => "," + x).join("")))}</p>` +
     (gram ? `<p class="pkind">${esc(gram)}${job}</p>` : "") +
     `<p class="pg">${from ? "from " : ""}<b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
 }
-function popHTML(word, tag) {
+function popHTML(word, tag, nb) {
   let res = en.analyze(word);
   const tagged = tag ? VerbaTags.apply(en, res, tag) : res;
   const moved = tagged !== res;
@@ -680,7 +709,8 @@ function popHTML(word, tag) {
     const groups = groupResults(res);
     const top = groups[0].best;
     const show = shownGroups(groups).slice(0, 3);
-    h += popTopHTML(word, groups[0]) + `<details class="pmore"><summary>More</summary>`;
+    const cmp = nb && VerbaLookup.compound(res, nb);
+    h += (cmp ? compoundTopHTML(word, cmp) : popTopHTML(word, groups[0])) + `<details class="pmore"><summary>More</summary>`;
     h += show.map((g) => {
       const r = g.items[0];
       const hw = g.fam ? en.dictionaryForm(g.fam) : headword(r);
@@ -838,7 +868,7 @@ function openPop(span) {
   span.classList.add("sel");
   if (view === "conf") { const v = span.closest(".v"); if (v && v.id) { cSec = v.id.slice(1); saveConf(); } }
   const pop = $("pop");
-  pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span))) + scanSection(span)
+  pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), neighbors(span)) + scanSection(span)
     : `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3>${esc(span.textContent)}</h3><p class="pg">Loading the dictionary…</p>`;
   pop.hidden = false;
   const det = pop.querySelector(".pscan");

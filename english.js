@@ -99,6 +99,9 @@
       if (t === "PRES") p = beForm("PRES", pn) + " (being) " + pp(verb);
       else if (t === "IMPF") p = beForm("PAST", pn) + " being " + pp(verb);
       else if (t === "FUT") p = "will be " + pp(verb);
+      else if (t === "PERF") p = beForm("PAST", pn) + " " + pp(verb);
+      else if (t === "PLUP") p = "had been " + pp(verb);
+      else if (t === "FUTP") p = "will have been " + pp(verb);
       else p = "have been " + pp(verb);
       return subj + " " + p + R;
     }

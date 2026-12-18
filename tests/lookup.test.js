@@ -174,3 +174,17 @@ test("lookup: spelling is normalized as the readers need (æ, œ, j, v, accents)
   assert.strictEqual(Engine.norm("vivus"), "uiuus");
   assert.strictEqual(Engine.norm("Dóminus"), "dominus");
 });
+test("lookup: a perfect participle with a form of esse is one verb (facta sunt), with no case mark", () => {
+  const M = require(path.join(ROOT, "marks.js"));
+  const c = (w, next, prev, before) => { const nb = [next || "", prev || ""]; nb.before = before || ""; return L.compound(en.analyze(w), nb); };
+  assert.strictEqual(c("facta", "sunt").english, "they were made");
+  assert.strictEqual(c("facta", "est").english, "she was made");
+  assert.strictEqual(c("locutus", "est").english, "he spoke");
+  assert.strictEqual(c("factum", "esse").label, "perfect passive infinitive");
+  assert.strictEqual(c("facta", "bona"), null);
+  // "facta sunt intellecta": sunt goes with facta, so intellecta keeps its case
+  assert.strictEqual(c("intellecta", "conspiciuntur", "sunt", "facta"), null);
+  const nb = ["sunt", ""]; nb.before = "";
+  assert.deepStrictEqual(M.describe("facta", en, { nb }).cases, []);
+  assert.ok(M.describe("facta", en).cases.includes("NOM"));
+});

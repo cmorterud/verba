@@ -216,7 +216,43 @@
   }
 
 
+  // A perfect passive participle next to a form of esse is one verb, not an adjective with a case:
+  // "facta sunt" = "they were made" (perfect passive), "locutus est" = "he spoke" (deponent).
+  // Returns null, or { r: the participle's reading, a: the compound's grammar, aux, english, label }.
+  const ESSE = {};
+  [["IND", "PERF", ["sum", "es", "est", "sumus", "estis", "sunt"]], ["IND", "PLUP", ["eram", "eras", "erat", "eramus", "eratis", "erant"]],
+    ["IND", "FUTP", ["ero", "eris", "erit", "erimus", "eritis", "erunt"]], ["SUB", "PERF", ["sim", "sis", "sit", "simus", "sitis", "sint"]],
+    ["SUB", "PLUP", ["essem", "esses", "esset", "essemus", "essetis", "essent"]]].forEach(([mood, tense, fs]) =>
+    fs.forEach((f, i) => { ESSE[f] = { mood, tense, person: String(i % 3 + 1), num: i < 3 ? "S" : "P" }; }));
+  ESSE.esse = { mood: "INF", tense: "PERF" };
+  const MOOD_W = { IND: "indicative", SUB: "subjunctive", INF: "infinitive" };
+  const TENSE_W = { PERF: "perfect", PLUP: "pluperfect", FUTP: "future perfect" };
+  const PERSON_W = { 1: "1st person", 2: "2nd person", 3: "3rd person" };
+  // neighbors: [the word after, the word before], with .before = the word before that
+  function compound(res, neighbors) {
+    const fits = (rs, aux) => rs.find((it) => it.x && it.x.pos === "VPAR" && it.x.a.tense === "PERF" && !it.x.a.gerund && it.e && it.e.pos === "V" &&
+        (aux.mood === "INF" ? ["NOM", "ACC"].includes(it.x.a.case) : it.x.a.case === "NOM" && it.x.a.num === aux.num));
+    for (let k = 0; k < neighbors.length; k++) {
+      const nb = neighbors[k];
+      const aux = nb && ESSE[norm(nb)];
+      if (!aux) continue;
+      const r = fits(res, aux);
+      if (!r) continue;
+      // a form of esse before this word that already follows a participle belongs to that one
+      if (k === 1 && neighbors.before && fits(en.analyze(neighbors.before), aux)) continue;
+      const dep = r.e.a.kind === "DEP";
+      const a = { mood: aux.mood, tense: aux.tense, voice: "PASSIVE", person: aux.person || "", num: aux.num || "" };
+      let english = L.verbPhrase(L.firstGloss(r.e.mean), a, dep);
+      // the participle's gender says who: facta est = "she was made", factum est = "it was made"
+      if (a.person === "3" && a.num === "S") english = english.replace(/^he\/she\/it/, { M: "he", F: "she", N: "it" }[r.x.a.gender] || "he/she/it");
+      const label = [TENSE_W[a.tense], dep ? "" : "passive", MOOD_W[a.mood]].filter(Boolean).join(" ") + (a.person ? ", " + PERSON_W[a.person] + " " + (a.num === "S" ? "singular" : "plural") : "");
+      return { r, a, aux: nb, english, label, deponent: dep };
+    }
+    return null;
+  }
+
   root.VerbaLookup = {
+    compound, isEsse: (w) => !!ESSE[norm(w)],
     setEngine(e) { en = e; },
     resetChips() { chips.length = 0; },
     chip: (i) => chips[i],
