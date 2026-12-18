@@ -146,6 +146,151 @@
         "rank": 3
       },
       "why": "'whether' opens every article of the Summa (Utrum Deus sit) and many questions in the Vulgate; Whitaker rates it B. Even at A it ties uter's neuter (80 points each), so rank 3 breaks the tie."
+    },
+    {
+      "match": {
+        "stem": "ut",
+        "pos": "CONJ"
+      },
+      "set": {
+        "mean": "that, so that, in order that (+ subjunctive); as, just as; when, while; how; even if; [ut ... ita => as ... so];"
+      },
+      "why": "Whitaker's first gloss 'to' reads oddly for a result or purpose clause; SCG I c.1: Multitudinis usus ... ut sapientes dicantur qui res directe ordinant et eas bene gubernant"
+    },
+    {
+      "match": {
+        "stem": "sapiens",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "wise, judicious, understanding; rational; sane, of sound mind; discreet;"
+      },
+      "why": "'wise' is the usual sense (Vulgate, Church Latin); Whitaker lists 'rational' first. SCG I c.1: Multitudinis usus ... ut sapientes dicantur qui res directe ordinant et eas bene gubernant"
+    },
+    {
+      "match": {
+        "stem": "sapiens",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "wise man, sage; philosopher; teacher of wisdom; (wise (virtuous) man);"
+      },
+      "why": "same: the wise ('sapientes dicantur'); the bracket in 'wise (virtuous) man' came out as 'the wises man'"
+    },
+    {
+      "match": {
+        "stem": "directe",
+        "pos": "ADV"
+      },
+      "set": {
+        "freq": "C",
+        "mean": "directly, straight; rightly, in due order; in a straight line; in straightforward order (of words);"
+      },
+      "why": "Whitaker rates it E, so the vocative of the participle directus outranked it; 'res directe ordinant' = order things rightly. SCG I c.1: Multitudinis usus ... ut sapientes dicantur qui res directe ordinant et eas bene gubernant"
+    },
+    {
+      "match": {
+        "stem": "direct",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "straight, not curved; direct, absolute; moving straight forward, in a straight line; vertical, upright, perpendicular; simple; forthright, undisguised; strict (legal); steep (L+S); level; open, straightforward (Ecc); proper, helpful, guiding;"
+      },
+      "why": "'straight/not curved' came out as the gloss 'straight curved'"
+    },
+    {
+      "match": {
+        "stem": "obtin",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "obtain, get hold of; hold, possess; maintain, hold fast; prevail, become established (of a custom: usus obtinuit ut = custom has established that); occupy;"
+      },
+      "why": "'get hold of' made no sense in SCG I c.1 (usus ... obtinuit = usage has prevailed); 'obtain' is the usual Vulgate sense"
+    },
+    {
+      "match": {
+        "stem": "ordin",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "set in order, arrange; ordain, appoint; direct, regulate, adjust; compose; order;"
+      },
+      "why": "the gloss 'they order' read as giving commands; Aquinas and the Vulgate use it for arranging (res ordinant). SCG I c.1: Multitudinis usus ... ut sapientes dicantur qui res directe ordinant et eas bene gubernant"
+    },
+    {
+      "match": {
+        "stem": "gubern",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "govern, rule, guide, direct, manage, control; steer, pilot, drive;"
+      },
+      "why": "'govern' is the Church Latin sense (eas bene gubernant); Whitaker lists 'steer' first. SCG I c.1: Multitudinis usus ... ut sapientes dicantur qui res directe ordinant et eas bene gubernant"
+    },
+    {
+      "match": {
+        "stem": "communiter",
+        "pos": "ADV"
+      },
+      "set": {
+        "mean": "commonly, generally, ordinarily; in common, jointly; in joint action; indiscriminately;"
+      },
+      "why": "'commonly, generally' is the usual sense in Aquinas (communiter obtinuit); Whitaker lists 'in common' first"
+    },
+    {
+      "match": {
+        "stem": "in",
+        "pos": "PREP",
+        "mean_starts": "into"
+      },
+      "set": {
+        "mean": "into; about, in the midst of; according to, after (manner); for; to, among; against; unto;"
+      },
+      "why": "Whitaker's typo 'in the mist of'"
+    },
+    {
+      "match": {
+        "stem": "recte",
+        "pos": "ADV"
+      },
+      "set": {
+        "freq": "B",
+        "mean": "rightly, correctly, properly, well; straight, vertically;"
+      },
+      "why": "Whitaker lists 'vertically' first and rates it D; like directe, it lost to the vocative of rectus"
+    },
+    {
+      "match": {
+        "stem": "proprie",
+        "pos": "ADV"
+      },
+      "set": {
+        "freq": "B",
+        "mean": "properly, strictly speaking, in the proper sense; appropriately, rightly; particularly, specifically, especially;"
+      },
+      "why": "Aquinas's 'proprie' is 'properly (speaking)', hundreds of times in the Summa; Whitaker lists 'particularly' first and rates it D"
+    },
+    {
+      "match": {
+        "stem": "praecipue",
+        "pos": "ADV"
+      },
+      "set": {
+        "freq": "B"
+      },
+      "why": "'especially', several hundred times in the Summa; Whitaker rates it D, below praecipe + -ve"
+    },
+    {
+      "match": {
+        "stem": "i",
+        "pos": "PRON",
+        "mean_starts": "he/she/it"
+      },
+      "set": {
+        "rank": 3
+      },
+      "why": "is, ea, id ties with the subjunctive of eo 'go' (eas, eam, eat): the pronoun is far commoner; SCG I c.1 'eas bene gubernant'"
     }
   ]
 }

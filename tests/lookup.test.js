@@ -92,6 +92,26 @@ const FORMS = [
   ["peccatorum", "peccatum, peccati", "of the sins"],
   ["peccatis", "peccatum, peccati"],
   ["Utrum", "utrum", "whether"],
+  // Contra Gentiles I 1: "ut sapientes dicantur qui res directe ordinant et eas bene gubernant"
+  ["ut", "ut", "that"],
+  ["sapientes", "sapiens, sapientis", "wise"],
+  ["ordinant", "ordino, ordinare, ordinavi, ordinatus", "they set in order"],
+  ["gubernant", "guberno, gubernare, gubernavi, gubernatus", "they govern"],
+  ["communiter", "communiter", "commonly"],
+  // an adverb in -e beats the vocative of its adjective or participle ("O straight one!")
+  ["directe", "directe, directius, directissime", "directly"],
+  ["recte", "recte", "rightly"],
+  ["proprie", "proprie", "properly"],
+  ["vere", "vere, verius, verissime", "really"],
+  ["male", "male, pejus, pessime", "badly"],
+  ["sancte", "sanctus, sancta, sanctum", null, "vocative"],
+  ["optime", "bene, melius, optime", "best"],
+  ["maxime", "maxime", "especially"],
+  // is, ea, id by gender and number: eas is "them", not "him"
+  ["eas", "is, ea, id", "them"],
+  ["eos", "is, ea, id", "them"],
+  ["eius", "is, ea, id", "of him/her/it"],
+  ["id", "is, ea, id", "it"],
 ];
 
 for (const [form, head, english, tag] of FORMS) {
@@ -115,6 +135,16 @@ for (const [form, head, why] of WANTED) {
   });
 }
 
+test("lookup: a plural noun phrase makes its head noun plural", () => {
+  const P = EN._v.plural;
+  assert.strictEqual(P("wise man"), "wise men");
+  assert.strictEqual(P("teacher of wisdom"), "teachers of wisdom");
+  assert.strictEqual(P("high priest"), "high priests");
+  assert.strictEqual(P("changing about"), "changings about");
+  assert.strictEqual(P("sum deposited in a civil process"), "sums deposited in a civil process");
+  assert.strictEqual(P("his men"), "his men");
+  assert.strictEqual(P("carnal things"), "carnal things");
+});
 test("lookup: a word not in the dictionary gets suggestions", () => {
   assert.deepStrictEqual(en.analyze("gratai"), []);
   const s = en.suggest("gratai", { max: 3 });
