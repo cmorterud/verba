@@ -637,12 +637,21 @@ function popTopHTML(word, g) {
   const d = L.describe(it, en);
   const hw = g.fam ? en.dictionaryForm(g.fam) : headword(it);
   const labels = d.tags.map((t) => t.label);
-  const kind = it.x && { VPAR: labels.includes("gerund") ? "gerund" : labels.includes("gerundive") ? "gerundive" : "participle", SUPINE: "supine" }[it.x.pos] || (hw.note || "").split(",")[0];
-  const gram = shortGram(d);
+  // what kind of word: "noun, masculine, 3rd declension", "verb, 3rd conjugation"; a participle
+  // etc. names itself first: "participle · verb, 3rd conjugation"
+  const special = it.x && { VPAR: labels.includes("gerund") ? "gerund" : labels.includes("gerundive") ? "gerundive" : "participle", SUPINE: "supine" }[it.x.pos];
+  // a noun's gender is in its kind line already
+  const nounGender = it.x && it.x.pos === "N";
+  let gram = shortGram({ tags: d.tags.filter((t) => !(nounGender && /^(masculine|feminine|neuter)$/.test(t.label))) });
+  // the case's job, in plain words: "genitive singular (“of”)"
+  const cas = it.x && it.x.a && G.CASE_SHORT[it.x.a.case];
+  const job = cas ? ` <span class="pg">(${esc({ subject: "the subject", object: "the object" }[cas] || "“" + cas + "”")})</span>` : "";
   const mean = (g.fam ? g.fam.senses.map((x) => x.mean) : [it.u ? it.u.mean : it.e.mean]).join(";").split(/;/).map((x) => x.trim()).filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 3).join("; ");
   const from = norm(hw.text.split(/[ ,/]/)[0]) !== norm(word);
-  return `<p class="pbig">“${esc(d.english)}”</p><p class="pkind"><b>${esc(kind)}</b>${gram ? " · " + esc(gram) : ""}</p>` +
-    `<p class="pg">${from ? "from " : ""}<b>${esc(hw.text.split(", ").slice(0, 2).join(", "))}</b>: ${esc(mean)}</p>`;
+  return `<p class="pbig">“${esc(d.english)}”</p>` +
+    `<p class="pkind"><b>${esc(special ? special : (hw.note || "").split(",")[0])}</b>${esc(special ? " · " + (hw.note || "") : (hw.note || "").split(",").slice(1).map((x) => "," + x).join(""))}</p>` +
+    (gram ? `<p class="pkind">${esc(gram)}${job}</p>` : "") +
+    `<p class="pg">${from ? "from " : ""}<b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
 }
 function popHTML(word, tag) {
   let res = en.analyze(word);
