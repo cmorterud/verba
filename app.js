@@ -673,13 +673,17 @@ function loadBreakdowns(text, book) {
 }
 // a paragraph's words and what follows each: "." (a stop), "," or ""
 function paraWords(para) {
-  const words = [], punct = [];
+  // (a word's text may sit in its own inner span, as the case colors put it: marks.js)
+  const ws = [...para.querySelectorAll(".w")];
+  const words = ws.map((w) => w.textContent), punct = ws.map(() => "");
   const walk = document.createTreeWalker(para, NodeFilter.SHOW_TEXT);
+  let last = -1;
   for (let n; (n = walk.nextNode());) {
     const el = n.parentElement;
     if (el.closest(".bd, .vn, .lbl")) continue;
-    if (el.classList.contains("w")) { words.push(n.textContent); punct.push(""); }
-    else if (words.length) punct[punct.length - 1] += /[.;:?!]/.test(n.textContent) ? "." : /,/.test(n.textContent) ? "," : "";
+    const w = el.closest(".w");
+    if (w) last = ws.indexOf(w);
+    else if (last >= 0) punct[last] += /[.;:?!]/.test(n.textContent) ? "." : /,/.test(n.textContent) ? "," : "";
   }
   if (punct.length) punct[punct.length - 1] = ".";
   return { words, punct };
@@ -714,7 +718,7 @@ function drawBreakdown() {
   bd.el.innerHTML = VerbaBreakdown.html(bd.s, words, bd.step);
 }
 function openBreakdown(span) {
-  const para = span.closest("[data-k]"), at = wordPlace(span), s = breakdownAt(at, para);
+  const para = span.closest("[data-k]:not(.w)"), at = wordPlace(span), s = breakdownAt(at, para);
   if (!s) return;
   closeBreakdown();
   // opened right under its sentence, inside the paragraph, so it sits next to the words it explains
@@ -858,7 +862,7 @@ async function scanBook(text, src, book) {
 function wordPlace(span) {
   // the paragraph key (a section, or "chapter:verse" in the Bible) and the word's index
   // among its words, as scan_map.py counts them
-  const p = span.closest("[data-k]");
+  const p = span.closest("[data-k]:not(.w)");
   if (!p) return null;
   const i = [...p.querySelectorAll(".w")].indexOf(span);
   if ($("cText").contains(p)) return { text: "confessions", book: cBook, k: p.dataset.k, i, word: span.textContent };
