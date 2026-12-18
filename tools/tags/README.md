@@ -37,23 +37,27 @@ other than the tagger. The reviewer never sees the treebank.
 |---|---|---|---|
 | 1 | I 1–10 | LLCT + CIRCSE | 1,360 of 4,085 (Opus reread 780) |
 | 2 | I 11–30 | + reviewed I 1–10 (`--site`, x5) | 4,135 of 13,786 (Opus reread 1,954) |
+| 3 | I 31–60 | + reviewed I 1–30, new dictionary | 3,029 of 13,287 (Sonnet reread 1,153) |
 
 To redo a round's tags, retrain its tagger, `tag` the chapters and `write_tags.js` with the
 review file; the next round trains with `--site` on every reviewed chapter so far.
 
 ## Measured (popup's first reading right, against the Index Thomisticus)
 
-| | I 1–10 | I 11–30 | I 31–102 |
-|---|---|---|---|
-| Dictionary alone | 74.2% | 73.6% | 72.4% |
-| Tagger, CC BY-SA treebanks only | 81.4% | | |
-| Tagger + reviewed I 1–10 | | 86.6% | 86.6% |
-| Tagger + reviewed I 1–30 | | | 88.5% |
-| **Shipped: tagger + model review** | **93.8%** | **94.9%** | |
-| (Tagger on all UD treebanks, incl. NC ones, Book I held out) | | | 93.6% |
+| | I 1–10 | I 11–30 | I 31–60 | I 31–102 |
+|---|---|---|---|---|
+| Dictionary alone | 74.2% | 73.6% | 72.0% | 72.4% |
+| Tagger, CC BY-SA treebanks only | 81.4% | | | |
+| Tagger + reviewed I 1–10 | | 86.6% | | 86.6% |
+| Tagger + reviewed I 1–30 | | | 88.8% | 88.5% |
+| **Shipped: tagger + model review** | **93.8%** | **94.9%** | **93.0%** | |
+| (Tagger on all UD treebanks, incl. NC ones, Book I held out) | | | | 93.6% |
 
 On the reviewed words alone: round 1 tagger 50%, Haiku 82%, Haiku + Opus 84%; round 2 tagger
-61%, Haiku 82%, Haiku + Opus 87%.
+61%, Haiku 82%, Haiku + Opus 87%; round 3 (dictionary fixed, a lower bar for review) tagger
+61%, Haiku 75%, Haiku + Sonnet 79%. Round 3 used Sonnet instead of Opus for the second read.
+I 1–60 together: 93.9%. Many of the I 31–60 misses are *Amplius* ("Moreover"), read as the
+adverb *amplius* where the treebank lemmatizes it under *ample*: the same sense.
 
 Many of the remaining errors were readings missing from Whitaker's dictionary. Those are now
 added (`"add"` in `tools/corrections.json`, plus gerunds in engine.js): the relative *quae* as
