@@ -410,7 +410,9 @@
         const g = gloss;
         const IC = { well: ["better", "best"], badly: ["worse", "worst"], much: ["more", "most"], little: ["less", "least"], "too little": ["less", "least, not at all"] };
         const ic = IC[g.toLowerCase()];
-        english = r.direct.comp === "COMP" ? (ic ? ic[0] : "more " + g) : r.direct.comp === "SUPER" ? (ic ? ic[1] : "most / very " + g) : g;
+        // an adverb listed on its own as a comparative or superlative already means it (maxime "especially")
+        const own = e.a.comp === "COMP" || e.a.comp === "SUPER";
+        english = own ? g : r.direct.comp === "COMP" ? (ic ? ic[0] : "more " + g) : r.direct.comp === "SUPER" ? (ic ? ic[1] : "most / very " + g) : g;
         notes.push("Adverbs never change their ending.");
       } else if (e.pos === "PREP") {
         push(e.a.case);

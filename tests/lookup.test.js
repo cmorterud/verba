@@ -105,6 +105,8 @@ const FORMS = [
   ["vere", "vere, verius, verissime", "really"],
   ["male", "male, pejus, pessime", "badly"],
   ["sancte", "sanctus, sancta, sanctum", null, "vocative"],
+  ["optime", "bene, melius, optime", "best"],
+  ["maxime", "maxime", "especially"],
   // is, ea, id by gender and number: eas is "them", not "him"
   ["eas", "is, ea, id", "them"],
   ["eos", "is, ea, id", "them"],

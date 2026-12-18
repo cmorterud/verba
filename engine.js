@@ -502,17 +502,18 @@
       return true;
     });
     for (const r of res) r.score = this.score(r);
-    adverbInE(res);
+    if (/e$/.test(w)) adverbInE(res);
     res.sort((a, b) => b.score - a.score);
     return res;
   };
   // An adverb in -e spelled like a vocative in -e (directe, recte, publice, male) is almost always
   // the adverb: a vocative singular is rare in prose, and the adjective's ("O straight one!") or a
-  // noun's (malus "mast") used to outrank it. Words with no such adverb are left alone (Domine).
+  // noun's (malus "mast") used to outrank it; so do superlatives (optime "best", maxime). Words
+  // with no such adverb are left alone (Domine).
   function adverbInE(res) {
-    const isVoc = (r) => r.x && ["N", "ADJ", "VPAR"].includes(r.x.pos) && r.x.a.case === "VOC" && r.x.a.num === "S" && r.x.end === "e" && !r.enclitic;
+    const isVoc = (r) => r.x && ["N", "ADJ", "VPAR"].includes(r.x.pos) && r.x.a.case === "VOC" && r.x.a.num === "S" && !r.enclitic;
     if (!res.some(isVoc)) return;
-    const adv = res.filter((r) => r.direct && r.e && r.e.pos === "ADV" && !r.enclitic && !r.trick && r.direct.comp !== "COMP" && r.direct.comp !== "SUPER");
+    const adv = res.filter((r) => r.direct && r.e && r.e.pos === "ADV" && !r.enclitic && !r.trick);
     if (!adv.length) return;
     // The adverb takes the place the vocative had, ahead of what only tied with it: the adjective's
     // frequency is the better guide, as Whitaker rates many of these adverbs rarer than they are.
