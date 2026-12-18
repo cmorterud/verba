@@ -142,14 +142,32 @@
   }
 
   const IRR_PL = { man: "men", woman: "women", child: "children", foot: "feet", tooth: "teeth", mouse: "mice", person: "people", ox: "oxen", goose: "geese", wife: "wives", life: "lives", knife: "knives", wolf: "wolves", leaf: "leaves", thief: "thieves", half: "halves", sheep: "sheep", deer: "deer", fish: "fish" };
+  // The head noun is the last word before a phrase that follows it ("wise man" -> "wise men",
+  // "teacher of wisdom" -> "teachers of wisdom"); it used to be the first ("wises man").
+  const AFTER_HEAD = /^(of|in|on|at|to|for|from|with|by|who|which|that|as|or|and|between|among|into|under|without|near)$/;
+  const POSTMOD = /^(\w+ed|made|born|known|guilty|done|given|taken|left|seen|held)$/;
+  const PARTICLE = /^(about|up|out|over|back|down|away|forth|upon|against|before|again|together|off|aside|beforehand|apart|around|through)$/;
   function plural(n) {
     const w = n.split(" ");
-    let h = w[0];
+    let i = w.findIndex((x, j) => j > 0 && AFTER_HEAD.test(x));
+    i = (i < 0 ? w.length : i) - 1;
+    // a phrase that follows the head without a preposition: "one asserting status", "one born of
+    // gold", "sum deposited in a civil process"
+    const k = w.findIndex((x, m) => m > 0 && m <= i && (/^(a|an|the)$/.test(x) || /ing$/.test(x)));
+    if (k > 0) i = k - 1;
+    if (i > 0 && POSTMOD.test(w[i])) i--;
+    // a verbal noun with its particle or adverb: "changing about" -> "changings about",
+    // "follower continually" -> "followers continually"
+    const j = w.findIndex((x, m) => m < i && /(ing|er|or)$/.test(x) && (PARTICLE.test(w[m + 1]) || /ly$/.test(w[m + 1])));
+    if (j >= 0) i = j;
+    let h = w[i];
+    // already plural: "his men", "carnal things", "body parts"
+    if (Object.values(IRR_PL).includes(h) && !IRR_PL[h] || /[^aiosu]s$/.test(h)) return n;
     if (IRR_PL[h]) h = IRR_PL[h];
     else if (/(s|x|z|ch|sh)$/.test(h)) h += "es";
     else if (/[^aeiou]y$/.test(h)) h = h.slice(0, -1) + "ies";
     else h += "s";
-    w[0] = h;
+    w[i] = h;
     return w.join(" ");
   }
   function nounPhrase(gloss, a, proper) {
@@ -374,8 +392,11 @@
         const caseLbl = (term(a.case) || {}).label;
         if (caseLbl) notes.push("Adjectives match the noun they describe. This form goes with a " + ((term(a.gender) || {}).label || "") + " " + ((term(a.num) || {}).label || "") + " noun in the " + caseLbl + ".");
       } else {
-        const OBL = { i: "me", we: "us", he: "him", she: "her", they: "them", who: "whom" };
+        const OBL = { i: "me", we: "us", he: "him", she: "her", they: "them", who: "whom", "he/she/it": "him/her/it" };
         let pg = gloss;
+        // is, ea, id ("he/she/it/they (by GENDER/NUMBER)"): the pronoun the form's gender and number
+        // give, so eas is "them", not "him"
+        if (/^he\/she\/it/i.test(meanSrc || "")) pg = a.num === "P" ? "they" : a.gender === "F" ? "she" : a.gender === "N" ? "it" : a.gender === "M" ? "he" : "he/she/it";
         if (a.gender === "N" && /^who\b/i.test(pg)) pg = /\?/.test(pg) ? "what?" : "which, what";
         else if (a.case && a.case !== "NOM" && a.case !== "VOC" && OBL[pg.toLowerCase()]) pg = OBL[pg.toLowerCase()];
         english = pg;
@@ -387,7 +408,9 @@
       if (e.pos === "ADV") {
         push(r.direct.comp === "X" ? "POS" : r.direct.comp);
         const g = gloss;
-        english = r.direct.comp === "COMP" ? "more " + g : r.direct.comp === "SUPER" ? "most / very " + g : g;
+        const IC = { well: ["better", "best"], badly: ["worse", "worst"], much: ["more", "most"], little: ["less", "least"], "too little": ["less", "least, not at all"] };
+        const ic = IC[g.toLowerCase()];
+        english = r.direct.comp === "COMP" ? (ic ? ic[0] : "more " + g) : r.direct.comp === "SUPER" ? (ic ? ic[1] : "most / very " + g) : g;
         notes.push("Adverbs never change their ending.");
       } else if (e.pos === "PREP") {
         push(e.a.case);
