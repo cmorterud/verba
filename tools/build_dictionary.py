@@ -12,9 +12,7 @@ def lines(fn):
     with open(f"{src}/{fn}", encoding="latin-1") as f:
         for l in f:
             yield l.rstrip("\r\n")
-entries = []
-for l in lines("DICTLINE.GEN"):
-    if not l.strip() or l.startswith("--"): continue
+def dictline(l):
     stems = [l[i*19:(i+1)*19].strip() for i in range(4)]
     rest = l[76:].split()
     pos = rest[0]
@@ -28,7 +26,23 @@ for l in lines("DICTLINE.GEN"):
     m = re.match(r"\s*\S+(\s+\S+){%d}\s+([A-Z]\s+){5}(.*)$" % (len(attrs)), l[76:])
     if m: meaning = m.group(3).strip()
     else: meaning = " ".join(rest[i+5:])
-    entries.append([[s for s in stems], pos, attrs, "".join(flags), meaning])
+    return [[s for s in stems], pos, attrs, "".join(flags), meaning]
+def inflect(l):
+    t = l.split("--")[0].split()
+    age, freq = t[-2], t[-1]
+    t = t[:-2]
+    # t ends with key len [ending]
+    if t[-1].isdigit() and t[-1]=="0":
+        key, ln, end = t[-2], 0, ""
+        attrs = t[1:-2]
+    else:
+        end = t[-1]; ln = int(t[-2]); key = t[-3]; attrs = t[1:-3]
+        assert len(end)==ln, l
+    return [t[0], attrs, int(key), end, age+freq]
+entries = []
+for l in lines("DICTLINE.GEN"):
+    if not l.strip() or l.startswith("--"): continue
+    entries.append(dictline(l))
 # lines whose meaning starts with "|" continue the previous entry's meaning
 merged = []
 for e in entries:
@@ -62,19 +76,8 @@ if os.path.exists(corr_path):
 entries.append([["s","","fu","fut"],"V",["5","1","TO_BE"],"XXXAX","be; exist; (also used to form some passive verb tenses)"])
 infl = []
 for l in lines("INFLECTS.LAT"):
-    l = l.split("--")[0].strip()
-    if not l: continue
-    t = l.split()
-    age, freq = t[-2], t[-1]
-    t = t[:-2]
-    # t ends with key len [ending]
-    if t[-1].isdigit() and t[-1]=="0":
-        key, ln, end = t[-2], 0, ""
-        attrs = t[1:-2]
-    else:
-        end = t[-1]; ln = int(t[-2]); key = t[-3]; attrs = t[1:-3]
-        assert len(end)==ln, l
-    infl.append([t[0], attrs, int(key), end, age+freq])
+    if not l.split("--")[0].strip(): continue
+    infl.append(inflect(l))
 uniq = []
 L = [l for l in lines("UNIQUES.LAT") if l.strip() and not l.startswith("--")]
 for i in range(0, len(L)-2, 3):
@@ -94,6 +97,18 @@ for i, l in enumerate(A):
             pre.append([text, conn, attrs[0], attrs[1], mean])
         else:
             suf.append([text, conn, attrs, mean])
+# readings Whitaker's data lacks (tools/corrections.json "add"): whole dictionary lines,
+# inflection lines and unique forms in Whitaker's own formats, appended so no entry moves
+if os.path.exists(corr_path):
+    C = json.load(open(corr_path, encoding="utf-8"))
+    for a in C.get("add", []):
+        if "dictline" in a: entries.append(dictline(a["dictline"]))
+        if "inflection" in a: infl.append(inflect(a["inflection"]))
+        if "unique" in a:
+            form, attrs, mean = a["unique"]
+            t = attrs.split()
+            uniq.append([form, t[0], t[1:-5], "".join(t[-5:]), mean])
+    print(len(C.get("add", [])), "additions")
 rank = {}
 if os.path.exists(corr_path):
     pos_of = {id(e): i for i, e in enumerate(entries)}

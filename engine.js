@@ -366,7 +366,9 @@
         if (w.length >= t.length + minBase && w.endsWith(t)) {
           const base = w.slice(0, -t.length);
           let sub = this.analyzeCore(base, depth + 1).filter((r) => !r.enclitic || depth === 0);
-          sub = sub.concat(this.analyzeBare(base, null, t).filter((r) => r.e && r.e.needs === t).map((r) => Object.assign(r, { enclitic: null })));
+          // a word that only exists with this ending (idem = i + dem, uterque = uter + que) is the
+          // word itself, not the word plus an enclitic
+          for (const r of this.analyzeBare(base, null, t)) if (r.e && r.e.needs === t) res.push(Object.assign(r, { enclitic: null }));
           sub = sub.filter(ok);
           for (const r0 of sub) {
             const r = Object.assign({}, r0);
@@ -501,11 +503,27 @@
       seen.add(k);
       return true;
     });
+    res = res.concat(gerunds(res));
     for (const r of res) r.score = this.score(r);
     if (/e$/.test(w)) adverbInE(res);
     res.sort((a, b) => b.score - a.score);
     return res;
   };
+  // The gerund (movendo "by moving", essendi "of being") is spelled like the neuter singular of the
+  // gerundive, which is all Whitaker lists; each such reading gets a gerund twin (x.a.gerund).
+  // Its nominative is the infinitive, so it has none.
+  function gerunds(res) {
+    const out = [];
+    for (const r of res) {
+      const x = r.x;
+      if (!x || x.pos !== "VPAR" || x.a.tense !== "FUT" || x.a.voice !== "PASSIVE" || x.a.num !== "S") continue;
+      if (!["GEN", "DAT", "ACC", "ABL"].includes(x.a.case) || !["N", "X"].includes(x.a.gender)) continue;
+      if (!/nd[io]$|ndum$/.test((r.stem || "") + (r.ending || ""))) continue;
+      out.push(Object.assign({}, r, { x: Object.assign({}, x, { a: Object.assign({}, x.a, { gender: "N", gerund: true }) }) }));
+    }
+    return out;
+  }
+
   // An adverb in -e spelled like a vocative in -e (directe, recte, publice, male) is almost always
   // the adverb: a vocative singular is rare in prose, and the adjective's ("O straight one!") or a
   // noun's (malus "mast") used to outrank it; so do superlatives (optime "best", maxime). Words
@@ -534,7 +552,9 @@
     // A noun's own dictionary form (nominative singular) is almost always what the reader means:
     // patientia = "patience", not the neuter plural of the participle patiens.
     if (r.x && r.x.pos === "N" && r.x.a.case === "NOM" && r.x.a.num === "S" && !r.enclitic) s += 15;
-    if (r.x && r.x.pos === "VPAR") s -= 3;
+    // a lone -ndo/-ndi is more often the gerund; -ndum more often the gerundive (dicendum est)
+    // (the ablative, "by ___ing", before the rarer dative)
+    if (r.x && r.x.pos === "VPAR") s -= !r.x.a.gerund ? 3 : { ABL: 0.5, GEN: 1, DAT: 1.5 }[r.x.a.case] || 4;
     // Finite forms of esse are among the commonest words in Latin and must beat the bonus above
     // when they collide with a noun: sitis = "you may be", not "thirst".
     if (r.e && r.e.pos === "V" && r.e.a.kind === "TO_BE" && r.x && r.x.pos === "V") s += 10;
@@ -628,6 +648,8 @@
           const gen = g({ pos: "ADJ", case: "GEN", num: "S", comp: c }) || g({ pos: "ADJ", case: "GEN", num: "S", gender: "X", comp: c });
           return { text: parts[0] + (gen ? ", " + gen : ""), note: "adjective" };
         }
+        // uterque, plerusque: an entry that only occurs with its -que shows it in every form
+        if (e.needs) return { text: [...new Set(parts)].map((p) => p + e.needs).join(", "), note: "adjective" };
         return { text: [...new Set(parts)].join(", ") || e.stems[0], note: "adjective" };
       }
       case "V": {

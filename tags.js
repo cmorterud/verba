@@ -17,6 +17,7 @@
     const pos = r.x ? r.x.pos : r.e.pos;
     const a = r.x ? r.x.a : r.direct || {};
     let g = GRAM.map((k) => a[k]).filter(Boolean).join(" ");
+    if (a.gerund) g += " GER";
     if (r.enclitic) g += " +" + r.enclitic.text;
     return [head, pos, g].join("|");
   }

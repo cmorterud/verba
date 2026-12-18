@@ -53,8 +53,15 @@ review file; the next round trains with `--site` on every reviewed chapter so fa
 | (Tagger on all UD treebanks, incl. NC ones, Book I held out) | | | 93.6% |
 
 On the reviewed words alone: round 1 tagger 50%, Haiku 82%, Haiku + Opus 84%; round 2 tagger
-61%, Haiku 82%, Haiku + Opus 87%. Much of what is still wrong is missing from the dictionary
-(the relative *quae* as a neuter plural, *aliqua* neuter plural, gerunds, *quam* "than").
+61%, Haiku 82%, Haiku + Opus 87%.
+
+Many of the remaining errors were readings missing from Whitaker's dictionary. Those are now
+added (`"add"` in `tools/corrections.json`, plus gerunds in engine.js): the relative *quae* as
+a neuter plural, *aliqua*, *quaedam*, *quaeque*, *ipsa* ablative, *quam* "than", *uterque*,
+*plerusque*, *unusquisque*, *perfecte*, *secundo*. Across the whole Contra Gentiles, words
+whose treebank reading the dictionary could not give fell from 3,549 to 1,992. The 212 tagged
+words that had lacked their reading were reviewed again (Opus); I 1–30 measures 94.6% over
+17,258 judged words (more words are now judged, since more readings exist).
 
 ## Licenses
 
