@@ -14,6 +14,27 @@
   const DECL = { 1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th" };
   let en = null;
 
+  // Prepositions that take one case. in/sub/super/subter take two (place or motion): left to the
+  // verb. "cum" is also a conjunction, so it narrows only where a word of its case follows.
+  const PREP = {};
+  for (const w of "a ab abs de e ex cum sine pro prae coram tenus palam".split(" ")) PREP[w] = "ABL";
+  for (const w of ("ad ante apud adversus circa circum contra erga extra infra inter intra iuxta ob penes per post praeter prope propter secundum supra trans ultra circiter cis citra versus").split(" ")) PREP[w] = "ACC";
+  const prepOf = (w) => (w ? PREP[norm(w)] || "" : "");
+  // The case the preposition just before a word fixes: "post me" (acc), "a me" (abl), and the word
+  // after an adjective or noun that follows the preposition ("cum amico meo": meo is ablative too).
+  // ctx.nb = [the word after, the word before], .before = the one before that.
+  function prepCase(word, ctx, E) {
+    const nb = ctx && ctx.nb;
+    if (!nb) return "";
+    if (prepOf(nb[1])) return prepOf(nb[1]);
+    const c = prepOf(nb.before);
+    if (!c || !nb[1]) return "";
+    // only when the word between can itself stand in that case (it is the preposition's noun or adjective)
+    const E2 = E || en;
+    const mid = E2.analyze(nb[1]).map(reading).filter(Boolean);
+    return mid.some((r) => r.c === c) ? c : "";
+  }
+
   // one reading -> { c: case, n: "sg"|"pl"|"", g: ["m","f","n"] or null for any, d: declension label }
   function reading(it) {
     const x = it.x, e = it.e;
@@ -65,6 +86,12 @@
     // rare endings (Deum as "of the gods", caelum as a genitive plural) only when nothing common fits
     const common = rs.filter(([it]) => !it.x.freq || it.x.freq <= "B");
     rs = (common.length ? common : rs).map(([, r]) => r);
+    // the preposition before it settles the case, if the word can be in that case at all
+    const pc = prepCase(word, ctx, E);
+    if (pc) {
+      const fit = rs.filter((r) => r.c === pc);
+      if (fit.length) rs = fit;
+    }
     return hintFor(rs);
   }
   function hintFor(rs) {
@@ -100,7 +127,7 @@
 
   let context = null;
   const api = {
-    describe, setEngine(e) { en = e; if (typeof document !== "undefined") apply(); },
+    describe, prepCase, setEngine(e) { en = e; if (typeof document !== "undefined") apply(); },
     // fn(el) -> { nb, tag }: the page tells the marks where a word stands (app.js)
     setContext(fn) { context = fn; },
     // redraw the marks (a tags file arrived)
@@ -134,7 +161,7 @@
     const w = el.textContent;
     const ctx = context ? context(el) : null;
     // the context changes the marks only for a tagged word or one next to a form of esse
-    const k = norm(w) + (ctx ? "|" + (ctx.tag || "") + "|" + ctx.nb.map((x, i) => (V.isEsse(x) ? i + norm(x) : "")).join(",") + (ctx.nb.before && V.isEsse(ctx.nb[1]) ? "|" + norm(ctx.nb.before) : "") : "");
+    const k = norm(w) + (ctx ? "|" + (ctx.tag || "") + "|" + ctx.nb.map((x, i) => (V.isEsse(x) ? i + norm(x) : "")).join(",") + (ctx.nb[1] ? "|" + (prepOf(ctx.nb[1]) || (prepOf(ctx.nb.before) ? "2" + norm(ctx.nb[1]) + prepOf(ctx.nb.before) : "")) : "") + (ctx.nb.before && V.isEsse(ctx.nb[1]) ? "|" + norm(ctx.nb.before) : "") : "");
     let d = cache.get(k);
     if (d === undefined) {
       try { d = describe(w, null, ctx); } catch (e) { d = null; }
