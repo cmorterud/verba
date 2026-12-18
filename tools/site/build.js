@@ -41,9 +41,14 @@ const APP_FILES = ["app.css", "app.js", "site.js", "lookup.js", "tags.js", "brea
   "data.json", "vulgate-check.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "summa", "scg"];
 
 // ---------- the page template: index.html ----------
+// Each script and the stylesheet is named with a hash of its contents (app.js?v=1a2b3c4d), so
+// after a deploy a browser never runs a new page with an old cached script, or the other way
+// round (GitHub Pages lets browsers keep files for 10 minutes).
+const version = (f) => require("crypto").createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
 const template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8")
   // the site's root in full, so links mean the same on every page, also to programs that don't run scripts
-  .replace('<base href="./">', `<base href="${BASE}">`);
+  .replace('<base href="./">', `<base href="${BASE}">`)
+  .replace(/(<script src="|<link rel="stylesheet" href=")([\w.-]+\.(?:js|css))"/g, (m, pre, f) => `${pre}${f}?v=${version(f)}"`);
 if (!template.includes(`<base href="${BASE}">`)) throw new Error("index.html: no <base href=\"./\">");
 
 // replace exactly one occurrence, so a change to index.html can't silently break a page

@@ -95,3 +95,40 @@ test("breakdowns: worked-out breakdowns cover every word once", () => {
   }
   assert.deepStrictEqual(bad, []);
 });
+
+// Simple sentences the rules must get right, one from each reader's text: Genesis 1:1 has its
+// verb, its subject and both objects joined by et (caelum et terram).
+test("breakdowns: worked out right on simple sentences", () => {
+  const Engine = require(path.join(T.ROOT, "engine.js"));
+  const E = require(path.join(T.ROOT, "english.js"));
+  const Lk = require(path.join(T.ROOT, "lookup.js"));
+  const S = require(path.join(T.ROOT, "site.js"));
+  const en = new Engine(require(path.join(T.ROOT, "data.json")));
+  Lk.setEngine(en);
+  // the roles of the sentence holding word `i` of a paragraph: { word: role }
+  const roles = (text, book, k, i = 0) => {
+    const p = T.load(text).books.find((b) => b.id === book).paras.find((x) => x.k === k);
+    const parts = S.verseHTML(Engine.norm, p.t, false)[0].split(/<span class="w[^"]*">([^<]*)<\/span>/);
+    const words = [], punct = [];
+    for (let j = 1; j < parts.length; j += 2) {
+      words.push(parts[j]);
+      const after = parts[j + 1].replace(/<[^>]+>/g, "");
+      punct.push(/[.;:?!]/.test(after) ? "." : /,/.test(after) ? "," : "");
+    }
+    punct[punct.length - 1] = ".";
+    const rs = words.map((w) => B.readings(en, E, en.analyze(w)));
+    const [lo, hi] = B.sentenceSpan(punct, i);
+    const s = B.auto(words, rs, punct, lo, hi);
+    const out = {};
+    for (const c of s.clauses) for (const [j, r] of Object.entries(c.roles)) out[words[j]] = r;
+    return out;
+  };
+  assert.deepStrictEqual(roles("bible", "gn", "1:1"), { creavit: "V", Deus: "S", "cælum": "O", terram: "O" });
+  assert.deepStrictEqual(roles("bible", "jo", "1:17", 6), { quia: "L", lex: "S", data: "V", est: "V", gratia: "S", veritas: "S", facta: "V" });
+  // the other readers: a breakdown with a verb comes out of their first sentence
+  for (const [text, n] of [["confessions", 0], ["summa", 0], ["scg", 0]]) {
+    const b = T.load(text).books[n];
+    const r = roles(text, b.id, b.paras[0].k);
+    assert.ok(Object.values(r).includes("V"), `${text} ${b.id} ${b.paras[0].k}: no verb found`);
+  }
+});

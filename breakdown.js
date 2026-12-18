@@ -267,7 +267,12 @@
     for (const c of clauses) {
       for (const v of c.verbs) {
         c.roles[v] = "V";
-        if (isSum(P(v))) for (const j of [v - 1, v + 1]) if (c.w.includes(j) && P(j).pos === "VPAR" && /^(PERF|FUT)$/.test(P(j).tense || "") && P(j).case === "NOM") { c.roles[j] = "V"; c.compound = j; }
+        // a participle beside a form of sum makes one verb with it (facta est, venturus est), even
+        // where a prepositional phrase seemed to run on into it (per Iesum Christum facta est)
+        if (isSum(P(v))) for (const j of [v - 1, v + 1]) {
+          const m = c.w.includes(j) && (rs[j] || []).find((x) => x.pos === "VPAR" && /^(PERF|FUT)$/.test(x.tense || "") && x.case === "NOM");
+          if (m) { pick[at(j)] = m; govern[at(j)] = false; c.roles[j] = "V"; c.compound = j; break; }
+        }
       }
       if (c.kind !== "main") c.roles[c.first] = "L";
       const v = c.verbs[0] !== undefined ? P(c.verbs[0]) : null;
@@ -286,7 +291,8 @@
             ?? free.find((i) => P(i).case === "NOM" && (P(i).num === v.num || P(i).num === "X"));
           if (s !== undefined) c.roles[s] = "S";
         }
-        if (isSum(v) || /^(dico|voco|nomino|appello|fio|videor|efficio)$/.test(v.head)) {
+        // a form of sum that links (not the helper of a perfect passive, facta est)
+        if ((isSum(v) && c.compound === undefined) || /^(dico|voco|nomino|appello|fio|videor|efficio)$/.test(v.head)) {
           const cmp = free.find((i) => P(i).case === "NOM" && !c.roles[i]);
           if (cmp !== undefined) c.roles[cmp] = "C";
         }
@@ -297,6 +303,18 @@
         const o = free.find((i) => P(i).case === "ACC" && P(i).pos !== "ADJ" && !c.roles[i])
           ?? free.find((i) => P(i).case === "NOM" && can(i, "ACC") && P(i).pos !== "ADJ" && !c.roles[i]);
         if (o !== undefined) c.roles[o] = "O";
+      }
+    }
+    // words joined by et/ac/atque to a subject or object share its job: caelum et terram
+    const AND = new Set(["et", "ac", "atque", "vel", "aut"]);
+    for (const c of clauses) {
+      for (const [x, role] of Object.entries(c.roles).map(([k, r]) => [+k, r])) {
+        if (role !== "S" && role !== "O") continue;
+        const want = role === "S" ? "NOM" : "ACC";
+        for (const [j, link] of [[x - 2, x - 1], [x + 2, x + 1]]) {
+          if (!c.w.includes(j) || !AND.has(low(words[link])) || c.roles[j] || govern[at(j)]) continue;
+          if (/^(N|PRON)$/.test(P(j).pos) && (rs[j] || []).some((r) => r.case === want && r.head === P(j).head)) c.roles[j] = role;
+        }
       }
     }
     // notes, from the readings: what the verb, subject and object are, and the constructions seen
@@ -313,11 +331,13 @@
         notes.push(`${c.kind === "main" && c === clauses[0] ? "Start here: the" : "The"} verb ${vs.length > 1 ? "words are" : "is"} ${vv.join(" and ")}.` +
           (vs.some((v) => P(v).voice === "PASSIVE") ? " It is [[passive]]." : ""));
       } else notes.push(c.kind === "main" ? "No verb of its own was found here; it may be left out (often a form of *esse*), or be in the next part of the sentence." : "No verb found in this clause; it may be understood from the rest of the sentence.");
-      const s = Object.keys(c.roles).find((i) => c.roles[i] === "S"), o = Object.keys(c.roles).find((i) => c.roles[i] === "O");
-      if (s !== undefined && +s !== c.first) notes.push(`Its subject (nominative): ${W(+s)}${G(+s)}.`);
+      const ss = Object.keys(c.roles).filter((i) => c.roles[i] === "S"), os = Object.keys(c.roles).filter((i) => c.roles[i] === "O");
+      const s = ss[0], o = os[0];
+      const list = (xs) => xs.map((i) => W(+i) + G(+i)).join(" and ");
+      if (s !== undefined && +s !== c.first) notes.push(`Its ${ss.length > 1 ? "subjects" : "subject"} (nominative): ${list(ss)}.`);
       else if (s === undefined && vs.length && clauses.some((k) => k.parent === c.id && /^(quod|ut|acc-inf)$/.test(k.kind) && vs.includes(k.to))) notes.push(`No subject word: the subject may be the whole clause that hangs on the verb (“that …”).`);
       else if (s === undefined && vs.length) notes.push(`No subject word: it is in the verb's ending (“${{ 1: "I/we", 2: "you" }[P(vs[0]).person] || "he, she, it, they"}”), or carried over from before.`);
-      if (o !== undefined && +o !== c.first) notes.push(`Its object (accusative): ${W(+o)}${G(+o)}.`);
+      if (o !== undefined && +o !== c.first) notes.push(`Its ${os.length > 1 ? "objects" : "object"} (accusative): ${list(os)}.`);
       for (const i of c.w) {
         const r = P(i);
         if (r.pos === "V" && r.mood === "INF") notes.push(`${W(i)}${G(i)} is an [[infinitive]]. If an accusative goes with it after a verb of saying or thinking, or after *necesse est*, it is an [[acc-inf]].`);
