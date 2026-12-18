@@ -195,3 +195,19 @@ test("lookup: common Vulgate verbs lead with their Biblical sense", () => {
     assert.ok(EN.describe(r, en).english.startsWith(english), `${w}: ${EN.describe(r, en).english}`);
   }
 });
+test("marks: the preposition before a word settles its case", () => {
+  const M = require(path.join(ROOT, "marks.js"));
+  const d = (w, prev, before) => { const nb = ["", prev || ""]; nb.before = before || ""; return M.describe(w, en, { nb }).cases; };
+  assert.deepStrictEqual(d("me"), ["ACC", "ABL"]);
+  assert.deepStrictEqual(d("me", "post"), ["ACC"]);
+  assert.deepStrictEqual(d("me", "a"), ["ABL"]);
+  assert.deepStrictEqual(d("me", "cum"), ["ABL"]);
+  // two-case prepositions leave it to the verb
+  assert.deepStrictEqual(d("me", "in"), ["ACC", "ABL"]);
+  // an adjective after the noun that follows the preposition: "cum amico meo"
+  assert.deepStrictEqual(d("meo", "amico", "cum"), ["ABL"]);
+  assert.deepStrictEqual(d("bono", "amico", "ad"), ["DAT", "ABL"]);
+  // a word that cannot be in the preposition's case keeps its own ("cum Deus": cum is a conjunction)
+  assert.deepStrictEqual(d("Deus", "cum"), ["NOM"]);
+  assert.strictEqual(M.prepCase("me", { nb: ["", "ex"] }, en), "ABL");
+});
