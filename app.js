@@ -207,6 +207,16 @@ function renderDecl() {
   const amo = en.analyze("amo").find((r) => r.e && r.e.pos === "V" && r.e.a.which === "1");
   const puella = en.analyze("puella").find((r) => r.e && r.e.pos === "N");
   let verbGuide = "", nounGuide = "";
+  // the four verb groups (conjugations): the popup's "3rd conjugation" links here
+  const CONJ = [["1st", "-āre", "amō, amāre", "love", "amat", "amant", "amet"], ["2nd", "-ēre", "videō, vidēre", "see", "videt", "vident", "videat"],
+    ["3rd", "-ere", "dīcō, dīcere", "say", "dīcit", "dīcunt", "dīcat"], ["3rd (-iō type)", "-ere", "capiō, capere", "take", "capit", "capiunt", "capiat"],
+    ["4th", "-īre", "audiō, audīre", "hear", "audit", "audiunt", "audiat"]];
+  const conjGuide = `<section class="dsec" id="d-conj"><h3>Conjugations: the four verb groups</h3>
+      <p>A <b>conjugation</b> is to verbs what a declension is to nouns: a group of verbs that share one set of endings. There are four. To tell which group a verb is in, look at its <b>infinitive</b>, the second word of its dictionary form (<i>dīcō, <b>dīcere</b>, dīxī, dictus</i>).</p>
+      <div class="scroll"><table class="guide stack"><thead><tr><th>Group</th><th>Infinitive ends in</th><th>Model</th><th>he/she does</th><th>they do</th><th>he/she may do</th></tr></thead><tbody>${CONJ.map(([g, inf, m, gl, a, b, c]) => `<tr><th>${g}</th><td><span class="end">${inf}</span></td><td><i>${m}</i> (${gl})</td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table></div>
+      <p>The 2nd and 3rd look alike in the infinitive (<i>vidēre</i>, <i>dīcere</i>), but the 2nd has a long ē and keeps its e in the present (<i>videt</i>), while the 3rd changes it to i or u (<i>dīcit</i>, <i>dīcunt</i>). The 1st swaps its a for e in the subjunctive (<i>amet</i>); the others use a (<i>videat</i>, <i>dīcat</i>).</p>
+      <p class="note">A few common verbs fit no group and are called <b>irregular</b>: <i>sum, esse</i> (be), <i>possum, posse</i> (be able), <i>volō, velle</i> (want), <i>ferō, ferre</i> (carry), <i>eō, īre</i> (go).</p>
+    </section>`;
   if (amo) {
     const e = amo.e, gl = "love";
     const vf = (o) => { const f = en.formsSplit(e, (x) => x.pos === "V" && Object.keys(o).every((k) => x.a[k] === o[k]), 1)[0]; return f ? esc(f.s) + `<span class="end">${esc(f.e)}</span>` : "—"; };
@@ -241,8 +251,8 @@ function renderDecl() {
     </section>`;
   }
   $("vDecl").innerHTML = `<h2 class="vh">Grammar guide</h2>
-    <p class="lead">What Verba's labels mean, and how Latin endings work. Jump to: <a href="${routeURL("declensions-verbs")}">verb labels</a> · <a href="${routeURL("declensions-nouns")}">noun labels</a> · <a href="${routeURL("declensions-summary")}">declension charts</a> · <a href="${routeURL("declensions-adj")}">adjectives</a>. Tools: <a href="${routeURL("endings")}" data-view="end">ending finder</a> · <a href="${routeURL("bible-check")}" data-view="bible">Bible check</a></p>
-    ${verbGuide}${nounGuide}
+    <p class="lead">What Verba's labels mean, and how Latin endings work. Jump to: <a href="${routeURL("declensions-verbs")}">verb labels</a> · <a href="${routeURL("declensions-conj")}">conjugations</a> · <a href="${routeURL("declensions-nouns")}">noun labels</a> · <a href="${routeURL("declensions-summary")}">declension charts</a> · <a href="${routeURL("declensions-adj")}">adjectives</a>. Tools: <a href="${routeURL("endings")}" data-view="end">ending finder</a> · <a href="${routeURL("bible-check")}" data-view="bible">Bible check</a></p>
+    ${verbGuide}${conjGuide}${nounGuide}
     <h2 class="vh" style="margin-top:34px">Declensions</h2>
     <p class="lead">Latin nouns change their endings to show their job in the sentence: subject, object, "of", "to/for", and so on. These jobs are called <b>cases</b>. Every noun belongs to one of five groups, called <b>declensions</b>, and each group has its own set of endings. To tell which group a noun is in, look at the <b>genitive singular</b>: the second word of its dictionary entry.</p>
     <div class="genrow">${D.map(([n, df]) => `<a href="${routeURL("declensions-" + n)}"><b>${G.ORD[n]} declension</b><span>${G.GEN_SHOW[n]}</span><i>${df}</i></a>`).join("")}</div>
@@ -629,6 +639,32 @@ function tagAt(at) {
   const t = at && tagFiles.get(at.text + "/" + at.book);
   return (t && t[at.k] && t[at.k][at.i]) || null;
 }
+// The popup's first lines: what the word means here and what it is doing, in one glance.
+// Everything else (other readings, all meanings, notes) sits behind "More".
+const shortGram = (d) => d.tags.map((t) => t.label.replace(/ (tense|voice|mood|case)$/, "")).filter((l) => !["positive degree", "participle", "gerund", "gerundive", "supine"].includes(l)).join(" ").replace(/ (\d\w\w person|singular|plural|masculine|feminine|neuter)/g, ", $1").replace(/^(\w+), /, "$1 ").replace("person, ", "person ");
+// "3rd conjugation" and "2nd declension" link to the Grammar page's charts
+const kindLinks = (h) => h.replace(/(\d)(st|nd|rd|th) (conjugation|declension)/, (m, n, x, k) => `<a href="${routeURL(k === "declension" ? "declensions-" + n : "declensions-conj")}">${m}</a>`);
+function popTopHTML(word, g) {
+  const it = g.items.slice().sort((a, b) => b.score - a.score)[0];
+  const d = L.describe(it, en);
+  const hw = g.fam ? en.dictionaryForm(g.fam) : headword(it);
+  const labels = d.tags.map((t) => t.label);
+  // what kind of word: "noun, masculine, 3rd declension", "verb, 3rd conjugation"; a participle
+  // etc. names itself first: "participle · verb, 3rd conjugation"
+  const special = it.x && { VPAR: labels.includes("gerund") ? "gerund" : labels.includes("gerundive") ? "gerundive" : "participle", SUPINE: "supine" }[it.x.pos];
+  // a noun's gender is in its kind line already
+  const nounGender = it.x && it.x.pos === "N";
+  let gram = shortGram({ tags: d.tags.filter((t) => !(nounGender && /^(masculine|feminine|neuter)$/.test(t.label))) });
+  // the case's job, in plain words: "genitive singular (“of”)"
+  const cas = it.x && it.x.a && G.CASE_SHORT[it.x.a.case];
+  const job = cas ? ` <span class="pg">(${esc({ subject: "the subject", object: "the object" }[cas] || "“" + cas + "”")})</span>` : "";
+  const mean = (g.fam ? g.fam.senses.map((x) => x.mean) : [it.u ? it.u.mean : it.e.mean]).join(";").split(/;/).map((x) => x.trim()).filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 3).join("; ");
+  const from = norm(hw.text.split(/[ ,/]/)[0]) !== norm(word);
+  return `<p class="pbig">“${esc(d.english)}”</p>` +
+    `<p class="pkind"><b>${esc(special ? special : (hw.note || "").split(",")[0])}</b>${kindLinks(esc(special ? " · " + (hw.note || "") : (hw.note || "").split(",").slice(1).map((x) => "," + x).join("")))}</p>` +
+    (gram ? `<p class="pkind">${esc(gram)}${job}</p>` : "") +
+    `<p class="pg">${from ? "from " : ""}<b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
+}
 function popHTML(word, tag) {
   let res = en.analyze(word);
   const tagged = tag ? VerbaTags.apply(en, res, tag) : res;
@@ -644,6 +680,7 @@ function popHTML(word, tag) {
     const groups = groupResults(res);
     const top = groups[0].best;
     const show = shownGroups(groups).slice(0, 3);
+    h += popTopHTML(word, groups[0]) + `<details class="pmore"><summary>More</summary>`;
     h += show.map((g) => {
       const r = g.items[0];
       const hw = g.fam ? en.dictionaryForm(g.fam) : headword(r);
@@ -653,6 +690,18 @@ function popHTML(word, tag) {
       // "from dico, dicere..." when the word clicked is another form of the headword, so the
       // headword's meanings and the clicked form's translation below aren't read as one thing
       const from = norm(hw.text.split(/[ ,/]/)[0]) !== n ? `<span class="pg">from</span> ` : "";
+      if (g === groups[0]) {
+        // the top lines already show this word's best reading: add only what they leave out
+        const all = g.items.slice().sort((a, b) => b.score - a.score);
+        const fullMean = g.fam ? g.fam.senses.map((x) => x.mean).join("; ") : mean;
+        const sm = L.summary(all[0]);
+        const others = all.slice(1, 3);
+        return `<div class="pe">${sm ? `<div class="pc ps">${esc(sm)}</div>` : ""}<div class="pg"><b>All meanings:</b> ${esc(fullMean.length > 300 ? fullMean.slice(0, 300) + "…" : fullMean)}</div>` +
+          others.map((it) => { const d = L.describe(it, en); return `<div class="pt">or <b>${esc(word)}</b> = “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>`; }).join("") +
+          (all[0].trick || all[0].enclitic ? `<p class="pn">${esc(L.describe(all[0], en).notes[0] || "")}</p>` : "") +
+          (all.length > others.length + 1 ? `<p class="pn">+ ${all.length - others.length - 1} more possible ${all.length - others.length - 1 === 1 ? "form" : "forms"} (see full entry)</p>` : "") +
+          (moved ? `<p class="pn">First reading chosen for this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
+      }
       return `<div class="pe"><div>${from}<b>${esc(hw.text)}</b>${hw.note ? ` <span class="pg">· ${esc(hw.note)}</span>` : ""}</div><div class="pg">${esc(mean.length > 140 ? mean.slice(0, 140) + "…" : mean)}</div>` +
         items.map((it) => { const d = L.describe(it, en); const sm = many ? "" : L.summary(it); return `<div class="pt"><b>${esc(word)}</b> = “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>${sm ? `<div class="pc ps">${esc(sm)}</div>` : ""}`; }).join("") +
         (g.items[0].trick || g.items[0].enclitic ? `<p class="pn">${esc(L.describe(g.items[0], en).notes[0] || "")}</p>` : "") +
@@ -660,6 +709,7 @@ function popHTML(word, tag) {
         (moved && g === groups[0] ? `<p class="pn">First reading chosen for this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
     }).join("");
     if (groups.length > show.length) h += `<p class="pn">${groups.length - show.length} other possible ${groups.length - show.length === 1 ? "word" : "words"}</p>`;
+    h += `</details>`;
   }
   h += `<div class="pa"><a class="btnlink" href="${wordHref(word)}" data-full="${esc(word)}">Full entry and tables</a></div>`;
   return h;
