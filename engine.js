@@ -558,6 +558,9 @@
     // Finite forms of esse are among the commonest words in Latin and must beat the bonus above
     // when they collide with a noun: sitis = "you may be", not "thirst".
     if (r.e && r.e.pos === "V" && r.e.a.kind === "TO_BE" && r.x && r.x.pos === "V") s += 10;
+    // -re is far more often the infinitive than the rarer 2nd-singular passive in -re (= -ris):
+    // dicere = "to say", not "you will be said"
+    if (r.x && r.x.pos === "V" && r.x.a.mood === "INF" && r.x.a.tense === "PRES") s += 2;
     if (r.u) s += 20;
     if ("FGH".includes(f.age)) s -= 15; // medieval / scholarly / modern
     if ("AB".includes(f.age)) s -= 5;
