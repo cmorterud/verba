@@ -223,6 +223,7 @@
     COMP: ["comparative degree", "more ___, or rather ___ (\"better\")"],
     SUPER: ["superlative degree", "most ___, or very ___ (\"best\", \"very good\")"],
     PPL: ["participle", "a verb used as an adjective; it changes its ending to match a noun"],
+    GERUND: ["gerund", "a verb used as a noun (\"___ing\"): of ___ing, by ___ing, for ___ing"],
     GERUNDIVE: ["gerundive", "a verb-adjective meaning \"needing to be ___ed\"; also used for purpose (\"for ___ing\")"],
     SUPINE: ["supine", "a rare verb-noun; the -um form shows purpose after verbs of motion (\"went to ___\"), the -u form means \"to ___\" after adjectives (\"easy to say\")"],
     DEP: ["deponent verb", "looks passive, but means active (\"hortatur\" = \"he encourages\")"],
@@ -235,7 +236,7 @@
     "1S": "Who is the subject?", "2S": "Who is the subject?", "3S": "Who is the subject?", "1P": "Who is the subject?", "2P": "Who is the subject?", "3P": "Who is the subject?",
     NOM: "Its job in the sentence", VOC: "Its job in the sentence", GEN: "Its job in the sentence", DAT: "Its job in the sentence", ACC: "Its job in the sentence", ABL: "Its job in the sentence", LOC: "Its job in the sentence",
     S: "How many?", P: "How many?", M: "Gender", F: "Gender", N: "Gender", C: "Gender",
-    POS: "How much?", COMP: "How much?", SUPER: "How much?", PPL: "What kind of form?", GERUNDIVE: "What kind of form?", SUPINE: "What kind of form?",
+    POS: "How much?", COMP: "How much?", SUPER: "How much?", PPL: "What kind of form?", GERUND: "What kind of form?", GERUNDIVE: "What kind of form?", SUPINE: "What kind of form?",
   };
   const term = (k) => (T[k] ? { key: k, label: T[k][0], help: T[k][1], cat: CAT[k] || "" } : null);
 
@@ -261,6 +262,7 @@
       if (a.mood === "IMP") return (a.voice === "PASSIVE" && !dep ? "A command to be ___ed (passive)" : "A command") + ", given to " + (a.person === "3" ? "a third person (\"let him/her/them ___\")" : a.num === "P" ? "more than one person" : "one person") + ".";
       return cap((TENSE_S[a.tense] || "an action") + ", " + voice + ", " + (MOOD_S[a.mood] || "") + ". The subject is " + (WHO_S[a.person + a.num] || "") + ".");
     }
+    if (pos === "VPAR" && a.gerund) return "A verb used as a noun (\"___ing\"). Its job is " + (CASE_S[a.case] || "") + ".";
     if (pos === "VPAR") {
       const what = a.tense === "FUT" && a.voice === "PASSIVE" ? "A verb used as an adjective meaning \"needing to be ___ed\"" : "A verb used as an adjective (" + ({ PRES: "\"___ing\"", PERF: dep ? "\"having ___ed\"" : "\"having been ___ed\"", FUT: "\"about to ___\"" }[a.tense] || "") + ")";
       return what + ". It describes " + (a.gender && GEN_S[a.gender] ? "a " + GEN_S[a.gender] + " " : "a ") + (a.num === "P" ? "plural" : "singular") + " noun whose job is " + (CASE_S[a.case] || "") + ".";
@@ -349,6 +351,13 @@
         if (verb && verb !== "be") english += "  (or: " + (SUBJ[a.person + a.num] || "") + " " + (a.person + a.num === "3S" ? "has" : "have") + " " + pp(verb) + (rest ? " " + rest : "") + ")";
       }
       if (a.mood === "SUB") notes.push("The subjunctive has no single English equivalent; \"may/would\" is only a rough guide.");
+    } else if (pos === "VPAR" && a.gerund) {
+      push("GERUND");
+      push(a.case);
+      const { verb, rest } = splitVerb(gloss);
+      const v = ing(verb) + (rest ? " " + rest : "");
+      english = { GEN: "of " + v, DAT: "to/for " + v, ACC: v, ABL: "by " + v }[a.case] || v;
+      if (a.case === "ACC") notes.push("The accusative gerund comes after a preposition: ad " + ((r.stem || "") + (r.ending || "")) + " = \"for " + v + "\".");
     } else if (pos === "VPAR") {
       const isGerundive = a.tense === "FUT" && a.voice === "PASSIVE";
       if (isGerundive) push("GERUNDIVE");

@@ -1,5 +1,5 @@
 {
-  "about": "Corrections applied on top of Whitaker's WORDS data by tools/build_dictionary.py. Each entry matches dictionary lines by first stem and part of speech (and, optionally, the start of the original meaning) and replaces the fields given. freq is Whitaker's letter: A very common, B common, C fairly common, D uncommon, E rare, F very rare. rank adds points to the entry's score in engine.js, to break a tie that frequency alone can't.",
+  "about": "Corrections applied on top of Whitaker's WORDS data by tools/build_dictionary.py. Each entry matches dictionary lines by first stem and part of speech (and, optionally, the start of the original meaning) and replaces the fields given. freq is Whitaker's letter: A very common, B common, C fairly common, D uncommon, E rare, F very rare. rank adds points to the entry's score in engine.js, to break a tie that frequency alone can't. \"add\": readings the data lacks, as whole lines in Whitaker's formats: a DICTLINE.GEN line (dictline), an INFLECTS.LAT line (inflection) or a UNIQUES.LAT form [form, attributes and flags, meaning] (unique).",
   "corrections": [
     {
       "match": {
@@ -291,6 +291,154 @@
         "rank": 3
       },
       "why": "is, ea, id ties with the subjunctive of eo 'go' (eas, eam, eat): the pronoun is far commoner; SCG I c.1 'eas bene gubernant'"
+    },
+    {
+      "match": {
+        "stem": "amplius",
+        "pos": "ADV"
+      },
+      "set": {
+        "mean": "more, further, besides; any more, any longer; more than (w/numerals); greater number (than);"
+      },
+      "why": "amplius 'moreover, further' opens many arguments in Aquinas (Amplius, ...); Whitaker's first gloss 'greater number' read oddly"
+    }
+  ],
+  "add": [
+    {
+      "dictline": "qu                 zzz                                                      PRON   1 8 REL          X X X A O who; that; which, what; of which kind/degree; person/thing/time/point that;",
+      "why": "Whitaker gives the neuter plural quae only to the indefinite/adjectival qui, so 'quae' (which things) read 'anyone'"
+    },
+    {
+      "dictline": "qu                 zzz                                                      PRON   1 8 INTERR       X X X A O who/what/which?, what/which one/man/person/thing? what kind/type of?;",
+      "why": "as above, the interrogative: quae? = what things?"
+    },
+    {
+      "dictline": "aliqu              zzz                                                      PRON   1 9 INDEF        X X X A O anyone/anybody/anything; someone; some/few; some (particular) thing;",
+      "why": "aliqua as neuter plural (aliqua intelligibilium, 'some things') was missing; var 9 gives the -a neuter plural"
+    },
+    {
+      "dictline": "aliqu              zzz                                                      PRON   1 9 ADJECT       X X X A O some; any; a few; a particular/certain ~; some other; about/like (NUM);",
+      "why": "as above, adjectival: aliqua accidentia"
+    },
+    {
+      "dictline": "qu                 zzz                                                      PACK   1 8 ADJECT       X X X B X (w/-dam) certain; as INDEF a certain thing; somebody, one, something;",
+      "why": "quaedam as neuter plural (quaedam intelligibilium, 'certain things') was missing"
+    },
+    {
+      "dictline": "qu                 zzz                                                      PACK   1 8 INDEF        X X X A X (w/-que) each, each one; every, everybody, everything (more than 2); whatever;",
+      "why": "quaeque as neuter plural (each thing, everything) was missing"
+    },
+    {
+      "dictline": "uter               utr                                                      ADJ    1 4 POS          X X X A O (w/-que ONLY) each (of two), both (separately), either; each side (pl.);",
+      "why": "uter + -que is uterque 'each of two, both'; Whitaker keeps that sense inside uter's meaning, so utraque read 'and which'"
+    },
+    {
+      "dictline": "pler               pler                                                     ADJ    1 1 POS          X X X B O (w/-que ONLY) the majority, most, very great part; very many, a good many;",
+      "why": "plerusque: as above, the -que sense of plerus"
+    },
+    {
+      "dictline": "quam                                                                        CONJ                    X X X A O than; as (in comparisons); [tam ... quam => as ... as]; [magis/potius ... quam => rather than]; [quam primum => as soon as possible];",
+      "why": "quam 'than' (magis ... quam, potius quam) is the usual sense in prose; Whitaker has only the adverb, glossed 'how'"
+    },
+    {
+      "dictline": "perfecte           perfectius         perfectissime                         ADV    X                X X X B O perfectly, completely, fully;",
+      "why": "perfecte 'perfectly' has no adverb entry, so it read as a vocative of perfectus"
+    },
+    {
+      "dictline": "secundo                                                                     ADV    POS              X X X B O secondly, in the second place; (also) favorably;",
+      "why": "secundo 'secondly' (primo ... secundo ...) has no adverb entry"
+    },
+    {
+      "inflection": "PRON  6 0 ABL S F   1 1 a                           X A",
+      "why": "ipsa/seipsa as feminine ablative (in seipsa) is commented out in Whitaker's inflections"
+    },
+    {
+      "unique": [
+        "unusquisque",
+        "PRON   1 0 NOM S M INDEF            X X X A O",
+        "each one, every single one, each and every;"
+      ],
+      "why": "unusquisque 'each one, every single' is two declined words plus -que; the dictionary split it into unus + quis + que"
+    },
+    {
+      "unique": [
+        "unaquaeque",
+        "PRON   1 0 NOM S F INDEF            X X X A O",
+        "each one, every single one, each and every;"
+      ],
+      "why": "unusquisque 'each one, every single' is two declined words plus -que; the dictionary split it into unus + quis + que"
+    },
+    {
+      "unique": [
+        "unumquodque",
+        "PRON   1 0 NOM S N INDEF            X X X A O",
+        "each one, every single one, each and every;"
+      ],
+      "why": "unusquisque 'each one, every single' is two declined words plus -que; the dictionary split it into unus + quis + que"
+    },
+    {
+      "unique": [
+        "unumquodque",
+        "PRON   1 0 ACC S N INDEF            X X X A O",
+        "each one, every single one, each and every;"
+      ],
+      "why": "unusquisque 'each one, every single' is two declined words plus -que; the dictionary split it into unus + quis + que"
+    },
+    {
+      "unique": [
+        "uniuscuiusque",
+        "PRON   1 0 GEN S X INDEF            X X X A O",
+        "each one, every single one, each and every;"
+      ],
+      "why": "unusquisque 'each one, every single' is two declined words plus -que; the dictionary split it into unus + quis + que"
+    },
+    {
+      "unique": [
+        "unicuique",
+        "PRON   1 0 DAT S X INDEF            X X X A O",
+        "each one, every single one, each and every;"
+      ],
+      "why": "unusquisque 'each one, every single' is two declined words plus -que; the dictionary split it into unus + quis + que"
+    },
+    {
+      "unique": [
+        "unumquemque",
+        "PRON   1 0 ACC S M INDEF            X X X A O",
+        "each one, every single one, each and every;"
+      ],
+      "why": "unusquisque 'each one, every single' is two declined words plus -que; the dictionary split it into unus + quis + que"
+    },
+    {
+      "unique": [
+        "unamquamque",
+        "PRON   1 0 ACC S F INDEF            X X X A O",
+        "each one, every single one, each and every;"
+      ],
+      "why": "unusquisque 'each one, every single' is two declined words plus -que; the dictionary split it into unus + quis + que"
+    },
+    {
+      "unique": [
+        "unoquoque",
+        "PRON   1 0 ABL S M INDEF            X X X A O",
+        "each one, every single one, each and every;"
+      ],
+      "why": "unusquisque 'each one, every single' is two declined words plus -que; the dictionary split it into unus + quis + que"
+    },
+    {
+      "unique": [
+        "unoquoque",
+        "PRON   1 0 ABL S N INDEF            X X X A O",
+        "each one, every single one, each and every;"
+      ],
+      "why": "unusquisque 'each one, every single' is two declined words plus -que; the dictionary split it into unus + quis + que"
+    },
+    {
+      "unique": [
+        "unaquaque",
+        "PRON   1 0 ABL S F INDEF            X X X A O",
+        "each one, every single one, each and every;"
+      ],
+      "why": "unusquisque 'each one, every single' is two declined words plus -que; the dictionary split it into unus + quis + que"
     }
   ]
 }
