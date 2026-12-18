@@ -7,6 +7,7 @@
 // The page loads this file after lookup.js; describe() also runs under Node for tests.
 (function (root) {
   const V = root.VerbaLookup || require("./lookup.js");
+  const TG = root.VerbaTags || require("./tags.js");
   const norm = (root.LatinEngine || require("./engine.js")).norm;
   const ORDER = ["NOM", "GEN", "DAT", "ACC", "ABL", "VOC", "LOC"];
   const NOMINAL = new Set(["N", "ADJ", "PRON", "VPAR", "NUM"]);
@@ -34,10 +35,23 @@
 
   // What to show for one word: { cases: ["GEN", "DAT", "NOM"], hint: "gen/dat sg, nom pl · f · 1st" },
   // { cases: [], hint: "indecl" } for an indeclinable noun, or null for a verb, adverb, unknown word...
-  function describe(word, engine) {
+  // ctx (optional): { nb: the words just after and before it, tag: its context tag (tags.js) }
+  function describe(word, engine, ctx) {
     const E = engine || en;
     const res = E.analyze(word);
     if (!res.length) return null;
+    // "facta sunt", "locutus est": a participle with a form of esse is a verb, with no case
+    const cmp = ctx && ctx.nb && V.compound(res, ctx.nb);
+    if (cmp) return { cases: [], hint: "verb\u00a0· " + cmp.label.replace("indicative", "").replace("perfect", "perf").replace("passive", "pass").replace("subjunctive", "subj").replace("infinitive", "inf").replace(/ ,/, ",").replace(/(\d)\w\w person (s|p)\w+/, "$1$2").trim() };
+    // the reading the sentence calls for, where a tag names it: just its case
+    if (ctx && ctx.tag) {
+      const hit = res.filter((r) => TG.sig(E, r) === ctx.tag);
+      if (hit.length) {
+        const rs = hit.map(reading);
+        if (rs.some((r) => !r)) return null;
+        return hintFor(rs);
+      }
+    }
     // the word the popup puts first (Maria is not also "seas", from mare), and any that score the same;
     // if one of those is a verb or an interjection (ave), it may not be a noun at all: no mark
     const groups = V.groupResults(res);
@@ -51,6 +65,9 @@
     // rare endings (Deum as "of the gods", caelum as a genitive plural) only when nothing common fits
     const common = rs.filter(([it]) => !it.x.freq || it.x.freq <= "B");
     rs = (common.length ? common : rs).map(([, r]) => r);
+    return hintFor(rs);
+  }
+  function hintFor(rs) {
     // the vocative and locative look like the nominative and genitive/ablative almost everywhere:
     // name them only when nothing else fits
     if (rs.some((r) => r.c !== "VOC" && r.c !== "LOC" && r.c !== "X")) rs = rs.filter((r) => r.c !== "VOC" && r.c !== "LOC");
@@ -81,7 +98,14 @@
     return { cases, hint };
   }
 
-  const api = { describe, setEngine(e) { en = e; if (typeof document !== "undefined") apply(); } };
+  let context = null;
+  const api = {
+    describe, setEngine(e) { en = e; if (typeof document !== "undefined") apply(); },
+    // fn(el) -> { nb, tag }: the page tells the marks where a word stands (app.js)
+    setContext(fn) { context = fn; },
+    // redraw the marks (a tags file arrived)
+    refresh() { if (typeof document === "undefined") return; document.querySelectorAll(".rtext .w[data-mk]").forEach(unmark); apply(); },
+  };
   root.VerbaMarks = api;
   if (typeof module !== "undefined") module.exports = api;
   if (typeof document === "undefined") return;
@@ -101,12 +125,19 @@
     const w = 100 / cases.length;
     return "linear-gradient(90deg," + cases.map((c, i) => `var(--k-${c}) ${(i * w).toFixed(1)}% ${((i + 1) * w).toFixed(1)}%`).join(",") + ")";
   }
+  function unmark(el) {
+    delete el.dataset.mk; delete el.dataset.h; delete el.dataset.k;
+    el.style.removeProperty("--kg");
+  }
   function markOne(el) {
     el.dataset.mk = "1";
-    const w = el.textContent, k = norm(w);
+    const w = el.textContent;
+    const ctx = context ? context(el) : null;
+    // the context changes the marks only for a tagged word or one next to a form of esse
+    const k = norm(w) + (ctx ? "|" + (ctx.tag || "") + "|" + ctx.nb.map((x, i) => (V.isEsse(x) ? i + norm(x) : "")).join(",") + (ctx.nb.before && V.isEsse(ctx.nb[1]) ? "|" + norm(ctx.nb.before) : "") : "");
     let d = cache.get(k);
     if (d === undefined) {
-      try { d = describe(w); } catch (e) { d = null; }
+      try { d = describe(w, null, ctx); } catch (e) { d = null; }
       cache.set(k, d);
     }
     if (!d) return;

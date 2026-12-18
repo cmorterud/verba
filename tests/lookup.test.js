@@ -174,3 +174,24 @@ test("lookup: spelling is normalized as the readers need (æ, œ, j, v, accents)
   assert.strictEqual(Engine.norm("vivus"), "uiuus");
   assert.strictEqual(Engine.norm("Dóminus"), "dominus");
 });
+test("lookup: a perfect participle with a form of esse is one verb (facta sunt), with no case mark", () => {
+  const M = require(path.join(ROOT, "marks.js"));
+  const c = (w, next, prev, before) => { const nb = [next || "", prev || ""]; nb.before = before || ""; return L.compound(en.analyze(w), nb); };
+  assert.strictEqual(c("facta", "sunt").english, "they were made");
+  assert.strictEqual(c("facta", "est").english, "she was made");
+  assert.strictEqual(c("locutus", "est").english, "he spoke");
+  assert.strictEqual(c("factum", "esse").label, "perfect passive infinitive");
+  assert.strictEqual(c("facta", "bona"), null);
+  // "facta sunt intellecta": sunt goes with facta, so intellecta keeps its case
+  assert.strictEqual(c("intellecta", "conspiciuntur", "sunt", "facta"), null);
+  const nb = ["sunt", ""]; nb.before = "";
+  assert.deepStrictEqual(M.describe("facta", en, { nb }).cases, []);
+  assert.ok(M.describe("facta", en).cases.includes("NOM"));
+});
+test("lookup: common Vulgate verbs lead with their Biblical sense", () => {
+  for (const [w, english] of [["comprehenderunt", "they grasped"], ["praecepit", "he/she/it commanded"], ["genuit", "he/she/it begot"], ["invenit", "he/she/it found"], ["adoravit", "he/she/it worshiped"], ["mandata", "the commandments (as the subject)"], ["delicta", "the sins (as the subject)"]]) {
+    const g = L.groupResults(en.analyze(w));
+    const r = g[0].items.slice().sort((a, b) => b.score - a.score)[0];
+    assert.ok(EN.describe(r, en).english.startsWith(english), `${w}: ${EN.describe(r, en).english}`);
+  }
+});

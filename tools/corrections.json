@@ -301,6 +301,966 @@
         "mean": "more, further, besides; any more, any longer; more than (w/numerals); greater number (than);"
       },
       "why": "amplius 'moreover, further' opens many arguments in Aquinas (Amplius, ...); Whitaker's first gloss 'greater number' read oddly"
+    },
+    {
+      "match": {
+        "stem": "praecipi",
+        "pos": "V",
+        "mean_starts": "take or receive in advanc"
+      },
+      "set": {
+        "mean": "command, instruct, order; take or receive in advance; anticipate; warn; order; teach, instruct;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"take or receive in advance\""
+    },
+    {
+      "match": {
+        "stem": "inveni",
+        "pos": "V",
+        "mean_starts": "come upon; discover, find"
+      },
+      "set": {
+        "mean": "find, discover; come upon; discover, find; invent, contrive; reach, manage to get;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"come upon\""
+    },
+    {
+      "match": {
+        "stem": "ingredi",
+        "pos": "V",
+        "mean_starts": "advance, walk; enter, ste"
+      },
+      "set": {
+        "mean": "enter, go in; walk; advance, walk; enter, step/go into; undertake, begin;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"advance\""
+    },
+    {
+      "match": {
+        "stem": "percuti",
+        "pos": "V",
+        "mean_starts": "beat, strike; pierce;"
+      },
+      "set": {
+        "mean": "strike, smite; beat, strike; pierce;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"beat\""
+    },
+    {
+      "match": {
+        "stem": "comed",
+        "pos": "V",
+        "mean_starts": "eat up/away, chew up; fin"
+      },
+      "set": {
+        "mean": "eat; eat up/away, chew up; finish eating; fret, chafe; consume/devour; waste/squander"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"eat up\""
+    },
+    {
+      "match": {
+        "stem": "nunci",
+        "pos": "V",
+        "mean_starts": "announce/report/bring wor"
+      },
+      "set": {
+        "mean": "announce, tell, report; announce/report/bring word/give warning; convey/deliver/relate message/greeting;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"announce word warning\""
+    },
+    {
+      "match": {
+        "stem": "cognosc",
+        "pos": "V",
+        "mean_starts": "become acquainted with/aw"
+      },
+      "set": {
+        "mean": "know, come to know, recognize; become acquainted with/aware of; recognize; learn, find to be; inquire/examine;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"become acquainted with of\""
+    },
+    {
+      "match": {
+        "stem": "convert",
+        "pos": "V",
+        "mean_starts": "turn upside down/side-to-"
+      },
+      "set": {
+        "mean": "turn, turn back; convert; turn upside down/side-to-side; invert/transpose/convulse; turn over (soil)/dig; turn backwards, recoil; retort; drive back, repulse; direct (course/attention); translate; modify, adapt; change/alter/transform; convert (to cash), pay over; cause to turn/revolve, rotate; turn/wheel about; reverse; shift/transfer;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"turn upside down\""
+    },
+    {
+      "match": {
+        "stem": "constitu",
+        "pos": "V",
+        "mean_starts": "set up/in position, erect"
+      },
+      "set": {
+        "mean": "set up, establish, appoint; set up/in position, erect; place/dispose/locate; (call a) halt; plant (trees); decide/resolve; decree/ordain; appoint, post/station (troops); settle (colony); establish/create/institute; draw up, arrange/set in order; make up, form; fix;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"set up position\""
+    },
+    {
+      "match": {
+        "stem": "clam",
+        "pos": "V",
+        "mean_starts": "proclaim, declare; cry/sh"
+      },
+      "set": {
+        "mean": "cry out, shout, call; proclaim, declare; cry/shout out; shout/call name of; accompany with shouts;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"proclaim\""
+    },
+    {
+      "match": {
+        "stem": "gign",
+        "pos": "V",
+        "mean_starts": "give birth to, bring fort"
+      },
+      "set": {
+        "mean": "beget, give birth to; give birth to, bring forth, bear; beget; be born (PASSIVE);"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"give birth to\""
+    },
+    {
+      "match": {
+        "stem": "ador",
+        "pos": "V",
+        "mean_starts": "honor, adore, worship, pa"
+      },
+      "set": {
+        "mean": "worship, adore; honor, adore, worship, pay homage, reverence; beg, plead with, appeal to;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"honor\""
+    },
+    {
+      "match": {
+        "stem": "tribu",
+        "pos": "V",
+        "mean_starts": "divide, assign; present; "
+      },
+      "set": {
+        "mean": "give, grant, bestow; divide, assign; present; grant, allot, bestow, attribute;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"divide\""
+    },
+    {
+      "match": {
+        "stem": "possid",
+        "pos": "V",
+        "mean_starts": "seize, hold, be master of"
+      },
+      "set": {
+        "mean": "possess, own; seize, hold, be master of; possess, take/hold possession of, occupy; inherit;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"seize\""
+    },
+    {
+      "match": {
+        "stem": "aperi",
+        "pos": "V",
+        "mean_starts": "uncover, open, disclose; "
+      },
+      "set": {
+        "mean": "open; uncover, open, disclose; explain, recount; reveal; found; excavate; spread out;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"uncover\""
+    },
+    {
+      "match": {
+        "stem": "laud",
+        "pos": "V",
+        "mean_starts": "recommend; praise, approv"
+      },
+      "set": {
+        "mean": "praise; recommend; praise, approve, extol; call upon, name; deliver eulogy on;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"recommend\""
+    },
+    {
+      "match": {
+        "stem": "conter",
+        "pos": "V",
+        "mean_starts": "grind, crush, pound to pi"
+      },
+      "set": {
+        "mean": "crush, break; grind, crush, pound to pieces; bruise, crumble; rub/wipe away/out/off, expunge; spend, exhaust, waste (time), use up; wear out/down; make weary;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"grind\""
+    },
+    {
+      "match": {
+        "stem": "suscipi",
+        "pos": "V",
+        "mean_starts": "undertake; support; accep"
+      },
+      "set": {
+        "mean": "take up, receive; undertake; support; accept, receive, take up;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"undertake\""
+    },
+    {
+      "match": {
+        "stem": "confund",
+        "pos": "V",
+        "mean_starts": "pour/mix/mass/bring toget"
+      },
+      "set": {
+        "mean": "confound, put to shame; pour/mix/mass/bring together; combine/unite/blend/merge; spread over, diffuse; upset/confuse; blur/jumble; bring disorder/ruin; disfigure; bewilder, dismay;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"pour together\""
+    },
+    {
+      "match": {
+        "stem": "suscit",
+        "pos": "V",
+        "mean_starts": "encourage, stir up; awake"
+      },
+      "set": {
+        "mean": "raise up, awaken; encourage, stir up; awaken, rouse, kindle;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"encourage\""
+    },
+    {
+      "match": {
+        "stem": "consum",
+        "pos": "V",
+        "mean_starts": "burn up, destroy/kill; pu"
+      },
+      "set": {
+        "mean": "consume, devour, destroy; burn up, destroy/kill; put end to; reduce/wear away; annul; extinguish (right); devour/swallow up/consume/eat/use up/exhaust/expend; spend; squander/waste;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"burn up\""
+    },
+    {
+      "match": {
+        "stem": "repl",
+        "pos": "V",
+        "mean_starts": "fill again; complete, fil"
+      },
+      "set": {
+        "mean": "fill, fill up; fill again; complete, fill;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"fill again\""
+    },
+    {
+      "match": {
+        "stem": "profici",
+        "pos": "V",
+        "mean_starts": "make, accomplish, effect;"
+      },
+      "set": {
+        "mean": "make progress, advance; profit; make, accomplish, effect;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"make\""
+    },
+    {
+      "match": {
+        "stem": "perd",
+        "pos": "V",
+        "mean_starts": "ruin, destroy; lose; wast"
+      },
+      "set": {
+        "mean": "destroy, lose; ruin, destroy; lose; waste;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"ruin\""
+    },
+    {
+      "match": {
+        "stem": "delinqu",
+        "pos": "V",
+        "mean_starts": "fail (duty), be wanting/l"
+      },
+      "set": {
+        "mean": "sin, do wrong, offend; fail (duty), be wanting/lacking, fall short; offend/do wrong/err/commit offense;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"fail\""
+    },
+    {
+      "match": {
+        "stem": "miser",
+        "pos": "V",
+        "mean_starts": "pity, feel pity; show/hav"
+      },
+      "set": {
+        "mean": "pity, have mercy on; pity, feel pity; show/have mercy/compassion/pity for (w/GEN);"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"pity\""
+    },
+    {
+      "match": {
+        "stem": "record",
+        "pos": "V",
+        "mean_starts": "think over; call to mind,"
+      },
+      "set": {
+        "mean": "remember; think over; call to mind, remember;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"think over\""
+    },
+    {
+      "match": {
+        "stem": "pet",
+        "pos": "V",
+        "mean_starts": "attack; aim at; desire; b"
+      },
+      "set": {
+        "mean": "ask, seek, beg; attack; aim at; desire; beg, entreat, ask (for); reach towards, make for;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"attack\""
+    },
+    {
+      "match": {
+        "stem": "serv",
+        "pos": "V",
+        "mean_starts": "watch over; protect, stor"
+      },
+      "set": {
+        "mean": "keep, preserve, observe; watch over; protect, store, keep, guard, preserve, save;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"watch over\""
+    },
+    {
+      "match": {
+        "stem": "recipi",
+        "pos": "V",
+        "mean_starts": "keep back; recover; under"
+      },
+      "set": {
+        "mean": "receive, take back; keep back; recover; undertake; guarantee; accept, take in; take back;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"keep back\""
+    },
+    {
+      "match": {
+        "stem": "praedic",
+        "pos": "V",
+        "mean_starts": "proclaim/declare/make kno"
+      },
+      "set": {
+        "mean": "preach, proclaim; proclaim/declare/make known/publish/announce formally; praise/recommend; preach;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"proclaim known formally\""
+    },
+    {
+      "match": {
+        "stem": "declin",
+        "pos": "V",
+        "mean_starts": "deflect/divert/turnaside/"
+      },
+      "set": {
+        "mean": "turn aside; deflect/divert/turnaside/swerve/change direction/deviate/dodge; digress/diverge; avoid/stray; vary/be different; bend/sink down, subside/decline; lower/descend;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"deflect direction\""
+    },
+    {
+      "match": {
+        "stem": "dirig",
+        "pos": "V",
+        "mean_starts": "arrange/set in line/direc"
+      },
+      "set": {
+        "mean": "direct, guide, make straight; arrange/set in line/direction; align; set in order; form up, fall in (army); mark/fix (boundary); demarcate; straighten (out); level; square (up); point; direct (word/attention); bring proceedings; end word w/inflection; direct (course/steps), turn/steer/guide; propel/direct (missiles/blows);"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"arrange in line\""
+    },
+    {
+      "match": {
+        "stem": "confort",
+        "pos": "V",
+        "mean_starts": "strengthen very much; (re"
+      },
+      "set": {
+        "mean": "strengthen, comfort; strengthen very much; (reinforce, fortify); console, comfort (Bee); encourage;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"strengthen very much\""
+    },
+    {
+      "match": {
+        "stem": "prob",
+        "pos": "V",
+        "mean_starts": "approve (of), esteem/comm"
+      },
+      "set": {
+        "mean": "test, prove; approve; approve (of), esteem/commend/recommend/certify; give assent/approval/sanction; let; show to be real/true; examine/test/try/prove/demonstrate; get accepted;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"approve\""
+    },
+    {
+      "match": {
+        "stem": "exult",
+        "pos": "V",
+        "mean_starts": "jump about; let oneself g"
+      },
+      "set": {
+        "mean": "rejoice, exult; jump about; let oneself go; exult;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"jump about\""
+    },
+    {
+      "match": {
+        "stem": "cre",
+        "pos": "V",
+        "mean_starts": "create/bring into being/m"
+      },
+      "set": {
+        "mean": "create; create/bring into being/make; procreate; beget/sire; give birth to; produce/bear fruit; bring about; cause to grow; elect, appoint, invest; institute; conjure up; (PASS) be born/spring from; be home/native of;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"create into being\""
+    },
+    {
+      "match": {
+        "stem": "afflig",
+        "pos": "V",
+        "mean_starts": "overthrow/throw down; aff"
+      },
+      "set": {
+        "mean": "afflict, distress; overthrow/throw down; afflict, damage, crush, break, ruin; humble, weaken, vex;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"overthrow down\""
+    },
+    {
+      "match": {
+        "stem": "conveni",
+        "pos": "V",
+        "mean_starts": "be appropriate to, fit, b"
+      },
+      "set": {
+        "mean": "come together, assemble; agree; be appropriate to, fit, be correctly shaped/consistent; harmonize, agree, tally; meet/assemble; go to meet; come together; (have sex); converge; visit/approach; resort to; sue, prosecute, take legal action; be agreed upon/arranged (PASS);"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"be appropriate to\""
+    },
+    {
+      "match": {
+        "stem": "consider",
+        "pos": "V",
+        "mean_starts": "examine/look at/inspect; "
+      },
+      "set": {
+        "mean": "consider, look at; examine/look at/inspect; consider closely, reflect on/contemplate; investigate;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"examine at\""
+    },
+    {
+      "match": {
+        "stem": "revel",
+        "pos": "V",
+        "mean_starts": "show; reveal;"
+      },
+      "set": {
+        "mean": "reveal; show; reveal;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"show\""
+    },
+    {
+      "match": {
+        "stem": "confring",
+        "pos": "V",
+        "mean_starts": "break up/down/in pieces/i"
+      },
+      "set": {
+        "mean": "break in pieces, shatter; break up/down/in pieces/in two; shatter/destroy/crush/ruin/wreck; subvert/undo;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"break up pieces two\""
+    },
+    {
+      "match": {
+        "stem": "deprec",
+        "pos": "V",
+        "mean_starts": "avert by prayer; entreat/"
+      },
+      "set": {
+        "mean": "pray, entreat, beseech; avert by prayer; entreat/pray/beg; intercede/beg pardon/mercy/relief/exemption;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"avert by prayer\""
+    },
+    {
+      "match": {
+        "stem": "requiesc",
+        "pos": "V",
+        "mean_starts": "quiet down; rest; end;"
+      },
+      "set": {
+        "mean": "rest; quiet down; rest; end;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"quiet down\""
+    },
+    {
+      "match": {
+        "stem": "col",
+        "pos": "V",
+        "mean_starts": "live in (place), inhabit;"
+      },
+      "set": {
+        "mean": "worship; cultivate; live in (place), inhabit; till, cultivate, promote growth; foster, maintain; honor, cherish, worship; tend, take care of; adorn, dress, decorate, embellish;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"live in\""
+    },
+    {
+      "match": {
+        "stem": "resist",
+        "pos": "V",
+        "mean_starts": "pause; continue; resist, "
+      },
+      "set": {
+        "mean": "resist, withstand; pause; continue; resist, oppose; reply; withstand, stand (DAT); make a stand;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"pause\""
+    },
+    {
+      "match": {
+        "stem": "magnific",
+        "pos": "V",
+        "mean_starts": "prize, esteem greatly; pr"
+      },
+      "set": {
+        "mean": "magnify, glorify; prize, esteem greatly; praise, extol;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"prize\""
+    },
+    {
+      "match": {
+        "stem": "plang",
+        "pos": "V",
+        "mean_starts": "strike, beat; bewail; lam"
+      },
+      "set": {
+        "mean": "mourn, lament (beating the breast); strike, beat; bewail; lament for, mourn;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"strike\""
+    },
+    {
+      "match": {
+        "stem": "tent",
+        "pos": "V",
+        "mean_starts": "handle, feel; attempt, tr"
+      },
+      "set": {
+        "mean": "tempt, test, try; handle, feel; attempt, try; prove; test; attack; brave; make an attempt;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"handle\""
+    },
+    {
+      "match": {
+        "stem": "comprehend",
+        "pos": "V",
+        "mean_starts": "catch/seize/grasp firmly;"
+      },
+      "set": {
+        "mean": "grasp, comprehend, understand; seize, overcome; catch/seize/grasp firmly; arrest; take hold/root/fire, ignite; conceive (baby); embrace; include/cover/deal with (in speech/law); express (by term/symbol);"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"catch firmly\""
+    },
+    {
+      "match": {
+        "stem": "domin",
+        "pos": "V",
+        "mean_starts": "be master/despot/in contr"
+      },
+      "set": {
+        "mean": "rule, have dominion over; be master/despot/in control, rule over, exercise sovereignty; rule/dominate;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"be master control\""
+    },
+    {
+      "match": {
+        "stem": "nasc",
+        "pos": "V",
+        "mean_starts": "be produced spontaneously"
+      },
+      "set": {
+        "mean": "be born; be produced spontaneously, come into existence/being; spring forth, grow; live; be born/begotten/formed/destined; rise (stars), dawn; start, originate; arise;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"be produced spontaneously\""
+    },
+    {
+      "match": {
+        "stem": "justific",
+        "pos": "V",
+        "mean_starts": "act justly towards, do ju"
+      },
+      "set": {
+        "mean": "justify, make righteous; act justly towards, do justice to; justify/make just; forgive/pardon; vindicate;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"act justly towards\""
+    },
+    {
+      "match": {
+        "stem": "cern",
+        "pos": "V",
+        "mean_starts": "sift, separate, distingui"
+      },
+      "set": {
+        "mean": "see, discern; sift, separate, distinguish, discern, resolve, determine; see; examine; decide;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"sift\""
+    },
+    {
+      "match": {
+        "stem": "contemn",
+        "pos": "V",
+        "mean_starts": "think little of; look dow"
+      },
+      "set": {
+        "mean": "despise, scorn; think little of; look down on, take poor view of; pay no heed/disregard/slight; treat with/hold in contempt, scorn, disdain; despise; keep away from, avoid;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"think little of\""
+    },
+    {
+      "match": {
+        "stem": "consumm",
+        "pos": "V",
+        "mean_starts": "add/reckon/total/sum/make"
+      },
+      "set": {
+        "mean": "complete, finish, accomplish; add/reckon/total/sum/make up; finish off, end; bring about, achieve/accomplish; bring to perfection; put finishing/crowning touch; serve one's time; be grown;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"add up\""
+    },
+    {
+      "match": {
+        "stem": "plant",
+        "pos": "V",
+        "mean_starts": "propagate from cuttings; "
+      },
+      "set": {
+        "mean": "plant; propagate from cuttings; set out, transplant (L+S); fix in place; form, make;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"propagate from cuttings\""
+    },
+    {
+      "match": {
+        "stem": "concipi",
+        "pos": "V",
+        "mean_starts": "take in/up, receive, catc"
+      },
+      "set": {
+        "mean": "conceive; take in/up, receive, catch; derive/draw (from); contain/hold; grasp; adopt; wed; form, devise; understand, imagine; conceive, be mother of; utter (oath/prayer);"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"take in\""
+    },
+    {
+      "match": {
+        "stem": "cur",
+        "pos": "V",
+        "mean_starts": "arrange/see/attend to; ta"
+      },
+      "set": {
+        "mean": "take care of; heal, cure; arrange/see/attend to; take care of; provide for; worry/care about; heal/cure; undertake; procure; regard w/anxiety/interest; take trouble/interest; desire;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"arrange to\""
+    },
+    {
+      "match": {
+        "stem": "argu",
+        "pos": "V",
+        "mean_starts": "prove, argue, allege; dis"
+      },
+      "set": {
+        "mean": "rebuke, reprove, convict; prove, argue, allege; disclose; accuse, complain of, charge, blame, convict;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"prove\""
+    },
+    {
+      "match": {
+        "stem": "cresc",
+        "pos": "V",
+        "mean_starts": "come forth/to be; arise/s"
+      },
+      "set": {
+        "mean": "grow, increase; come forth/to be; arise/spring (from); be born; become visible/great; grow (up); thrive, increase (size/number/honor), multiply; ascend; attain, be promoted;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"come forth be\""
+    },
+    {
+      "match": {
+        "stem": "satur",
+        "pos": "V",
+        "mean_starts": "fill to repletion, sate, "
+      },
+      "set": {
+        "mean": "fill, satisfy; fill to repletion, sate, satisfy; drench, saturate;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"fill to repletion\""
+    },
+    {
+      "match": {
+        "stem": "accid",
+        "pos": "V",
+        "mean_starts": "fall upon/down/to/at or n"
+      },
+      "set": {
+        "mean": "happen, befall; fall upon/down/to/at or near, descend, alight; happen, occur; happen to (DAT);"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"fall upon or near\""
+    },
+    {
+      "match": {
+        "stem": "desol",
+        "pos": "V",
+        "mean_starts": "forsake/abandon/desert; l"
+      },
+      "set": {
+        "mean": "lay waste, make desolate; forsake/abandon/desert; leave alone/without; empty of people; deprive/rob;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"forsake\""
+    },
+    {
+      "match": {
+        "stem": "diripi",
+        "pos": "V",
+        "mean_starts": "pull/tear apart/to pieces"
+      },
+      "set": {
+        "mean": "plunder, tear apart; pull/tear apart/to pieces/away; tear asunder/to shreds; pull out/off; divert; grab; scramble for; snatch a share of; strive; run after, compete for (favor); plunder, pillage, spoil, lay waste; seize and divide; steal/rob; distress;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"pull apart pieces\""
+    },
+    {
+      "match": {
+        "stem": "exurg",
+        "pos": "V",
+        "mean_starts": "bestir oneself/take actio"
+      },
+      "set": {
+        "mean": "rise up, arise; bestir oneself/take action; swell/rise/move/extend up/out/to higher moral level; rise (to one's feet/from bed/moon/in revolt); stand/rear/get up; come to being;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"bestir oneself action\""
+    },
+    {
+      "match": {
+        "stem": "congreg",
+        "pos": "V",
+        "mean_starts": "collect/bring together/as"
+      },
+      "set": {
+        "mean": "gather together, assemble; collect/bring together/assemble/convene; flock, congregate; group; concentrate;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"collect together\""
+    },
+    {
+      "match": {
+        "stem": "ag",
+        "pos": "V",
+        "mean_starts": "drive/urge/conduct/act; s"
+      },
+      "set": {
+        "mean": "do, act; drive, lead; drive/urge/conduct/act; spend (time w/cum); thank (w/gratias); deliver (speech);"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"drive\""
+    },
+    {
+      "match": {
+        "stem": "mand",
+        "pos": "V",
+        "mean_starts": "entrust, commit to one's "
+      },
+      "set": {
+        "mean": "command, order; entrust; entrust, commit to one's charge, deliver over; commission; order, command;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"entrust\""
+    },
+    {
+      "match": {
+        "stem": "cred",
+        "pos": "V",
+        "mean_starts": "trust, entrust; commit/co"
+      },
+      "set": {
+        "mean": "believe, trust; trust, entrust; commit/consign; believe, trust in, rely on, confide; suppose; lend (money) to, make loans/give credit; believe/think/accept as true/be sure;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"trust\""
+    },
+    {
+      "match": {
+        "stem": "mut",
+        "pos": "V",
+        "mean_starts": "move, change, shift, alte"
+      },
+      "set": {
+        "mean": "change; move, change, shift, alter, exchange, substitute (for); modify;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"move\""
+    },
+    {
+      "match": {
+        "stem": "attend",
+        "pos": "V",
+        "mean_starts": "turn/stretch towards; app"
+      },
+      "set": {
+        "mean": "pay attention, attend to; turn/stretch towards; apply; attend/pay (close) attention to, listen carefully;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"turn towards\""
+    },
+    {
+      "match": {
+        "stem": "reput",
+        "pos": "V",
+        "mean_starts": "think over, reflect;"
+      },
+      "set": {
+        "mean": "reckon, count, impute; think over, reflect;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"think over\""
+    },
+    {
+      "match": {
+        "stem": "requir",
+        "pos": "V",
+        "mean_starts": "require, seek, ask for; n"
+      },
+      "set": {
+        "mean": "seek, ask for, inquire; require, seek, ask for; need; miss, pine for;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"require\""
+    },
+    {
+      "match": {
+        "stem": "elig",
+        "pos": "V",
+        "mean_starts": "pick out, choose;"
+      },
+      "set": {
+        "mean": "choose; pick out, choose;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"pick out\""
+    },
+    {
+      "match": {
+        "stem": "pertin",
+        "pos": "V",
+        "mean_starts": "reach; extend; relate to;"
+      },
+      "set": {
+        "mean": "belong to, pertain to; reach; extend; relate to; concerns, pertain to;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"reach\""
+    },
+    {
+      "match": {
+        "stem": "or",
+        "pos": "V",
+        "mean_starts": "beg, ask for, pray; besee"
+      },
+      "set": {
+        "mean": "pray, beg; beg, ask for, pray; beseech, plead, entreat; worship, adore;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"beg\""
+    },
+    {
+      "match": {
+        "stem": "persequ",
+        "pos": "V",
+        "mean_starts": "follow up, pursue; overta"
+      },
+      "set": {
+        "mean": "persecute, pursue; follow up, pursue; overtake; attack; take vengeance on; accomplish;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"follow up\""
+    },
+    {
+      "match": {
+        "stem": "exaudi",
+        "pos": "V",
+        "mean_starts": "hear clearly; comply with"
+      },
+      "set": {
+        "mean": "hear, heed (a prayer); hear clearly; comply with, heed; hear from afar; understand;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"hear clearly\""
+    },
+    {
+      "match": {
+        "stem": "habit",
+        "pos": "V",
+        "mean_starts": "inhabit, dwell; live, sta"
+      },
+      "set": {
+        "mean": "dwell, live; inhabit, dwell; live, stay;"
+      },
+      "why": "Vulgate/Church sense first: the one-line translation read \"inhabit\""
+    },
+    {
+      "match": {
+        "stem": "mandat",
+        "pos": "N",
+        "mean_starts": "order, command, commissio"
+      },
+      "set": {
+        "rank": 30,
+        "mean": "commandment, command, order; commission; charge;"
+      },
+      "why": "mandata = commandments (Psalm 118, John 14:15), not the participle 'having been entrusted'"
+    },
+    {
+      "match": {
+        "stem": "praecept",
+        "pos": "N",
+        "mean_starts": "teaching, lesson, precept"
+      },
+      "set": {
+        "rank": 30,
+        "mean": "precept, commandment; teaching, lesson; order, rule;"
+      },
+      "why": "praecepta = precepts, commandments; the participle of praecipio read first"
+    },
+    {
+      "match": {
+        "stem": "delict",
+        "pos": "N",
+        "mean_starts": "fault/offense/misdeed/cri"
+      },
+      "set": {
+        "rank": 30,
+        "mean": "sin, offense, fault; misdeed, crime, transgression;"
+      },
+      "why": "delicta = sins, offenses (Psalm 24:7); the participle of delinquo read first"
+    },
+    {
+      "match": {
+        "stem": "proficisc",
+        "pos": "V",
+        "mean_starts": "depart, set out; proceed;"
+      },
+      "set": {
+        "rank": 12
+      },
+      "why": "profectus (est) = set out, from proficiscor, far more often than proficio 'make progress'"
+    },
+    {
+      "match": {
+        "stem": "planct",
+        "pos": "N",
+        "mean_starts": "wailing, lamentation, lam"
+      },
+      "set": {
+        "rank": 22
+      },
+      "why": "planctus = mourning, lamentation (Vulgate); the supine of plango read first"
+    },
+    {
+      "match": {
+        "stem": "tribut",
+        "pos": "N",
+        "mean_starts": "tax, tribute;"
+      },
+      "set": {
+        "rank": 8
+      },
+      "why": "tributum = tribute, tax (Matthew 22:17); the supine of tribuo read first"
+    },
+    {
+      "match": {
+        "stem": "creatur",
+        "pos": "N",
+        "mean_starts": "creation; creature, thing"
+      },
+      "set": {
+        "rank": 10
+      },
+      "why": "creatura = creature, creation (Romans 8); the future participle of creo read first"
     }
   ],
   "add": [
