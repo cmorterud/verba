@@ -593,6 +593,7 @@ async function renderScg(para) {
   setNav(["gNext", "gNext2"], ci < book.chs.length - 1 ? at(bi, ci + 1) : bi < idx.books.length - 1 ? at(bi + 1, 0) : null);
   try { localStorage.setItem("verba-scg", JSON.stringify({ b: gBook, c: gCh })); } catch (e) {}
   closePop();
+  closeBreakdown();
   if ($("gText").dataset.g !== key) {
     $("gText").dataset.g = "";
     $("gText").innerHTML = `<p class="note">Loading…</p>`;
@@ -604,6 +605,7 @@ async function renderScg(para) {
     $("gText").dataset.g = key;
   }
   loadTags("scg", key);
+  loadBreakdowns("scg", key);
   if (para) {
     const el = document.getElementById("p" + para);
     if (el) el.scrollIntoView({ block: "start" });
@@ -639,6 +641,71 @@ function tagAt(at) {
   const t = at && tagFiles.get(at.text + "/" + at.book);
   return (t && t[at.k] && t[at.k][at.i]) || null;
 }
+// Sentence breakdowns (breakdown.js): per chapter, where a text has them, each sentence taken
+// apart into its clauses. The popup offers "Break down this sentence"; the breakdown opens below
+// the paragraph.
+const bdFiles = new Map();
+function loadBreakdowns(text, book) {
+  const k = text + "/" + book;
+  if (!bdFiles.has(k)) {
+    bdFiles.set(k, null);
+    getJSON(text + "/breakdown/" + book + ".json").then((t) => bdFiles.set(k, t), () => {});
+  }
+}
+function breakdownAt(at) {
+  const t = at && bdFiles.get(at.text + "/" + at.book);
+  return (t && VerbaBreakdown.sentenceAt(t[at.k], at.i)) || null;
+}
+let bd = null; // the open breakdown: { el, para, s, step }
+function closeBreakdown() {
+  if (!bd) return;
+  const para = bd.para;
+  bd.el.remove();
+  para.normalize();
+  bd.para.querySelectorAll(".w.bdsel").forEach((w) => w.classList.remove("bdsel"));
+  bd = null;
+}
+function drawBreakdown() {
+  const words = [...bd.para.querySelectorAll(".w")].map((w) => w.textContent);
+  bd.el.innerHTML = VerbaBreakdown.html(bd.s, words, bd.step);
+}
+function openBreakdown(span) {
+  const at = wordPlace(span), s = breakdownAt(at);
+  if (!s) return;
+  closeBreakdown();
+  const para = span.closest("[data-k]");
+  // opened right under its sentence, inside the paragraph, so it sits next to the words it explains
+  const el = document.createElement("div");
+  el.className = "bd";
+  const last = para.querySelectorAll(".w")[s.w[1]];
+  const tail = last && last.nextSibling;
+  if (tail && tail.nodeType === 3 && /^[.;:?!]/.test(tail.textContent)) {
+    const rest = tail.splitText(tail.textContent.match(/^[.;:?!"”’)\]]+/)[0].length);
+    para.insertBefore(el, rest);
+  } else if (last) last.after(el);
+  else para.after(el);
+  bd = { el, para, s, step: 1 };
+  [...para.querySelectorAll(".w")].forEach((w, i) => { if (i >= s.w[0] && i <= s.w[1]) w.classList.add("bdsel"); });
+  drawBreakdown();
+  closePop();
+  el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+// a grammar term's explanation, opened under the line it is in (tap again to close)
+function toggleTerm(btn) {
+  const line = btn.closest("p, li, .pkind") || btn.parentElement;
+  const next = line.nextElementSibling;
+  if (next && next.classList.contains("termx")) { const same = next.dataset.term === btn.dataset.term; next.remove(); if (same) return; }
+  const t = VerbaBreakdown.TERMS[btn.dataset.term];
+  if (!t) return;
+  const box = document.createElement("div");
+  box.className = "termx";
+  box.dataset.term = btn.dataset.term;
+  box.innerHTML = `<b>${esc(t.name[0].toUpperCase() + t.name.slice(1))}.</b> ${t.text}`;
+  line.after(box);
+}
+// grammar words in the popup's top lines that open an explanation
+const TERM_WORDS = { gerundive: "gerundive", gerund: "gerund", participle: "participle", supine: "supine", infinitive: "infinitive", subjunctive: "subjunctive", imperative: "imperative", passive: "passive", deponent: "deponent" };
+const termLinks = (h) => h.replace(/\b(gerundive|gerund|participle|supine|infinitive|subjunctive|imperative|passive|deponent)\b/g, (m) => VerbaBreakdown.termButton(TERM_WORDS[m], m));
 // The popup's first lines: what the word means here and what it is doing, in one glance.
 // Everything else (other readings, all meanings, notes) sits behind "More".
 const shortGram = (d) => d.tags.map((t) => t.label.replace(/ (tense|voice|mood|case)$/, "")).filter((l) => !["positive degree", "participle", "gerund", "gerundive", "supine"].includes(l)).join(" ").replace(/ (\d\w\w person|singular|plural|masculine|feminine|neuter)/g, ", $1").replace(/^(\w+), /, "$1 ").replace("person, ", "person ");
@@ -661,11 +728,11 @@ function popTopHTML(word, g) {
   const mean = (g.fam ? g.fam.senses.map((x) => x.mean) : [it.u ? it.u.mean : it.e.mean]).join(";").split(/;/).map((x) => x.trim()).filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 3).join("; ");
   const from = norm(hw.text.split(/[ ,/]/)[0]) !== norm(word);
   return `<p class="pbig">“${esc(d.english)}”</p>` +
-    `<p class="pkind"><b>${esc(special ? special : (hw.note || "").split(",")[0])}</b>${kindLinks(esc(special ? " · " + (hw.note || "") : (hw.note || "").split(",").slice(1).map((x) => "," + x).join("")))}</p>` +
-    (gram ? `<p class="pkind">${esc(gram)}${job}</p>` : "") +
+    `<p class="pkind"><b>${termLinks(esc(special ? special : (hw.note || "").split(",")[0]))}</b>${termLinks(kindLinks(esc(special ? " · " + (hw.note || "") : (hw.note || "").split(",").slice(1).map((x) => "," + x).join(""))))}</p>` +
+    (gram ? `<p class="pkind">${termLinks(esc(gram))}${job}</p>` : "") +
     `<p class="pg">${from ? "from " : ""}<b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
 }
-function popHTML(word, tag) {
+function popHTML(word, tag, canBreak) {
   let res = en.analyze(word);
   const tagged = tag ? VerbaTags.apply(en, res, tag) : res;
   const moved = tagged !== res;
@@ -711,7 +778,7 @@ function popHTML(word, tag) {
     if (groups.length > show.length) h += `<p class="pn">${groups.length - show.length} other possible ${groups.length - show.length === 1 ? "word" : "words"}</p>`;
     h += `</details>`;
   }
-  h += `<div class="pa"><a class="btnlink" href="${wordHref(word)}" data-full="${esc(word)}">Full entry and tables</a></div>`;
+  h += `<div class="pa">${canBreak ? `<button type="button" class="pbd" data-bdopen>Break down this sentence</button>` : ""}<a class="btnlink" href="${wordHref(word)}" data-full="${esc(word)}">Full entry and tables</a></div>`;
   return h;
 }
 
@@ -838,7 +905,7 @@ function openPop(span) {
   span.classList.add("sel");
   if (view === "conf") { const v = span.closest(".v"); if (v && v.id) { cSec = v.id.slice(1); saveConf(); } }
   const pop = $("pop");
-  pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span))) + scanSection(span)
+  pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), !!breakdownAt(wordPlace(span))) + scanSection(span)
     : `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3>${esc(span.textContent)}</h3><p class="pg">Loading the dictionary…</p>`;
   pop.hidden = false;
   const det = pop.querySelector(".pscan");
@@ -1017,6 +1084,12 @@ document.addEventListener("click", (ev) => {
   const wd = ev.target.closest("#rText .w, #cText .w, #sText .w, #gText .w");
   if (wd) { ev.stopPropagation(); if (selW === wd) return closePop(); return openPop(wd); }
   if (ev.target.closest("[data-popclose]")) return closePop();
+  const term = ev.target.closest("[data-term]");
+  if (term) { ev.stopPropagation(); return toggleTerm(term); }
+  if (ev.target.closest("[data-bdopen]") && selW) return openBreakdown(selW);
+  if (ev.target.closest("[data-bdclose]")) return closeBreakdown();
+  const step = ev.target.closest("[data-bdstep]");
+  if (step && bd) { bd.step = +step.dataset.bdstep; drawBreakdown(); return; }
   const modified = ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button > 0;
   const full = ev.target.closest("[data-full]");
   if (full) {
