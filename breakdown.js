@@ -114,30 +114,230 @@
       const hang = par ? ` <span class="bdon">→ hangs on <i>${esc(words[c.to] || "")}</i> in ${letter.get(par.id)}</span>` : "";
       const kt = KIND_TERM[c.kind];
       const lat = c.w.slice().sort((a, b) => a - b).map((i, k, a) => (k && i > a[k - 1] + 1 ? "… " : "") + rw(i)).join(" ");
-      const eng = esc(c.en).replace(/\{(\w+)\}/g, (m, id) => letter.has(id) ? ` <span class="bdref">[${letter.get(id)}]</span>` : "").replace(/^[ ,]+|[ ,.]+$/g, "");
+      const eng = esc(c.en || "").replace(/\{(\w+)\}/g, (m, id) => letter.has(id) ? ` <span class="bdref">[${letter.get(id)}]</span>` : "").replace(/^[ ,]+|[ ,.]+$/g, "");
       return `<li class="bdc d${d % 4}${c.id === cur ? " bcur" : ""}" style="margin-left:${d * 18}px">` +
         `<p class="bdk"><span class="bdl">${letter.get(c.id)}</span> ${kt ? termButton(kt, KIND[c.kind]) : `<b>${esc(KIND[c.kind] || c.kind)}</b>`}${hang}</p>` +
-        `<p class="bdla">${lat}</p><p class="bden">“${eng}”</p>` +
+        `<p class="bdla">${lat}</p>${c.en ? `<p class="bden">“${eng}”</p>` : ""}` +
         // stepping through, only the newest clause keeps its notes, so the page stays short
         (c.notes && c.notes.length && (!step || c.id === cur) ? `<ul class="bdn">${c.notes.map((x) => `<li>${noteHTML(x)}</li>`).join("")}</ul>` : "") + `</li>`;
     }).join("");
-    const main = seq[0].c;
-    const built = stitch(s, main, shown, cur, letter);
+    // several main clauses (joined by et, sed) are read one after the other
+    const built = !s.en ? "" : seq.filter((x) => !x.c.parent).map((x) => shown.has(x.c.id) ? (x.c.id === cur ? `<mark>${stitch(s, x.c, shown, cur, letter)}</mark>` : stitch(s, x.c, shown, cur, letter)) : `<span class="bdgap">[${letter.get(x.c.id)}]</span>`).join(" ");
     const nav = `<div class="bdnav">` +
       (step ? `<button type="button" data-bdstep="${n - 1}"${n <= 1 ? " disabled" : ""}>‹ Back</button>` +
         `<span class="bdcount">Step ${n} of ${seq.length}</span>` +
-        (n < seq.length ? `<button type="button" class="bdnext" data-bdstep="${n + 1}">Next ›</button>` : `<button type="button" data-bdstep="0">Show it all</button>`)
+        (n < seq.length ? `<button type="button" class="bdnext" data-bdstep="${n + 1}">Next ›</button><button type="button" class="bdall" data-bdstep="0">Show all</button>` : `<button type="button" class="bdall" data-bdstep="0">Show it all</button>`)
         : `<button type="button" data-bdstep="1">Build it up step by step</button>`) + `</div>`;
     return `<div class="bdh"><b>Sentence breakdown</b><button type="button" class="px" data-bdclose aria-label="Close">×</button></div>` +
       `<p class="bds">${sent}</p>` +
       `<p class="bdkey"><span class="bw rS">subject</span> <span class="bw rV">verb</span> <span class="bw rO">object</span> <span class="bw rC">complement</span> <span class="bw rL">linking word</span> <span class="bk d1">[ ]</span> a clause inside the sentence</p>` +
       nav + `<ol class="bdt">${items}</ol>` +
-      (step && n < seq.length ? `<p class="bdsofar"><b>So far:</b> “${built}”</p>` : `<p class="bdsoft"><b>Word for word:</b> “${built}”</p><p class="bdsoft"><b>In plain English:</b> “${esc(s.en)}”</p>`) +
+      (!s.en ? "" : step && n < seq.length ? `<p class="bdsofar"><b>So far:</b> “${built}”</p>` : `<p class="bdsoft"><b>Word for word:</b> “${built}”</p><p class="bdsoft"><b>In plain English:</b> “${esc(s.en)}”</p>`) +
       (step && n < seq.length ? nav : "") +
-      `<p class="bdsrc">Breakdowns are written with an AI model (Claude) and may have mistakes.</p>`;
+      (s.auto ? `<p class="bdsrc">Worked out by Verba from its dictionary and the sentence's commas, by rules, not by a person: it can be wrong, and it gives no translation.</p>`
+        : `<p class="bdsrc">Written with an AI model (Claude) and checked; it may still have mistakes.</p>`);
   }
 
-  const api = { TERMS, termButton, noteHTML, sentenceAt, order, html };
+  // ---------- Breakdowns worked out from the dictionary (no model) ----------
+  // Where no one has written a sentence's breakdown, Verba works one out from what it knows of
+  // each word (its readings, best first, with the context tag's reading put first) and the
+  // sentence's commas. Rules, not understanding: it finds the finite verbs, opens a clause at a
+  // relative pronoun or a word like ut, cum, si, quia, closes it at a comma once it has its verb,
+  // splits main clauses at et/sed when another verb follows, and marks nominative subjects and
+  // accusative objects outside prepositional phrases. It writes no translation, and says so.
+
+  // a word's readings, best first: { pos, case, num, gender, mood, person, tense, voice, kind, head, en }
+  function readings(en, E, res) {
+    return res.map((r) => {
+      const a = (r.x ? r.x.a : r.u ? r.u.a : r.direct) || {};
+      const e = r.e;
+      let en1 = "";
+      try { en1 = E.describe(r, en).english; } catch (x) {}
+      return {
+        pos: r.x ? r.x.pos : r.u ? r.u.pos : e.pos, case: a.case || (e && e.pos === "PREP" && e.a ? e.a.case : undefined), num: a.num, mood: a.mood,
+        // a noun's own gender (its forms say only "common")
+        gender: (r.x ? r.x.pos : e && e.pos) === "N" && e && e.a && e.a.gender ? e.a.gender : a.gender,
+        person: a.person, tense: a.tense, voice: a.voice, kind: e && e.a ? e.a.kind : "",
+        head: r.u ? r.u.orig.split(/[ ,]/)[0] : e ? en.dictionaryForm(e).text.split(/[ ,]/)[0] : "", en: en1,
+      };
+    });
+  }
+  const low = (w) => String(w || "").toLowerCase().replace(/æ/g, "ae").replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const CONJ_OPEN = { ut: "ut", uti: "ut", ne: "ut", si: "if", nisi: "if", quia: "quod", quoniam: "quod", cum: "cum", dum: "other", donec: "other",
+    postquam: "other", antequam: "other", priusquam: "other", quamvis: "other", quando: "other", sicut: "other", etsi: "if", quatenus: "other", quod: "quod" };
+  const COORD = new Set(["et", "ac", "atque", "sed", "nec", "neque", "vel", "aut", "autem", "enim", "vero", "igitur", "ergo", "tamen"]);
+  const finite = (r) => r && r.pos === "V" && /^(IND|SUB|IMP)$/.test(r.mood || "");
+  const isSum = (r) => r && (r.kind === "TO_BE" || r.head === "sum");
+
+  // words: the paragraph's words; rs: each word's readings; punct: after each word, "." for a
+  // stop, "," for a comma, "" for none; lo, hi: the sentence's words
+  function auto(words, rs, punct, lo, hi) {
+    const n = hi - lo + 1, at = (i) => i - lo;
+    // the reading each word has here: a preposition's case wins over the word's best reading
+    const pick = new Array(n), govern = new Array(n).fill(false);
+    let prepCase = null; // the cases the last preposition takes, until a word fits none of them
+    for (let i = lo; i <= hi; i++) {
+      const list = rs[i] || [];
+      let r = list[0];
+      // a relative pronoun or a word like ut starts a clause, so it ends the phrase
+      if (prepCase && (list.some((x) => x.pos === "PRON" && x.kind === "REL") || CONJ_OPEN[low(words[i])])) prepCase = null;
+      if (prepCase) {
+        const m = list.find((x) => prepCase.includes(x.case) && /^(N|PRON|ADJ|VPAR|NUM)$/.test(x.pos));
+        if (m && i > lo && !/[,.]/.test(punct[i - 1] || "")) { r = m; govern[at(i)] = true; prepCase = [m.case]; } else prepCase = null;
+      }
+      if (r && r.pos === "PREP") prepCase = list.filter((x) => x.pos === "PREP").map((x) => x.case);
+      // cum before an ablative is "with"
+      if (low(words[i]) === "cum" && list.some((x) => x.pos === "PREP") && (rs[i + 1] || []).some((x) => x.case === "ABL" && /^(N|PRON|ADJ)$/.test(x.pos))) {
+        r = list.find((x) => x.pos === "PREP"); prepCase = ["ABL"];
+      }
+      pick[at(i)] = r || { pos: "", en: "" };
+    }
+    const P = (i) => pick[at(i)];
+    // an adjective or a word like suus, hic, ille next to a noun takes the noun's case if it can
+    // (Filium suum: both accusative)
+    for (let i = lo; i <= hi; i++) {
+      const r = P(i);
+      if (r.kind === "REL" || r.kind === "PERS" || !(rs[i] || []).some((x) => /^(ADJ|PRON|VPAR|NUM)$/.test(x.pos))) continue;
+      for (const j of [i - 1, i + 1]) {
+        if (j < lo || j > hi || P(j).pos !== "N" || !P(j).case || P(j).case === "X" || P(j).case === r.case) continue;
+        if (/[.,]/.test(punct[Math.min(i, j)] || "")) continue;
+        const m = (rs[i] || []).find((x) => /^(ADJ|PRON|VPAR|NUM)$/.test(x.pos) && x.kind !== "REL" && x.case === P(j).case && (!x.num || x.num === P(j).num || P(j).num === "X") &&
+          (!x.gender || /^[XC]$/.test(x.gender) || /^[XC]$/.test(P(j).gender || "X") || x.gender === P(j).gender));
+        if (m) { pick[at(i)] = m; govern[at(i)] = govern[at(j)]; break; }
+      }
+    }
+    const opener = (i) => {
+      const w = low(words[i]), r = P(i);
+      if (r.pos === "PREP") return null;
+      if (r.pos === "PRON" && (rs[i] || []).some((x) => x.pos === "PRON" && x.kind === "REL") && !/^(quis|quid)$/.test(w)) return "relative";
+      if (w === "quotquot") return "relative";
+      return CONJ_OPEN[w] || null;
+    };
+    const nextVerb = (from) => { for (let j = from; j <= hi; j++) { if (opener(j)) return -1; if (finite(P(j))) return j; if (/[.]/.test(punct[j] || "")) return -1; } return -1; };
+    const clauses = [];
+    const mk = (kind, parent, first) => { const c = { id: String.fromCharCode(97 + clauses.length), kind, w: [], roles: {}, verbs: [], first }; if (parent) c.parent = parent.id; clauses.push(c); return c; };
+    let stack = [mk("main", null, lo)];
+    const top = () => stack[stack.length - 1];
+    for (let i = lo; i <= hi; i++) {
+      const r = P(i), w = low(words[i]), op = opener(i);
+      if (op) {
+        // a relative "quod" with nothing before it to stand for is the conjunction "that, because"
+        const c = mk(op, top(), i);
+        c.word = words[i];
+        // a preposition just before a relative goes with it: ad quam, in quo
+        const t = top();
+        if (op === "relative" && t.w[t.w.length - 1] === i - 1 && P(i - 1).pos === "PREP") c.w.push(t.w.pop());
+        stack.push(c);
+      } else if (COORD.has(w) && top().kind === "main" && top().verbs.length && i > lo && nextVerb(i + 1) > 0) {
+        stack = [mk("main", null, i)];
+      } else if (finite(r) && top().verbs.length && stack.length > 1 && !isSum(r) &&
+        !words.slice(top().verbs[top().verbs.length - 1] + 1, i).some((x) => COORD.has(low(x)))) {
+        // a second verb with nothing joining it: the clause before has ended
+        while (stack.length > 1 && top().verbs.length) stack.pop();
+      }
+      const c = top();
+      c.w.push(i);
+      if (finite(r)) c.verbs.push(i);
+      if (/[.,]/.test(punct[i] || "")) while (stack.length > 1 && top().verbs.length) stack.pop();
+    }
+    // a sentence that starts with quia, cum…: no main clause of its own here
+    if (!clauses[0].w.length) { clauses.shift(); clauses.forEach((c) => { if (c.parent === "a") delete c.parent; }); }
+    // what each clause hangs on: a relative on the nearest word before it of its gender and
+    // number (else it is a quod / headless relative), anything else on its parent's verb
+    for (const c of clauses) {
+      if (!c.parent) continue;
+      const par = clauses.find((x) => x.id === c.parent);
+      if (c.kind === "relative") {
+        const me = P(c.first);
+        const prev = clauses.filter((x) => x !== c).flatMap((x) => x.w).filter((i) => i < c.first).sort((a, b) => b - a);
+        // any of the relative's readings (quae: feminine singular or neuter plural…) may agree
+        const mine = (rs[c.first] || []).filter((x) => x.pos === me.pos);
+        const agree = (x, y) => (!x.num || x.num === "X" || y.num === "X" || x.num === y.num) && (!x.gender || /^[XC]$/.test(x.gender) || /^[XC]$/.test(y.gender || "X") || x.gender === y.gender);
+        const fits = (i, pos) => pos.test(P(i).pos) && P(i).kind !== "REL" && c.first - i <= 12 && mine.some((x) => agree(x, P(i)));
+        const ante = prev.find((i) => fits(i, /^(N|PRON|ADJ)$/));
+        // an adjective right after its noun (lux vera, quae…): the noun is what the clause describes
+        if (ante !== undefined && P(ante).pos === "ADJ" && prev.includes(ante - 1) && fits(ante - 1, /^N$/)) c.to = ante - 1;
+        else if (ante !== undefined) c.to = ante;
+        else if (low(c.word) === "quod") c.kind = "quod";
+        else c.headless = true;
+      }
+      if (c.to === undefined) c.to = par.verbs[0] !== undefined ? par.verbs[0] : par.w[0];
+    }
+    // roles: verbs (with a participle that goes with a form of sum), subjects, objects, links
+    for (const c of clauses) {
+      for (const v of c.verbs) {
+        c.roles[v] = "V";
+        if (isSum(P(v))) for (const j of [v - 1, v + 1]) if (c.w.includes(j) && P(j).pos === "VPAR" && /^(PERF|FUT)$/.test(P(j).tense || "") && P(j).case === "NOM") { c.roles[j] = "V"; c.compound = j; }
+      }
+      if (c.kind !== "main") c.roles[c.first] = "L";
+      const v = c.verbs[0] !== undefined ? P(c.verbs[0]) : null;
+      const free = c.w.filter((i) => !govern[at(i)] && !c.roles[i] && /^(N|PRON|ADJ|NUM)$/.test(P(i).pos));
+      const rel = P(c.first);
+      if (v && v.person !== "1" && v.person !== "2") {
+        // a relative that could be nominative or accusative (quae, quod) is the object when
+        // another word can be the subject
+        const can = (i, k) => (rs[i] || []).some((x) => x.case === k && x.head === P(i).head);
+        const other = free.find((i) => i !== c.first && can(i, "NOM") && P(i).pos !== "ADJ" && (P(i).num === v.num || P(i).num === "X"));
+        if (c.kind === "relative" && rel.case === "NOM" && other !== undefined && can(c.first, "ACC") && v.voice !== "PASSIVE" && !isSum(v)) {
+          c.roles[other] = "S"; c.roles[c.first] = "O";
+        } else if (c.kind === "relative" && rel.case === "NOM") c.roles[c.first] = "S";
+        else {
+          const s = free.find((i) => (P(i).case === "NOM" || (P(i).case === "X" && P(i).pos === "N")) && P(i).pos !== "ADJ" && (P(i).num === v.num || P(i).num === "X"))
+            ?? free.find((i) => P(i).case === "NOM" && (P(i).num === v.num || P(i).num === "X"));
+          if (s !== undefined) c.roles[s] = "S";
+        }
+        if (isSum(v) || /^(dico|voco|nomino|appello|fio|videor|efficio)$/.test(v.head)) {
+          const cmp = free.find((i) => P(i).case === "NOM" && !c.roles[i]);
+          if (cmp !== undefined) c.roles[cmp] = "C";
+        }
+      }
+      if (v && v.voice !== "PASSIVE" && !isSum(v)) {
+        if (c.kind === "relative" && rel.case === "ACC") c.roles[c.first] = "L";
+        const can = (i, k) => (rs[i] || []).some((x) => x.case === k && x.head === P(i).head);
+        const o = free.find((i) => P(i).case === "ACC" && P(i).pos !== "ADJ" && !c.roles[i])
+          ?? free.find((i) => P(i).case === "NOM" && can(i, "ACC") && P(i).pos !== "ADJ" && !c.roles[i]);
+        if (o !== undefined) c.roles[o] = "O";
+      }
+    }
+    // notes, from the readings: what the verb, subject and object are, and the constructions seen
+    const W = (i) => `*${words[i]}*`, G = (i) => P(i).en ? ` “${P(i).en.replace(/\s*\(.*?\)\s*/g, " ").trim()}”` : "";
+    for (const c of clauses) {
+      const notes = [];
+      const vs = c.verbs;
+      if (c.kind === "relative") notes.push(c.headless ? `${W(c.first)} starts a [[relative]] with no noun before it to describe: read it as “he who, that which”.` : `${W(c.first)}${G(c.first)} starts a [[relative]]. It stands for ${W(c.to)}; its case comes from its job in this clause.`);
+      else if (c.kind === "ut") notes.push(`${W(c.first)} starts an [[ut-clause]]${vs.some((v) => P(v).mood === "SUB") ? "; its verb is [[subjunctive]]" : vs.length ? ". Its verb is not subjunctive, so here it means “as, when”" : ""}.`);
+      else if (c.kind === "quod") notes.push(`${W(c.first)} here means “that” or “because” (a [[quod]])${c.to === undefined ? ", tying this to the sentence before" : ""}.`);
+      else if (c.kind !== "main") notes.push(`${W(c.first)}${G(c.first)} starts a clause that hangs on ${c.to !== undefined ? W(c.to) : "the sentence before"}.`);
+      if (vs.length) {
+        const vv = vs.map((v) => c.compound !== undefined && Math.abs(c.compound - v) === 1 ? `*${words[Math.min(v, c.compound)]} ${words[Math.max(v, c.compound)]}*` : W(v) + G(v));
+        notes.push(`${c.kind === "main" && c === clauses[0] ? "Start here: the" : "The"} verb ${vs.length > 1 ? "words are" : "is"} ${vv.join(" and ")}.` +
+          (vs.some((v) => P(v).voice === "PASSIVE") ? " It is [[passive]]." : ""));
+      } else notes.push(c.kind === "main" ? "No verb of its own was found here; it may be left out (often a form of *esse*), or be in the next part of the sentence." : "No verb found in this clause; it may be understood from the rest of the sentence.");
+      const s = Object.keys(c.roles).find((i) => c.roles[i] === "S"), o = Object.keys(c.roles).find((i) => c.roles[i] === "O");
+      if (s !== undefined && +s !== c.first) notes.push(`Its subject (nominative): ${W(+s)}${G(+s)}.`);
+      else if (s === undefined && vs.length && clauses.some((k) => k.parent === c.id && /^(quod|ut|acc-inf)$/.test(k.kind) && vs.includes(k.to))) notes.push(`No subject word: the subject may be the whole clause that hangs on the verb (“that …”).`);
+      else if (s === undefined && vs.length) notes.push(`No subject word: it is in the verb's ending (“${{ 1: "I/we", 2: "you" }[P(vs[0]).person] || "he, she, it, they"}”), or carried over from before.`);
+      if (o !== undefined && +o !== c.first) notes.push(`Its object (accusative): ${W(+o)}${G(+o)}.`);
+      for (const i of c.w) {
+        const r = P(i);
+        if (r.pos === "V" && r.mood === "INF") notes.push(`${W(i)}${G(i)} is an [[infinitive]]. If an accusative goes with it after a verb of saying or thinking, or after *necesse est*, it is an [[acc-inf]].`);
+        if (r.pos === "VPAR" && r.tense === "FUT" && r.voice === "PASSIVE") notes.push(`${W(i)} is a [[gerundive]]${G(i)}.`);
+        if (r.pos === "VPAR" && r.case === "ABL" && !govern[at(i)] && c.w.some((j) => j !== i && Math.abs(j - i) <= 3 && /^(N|PRON)$/.test(P(j).pos) && P(j).case === "ABL" && !govern[at(j)])) notes.push(`${W(i)} is an ablative [[participle]] beside an ablative noun: maybe an [[abl-abs]].`);
+      }
+      c.notes = notes.slice(0, 4);
+      delete c.verbs; delete c.first; delete c.word; delete c.compound; delete c.headless;
+    }
+    return { w: [lo, hi], auto: true, clauses };
+  }
+  // the sentence word i is in, from the punctuation after each word
+  function sentenceSpan(punct, i) {
+    let lo = i, hi = i;
+    while (lo > 0 && !/\./.test(punct[lo - 1] || "")) lo--;
+    while (hi < punct.length - 1 && !/\./.test(punct[hi] || "")) hi++;
+    return [lo, hi];
+  }
+
+  const api = { TERMS, termButton, noteHTML, sentenceAt, order, html, readings, auto, sentenceSpan };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.VerbaBreakdown = api;
 })(typeof window !== "undefined" ? window : this);

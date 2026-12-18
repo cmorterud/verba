@@ -414,6 +414,7 @@ async function renderRead(verse) {
     $("rText").innerHTML = VerbaSite.chapterHTML(norm, b.id, c, data.ch[c - 1], unknownSet);
     $("rText").dataset.ch = key;
   }
+  loadBreakdowns("bible", b.id);
   document.querySelectorAll("#rText .v.hl").forEach((el) => el.classList.remove("hl"));
   if (verse) {
     const el = document.getElementById("v" + verse);
@@ -641,20 +642,45 @@ function tagAt(at) {
   const t = at && tagFiles.get(at.text + "/" + at.book);
   return (t && t[at.k] && t[at.k][at.i]) || null;
 }
-// Sentence breakdowns (breakdown.js): per chapter, where a text has them, each sentence taken
-// apart into its clauses. The popup offers "Break down this sentence"; the breakdown opens below
-// the paragraph.
-const bdFiles = new Map();
+// Sentence breakdowns (breakdown.js). Where a text has written breakdowns (<text>/breakdown/,
+// listed in its index.json), the popup's "Break down this sentence" opens that; anywhere else
+// Verba works one out from the dictionary. The breakdown opens under its sentence.
+const bdIndex = new Map(), bdFiles = new Map();
 function loadBreakdowns(text, book) {
   const k = text + "/" + book;
-  if (!bdFiles.has(k)) {
-    bdFiles.set(k, null);
-    getJSON(text + "/breakdown/" + book + ".json").then((t) => bdFiles.set(k, t), () => {});
-  }
+  if (bdFiles.has(k)) return;
+  bdFiles.set(k, null);
+  if (!bdIndex.has(text)) bdIndex.set(text, getJSON(text + "/breakdown/index.json").catch(() => []));
+  bdIndex.get(text).then((list) => { if (list.includes(book)) getJSON(text + "/breakdown/" + book + ".json").then((t) => bdFiles.set(k, t), () => {}); });
 }
-function breakdownAt(at) {
-  const t = at && bdFiles.get(at.text + "/" + at.book);
-  return (t && VerbaBreakdown.sentenceAt(t[at.k], at.i)) || null;
+// a paragraph's words and what follows each: "." (a stop), "," or ""
+function paraWords(para) {
+  const words = [], punct = [];
+  const walk = document.createTreeWalker(para, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walk.nextNode());) {
+    const el = n.parentElement;
+    if (el.closest(".bd, .vn, .lbl")) continue;
+    if (el.classList.contains("w")) { words.push(n.textContent); punct.push(""); }
+    else if (words.length) punct[punct.length - 1] += /[.;:?!]/.test(n.textContent) ? "." : /,/.test(n.textContent) ? "," : "";
+  }
+  if (punct.length) punct[punct.length - 1] = ".";
+  return { words, punct };
+}
+function breakdownAt(at, para) {
+  if (!at) return null;
+  const t = bdFiles.get(at.text + "/" + at.book);
+  const s = t && VerbaBreakdown.sentenceAt(t[at.k], at.i);
+  if (s || !en || !para) return s || null;
+  const { words, punct } = paraWords(para);
+  const [lo, hi] = VerbaBreakdown.sentenceSpan(punct, at.i);
+  const rs = words.map((w, i) => {
+    if (i < lo || i > hi) return null;
+    let res = en.analyze(w);
+    const tag = tagAt({ ...at, i });
+    if (tag) res = VerbaTags.apply(en, res, tag);
+    return VerbaBreakdown.readings(en, L, res);
+  });
+  return VerbaBreakdown.auto(words, rs, punct, lo, hi);
 }
 let bd = null; // the open breakdown: { el, para, s, step }
 function closeBreakdown() {
@@ -670,10 +696,9 @@ function drawBreakdown() {
   bd.el.innerHTML = VerbaBreakdown.html(bd.s, words, bd.step);
 }
 function openBreakdown(span) {
-  const at = wordPlace(span), s = breakdownAt(at);
+  const para = span.closest("[data-k]"), at = wordPlace(span), s = breakdownAt(at, para);
   if (!s) return;
   closeBreakdown();
-  const para = span.closest("[data-k]");
   // opened right under its sentence, inside the paragraph, so it sits next to the words it explains
   const el = document.createElement("div");
   el.className = "bd";
@@ -905,7 +930,7 @@ function openPop(span) {
   span.classList.add("sel");
   if (view === "conf") { const v = span.closest(".v"); if (v && v.id) { cSec = v.id.slice(1); saveConf(); } }
   const pop = $("pop");
-  pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), !!breakdownAt(wordPlace(span))) + scanSection(span)
+  pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), !!wordPlace(span)) + scanSection(span)
     : `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3>${esc(span.textContent)}</h3><p class="pg">Loading the dictionary…</p>`;
   pop.hidden = false;
   const det = pop.querySelector(".pscan");

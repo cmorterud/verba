@@ -14,13 +14,16 @@ const B = require(path.join(T.ROOT, "breakdown.js"));
 const ROLES = new Set(["S", "V", "O", "C", "L"]);
 const KINDS = new Set(["main", "relative", "ut", "quod", "cum", "acc-inf", "abl-abs", "question", "if", "other"]);
 
-for (const name of ["scg"]) {
+for (const name of ["scg", "bible"]) {
   const dir = path.join(T.ROOT, name, "breakdown");
   if (!fs.existsSync(dir)) continue;
   test(`breakdowns: every ${name} breakdown fits its sentence`, () => {
     const books = new Map(T.load(name).books.map((b) => [b.id, b]));
     const bad = [];
-    for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+    const index = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
+    const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "index.json");
+    assert.deepStrictEqual(files.map((f) => f.slice(0, -5)).sort(), index.slice().sort(), "index.json lists every breakdowns file");
+    for (const f of files) {
       const id = f.slice(0, -5), book = books.get(id);
       if (!book) { bad.push(`${f}: no such chapter`); continue; }
       const file = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
@@ -28,15 +31,19 @@ for (const name of ["scg"]) {
         const p = book.paras.find((x) => x.k === k);
         if (!p) { bad.push(`${id} ${k}: no such paragraph`); continue; }
         // where each word ends in the paragraph, to see what follows a sentence's last word
-        const ends = [...p.t.matchAll(/\p{L}+/gu)].map((m) => m.index + m[0].length);
+        // (labels like <Aleph> in the Bible are not words)
+        const plain = p.t.replace(/<[^>]*>/g, (m) => " ".repeat(m.length));
+        const ends = [...plain.matchAll(/\p{L}+/gu)].map((m) => m.index + m[0].length);
+        if (ends.length !== T.words(p.t).length) { bad.push(`${id} ${k}: words miscounted`); continue; }
         list.forEach((s, n) => {
           const at = `${id} ${k} sentence ${n + 1}`;
           const [lo, hi] = s.w;
           if (!(lo <= hi && hi < ends.length)) return bad.push(`${at}: words ${lo}-${hi} not in the paragraph`);
           if (n && list[n - 1].w[1] >= lo) bad.push(`${at}: overlaps the sentence before`);
-          if (!/^\s*[.;:?!]/.test(p.t.slice(ends[hi]))) bad.push(`${at}: does not end at a stop after word ${hi}`);
+          // a sentence ends at a stop, or (a Bible verse) at the end of the paragraph
+          if (!/^\s*[.;:?!]/.test(plain.slice(ends[hi])) && hi !== ends.length - 1) bad.push(`${at}: does not end at a stop after word ${hi}`);
           const ids = new Set(s.clauses.map((c) => c.id)), seen = new Map();
-          if (!s.en || s.clauses.filter((c) => !c.parent).length !== 1) bad.push(`${at}: needs an English and one main clause`);
+          if (!s.en || !s.clauses.length || s.clauses[0].parent) bad.push(`${at}: needs an English, and a clause with no parent first`);
           for (const c of s.clauses) {
             if (!KINDS.has(c.kind)) bad.push(`${at} ${c.id}: kind ${c.kind}`);
             if (c.parent && (!ids.has(c.parent) || !s.clauses.find((x) => x.id === c.parent).w.concat(c.w).includes(c.to))) bad.push(`${at} ${c.id}: hangs on nothing`);
@@ -54,3 +61,37 @@ for (const name of ["scg"]) {
     assert.deepStrictEqual(bad, []);
   });
 }
+
+// The breakdowns Verba works out itself: on whole chapters, every word of a sentence lands in
+// exactly one clause, and nothing throws.
+test("breakdowns: worked-out breakdowns cover every word once", () => {
+  const Engine = require(path.join(T.ROOT, "engine.js"));
+  const E = require(path.join(T.ROOT, "english.js"));
+  const Lk = require(path.join(T.ROOT, "lookup.js"));
+  const S = require(path.join(T.ROOT, "site.js"));
+  const en = new Engine(require(path.join(T.ROOT, "data.json")));
+  Lk.setEngine(en);
+  const bad = [];
+  const paras = [...T.load("scg").books.find((b) => b.id === "1-1").paras, ...T.load("bible").books.find((b) => b.id === "jo").paras.filter((p) => p.ch === 1)];
+  for (const p of paras) {
+    const html = S.verseHTML(Engine.norm, p.t, false)[0];
+    const parts = html.split(/<span class="w[^"]*">([^<]*)<\/span>/);
+    const words = [], punct = [];
+    for (let k = 1; k < parts.length; k += 2) {
+      words.push(parts[k]);
+      const after = parts[k + 1].replace(/<[^>]+>/g, "");
+      punct.push(/[.;:?!]/.test(after) ? "." : /,/.test(after) ? "," : "");
+    }
+    punct[punct.length - 1] = ".";
+    const rs = words.map((w) => B.readings(en, E, en.analyze(w)));
+    for (let i = 0; i < words.length;) {
+      const [lo, hi] = B.sentenceSpan(punct, i);
+      const s = B.auto(words, rs, punct, lo, hi);
+      const all = s.clauses.flatMap((c) => c.w).sort((a, b) => a - b);
+      if (all.join() !== Array.from({ length: hi - lo + 1 }, (_, j) => lo + j).join()) bad.push(`${p.k} ${lo}-${hi}`);
+      B.html(s, words, 0); B.html(s, words, 1);
+      i = hi + 1;
+    }
+  }
+  assert.deepStrictEqual(bad, []);
+});
