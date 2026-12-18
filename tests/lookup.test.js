@@ -38,6 +38,10 @@ const FORMS = [
   ["erat", "sum, esse, fui, futurus", "he/she/it was", "imperfect"],
   ["fuit", "sum, esse, fui, futurus", null, "perfect"],
   ["esse", "sum, esse, fui, futurus", "to be", "infinitive"],
+  // -re: the infinitive before the 2nd-singular passive (= -ris) of the same verb
+  ["dicere", "dico, dicere, dixi, dictus", "to say", "infinitive"],
+  ["amare", "amo, amare, amavi, amatus", "to love", "infinitive"],
+  ["facere", "facio, facere, feci, factus", "to make", "infinitive"],
   // a noun's own dictionary form beats a participle (patientia, not "suffering things")
   ["patientia", "patientia, patientiae", "the patience (as the subject)"],
   ["verbum", "verbum, verbi", "the word (as the subject)"],
