@@ -356,3 +356,10 @@ look-alike ("it" / "et"), and places where `grammar_check.py` (the Stanza parser
 disagreement or can't place a word. Tested on Book 1's OCR before review, these flags
 covered all but 8 of the 142 words the review corrected; the 8 were running heads and the
 second halves of split words, whose first halves were flagged.
+
+## Sentence breakdowns
+
+"Break down this sentence" in a word's popup takes a sentence apart into its clauses (breakdown.js).
+
+- **Written breakdowns** (`bible/breakdown/`, `scg/breakdown/`, listed in each folder's `index.json`): John 1:1–18 was written by an AI model (Claude Haiku) in the format described at the top of breakdown.js, then read through and corrected; the first three sentences of Contra Gentiles I, 1 were written by Claude. Each comes with a translation and teaching notes. `tests/breakdown.test.js` checks that each still fits its sentence.
+- **Everywhere else**, Verba works the breakdown out itself, with no AI, from its dictionary (each word's readings, with the context tags where a text has them) and the sentence's punctuation. These are rules, not understanding: on John 1:1–18 they find 84% of the verbs, 78% of the subjects and 83% of the objects that the written breakdowns mark, and get the number of clauses right in 78% of sentences. They give no translation.
