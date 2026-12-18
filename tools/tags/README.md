@@ -31,17 +31,30 @@ readings (the dictionary's, as the popup words them) and the reviewer answers a 
 none is right. Haiku reads them all; Opus rereads every word where Haiku was unsure or chose
 other than the tagger. The reviewer never sees the treebank.
 
-## Measured (Contra Gentiles Book I, popup's first reading right)
+## Rounds so far (Contra Gentiles Book I)
 
-| | I 1–10 | I 11–102 |
-|---|---|---|
-| Dictionary alone | 74.2% | 72.8% |
-| Tagger, CC BY-SA treebanks only | 81.4% | 83.0% |
-| + model review of the least-sure 33% | 93.8% | |
-| Tagger retrained with the reviewed I 1–10 | | 86.6% |
-| (Tagger on all UD treebanks, incl. NC ones, Book I held out) | | 93.6% |
+| Round | Chapters | Tagger trained on | Reviewed words |
+|---|---|---|---|
+| 1 | I 1–10 | LLCT + CIRCSE | 1,360 of 4,085 (Opus reread 780) |
+| 2 | I 11–30 | + reviewed I 1–10 (`--site`, x5) | 4,135 of 13,786 (Opus reread 1,954) |
 
-On the reviewed words alone the tagger was right 50% of the time, Haiku 82%, Haiku + Opus 84%.
+To redo a round's tags, retrain its tagger, `tag` the chapters and `write_tags.js` with the
+review file; the next round trains with `--site` on every reviewed chapter so far.
+
+## Measured (popup's first reading right, against the Index Thomisticus)
+
+| | I 1–10 | I 11–30 | I 31–102 |
+|---|---|---|---|
+| Dictionary alone | 74.2% | 73.6% | 72.4% |
+| Tagger, CC BY-SA treebanks only | 81.4% | | |
+| Tagger + reviewed I 1–10 | | 86.6% | 86.6% |
+| Tagger + reviewed I 1–30 | | | 88.5% |
+| **Shipped: tagger + model review** | **93.8%** | **94.9%** | |
+| (Tagger on all UD treebanks, incl. NC ones, Book I held out) | | | 93.6% |
+
+On the reviewed words alone: round 1 tagger 50%, Haiku 82%, Haiku + Opus 84%; round 2 tagger
+61%, Haiku 82%, Haiku + Opus 87%. Much of what is still wrong is missing from the dictionary
+(the relative *quae* as a neuter plural, *aliqua* neuter plural, gerunds, *quam* "than").
 
 ## Licenses
 

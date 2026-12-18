@@ -235,11 +235,11 @@ word has in its sentence; the popup puts it first (`tags.js`, made by `tools/tag
    next chapters better.
 
 The Index Thomisticus Treebank (CC BY-NC-SA) is used only to *measure* the tags, never shipped:
-on Contra Gentiles I 1–10 the popup's first reading agrees with it for 93.8% of words (74.2% from
+on Contra Gentiles I 1–30 the popup's first reading agrees with it for 94.7% of words (73.7% from
 the dictionary alone). Where they still differ it is often the dictionary that lacks the right
 reading (the relative *quae* as a neuter plural, *aliqua* as a neuter plural).
 
-**Done so far:** Contra Gentiles Book I, chapters 1–10.
+**Done so far:** Contra Gentiles Book I, chapters 1–30 (two rounds; see `tools/tags/README.md`).
 
 ## Mirroring scans to Cloudflare R2 (optional)
 
