@@ -293,3 +293,8 @@ footer .fsrc dd{margin:0}
 .mk-h .rtext{line-height:1.5}
 .mk-h .rtext .w[data-h]{display:inline-block;text-align:center;vertical-align:top;line-height:1.35}
 .mk-h .rtext .w[data-h]::after{content:attr(data-h);display:block;max-width:7.5em;margin:1px auto 2px;font:400 11px/1.2 "Source Sans 3",system-ui,sans-serif;color:var(--mute);white-space:normal}
+.pop .pbig{font-size:21px;font-style:italic;margin:2px 0 4px;line-height:1.3}
+.pop .pkind{font-size:15px;margin:0 0 4px}
+.pop .pkind b{color:var(--red)}
+.pop .pmore>summary{cursor:pointer;font-size:15px;color:var(--mute);margin-top:6px}
+.pop .pmore[open]>summary{margin-bottom:4px}

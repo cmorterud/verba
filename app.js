@@ -629,6 +629,21 @@ function tagAt(at) {
   const t = at && tagFiles.get(at.text + "/" + at.book);
   return (t && t[at.k] && t[at.k][at.i]) || null;
 }
+// The popup's first lines: what the word means here and what it is doing, in one glance.
+// Everything else (other readings, all meanings, notes) sits behind "More".
+const shortGram = (d) => d.tags.map((t) => t.label.replace(/ (tense|voice|mood|case)$/, "")).filter((l) => !["positive degree", "participle", "gerund", "gerundive", "supine"].includes(l)).join(" ").replace(/ (\d\w\w person|singular|plural|masculine|feminine|neuter)/g, ", $1").replace(/^(\w+), /, "$1 ").replace("person, ", "person ");
+function popTopHTML(word, g) {
+  const it = g.items.slice().sort((a, b) => b.score - a.score)[0];
+  const d = L.describe(it, en);
+  const hw = g.fam ? en.dictionaryForm(g.fam) : headword(it);
+  const labels = d.tags.map((t) => t.label);
+  const kind = it.x && { VPAR: labels.includes("gerund") ? "gerund" : labels.includes("gerundive") ? "gerundive" : "participle", SUPINE: "supine" }[it.x.pos] || (hw.note || "").split(",")[0];
+  const gram = shortGram(d);
+  const mean = (g.fam ? g.fam.senses.map((x) => x.mean) : [it.u ? it.u.mean : it.e.mean]).join(";").split(/;/).map((x) => x.trim()).filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 3).join("; ");
+  const from = norm(hw.text.split(/[ ,/]/)[0]) !== norm(word);
+  return `<p class="pbig">“${esc(d.english)}”</p><p class="pkind"><b>${esc(kind)}</b>${gram ? " · " + esc(gram) : ""}</p>` +
+    `<p class="pg">${from ? "from " : ""}<b>${esc(hw.text.split(", ").slice(0, 2).join(", "))}</b>: ${esc(mean)}</p>`;
+}
 function popHTML(word, tag) {
   let res = en.analyze(word);
   const tagged = tag ? VerbaTags.apply(en, res, tag) : res;
@@ -644,6 +659,7 @@ function popHTML(word, tag) {
     const groups = groupResults(res);
     const top = groups[0].best;
     const show = shownGroups(groups).slice(0, 3);
+    h += popTopHTML(word, groups[0]) + `<details class="pmore"><summary>More</summary>`;
     h += show.map((g) => {
       const r = g.items[0];
       const hw = g.fam ? en.dictionaryForm(g.fam) : headword(r);
@@ -660,6 +676,7 @@ function popHTML(word, tag) {
         (moved && g === groups[0] ? `<p class="pn">First reading chosen for this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
     }).join("");
     if (groups.length > show.length) h += `<p class="pn">${groups.length - show.length} other possible ${groups.length - show.length === 1 ? "word" : "words"}</p>`;
+    h += `</details>`;
   }
   h += `<div class="pa"><a class="btnlink" href="${wordHref(word)}" data-full="${esc(word)}">Full entry and tables</a></div>`;
   return h;
