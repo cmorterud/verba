@@ -216,6 +216,31 @@ Theologiae pages, so the script reuses `summa.py`'s steps:
 `ocr/aquinas-scg/scg-report.md` counts chapters per book against the work's (102, 101, 163,
 97) and lists every place the script was unsure of.
 
+## Which reading a word has in its sentence (context tags)
+
+The dictionary alone ranks a word's readings by how common they are, so *in rebus* showed the
+dative first. `scg/tags/<book>-<ch>.json` names, for the words where it matters, the reading the
+word has in its sentence; the popup puts it first (`tags.js`, made by `tools/tags/`, see
+`tools/tags/README.md`). The tags are Verba's own:
+
+1. **Tagger.** `tools/tags/tagger.js` chooses among the dictionary's readings of each word from the
+   word and its neighbours. It is trained only on openly licensed Latin treebanks, the Late Latin
+   Charter Treebank and CIRCSE's Seneca (both CC BY-SA 4.0, via
+   [Universal Dependencies](https://universaldependencies.org/)), plus Verba's own reviewed tags.
+2. **Review.** The words the tagger is least sure of (about a third) were read in their sentence
+   by a model (Claude Haiku, then Claude Opus on every word where Haiku was unsure or disagreed
+   with the tagger), choosing among the dictionary's readings. The choices are in
+   `sources/tags/scg-review.json` (`by` says which model; `sig: null` where no reading is right).
+3. **Retraining.** Reviewed chapters are added to the tagger's training, so each round tags the
+   next chapters better.
+
+The Index Thomisticus Treebank (CC BY-NC-SA) is used only to *measure* the tags, never shipped:
+on Contra Gentiles I 1–10 the popup's first reading agrees with it for 93.8% of words (74.2% from
+the dictionary alone). Where they still differ it is often the dictionary that lacks the right
+reading (the relative *quae* as a neuter plural, *aliqua* as a neuter plural).
+
+**Done so far:** Contra Gentiles Book I, chapters 1–10.
+
 ## Mirroring scans to Cloudflare R2 (optional)
 
 If a library ever removes a scan, a mirror keeps the evidence. To turn it on, create an
