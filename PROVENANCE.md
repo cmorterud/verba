@@ -216,6 +216,26 @@ Theologiae pages, so the script reuses `summa.py`'s steps:
 `ocr/aquinas-scg/scg-report.md` counts chapters per book against the work's (102, 101, 163,
 97) and lists every place the script was unsure of.
 
+## Which reading a word has in its sentence (context tags)
+
+The dictionary alone ranks a word's readings by how common they are, so *in rebus* showed the
+dative first. `scg/tags/<book>-<ch>.json` names, for the words where it matters, the reading the
+word has in its sentence; the popup puts it first and says where the choice came from (`tags.js`,
+made by `tools/tags/`, see `tools/tags/README.md`).
+
+- **Source:** the [Index Thomisticus Treebank](https://itreebank.marginalia.it/) as published in
+  Universal Dependencies ([UD_Latin-ITTB](https://github.com/UniversalDependencies/UD_Latin-ITTB)),
+  which tags by hand every word of the Summa contra Gentiles with its lemma, part of speech and
+  grammar. It is lined up word by word with the site's text (92% of words pair; the rest are OCR
+  slips, references and headings) and each tag is matched to one of the dictionary's readings.
+- **Review:** where the treebank and Verba's own context tagger disagree, a reviewer read the
+  sentence; overrides are in `sources/tags/scg-review.json`.
+- **License:** the treebank is CC BY-NC-SA 3.0 (Busa, Passarotti et al., CIRCSE, Università
+  Cattolica del Sacro Cuore). The tag files derived from it (`scg/tags/`) are under the same
+  license, not the GPL: free to share and adapt for non-commercial use, with credit, under the
+  same terms.
+- **Sample so far:** Book I, chapters 1–5.
+
 ## Mirroring scans to Cloudflare R2 (optional)
 
 If a library ever removes a scan, a mirror keeps the evidence. To turn it on, create an
