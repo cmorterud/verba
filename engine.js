@@ -622,11 +622,13 @@
     return f[0] || null;
   };
 
+  // the part of speech a headword's note starts with, so every popup says what kind of word it is
+  const POS_WORD = { N: "noun", V: "verb", ADJ: "adjective", PRON: "pronoun", PACK: "pronoun", NUM: "number", ADV: "adverb", PREP: "preposition", CONJ: "conjunction", INTERJ: "interjection" };
   Engine.prototype.dictionaryForm = function (e, x) {
     if (e.derived) {
       const g0 = (o) => this.form1(e, o);
       const nom = g0({ pos: e.pos, case: "NOM", num: "S" }) || g0({ pos: e.pos, case: "NOM", num: "S", gender: "M" });
-      return { text: nom || e.stems[0], note: "formed from " + this.dictionaryForm(e.derived.from).text + " + -" + e.derived.suffix.t };
+      return { text: nom || e.stems[0], note: (POS_WORD[e.pos] ? POS_WORD[e.pos] + ", " : "") + "formed from " + this.dictionaryForm(e.derived.from).text + " + -" + e.derived.suffix.t };
     }
     const g = (o) => this.form1(e, o);
     const parts = [];
@@ -636,7 +638,9 @@
         const gen = g({ pos: "N", case: "GEN", num: "S" }) || g({ pos: "N", case: "GEN", num: "P" });
         if (nom) parts.push(nom);
         if (gen && e.a.which !== "9") parts.push(gen);
-        return { text: parts.join(", "), note: { M: "masculine", F: "feminine", N: "neuter", C: "masculine or feminine", X: "" }[e.a.gender] || "" };
+        const gender = { M: "masculine", F: "feminine", N: "neuter", C: "masculine or feminine", X: "" }[e.a.gender] || "";
+        const decl = { 1: "1st declension", 2: "2nd declension", 3: "3rd declension", 4: "4th declension", 5: "5th declension", 9: "indeclinable" }[e.a.which] || "";
+        return { text: parts.join(", "), note: ["noun", gender, decl].filter(Boolean).join(", ") };
       }
       case "ADJ": {
         const c = e.a.comp === "X" ? "POS" : e.a.comp;
@@ -664,7 +668,7 @@
         if (e.a.kind === "TO_BE" && e.stems[0] === "s") return { text: "sum, esse, fui, futurus", note: "irregular verb" };
         const conj = { 1: "1st conjugation", 2: "2nd conjugation", 3: "3rd conjugation", 4: "4th conjugation", 5: "irregular", 6: "irregular", 7: "irregular", 8: "irregular", 9: "" }[e.a.which] || "";
         const kind = { DEP: "deponent", SEMIDEP: "semi-deponent", IMPERS: "impersonal", INTRANS: "intransitive", TRANS: "transitive", TO_BEING: "compound of esse", PERFDEF: "perfect forms only" }[e.a.kind];
-        return { text: parts.join(", ") || e.stems[0], note: [conj, kind].filter(Boolean).join(", ") };
+        return { text: parts.join(", ") || e.stems[0], note: ["verb", conj, kind].filter(Boolean).join(", ") };
       }
       case "PRON":
       case "PACK": {
