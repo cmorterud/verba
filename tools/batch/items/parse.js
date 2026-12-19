@@ -13,7 +13,10 @@
 //        OUTDIR/test-sheet.txt   the test set as numbered words, for a hand-check
 // A sentence is chosen by a hash of its address and --seed, so the same command makes the same files, and
 // the test set is drawn first: whatever --scg and --summa ask for, no test sentence is in items.json.
-// Sentences are those breakdown.js finds (full stops, colons, semicolons, question marks).
+// Sentences are those breakdown.js finds (full stops, colons, semicolons, question marks). Pieces that are not
+// whole sentences are dropped before sampling, and counted in the output: one that begins with a lowercase
+// letter (cut from the middle of a sentence at a colon or semicolon), one whose first word is not a word
+// (a number, a stray mark), or one outside --min-words/--max-words.
 "use strict";
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const H = require("../../breakdown/harness.js");
@@ -22,10 +25,13 @@ const T = require(path.join(H.ROOT, "tests", "lib", "texts.js"));
 
 const hash01 = (s) => crypto.createHash("sha256").update(s).digest().readUInt32BE(0) / 4294967296;
 const TEXTS = ["scg", "summa"];
+// a whole sentence starts with a capital letter; pieces after a colon or semicolon start in lowercase
+const startsSentence = (w) => /^\p{Lu}[\p{L}]*$/u.test(w);
 
 // every sentence of a text, cheaply (words and stops only, no dictionary): [{ id, src, book, k, t, lo, hi }]
-function enumerate(text, { minWords, maxWords, books }) {
+function enumerate(text, { minWords, maxWords, books }, dropped = {}) {
   const out = [];
+  const drop = (why) => { dropped[why] = (dropped[why] || 0) + 1; };
   for (const b of T.load(text).books) {
     if (books && !books.includes(b.id)) continue;
     for (const p of b.paras) {
@@ -33,7 +39,9 @@ function enumerate(text, { minWords, maxWords, books }) {
       for (let i = 0; i < words.length;) {
         const [lo, hi] = B.sentenceSpan(punct, i);
         const n = hi - lo + 1;
-        if (n >= minWords && n <= maxWords) out.push({ id: `${text} ${b.id} ${p.k} ${lo}`, src: text, book: b.id, k: p.k, t: p.t, lo, hi });
+        if (n < minWords || n > maxWords) drop("length");
+        else if (!startsSentence(words[lo])) drop(/^\p{Ll}/u.test(words[lo]) ? "starts-lowercase" : "starts-not-a-word");
+        else out.push({ id: `${text} ${b.id} ${p.k} ${lo}`, src: text, book: b.id, k: p.k, t: p.t, lo, hi });
         i = hi + 1;
       }
     }
@@ -61,13 +69,14 @@ function sample(opt) {
   for (const k of Object.keys(o)) if (o[k] === undefined) delete o[k];
   const train = [], test = [], counts = {};
   for (const name of TEXTS) {
-    const all = enumerate(name, { minWords: o.minWords ?? 5, maxWords: o.maxWords ?? 60, books: o.books });
+    const dropped = {};
+    const all = enumerate(name, { minWords: o.minWords ?? 5, maxWords: o.maxWords ?? 60, books: o.books }, dropped);
     const byScore = (salt) => all.slice().sort((a, b) => hash01(`${salt}|${o.seed}|${a.id}`) - hash01(`${salt}|${o.seed}|${b.id}`));
     const nTest = Math.floor(o.test / 2) + (name === "scg" ? o.test % 2 : 0);
     const t = byScore("test").slice(0, nTest), isTest = new Set(t.map((x) => x.id));
     const tr = byScore("train").filter((x) => !isTest.has(x.id)).slice(0, o[name]);
     test.push(...t); train.push(...tr);
-    counts[name] = { sentences: all.length, train: tr.length, test: t.length };
+    counts[name] = { sentences: all.length, dropped, train: tr.length, test: t.length };
   }
   return { train: toItems(train), test: toItems(test), counts };
 }

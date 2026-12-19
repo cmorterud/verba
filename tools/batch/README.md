@@ -130,9 +130,13 @@ node tools/batch/items/parse.js /tmp/parse-items --scg 3000 --summa 3000 --test 
 node tools/batch/batch.js plan parse /tmp/parse-items/items.json --run /tmp/parse-run
 ```
 
+- **Fragments are dropped before sampling** and counted in the command's output: pieces that start in lowercase
+  (cut from the middle of a sentence at a colon or semicolon: about 35% of the pieces), pieces whose first
+  word is not a word, and pieces outside 5-60 words. Whole sentences remain in the thousands: 15,700 in the
+  Contra Gentiles and 103,000 in the Summa.
 - **Sentences** are sampled by hash from the site's Summa contra Gentiles and Summa Theologiae (the Leonine
   scan text), 5 to 60 words each, as `breakdown.js` splits them (full stops, colons, semicolons, question marks).
-  About 24,000 and 150,000 sentences are eligible; the average sampled one has 12 words.
+   the average sampled one has 12 words.
 - **Answer:** for every word its head (the word it hangs on, -1 for the root), a relation and a part of speech,
   in Universal Dependencies' label names reduced to what Latin prose needs (`jobs/parse.js`). The tool
   rejects anything that is not a tree (one root, heads in range, no cycles, known labels) and treats it as failed.
