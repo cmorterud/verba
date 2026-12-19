@@ -6,7 +6,7 @@
 #
 # Needs, once: Settings > Pages > Build and deployment > Source: "GitHub Actions".
 # On pull requests the site is only built and checked (tests/check-site.js): every page is there,
-# whole, in the sitemap, and every link inside the site leads somewhere. A failed check stops the deploy.
+# whole, in the sitemap, and every link inside the site leads somewhere. A failed check stops the deploy; on push to main the unit tests run first and gate it too.
 name: Deploy the site
 
 on:
@@ -57,6 +57,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      # The unit tests (tests.yml runs them on pull requests); a push to main must pass them too,
+      # so the deploy never publishes without them. About ten seconds.
+      - name: Run the tests
+        if: github.event_name != 'pull_request'
+        run: node --test "tests/*.test.js"
 
       - name: Build the site
         run: node tools/site/build.js _site
