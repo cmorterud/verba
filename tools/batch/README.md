@@ -153,6 +153,31 @@ node tools/batch/batch.js plan parse /tmp/parse-items/items.json --run /tmp/pars
   separate run directory, then edit the output). `node tools/batch/parse_score.js gold.json parsed.json`
   gives unlabelled and labelled attachment scores and the share of sentences exactly right.
   **Never train on the test set**: keep its parses out of `sources/parse/aquinas.json`.
+- **A provisional score on the 300 test sentences (model against model).** The test sentences were kept out of
+  the parse run, so they have no parse yet. Have both models read all 300, then compare the two reads. **This
+  measures how far two models agree, not whether either is right**: where both make the same mistake it still
+  counts as agreement. It is a cheap stand-in until a person hand-corrects the set. From the repository root
+  (`/tmp/pi/test-set.json` is the file `items/parse.js` wrote; use your own path if it differs):
+
+  ```sh
+  cd tools/batch && npm install && cd ../..            # once, if not done already
+  node tools/batch/batch.js plan parse /tmp/pi/test-set.json --run /tmp/pt        # prints the estimate, sends nothing
+  node tools/batch/batch.js submit /tmp/pt --pass 1 --yes                          # Haiku reads all 300 (about $0.1)
+  node tools/batch/batch.js collect /tmp/pt --pass 1 --wait
+  node tools/batch/batch.js select /tmp/pt --all                                   # prints the estimate for Sonnet reading all 300
+  node tools/batch/batch.js submit /tmp/pt --pass 2 --yes                          # Sonnet reads all 300 (about $3 to $4)
+  node tools/batch/batch.js collect /tmp/pt --pass 2 --wait
+  node tools/batch/parse_agree.js /tmp/pt --show 10                                # the agreement numbers
+  node tools/batch/parse_agree.js /tmp/pr --show 10                                # the same for the main run's 510 two-read sentences
+  ```
+
+  Do not run `finish` on `/tmp/pt`: it would write the test sentences into `sources/parse/aquinas.json`, and the
+  test set must never be trained on. `parse_agree.js` prints, over the sentences with a usable answer in both
+  passes, the share of words with the same head, the share with the same head and label, and the share of
+  sentences whose two trees are identical, for all of them, per text (scg, summa) and by length. The main run's
+  510 two-read sentences are the hard ones (they were picked because Haiku was unsure or disagreed with the
+  rules), so expect lower numbers there than on the random test set. If Sonnet's parses are later hand-corrected,
+  `parse_score.js` scores any parse file against the corrected one.
 - **Checking the pipeline against the Index Thomisticus first.** The treebank's Contra Gentiles sentences
   can score the model's parses with the existing tool, as it scores the rules:
   `node tools/batch/items/parse.js /tmp/pp --scg 300 --summa 0 --books 1-1,1-2,1-3,1-4,1-5 --test 0`, run it, then
