@@ -204,5 +204,5 @@ async function main() {
   }
   console.log(fs.readFileSync(__filename, "utf8").split("\n").filter((l) => l.startsWith("//")).map((l) => l.slice(3)).join("\n"));
 }
-if (require.main === module) main().catch((e) => { console.error("error: " + L.redact(e.message)); process.exit(1); });
+if (require.main === module) main().catch((e) => { console.error("error: " + L.friendlyError(e)); process.exit(1); });
 module.exports = { main };

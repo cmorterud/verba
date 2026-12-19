@@ -44,9 +44,13 @@ node tools/batch/batch.js sample /tmp/pr --n 5 --random --yes
 cat /tmp/pr/sample-pass1/report.txt
 ```
 
-If you would rather use a key: `export ANTHROPIC_API_KEY=...` (a Console API key) in your shell only. With
-neither a key nor an active sign-in, a live step stops before sending anything and says so; `--mock` needs
-neither. The sign-in expires after a while of disuse: run `ant auth login` again.
+If you would rather use a key: `export ANTHROPIC_API_KEY=...` (a Console API key) in your shell only. The tool
+does not look at `ant auth status` or any file itself: it builds the SDK's client with no arguments and the SDK
+finds the credential. With neither a key nor a sign-in, the first request fails locally (nothing is sent) with
+instructions; `--mock` needs neither. The sign-in expires some weeks after login: run `ant auth login` again.
+If the SDK still cannot use your sign-in, a short-lived token works as a stand-in:
+`export ANTHROPIC_AUTH_TOKEN=$(ant auth print-credentials --access-token)` (about an hour; the SDK sends it as a
+Bearer token).
 
 Cloud sessions are a poor place for either: a key would sit in the environment's variables where every session
 and command can read it (Network secrets cannot be used for Anthropic's own API), the sign-in is made in a

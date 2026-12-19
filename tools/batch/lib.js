@@ -33,35 +33,23 @@ function redact(s) {
   if (k && k.length > 8) s = s.split(k).join("[key]");
   return s.replace(/sk-ant-[A-Za-z0-9_-]{6,}/g, "[key]");
 }
-// Credentials, in the SDK's own order: ANTHROPIC_API_KEY, then ANTHROPIC_AUTH_TOKEN, then the browser sign-in
-// profile `ant auth login` stores (~/.config/anthropic). A key given here is only ever read from the environment.
-// With no key or token, `ant auth status` must show an active credential, so a missing sign-in fails here, with
-// instructions, not as an authentication error after the first request. (ANTHROPIC_API_KEY, when set, wins over
-// a signed-in profile; unset it to use the profile.)
-function hasProfile() {
-  const r = require("child_process").spawnSync("ant", ["auth", "status"], { encoding: "utf8", timeout: 20000 });
-  if (!r.error) {
-    // only the Credentials block counts: the blocks after it show (active) rows even when nobody is signed in
-    const lines = String(r.stdout).split("\n"), at = lines.findIndex((l) => /^\s*Credentials\b/.test(l));
-    if (at >= 0) {
-      const block = [];
-      for (let i = at + 1; i < lines.length && lines[i].trim() !== ""; i++) block.push(lines[i]);
-      return block.some((l) => /\(active\)/.test(l));
-    }
-  }
-  // `ant` is not installed (or its output is not what we know): a stored sign-in is a file the SDK reads itself
-  const os = require("os"), fs = require("fs"), path = require("path");
-  const dir = path.join(process.env.ANTHROPIC_CONFIG_DIR || (process.platform === "win32" ? path.join(process.env.APPDATA || "", "Anthropic") : path.join(os.homedir(), ".config", "anthropic")), "credentials");
-  try { return fs.readdirSync(dir).some((f) => f.endsWith(".json")); } catch { return false; }
-}
+// Credentials: the SDK's own zero-argument client finds them, in its order: ANTHROPIC_API_KEY, then
+// ANTHROPIC_AUTH_TOKEN, then the browser sign-in `ant auth login` stores (~/.config/anthropic). This tool never
+// passes, reads or writes a credential itself (a key in the environment is read only to be hidden from messages).
+// The SDK resolves them lazily, so "nothing to sign in with" shows up as a CredentialsError on the first request,
+// which friendlyError() turns into instructions. (ANTHROPIC_API_KEY, when set, wins over a signed-in profile.)
 function liveClient() {
-  const apiKey = process.env[KEY_VAR], token = process.env.ANTHROPIC_AUTH_TOKEN;
-  if (!apiKey && !token && !hasProfile()) throw new Error(`${KEY_VAR} is not set and \`ant auth status\` shows no active sign-in. Run \`ant auth login\` (browser sign-in), or export ${KEY_VAR} in your shell (see tools/batch/README.md). Use --mock to try the tool without either.`);
   let mod;
   try { mod = require("@anthropic-ai/sdk"); }
   catch (e) { throw new Error("The SDK is not installed. Run: cd tools/batch && npm install"); }
   const Anthropic = mod.default || mod.Anthropic || mod;
-  return new Anthropic();     // zero-argument: the SDK finds the key, token or `ant auth login` profile itself
+  return new Anthropic();
+}
+function friendlyError(e) {
+  let m = redact(e && e.message ? e.message : e);
+  const auth = e && (e.name === "CredentialsError" || e.status === 401 || /Could not resolve authentication|authentication_error|invalid x-api-key/i.test(String(e.message)));
+  if (auth) m += `\nNo working credential. Sign in with \`ant auth login\` (browser; then \`ant auth status\` should show an (active) Profile row in its Credentials block) or export ${KEY_VAR} in your shell. A set ${KEY_VAR} overrides the sign-in: unset it if it is wrong. See tools/batch/README.md. Use --mock to try the tool without either.`;
+  return m;
 }
 
 // ---- money ----
@@ -196,4 +184,4 @@ function mockClient(items, policy, stateFile) {
   };
 }
 
-module.exports = { hash01, MODELS, MAX_TOKENS, SCHEMA, KEY_VAR, redact, liveClient, estimate, actualCost, fmtUsd, printEstimate, customId, buildRequests, writeJsonl, readJsonl, checkLimits, parseAnswer, selectSecond, finalize, mockClient };
+module.exports = { friendlyError, hash01, MODELS, MAX_TOKENS, SCHEMA, KEY_VAR, redact, liveClient, estimate, actualCost, fmtUsd, printEstimate, customId, buildRequests, writeJsonl, readJsonl, checkLimits, parseAnswer, selectSecond, finalize, mockClient };

@@ -51,7 +51,7 @@ jobs:
             confessions
             summa
             scg
-            tools/site
+            tools
             tests
 
       - uses: actions/setup-node@v4

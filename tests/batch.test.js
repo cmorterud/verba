@@ -167,9 +167,9 @@ test("live steps need the key, and say how to give it; nothing is submitted with
   const noYes = cli(["submit", path.join(dir, "run"), "--pass", "1"], { ANTHROPIC_API_KEY: "sk-ant-test-SECRETSECRET" });
   assert.strictEqual(noYes.status, 0);
   assert.match(noYes.stdout, /Not submitted/);
-  const noKey = cli(["submit", path.join(dir, "run"), "--pass", "1", "--yes"]);
-  assert.notStrictEqual(noKey.status, 0);
-  assert.match(noKey.stderr, /ANTHROPIC_API_KEY is not set/);
+  const noSdk = cli(["submit", path.join(dir, "run"), "--pass", "1", "--yes"]);
+  assert.notStrictEqual(noSdk.status, 0);
+  assert.match(noSdk.stderr, /SDK is not installed/);
   assert.notStrictEqual(cli(["run", "tags", items, "--run", path.join(dir, "r2")]).status, 0, "`run` is mock-only");
   const over = cli(["submit", path.join(dir, "run"), "--pass", "1", "--yes", "--max-cost", "0.0000001"], { ANTHROPIC_API_KEY: "sk-ant-test-SECRETSECRET" });
   assert.match(over.stderr, /over --max-cost/);
@@ -219,19 +219,55 @@ test("parse items: the test sentences are set aside, never in the training items
   assert.match(Pi.sheet(a.test), /^#1 /);
 });
 
-test("sign-in: a live step with no key, no token and no stored sign-in stops with instructions; a key or a stored sign-in goes on to the SDK", () => {
-  const home = tmp(), dir = tmp(), items = path.join(dir, "items.json");
+// A stand-in for @anthropic-ai/sdk (put on NODE_PATH): records how the client was built and, like the real
+// one, fails lazily with a CredentialsError at the first request when there is no key and no sign-in.
+const fakeSdk = (signedIn) => {
+  const dir = tmp(), pkg = path.join(dir, "@anthropic-ai", "sdk");
+  fs.mkdirSync(pkg, { recursive: true });
+  fs.writeFileSync(path.join(pkg, "index.js"), `
+const fs = require("fs");
+class Anthropic {
+  constructor(...args) {
+    fs.appendFileSync(process.env.FAKE_LOG, JSON.stringify(args) + "\\n");
+    const ok = ${signedIn ? "true" : "false"} || process.env.ANTHROPIC_API_KEY;
+    const fail = () => { const e = new Error("Could not resolve authentication method. Expected one of apiKey, authToken"); e.name = "CredentialsError"; throw e; };
+    this.messages = { batches: {
+      create: async ({ requests }) => { if (!ok) fail(); return { id: "msgbatch_fake" }; },
+      retrieve: async () => ({ processing_status: "ended", request_counts: {} }),
+      results: async () => (async function* () {})(),
+    } };
+  }
+}
+module.exports = Anthropic; module.exports.default = Anthropic;`);
+  return dir;
+};
+
+test("sign-in: the SDK's zero-argument client is used, so a key, a token or an `ant auth login` profile all work", () => {
+  const dir = tmp(), items = path.join(dir, "items.json"), log = path.join(dir, "ctor.log");
   wj(items, tagItems(4));
   assert.strictEqual(cli(["plan", "tags", items, "--run", path.join(dir, "run")]).status, 0);
-  const env = { HOME: home, ANTHROPIC_CONFIG_DIR: path.join(home, "cfg") };
-  const none = cli(["submit", path.join(dir, "run"), "--pass", "1", "--yes"], env);
-  assert.notStrictEqual(none.status, 0);
-  assert.match(none.stderr, /ant auth login/);
-  assert.match(none.stderr, /ANTHROPIC_API_KEY is not set/);
-  // a stored sign-in (`ant` itself is not on PATH here, so the credentials file is what is looked for): not stopped by our check
-  fs.mkdirSync(path.join(home, "cfg", "credentials"), { recursive: true });
-  fs.writeFileSync(path.join(home, "cfg", "credentials", "default.json"), "{}");
-  const signed = cli(["submit", path.join(dir, "run"), "--pass", "1", "--yes"], env);
-  assert.doesNotMatch(signed.stderr, /ant auth status/);
-  assert.doesNotMatch(signed.stderr, /ANTHROPIC_API_KEY is not set/);
+  // signed in with `ant auth login` (no key in the environment): the request goes through, the client got no arguments
+  const ok = cli(["submit", path.join(dir, "run"), "--pass", "1", "--yes"], { NODE_PATH: fakeSdk(true), FAKE_LOG: log });
+  assert.strictEqual(ok.status, 0, ok.stderr);
+  assert.match(ok.stdout, /submitted msgbatch_fake/);
+  assert.deepStrictEqual(fs.readFileSync(log, "utf8").trim().split("\n"), ["[]"], "new Anthropic() with no arguments");
+  // a key in the environment is not passed in either: the SDK reads it itself
+  fs.rmSync(log);
+  const withKey = cli(["submit", path.join(dir, "run"), "--pass", "1", "--yes", "--again"], { NODE_PATH: fakeSdk(false), FAKE_LOG: log, ANTHROPIC_API_KEY: "sk-ant-test-SECRETSECRET" });
+  assert.strictEqual(withKey.status, 0, withKey.stderr);
+  assert.deepStrictEqual(fs.readFileSync(log, "utf8").trim().split("\n"), ["[]"]);
+});
+
+test("sign-in: with no key and no sign-in the first request fails with instructions, nothing is written, the key never shows", () => {
+  const dir = tmp(), items = path.join(dir, "items.json"), run = path.join(dir, "run");
+  wj(items, tagItems(4));
+  assert.strictEqual(cli(["plan", "tags", items, "--run", run]).status, 0);
+  const r = cli(["submit", run, "--pass", "1", "--yes"], { NODE_PATH: fakeSdk(false), FAKE_LOG: path.join(dir, "ctor.log") });
+  assert.notStrictEqual(r.status, 0);
+  assert.match(r.stderr, /ant auth login/);
+  assert.match(r.stderr, /ANTHROPIC_API_KEY/);
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(run, "run.json"), "utf8")).batches, {}, "a failed submit records no batch");
+  const s = cli(["sample", run, "--n", "2", "--yes"], { NODE_PATH: fakeSdk(false), FAKE_LOG: path.join(dir, "ctor.log") });
+  assert.match(s.stderr, /ant auth login/);
+  assert.ok(!L.friendlyError(new Error("boom sk-ant-oat01-abcdefghijk")).includes("abcdefghijk"));
 });
