@@ -26,7 +26,7 @@ function readConllu(file) {
     const c = line.split("\t");
     if (c[0].includes(".")) continue;
     if (c[0].includes("-")) { const [a, b] = c[0].split("-").map(Number); range = { a, b, tok: { form: c[1], parts: [] } }; s.toks.push(range.tok); continue; }
-    const w = { form: c[1], lemma: c[2], upos: c[3], feats: feats(c[5]) };
+    const w = { form: c[1], lemma: c[2], upos: c[3], feats: feats(c[5]), id: Number(c[0]), head: Number(c[6]), deprel: c[7] };
     const n = Number(c[0]);
     if (range && n >= range.a && n <= range.b) { range.tok.parts.push(w); continue; }
     range = null;

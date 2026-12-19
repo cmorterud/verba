@@ -132,3 +132,37 @@ test("breakdowns: worked out right on simple sentences", () => {
     assert.ok(Object.values(r).includes("V"), `${text} ${b.id} ${b.paras[0].k}: no verb found`);
   }
 });
+
+// The rules on a made-up sentence: an accusative + infinitive is a clause of its own, and a
+// noun beside omnia or a describing word is not taken for the subject or object.
+test("breakdowns: worked out right on an accusative + infinitive", () => {
+  const Engine = require(path.join(T.ROOT, "engine.js"));
+  const E = require(path.join(T.ROOT, "english.js"));
+  const Lk = require(path.join(T.ROOT, "lookup.js"));
+  const H = require(path.join(T.ROOT, "tools", "breakdown", "harness.js"));
+  const en = new Engine(require(path.join(T.ROOT, "data.json")));
+  Lk.setEngine(en);
+  const run = (t) => {
+    const { words, out } = H.sentences("scg", "none", "x", t, { tags: false });
+    const s = out[0].s, r = H.roles(s);
+    return { kinds: s.clauses.map((c) => c.kind), roles: Object.fromEntries(Object.entries(r).map(([i, x]) => [words[i], x])) };
+  };
+  const a = run("Philosophus dicit Deum esse bonum.");
+  assert.deepStrictEqual(a.kinds, ["main", "acc-inf"]);
+  assert.deepStrictEqual(a.roles, { Philosophus: "S", dicit: "V", Deum: "S", esse: "V", bonum: "C" });
+  // volo takes a bare infinitive: the accusative is the infinitive's object, not a second clause
+  assert.deepStrictEqual(run("Ego volo librum legere.").kinds, ["main"]);
+});
+
+// How right the rules are on John 1:1-18 (tools/breakdown/measure.js john): a floor, so a change
+// that makes them worse fails. Raise it when the rules get better.
+test("breakdowns: the rules stay as accurate as the hand-written John 1", () => {
+  const { john } = require(path.join(T.ROOT, "tools", "breakdown", "measure.js"));
+  const log = console.log; console.log = () => {};
+  let sc; try { sc = john(); } finally { console.log = log; }
+  const f1 = (r) => { const tp = sc.tp[r] || 0, p = tp / (tp + (sc.fp[r] || 0)), c = tp / (tp + (sc.fn[r] || 0)); return 2 * p * c / (p + c); };
+  assert.ok(f1("V") >= 0.95, "verbs " + f1("V"));
+  assert.ok(f1("S") >= 0.77, "subjects " + f1("S"));
+  assert.ok(f1("O") >= 0.85, "objects " + f1("O"));
+  assert.ok(sc.cc[0] / sc.cc[1] >= 0.9, "clause count");
+});
