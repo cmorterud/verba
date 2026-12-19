@@ -77,6 +77,7 @@ const senses = {
     "You check the order of meanings in a Latin dictionary entry against the Douay-Rheims English of the Vulgate.",
     "You get the entry's meanings in their current order, and several Vulgate verses where the word occurs, each with the Douay-Rheims English (a translation of the Vulgate, so its wording shows how the word was understood).",
     "Choose the number of the meaning that the Vulgate verses most often use. Answer 1 if the current first meaning is right. Answer 0 if none of the meanings fits.",
+    "The word is in [[double brackets]] in the Latin when the verse marks it.",
     "Judge from how the English renders the Latin word in the verses, not from your general idea of the word. Set sure to false if the verses split between meanings or the English does not show the word. Give a reason in one short sentence.",
   ].join("\n"),
   load: (file) => readJson(file, []).map((x) => ({ baseline: 1, ...x })),
@@ -94,4 +95,6 @@ const senses = {
   },
 };
 
-module.exports = { tags, examples, senses, defaultOut: { tags: "sources/tags/review.json", examples: "tools/examples-review.json", senses: "tools/douay/review.json" } };
+const parse = require("./parse.js");
+
+module.exports = { tags, examples, senses, parse, defaultOut: { tags: "sources/tags/review.json", examples: "tools/examples-review.json", senses: "tools/douay/review.json", parse: "sources/parse/aquinas.json" } };

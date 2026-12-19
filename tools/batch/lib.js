@@ -13,7 +13,7 @@ const MODELS = {
 };
 const BATCH_DISCOUNT = 0.5;
 const MAX_TOKENS = 4000;                       // room for adaptive thinking plus the short answer
-const EXPECT_OUT = { 1: 400, 2: 900 };         // typical output tokens per item (thinking included)
+const EXPECT_OUT = { 1: 400, 2: 900 };         // typical output tokens per item (thinking included); a job can set its own (expectOut)
 const CHARS_PER_TOKEN = 3.2;                   // Latin and English: a cautious, offline estimate
 const LIMITS = { requests: 100000, bytes: 200 * 1024 * 1024 };
 
@@ -45,11 +45,11 @@ function liveClient() {
 
 // ---- money ----
 const tokensOf = (chars) => Math.ceil(chars / CHARS_PER_TOKEN);
-function estimate(requests, pass) {
+function estimate(requests, pass, job) {
   const m = MODELS[pass];
   let inTok = 0;
   for (const r of requests) inTok += tokensOf(JSON.stringify(r.params.system || "").length + JSON.stringify(r.params.messages).length);
-  const n = requests.length, outTok = n * EXPECT_OUT[pass], worstOut = n * MAX_TOKENS;
+  const n = requests.length, outTok = n * ((job && job.expectOut || EXPECT_OUT)[pass]), worstOut = requests.reduce((s, r) => s + (r.params.max_tokens || MAX_TOKENS), 0);
   const cost = (i, o) => BATCH_DISCOUNT * (i * m.in + o * m.out) / 1e6;
   return { pass, model: m.id, requests: n, inTokens: inTok, outTokens: outTok, usd: cost(inTok, outTok), worstUsd: cost(inTok, worstOut) };
 }
@@ -60,7 +60,7 @@ function actualCost(pass, usage) {
 const fmtUsd = (x) => "$" + (x < 1 ? x.toFixed(3) : x.toFixed(2));
 function printEstimate(e) {
   console.log(`Pass ${e.pass} (${e.model}): ${e.requests} requests, ~${e.inTokens.toLocaleString()} input tokens, ~${e.outTokens.toLocaleString()} output tokens`);
-  console.log(`  estimated cost at batch rates: ${fmtUsd(e.usd)} (worst case, every answer hits the ${MAX_TOKENS}-token cap: ${fmtUsd(e.worstUsd)})`);
+  console.log(`  estimated cost at batch rates: ${fmtUsd(e.usd)} (worst case, every answer hits its token cap: ${fmtUsd(e.worstUsd)})`);
 }
 
 // ---- request files ----
@@ -71,10 +71,10 @@ function buildRequests(job, items, pass) {
     custom_id: customId(i),
     params: {
       model: m.id,
-      max_tokens: MAX_TOKENS,
+      max_tokens: job.maxTokens || MAX_TOKENS,
       system: [{ type: "text", text: job.system, cache_control: { type: "ephemeral" } }],
       messages: [{ role: "user", content: job.prompt(it) }],
-      output_config: { effort: m.effort, format: { type: "json_schema", schema: SCHEMA } },
+      output_config: { effort: m.effort, format: { type: "json_schema", schema: job.schema || SCHEMA } },
     },
   }));
 }
@@ -86,13 +86,15 @@ function checkLimits(requests) {
 }
 
 // ---- reading an answer ----
-function parseAnswer(message, nOptions) {
+// A job may bring its own answer shape: job.validate(answer, item) -> an answer object (with status "ok") or a string saying what is wrong.
+function parseAnswer(message, nOptions, job, item) {
   if (!message) return { status: "failed", why: "no message" };
   if (message.stop_reason === "refusal") return { status: "failed", why: "refused" };
   if (message.stop_reason === "max_tokens") return { status: "failed", why: "cut off at max_tokens" };
   const text = (message.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
   let a;
   try { a = JSON.parse(text); } catch { return { status: "failed", why: "not JSON" }; }
+  if (job && job.validate) { const v = job.validate(a, item); return typeof v === "string" ? { status: "failed", why: v } : { status: "ok", ...v }; }
   if (!Number.isInteger(a.pick) || a.pick < 0 || a.pick > nOptions || typeof a.sure !== "boolean") return { status: "failed", why: "answer out of range" };
   return { status: "ok", pick: a.pick, sure: a.sure, why: String(a.why || "").slice(0, 400) };
 }
@@ -102,7 +104,7 @@ function parseAnswer(message, nOptions) {
 // baseline (the tagger's reading, the card's current first sense). A random audit sample of the
 // confident, agreeing rest goes too, so the cheap pass's error rate on them is measured, not assumed.
 const hash01 = (s) => crypto.createHash("sha256").update(s).digest().readUInt32BE(0) / 4294967296;
-function selectSecond(items, pass1, { audit = 0.05, seed = "verba", all = false } = {}) {
+function selectSecond(items, pass1, { audit = 0.05, seed = "verba", all = false, ...rest } = {}, job) {
   const ids = [], reasons = {}, auditIds = [];
   items.forEach((it, i) => {
     const a = pass1[customId(i)];
@@ -110,6 +112,7 @@ function selectSecond(items, pass1, { audit = 0.05, seed = "verba", all = false 
     if (all) why = "all";
     else if (!a || a.status !== "ok") why = "pass1-failed";
     else if (!a.sure) why = "unsure";
+    else if (job && job.differs) { if (job.differs(a, it, rest)) why = "disagrees-with-baseline"; }
     else if (a.pick === 0) why = "none";
     else if (it.baseline != null && a.pick !== it.baseline) why = "disagrees-with-baseline";
     else if (hash01(seed + "|" + it.id) < audit) { why = "audit"; auditIds.push(it.id); }
@@ -121,7 +124,10 @@ function selectSecond(items, pass1, { audit = 0.05, seed = "verba", all = false 
 // ---- the final answers ----
 // The second read decides where there is one and it is sure. Otherwise the item is left for Cody
 // with both reads. Pass-1-only items (confident, agreeing, not in the audit) keep the first read.
-function finalize(items, pass1, pass2, reasons) {
+// `final` entries carry the chosen answer as `ans` (a pick job's `pick` is ans.pick). A job may set
+// same(a, b) (do two reads agree: the audit's miss count) and none(a) (an answer that fits nothing).
+function finalize(items, pass1, pass2, reasons, job) {
+  const same = (job && job.same) || ((a, b) => a.pick === b.pick), none = (job && job.none) || ((a) => a.pick === 0);
   const final = [], forCody = [];
   let audited = 0, auditMisses = 0;
   items.forEach((it, i) => {
@@ -129,17 +135,17 @@ function finalize(items, pass1, pass2, reasons) {
     const ok1 = a1 && a1.status === "ok", ok2 = a2 && a2.status === "ok";
     if (why === "audit") {
       audited++;
-      if (ok2 && a2.sure && ok1 && a2.pick !== a1.pick) auditMisses++;
+      if (ok2 && a2.sure && ok1 && !same(a1, a2)) auditMisses++;
     }
-    if (!why) { final.push({ item: it, pick: a1.pick, by: "haiku", a1, a2: null }); return; }
-    if (ok2 && a2.sure && a2.pick !== 0) { final.push({ item: it, pick: a2.pick, by: "sonnet", a1: ok1 ? a1 : null, a2 }); return; }
+    if (!why) { final.push({ item: it, pick: a1.pick, ans: a1, by: "haiku", a1, a2: null }); return; }
+    if (ok2 && a2.sure && !none(a2)) { final.push({ item: it, pick: a2.pick, ans: a2, by: "sonnet", a1: ok1 ? a1 : null, a2 }); return; }
     forCody.push({ item: it, reason: ok2 ? (a2.sure ? "second read says none fits" : "second read unsure") : "second read failed", a1: ok1 ? a1 : null, a2: ok2 ? a2 : null });
   });
   return { final, forCody, audit: { audited, misses: auditMisses, rate: audited ? auditMisses / audited : 0 } };
 }
 
 // ---- the mock: same calls as the SDK's batches, no network, no key ----
-// policy(item, pass) -> { pick, sure, why } | "error" ; default: agree with the baseline, unsure on every 5th item.
+// policy(item, pass, i) -> an answer | "error" ; default: agree with the baseline, unsure on every 5th item (a job can bring its own: job.mock).
 function mockClient(items, policy, stateFile) {
   // batches live in stateFile (when given) so separate commands see each other's batches, as with the real API
   const batches = new Map(stateFile && fs.existsSync(stateFile) ? Object.entries(JSON.parse(fs.readFileSync(stateFile, "utf8"))) : []);
@@ -169,4 +175,4 @@ function mockClient(items, policy, stateFile) {
   };
 }
 
-module.exports = { MODELS, MAX_TOKENS, SCHEMA, KEY_VAR, redact, liveClient, estimate, actualCost, fmtUsd, printEstimate, customId, buildRequests, writeJsonl, readJsonl, checkLimits, parseAnswer, selectSecond, finalize, mockClient };
+module.exports = { hash01, MODELS, MAX_TOKENS, SCHEMA, KEY_VAR, redact, liveClient, estimate, actualCost, fmtUsd, printEstimate, customId, buildRequests, writeJsonl, readJsonl, checkLimits, parseAnswer, selectSecond, finalize, mockClient };

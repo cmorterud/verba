@@ -1,5 +1,9 @@
-import json,re,collections,random
-A=json.load(open('/tmp/work/aligned.json'))
+# Which of a dictionary entry's meanings show up in the Douay-Rheims English of the verses where the
+# entry's word occurs: aligned.json -> sense-stats.json, cands1.json (entries whose first meaning scores low).
+#   python3 analyze.py [workdir]      (default /tmp/douay-work)
+import json,re,collections,random,sys,os
+W=sys.argv[1] if len(sys.argv)>1 else '/tmp/douay-work'
+A=json.load(open(os.path.join(W,'aligned.json')))
 STOP=set("a an the of to be is are was were been it its he she they them his her their him one who whom whose which that this these those with by for from on in at or and not no as if so than then there here also any some all each other another into over upon out up off down about after before under between against through do does did have has had having make made may can will shall let you your i me my we us our thou thee thy ye what when where how why very more most much many such only own same too just etc esp usu eg pass act pl sg med medieval late classical christian text w/ w abb something someone anyone anything one's oneself ones be/become become becomes".split())
 def stem(w):
     w=w.lower()
@@ -39,7 +43,7 @@ for id_,s in S.items():
         base=sum(1 for i in occ if t&vst[random.randrange(N)])/len(occ)
         row['senses'].append((round(hit,3),round(base,3)))
     res.append(row)
-json.dump(res,open('/tmp/work/sense-stats.json','w'))
+json.dump(res,open(os.path.join(W,'sense-stats.json'),'w'))
 # candidate: first usable sense hit-base low, some later sense strongly better
 cands=[]
 for r in res:
@@ -53,7 +57,7 @@ for r in res:
         r['bestk']=best[1];r['bestlift']=round(best[0],3);cands.append(r)
 print(len(res),len(cands))
 cands.sort(key=lambda r:-r['n'])
-json.dump(cands,open('/tmp/work/cands1.json','w'),ensure_ascii=False)
+json.dump(cands,open(os.path.join(W,'cands1.json'),'w'),ensure_ascii=False)
 # overall agreement: share of entries with lift1>0.1
 tot=sum(r['n'] for r in res if 'lift1' in r);good=sum(r['n'] for r in res if r.get('lift1',0)>=0.1)
 print('weighted share first sense supported',good/tot, 'entries',len(res))

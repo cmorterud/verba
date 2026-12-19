@@ -57,18 +57,92 @@ submitting. A batch is submitted once per pass (`--again` to override). Results 
 never by position. Estimates are from character counts (about 3.2 per token) and the typical output
 size; `collect` prints the cost from the real token counts.
 
+## Looking at a few real requests first: `sample`
+
+```sh
+node tools/batch/batch.js sample /tmp/run1 --n 5 [--random --seed S] [--pass 1|2]          # prints the estimate, submits nothing
+node tools/batch/batch.js sample /tmp/run1 --n 5 --random --yes                          # submits just those 5, waits, writes the files
+```
+
+`sample` sends the first `--n` items (or `--random` ones, chosen by a hash of `--seed`) as their **own small
+batch**, read by pass 1's model (or pass 2's with `--pass 2`). It does not touch the run's own batches, so
+the full `submit` is still open afterwards. It writes `DIR/sample-pass<N>/`: `requests.jsonl` (exactly what was
+sent), `raw-responses.jsonl` (exactly what came back), `parsed.json` (what the tool made of each) and
+`report.txt` (per item: prompt, raw answer, parsed answer, tokens), with the real cost and what the whole run
+would cost at that rate. Do this before any big submit, to check the prompt, the answer shape and the money.
+Batches are asynchronous, so even five requests usually take a few minutes; the command waits (30 s polls).
+
 ## Jobs (input -> review file the existing workflow already uses)
 
 | Job | Items file | Writes |
 |---|---|---|
 | `tags` | `items-NNN.json` from `tools/tags/review_items.js` (comma-separate several) | `sources/tags/review.json` (pass `--out sources/tags/scg-review.json`); `{ "<book> <k> <i>": {w, sig, by} }`, the form `write_tags.js --review` reads |
 | `examples` | `node tools/examples.js candidates out.json` | `tools/examples-review.json`: `{haiku, sonnet, final}` per headword |
-| `senses` | `[{id, h, pos, senses:[...], verses:[{ref, la, en}], baseline: 1}]` (the Douay-Rheims check) | `tools/douay/review.json`: the sense number chosen and a proposed reordering. It does not edit `tools/corrections.json`: read it, then apply as in `tools/douay/REPORT.md` |
+| `senses` | `node tools/batch/items/senses.js` (below) | `tools/douay/review.json`: the sense number chosen and a proposed reordering. It does not edit `tools/corrections.json`: read it, then apply as in `tools/douay/REPORT.md` |
+| `parse` | `node tools/batch/items/parse.js` (below) | `sources/parse/aquinas.json`: a dependency parse per sentence |
 
-`senses` input is not yet built by a script in the repository: `tools/douay/analyze.py` and `extract.js`
-still read their work files from `/tmp`. Making a `senses` items file from them (an entry's first
-meaning, up to five verses with their Douay English) is the next step before a real Douay run.
 Existing entries in a review file are kept; the same item id is overwritten.
+
+### `senses`: the Douay-Rheims check, over many more words
+
+```sh
+sh tools/douay/build.sh /tmp/douay-work          # about 25 s: downloads the Douay-Rheims (public domain), aligns it with the Vulgate
+node tools/batch/items/senses.js /tmp/douay-work /tmp/senses-items.json [--min-uses 8] [--verses 5] [--cands /tmp/douay-work/cands1.json]
+node tools/batch/batch.js plan senses /tmp/senses-items.json --run /tmp/senses-run
+```
+
+`build.sh` only needs `curl`, `python3` and `node`; every script takes the work directory as an argument
+(nothing is read from `/tmp/verba` or `/tmp/work` any more). An entry gets an item when the Vulgate uses it at
+least `--min-uses` times and it has two or more meanings: **2,897 entries** at 8 uses (1,834 at 20, 1,000 at
+50), against the 160 of the first round. Each item has up to five verses, chosen by hash (the same every
+time), with the word in `[[brackets]]` and the Douay English. `--cands` keeps only entries where
+`analyze.py` found the first meaning scoring low (412 entries). The estimate for all 2,897 at pass 1 is about
+$0.41 (worst case $3), and pass 2 reads the unsure and disagreeing ones.
+
+### `parse`: Aquinas sentences, parsed to learn from
+
+```sh
+node tools/batch/items/parse.js /tmp/parse-items --scg 3000 --summa 3000 --test 300     # about 30 s; same files every time
+node tools/batch/batch.js plan parse /tmp/parse-items/items.json --run /tmp/parse-run
+```
+
+- **Sentences** are sampled by hash from the site's Summa contra Gentiles and Summa Theologiae (the Leonine
+  scan text), 5 to 60 words each, as `breakdown.js` splits them (full stops, colons, semicolons, question marks).
+  About 24,000 and 150,000 sentences are eligible; the average sampled one has 12 words.
+- **Answer:** for every word its head (the word it hangs on, -1 for the root), a relation and a part of speech,
+  in Universal Dependencies' label names reduced to what Latin prose needs (`jobs/parse.js`). The tool
+  rejects anything that is not a tree (one root, heads in range, no cycles, known labels) and treats it as failed.
+- **Pass 1 Haiku 5.5** parses every sentence. **Pass 2 Sonnet 5.5** (not Opus) reparses, not shown the first
+  answer, the sentences where pass 1 failed or was unsure, or where its subjects, verbs and objects differ from
+  the rule-based breakdown's on more than half of the S/V/O words (`select --disagree 0.5`; `select` prints how
+  many that is, so you can raise it before paying), **plus a 5% audit** of the rest. The audit counts a miss
+  when the second read differs from the first on more than 10% of the words (labelled attachment).
+  Sentences still unsure after pass 2 are not written; they are in `for-cody.txt`.
+- **Hand-check set:** `--test 300` sets aside 300 sentences (half from each text, drawn first, so none is in
+  `items.json`) and writes `test-set.json` and `test-sheet.txt` (numbered words). They are for Cody to parse
+  by hand, or to correct from a model draft (`plan` and `run` the test set like any items file, into a
+  separate run directory, then edit the output). `node tools/batch/parse_score.js gold.json parsed.json`
+  gives unlabelled and labelled attachment scores and the share of sentences exactly right.
+  **Never train on the test set**: keep its parses out of `sources/parse/aquinas.json`.
+- **Checking the pipeline against the Index Thomisticus first.** The treebank's Contra Gentiles sentences
+  can score the model's parses with the existing tool, as it scores the rules:
+  `node tools/batch/items/parse.js /tmp/pp --scg 300 --summa 0 --books 1-1,1-2,1-3,1-4,1-5 --test 0`, run it, then
+  `node tools/breakdown/measure.js ittb /tmp/UD_Latin-ITTB --parsed <review file>` (compare with the rules'
+  numbers: V 96.0, S 81.1, O 69.4). The treebank is read only to count right and wrong.
+- **Licence rule.** The parser (and anything trained on `sources/parse/`) must be trained on nothing but these
+  model parses, plus CC BY-SA text if wanted (UD LLCT, CIRCSE). **No Index Thomisticus, PROIEL, Perseus or
+  UDante data, which are CC BY-NC-SA, goes into training or into these files; they are for measuring only.**
+- **Anthropic's terms.** Anthropic's terms restrict using outputs to train AI models that compete with Anthropic's.
+  A small parser built from these outputs may or may not fall under that: this tool does **not** assume it is
+  permitted. Read the current Commercial/Consumer Terms (and the Usage Policy) yourself before training
+  anything on `sources/parse/` or publishing it, and ask Anthropic if unsure. Until then the parses are a
+  review aid (checking the rule-based breakdown), which is a different use.
+
+Estimated cost, from this tool's own `plan` on real sampled sentences (about 1,030 input and 1,100 output
+tokens per sentence at pass 1; Sonnet about 1,030 in and 2,200 out): **pass 1 about $0.33 per 1,000
+sentences; pass 2 about $12 per 1,000 sentences it reads.** If 45% go to pass 2, 6,000 sentences cost about
+$2 + $32 = **$35**; 3,000 about $17. The disagreement rate is the unknown; `sample --pass 1` and `select` tell
+you before the big spend. These are estimates from character counts, not billed amounts.
 
 ## Notes for changing it
 
@@ -78,4 +152,6 @@ Existing entries in a review file are kept; the same item id is overwritten.
   sampling parameters, no forced `tool_choice`, no `thinking` setting (Sonnet 5.5 rejects `disabled`).
   Server-side fallbacks cannot be used in batches, so a refusal is recorded as failed and re-read in pass 2.
 - Prices and model ids are in `lib.js` (`MODELS`); update them there.
-- To add a job, add `{system, load, prompt, nOptions, write}` to `jobs/index.js` and a test in `tests/batch.test.js`.
+- To add a pick job, add `{system, load, prompt, nOptions, write}` to `jobs/index.js` and a test in `tests/batch.test.js`.
+  A job with another answer shape (`jobs/parse.js`) also brings `schema`, `validate(answer, item)`, `differs`,
+  `same`, `none`, `mock`, and may set `maxTokens` and `expectOut`.
