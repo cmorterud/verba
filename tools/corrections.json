@@ -2614,6 +2614,17 @@
         "mean": "vengeance; ceremonial act claiming as free one contending wrongly enslaved;"
       },
       "why": "Douay-Rheims check (Dec 2026): the Vulgate verses (43 uses) read 'vengeance'; Whitaker led with another sense. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "agens",
+        "pos": "N"
+      },
+      "set": {
+        "freq": "B",
+        "mean": "agent, doer, that which acts (opposed to the thing acted on; very common in Aquinas: agens naturale, 'a natural agent'); advocate, pleader;"
+      },
+      "why": "Whitaker has only 'advocate, pleader', rated E; Aquinas uses agens as a noun, 'the agent', everywhere"
     }
   ],
   "add": [
@@ -2752,6 +2763,11 @@
         "each one, every single one, each and every;"
       ],
       "why": "unusquisque 'each one, every single' is two declined words plus -que; the dictionary split it into unus + quis + que"
+    },
+    {
+      "dictline": "esse                                                                        N      9 9 N T          X X X B X being, existence, essence; the act of being, that by which a thing is (Aquinas); [ipsum esse => being itself, existence itself];",
+      "rank": -30,
+      "why": "esse as a noun, 'being' (esse divinum, ipsum esse, in esse), is Aquinas's key word and Whitaker lacks it, so every esse read as 'to be' or 'to eat'. Ranked well below the infinitive: the sentence's parse (breakdown.js) and tags choose it."
     }
   ]
 }

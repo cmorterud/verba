@@ -166,3 +166,57 @@ test("breakdowns: the rules stay as accurate as the hand-written John 1", () => 
   assert.ok(f1("O") >= 0.85, "objects " + f1("O"));
   assert.ok(sc.cc[0] / sc.cc[1] >= 0.9, "clause count");
 });
+
+// Aquinas's fixed patterns (Summa articles) and his word esse "being".
+test("breakdowns: Summa article formulas, esse as a noun, reflexives, X est Y", () => {
+  const Engine = require(path.join(T.ROOT, "engine.js"));
+  const Lk = require(path.join(T.ROOT, "lookup.js"));
+  const H = require(path.join(T.ROOT, "tools", "breakdown", "harness.js"));
+  Lk.setEngine(H.en);
+  const run = (t) => {
+    const { words, out } = H.sentences("scg", "none", "x", t, { tags: false });
+    const s = out[0].s, r = H.roles(s);
+    return { s, kinds: s.clauses.map((c) => c.kind), roles: Object.fromEntries(Object.entries(r).map(([i, x]) => [words[i], x])), notes: s.clauses.flatMap((c) => c.notes).join(" ") };
+  };
+  // Respondeo dicendum quod…: dicendum is the verb (est understood) and the quod clause hangs on it
+  let a = run("Respondeo dicendum quod duplex est demonstratio.");
+  assert.deepStrictEqual(a.kinds, ["main", "quod"]);
+  assert.strictEqual(a.roles.dicendum, "V");
+  assert.strictEqual(a.s.clauses[1].to, 1);
+  assert.match(a.notes, /opens Aquinas's own answer/);
+  a = run("Ad primum ergo dicendum quod Deus est bonus.");
+  assert.strictEqual(a.roles.dicendum, "V");
+  assert.match(a.notes, /opens the reply to one objection/);
+  // Videtur quod…, Sed contra est quod…, Utrum…, Ad primum sic proceditur
+  a = run("Videtur quod Deus non sit.");
+  assert.deepStrictEqual(a.kinds, ["main", "quod"]);
+  assert.match(a.notes, /opens an objection/);
+  a = run("Sed contra est quod Apostolus dicit.");
+  assert.deepStrictEqual(a.kinds, ["main", "quod"]);
+  assert.match(a.notes, /Sed contra/);
+  a = run("Utrum Deus sit.");
+  assert.deepStrictEqual(a.kinds, ["question"]);
+  assert.deepStrictEqual(a.roles, { Utrum: "L", Deus: "S", sit: "V" });
+  a = run("Ad primum sic proceditur.");
+  assert.strictEqual(a.roles.proceditur, "V");
+  assert.match(a.notes, /fixed phrase that opens each article/);
+  // every term the notes link to exists
+  for (const x of ["article", "gerundive"]) assert.ok(B.TERMS[x], x);
+  // esse as a noun: the subject of a sentence that starts with it, the object after a preposition
+  a = run("Esse autem est actus entis.");
+  assert.strictEqual(a.roles.Esse, "S");
+  // an accusative before esse is its subject, and so is one after it (oportet esse actum)
+  a = run("Ostenditur Deum esse bonum.");
+  assert.deepStrictEqual(a.kinds, ["main", "acc-inf"]);
+  assert.strictEqual(a.roles.Deum, "S");
+  a = run("Oportet esse actum.");
+  assert.deepStrictEqual(a.kinds, ["main", "acc-inf"]);
+  assert.strictEqual(a.roles.actum, "S");
+  // seipsum is a reflexive object, whatever gender it is read as
+  a = run("Deus seipsum intelligit.");
+  assert.deepStrictEqual(a.roles, { Deus: "S", seipsum: "O", intelligit: "V" });
+  // haec est veritas: the pronoun before the verb is the subject
+  assert.strictEqual(run("Haec est veritas.").roles.Haec, "S");
+  // a noun that is first a noun is no participle with est (actus est …)
+  assert.strictEqual(run("Actus est perfectio potentiae.").roles.Actus, "S");
+});

@@ -99,3 +99,13 @@ words that had lacked their reading were reviewed again (Opus); I 1–30 measure
 
 ITTB, PROIEL, Perseus and UDante are CC BY-NC-SA, so they are not trained on or shipped. LLCT
 and CIRCSE are CC BY-SA 4.0, which may be used under GPLv3.
+
+## Fix-ups (2026-12-19)
+`node tools/tags/fixups.js scg summa` applies deterministic corrections to existing tags where the
+tagger is wrong the same way every time (measured against the Index Thomisticus, never copied from it):
+*aliquid* is the pronoun, *quasi* the adverb, *cum* a preposition only before an ablative, *modo* the
+ablative of *modus* after *hoc, alio, uno*, *quod* the conjunction after verbs of saying and knowing, *agens*
+a noun unless an accusative follows, *esse* the noun "being" after a preposition, *ipsum/suum/divinum* and
+*et/sed*. Re-run it after remaking tags; it is idempotent. Contra Gentiles, first reading right: 89.4% →
+89.7% of the words judged (the noun *esse*, which the dictionary lacked, adds 1,000 judged words, half of
+them now right).

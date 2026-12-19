@@ -653,7 +653,7 @@
     const parts = [];
     switch (e.pos) {
       case "N": {
-        const nom = g({ pos: "N", case: "NOM", num: "S" }) || g({ pos: "N", case: "NOM", num: "P" });
+        const nom = g({ pos: "N", case: "NOM", num: "S" }) || g({ pos: "N", case: "NOM", num: "P" }) || g({ pos: "N", case: "X", num: "X" }); // an indeclinable noun (fas, esse) has one form for every case
         const gen = g({ pos: "N", case: "GEN", num: "S" }) || g({ pos: "N", case: "GEN", num: "P" });
         if (nom) parts.push(nom);
         if (gen && e.a.which !== "9") parts.push(gen);
