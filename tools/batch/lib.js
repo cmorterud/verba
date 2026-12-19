@@ -113,7 +113,10 @@ function parseAnswer(message, nOptions, job, item) {
 // baseline (the tagger's reading, the card's current first sense). A random audit sample of the
 // confident, agreeing rest goes too, so the cheap pass's error rate on them is measured, not assumed.
 const hash01 = (s) => crypto.createHash("sha256").update(s).digest().readUInt32BE(0) / 4294967296;
-function selectSecond(items, pass1, { audit = 0.05, seed = "verba", all = false, ...rest } = {}, job) {
+// maxUnsure (a number): only that many of the unsure items go, chosen at random (by a hash of seed and id, so the same
+// seed gives the same ones, and a larger cap includes the smaller cap's items). The rest keep their first read.
+// Failed, "none" and disagreeing items are never capped. (A larger cap no longer nests exactly when job.stratum is set.)
+function selectSecond(items, pass1, { audit = 0.05, seed = "verba", all = false, maxUnsure = null, ...rest } = {}, job) {
   const ids = [], reasons = {}, auditIds = [];
   items.forEach((it, i) => {
     const a = pass1[customId(i)];
@@ -127,7 +130,24 @@ function selectSecond(items, pass1, { audit = 0.05, seed = "verba", all = false,
     else if (hash01(seed + "|" + it.id) < audit) { why = "audit"; auditIds.push(it.id); }
     if (why) { ids.push(i); reasons[customId(i)] = why; }
   });
-  return { indexes: ids, reasons, auditIds };
+  let unsureLeft = 0;
+  if (maxUnsure != null && !all) {
+    const unsure = ids.filter((i) => reasons[customId(i)] === "unsure");
+    const h = (i) => hash01(seed + "|" + items[i].id);
+    // job.stratum(item) (optional): the cap is shared out among the groups in proportion to their size
+    // (largest remainder), so every group is in the sample; inside a group the pick is random.
+    const groups = new Map();
+    for (const i of unsure) { const k = job && job.stratum ? job.stratum(items[i]) : ""; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); }
+    const cap = Math.min(Math.max(0, maxUnsure), unsure.length), take = new Set();
+    const quota = [...groups.entries()].map(([k, g]) => ({ g, q: Math.floor(cap * g.length / unsure.length), r: (cap * g.length / unsure.length) % 1, k }));
+    let spare = cap - quota.reduce((n, x) => n + x.q, 0);
+    quota.slice().sort((a, b) => b.r - a.r || (a.k < b.k ? -1 : 1)).forEach((x) => { if (spare > 0) { x.q++; spare--; } });
+    for (const x of quota) x.g.sort((a, b) => h(a) - h(b)).slice(0, x.q).forEach((i) => take.add(i));
+    for (const i of unsure) if (!take.has(i)) { delete reasons[customId(i)]; unsureLeft++; }
+    const keep = new Set(ids.filter((i) => reasons[customId(i)]));
+    ids.splice(0, ids.length, ...ids.filter((i) => keep.has(i)));
+  }
+  return { indexes: ids, reasons, auditIds, unsureLeft };
 }
 
 // ---- the final answers ----

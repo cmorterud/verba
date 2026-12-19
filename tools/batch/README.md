@@ -70,7 +70,8 @@ A real run, one step at a time, so you read each estimate before paying:
 node tools/batch/batch.js plan    examples /tmp/ex-candidates.json --run /tmp/run1   # writes pass1-requests.jsonl, prints the estimate
 node tools/batch/batch.js submit  /tmp/run1 --pass 1 --yes [--max-cost 5]            # without --yes it only prints the estimate
 node tools/batch/batch.js collect /tmp/run1 --pass 1 --wait                           # polls each minute; most batches end within an hour
-node tools/batch/batch.js select  /tmp/run1 [--audit 0.05] [--all] [--seed S]         # picks pass 2 items, prints its estimate
+node tools/batch/batch.js select  /tmp/run1 [--audit 0.05] [--all] [--seed S] [--max-unsure N]       # picks pass 2 items, prints its estimate
+node tools/batch/batch.js retry   /tmp/run1 [--yes] [--wait]   # pass 1 again for just the failed items; run it again to collect
 node tools/batch/batch.js submit  /tmp/run1 --pass 2 --yes
 node tools/batch/batch.js collect /tmp/run1 --pass 2 --wait
 node tools/batch/batch.js finish  /tmp/run1 [--out FILE] [--dry]                      # writes the review file, for-cody.txt, audit result

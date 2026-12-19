@@ -104,6 +104,8 @@ module.exports = {
   prompt: (it) => `${it.text}\n\nwords:\n` + it.words.map((w, i) => `${i} ${w}`).join("\n"),
   // the first read goes to the second when it disagrees with the rules about more than this share of the S/V/O words
   differs: (a, it, { disagree = 0.5 } = {}) => roleDistance(a.tokens, it.baseline || {}) > disagree,
+  // the cap on unsure items is shared out by source and sentence length (unsure is 61% of short, 93% of 20-29-word, 98% of 30+ sentences)
+  stratum: (it) => it.src + " " + (it.words.length < 10 ? "short" : it.words.length < 20 ? "mid" : "long"),
   same: (a, b) => las(a.tokens, b.tokens) >= SAME_LAS,
   none: () => false,
   // the mock's answer: a valid but crude tree (a chain), unsure on every 5th item in pass 1
