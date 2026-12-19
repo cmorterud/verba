@@ -83,6 +83,7 @@ function showView(v, sub) {
   $("vConf").hidden = v !== "conf";
   $("vSumma").hidden = v !== "summa";
   $("vScg").hidden = v !== "scg";
+  $("vCards").hidden = v !== "cards";
   if ($("vPage")) $("vPage").hidden = v !== "page";
   if (v !== "read" && v !== "conf" && v !== "summa" && v !== "scg") closePop();
   if (v === "page") document.title = firstTitle;
@@ -96,6 +97,7 @@ function showView(v, sub) {
   if (v === "conf") return renderConf(sub);
   if (v === "summa") return renderSumma(sub);
   if (v === "scg") return renderScg(sub);
+  if (v === "cards") return VerbaCardsView();
   if (!en) return;
   if (v === "decl") {
     renderDecl();
@@ -1129,6 +1131,7 @@ document.addEventListener("click", (ev) => {
     else if (v === "conf") setHash("conf-" + cBook + (cSec ? "-" + cSec : ""), true);
     else if (v === "summa") setHash("summa-" + sPart + "-" + sQ, true);
     else if (v === "scg") setHash("scg-" + gBook + "-" + gCh, true);
+    else if (v === "cards") setHash("flashcards", true);
     else if (v === "end") setHash($("eq").value ? "endings-" + slugWord($("eq").value) : "endings", true);
     const back = v === "conf" && cSec ? cSec : undefined;
     Promise.resolve(showView(v, back)).then(() => { if (back === undefined) window.scrollTo({ top: 0 }); });
@@ -1241,6 +1244,7 @@ function fromHash(force) {
   if (!h) { showView("dict"); return false; }
   if (h === "declensions" || h.startsWith("declensions-")) { restore(showView("decl", y === null ? h.slice(12) : "")); return true; }
   if (h === "endings" || h.startsWith("endings-")) { restore(showView("end", h.slice(8))); return true; }
+  if (h === "flashcards") { restore(showView("cards")); return true; }
   if (h === "bible-check") { restore(showView("bible")); return true; }
   if (h === "bible" || h.startsWith("bible-")) {
     readReturn = null;
