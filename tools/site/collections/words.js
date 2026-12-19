@@ -41,6 +41,8 @@ module.exports = {
     }
 
     const listed = [];
+    // a page exists for a word only where its lookup is confident (the same test as in the loop below)
+    const hasPage = (slug) => { const x = words.get(slug); if (!x) return false; const r = en.analyze(x.w); return r.length && Math.max(...r.map((q) => q.score)) >= 62 && !r.every((q) => q.enclitic); };
     for (const [slug, x] of words) {
       const res = en.analyze(x.w);
       // only confident lookups: a weak one would also offer "did you mean" suggestions, which the
@@ -71,7 +73,7 @@ module.exports = {
         : `${x.w} is a Latin word${english ? ` meaning “${english}”` : ""}${parse ? `: ${parse} of ${hw.text}` : `, a form of ${hw.text}`}, which means ${clip(mean, 110)}. Grammar explained in plain English, with every form of the word.`, 300);
       const lead = isHead
         ? `<p class="lead">${esc(x.w)} is a Latin word meaning “${esc(gloss)}”.</p>`
-        : `<p class="lead">${esc(x.w)} is a Latin word${english ? ` meaning “${esc(english)}”` : ""}. It is ${parse ? `the ${esc(parse)}` : "a form"} of ${words.has(S.slugWord(lemma)) ? `<a href="word/${S.slugWord(lemma)}/">${esc(lemma)}</a>` : esc(lemma)} (${esc(clip(mean.split(";")[0], 60))}).</p>`;
+        : `<p class="lead">${esc(x.w)} is a Latin word${english ? ` meaning “${esc(english)}”` : ""}. It is ${parse ? `the ${esc(parse)}` : "a form"} of ${hasPage(S.slugWord(lemma)) ? `<a href="word/${S.slugWord(lemma)}/">${esc(lemma)}</a>` : esc(lemma)} (${esc(clip(mean.split(";")[0], 60))}).</p>`;
       const p = `word/${slug}/`;
       const letter = slug[0];
       listed.push({ slug, w: x.w, gloss: clip(mean.split(";")[0], 40), letter, head: isHead });
@@ -85,7 +87,7 @@ module.exports = {
           word: x.w,
           slug,
           h1: `“${x.w}” in Latin`,
-          out: lead + out,
+          out: out.replace('<article class="card">', () => '<article class="card">' + lead),
           jsonld: [
             {
               "@context": "https://schema.org", "@type": "DefinedTerm",
