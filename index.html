@@ -50,6 +50,7 @@
       <button type="button" data-view="conf">Confessions</button>
       <button type="button" data-view="summa">Summa</button>
       <button type="button" data-view="scg">Contra Gentiles</button>
+      <button type="button" data-view="cards">Word list</button>
       <button type="button" data-view="decl">Grammar</button>
     </nav>
     <div id="dictCtl">
@@ -121,6 +122,15 @@
       <nav class="rfoot" aria-label="Chapters"><a id="gPrev2" rel="prev">‹ Previous chapter</a><a id="gNext2" rel="next">Next chapter ›</a></nav>
       <p class="note">Text: St. Thomas Aquinas, <i>Summa contra Gentiles</i>, in the Leonine edition, <i>Opera omnia iussu impensaque Leonis XIII P. M. edita</i>, tomes XIII to XV (Rome, 1918 to 1930; public domain in the United States), read from the scans at the Internet Archive (tome XIII from the University of Toronto's copy). The Leonine pages print the commentary of Francis Sylvester of Ferrara and the editors' notes on the manuscripts with Thomas's text; only Thomas's text is shown here, told apart by its larger type. Where the Leonine edition prints two chapters as one (as I, 51–52), so does this text. Paragraph numbers count the printed paragraphs of each chapter; they are not the Marietti numbers. The page images were read with Tesseract OCR and have only been partly checked by hand, so expect OCR mistakes. Tap a word and open “See it on the printed page” to see where it was read. <a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the text was made</a>.</p>
     </div>
+    <div id="vCards" hidden>
+      <h2 class="vh">The most frequent words</h2>
+      <p class="lead">The 500 words you will meet most in the Latin Vulgate, most frequent first, with the meaning the Bible and the Church use first. Look at the word, say what you think it means, then check. Words you miss come back soon; words you know come back after longer and longer. Your progress stays in this browser.</p>
+      <p class="cardstats" id="cardStats" aria-live="polite"></p>
+      <div id="cardBox"></div>
+      <details class="forms"><summary>See the whole list</summary><div id="cardList" class="scroll"></div></details>
+      <p class="note"><button type="button" class="more" id="cardReset">Start again</button></p>
+      <p class="note">Counted in the Clementine Vulgate as read on this site; the meanings are the dictionary's first meaning for each word, shortened.</p>
+    </div>
     <div id="pop" class="pop" hidden role="dialog" aria-label="Word lookup"></div>
     <div id="tip" class="pop tip" hidden role="dialog" aria-label="What this label means"></div>
     <div id="vBible" hidden><p class="note">Loading the Bible check…</p></div>
@@ -167,6 +177,7 @@
 <script src="tags.js"></script>
 <script src="breakdown.js"></script>
 <script src="marks.js"></script>
+<script src="cards.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

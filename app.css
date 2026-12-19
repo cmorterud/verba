@@ -346,3 +346,13 @@ footer .fsrc dd{margin:0}
 .bdgap{color:var(--mute)}
 .bdsrc{font-size:12.5px;color:var(--mute);margin:8px 0 0}
 .bdnav .bdall{background:none;border:0;color:var(--mute);text-decoration:underline;padding:0 4px}
+/* word list flashcards (cards.js) */
+.cardstats{color:var(--mute);margin:0 0 10px}
+.card{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:22px 20px;margin:0 0 14px;text-align:center;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+.cardn{color:var(--mute);font-size:14px;margin:0}
+.cardq{font:600 30px/1.2 "Source Serif 4",Georgia,serif;margin:6px 0;overflow-wrap:anywhere}
+.carda{font-size:22px;margin:4px 0;font-weight:600}
+.cardbtns{display:flex;gap:12px;margin-top:12px;justify-content:center;flex-wrap:wrap}
+.cardbtns button{min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--line);background:var(--card)}
+.cardbtns #cardYes,.cardbtns #cardShow{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+.cardbtns button:hover{border-color:var(--red)}
