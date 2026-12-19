@@ -1261,6 +1261,30 @@
         "rank": 10
       },
       "why": "creatura = creature, creation (Romans 8); the future participle of creo read first"
+    },
+    {
+      "match": {
+        "stem": "miser",
+        "pos": "V",
+        "kind": "DEP",
+        "mean_starts": "pity, have mercy on"
+      },
+      "set": {
+        "rank": 1
+      },
+      "why": "misereor (Lk 1:50 misericordia; Ex 33:19 miserebor cui voluero) is deponent in the Vulgate: miserebitur 'he will have mercy', not 'he will be pitied'. Whitaker's active misereo and deponent misereor are rated alike. rank 1 makes engine.js give the deponent line the passive forms."
+    },
+    {
+      "match": {
+        "stem": "mer",
+        "pos": "V",
+        "kind": "DEP",
+        "mean_starts": "earn; deserve"
+      },
+      "set": {
+        "rank": 1
+      },
+      "why": "mereor (merui, meritus sum) is deponent: meretur 'he earns/deserves', not 'is earned'. rank 1 makes engine.js give the deponent line the passive forms."
     }
   ],
   "add": [

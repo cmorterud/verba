@@ -116,6 +116,16 @@ const FORMS = [
   ["eos", "is, ea, id", "them"],
   ["eius", "is, ea, id", "of him/her/it"],
   ["id", "is, ea, id", "it"],
+  // deponents whose passive-looking forms are active in meaning, though Whitaker also lists an active twin
+  ["dominabitur", "dominor, dominari, dominatus sum", "he/she/it will rule", "deponent"],
+  ["dominatur", "dominor, dominari, dominatus sum", "he/she/it rules", "deponent"],
+  ["miserebitur", "misereor, misereri, miseritus sum", "he/she/it will pity", "deponent"],
+  ["meretur", "mereor, mereri, meritus sum", "he/she/it earns", "deponent"],
+  ["imitantur", "imitor, imitari, imitatus sum", "they imitate", "deponent"],
+  ["dominator", "dominator, dominatoris", null, "nominative"],
+  // a true passive stays passive when the deponent twin is the rarer line
+  ["punitur", "punio, punire, punivi, punitus", "he/she/it is (being) punished", "passive"],
+  ["convertitur", "converto, convertere, converti, conversus", "he/she/it is (being) turned", "passive"],
 ];
 
 for (const [form, head, english, tag] of FORMS) {

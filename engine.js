@@ -493,6 +493,22 @@
     if (!w) return [];
     let res = this.analyzeCore(w);
     if (!res.length) res = this.fallback(w);
+    // Whitaker lists some deponents twice: as an active verb (domino) and as a deponent (dominor) with
+    // the same meaning, so the passive forms of the active line (dominabitur "he will be ruled") may
+    // really be the deponent's ("he will rule"). Where the deponent line is the commoner one (or a
+    // correction ranks it, tools/corrections.json), it takes those forms; else the passive stays
+    // (punitur "is punished"), and the deponent is dropped as a duplicate below.
+    const depKey = (r) => r.e.stems[0] + "|" + JSON.stringify(r.x.a);
+    const isV = (r) => r.e && r.e.pos === "V" && r.x && r.x.pos === "V" && r.x.a.voice === "PASSIVE" && r.x.a.mood !== "IMP" && !r.u;
+    const deps = new Map();
+    for (const r of res) if (isV(r) && r.e.a.kind === "DEP") deps.set(depKey(r), r.e);
+    if (deps.size) {
+      res = res.filter((r) => {
+        if (!isV(r) || r.e.a.kind === "DEP" || r.e.a.kind === "SEMIDEP") return true;
+        const d = deps.get(depKey(r));
+        return !(d && (this.rank[d.id] > 0 || (FREQ_RANK[d.f.freq] || 0) > (FREQ_RANK[r.e.f.freq] || 0)));
+      });
+    }
     // score + dedupe
     const seen = new Set();
     res = res.filter((r) => {
