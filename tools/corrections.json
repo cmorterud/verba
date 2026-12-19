@@ -1261,6 +1261,435 @@
         "rank": 10
       },
       "why": "creatura = creature, creation (Romans 8); the future participle of creo read first"
+    },
+    {
+      "match": {
+        "stem": "miser",
+        "pos": "V",
+        "kind": "DEP",
+        "mean_starts": "pity, have mercy on"
+      },
+      "set": {
+        "rank": 1
+      },
+      "why": "misereor (Lk 1:50 misericordia; Ex 33:19 miserebor cui voluero) is deponent in the Vulgate: miserebitur 'he will have mercy', not 'he will be pitied'. Whitaker's active misereo and deponent misereor are rated alike. rank 1 makes engine.js give the deponent line the passive forms."
+    },
+    {
+      "match": {
+        "stem": "mer",
+        "pos": "V",
+        "kind": "DEP",
+        "mean_starts": "earn; deserve"
+      },
+      "set": {
+        "rank": 1
+      },
+      "why": "mereor (merui, meritus sum) is deponent: meretur 'he earns/deserves', not 'is earned'. rank 1 makes engine.js give the deponent line the passive forms."
+    },
+    {
+      "match": {
+        "stem": "grati",
+        "pos": "N",
+        "mean_starts": "popularity/esteem"
+      },
+      "set": {
+        "mean": "grace (God's unmerited favor); favor, goodwill, kindness; thanks, gratitude (gratias agere = give thanks); popularity, esteem, credit;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); Whitaker's first sense 'popularity'; gratia plena (Lk 1:28), sola gratia"
+    },
+    {
+      "match": {
+        "stem": "spirit",
+        "pos": "N",
+        "mean_starts": "breath, breathing"
+      },
+      "set": {
+        "mean": "spirit; the Holy Spirit; breath, breathing, air; soul, life;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); spiritus Domini, Spiritus Sanctus; Whitaker starts with 'breath'"
+    },
+    {
+      "match": {
+        "stem": "sacrament",
+        "pos": "N",
+        "mean_starts": "sum deposited"
+      },
+      "set": {
+        "mean": "sacrament; sacred mystery, holy sign or rite; oath of allegiance, solemn oath; sum deposited in a civil process, guaranty;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); sacramentum = sacrament/mystery (Eph 5:32); the legal deposit is classical only"
+    },
+    {
+      "match": {
+        "stem": "caro",
+        "pos": "N",
+        "mean_starts": "meat, flesh"
+      },
+      "set": {
+        "mean": "flesh; the body; human nature, mankind (omnis caro = all people); meat; pulpy/fleshy parts (plant), sapwood; low passions;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); caro = flesh (Jn 1:14 Verbum caro factum est), not meat"
+    },
+    {
+      "match": {
+        "stem": "carnis",
+        "pos": "N",
+        "mean_starts": "meat/flesh"
+      },
+      "set": {
+        "mean": "flesh; the body; human nature, mankind (omnis caro = all people); meat; pulp/flesh of fruit; low passions;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); caro = flesh (Jn 1:14), not meat"
+    },
+    {
+      "match": {
+        "stem": "iniquitas",
+        "pos": "N",
+        "mean_starts": "unfairness"
+      },
+      "set": {
+        "mean": "iniquity, wickedness, sin; injustice, unfairness; inequality, unevenness (of terrain);"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); iniquitas is the Vulgate's word for iniquity (Ps 50:4 amplius lava me ab iniquitate mea)"
+    },
+    {
+      "match": {
+        "stem": "virtus",
+        "pos": "N",
+        "mean_starts": "strength/power"
+      },
+      "set": {
+        "mean": "power, might, strength; mighty work, miracle; courage/bravery; virtue, excellence, worth; (pl.) the Virtues, a rank of angels;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); virtus Dei = power of God (Lk 1:35 virtus Altissimi); 'virtue' alone misleads"
+    },
+    {
+      "match": {
+        "stem": "judici",
+        "pos": "N",
+        "mean_starts": "trial, legal action"
+      },
+      "set": {
+        "mean": "judgment, decision, sentence (esp. God's judgment); trial, legal action/process; court/tribunal; administration of justice;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); judicium Dei, Dies judicii"
+    },
+    {
+      "match": {
+        "stem": "justiti",
+        "pos": "N",
+        "mean_starts": "justice; equality"
+      },
+      "set": {
+        "mean": "righteousness, justice; equity, equality;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); justitia = righteousness (Mt 5:6 esurientes et sitientes justitiam)"
+    },
+    {
+      "match": {
+        "stem": "just",
+        "pos": "ADJ",
+        "mean_starts": "just, fair"
+      },
+      "set": {
+        "mean": "just, righteous, upright; fair, equitable; lawful, justified; regular, proper;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); justus = righteous man (Ps 1:6)"
+    },
+    {
+      "match": {
+        "stem": "sanct",
+        "pos": "ADJ",
+        "mean_starts": "consecrated, sacred"
+      },
+      "set": {
+        "mean": "holy, sacred, consecrated; saintly, pious; venerable, august, divine; just; inviolable;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); sanctus = holy (Spiritus Sanctus), the first sense"
+    },
+    {
+      "match": {
+        "stem": "fid",
+        "pos": "N",
+        "mean_starts": "faith, loyalty"
+      },
+      "set": {
+        "mean": "faith (in God), belief, trust; loyalty, fidelity; honesty; credit; confidence; good faith;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); fides = faith (Heb 11:1)"
+    },
+    {
+      "match": {
+        "stem": "misericordi",
+        "pos": "N",
+        "mean_starts": "pity, sympathy"
+      },
+      "set": {
+        "mean": "mercy, compassion, pity; sympathy; pathos;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); misericordia Domini"
+    },
+    {
+      "match": {
+        "stem": "mund",
+        "pos": "N",
+        "mean_starts": "universe, heavens"
+      },
+      "set": {
+        "mean": "world; universe, heavens; mankind; ornament, decoration; toilet/dress (woman);"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); mundus = the world (Jn 3:16)"
+    },
+    {
+      "match": {
+        "stem": "saecul",
+        "pos": "N",
+        "mean_starts": "age; generation"
+      },
+      "set": {
+        "mean": "age, world; generation, people born at a time; century, present age; breed, race; (in saecula => forever);"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); in saecula saeculorum = forever and ever"
+    },
+    {
+      "match": {
+        "stem": "generatio",
+        "pos": "N",
+        "mean_starts": "generation, action"
+      },
+      "set": {
+        "mean": "generation, descendants, lineage; begetting, procreation; (liber generationis => the book of the genealogy);"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); generatio = generation (Mt 1:1)"
+    },
+    {
+      "match": {
+        "stem": "faci",
+        "pos": "N",
+        "mean_starts": "shape, face"
+      },
+      "set": {
+        "mean": "face; presence, appearance; shape, look; beauty; achievement;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); ante faciem Domini = before the Lord's face"
+    },
+    {
+      "match": {
+        "stem": "gens",
+        "pos": "N",
+        "mean_starts": "tribe, clan"
+      },
+      "set": {
+        "mean": "nation, people; Gentiles, the nations; tribe, clan, family;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); gentes = the nations/Gentiles"
+    },
+    {
+      "match": {
+        "stem": "sermo",
+        "pos": "N",
+        "mean_starts": "conversation, discussion"
+      },
+      "set": {
+        "mean": "word, saying, speech; talk, conversation, discussion; rumor; diction;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); sermo Domini = the word of the Lord"
+    },
+    {
+      "match": {
+        "stem": "verb",
+        "pos": "N",
+        "mean_starts": "word; proverb"
+      },
+      "set": {
+        "mean": "word; the Word (Christ); saying, utterance; thing, matter; proverb; [verba dare alicui => cheat/deceive someone];"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); Verbum = the Word (Jn 1:1)"
+    },
+    {
+      "match": {
+        "stem": "domin",
+        "pos": "N",
+        "mean_starts": "owner, lord"
+      },
+      "set": {
+        "mean": "the Lord (God); lord, master, owner; title for ecclesiastics/gentlemen;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); Dominus = the Lord, 8,400 times in the Vulgate"
+    },
+    {
+      "match": {
+        "stem": "regn",
+        "pos": "N",
+        "mean_starts": "royal power; power"
+      },
+      "set": {
+        "mean": "kingdom; royal power, reign; power; control;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); regnum Dei = kingdom of God"
+    },
+    {
+      "match": {
+        "stem": "serv",
+        "pos": "N",
+        "mean_starts": "slave; servant"
+      },
+      "set": {
+        "mean": "servant, slave;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); servus Domini = servant of the Lord"
+    },
+    {
+      "match": {
+        "stem": "discipul",
+        "pos": "N",
+        "mean_starts": "student, pupil"
+      },
+      "set": {
+        "mean": "disciple, follower; student, pupil, trainee;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); discipuli = the disciples"
+    },
+    {
+      "match": {
+        "stem": "plag",
+        "pos": "N",
+        "mean_starts": "stroke/blow"
+      },
+      "set": {
+        "mean": "blow, stroke, stripe; plague, scourge; wound/gash/scar, injury; misfortune;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); plagae Aegypti = the plagues of Egypt"
+    },
+    {
+      "match": {
+        "stem": "Salomon",
+        "pos": "N",
+        "mean_starts": "David"
+      },
+      "set": {
+        "mean": "Solomon, son of David and king of Israel;"
+      },
+      "why": "Whitaker's gloss is just 'David' (copy error); 277 Vulgate uses"
+    },
+    {
+      "match": {
+        "stem": "testimoni",
+        "pos": "N",
+        "mean_starts": "testimony; deposition"
+      },
+      "set": {
+        "mean": "testimony, witness; the Testimony (the tablets/ark of the covenant); deposition; evidence;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); arca testimonii"
+    },
+    {
+      "match": {
+        "stem": "civitas",
+        "pos": "N",
+        "mean_starts": "community/city"
+      },
+      "set": {
+        "mean": "city, town; state, community; citizens; citizenship;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); civitas = city (Mt 5:14); "
+    },
+    {
+      "match": {
+        "stem": "exercit",
+        "pos": "N",
+        "mean_starts": "army, infantry"
+      },
+      "set": {
+        "mean": "army, host; infantry; swarm, flock;"
+      },
+      "why": "Vulgate sense first (most frequent Vulgate words review, Dec 2026); Dominus exercituum = Lord of hosts"
+    },
+    {
+      "match": {
+        "stem": "vir",
+        "pos": "N",
+        "mean_starts": "venom"
+      },
+      "set": {
+        "freq": "E"
+      },
+      "why": "'viri', 'viris' (men) came out as the genitive of virus 'venom'; the Vulgate has hardly any virus (843 'virus' readings vs men)"
+    },
+    {
+      "match": {
+        "stem": "sin",
+        "pos": "N",
+        "mean_starts": "bowl for serving wine"
+      },
+      "set": {
+        "freq": "E"
+      },
+      "why": "sinus 'bay, fold, bosom' (4th decl.) is the Vulgate word, not the wine bowl"
+    },
+    {
+      "match": {
+        "stem": "omnis",
+        "pos": "N",
+        "mean_starts": "all men"
+      },
+      "set": {
+        "freq": "E"
+      },
+      "why": "'omnis' is the adjective 'all, every' (4,865 uses); the noun 'all men' outranked it"
+    },
+    {
+      "match": {
+        "stem": "su",
+        "pos": "N",
+        "mean_starts": "his men"
+      },
+      "set": {
+        "freq": "E"
+      },
+      "why": "suus is the adjective 'his/her own'; the noun 'his men' beat it for suis/suorum"
+    },
+    {
+      "match": {
+        "stem": "su",
+        "pos": "N",
+        "mean_starts": "his property"
+      },
+      "set": {
+        "freq": "E"
+      },
+      "why": "suum/sua = 'his/her own', not 'his property'"
+    },
+    {
+      "match": {
+        "stem": "su",
+        "pos": "ADJ"
+      },
+      "set": {
+        "freq": "A"
+      },
+      "why": "suus 'his/her/their own' is among the commonest Vulgate words (4,000+); rated D, suis/suo lost to sus 'swine' and to nouns"
+    },
+    {
+      "match": {
+        "stem": "sin",
+        "pos": "N",
+        "mean_starts": "curved or bent surface"
+      },
+      "set": {
+        "mean": "bosom, lap; fold (of a garment); bay, gulf, inlet; curve, bend, hollow;"
+      },
+      "why": "Vulgate sinus = bosom (Jn 1:18 in sinu Patris); Whitaker leads with 'curved or bent surface'"
+    },
+    {
+      "match": {
+        "stem": "sine",
+        "pos": "PREP"
+      },
+      "set": {
+        "rank": 5
+      },
+      "why": "'sine' (without) is one of the commonest Vulgate words (2,200+) but lost to the imperative of sino 'allow' by two points"
     }
   ],
   "add": [

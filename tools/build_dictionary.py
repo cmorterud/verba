@@ -60,7 +60,7 @@ if os.path.exists(corr_path):
     ranked = []  # (entry, points): "rank" in a correction, a bonus engine.js adds to the entry's score
     for c in json.load(open(corr_path, encoding="utf-8"))["corrections"]:
         m, st = c["match"], c["set"]
-        hits = [e for e in entries if e[0][0] == m["stem"] and e[1] == m["pos"] and e[4].startswith(m.get("mean_starts", ""))]
+        hits = [e for e in entries if e[0][0] == m["stem"] and e[1] == m["pos"] and e[4].startswith(m.get("mean_starts", "")) and ("kind" not in m or e[2][2] == m["kind"])]
         if not hits:
             print("warning: correction matched nothing:", m)
         for e in hits:
