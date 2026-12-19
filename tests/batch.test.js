@@ -218,3 +218,20 @@ test("parse items: the test sentences are set aside, never in the training items
   assert.ok(it.text && it.baseline);
   assert.match(Pi.sheet(a.test), /^#1 /);
 });
+
+test("sign-in: a live step with no key, no token and no stored sign-in stops with instructions; a key or a stored sign-in goes on to the SDK", () => {
+  const home = tmp(), dir = tmp(), items = path.join(dir, "items.json");
+  wj(items, tagItems(4));
+  assert.strictEqual(cli(["plan", "tags", items, "--run", path.join(dir, "run")]).status, 0);
+  const env = { HOME: home, ANTHROPIC_CONFIG_DIR: path.join(home, "cfg") };
+  const none = cli(["submit", path.join(dir, "run"), "--pass", "1", "--yes"], env);
+  assert.notStrictEqual(none.status, 0);
+  assert.match(none.stderr, /ant auth login/);
+  assert.match(none.stderr, /ANTHROPIC_API_KEY is not set/);
+  // a stored sign-in (`ant` itself is not on PATH here, so the credentials file is what is looked for): not stopped by our check
+  fs.mkdirSync(path.join(home, "cfg", "credentials"), { recursive: true });
+  fs.writeFileSync(path.join(home, "cfg", "credentials", "default.json"), "{}");
+  const signed = cli(["submit", path.join(dir, "run"), "--pass", "1", "--yes"], env);
+  assert.doesNotMatch(signed.stderr, /ant auth status/);
+  assert.doesNotMatch(signed.stderr, /ANTHROPIC_API_KEY is not set/);
+});
