@@ -43,6 +43,32 @@ other than the tagger. The reviewer never sees the treebank.
 To redo a round's tags, retrain its tagger, `tag` the chapters and `write_tags.js` with the
 review file; the next round trains with `--site` on every reviewed chapter so far.
 
+## Books II–IV (tagger only)
+
+Books II–IV have no model review (Cody's choice, 2026-12-19: review all uncertain words by one
+launched run per 150 words was too costly for the remaining texts). The tagger was trained on
+LLCT + CIRCSE + the reviewed Book I (`--site`; the training file is the tagger's output for Book I
+with `sources/tags/scg-review.json` applied) and tagged every word; `write_tags.js` wrote the tags.
+`review_items.js` makes the files a reviewer reads, should a review be wanted later (10 of the 107
+files for Book II were reviewed in a trial and not used). Measured against the Index Thomisticus:
+
+| | Dictionary alone | Shipped |
+|---|---|---|
+| Book II | 73.5% | 88.7% |
+| Book III | 73.6% | 87.9% |
+| Book IV | 76.4% | 89.1% |
+
+Most remaining misses: *quod* as conjunction (the reading is often missing from the dictionary's
+first six), *unus* as numeral vs adjective, *omnia* nominative vs accusative.
+
+## Summa Theologiae (tagger only)
+
+Same model as Books II–IV (LLCT + CIRCSE + reviewed Book I), no model review:
+`node tools/tags/tagger.js tag model scg|summa out.jsonl --books <ids>` then
+`node tools/tags/write_tags.js out.jsonl summa/tags` (files are `<part>-<question>.json`, e.g.
+`ia-2.json`; paragraph keys are the section keys). 1,825,192 words, 490,000 tagged, 19 MB. Not
+measured: the Index Thomisticus has no matching Summa text. Expect about the 88-89% of Books II-IV.
+
 ## Measured (popup's first reading right, against the Index Thomisticus)
 
 | | I 1–10 | I 11–30 | I 31–60 | I 61–102 | I 31–102 |
