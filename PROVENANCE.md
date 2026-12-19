@@ -239,7 +239,7 @@ on Contra Gentiles I 1–30 the popup's first reading agrees with it for 94.7% o
 the dictionary alone). Where they still differ it is often the dictionary that lacks the right
 reading (the relative *quae* as a neuter plural, *aliqua* as a neuter plural).
 
-**Done so far:** Contra Gentiles Book I (four rounds, tagger plus model review; 93.8% agreement with the treebank) and Books II–IV (tagger only, no model review: 88.7%, 87.9% and 89.1% agreement, against about 73–76% from the dictionary alone; see `tools/tags/README.md`).
+**Done so far:** Contra Gentiles Book I (four rounds, tagger plus model review; 93.8% agreement with the treebank) and Books II–IV (tagger only, no model review: 88.7%, 87.9% and 89.1% agreement, against about 73–76% from the dictionary alone), and the whole Summa Theologiae (`summa/tags/<part>-<question>.json`, tagger only, about 27% of its 1.8 million words tagged, not measured: the Index Thomisticus does not cover it). See `tools/tags/README.md`.
 
 ## Mirroring scans to Cloudflare R2 (optional)
 

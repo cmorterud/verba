@@ -61,6 +61,14 @@ files for Book II were reviewed in a trial and not used). Measured against the I
 Most remaining misses: *quod* as conjunction (the reading is often missing from the dictionary's
 first six), *unus* as numeral vs adjective, *omnia* nominative vs accusative.
 
+## Summa Theologiae (tagger only)
+
+Same model as Books II–IV (LLCT + CIRCSE + reviewed Book I), no model review:
+`node tools/tags/tagger.js tag model scg|summa out.jsonl --books <ids>` then
+`node tools/tags/write_tags.js out.jsonl summa/tags` (files are `<part>-<question>.json`, e.g.
+`ia-2.json`; paragraph keys are the section keys). 1,825,192 words, 490,000 tagged, 19 MB. Not
+measured: the Index Thomisticus has no matching Summa text. Expect about the 88-89% of Books II-IV.
+
 ## Measured (popup's first reading right, against the Index Thomisticus)
 
 | | I 1–10 | I 11–30 | I 31–60 | I 61–102 | I 31–102 |

@@ -539,6 +539,7 @@ async function renderSumma(art) {
     $("sText").innerHTML = VerbaSite.summaHTML(norm, part.id, q, d);
     $("sText").dataset.q = key;
   }
+  loadTags("summa", key);
   if (art) {
     const el = document.getElementById("a" + art);
     if (el) { el.scrollIntoView({ block: "start" }); $("sArt").value = String(art); }
@@ -655,7 +656,7 @@ function neighbors(span) {
   return out;
 }
 // what the case marks need to know about a word's place (marks.js)
-VerbaMarks.setContext((el) => ({ nb: neighbors(el), tag: el.closest("#gText") ? tagAt(wordPlace(el)) : null }));
+VerbaMarks.setContext((el) => ({ nb: neighbors(el), tag: el.closest("#gText, #sText") ? tagAt(wordPlace(el)) : null }));
 function tagAt(at) {
   const t = at && tagFiles.get(at.text + "/" + at.book);
   return (t && t[at.k] && t[at.k][at.i]) || null;
