@@ -1,9 +1,13 @@
+// Reads every Vulgate word as the popup would read it alone, next to the Douay-Rheims English of its verse:
+// dr.json -> aligned.json. Used by analyze.py and by the batch tool's `senses` items (tools/batch/items/senses.js).
+//   node tools/douay/extract.js [workdir]      (default /tmp/douay-work)
 "use strict";
 const fs=require("fs"),path=require("path");
-const ROOT="/tmp/verba";
+const ROOT=path.resolve(__dirname,"..","..");
+const WORK=process.argv[2]||"/tmp/douay-work";
 const Engine=require(ROOT+"/engine.js"),L=require(ROOT+"/lookup.js"),T=require(ROOT+"/tests/lib/texts.js"),WL=require(ROOT+"/tools/wordlist.js");
 const en=new Engine(require(ROOT+"/data.json"));L.setEngine(en);
-const dr=JSON.parse(fs.readFileSync("/tmp/work/dr.json","utf8"));
+const dr=JSON.parse(fs.readFileSync(path.join(WORK,"dr.json"),"utf8"));
 const bible=T.load("bible");
 const cache=new Map();
 function read(w){const n=Engine.norm(w);if(cache.has(n))return cache.get(n);
@@ -18,4 +22,4 @@ bible.books.forEach((b,bi)=>{const book=dr.order[bi];
   for(const p of b.paras){tot++;const en_=(dr.b[book]||{})[p.ch]?.[p.v];if(!en_){miss++;continue;}
     out.push({ref:`${b.entry.code} ${p.k}`,en:en_,w:T.words(p.t).map(w=>[w,read(w)])});}});
 console.error("verses",tot,"no DR match",miss);
-fs.writeFileSync("/tmp/work/aligned.json",JSON.stringify(out));
+fs.writeFileSync(path.join(WORK,"aligned.json"),JSON.stringify(out));

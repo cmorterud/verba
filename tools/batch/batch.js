@@ -2,10 +2,11 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // Model review through the Message Batches API, in two passes. See README.md.
 //
-//   node tools/batch/batch.js plan    <tags|examples|senses> <items> --run DIR [--limit N]
+//   node tools/batch/batch.js plan    <tags|examples|senses|parse> <items> --run DIR [--limit N]
 //   node tools/batch/batch.js submit  DIR --pass 1|2 [--yes] [--max-cost USD]
 //   node tools/batch/batch.js collect DIR --pass 1|2 [--wait]
-//   node tools/batch/batch.js select  DIR [--audit 0.05] [--all] [--seed S]
+//   node tools/batch/batch.js sample  DIR [--n 5] [--random] [--seed S] [--pass 1|2] [--yes]   (a few real requests, to inspect)
+//   node tools/batch/batch.js select  DIR [--audit 0.05] [--all] [--seed S] [--disagree 0.5]   (--disagree: parse only)
 //   node tools/batch/batch.js finish  DIR [--out FILE]
 //   node tools/batch/batch.js run     <job> <items> --run DIR --mock     (all of it, mock only)
 // Add --mock to any step to use the built-in fake API: no key, no network, no cost.
@@ -25,8 +26,9 @@ const P = (dir, name) => path.join(dir, name);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function client(dir, items) {
-  return opt.mock ? L.mockClient(items, null, P(dir, "mock-batches.json")) : L.liveClient();
+  return opt.mock ? L.mockClient(items, jobOf(dir).mock || null, P(dir, "mock-batches.json")) : L.liveClient();
 }
+const jobOf = (dir) => JOBS[J(P(dir, "run.json")).job];
 function load(dir) {
   const run = J(P(dir, "run.json"));
   return { run, items: J(P(dir, "items.json")), job: JOBS[run.job] };
@@ -34,7 +36,7 @@ function load(dir) {
 
 async function plan(jobName, file, dir) {
   const job = JOBS[jobName];
-  if (!job) throw new Error("job must be one of: tags, examples, senses");
+  if (!job) throw new Error("job must be one of: " + Object.keys(JOBS.defaultOut).join(", "));
   let items = job.load(file);
   if (opt.limit) items = items.slice(0, Number(opt.limit));
   if (!items.length) throw new Error("no items");
@@ -45,14 +47,14 @@ async function plan(jobName, file, dir) {
   L.writeJsonl(P(dir, "pass1-requests.jsonl"), reqs);
   W(P(dir, "run.json"), { job: jobName, created: new Date().toISOString(), items: items.length, models: { 1: L.MODELS[1].id, 2: L.MODELS[2].id }, batches: {} });
   console.log(`${items.length} items -> ${P(dir, "pass1-requests.jsonl")}`);
-  L.printEstimate(L.estimate(reqs, 1));
+  L.printEstimate(L.estimate(reqs, 1, job));
   console.log("Pass 2 will read only the unsure/disagreeing items and an audit sample; its estimate is printed by `select`.");
 }
 
 async function submit(dir, pass, items) {
-  const { run, items: its } = load(dir);
+  const { run, items: its, job } = load(dir);
   const reqs = L.readJsonl(P(dir, `pass${pass}-requests.jsonl`));
-  const e = L.estimate(reqs, pass);
+  const e = L.estimate(reqs, pass, job);
   L.printEstimate(e);
   if (opt["max-cost"] && e.worstUsd > Number(opt["max-cost"])) throw new Error(`worst case ${L.fmtUsd(e.worstUsd)} is over --max-cost ${opt["max-cost"]}`);
   if (!opt.mock && !opt.yes) { console.log("Not submitted. Re-run with --yes to submit this batch."); return; }
@@ -83,7 +85,7 @@ async function collect(dir, pass) {
     const m = r.result.message;
     usage.input += (m.usage && m.usage.input_tokens || 0) + (m.usage && m.usage.cache_creation_input_tokens || 0) + (m.usage && m.usage.cache_read_input_tokens || 0);
     usage.output += (m.usage && m.usage.output_tokens || 0);
-    out[r.custom_id] = L.parseAnswer(m, job.nOptions(items[i]));
+    out[r.custom_id] = L.parseAnswer(m, job.nOptions ? job.nOptions(items[i]) : 0, job, items[i]);
   }
   W(P(dir, `pass${pass}-results.json`), out);
   const vals = Object.values(out), ok = vals.filter((x) => x.status === "ok").length;
@@ -95,13 +97,13 @@ async function collect(dir, pass) {
 function select(dir) {
   const { run, items, job } = load(dir);
   const p1 = J(P(dir, "pass1-results.json"));
-  const sel = L.selectSecond(items, p1, { audit: opt.audit != null ? Number(opt.audit) : 0.05, seed: String(opt.seed || "verba"), all: !!opt.all });
+  const sel = L.selectSecond(items, p1, { audit: opt.audit != null ? Number(opt.audit) : 0.05, seed: String(opt.seed || "verba"), all: !!opt.all, disagree: opt.disagree != null ? Number(opt.disagree) : undefined }, job);
   const reqs = L.buildRequests(job, items, 2).filter((_, i) => sel.indexes.includes(i));
   L.writeJsonl(P(dir, "pass2-requests.jsonl"), reqs);
   W(P(dir, "pass2-select.json"), { reasons: sel.reasons, auditIds: sel.auditIds });
   const count = {}; for (const w of Object.values(sel.reasons)) count[w] = (count[w] || 0) + 1;
   console.log(`${reqs.length} of ${items.length} items go to the second read:`, JSON.stringify(count));
-  if (reqs.length) L.printEstimate(L.estimate(reqs, 2));
+  if (reqs.length) L.printEstimate(L.estimate(reqs, 2, job));
 }
 
 function finish(dir) {
@@ -111,7 +113,7 @@ function finish(dir) {
   const p2 = fs.existsSync(P(dir, "pass2-results.json")) ? J(P(dir, "pass2-results.json")) : {};
   for (const cid of Object.keys(sel.reasons)) if (!p2[cid] && !Object.keys(p2).length) throw new Error("pass 2 was selected but not collected yet");
   // an item with no usable first read and no second read has nothing to write
-  const r = L.finalize(items, p1, p2, sel.reasons);
+  const r = L.finalize(items, p1, p2, sel.reasons, job);
   // a mock run never touches the real review files unless --out says so
   const out = opt.out || (opt.mock ? P(dir, "review-mock.json") : path.join(path.resolve(__dirname, "..", ".."), JOBS.defaultOut[run.job]));
   if (opt.dry) console.log("--dry: not writing", out);
@@ -126,10 +128,70 @@ function finish(dir) {
   console.log(`total billed about ${L.fmtUsd(cost)}`);
 }
 
+// A few real requests, as their own small batch, so you can see exactly what is sent and what comes back
+// before paying for the whole run: the first --n items (or --random ones, chosen by a hash of --seed),
+// read by the pass's model. Does not touch the run's own batches (run.json): the full submit stays possible.
+// Writes DIR/sample-pass<N>/ : requests.jsonl (as sent), raw-responses.jsonl (as received), parsed.json
+// (what the tool made of each), report.txt (prompt, raw answer, parsed answer, tokens, cost per item).
+async function sample(dir, pass) {
+  const { items, job } = load(dir);
+  const n = Math.max(1, Number(opt.n || 5));
+  let idx = items.map((_, i) => i);
+  if (opt.random) {
+    const seed = String(opt.seed || "verba");
+    idx.sort((a, b) => L.hash01(seed + "|" + items[a].id) - L.hash01(seed + "|" + items[b].id));
+  }
+  idx = idx.slice(0, n);
+  const all = L.buildRequests(job, items, pass);
+  const reqs = idx.map((i) => all[i]);
+  const sdir = P(dir, `sample-pass${pass}`);
+  fs.mkdirSync(sdir, { recursive: true });
+  L.writeJsonl(P(sdir, "requests.jsonl"), reqs);
+  const e = L.estimate(reqs, pass, job);
+  L.printEstimate(e);
+  if (!opt.mock && !opt.yes) { console.log(`Not submitted. Re-run with --yes to submit these ${reqs.length} requests (${P(sdir, "requests.jsonl")}).`); return; }
+  const api = L.mockClient(items, job.mock || null, P(sdir, "mock-batches.json"));
+  const live = opt.mock ? api : L.liveClient();
+  const b = await live.messages.batches.create({ requests: reqs });
+  console.log(`submitted ${b.id} (a sample: ${reqs.length} requests)`);
+  for (;;) {
+    const s = await live.messages.batches.retrieve(b.id);
+    console.log(`batch ${b.id}: ${s.processing_status} ${JSON.stringify(s.request_counts || {})}`);
+    if (s.processing_status === "ended") break;
+    await sleep(opt.mock ? 0 : 30000);
+  }
+  const raw = [], parsed = {}, usage = { input: 0, output: 0 };
+  let report = "";
+  for await (const r of await live.messages.batches.results(b.id)) {
+    const i = Number(r.custom_id.slice(1)), it = items[i];
+    raw.push(JSON.parse(L.redact(JSON.stringify(r))));
+    let a, text = "";
+    if (r.result.type !== "succeeded") a = { status: "failed", why: r.result.type };
+    else {
+      const m = r.result.message, u = m.usage || {};
+      usage.input += (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0);
+      usage.output += u.output_tokens || 0;
+      text = (m.content || []).filter((x) => x.type === "text").map((x) => x.text).join("");
+      a = L.parseAnswer(m, job.nOptions ? job.nOptions(it) : 0, job, it);
+      a.usage = u; a.stop_reason = m.stop_reason;
+    }
+    parsed[r.custom_id] = { id: it.id, ...a };
+    report += `## ${it.id}  (${r.custom_id})\n--- prompt ---\n${job.prompt(it)}\n--- raw answer (stop: ${a.stop_reason || r.result.type}) ---\n${L.redact(text)}\n--- parsed ---\n${JSON.stringify({ ...a, usage: undefined })}\ntokens: ${JSON.stringify(a.usage || {})}\n\n`;
+  }
+  L.writeJsonl(P(sdir, "raw-responses.jsonl"), raw);
+  W(P(sdir, "parsed.json"), parsed);
+  const cost = L.actualCost(pass, usage), ok = Object.values(parsed).filter((x) => x.status === "ok").length;
+  report = `sample of ${reqs.length} (pass ${pass}, ${L.MODELS[pass].id}): ${ok} usable answers; ${usage.input} input and ${usage.output} output tokens; billed about ${L.fmtUsd(cost)} (estimated ${L.fmtUsd(e.usd)}).\nPer item at this rate, the whole run (${items.length} items) would cost about ${L.fmtUsd(cost / reqs.length * items.length)} for this pass if every item were read.\n\n` + report;
+  fs.writeFileSync(P(sdir, "report.txt"), report);
+  console.log(report.split("\n").slice(0, 2).join("\n"));
+  console.log(`read ${P(sdir, "report.txt")}; raw answers are in ${P(sdir, "raw-responses.jsonl")}`);
+}
+
 async function main() {
   if (cmd === "plan") return plan(pos[0], pos[1], opt.run);
   if (cmd === "submit") return submit(pos[0], Number(opt.pass));
   if (cmd === "collect") return collect(pos[0], Number(opt.pass));
+  if (cmd === "sample") return sample(pos[0], Number(opt.pass || 1));
   if (cmd === "select") return select(pos[0]);
   if (cmd === "finish") return finish(pos[0]);
   if (cmd === "run") {

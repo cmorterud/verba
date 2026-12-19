@@ -79,6 +79,70 @@ test("answers outside the options are rejected, not trusted", () => {
   assert.strictEqual(L.parseAnswer({ stop_reason: "end_turn", content: [{ type: "text", text: "nope" }] }, 3).status, "failed");
 });
 
+const P = require(path.join(ROOT, "tools/batch/jobs/parse.js"));
+const parseItem = (id, n = 4, baseline = { 1: "S", 2: "V" }) => ({ id, src: "scg", book: "1-1", k: "p1", w: [0, n - 1], words: Array.from({ length: n }, (_, i) => "w" + i), punct: Array(n).fill(""), text: "a b c d", baseline });
+const tree = (rows, sure = true) => ({ tokens: rows.map(([head, rel, pos], i) => ({ i, head, rel, pos })), sure, why: "x" });
+const msg = (o) => ({ stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(o) }] });
+
+test("parse: answers must be a real tree (one root, in range, no cycles, known labels)", () => {
+  const it = parseItem("a");
+  const good = tree([[1, "nsubj", "NOUN"], [-1, "root", "VERB"], [1, "obj", "NOUN"], [2, "amod", "ADJ"]]);
+  assert.strictEqual(L.parseAnswer(msg(good), 0, P, it).status, "ok");
+  const bad = (rows) => L.parseAnswer(msg(tree(rows)), 0, P, it);
+  assert.match(bad([[1, "nsubj", "NOUN"], [-1, "root", "VERB"], [1, "obj", "NOUN"]]).why, /needs 4 tokens/);
+  assert.match(bad([[1, "nsubj", "NOUN"], [-1, "root", "VERB"], [1, "obj", "NOUN"], [9, "amod", "ADJ"]]).why, /head out of range/);
+  assert.match(bad([[-1, "root", "VERB"], [-1, "root", "VERB"], [0, "obj", "NOUN"], [2, "amod", "ADJ"]]).why, /exactly one root/);
+  assert.match(bad([[1, "nsubj", "NOUN"], [0, "obj", "VERB"], [3, "obj", "NOUN"], [2, "amod", "ADJ"]]).why, /root|cycle/);
+  assert.match(bad([[2, "nsubj", "NOUN"], [-1, "root", "VERB"], [3, "obj", "NOUN"], [2, "amod", "ADJ"]]).why, /cycle/);
+  assert.match(bad([[1, "nonsense", "NOUN"], [-1, "root", "VERB"], [1, "obj", "NOUN"], [2, "amod", "ADJ"]]).why, /label/);
+  assert.ok(P.REL.length > 20 && P.schema.required.includes("tokens"));
+});
+
+test("parse: subjects/verbs/objects of a parse, distance from the rules, agreement between reads", () => {
+  const t = [[1, "nsubj", "NOUN"], [-1, "root", "VERB"], [1, "obj", "NOUN"], [2, "conj", "NOUN"]];
+  assert.deepStrictEqual(P.derive(t), { 0: "S", 1: "V", 2: "O", 3: "O" });
+  assert.strictEqual(P.roleDistance(t, { 0: "S", 1: "V", 2: "O", 3: "O" }), 0);
+  assert.strictEqual(P.roleDistance(t, { 0: "S", 1: "V", 2: "S", 3: "O" }), 0.25);
+  assert.ok(P.differs({ tokens: t }, { baseline: { 0: "O", 1: "V", 2: "S", 3: "S" } }, { disagree: 0.5 }));
+  assert.ok(!P.differs({ tokens: t }, { baseline: { 0: "S", 1: "V", 2: "S", 3: "O" } }, { disagree: 0.5 }));
+  assert.strictEqual(P.las(t, t), 1);
+  assert.ok(!P.same({ tokens: t }, { tokens: t.map((x, i) => (i < 2 ? [2, "dep", "X"] : x)) }));
+});
+
+test("parse: mock run writes parses; the rules' disagreement sends items to the second read", () => {
+  const dir = tmp(), items = path.join(dir, "items.json"), out = path.join(dir, "parse.json");
+  wj(items, [parseItem("scg 1-1 p1 0"), parseItem("scg 1-1 p1 4"), parseItem("scg 1-1 p1 8")]);
+  const r = cli(["run", "parse", items, "--run", path.join(dir, "run"), "--mock"]);
+  assert.strictEqual(r.status, 0, r.stderr);
+  assert.strictEqual(cli(["finish", path.join(dir, "run"), "--out", out]).status, 0);
+  const d = JSON.parse(fs.readFileSync(out, "utf8"));
+  assert.deepStrictEqual(Object.keys(d).sort(), ["scg 1-1 p1 0", "scg 1-1 p1 4", "scg 1-1 p1 8"]);
+  assert.strictEqual(d["scg 1-1 p1 0"].tokens.length, 4);
+  assert.ok(d["scg 1-1 p1 0"].by.includes("batch"));
+});
+
+test("sample: submits only a few requests, as its own batch, and writes what was sent and received", () => {
+  const dir = tmp(), items = path.join(dir, "items.json"), run = path.join(dir, "run");
+  wj(items, tagItems(30));
+  assert.strictEqual(cli(["plan", "tags", items, "--run", run]).status, 0);
+  const noYes = cli(["sample", run, "--n", "3"], { ANTHROPIC_API_KEY: "sk-ant-test-SECRETSECRET" });
+  assert.strictEqual(noYes.status, 0); assert.match(noYes.stdout, /Not submitted/);
+  assert.ok(!fs.existsSync(path.join(run, "sample-pass1", "report.txt")));
+  const r = cli(["sample", run, "--n", "3", "--random", "--seed", "s", "--mock"], { ANTHROPIC_API_KEY: "sk-ant-test-SECRETSECRET" });
+  assert.strictEqual(r.status, 0, r.stderr);
+  const sd = path.join(run, "sample-pass1");
+  assert.strictEqual(L.readJsonl(path.join(sd, "requests.jsonl")).length, 3);
+  assert.strictEqual(L.readJsonl(path.join(sd, "raw-responses.jsonl")).length, 3);
+  assert.strictEqual(Object.keys(JSON.parse(fs.readFileSync(path.join(sd, "parsed.json"), "utf8"))).length, 3);
+  const rep = fs.readFileSync(path.join(sd, "report.txt"), "utf8");
+  assert.match(rep, /--- prompt ---/); assert.match(rep, /would cost about/);
+  assert.ok(!rep.includes("SECRETSECRET"));
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(run, "run.json"), "utf8")).batches, {}, "the run's own batches are untouched");
+  const again = cli(["sample", run, "--n", "3", "--mock", "--pass", "2"]);
+  assert.strictEqual(again.status, 0, again.stderr);
+  assert.ok(fs.existsSync(path.join(run, "sample-pass2", "report.txt")));
+});
+
 for (const [job, file, check] of [
   ["tags", tagItems(12), (out) => { const d = JSON.parse(fs.readFileSync(out, "utf8")); assert.ok(d["1-1 p1 0"].sig.includes("|N|")); assert.ok(d["1-1 p1 0"].by.includes("batch")); }],
   ["examples", exItems, (out) => { const d = JSON.parse(fs.readFileSync(out, "utf8")); assert.ok(d.aqua.final >= 0); assert.ok("haiku" in d.aqua); }],
@@ -123,4 +187,34 @@ test("the key never reaches a file or a message", () => {
   assert.ok(!L.redact(`failed with ${KEY} and sk-ant-api03-abcdefgh`).includes("SECRET"));
   assert.ok(!L.redact("x sk-ant-api03-abcdefgh").includes("abcdefgh"));
   delete process.env.ANTHROPIC_API_KEY;
+});
+
+test("senses items: entries with 2+ meanings, a stable choice of verses, the word marked", () => {
+  const S = require(path.join(ROOT, "tools/batch/items/senses.js"));
+  const rd = (id, mean) => ({ id, h: "h" + id, pos: "N", mean });
+  const aligned = Array.from({ length: 12 }, (_, i) => ({ ref: `Gn 1:${i + 1}`, en: "english " + i, w: [["pre", null], ["arcam", rd(1, "box; ark")], ["post", rd(2, "single")]] }));
+  const a = S.build(aligned, { minUses: 8, verses: 3 }), b = S.build(aligned, { minUses: 8, verses: 3 });
+  assert.deepStrictEqual(a, b);
+  assert.strictEqual(a.length, 1, "the one-meaning entry is left out");
+  assert.deepStrictEqual(a[0].senses, ["box", "ark"]);
+  assert.strictEqual(a[0].verses.length, 3);
+  assert.ok(a[0].verses.every((v) => v.la.includes("[[arcam]]")));
+  assert.strictEqual(S.build(aligned, { minUses: 13 }).length, 0);
+  assert.notDeepStrictEqual(a[0].verses, S.build(aligned, { minUses: 8, verses: 3, seed: "other" })[0].verses);
+  const f = path.join(tmp(), "s.json"); wj(f, a);
+  assert.strictEqual(L.buildRequests(JOBS.senses, JOBS.senses.load(f), 1).length, 1);
+});
+
+test("parse items: the test sentences are set aside, never in the training items; same every time", () => {
+  const Pi = require(path.join(ROOT, "tools/batch/items/parse.js"));
+  const o = { books: ["1-1", "1-2"], scg: 15, summa: 0, test: 4 };
+  const a = Pi.sample(o), b = Pi.sample(o);
+  assert.deepStrictEqual(a.train.map((x) => x.id), b.train.map((x) => x.id));
+  assert.strictEqual(a.test.length, 2, "half of --test from each text; this run has only the Contra Gentiles");
+  const ids = new Set(a.train.map((x) => x.id));
+  assert.ok(a.test.every((x) => !ids.has(x.id)));
+  const it = a.train[0];
+  assert.strictEqual(it.words.length, it.w[1] - it.w[0] + 1);
+  assert.ok(it.text && it.baseline);
+  assert.match(Pi.sheet(a.test), /^#1 /);
 });

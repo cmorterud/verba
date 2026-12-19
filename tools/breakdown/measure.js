@@ -9,6 +9,9 @@
 //       against the Index Thomisticus Treebank's hand-made dependency parse of the Summa contra
 //       Gentiles. The treebank is CC BY-NC-SA 3.0: used here only to measure. Nothing is trained
 //       on it and none of it is copied into the repository.
+//   node tools/breakdown/measure.js ittb DIR --parsed sources/parse/aquinas.json    (or a batch run's review file)
+//       scores the model parses of tools/batch (job `parse`) instead of the rules, on the sentences the
+//       treebank also covers: checks the parses against a hand-made treebank. Measuring only.
 //
 // Scores, per word: verbs (V: finite verbs, and the participle of a perfect passive), subjects (S),
 // objects (O): precision, recall and F1 of the words marked. Clause count: the share of
@@ -84,6 +87,8 @@ function ittb(dir) {
   const roleOf = new Map();
   for (const toks of bySent.values()) for (const [p, v] of goldRoles(toks.flatMap((t) => t.parts))) roleOf.set(p, v);
   const sc = new Score();
+  const parsed = opt("--parsed", "") ? JSON.parse(fs.readFileSync(opt("--parsed", ""), "utf8")) : null;
+  const derive = parsed ? require("../batch/jobs/parse.js").derive : null;
   const tok = new Map(); // site word key -> treebank token
   for (const [a, b] of pairs) { const s = A[a]; tok.set(`${s.book}|${s.k}|${s.i}`, Bt[b]); }
   const books = T.load("scg").books.filter((b) => (!only || only.includes(b.id)) && b.id.startsWith(prefix));
@@ -93,7 +98,13 @@ function ittb(dir) {
       const ts = [];
       for (let i = o.lo; i <= o.hi; i++) ts.push(tok.get(`${b.id}|${p.k}|${i}`));
       if (ts.some((x) => !x)) continue; // a word the treebank lacks or reads differently: leave the sentence out
-      const found = H.roles(o.s);
+      let found = H.roles(o.s);
+      if (parsed) {
+        const m = parsed[`scg ${b.id} ${p.k} ${o.lo}`];
+        if (!m) continue;
+        found = {};
+        for (const [j, r] of Object.entries(derive(m.tokens))) found[o.lo + Number(j)] = r;
+      }
       let fins = 0;
       for (let i = o.lo; i <= o.hi; i++) {
         const gs = ts[i - o.lo].parts.map((x) => roleOf.get(x)).filter(Boolean);
@@ -108,13 +119,13 @@ function ittb(dir) {
         for (const r of ["V", "S", "O"]) sc.word(r, g === r, found[i] === r, `${words[i]} (${b.id} ${p.k}:${i})`);
         if (CONF && (/^[SO]$/.test(g) || /^[SO]$/.test(found[i])) && g !== found[i]) { const cl = o.s.clauses.find((c) => c.w.includes(i)); const where = !cl ? "?" : !Object.values(cl.roles).includes("V") ? "noV" : Object.values(cl.roles).includes(g) ? "role-taken" : "V"; const key = `[${where}] gold ${g || "-"} ${ts[i - o.lo].parts[0].deprel} ${ts[i - o.lo].parts[0].feats.Case || ""} / found ${found[i] || "-"}`; conf.set(key, (conf.get(key) || 0) + 1); if (key0 && key === key0) { if (opt("--dump", "") && Math.random() < Number(process.env.DUMPP || 0.05)) console.log(U.norm(words[i]), "::", o.s.clauses.map((c) => c.kind + ":" + c.w.map((j) => words[j] + (c.roles[j] ? "/" + c.roles[j] : "")).join(" ")).join("  ||  ")); const k2 = U.norm(words[i]); ex.set(k2, (ex.get(k2) || 0) + 1); } }
       }
-      const nv = o.s.clauses.filter((c) => Object.values(c.roles).includes("V")).length; sc.count(nv === fins); if (CONF) { const d = nv - fins; if (d === 1 && opt("--dump", "") && Math.random() < 0.02) console.log(o.s.clauses.map((c) => c.kind + ":" + c.w.map((i) => words[i] + (c.roles[i] ? "/" + c.roles[i] : "")).join(" ")).join("  ||  "), "  gold fins", fins); diff.set(d, (diff.get(d) || 0) + 1); }
+      const nv = o.s.clauses.filter((c) => Object.values(c.roles).includes("V")).length; if (!parsed) sc.count(nv === fins); if (CONF) { const d = nv - fins; if (d === 1 && opt("--dump", "") && Math.random() < 0.02) console.log(o.s.clauses.map((c) => c.kind + ":" + c.w.map((i) => words[i] + (c.roles[i] ? "/" + c.roles[i] : "")).join(" ")).join("  ||  "), "  gold fins", fins); diff.set(d, (diff.get(d) || 0) + 1); }
     }
   }
   if (key0) console.log([...ex].sort((a, b) => b[1] - a[1]).slice(0, 40).map((x) => x.join(":")).join(" "));
   if (CONF) console.log("clauses found minus gold:", [...diff].sort((a, b) => a[0] - b[0]).map((x) => x.join(":")).join(" "));
   if (CONF) for (const [k, n] of [...conf].sort((a, b) => b[1] - a[1]).slice(0, 30)) console.log(String(n).padStart(6), k);
-  sc.report(`Summa contra Gentiles vs the Index Thomisticus Treebank (${books.length} chapters)`);
+  sc.report(`${parsed ? "Model parses (" + Object.keys(parsed).length + " sentences)" : "Rules"}: Summa contra Gentiles vs the Index Thomisticus Treebank (${books.length} chapters)`);
 }
 
 const mode = args[0];
