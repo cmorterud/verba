@@ -217,6 +217,8 @@ test("parse items: the test sentences are set aside, never in the training items
   assert.strictEqual(it.words.length, it.w[1] - it.w[0] + 1);
   assert.ok(it.text && it.baseline);
   assert.match(Pi.sheet(a.test), /^#1 /);
+  for (const x of a.train.concat(a.test)) assert.match(x.words[0], /^\p{Lu}/u, "only whole sentences: " + x.text);
+  assert.ok(a.counts.scg.dropped["starts-lowercase"] > 0, "the pieces after a colon or semicolon are counted as dropped");
 });
 
 // A stand-in for @anthropic-ai/sdk (put on NODE_PATH): records how the client was built and, like the real
