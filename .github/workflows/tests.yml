@@ -33,6 +33,7 @@ jobs:
             summa
             scg
             tests
+            tools
 
       - uses: actions/setup-node@v4
         with:

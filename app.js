@@ -793,6 +793,17 @@ function popTopHTML(word, g) {
     (gram ? `<p class="pkind">${termLinks(esc(gram))}${job}</p>` : "") +
     `<p class="pg">${from ? "from " : ""}<b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
 }
+// One short Vulgate verse per frequent headword (examples.json, tools/examples.js), shown under the
+// meanings so the first sense is seen in use
+let EXAMPLES = {};
+getJSON("examples.json").then((d) => { EXAMPLES = d; }).catch(() => {});
+function exampleHTML(head) {
+  const x = EXAMPLES[head];
+  if (!x) return "";
+  const t = esc(x.t), w = esc(x.w);
+  const i = t.indexOf(w);
+  return `<div class="pg pex"><b>Example:</b> <span lang="la">${i < 0 ? t : t.slice(0, i) + "<b>" + w + "</b>" + t.slice(i + w.length)}</span> <span class="pn">(${esc(x.r)})</span></div>`;
+}
 function popHTML(word, tag, nb, canBreak) {
   let res = en.analyze(word);
   const tagged = tag ? VerbaTags.apply(en, res, tag) : res;
@@ -825,7 +836,7 @@ function popHTML(word, tag, nb, canBreak) {
         const fullMean = g.fam ? g.fam.senses.map((x) => x.mean).join("; ") : mean;
         const sm = L.summary(all[0]);
         const others = all.slice(1, 3);
-        return `<div class="pe">${sm ? `<div class="pc ps">${esc(sm)}</div>` : ""}<div class="pg"><b>All meanings:</b> ${esc(fullMean.length > 300 ? fullMean.slice(0, 300) + "…" : fullMean)}</div>` +
+        return `<div class="pe">${sm ? `<div class="pc ps">${esc(sm)}</div>` : ""}<div class="pg"><b>All meanings:</b> ${esc(fullMean.length > 300 ? fullMean.slice(0, 300) + "…" : fullMean)}</div>` + exampleHTML(hw.text) +
           others.map((it) => { const d = L.describe(it, en); return `<div class="pt">or <b>${esc(word)}</b> = “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>`; }).join("") +
           (all[0].trick || all[0].enclitic ? `<p class="pn">${esc(L.describe(all[0], en).notes[0] || "")}</p>` : "") +
           (all.length > others.length + 1 ? `<p class="pn">+ ${all.length - others.length - 1} more possible ${all.length - others.length - 1 === 1 ? "form" : "forms"} (see full entry)</p>` : "") +

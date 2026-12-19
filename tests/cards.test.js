@@ -52,3 +52,18 @@ test("scheduling: boxes rise on hits, drop to 0 on a miss, and the deck can run 
   const all = { w: { 0: [4, 1e13], 1: [4, 1e13] } };
   assert.strictEqual(C.pick(all, 2, 0), null);
 });
+
+test("examples.json: each example is a real Vulgate verse that holds its word, read as its headword", () => {
+  const ex = JSON.parse(fs.readFileSync(path.join(ROOT, "examples.json"), "utf8"));
+  const T = require("./lib/texts.js"), WL = require("../tools/wordlist.js");
+  const verses = new Map();
+  for (const b of T.load("bible").books) for (const p of b.paras) verses.set(`${b.entry.code} ${p.k}`, p.t.replace(/[\[\]]/g, "").replace(/\s*\/\s*/g, " ").replace(/\s+/g, " ").trim());
+  const heads = new Set(list.map((x) => x.h));
+  assert.ok(Object.keys(ex).length > 400);
+  for (const [h, x] of Object.entries(ex)) {
+    assert.ok(heads.has(h), h + " is on the word list");
+    assert.strictEqual(verses.get(x.r), x.t, h + ": " + x.r + " reads as given");
+    assert.ok(x.t.includes(x.w), h + ": the verse holds " + x.w);
+    assert.strictEqual(WL.headOf(x.w).text, h, x.w + " is read as " + h);
+  }
+});
