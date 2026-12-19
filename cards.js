@@ -35,7 +35,7 @@
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  let list = null, state = { w: {} }, cur = null, shown = false;
+  let list = null, ex = null, state = { w: {} }, cur = null, shown = false;
   try { const s = JSON.parse(localStorage.getItem("verba-cards") || "null"); if (s && s.w) state = s; } catch (e) {}
   const save = () => { try { localStorage.setItem("verba-cards", JSON.stringify(state)); } catch (e) {} };
 
@@ -55,7 +55,7 @@
       <p class="cardn">${cur.fresh ? "New word" : "Review"} · No. ${cur.i + 1} of ${list.length}</p>
       <p class="cardq" lang="la">${esc(x.h)}</p>
       ${shown
-        ? `<p class="carda">${esc(x.g)}</p><p class="note"><i>${esc(x.p)}</i> · seen ${x.n.toLocaleString("en")} times in the Vulgate<br>as in: <span lang="la">${esc(forms(x))}</span></p>
+        ? `<p class="carda">${esc(x.g)}</p><p class="note"><i>${esc(x.p)}</i> · seen ${x.n.toLocaleString("en")} times in the Vulgate<br>as in: <span lang="la">${esc(forms(x))}</span></p>${ex && ex[x.h] ? `<p class="note" lang="la">${esc(ex[x.h].t)} <span lang="en">(${esc(ex[x.h].r)})</span></p>` : ""}
            <div class="cardbtns"><button type="button" id="cardNo">Missed it</button><button type="button" id="cardYes">Got it</button></div>`
         : `<div class="cardbtns"><button type="button" id="cardShow">Show the meaning</button></div>`}
     </div>`;
@@ -72,6 +72,7 @@
         const r = await fetch("wordlist.json");
         if (!r.ok) throw new Error("HTTP " + r.status);
         list = await r.json();
+        try { const e = await fetch("examples.json"); if (e.ok) ex = await e.json(); } catch (e) {}
       } catch (e) { $("cardBox").innerHTML = `<p class="note">The word list could not be loaded. Check your connection and try again.</p>`; return; }
       drawList();
     }

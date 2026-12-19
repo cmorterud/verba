@@ -26,20 +26,27 @@ function shorten(mean) {
   return out;
 }
 
+// the headword and entry the popup shows first for a form read alone, or null
+function headOf(w) {
+  const groups = L.groupResults(en.analyze(w));
+  if (!groups.length) return null;
+  const g = groups[0];
+  const r = g.items.slice().sort((a, b) => b.score - a.score)[0];
+  const e = g.fam || r.e;
+  if (!e) return null;
+  const hw = g.fam ? en.dictionaryForm(g.fam) : L.headword(r);
+  const text = hw.text || L.displayForm(r);
+  return text && e.mean ? { text, e } : null;
+}
+
 function build() {
   const counts = new Map(), shown = new Map(); // shown: a form as the text spells it (venit, not uenit)
   for (const b of T.load("bible").books) for (const p of b.paras) for (const w of T.words(p.t)) { const n = Engine.norm(w); counts.set(n, (counts.get(n) || 0) + 1); if (!shown.has(n) && !/^\p{Lu}/u.test(w)) shown.set(n, w); }
   const heads = new Map();
   for (const [w, c] of counts) {
-    const groups = L.groupResults(en.analyze(w));
-    if (!groups.length) continue;
-    const g = groups[0];
-    const r = g.items.slice().sort((a, b) => b.score - a.score)[0];
-    const e = g.fam || r.e;
-    if (!e) continue;
-    const hw = g.fam ? en.dictionaryForm(g.fam) : L.headword(r);
-    const text = hw.text || L.displayForm(r);
-    if (!text || !e.mean) continue;
+    const hd = headOf(w);
+    if (!hd) continue;
+    const { text, e } = hd;
     const h = heads.get(text) || { h: text, n: 0, top: 0, e, forms: [] };
     h.n += c;
     if (c > h.top) { h.top = c; h.e = e; }
@@ -57,4 +64,4 @@ if (require.main === module) {
   fs.writeFileSync(path.join(ROOT, "wordlist.json"), JSON.stringify(list));
   console.log(`wordlist.json: ${list.length} words, ${list[0].h} (${list[0].n}) to ${list[list.length - 1].h} (${list[list.length - 1].n})`);
 }
-module.exports = { build };
+module.exports = { build, headOf };
