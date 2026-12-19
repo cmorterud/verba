@@ -15,6 +15,7 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const H = require("./harness.js");
+const { goldRoles } = require("./gold.js");
 const T = require(path.join(H.ROOT, "tests", "lib", "texts.js"));
 
 const args = process.argv.slice(2);
@@ -78,25 +79,7 @@ function ittb(dir) {
   const bySent = new Map();
   for (const t of Bt) { if (!bySent.has(t.sent)) bySent.set(t.sent, []); bySent.get(t.sent).push(t); }
   const roleOf = new Map();
-  for (const toks of bySent.values()) {
-    const parts = toks.flatMap((t) => t.parts), byId = new Map(parts.map((p) => [p.id, p]));
-    const fin = (p) => p.feats.VerbForm === "Fin" && /^(VERB|AUX)$/.test(p.upos);
-    // an infinitive with a subject of its own (accusative + infinitive) is a clause too
-    const accinf = (p) => p.feats.VerbForm === "Inf" && parts.some((q) => q.head === p.id && /^nsubj/.test(q.deprel));
-    // the role a part's dependency gives it, passed on along conjunctions (caelum et terram)
-    const rel = (p, seen = 0) => {
-      if (/^nsubj/.test(p.deprel)) return "S";
-      if (p.deprel === "obj") return "O";
-      if (p.deprel === "conj" && seen < 8) { const h = byId.get(p.head); return h ? rel(h, seen + 1) : null; }
-      return null;
-    };
-    for (const p of parts) {
-      let r = rel(p);
-      // verbs: finite verbs and the participle that a finite form of sum helps (facta est)
-      if (!r && (fin(p) || accinf(p) || parts.some((q) => q.head === p.id && /^aux/.test(q.deprel) && fin(q) && q.lemma === "sum" && /^(Part)$/.test(p.feats.VerbForm || "")))) r = "V";
-      roleOf.set(p, { r, fin: fin(p) || accinf(p) });
-    }
-  }
+  for (const toks of bySent.values()) for (const [p, v] of goldRoles(toks.flatMap((t) => t.parts))) roleOf.set(p, v);
   const sc = new Score();
   const tok = new Map(); // site word key -> treebank token
   for (const [a, b] of pairs) { const s = A[a]; tok.set(`${s.book}|${s.k}|${s.i}`, Bt[b]); }

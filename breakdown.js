@@ -219,8 +219,15 @@
     for (let i = lo; i <= hi; i++) {
       const r = P(i);
       if (!modPos(r) || !r.case || r.case === "X") continue;
-      for (const j of [i - 1, i + 1]) {
-        if (j < lo || j > hi || /[.,]/.test(punct[Math.min(i, j)] || "")) continue;
+      // a neuter word before an infinitive is its article-like helper: ipsum esse, illud intelligere
+      if (r.gender === "N" && /^(NOM|ACC)$/.test(r.case) && i < hi && !/[.,]/.test(punct[i] || "") && P(i + 1).pos === "V" && P(i + 1).mood === "INF") { mod[at(i)] = true; continue; }
+      // the noun may lie one word off, past a little word like autem or enim (unaquaeque autem natura)
+      const PART = /^(autem|enim|vero|quoque|etiam|igitur|tamen|ergo|non|sicut|solum|tantum)$/;
+      const near = [i - 1, i + 1];
+      if (i + 2 <= hi && PART.test(low(words[i + 1]))) near.push(i + 2);
+      if (i - 2 >= lo && PART.test(low(words[i - 1]))) near.push(i - 2);
+      for (const j of near) {
+        if (j < lo || j > hi || /[.,]/.test(punct[Math.min(i, j)] || "") || (Math.abs(i - j) > 1 && /[.,]/.test(punct[Math.min(i, j) + 1] || ""))) continue;
         const q = P(j);
         const head = q.pos === "N" || (q.pos === "PRON" && /^(PERS|REFLEX)$/.test(q.kind || ""));
         if (head && q.case === r.case && (!r.num || r.num === "X" || q.num === "X" || r.num === q.num) && govern[at(i)] === govern[at(j)]) { mod[at(i)] = true; break; }
