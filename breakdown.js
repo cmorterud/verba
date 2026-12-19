@@ -167,6 +167,8 @@
     postquam: "other", antequam: "other", priusquam: "other", quamvis: "other", quando: "other", sicut: "other", etsi: "if", quatenus: "other", quod: "quod" };
   const COORD = new Set(["et", "ac", "atque", "sed", "nec", "neque", "vel", "aut", "autem", "enim", "vero", "igitur", "ergo", "tamen"]);
   const finite = (r) => r && r.pos === "V" && /^(IND|SUB|IMP)$/.test(r.mood || "");
+  // a passive form that is meant as passive (a deponent's -r forms are active in meaning)
+  const passive = (r) => r && r.voice === "PASSIVE" && r.kind !== "DEP";
   const isSum = (r) => r && (r.kind === "TO_BE" || r.head === "sum");
 
   // words: the paragraph's words; rs: each word's readings; punct: after each word, "." for a
@@ -190,6 +192,10 @@
       if (low(words[i]) === "cum" && list.some((x) => x.pos === "PREP") && (rs[i + 1] || []).some((x) => x.case === "ABL" && /^(N|PRON|ADJ)$/.test(x.pos))) {
         r = list.find((x) => x.pos === "PREP"); prepCase = ["ABL"];
       }
+      // a Roman numeral in a reference (I Caeli, III Metaphysicae) is no verb or noun
+      if (/^[IVXLCDM]+$/.test(words[i]) && !(rs[i] || []).some((x) => x.pos === "N")) r = { pos: "X", en: "" };
+      // a capitalised word the dictionary lacks, inside the sentence: a name (Aristoteles, Boetius)
+      if (!r && i > lo && /^[A-ZÆŒ][a-zæœ]{3,}$/.test(words[i])) r = { pos: "N", case: "X", num: "X", gender: "X", en: "" };
       pick[at(i)] = r || { pos: "", en: "" };
     }
     const P = (i) => pick[at(i)];
@@ -204,6 +210,27 @@
         const m = (rs[i] || []).find((x) => /^(ADJ|PRON|VPAR|NUM)$/.test(x.pos) && x.kind !== "REL" && x.case === P(j).case && (!x.num || x.num === P(j).num || P(j).num === "X") &&
           (!x.gender || /^[XC]$/.test(x.gender) || /^[XC]$/.test(P(j).gender || "X") || x.gender === P(j).gender));
         if (m) { pick[at(i)] = m; govern[at(i)] = govern[at(j)]; break; }
+      }
+    }
+    // a word that describes the noun beside it (aliqua res, se ipsum, omnia haec): not a subject or
+    // object itself. It has the noun's case and number, and no comma stands between them.
+    const mod = new Array(n).fill(false);
+    const modPos = (x) => /^(ADJ|VPAR|NUM)$/.test(x.pos) || (x.pos === "PRON" && !/^(REL|PERS|REFLEX|INTERR)$/.test(x.kind || ""));
+    for (let i = lo; i <= hi; i++) {
+      const r = P(i);
+      if (!modPos(r) || !r.case || r.case === "X") continue;
+      // a neuter word before an infinitive is its article-like helper: ipsum esse, illud intelligere
+      if (r.gender === "N" && /^(NOM|ACC)$/.test(r.case) && i < hi && !/[.,]/.test(punct[i] || "") && P(i + 1).pos === "V" && P(i + 1).mood === "INF") { mod[at(i)] = true; continue; }
+      // the noun may lie one word off, past a little word like autem or enim (unaquaeque autem natura)
+      const PART = /^(autem|enim|vero|quoque|etiam|igitur|tamen|ergo|non|sicut|solum|tantum)$/;
+      const near = [i - 1, i + 1];
+      if (i + 2 <= hi && PART.test(low(words[i + 1]))) near.push(i + 2);
+      if (i - 2 >= lo && PART.test(low(words[i - 1]))) near.push(i - 2);
+      for (const j of near) {
+        if (j < lo || j > hi || /[.,]/.test(punct[Math.min(i, j)] || "") || (Math.abs(i - j) > 1 && /[.,]/.test(punct[Math.min(i, j) + 1] || ""))) continue;
+        const q = P(j);
+        const head = q.pos === "N" || (q.pos === "PRON" && /^(PERS|REFLEX)$/.test(q.kind || ""));
+        if (head && q.case === r.case && (!r.num || r.num === "X" || q.num === "X" || r.num === q.num) && govern[at(i)] === govern[at(j)]) { mod[at(i)] = true; break; }
       }
     }
     const opener = (i) => {
@@ -263,8 +290,59 @@
       }
       if (c.to === undefined) c.to = par.verbs[0] !== undefined ? par.verbs[0] : par.w[0];
     }
+    // accusative + infinitive: an accusative word before an infinitive, in a clause that has a verb of its
+    // own, is the infinitive's subject (dicit Deum esse bonum). It becomes a clause of its own hanging
+    // on that verb. Verbs that take a bare infinitive (volo, possum, debeo) make no such clause.
+    const WITH_ACCINF = /^(dico|aio|puto|credo|censeo|existimo|arbitror|opinor|reor|video|audio|sentio|scio|nescio|intelligo|cognosco|cogito|considero|ostendo|demonstro|probo|concludo|confiteor|fateor|nego|affirmo|testor|narro|nuntio|spero|promitto|iubeo|cogo|sino|patior|permitto|prohibeo|facio|invenio|reperio|oportet|decet|constat|apparet|patet|sequitur|accidit|praedico|doceo|ostendit|invenio|dignor|confirmo|defendo|assero|suppono|pono|statuo|necesse|manifestum|contingit|contingo|convenit|convenio|evenit|expedit|opto|fio|ponitur|dicitur|demonstro|appareo|rego|constituo|aestimo|reputo|iudico|judico|autumo|colligo|infero|concedo|admitto|negatur|inquit)$/;
+    // a form of sum that takes one because of what it is joined to: necesse est, impossibile est
+    const NECESSE = /^(necesse|impossibile|possibile|manifestum|verum|falsum|certum|clarum|evidens|convenit|conveniens|oportet|inconveniens|incredibile|mirabile|absurdum|necessarium|opus|fas|nefas|constat|planum|notum|probabile)$/;
+    for (const c of clauses.slice()) {
+      if (!c.verbs.length) continue;
+      const rest = c.w.slice();
+      let moved = null;
+      for (const inf of rest) {
+        const r = P(inf);
+        if (r.pos !== "V" || r.mood !== "INF" || (moved && moved.includes(inf))) continue;
+        // the accusative before it: the nearest unclaimed one, in this clause, with no stop or finite verb between
+        const before = rest.filter((i) => i < inf && i >= inf - 8);
+        let sub;
+        for (let k = before.length - 1; k >= 0; k--) {
+          const i = before[k];
+          if (finite(P(i)) || /[.,]/.test(punct[i] || "") && i !== before[before.length - 1]) break;
+          if (i === c.first && c.kind === "relative") continue;
+          if (govern[at(i)] || mod[at(i)] || !/^(N|PRON|ADJ|NUM)$/.test(P(i).pos) || P(i).kind === "REL") continue;
+          if (P(i).case === "ACC" || (P(i).case === "X" && P(i).pos === "N")) { sub = i; break; }
+          if (!/^(PREP|ADV|CONJ)$/.test(P(i).pos) && P(i).pos !== "ADJ") break;
+        }
+        if (sub === undefined) continue;
+        // the verb it hangs on: the nearest finite verb of the clause
+        const gv = c.verbs.slice().sort((a, b) => Math.abs(a - sub) - Math.abs(b - sub))[0];
+        const needs = isSum(P(gv)) && c.w.some((i) => NECESSE.test(low(words[i])) || (rs[i] || []).some((x) => NECESSE.test(low(x.head))));
+        if (!WITH_ACCINF.test(low(P(gv).head)) && !needs) continue;
+        // its words: from the subject to the infinitive, and what follows it up to a stop, a joining
+        // word, a new clause or a finite verb
+        const own = rest.filter((i) => i >= sub && i <= inf);
+        for (let j = inf + 1; j <= hi && rest.includes(j) && !/[.,]/.test(punct[j - 1] || "") && !opener(j) && !COORD.has(low(words[j])) && !finite(P(j)); j++) own.push(j);
+        const k = mk("acc-inf", c, sub);
+        k.w = own; k.to = gv; k.verbs = [inf]; k.inf = inf; k.sub = sub; k.parent = c.id;
+        c.w = c.w.filter((i) => !own.includes(i));
+        // clauses that hung on a moved word now hang on the new one
+        for (const x of clauses) if (x !== k && x.parent === c.id && own.includes(x.to) && x.id !== k.id) x.parent = k.id;
+        moved = (moved || []).concat(own);
+        rest.splice(0, rest.length, ...rest.filter((i) => !own.includes(i)));
+      }
+    }
     // roles: verbs (with a participle that goes with a form of sum), subjects, objects, links
     for (const c of clauses) {
+      if (c.kind === "acc-inf") {
+        c.roles[c.inf] = "V"; c.roles[c.sub] = "S";
+        // what follows the infinitive: what the subject is (esse bonum) or the infinitive's object
+        const after = c.w.filter((i) => i > c.inf && !govern[at(i)] && !mod[at(i)] && /^(N|PRON|ADJ|NUM)$/.test(P(i).pos) && P(i).kind !== "REL");
+        const link = P(c.inf).kind === "TO_BE" || P(c.inf).head === "sum";
+        const t = after.find((i) => P(i).case === "ACC" || P(i).case === "X" || (rs[i] || []).some((x) => x.case === "ACC" && x.head === P(i).head));
+        if (t !== undefined) c.roles[t] = link ? "C" : "O";
+        continue;
+      }
       for (const v of c.verbs) {
         c.roles[v] = "V";
         // a participle beside a form of sum makes one verb with it (facta est, venturus est), even
@@ -274,21 +352,26 @@
           if (m) { pick[at(j)] = m; govern[at(j)] = false; c.roles[j] = "V"; c.compound = j; break; }
         }
       }
-      if (c.kind !== "main") c.roles[c.first] = "L";
+      if (c.kind !== "main" && c.kind !== "acc-inf") c.roles[c.first] = "L";
       const v = c.verbs[0] !== undefined ? P(c.verbs[0]) : null;
-      const free = c.w.filter((i) => !govern[at(i)] && !c.roles[i] && /^(N|PRON|ADJ|NUM)$/.test(P(i).pos));
+      const free = c.w.filter((i) => !govern[at(i)] && !mod[at(i)] && !c.roles[i] && /^(N|PRON|ADJ|NUM)$/.test(P(i).pos));
       const rel = P(c.first);
       if (v && v.person !== "1" && v.person !== "2") {
         // a relative that could be nominative or accusative (quae, quod) is the object when
         // another word can be the subject
         const can = (i, k) => (rs[i] || []).some((x) => x.case === k && x.head === P(i).head);
         const other = free.find((i) => i !== c.first && can(i, "NOM") && P(i).pos !== "ADJ" && (P(i).num === v.num || P(i).num === "X"));
-        if (c.kind === "relative" && rel.case === "NOM" && other !== undefined && can(c.first, "ACC") && v.voice !== "PASSIVE" && !isSum(v)) {
+        if (c.kind === "relative" && rel.case === "NOM" && other !== undefined && can(c.first, "ACC") && !passive(v) && !isSum(v)) {
           c.roles[other] = "S"; c.roles[c.first] = "O";
         } else if (c.kind === "relative" && rel.case === "NOM") c.roles[c.first] = "S";
         else {
+          // with sum, a describing adjective is what the subject is (bonus est), not the subject; a
+          // word like omnia, alia, multa, ipse still can be one
+          const SUBJ_ADJ = /^(omnis|alius|multus|plures|plurimus|nullus|ullus|totus|ceterus|quidam|quisque|unusquisque|uterque|aliquis|aliqui|quilibet|quivis|ipse|idem|unus|solus)$/;
+          const sumV = isSum(v) && c.compound === undefined;
+          const okAdj = (i) => !sumV || P(i).pos !== "ADJ" || SUBJ_ADJ.test(low(P(i).head));
           const s = free.find((i) => (P(i).case === "NOM" || (P(i).case === "X" && P(i).pos === "N")) && P(i).pos !== "ADJ" && (P(i).num === v.num || P(i).num === "X"))
-            ?? free.find((i) => P(i).case === "NOM" && (P(i).num === v.num || P(i).num === "X"));
+            ?? free.find((i) => P(i).case === "NOM" && okAdj(i) && (P(i).num === v.num || P(i).num === "X"));
           if (s !== undefined) c.roles[s] = "S";
         }
         // a form of sum that links (not the helper of a perfect passive, facta est)
@@ -297,12 +380,33 @@
           if (cmp !== undefined) c.roles[cmp] = "C";
         }
       }
-      if (v && v.voice !== "PASSIVE" && !isSum(v)) {
+      if (v && !passive(v) && !isSum(v)) {
         if (c.kind === "relative" && rel.case === "ACC") c.roles[c.first] = "L";
         const can = (i, k) => (rs[i] || []).some((x) => x.case === k && x.head === P(i).head);
-        const o = free.find((i) => P(i).case === "ACC" && P(i).pos !== "ADJ" && !c.roles[i])
-          ?? free.find((i) => P(i).case === "NOM" && can(i, "ACC") && P(i).pos !== "ADJ" && !c.roles[i]);
+        // a true accusative noun first, then a word like omnia, alia, aliquid, infinita that stands for
+        // things, then a form that could be nominative or accusative (not nos/vos beside a verb in the
+        // 1st or 2nd person: those are its subject)
+        const free1 = (i) => !c.roles[i] && P(i).kind !== "REL";
+        const asNom = (i) => P(i).case === "NOM" && can(i, "ACC") && !(P(i).kind === "PERS" && /^[12]$/.test(v.person));
+        const o = free.find((i) => free1(i) && P(i).case === "ACC" && P(i).pos !== "ADJ") ?? free.find((i) => free1(i) && P(i).case === "ACC") ??
+          free.find((i) => free1(i) && asNom(i) && P(i).pos !== "ADJ") ?? free.find((i) => free1(i) && asNom(i));
         if (o !== undefined) c.roles[o] = "O";
+      }
+    }
+    // the object of an infinitive or a present participle that is not an accusative + infinitive
+    // (veritatem meditari, simul utrumque considerans): an accusative of the clause the verb has not used
+    for (const c of clauses) {
+      if (c.kind === "acc-inf") continue;
+      for (const w of c.w) {
+        const r = P(w);
+        if (!((r.pos === "V" && r.mood === "INF" && !isSum(r)) || (r.pos === "VPAR" && r.voice === "ACTIVE" && r.tense === "PRES"))) continue;
+        const ok = (i) => c.w.includes(i) && !c.roles[i] && !govern[at(i)] && !mod[at(i)] && P(i).kind !== "REL" && /^(N|PRON|ADJ|NUM)$/.test(P(i).pos) && P(i).case === "ACC";
+        const near = [];
+        for (let d = 1; d <= 3; d++) { near.push(w - d); }
+        for (let d = 1; d <= 3; d++) { near.push(w + d); }
+        const gap = (i) => { const [a, b] = i < w ? [i, w] : [w, i]; for (let j = a; j < b; j++) if (/[.,]/.test(punct[j] || "") || finite(P(j)) || opener(j)) return true; return false; };
+        const t = near.find((i) => i >= lo && i <= hi && ok(i) && !gap(i));
+        if (t !== undefined) c.roles[t] = "O";
       }
     }
     // words joined by et/ac/atque to a subject or object share its job: caelum et terram
@@ -325,11 +429,12 @@
       if (c.kind === "relative") notes.push(c.headless ? `${W(c.first)} starts a [[relative]] with no noun before it to describe: read it as “he who, that which”.` : `${W(c.first)}${G(c.first)} starts a [[relative]]. It stands for ${W(c.to)}; its case comes from its job in this clause.`);
       else if (c.kind === "ut") notes.push(`${W(c.first)} starts an [[ut-clause]]${vs.some((v) => P(v).mood === "SUB") ? "; its verb is [[subjunctive]]" : vs.length ? ". Its verb is not subjunctive, so here it means “as, when”" : ""}.`);
       else if (c.kind === "quod") notes.push(`${W(c.first)} here means “that” or “because” (a [[quod]])${c.to === undefined ? ", tying this to the sentence before" : ""}.`);
+      else if (c.kind === "acc-inf") notes.push(`${W(c.sub)}${G(c.sub)} is the subject of the infinitive ${W(c.inf)}${G(c.inf)}: an [[acc-inf]], “that …”. It hangs on ${W(c.to)}.`);
       else if (c.kind !== "main") notes.push(`${W(c.first)}${G(c.first)} starts a clause that hangs on ${c.to !== undefined ? W(c.to) : "the sentence before"}.`);
       if (vs.length) {
         const vv = vs.map((v) => c.compound !== undefined && Math.abs(c.compound - v) === 1 ? `*${words[Math.min(v, c.compound)]} ${words[Math.max(v, c.compound)]}*` : W(v) + G(v));
         notes.push(`${c.kind === "main" && c === clauses[0] ? "Start here: the" : "The"} verb ${vs.length > 1 ? "words are" : "is"} ${vv.join(" and ")}.` +
-          (vs.some((v) => P(v).voice === "PASSIVE") ? " It is [[passive]]." : ""));
+          (vs.some((v) => passive(P(v))) ? " It is [[passive]]." : ""));
       } else notes.push(c.kind === "main" ? "No verb of its own was found here; it may be left out (often a form of *esse*), or be in the next part of the sentence." : "No verb found in this clause; it may be understood from the rest of the sentence.");
       const ss = Object.keys(c.roles).filter((i) => c.roles[i] === "S"), os = Object.keys(c.roles).filter((i) => c.roles[i] === "O");
       const s = ss[0], o = os[0];
@@ -345,7 +450,7 @@
         if (r.pos === "VPAR" && r.case === "ABL" && !govern[at(i)] && c.w.some((j) => j !== i && Math.abs(j - i) <= 3 && /^(N|PRON)$/.test(P(j).pos) && P(j).case === "ABL" && !govern[at(j)])) notes.push(`${W(i)} is an ablative [[participle]] beside an ablative noun: maybe an [[abl-abs]].`);
       }
       c.notes = notes.slice(0, 4);
-      delete c.verbs; delete c.first; delete c.word; delete c.compound; delete c.headless;
+      delete c.inf; delete c.sub; delete c.verbs; delete c.first; delete c.word; delete c.compound; delete c.headless;
     }
     return { w: [lo, hi], auto: true, clauses };
   }
