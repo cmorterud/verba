@@ -15,22 +15,42 @@ Two passes, as in the earlier rounds:
 3. **Cody's list.** If the second read is unsure, says none fits, or fails, the item is not written; it goes
    to `for-cody.txt` with both reads.
 
-## Giving it the key
+## Signing in (no API key needed) or giving it a key
 
-The key is read **only** from the environment variable `ANTHROPIC_API_KEY`. It is never written to a file,
-the run directory, a log or an error message (tests check this). Nothing in the repository holds it.
+The tool makes the SDK's normal zero-argument client, which finds credentials in this order: `ANTHROPIC_API_KEY`,
+`ANTHROPIC_AUTH_TOKEN`, then the browser sign-in that `ant auth login` stores in `~/.config/anthropic`. The tool
+never writes any of them to a file, the run directory, a log or an error message (tests check this). Nothing in
+the repository holds one. Batches are billed to the Claude Console account you sign in with (a Console account is
+separate from claude.ai; use the one with the credit).
 
-Run it on your own computer, where the key stays yours:
+**Step by step on your own computer (browser sign-in, no key):**
 
 ```sh
-cd tools/batch && npm install        # once; only live runs need the SDK
-export ANTHROPIC_API_KEY=...         # your Console API key, in your shell only
+# 1. once: the CLI. macOS: brew install anthropics/tap/ant
+#    any system with Go: go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest   (put Go's bin folder on PATH)
+#    Linux/WSL: the steps at https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+# 2. once: sign in; this opens your browser
+ant auth login
+# 3. check it worked: the Credentials block should show an (active) row
+ant auth status
+# 4. once, in the repository: the SDK this tool uses
+cd tools/batch && npm install && cd ../..
+# 5. make sure no key in your shell overrides the sign-in (a key always wins over a profile)
+unset ANTHROPIC_API_KEY
+# 6. try it: five real requests, then read what happened
+node tools/batch/items/parse.js /tmp/pi --scg 3000 --summa 3000 --test 300
+node tools/batch/batch.js plan parse /tmp/pi/items.json --run /tmp/pr
+node tools/batch/batch.js sample /tmp/pr --n 5 --random --yes
+cat /tmp/pr/sample-pass1/report.txt
 ```
 
-Cloud sessions are a poor place for it: the key would sit in the environment's variables where every session
-and command can read it (Network secrets cannot be used for Anthropic's own API), and the sessions' network
-allowlist does not include `api.anthropic.com`. If you still want threads to run it, add the variable in
-Project settings, Cloud environment, and allow `api.anthropic.com`.
+If you would rather use a key: `export ANTHROPIC_API_KEY=...` (a Console API key) in your shell only. With
+neither a key nor an active sign-in, a live step stops before sending anything and says so; `--mock` needs
+neither. The sign-in expires after a while of disuse: run `ant auth login` again.
+
+Cloud sessions are a poor place for either: a key would sit in the environment's variables where every session
+and command can read it (Network secrets cannot be used for Anthropic's own API), the sign-in is made in a
+browser on your computer, and the sessions' network allowlist does not include `api.anthropic.com`.
 
 ## Steps
 

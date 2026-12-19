@@ -3,5 +3,5 @@
   "private": true,
   "description": "Model review through the Message Batches API. Only the live runs need this package; the tests and --mock do not.",
   "license": "GPL-3.0-or-later",
-  "dependencies": { "@anthropic-ai/sdk": "^1.0.0" }
+  "dependencies": { "@anthropic-ai/sdk": "^1.23.0" }
 }
