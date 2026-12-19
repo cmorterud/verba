@@ -273,3 +273,64 @@ test("sign-in: with no key and no sign-in the first request fails with instructi
   assert.match(s.stderr, /ant auth login/);
   assert.ok(!L.friendlyError(new Error("boom sk-ant-oat01-abcdefghijk")).includes("abcdefghijk"));
 });
+
+test("select --max-unsure: caps only the unsure items, reproducibly, sharing the cap among sources and lengths", () => {
+  const items = Array.from({ length: 300 }, (_, i) => ({ id: `${i % 2 ? "scg" : "summa"} x ${i}`, src: i % 2 ? "scg" : "summa", words: new Array(i % 3 ? 5 : 25).fill("w"), baseline: {} }));
+  const p1 = {};
+  items.forEach((_, i) => { p1[L.customId(i)] = { status: "ok", sure: i >= 200, tokens: [] }; });
+  p1[L.customId(250)] = { status: "failed", why: "cycle" };
+  const job = { ...JOBS.parse, differs: (a, it) => it.id.endsWith(" 299") };
+  const all = L.selectSecond(items, p1, { audit: 0 }, job), cap = L.selectSecond(items, p1, { audit: 0, maxUnsure: 40 }, job);
+  const n = (r, w) => Object.values(r.reasons).filter((x) => x === w).length;
+  assert.strictEqual(n(all, "unsure"), 200);
+  assert.strictEqual(n(cap, "unsure"), 40);
+  assert.strictEqual(cap.unsureLeft, 160);
+  assert.strictEqual(n(cap, "pass1-failed"), 1);
+  assert.strictEqual(n(cap, "disagrees-with-baseline"), 1);
+  assert.deepStrictEqual(cap, L.selectSecond(items, p1, { audit: 0, maxUnsure: 40 }, job));
+  assert.notDeepStrictEqual(cap.reasons, L.selectSecond(items, p1, { audit: 0, maxUnsure: 40, seed: "other" }, job).reasons);
+  // every source/length group is represented, in proportion
+  const groups = {};
+  cap.indexes.filter((i) => cap.reasons[L.customId(i)] === "unsure").forEach((i) => { const k = JOBS.parse.stratum(items[i]); groups[k] = (groups[k] || 0) + 1; });
+  assert.strictEqual(Object.keys(groups).length, 4);
+  assert.ok(Object.values(groups).every((c) => c >= 6 && c <= 14), JSON.stringify(groups));
+  assert.strictEqual(L.selectSecond(items, p1, { audit: 0, maxUnsure: 0 }, job).unsureLeft, 200);
+  assert.strictEqual(L.selectSecond(items, p1, { audit: 0, maxUnsure: 9999 }, job).unsureLeft, 0);
+});
+
+test("retry: resubmits only the failed pass-1 items, merges the new answers, keeps the old file", () => {
+  const dir = tmp(), items = path.join(dir, "items.json"), run = path.join(dir, "run");
+  wj(items, tagItems(20));
+  assert.strictEqual(cli(["plan", "tags", items, "--run", run, "--mock"]).status, 0);
+  assert.strictEqual(cli(["submit", run, "--pass", "1", "--mock"]).status, 0);
+  assert.strictEqual(cli(["collect", run, "--pass", "1", "--mock"]).status, 0);
+  assert.match(cli(["retry", run, "--mock"]).stdout, /No failed items/);
+  const f = path.join(run, "pass1-results.json"), p1 = JSON.parse(fs.readFileSync(f, "utf8")), before = JSON.stringify(p1);
+  for (const i of [2, 7, 11]) p1[L.customId(i)] = { status: "failed", why: "cycle" };
+  fs.writeFileSync(f, JSON.stringify(p1));
+  // without --yes a live retry only prints the estimate
+  const dry = cli(["retry", run], { ANTHROPIC_API_KEY: "sk-ant-test-0000000000" });
+  assert.match(dry.stdout, /3 of 20 items/); assert.match(dry.stdout, /Not submitted/);
+  assert.ok(!JSON.parse(fs.readFileSync(path.join(run, "run.json"), "utf8")).batches.retry1);
+  const r = cli(["retry", run, "--mock"]);
+  assert.strictEqual(r.status, 0, r.stderr);
+  assert.match(r.stdout, /3 of 3 now have an answer; 0 still have none/);
+  const sent = fs.readFileSync(path.join(run, "pass1-retry1-requests.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l).custom_id);
+  assert.deepStrictEqual(sent, [2, 7, 11].map(L.customId));
+  const now = JSON.parse(fs.readFileSync(f, "utf8"));
+  assert.ok(Object.values(now).every((a) => a.status === "ok"));
+  for (const i of [0, 1, 3]) assert.deepStrictEqual(now[L.customId(i)], JSON.parse(before)[L.customId(i)]);
+  assert.ok(fs.existsSync(path.join(run, "pass1-results.before-retry1.json")));
+  const rj = JSON.parse(fs.readFileSync(path.join(run, "run.json"), "utf8"));
+  assert.ok(rj.batches.retry1.collected && rj.batches.retry1.actualUsd > 0);
+  assert.match(cli(["retry", run, "--mock"]).stdout, /No failed items/);
+});
+
+test("select --max-unsure through the CLI, after a retry", () => {
+  const dir = tmp(), items = path.join(dir, "items.json"), run = path.join(dir, "run");
+  wj(items, tagItems(40));
+  cli(["plan", "tags", items, "--run", run, "--mock"]); cli(["submit", run, "--pass", "1", "--mock"]); cli(["collect", run, "--pass", "1", "--mock"]);
+  const all = cli(["select", run, "--audit", "0", "--mock"]).stdout, cap = cli(["select", run, "--audit", "0", "--max-unsure", "3", "--mock"]).stdout;
+  assert.match(all, /"unsure":8/);
+  assert.match(cap, /"unsure":3/); assert.match(cap, /5 more unsure items are not reread/);
+});

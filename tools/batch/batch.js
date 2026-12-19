@@ -6,7 +6,8 @@
 //   node tools/batch/batch.js submit  DIR --pass 1|2 [--yes] [--max-cost USD]
 //   node tools/batch/batch.js collect DIR --pass 1|2 [--wait]
 //   node tools/batch/batch.js sample  DIR [--n 5] [--random] [--seed S] [--pass 1|2] [--yes]   (a few real requests, to inspect)
-//   node tools/batch/batch.js select  DIR [--audit 0.05] [--all] [--seed S] [--disagree 0.5]   (--disagree: parse only)
+//   node tools/batch/batch.js retry   DIR [--yes] [--wait]   (resubmits only pass 1's failed items; run again to collect; merges the answers into pass1-results.json)
+//   node tools/batch/batch.js select  DIR [--audit 0.05] [--all] [--seed S] [--disagree 0.5] [--max-unsure N]   (--disagree: parse only; --max-unsure: read only N random unsure items)
 //   node tools/batch/batch.js finish  DIR [--out FILE]
 //   node tools/batch/batch.js run     <job> <items> --run DIR --mock     (all of it, mock only)
 // Add --mock to any step to use the built-in fake API: no key, no network, no cost.
@@ -66,6 +67,69 @@ async function submit(dir, pass, items) {
   console.log(`submitted ${b.id}`);
 }
 
+async function readResults(api, batchId, items, job) {
+  const out = {}, usage = { input: 0, output: 0 };
+  for await (const r of await api.messages.batches.results(batchId)) {
+    const i = Number(r.custom_id.slice(1));
+    if (r.result.type !== "succeeded") { out[r.custom_id] = { status: "failed", why: r.result.type }; continue; }
+    const m = r.result.message;
+    usage.input += (m.usage && m.usage.input_tokens || 0) + (m.usage && m.usage.cache_creation_input_tokens || 0) + (m.usage && m.usage.cache_read_input_tokens || 0);
+    usage.output += (m.usage && m.usage.output_tokens || 0);
+    out[r.custom_id] = L.parseAnswer(m, job.nOptions ? job.nOptions(items[i]) : 0, job, items[i]);
+  }
+  return { out, usage };
+}
+
+// Pass 1 again, for the items that have no usable answer (failed, cut off, refused, not valid). Only those are sent,
+// to the same model and with the same requests as before. First call: estimate, and with --yes submit them.
+// Next call (or --wait): collect, and replace each failed answer by the new one when the new one is usable.
+// The old results are kept in pass1-results.before-retry<N>.json. Can be repeated while items still fail.
+async function retry(dir) {
+  const { run, items, job } = load(dir);
+  const f1 = P(dir, "pass1-results.json");
+  if (!fs.existsSync(f1)) throw new Error("pass 1 has not been collected yet");
+  const keys = Object.keys(run.batches).filter((k) => /^retry\d+$/.test(k));
+  let key = keys.find((k) => !run.batches[k].collected);
+  let api = null;
+  if (!key) {
+    const p1 = J(f1);
+    const all = L.buildRequests(job, items, 1);
+    const reqs = all.filter((r) => { const a = p1[r.custom_id]; return !a || a.status !== "ok"; });
+    if (!reqs.length) { console.log("No failed items in pass 1: nothing to retry."); return; }
+    const e = L.estimate(reqs, 1, job);
+    console.log(`${reqs.length} of ${items.length} items have no usable pass-1 answer.`);
+    L.printEstimate(e);
+    if (!opt.mock && !opt.yes) { console.log("Not submitted. Re-run with --yes to resubmit just these."); return; }
+    api = client(dir, items);
+    key = "retry" + (keys.length + 1);
+    L.writeJsonl(P(dir, `pass1-${key}-requests.jsonl`), reqs);
+    const b = await api.messages.batches.create({ requests: reqs });
+    run.batches[key] = { id: b.id, submitted: new Date().toISOString(), requests: reqs.length, estimateUsd: e.usd };
+    W(P(dir, "run.json"), run);
+    console.log(`submitted ${b.id}`);
+  }
+  const b = run.batches[key];
+  api = api || client(dir, items);
+  for (;;) {
+    const s = await api.messages.batches.retrieve(b.id);
+    console.log(`batch ${b.id}: ${s.processing_status} ${JSON.stringify(s.request_counts || {})}`);
+    if (s.processing_status === "ended") break;
+    if (!opt.wait) { console.log("Not finished. Run `retry` again later (or add --wait) to collect it."); return; }
+    await sleep(60000);
+  }
+  const { out, usage } = await readResults(api, b.id, items, job);
+  const p1 = J(f1);
+  fs.copyFileSync(f1, P(dir, `pass1-results.before-${key}.json`));
+  let fixed = 0;
+  for (const [cid, a] of Object.entries(out)) if (a.status === "ok") { p1[cid] = a; fixed++; }
+  W(f1, p1);
+  b.collected = new Date().toISOString(); b.actualUsd = L.actualCost(1, usage);
+  W(P(dir, "run.json"), run);
+  const left = Object.values(p1).filter((a) => a.status !== "ok").length;
+  console.log(`retry: ${fixed} of ${Object.keys(out).length} now have an answer; ${left} still have none; billed about ${L.fmtUsd(b.actualUsd)}`);
+  if (left) console.log("Run `retry` again to try those once more, or leave them: `select` sends items with no answer to the second read.");
+}
+
 async function collect(dir, pass) {
   const { run, items, job } = load(dir);
   const b = run.batches[pass];
@@ -78,15 +142,7 @@ async function collect(dir, pass) {
     if (!opt.wait) { console.log("Not finished. Run collect again later (or add --wait)."); return; }
     await sleep(60000);
   }
-  const out = {}, usage = { input: 0, output: 0 };
-  for await (const r of await api.messages.batches.results(b.id)) {
-    const i = Number(r.custom_id.slice(1));
-    if (r.result.type !== "succeeded") { out[r.custom_id] = { status: "failed", why: r.result.type }; continue; }
-    const m = r.result.message;
-    usage.input += (m.usage && m.usage.input_tokens || 0) + (m.usage && m.usage.cache_creation_input_tokens || 0) + (m.usage && m.usage.cache_read_input_tokens || 0);
-    usage.output += (m.usage && m.usage.output_tokens || 0);
-    out[r.custom_id] = L.parseAnswer(m, job.nOptions ? job.nOptions(items[i]) : 0, job, items[i]);
-  }
+  const { out, usage } = await readResults(api, b.id, items, job);
   W(P(dir, `pass${pass}-results.json`), out);
   const vals = Object.values(out), ok = vals.filter((x) => x.status === "ok").length;
   run.batches[pass].collected = new Date().toISOString(); run.batches[pass].actualUsd = L.actualCost(pass, usage);
@@ -97,12 +153,13 @@ async function collect(dir, pass) {
 function select(dir) {
   const { run, items, job } = load(dir);
   const p1 = J(P(dir, "pass1-results.json"));
-  const sel = L.selectSecond(items, p1, { audit: opt.audit != null ? Number(opt.audit) : 0.05, seed: String(opt.seed || "verba"), all: !!opt.all, disagree: opt.disagree != null ? Number(opt.disagree) : undefined }, job);
+  const sel = L.selectSecond(items, p1, { audit: opt.audit != null ? Number(opt.audit) : 0.05, seed: String(opt.seed || "verba"), all: !!opt.all, disagree: opt.disagree != null ? Number(opt.disagree) : undefined, maxUnsure: opt["max-unsure"] != null ? Number(opt["max-unsure"]) : null }, job);
   const reqs = L.buildRequests(job, items, 2).filter((_, i) => sel.indexes.includes(i));
   L.writeJsonl(P(dir, "pass2-requests.jsonl"), reqs);
   W(P(dir, "pass2-select.json"), { reasons: sel.reasons, auditIds: sel.auditIds });
   const count = {}; for (const w of Object.values(sel.reasons)) count[w] = (count[w] || 0) + 1;
   console.log(`${reqs.length} of ${items.length} items go to the second read:`, JSON.stringify(count));
+  if (sel.unsureLeft) console.log(`--max-unsure ${opt["max-unsure"]}: ${sel.unsureLeft} more unsure items are not reread and keep their first-read answer.`);
   if (reqs.length) L.printEstimate(L.estimate(reqs, 2, job));
 }
 
@@ -192,6 +249,7 @@ async function main() {
   if (cmd === "submit") return submit(pos[0], Number(opt.pass));
   if (cmd === "collect") return collect(pos[0], Number(opt.pass));
   if (cmd === "sample") return sample(pos[0], Number(opt.pass || 1));
+  if (cmd === "retry") return retry(pos[0]);
   if (cmd === "select") return select(pos[0]);
   if (cmd === "finish") return finish(pos[0]);
   if (cmd === "run") {
