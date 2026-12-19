@@ -58,9 +58,20 @@ module.exports = {
       const isHead = S.slugWord(hw.text.split(",")[0]) === slug;
       const english = isHead ? "" : L.describe(r, en).english;
       const what = hw.note ? `${hw.text} (${hw.note})` : hw.text;
+      const lemma = hw.text.split(",")[0].trim();
+      const d = isHead ? null : L.describe(r, en);
+      const parse = d ? d.tags.map((t) => t.label).join(", ") : "";
+      // what a searcher for "<word> latin" wants first: the word, that it is Latin, what it means and which form it is
+      const gloss = clip(mean.split(";")[0], 40);
+      const title = isHead
+        ? `${x.w}: Latin for “${gloss}” | Verba`
+        : `${x.w}: Latin for “${english ? clip(english, 34) : gloss}” (form of ${lemma}) | Verba`;
       const description = clip(isHead
-        ? `${what}: ${mean}. See every form, with the endings marked and each one's grammar explained in plain English.`
-        : `${x.w}${english ? ` = “${english}”` : ""}, a form of ${what}: ${mean}. Its grammar explained in plain English, with every form of the word.`, 300);
+        ? `${x.w} is a Latin word meaning “${gloss}”. ${what}: ${mean}. See every form, with the endings marked and each one's grammar explained in plain English.`
+        : `${x.w} is a Latin word${english ? ` meaning “${english}”` : ""}${parse ? `: ${parse} of ${hw.text}` : `, a form of ${hw.text}`}, which means ${clip(mean, 110)}. Grammar explained in plain English, with every form of the word.`, 300);
+      const lead = isHead
+        ? `<p class="lead">${esc(x.w)} is a Latin word meaning “${esc(gloss)}”.</p>`
+        : `<p class="lead">${esc(x.w)} is a Latin word${english ? ` meaning “${esc(english)}”` : ""}. It is ${parse ? `the ${esc(parse)}` : "a form"} of ${words.has(S.slugWord(lemma)) ? `<a href="word/${S.slugWord(lemma)}/">${esc(lemma)}</a>` : esc(lemma)} (${esc(clip(mean.split(";")[0], 60))}).</p>`;
       const p = `word/${slug}/`;
       const letter = slug[0];
       listed.push({ slug, w: x.w, gloss: clip(mean.split(";")[0], 40), letter, head: isHead });
@@ -69,12 +80,12 @@ module.exports = {
         priority: isHead ? ("AB".includes(x.freq) ? 0.6 : 0.5) : 0.5,
         html: page.word({
           path: p,
-          title: S.title.word(x.w),
+          title,
           description,
           word: x.w,
           slug,
           h1: `“${x.w}” in Latin`,
-          out,
+          out: lead + out,
           jsonld: [
             {
               "@context": "https://schema.org", "@type": "DefinedTerm",

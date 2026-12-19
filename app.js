@@ -1006,8 +1006,9 @@ function run(q, push, noHash) {
   const out = $("out");
   // a word page's heading names its word: it goes once another word is looked up
   const dt = $("dTitle");
-  if (dt && slugWord(q) !== dt.dataset.w) dt.remove();
-  document.title = q && mode === "la" ? VerbaSite.title.word(q) : VerbaSite.title.home;
+  const samePage = dt && slugWord(q) === dt.dataset.w; // the generated page keeps its own, fuller title
+  if (dt && !samePage) dt.remove();
+  document.title = samePage && mode === "la" ? firstTitle : q && mode === "la" ? VerbaSite.title.word(q) : VerbaSite.title.home;
   if (!q) { out.innerHTML = ""; $("status").textContent = "Type a word above to begin."; return; }
   $("status").textContent = "";
   if (mode === "en") out.innerHTML = englishHTML(q);
