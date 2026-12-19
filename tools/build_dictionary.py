@@ -102,7 +102,9 @@ for i, l in enumerate(A):
 if os.path.exists(corr_path):
     C = json.load(open(corr_path, encoding="utf-8"))
     for a in C.get("add", []):
-        if "dictline" in a: entries.append(dictline(a["dictline"]))
+        if "dictline" in a:
+            entries.append(dictline(a["dictline"]))
+            if "rank" in a: ranked.append((entries[-1], a["rank"]))  # a rank for an added reading too
         if "inflection" in a: infl.append(inflect(a["inflection"]))
         if "unique" in a:
             form, attrs, mean = a["unique"]

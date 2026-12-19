@@ -1,6 +1,8 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // How right the rule-based breakdown is, as numbers, so each change to breakdown.js shows its effect.
 //
+//   --word esse [--dump 15] prints sentences where that word's role differs: word{treebank/Verba}
+//   --show N lists the N most common misses; with --by-word, grouped by the word itself
 //   node tools/breakdown/measure.js john [--show 20]
 //       against the hand-written John 1:1-18 breakdowns (bible/breakdown/jo.json)
 //   node tools/breakdown/measure.js ittb /tmp/ud/UD_Latin-ITTB [--books 1-1,1-2 | --book-prefix 1-] [--show 20]
@@ -20,8 +22,9 @@ const T = require(path.join(H.ROOT, "tests", "lib", "texts.js"));
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
-const SHOW = Number(opt("--show", 0)), CONF = args.includes("--conf") || args.includes("--key"), key0 = opt("--key", ""), ex = new Map(), conf = new Map(), diff = new Map();
+const WORD = opt("--word", ""), SHOW = Number(opt("--show", 0)), CONF = args.includes("--conf") || args.includes("--key"), key0 = opt("--key", ""), ex = new Map(), conf = new Map(), diff = new Map();
 
+let WORDN = Number(opt("--dump", 15));
 class Score {
   constructor() { this.tp = {}; this.fp = {}; this.fn = {}; this.cc = [0, 0]; this.miss = []; }
   word(role, gold, found, label) {
@@ -39,7 +42,7 @@ class Score {
       console.log(`  ${r}: precision ${pct(p)}  recall ${pct(c)}  F1 ${pct(2 * p * c / (p + c || 1))}   (${tp + fn} gold)`);
     }
     console.log(`  clause count right: ${pct(this.cc[0] / (this.cc[1] || 1))}   (${this.cc[1]} sentences)`);
-    if (SHOW) { const m = new Map(); for (const x of this.miss) m.set(x, (m.get(x) || 0) + 1); console.log("  most common misses:"); for (const [x, n] of [...m].sort((a, b) => b[1] - a[1]).slice(0, SHOW)) console.log(`   ${n}× ${x}`); }
+    if (SHOW) { const m = new Map(); for (const x0 of this.miss) { const x = args.includes("--by-word") ? x0.replace(/ \(.*\)$/, "").toLowerCase() : x0; m.set(x, (m.get(x) || 0) + 1); } console.log("  most common misses:"); for (const [x, n] of [...m].sort((a, b) => b[1] - a[1]).slice(0, SHOW)) console.log(`   ${n}× ${x}`); }
   }
 }
 
@@ -98,8 +101,12 @@ function ittb(dir) {
         fins += gs.some((x) => x.fin) ? 1 : 0;
         // a relative pronoun or other linking word is marked as the link (L), by design, whatever job it has in its clause
         if (found[i] === "L") continue;
+        if (WORD && U.norm(words[i]) === WORD && (g || null) !== (found[i] || null) && WORDN-- > 0) {
+          // show the sentence: each word with the treebank's role / Verba's role where they differ
+          console.log(`${b.id} ${p.k}:${i}  gold ${g || "-"} found ${found[i] || "-"} ::`, ts.map((t, j) => { const gg = (t.parts.map((x) => roleOf.get(x)).filter(Boolean).find((x) => x.r)?.r) || ""; const ff = found[o.lo + j] || ""; return words[o.lo + j] + (gg || ff ? `{${gg}/${ff}}` : ""); }).join(" "));
+        }
         for (const r of ["V", "S", "O"]) sc.word(r, g === r, found[i] === r, `${words[i]} (${b.id} ${p.k}:${i})`);
-        if (CONF && (/^[SO]$/.test(g) || /^[SO]$/.test(found[i])) && g !== found[i]) { const cl = o.s.clauses.find((c) => c.w.includes(i)); const where = !cl ? "?" : !Object.values(cl.roles).includes("V") ? "noV" : Object.values(cl.roles).includes(g) ? "role-taken" : "V"; const key = `[${where}] gold ${g || "-"} ${ts[i - o.lo].parts[0].deprel} ${ts[i - o.lo].parts[0].feats.Case || ""} / found ${found[i] || "-"}`; conf.set(key, (conf.get(key) || 0) + 1); if (key0 && key === key0) { if (opt("--dump", "") && Math.random() < 0.05) console.log(U.norm(words[i]), "::", o.s.clauses.map((c) => c.kind + ":" + c.w.map((j) => words[j] + (c.roles[j] ? "/" + c.roles[j] : "")).join(" ")).join("  ||  ")); const k2 = U.norm(words[i]); ex.set(k2, (ex.get(k2) || 0) + 1); } }
+        if (CONF && (/^[SO]$/.test(g) || /^[SO]$/.test(found[i])) && g !== found[i]) { const cl = o.s.clauses.find((c) => c.w.includes(i)); const where = !cl ? "?" : !Object.values(cl.roles).includes("V") ? "noV" : Object.values(cl.roles).includes(g) ? "role-taken" : "V"; const key = `[${where}] gold ${g || "-"} ${ts[i - o.lo].parts[0].deprel} ${ts[i - o.lo].parts[0].feats.Case || ""} / found ${found[i] || "-"}`; conf.set(key, (conf.get(key) || 0) + 1); if (key0 && key === key0) { if (opt("--dump", "") && Math.random() < Number(process.env.DUMPP || 0.05)) console.log(U.norm(words[i]), "::", o.s.clauses.map((c) => c.kind + ":" + c.w.map((j) => words[j] + (c.roles[j] ? "/" + c.roles[j] : "")).join(" ")).join("  ||  ")); const k2 = U.norm(words[i]); ex.set(k2, (ex.get(k2) || 0) + 1); } }
       }
       const nv = o.s.clauses.filter((c) => Object.values(c.roles).includes("V")).length; sc.count(nv === fins); if (CONF) { const d = nv - fins; if (d === 1 && opt("--dump", "") && Math.random() < 0.02) console.log(o.s.clauses.map((c) => c.kind + ":" + c.w.map((i) => words[i] + (c.roles[i] ? "/" + c.roles[i] : "")).join(" ")).join("  ||  "), "  gold fins", fins); diff.set(d, (diff.get(d) || 0) + 1); }
     }
