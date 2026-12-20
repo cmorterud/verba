@@ -1,0 +1,853 @@
+852 of 93180 distinct words changed (6510 uses)
+671	cognitionem	cognitio, cognitionis = the examination (as the object)	=>	cognitio, cognitionis = the knowledge (as the object)
+645	cognitio	cognitio, cognitionis = the examination (as the subject)	=>	cognitio, cognitionis = the knowledge (as the subject)
+391	cognitione	cognitio, cognitionis = by/with/from the examination	=>	cognitio, cognitionis = by/with/from the knowledge
+291	opinio	opinio, opinionis = the belief (as the subject)	=>	opinio, opinionis = the rumor (as the subject)
+260	prouidentiae	providentia, providentiae = of the foresight	=>	providentia, providentiae = of the providence
+227	cognitionis	cognitio, cognitionis = of the examination	=>	cognitio, cognitionis = of the knowledge
+196	opinionem	opinio, opinionis = the belief (as the object)	=>	opinio, opinionis = the rumor (as the object)
+155	genera	genus, generis = the births (as the subject)	=>	genus, generis = the kinds (as the subject)
+148	prouidentiam	providentia, providentiae = the foresight (as the object)	=>	providentia, providentiae = the providence (as the object)
+95	speculatiua	speculatiuus = lookout	=>	speculatiuus = watch tower
+71	speculatiuis	speculatiuus = lookout	=>	speculatiuus = watch tower
+63	opiniones	opinio, opinionis = the beliefs (as the subject)	=>	opinio, opinionis = the rumors (as the subject)
+61	generibus	genus, generis = to/for the births	=>	genus, generis = to/for the kinds
+51	detractio	detractio, detractionis = the removal (as the subject)	=>	detractio, detractionis = the slander (as the subject)
+44	opinione	opinio, opinionis = by/with/from the belief	=>	opinio, opinionis = by/with/from the rumor
+42	repudii	repudium, repudi = of the repudiation of prospective spouse	=>	repudium, repudi = of the divorce
+42	securitas	securitas, securitatis = the freedom from care (as the subject)	=>	securitas, securitatis = the safety (as the subject)
+41	affectiones	affectio, affectionis = the mental conditions (as the subject)	=>	affectio, affectionis = the affections (as the subject)
+37	coitus	coitus, coitus = the meeting (as the subject)	=>	coitus, coitus = the union (as the subject)
+37	definitur	definio, definire, definivi, definitus = he/she/it is (being) defined	=>	definio, definire, definivi, definitus = he/she/it is (being) determined
+35	nutum	nutus, nutus = the nod (as the object)	=>	nutus, nutus = the command (as the object)
+35	speculatiui	speculatiuus = lookout	=>	speculatiuus = watch tower
+31	impositionem	impositio, impositionis = the application (as the object)	=>	impositio, impositionis = the E:of hands (as the object)
+31	cognitioni	cognitio, cognitionis = to/for the examination	=>	cognitio, cognitionis = to/for the knowledge
+31	speculatiuam	speculatiuus = lookout	=>	speculatiuus = watch tower
+31	obiicitur	objicio, objicere, objeci, objectus = he/she/it is (being) thrown before	=>	objicio, objicere, objeci, objectus = he/she/it is (being) objected
+31	speculatiuus	speculatiuus = lookout	=>	speculatiuus = watch tower
+31	propinquitas	propinquitas, propinquitatis = the nearness (as the subject)	=>	propinquitas, propinquitatis = the relationship (as the subject)
+30	affectio	affectio, affectionis = the mental condition (as the subject)	=>	affectio, affectionis = the affection (as the subject)
+29	ingratus	ingratus, ingrata, ingratum = unpleasant	=>	ingratus, ingrata, ingratum = ungrateful
+28	definit	definio, definire, definivi, definitus = he/she/it defines	=>	definio, definire, definivi, definitus = he/she/it determines
+27	fictio	fictio, fictionis = the fashioning (as the subject)	=>	fictio, fictionis = the pretense (as the subject)
+26	propinquitatem	propinquitas, propinquitatis = the nearness (as the object)	=>	propinquitas, propinquitatis = the relationship (as the object)
+25	speculatiuarum	speculatiuus = lookout	=>	speculatiuus = watch tower
+22	affectionem	affectio, affectionis = the mental condition (as the object)	=>	affectio, affectionis = the affection (as the object)
+21	exequi	exequor, exequi, executus sum = to follow	=>	exequor, exequi, executus sum = to execute
+20	maleficium	maleficium, malefici = the crime (as the subject)	=>	maleficium, malefici = the sorcery (as the subject)
+19	repudium	repudium, repudi = the repudiation of prospective spouse (as the subject)	=>	repudium, repudi = the divorce (as the subject)
+18	definitum	definio, definire, definivi, definitus = to define	=>	definio, definire, definivi, definitus = to determine
+18	aggredi	aggredior, aggredi, aggressus sum = to approach	=>	aggredior, aggredi, aggressus sum = to attack
+18	definiri	definio, definire, definivi, definitus = to be defined	=>	definio, definire, definivi, definitus = to be determined
+18	exequendum	exequor, exequi, executus sum = (needing) to be followed	=>	exequor, exequi, executus sum = (needing) to be executed
+18	praecognitio	cognitio, cognitionis = the examination (as the subject)	=>	cognitio, cognitionis = the knowledge (as the subject)
+17	propinquitatis	propinquitas, propinquitatis = of the nearness	=>	propinquitas, propinquitatis = of the relationship
+17	definiatur	definio, definire, definivi, definitus = he/she/it may be defined	=>	definio, definire, definivi, definitus = he/she/it may be determined
+17	exequitur	exequor, exequi, executus sum = he/she/it follows	=>	exequor, exequi, executus sum = he/she/it executes
+17	affectionis	affectio, affectionis = of the mental condition	=>	affectio, affectionis = of the affection
+17	impositio	impositio, impositionis = the application (as the subject)	=>	impositio, impositionis = the E:of hands (as the subject)
+16	remunerationem	remuneratio, remunerationis = the repaying (as the object)	=>	remuneratio, remunerationis = the recompense (as the object)
+16	opinionis	opinio, opinionis = of the belief	=>	opinio, opinionis = of the rumor
+16	opinioni	opinio, opinionis = to/for the belief	=>	opinio, opinionis = to/for the rumor
+15	detestatur	detestor, detestari, detestatus sum = he/she/it calls down solemn curse on	=>	detestor, detestari, detestatus sum = he/she/it detests
+15	insistere	insisto, insistere, institi = to stand upon	=>	insisto, insistere, institi = to press on
+14	medietate	medietas, medietatis = by/with/from the center point	=>	medietas, medietatis = by/with/from the half
+14	detractione	detractio, detractionis = by/with/from the removal	=>	detractio, detractionis = by/with/from the slander
+14	fictione	fictio, fictionis = by/with/from the fashioning	=>	fictio, fictionis = by/with/from the pretense
+14	securitatem	securitas, securitatis = the freedom from care (as the object)	=>	securitas, securitatis = the safety (as the object)
+14	stipendia	stipendium, stipendi = the tributes (as the subject)	=>	stipendium, stipendi = the pays (as the subject)
+13	nutu	nutus, nutus = by/with/from the nod	=>	nutus, nutus = by/with/from the command
+13	speculatiuas	speculatiuus = lookout	=>	speculatiuus = watch tower
+13	exequuntur	exequor, exequi, executus sum = they follow	=>	exequor, exequi, executus sum = they execute
+13	opinionibus	opinio, opinionis = to/for the beliefs	=>	opinio, opinionis = to/for the rumors
+13	fictionem	fictio, fictionis = the fashioning (as the object)	=>	fictio, fictionis = the pretense (as the object)
+13	exequatur	exequor, exequi, executus sum = he/she/it may follow	=>	exequor, exequi, executus sum = he/she/it may execute
+12	clare	clare, clarius, clarissime = aloud	=>	clare, clarius, clarissime = brightly
+12	conuincitur	convinco, convincere, convici, convictus = he/she/it is (being) conquered	=>	convinco, convincere, convici, convictus = he/she/it is (being) found guilty
+12	stipendium	stipendium, stipendi = the tribute (as the subject)	=>	stipendium, stipendi = the pay (as the subject)
+12	opinionum	opinio, opinionis = of the beliefs	=>	opinio, opinionis = of the rumors
+12	exequens	exequor, exequi, executus sum = following	=>	exequor, exequi, executus sum = executing
+12	exequenda	exequor, exequi, executus sum = (needing) to be followed	=>	exequor, exequi, executus sum = (needing) to be executed
+12	expendere	expendo, expendere, expendi, expensus = to pay	=>	expendo, expendere, expendi, expensus = to pay out
+11	inuidus	invidus, invida, invidum = hateful	=>	invidus, invida, invidum = envious
+11	detractionem	detractio, detractionis = the removal (as the object)	=>	detractio, detractionis = the slander (as the object)
+11	propinquitate	propinquitas, propinquitatis = by/with/from the nearness	=>	propinquitas, propinquitatis = by/with/from the relationship
+11	maleficia	maleficium, malefici = the crimes (as the subject)	=>	maleficium, malefici = the sorceries (as the subject)
+11	conuentio	conventio, conventionis = the assembly of the people (as the subject)	=>	conventio, conventionis = the agreement (as the subject)
+11	configuratum	configuro, configurare, configuravi, configuratus = to mold	=>	configuro, configurare, configuravi, configuratus = to form
+11	impositione	impositio, impositionis = by/with/from the application	=>	impositio, impositionis = by/with/from the E:of hands
+11	flagitia	flagitium, flagiti = the shames (as the subject)	=>	flagitium, flagiti = the scandals (as the subject)
+11	affectionum	affectio, affectionis = of the mental conditions	=>	affectio, affectionis = of the affections
+11	exequentis	exequor, exequi, executus sum = following	=>	exequor, exequi, executus sum = executing
+11	conuictum	convinco, convincere, convici, convictus = to conquer	=>	convinco, convincere, convici, convictus = to find
+10	repudiata	repudio, repudiare, repudiavi, repudiatus = (having been) rejected	=>	repudio, repudiare, repudiavi, repudiatus = (having been) repudiated
+10	illusio	illusio, illusionis = the irony (as the subject)	=>	illusio, illusionis = the mocking (as the subject)
+10	solitarius	solitarius, solitarii = the hermit (as the subject)	=>	solitarius, solitarii = the person living alone (as the subject)
+10	opportunitas	opportunitas, opportunitatis = the convenience (as the subject)	=>	opportunitas, opportunitatis = the opportunity (as the subject)
+10	opportunitatem	opportunitas, opportunitatis = the convenience (as the object)	=>	opportunitas, opportunitatis = the opportunity (as the object)
+10	stipendiis	stipendium, stipendi = to/for the tributes	=>	stipendium, stipendi = to/for the pays
+10	affectione	affectio, affectionis = by/with/from the mental condition	=>	affectio, affectionis = by/with/from the affection
+10	detractiones	detractio, detractionis = the removals (as the subject)	=>	detractio, detractionis = the slanders (as the subject)
+10	paedagogo	paedagogus, paedagogi = to/for the slave	=>	paedagogus, paedagogi = to/for the pedagogue
+10	decimatus	decimo, decimare, decimavi, decimatus = (having been) chosen by lot every tenth man	=>	decimo, decimare, decimavi, decimatus = (having been) made tithe offering
+10	aggreditur	aggredior, aggredi, aggressus sum = he/she/it approaches	=>	aggredior, aggredi, aggressus sum = he/she/it attacks
+10	perturbatur	perturbo, perturbare, perturbavi, perturbatus = he/she/it is (being) confused	=>	perturbo, perturbare, perturbavi, perturbatus = he/she/it is (being) disturbed
+10	torum	torus, tori = the swelling (as the object)	=>	torus, tori = the bed (as the object)
+9	repudiatam	repudio, repudiare, repudiavi, repudiatus = (having been) rejected	=>	repudio, repudiare, repudiavi, repudiatus = (having been) repudiated
+9	siceram	sicera, sicerae = the cider (as the object)	=>	sicera, sicerae = the fermented liquor (as the object)
+9	crebro	creber, crebra, crebrum = thick set	=>	creber, crebra, crebrum = frequent
+9	traductionem	traductio, traductionis = the conducting around (as the object)	=>	traductio, traductionis = the public exposure (as the object)
+9	figmenta	figmentum, figmenti = the figments (as the subject)	=>	figmentum, figmenti = the things formed (as the subject)
+9	cupidi	cupidus, cupida, cupidum = eager	=>	cupidus, cupida, cupidum = greedy
+9	destituta	destituo, destituere, destitui, destitutus = (having been) fixed	=>	destituo, destituere, destitui, destitutus = (having been) left destitute
+9	praetorium	praetorium, praetori = the general's tent (as the subject)	=>	praetorium, praetori = the governor's residence (as the subject)
+9	opportunitate	opportunitas, opportunitatis = by/with/from the convenience	=>	opportunitas, opportunitatis = by/with/from the opportunity
+9	detestetur	detestor, detestari, detestatus sum = he/she/it may call down solemn curse on	=>	detestor, detestari, detestatus sum = he/she/it may detest
+9	perturbat	perturbo, perturbare, perturbavi, perturbatus = he/she/it confuses	=>	perturbo, perturbare, perturbavi, perturbatus = he/she/it disturbs
+9	remuneratio	remuneratio, remunerationis = the repaying (as the subject)	=>	remuneratio, remunerationis = the recompense (as the subject)
+9	remuneratione	remuneratio, remunerationis = by/with/from the repaying	=>	remuneratio, remunerationis = by/with/from the recompense
+9	affectionibus	affectio, affectionis = to/for the mental conditions	=>	affectio, affectionis = to/for the affections
+9	obiiciebatur	objicio, objicere, objeci, objectus = he/she/it was being thrown before	=>	objicio, objicere, objeci, objectus = he/she/it was being objected
+9	configuratur	configuro, configurare, configuravi, configuratus = he/she/it is (being) molded	=>	configuro, configurare, configuravi, configuratus = he/she/it is (being) formed from something
+8	pinnulas	pinnula, pinnulae = the smalls wing (as the object)	=>	pinnula, pinnulae = the little fins (as the object)
+8	obiicit	objicio, objicere, objeci, objectus = he/she/it throws before	=>	objicio, objicere, objeci, objectus = he/she/it objects
+8	abiectionem	abjectio, abjectionis = the dejection (as the object)	=>	abjectio, abjectionis = the outcast (as the object)
+8	arctatur	arcto, arctare, arctavi, arctatus = he/she/it is (being) wedged in	=>	arcto, arctare, arctavi, arctatus = he/she/it is (being) packed
+7	detestari	detestor, detestari, detestatus sum = to call down solemn curse on	=>	detestor, detestari, detestatus sum = to detest
+7	nequiter	nequiter = badly	=>	nequiter = wickedly
+7	medietatem	medietas, medietatis = the center point (as the object)	=>	medietas, medietatis = the half (as the object)
+7	opportunitatibus	opportunitas, opportunitatis = to/for the conveniences	=>	opportunitas, opportunitatis = to/for the opportunities
+7	conuentus	conventus, conventus = the agreement (as the subject)	=>	conventus, conventus = the assembly (as the subject)
+7	paedagogus	paedagogus, paedagogi = the slave (as the subject)	=>	paedagogus, paedagogi = the pedagogue (as the subject)
+7	caliginoso	caliginosus, caliginosa, caliginosum = foggy	=>	caliginosus, caliginosa, caliginosum = obscure
+7	definiendo	definio, definire, definivi, definitus = by defining	=>	definio, definire, definivi, definitus = by determining
+7	cognitiones	cognitio, cognitionis = the examinations (as the subject)	=>	cognitio, cognitionis = the knowledges (as the subject)
+7	caliginosus	caliginosus, caliginosa, caliginosum = foggy	=>	caliginosus, caliginosa, caliginosum = obscure
+7	speculatiuum	speculatiuus = lookout	=>	speculatiuus = watch tower
+7	coercendi	coerceo, coercere, coercui, coercitus = of enclosing	=>	coerceo, coercere, coercui, coercitus = of restraining
+7	exequantur	exequor, exequi, executus sum = they may follow	=>	exequor, exequi, executus sum = they may execute
+7	exequendo	exequor, exequi, executus sum = by following	=>	exequor, exequi, executus sum = by executing
+7	condicto	condico, condicere, condixi, condictus = (having been) agreed	=>	condico, condicere, condixi, condictus = (having been) fixed
+7	definiuit	definio, definire, definivi, definitus = he/she/it defined (or: he/she/it has defined)	=>	definio, definire, definivi, definitus = he/she/it determined (or: he/she/it has determined)
+6	problema	problema, problematis = the problems (as the subject)	=>	problema, problematis = the enigma (as the subject)
+6	stomachum	stomachus, stomachi = the gullet (as the object)	=>	stomachus, stomachi = the stomach (as the object)
+6	cataractas	cataracta, cataractae = the cataracts (as the object)	=>	cataracta, cataractae = the sluices (as the object)
+6	celebritas	celebritas, celebritatis = the crowded conditions (as the subject)	=>	celebritas, celebritatis = the celebration (as the subject)
+6	aerumna	aerumna, aerumnae = the toil (as the subject)	=>	aerumna, aerumnae = the hardship (as the subject)
+6	sincera	sincerus, sincera, sincerum = clean	=>	sincerus, sincera, sincerum = sound
+6	specula	specula, speculae = the lookout (as the subject)	=>	specula, speculae = the watch tower (as the subject)
+6	abiectione	abjectio, abjectionis = by/with/from the dejection	=>	abjectio, abjectionis = by/with/from the outcast
+6	definito	definio, definire, definivi, definitus = (you) define! (in future / as a rule)	=>	definio, definire, definivi, definitus = (you) determine! (in future / as a rule)
+6	supergreditur	supergredior, supergredi, supergressus sum = he/she/it passes over or beyond	=>	supergredior, supergredi, supergressus sum = he/she/it exceeds
+6	definiunt	definio, definire, definivi, definitus = they define	=>	definio, definire, definivi, definitus = they determine
+6	speculabilium	speculabilis = lookout	=>	speculabilis = watch tower
+6	problematibus	problema, problematis = to/for the problems	=>	problema, problematis = to/for the enigmas
+6	destituitur	destituo, destituere, destitui, destitutus = he/she/it is (being) fixed	=>	destituo, destituere, destitui, destitutus = he/she/it is (being) left destitute
+6	conuictu	convinco, convincere, convici, convictus = to conquer	=>	convinco, convincere, convici, convictus = to find
+6	repudiat	repudio, repudiare, repudiavi, repudiatus = he/she/it rejects	=>	repudio, repudiare, repudiavi, repudiatus = he/she/it repudiates
+6	praecognitionem	cognitio, cognitionis = the examination (as the object)	=>	cognitio, cognitionis = the knowledge (as the object)
+6	expendunt	expendo, expendere, expendi, expensus = they pay	=>	expendo, expendere, expendi, expensus = they pay out
+6	fictionis	fictio, fictionis = of the fashioning	=>	fictio, fictionis = of the pretense
+6	repudiare	repudio, repudiare, repudiavi, repudiatus = to reject	=>	repudio, repudiare, repudiavi, repudiatus = to repudiate
+6	repudio	repudium, repudi = to/for the repudiation of prospective spouse	=>	repudium, repudi = to/for the divorce
+5	prolixius	prolixus, prolixa, prolixum = more luxuriant / rather luxuriant	=>	prolixus, prolixa, prolixum = more long / rather long
+5	formidolosus	formidolosus, formidolosa, formidolosum = terrible	=>	formidolosus, formidolosa, formidolosum = fearful
+5	abscondite	abscondite = abstrusely	=>	abscondite = secretly
+5	flagitium	flagitium, flagiti = the shame (as the subject)	=>	flagitium, flagiti = the scandal (as the subject)
+5	aggressus	aggredio, aggredere, aggressi, aggressus = (having been) approached	=>	aggredio, aggredere, aggressi, aggressus = (having been) attacked
+5	figmentum	figmentum, figmenti = the figment (as the subject)	=>	figmentum, figmenti = the thing formed (as the subject)
+5	incolae	incola, incolae = of the inhabitant	=>	incola, incolae = of the resident alien
+5	elati	elatus, elata, elatum = raised	=>	elatus, elata, elatum = head high
+5	nutibus	nutus, nutus = to/for the nods	=>	nutus, nutus = to/for the commands
+5	traductione	traductio, traductionis = by/with/from the conducting around	=>	traductio, traductionis = by/with/from the public exposure
+5	detestanda	detesto, detestare, detestatus = (needing) to be called down solemn curse on	=>	detesto, detestare, detestatus = (needing) to be detested
+5	redditibus	reditus, reditus = to/for the returns	=>	reditus, reditus = to/for the revenues
+5	securitatis	securitas, securitatis = of the freedom from care	=>	securitas, securitatis = of the safety
+5	obiiciuntur	objicio, objicere, objeci, objectus = they are (being) thrown before	=>	objicio, objicere, objeci, objectus = they are (being) objected
+5	expirauit	expiro, expirare, expiravi, expiratus = he/she/it breathed out (or: he/she/it has breathed out)	=>	expiro, expirare, expiravi, expiratus = he/she/it died (or: he/she/it has died)
+5	inquietum	inquietus, inquieta, inquietum = rest	=>	inquietus, inquieta, inquietum = unquiet
+5	figmentis	figmentum, figmenti = to/for the figments	=>	figmentum, figmenti = to/for the things formed
+5	perturbant	perturbo, perturbare, perturbavi, perturbatus = they confuse	=>	perturbo, perturbare, perturbavi, perturbatus = they disturb
+5	nutus	nutus, nutus = the nod (as the subject)	=>	nutus, nutus = the command (as the subject)
+5	speculatiuo	speculatiuus = lookout	=>	speculatiuus = watch tower
+5	definitiue	definio, definire, definivi, definitus = or (having been) defined	=>	definio, definire, definivi, definitus = or (having been) determined
+5	insistit	insisto, insistere, institi = he/she/it stands upon	=>	insisto, insistere, institi = he/she/it presses on
+5	aggrediendum	aggredio, aggredere, aggressi, aggressus = (needing) to be approached	=>	aggredio, aggredere, aggressi, aggressus = (needing) to be attacked
+5	perturbetur	perturbo, perturbare, perturbavi, perturbatus = he/she/it may be confused	=>	perturbo, perturbare, perturbavi, perturbatus = he/she/it may be disturbed
+5	complexum	complexus, complexus = the surrounding (as the object)	=>	complexus, complexus = the clasp (as the object)
+5	traductio	traductio, traductionis = the conducting around (as the subject)	=>	traductio, traductionis = the public exposure (as the subject)
+4	pecudibus	pecus, pecudis = to/for the sheep	=>	pecus, pecudis = to/for the animals
+4	pistorum	pistor, pistoris = of the pounders of far	=>	pistor, pistoris = of the millers
+4	peculium	peculium, peculi = the small savings (as the subject)	=>	peculium, peculi = the private property (as the subject)
+4	feminalia	feminal, feminalis = the female external genitalia parts (as the subject)	=>	feminal, feminalis = the breeches (as the subject)
+4	callide	callide, callidius, callidissime = expertly	=>	callide, callidius, callidissime = cunningly
+4	feminalibus	feminal, feminalis = to/for the female external genitalia parts	=>	feminal, feminalis = to/for the breeches
+4	absumet	absumo, absumere, absumpsi, absumptus = he/she/it will spend	=>	absumo, absumere, absumpsi, absumptus = he/she/it will consume
+4	agrestes	agrestis, agreste = rustic	=>	agrestis, agreste = rude
+4	lenitate	lenitas, lenitatis = by/with/from the smoothness	=>	lenitas, lenitatis = by/with/from the gentleness
+4	rupibus	rupes, rupis = to/for the cliffs	=>	rupes, rupis = to/for the rocks
+4	abiectio	abjectio, abjectionis = the dejection (as the subject)	=>	abjectio, abjectionis = the outcast (as the subject)
+4	detestor	detestor, detestari, detestatus sum = I call down solemn curse on	=>	detestor, detestari, detestatus sum = I detest
+4	ingrati	ingratus, ingrata, ingratum = unpleasant	=>	ingratus, ingrata, ingratum = ungrateful
+4	animaequiores	animaequus, animaequa, animaequum = more composed easily moved / rather composed easily moved	=>	animaequus, animaequa, animaequum = more of good courage / rather of good courage
+4	irrumpere	irrumpo, irrumpere, irrupi, irruptus = to invade	=>	irrumpo, irrumpere, irrupi, irruptus = to break in
+4	curua	curvus, curva, curvum = curved	=>	curvus, curva, curvum = stooped
+4	medietas	medietas, medietatis = the center point (as the subject)	=>	medietas, medietatis = the half (as the subject)
+4	destitutae	destituo, destituere, destitui, destitutus = (having been) fixed	=>	destituo, destituere, destitui, destitutus = (having been) left destitute
+4	adinuicem	adinvicem = in turn	=>	adinvicem = mutually
+4	conuentione	conventio, conventionis = by/with/from the assembly of the people	=>	conventio, conventionis = by/with/from the agreement
+4	complexus	complexus, complexus = the surrounding (as the subject)	=>	complexus, complexus = the clasp (as the subject)
+4	celebritate	celebritas, celebritatis = by/with/from the crowded conditions	=>	celebritas, celebritatis = by/with/from the celebration
+4	definiens	definio, definire, definivi, definitus = defining	=>	definio, definire, definivi, definitus = determining
+4	abolita	aboleo, abolere, abolevi, abolitus = (having been) destroyed	=>	aboleo, abolere, abolevi, abolitus = (having been) put end to. abolish
+4	impositionis	impositio, impositionis = of the application	=>	impositio, impositionis = of the E:of hands
+4	definita	definio, definire, definivi, definitus = (having been) defined	=>	definio, definire, definivi, definitus = (having been) determined
+4	conuinceretur	convinco, convincere, convici, convictus = he/she/it would be conquered	=>	convinco, convincere, convici, convictus = he/she/it would be found guilty
+4	securitate	securitas, securitatis = by/with/from the freedom from care	=>	securitas, securitatis = by/with/from the safety
+4	destitutus	destituo, destituere, destitui, destitutus = (having been) fixed	=>	destituo, destituere, destitui, destitutus = (having been) left destitute
+4	conuincatur	convinco, convincere, convici, convictus = he/she/it may be conquered	=>	convinco, convincere, convici, convictus = he/she/it may be found guilty
+4	obiici	objicio, objicere, objeci, objectus = to be thrown before	=>	objicio, objicere, objeci, objectus = to be objected
+4	deflecti	deflecto, deflectere, deflexi, deflexus = to be bent downwards	=>	deflecto, deflectere, deflexi, deflexus = to be turned
+4	definitam	definio, definire, definivi, definitus = (having been) defined	=>	definio, definire, definivi, definitus = (having been) determined
+4	definire	definio, definire, definivi, definitus = to define	=>	definio, definire, definivi, definitus = to determine
+4	aggrediuntur	aggredior, aggredi, aggressus sum = they approach	=>	aggredior, aggredi, aggressus sum = they attack
+4	exequendam	exequor, exequi, executus sum = (needing) to be followed	=>	exequor, exequi, executus sum = (needing) to be executed
+4	exequendis	exequor, exequi, executus sum = (needing) to be followed	=>	exequor, exequi, executus sum = (needing) to be executed
+4	exequentes	exequor, exequi, executus sum = following	=>	exequor, exequi, executus sum = executing
+4	perturbare	perturbo, perturbare, perturbavi, perturbatus = to confuse	=>	perturbo, perturbare, perturbavi, perturbatus = to disturb
+4	repudiabat	repudio, repudiare, repudiavi, repudiatus = he/she/it was rejecting	=>	repudio, repudiare, repudiavi, repudiatus = he/she/it was repudiating
+4	destituit	destituo, destituere, destitui, destitutus = he/she/it fixed (or: he/she/it has fixed)	=>	destituo, destituere, destitui, destitutus = he/she/it left destitute (or: he/she/it has left destitute)
+4	deprauatur	depravo, depravare, depravavi, depravatus = he/she/it is (being) distorted	=>	depravo, depravare, depravavi, depravatus = he/she/it is (being) depraved
+4	condolens	condoleo, condolere, condolui, condolitus = feeling severe pain	=>	condoleo, condolere, condolui, condolitus = feeling another's pain
+4	detractionis	detractio, detractionis = of the removal	=>	detractio, detractionis = of the slander
+4	repudiatur	repudio, repudiare, repudiavi, repudiatus = he/she/it is (being) rejected	=>	repudio, repudiare, repudiavi, repudiatus = he/she/it is (being) repudiated
+4	definiat	definio, definire, definivi, definitus = he/she/it may define	=>	definio, definire, definivi, definitus = he/she/it may determine
+4	maleficii	maleficium, malefici = of the crime	=>	maleficium, malefici = of the sorcery
+4	expendendo	expendo, expendere, expendi, expensus = by paying	=>	expendo, expendere, expendi, expensus = by paying out
+4	ingrato	ingratus, ingrata, ingratum = unpleasant	=>	ingratus, ingrata, ingratum = ungrateful
+4	ingratum	ingratus, ingrata, ingratum = unpleasant	=>	ingratus, ingrata, ingratum = ungrateful
+4	expendit	expendo, expendere, expendi, expensus = he/she/it paid (or: he/she/it has paid)	=>	expendo, expendere, expendi, expensus = he/she/it paid out (or: he/she/it has paid out)
+4	exequendi	exequor, exequi, executus sum = of following	=>	exequor, exequi, executus sum = of executing
+4	paedagogi	paedagogus, paedagogi = of the slave	=>	paedagogus, paedagogi = of the pedagogue
+4	insistunt	insisto, insistere, institi = they stand upon	=>	insisto, insistere, institi = they press on
+4	decimata	decimo, decimare, decimavi, decimatus = (having been) chosen by lot every tenth man	=>	decimo, decimare, decimavi, decimatus = (having been) made tithe offering
+4	abolentur	aboleo, abolere, abolevi, abolitus = they are (being) destroyed	=>	aboleo, abolere, abolevi, abolitus = they are (being) put end to. abolish
+4	toro	torus, tori = to/for the swelling	=>	torus, tori = to/for the bed
+4	repudiatae	repudio, repudiare, repudiavi, repudiatus = (having been) rejected	=>	repudio, repudiare, repudiavi, repudiatus = (having been) repudiated
+3	aerumnas	aerumna, aerumnae = the toils (as the object)	=>	aerumna, aerumnae = the hardships (as the object)
+3	cataractae	cataracta, cataractae = of the cataract	=>	cataracta, cataractae = of the sluice
+3	siluestri	silvester, silvestris, silvestre = wooded	=>	silvestris, silvestre = wild
+3	condictum	condico, condicere, condixi, condictus = to agree	=>	condico, condicere, condixi, condictus = to fix
+3	perspicuum	perspicuus, perspicua, perspicuum = transparent	=>	perspicuus, perspicua, perspicuum = evident
+3	succrescens	succresco, succrescere, succrevi = coming up	=>	succresco, succrescere, succrevi = growing up
+3	talari	talare, talaris = to/for the winged sandals of Mercury	=>	talare, talaris = to/for the skirts reaching to ankles
+3	detestantur	detestor, detestari, detestatus sum = they call down solemn curse on	=>	detestor, detestari, detestatus sum = they detest
+3	decanos	decanus, decani = the dean (as the subject)	=>	decanus, decani = the chief of ten (as the subject)
+3	externorum	externus, externa, externum = outward	=>	externus, externa, externum = foreign
+3	carbunculus	carbunculus, carbunculi = the live coal (as the subject)	=>	carbunculus, carbunculi = the precious stone (as the subject)
+3	conuicta	convinco, convincere, convici, convictus = (having been) conquered	=>	convinco, convincere, convici, convictus = (having been) found guilty
+3	hyacinthino	hyacinthinus, hyacinthina, hyacinthinum = of to hyacinth	=>	hyacinthinus, hyacinthina, hyacinthinum = hyacinth-colored
+3	thoro	torus, tori = to/for the swelling	=>	torus, tori = to/for the bed
+3	prolixior	prolixus, prolixa, prolixum = more luxuriant / rather luxuriant	=>	prolixus, prolixa, prolixum = more long / rather long
+3	detester	detestor, detestari, detestatus sum = I may call down solemn curse on	=>	detestor, detestari, detestatus sum = I may detest
+3	thorum	torus, tori = the swelling (as the object)	=>	torus, tori = the bed (as the object)
+3	satellites	satelles, satellitis = the attendants (as the subject)	=>	satelles, satellitis = the life guards (as the subject)
+3	sorbitiunculas	sorbitiuncula, sorbitiunculae = the small draughts (as the object)	=>	sorbitiuncula, sorbitiunculae = the messes (as the object)
+3	irrumperent	irrumpo, irrumpere, irrupi, irruptus = they would invade	=>	irrumpo, irrumpere, irrupi, irruptus = they would break in
+3	malignari	maligno, malignare, malignavi, malignatus = to be maligned	=>	maligno, malignare, malignavi, malignatus = to be acted maliciously
+3	speculam	specula, speculae = the lookout (as the object)	=>	specula, speculae = the watch tower (as the object)
+3	crebras	creber, crebra, crebrum = thick set	=>	creber, crebra, crebrum = frequent
+3	satellitibus	satelles, satellitis = to/for the attendants	=>	satelles, satellitis = to/for the life guards
+3	rupes	rupes, rupis = the cliff (as the subject)	=>	rupes, rupis = the rock (as the subject)
+3	cataractarum	cataracta, cataractae = of the cataracts	=>	cataracta, cataractae = of the sluices
+3	inuestigabiles	investigabilis, investigabile = searchable	=>	investigabilis, investigabile = unsearchable
+3	detestabuntur	detestor, detestari, detestatus sum = they will call down solemn curse on	=>	detestor, detestari, detestatus sum = they will detest
+3	cassa	cassus, cassa, cassum = hollow of	=>	cassus, cassa, cassum = useless
+3	langueo	langueo, languere = I am tired	=>	langueo, languere = I am listless
+3	hinnuloque	hinnulus, hinnuli = and to/for the hinny	=>	hinnulus, hinnuli = and to/for the fawn
+3	allocutio	allocutio, allocutionis = the address (as the subject)	=>	allocutio, allocutionis = the consolation (as the subject)
+3	coruscans	corusco, coruscare, coruscavi, coruscatus = brandishing	=>	corusco, coruscare, coruscavi, coruscatus = flashing
+3	disciplinatus	disciplinatus, disciplinata, disciplinatum = disciplined	=>	disciplinatus, disciplinata, disciplinatum = instructed
+3	ingratos	ingratus, ingrata, ingratum = unpleasant	=>	ingratus, ingrata, ingratum = ungrateful
+3	plastes	plastes, plastae = the modeler (as the subject)	=>	plastes, plastae = the creator (as the subject)
+3	maleficiorum	maleficium, malefici = of the crimes	=>	maleficium, malefici = of the sorceries
+3	gurgites	gurges, gurgitis = the whirlpools (as the subject)	=>	gurges, gurgitis = the "flood"s (as the subject)
+3	animaequior	animaequus, animaequa, animaequum = more composed easily moved / rather composed easily moved	=>	animaequus, animaequa, animaequum = more of good courage / rather of good courage
+3	electri	electrum, electri = of the electrum	=>	electrum, electri = of the amber
+3	destitutam	destituo, destituere, destitui, destitutus = (having been) fixed	=>	destituo, destituere, destitui, destitutus = (having been) left destitute
+3	limatus	limo, limare, limavi, limatus = (having been) filed	=>	limo, limare, limavi, limatus = (having been) polished
+3	mancipia	mancipium, mancipi = the possessions (as the subject)	=>	mancipium, mancipi = the slaves (as the subject)
+3	elatus	elatus, elata, elatum = raised	=>	elatus, elata, elatum = head high
+3	inquieti	inquietus, inquieta, inquietum = rest	=>	inquietus, inquieta, inquietum = unquiet
+3	condolere	condoleo, condolere, condolui, condolitus = to feel severe pain	=>	condoleo, condolere, condolui, condolitus = to feel another's pain
+3	inuestigabilis	investigabilis, investigabile = searchable	=>	investigabilis, investigabile = unsearchable
+3	inquietus	inquietus, inquieta, inquietum = rest	=>	inquietus, inquieta, inquietum = unquiet
+3	conuinci	convinco, convincere, convici, convictus = to be conquered	=>	convinco, convincere, convici, convictus = to be found guilty
+3	cognitionibus	cognitio, cognitionis = to/for the examinations	=>	cognitio, cognitionis = to/for the knowledges
+3	repudiandi	repudio, repudiare, repudiavi, repudiatus = of rejecting	=>	repudio, repudiare, repudiavi, repudiatus = of repudiating
+3	perspicuitate	perspicuitat = at/in transparentness	=>	perspicuitat = at/in evidentness
+3	speculabilia	speculabilis = lookout	=>	speculabilis = watch tower
+3	definientes	definio, definire, definivi, definitus = defining	=>	definio, definire, definivi, definitus = determining
+3	conuincendum	convinco, convincere, convici, convictus = (needing) to be conquered	=>	convinco, convincere, convici, convictus = (needing) to be found guilty
+3	cupidus	cupidus, cupida, cupidum = eager	=>	cupidus, cupida, cupidum = greedy
+3	executiuae	exequor, exequi, executus sum = or having followed	=>	exequor, exequi, executus sum = or having executed
+3	repudiantis	repudio, repudiare, repudiavi, repudiatus = rejecting	=>	repudio, repudiare, repudiavi, repudiatus = repudiating
+3	perturbaretur	perturbo, perturbare, perturbavi, perturbatus = he/she/it would be confused	=>	perturbo, perturbare, perturbavi, perturbatus = he/she/it would be disturbed
+3	exequente	exequor, exequi, executus sum = following	=>	exequor, exequi, executus sum = executing
+3	mergat	mergo, mergere, mersi, mersus = he/she/it may dip	=>	mergo, mergere, mersi, mersus = he/she/it may sink
+3	exequentia	exequor, exequi, executus sum = following	=>	exequor, exequi, executus sum = executing
+3	aboleri	aboleo, abolere, abolevi, abolitus = to be destroyed	=>	aboleo, abolere, abolevi, abolitus = to be put end to. abolish
+3	deprauare	depravo, depravare, depravavi, depravatus = to distort	=>	depravo, depravare, depravavi, depravatus = to deprave
+3	conuincuntur	convinco, convincere, convici, convictus = they are (being) conquered	=>	convinco, convincere, convici, convictus = they are (being) found guilty
+3	perturbantes	perturbo, perturbare, perturbavi, perturbatus = confusing	=>	perturbo, perturbare, perturbavi, perturbatus = disturbing
+3	coercendum	coerceo, coercere, coercui, coercitus = (needing) to be enclosed	=>	coerceo, coercere, coercui, coercitus = (needing) to be restrained
+3	expendendum	expendo, expendere, expendi, expensus = (needing) to be paid	=>	expendo, expendere, expendi, expensus = (needing) to be paid out
+3	repudianda	repudio, repudiare, repudiavi, repudiatus = (needing) to be rejected	=>	repudio, repudiare, repudiavi, repudiatus = (needing) to be repudiated
+3	aggrediendi	aggredio, aggredere, aggressi, aggressus = of approaching	=>	aggredio, aggredere, aggressi, aggressus = of attacking
+3	expendenda	expendo, expendere, expendi, expensus = (needing) to be paid	=>	expendo, expendere, expendi, expensus = (needing) to be paid out
+3	configurari	configuro, configurare, configuravi, configuratus = to be molded	=>	configuro, configurare, configuravi, configuratus = to be formed from something
+3	configuramur	configuro, configurare, configuravi, configuratus = we are (being) molded	=>	configuro, configurare, configuravi, configuratus = we are (being) formed from something
+3	configurentur	configuro, configurare, configuravi, configuratus = they may be molded	=>	configuro, configurare, configuravi, configuratus = they may be formed from something
+3	arctari	arcto, arctare, arctavi, arctatus = to be wedged in	=>	arcto, arctare, arctavi, arctatus = to be packed
+3	configurantur	configuro, configurare, configuravi, configuratus = they are (being) molded	=>	configuro, configurare, configuravi, configuratus = they are (being) formed from something
+3	maleficio	maleficium, malefici = to/for the crime	=>	maleficium, malefici = to/for the sorcery
+2	siluestrem	silvester, silvestris, silvestre = wooded	=>	silvestris, silvestre = wild
+2	septentrionem	septentrio, septentrionis = the Big Dipper (as the object)	=>	septentrio, septentrionis = the north (as the object)
+2	agrestibus	agrestis, agreste = rustic	=>	agrestis, agreste = rude
+2	contuderis	contundo, contundere, contudi, contusus = you will have quelled utterly	=>	contundo, contundere, contudi, contusus = you will have pounded to pieces
+2	perspicuae	perspicuus, perspicua, perspicuum = transparent	=>	perspicuus, perspicua, perspicuum = evident
+2	externus	externus, externa, externum = outward	=>	externus, externa, externum = foreign
+2	hyacinthinum	hyacinthinus, hyacinthina, hyacinthinum = of to hyacinth	=>	hyacinthinus, hyacinthina, hyacinthinum = hyacinth-colored
+2	temporaneam	temporaneus, temporanea, temporaneum = opportune	=>	temporaneus, temporanea, temporaneum = early
+2	deprauatus	depravo, depravare, depravavi, depravatus = (having been) distorted	=>	depravo, depravare, depravavi, depravatus = (having been) depraved
+2	agrestia	agrestis, agreste = rustic	=>	agrestis, agreste = rude
+2	coercitus	coerceo, coercere, coercui, coercitus = (having been) enclosed	=>	coerceo, coercere, coercui, coercitus = (having been) restrained
+2	obiiciens	objicio, objicere, objeci, objectus = throwing before	=>	objicio, objicere, objeci, objectus = objecting
+2	concrepabant	concrepo, concrepare, concrepui, concrepitus = they were making noise	=>	concrepo, concrepare, concrepui, concrepitus = they were sounding
+2	conglobati	conglobo, conglobare, conglobavi, conglobatus = (having been) formed into a ball	=>	conglobo, conglobare, conglobavi, conglobatus = (having been) crowded together
+2	insistebant	insisto, insistere, institi = they were standing upon	=>	insisto, insistere, institi = they were pressing on
+2	propinquat	propinquo, propinquare, propinquavi, propinquatus = he/she/it brings near	=>	propinquo, propinquare, propinquavi, propinquatus = he/she/it draws near
+2	ignominiosae	ignominiosus, ignominiosa, ignominiosum = disgraced	=>	ignominiosus, ignominiosa, ignominiosum = disgraceful
+2	deuium	devius, devia, devium = remote	=>	devius, devia, devium = out-of-way
+2	effugium	effugium, effugi = the flight (as the subject)	=>	effugium, effugi = the way of escape (as the subject)
+2	siluestria	silvester, silvestris, silvestre = wooded	=>	silvestris, silvestre = wild
+2	canitiem	canities, canitiei = the white coloring (as the object)	=>	canities, canitiei = the gray hair (as the object)
+2	crebrius	creber, crebra, crebrum = more thick set / rather thick set	=>	creber, crebra, crebrum = more frequent / rather frequent
+2	concrepantes	concrepo, concrepare, concrepui, concrepitus = making noise	=>	concrepo, concrepare, concrepui, concrepitus = sounding
+2	exequeretur	exequor, exequi, executus sum = he/she/it would follow	=>	exequor, exequi, executus sum = he/she/it would execute
+2	posteritatis	posteritas, posteritatis = of the future time	=>	posteritas, posteritatis = of the posterity
+2	contis	contus, conti = to/for the long pole esp.s used on ship)	=>	contus, conti = to/for the lances
+2	intolerabilis	intolerabilis, intolerabile = unable to endure	=>	intolerabilis, intolerabile = insufferable
+2	perturbaret	perturbo, perturbare, perturbavi, perturbatus = he/she/it would confuse	=>	perturbo, perturbare, perturbavi, perturbatus = he/she/it would disturb
+2	condixerant	condico, condicere, condixi, condictus = they had agreed	=>	condico, condicere, condixi, condictus = they had fixed
+2	arctabuntur	arcto, arctare, arctavi, arctatus = they will be wedged in	=>	arcto, arctare, arctavi, arctatus = they will be packed
+2	gurgitum	gurges, gurgitis = of the whirlpools	=>	gurges, gurgitis = of the "flood"s
+2	illusionibus	illusio, illusionis = to/for the ironies	=>	illusio, illusionis = to/for the mockings
+2	rupem	rupes, rupis = the cliff (as the object)	=>	rupes, rupis = the rock (as the object)
+2	incola	incola, incolae = the inhabitant (as the subject)	=>	incola, incolae = the resident alien (as the subject)
+2	intolerabilem	intolerabilis, intolerabile = unable to endure	=>	intolerabilis, intolerabile = insufferable
+2	detestatus	detesto, detestare, detestatus = (having been) called down solemn curse on	=>	detesto, detestare, detestatus = (having been) detested
+2	ascella	ascella, ascellae = the wing (as the subject)	=>	ascella, ascellae = the armpit (as the subject)
+2	inuido	invidus, invida, invidum = hateful	=>	invidus, invida, invidum = envious
+2	hinnuli	hinnulus, hinnuli = of the hinny	=>	hinnulus, hinnuli = of the fawn
+2	conuentiones	conventio, conventionis = the assemblies of the people (as the subject)	=>	conventio, conventionis = the agreements (as the subject)
+2	curuum	curvus, curva, curvum = curved	=>	curvus, curva, curvum = stooped
+2	perturbabat	perturbo, perturbare, perturbavi, perturbatus = he/she/it was confusing	=>	perturbo, perturbare, perturbavi, perturbatus = he/she/it was disturbing
+2	conuitia	convitium, conviti = the noises (as the subject)	=>	convitium, conviti = the reprimands (as the subject)
+2	curuus	curvus, curva, curvum = curved	=>	curvus, curva, curvum = stooped
+2	hospitabitur	hospitor, hospitari, hospitatus sum = he/she/it will be a guest	=>	hospitor, hospitari, hospitatus sum = he/she/it will lodge
+2	condolet	condoleo, condolere, condolui, condolitus = he/she/it feels severe pain	=>	condoleo, condolere, condolui, condolitus = he/she/it feels another's pain
+2	temporaneum	temporaneus, temporanea, temporaneum = opportune	=>	temporaneus, temporanea, temporaneum = early
+2	aerarius	aerarius, aerari = the lowest class citizen (as the subject)	=>	aerarius, aerari = the coppersmith (as the subject)
+2	amantissima	amans, amantis = most loving / very loving	=>	amans, amantis = most beloved to / very beloved to
+2	illusiones	illusio, illusionis = the ironies (as the subject)	=>	illusio, illusionis = the mockings (as the subject)
+2	exaratum	exaro, exarare, exaravi, exaratus = to plow	=>	exaro, exarare, exaravi, exaratus = to note
+2	succrescere	succresco, succrescere, succrevi = to come up	=>	succresco, succrescere, succrevi = to grow up
+2	septentrione	septentrio, septentrionis = by/with/from the Big Dipper	=>	septentrio, septentrionis = by/with/from the north
+2	compages	compages, compagis = the action of binding together (as the subject)	=>	compages, compagis = the joint (as the subject)
+2	temporaneus	temporaneus, temporanea, temporaneum = opportune	=>	temporaneus, temporanea, temporaneum = early
+2	concisionis	concisio, concisionis = of the dividing up	=>	concisio, concisionis = of the cutting to pieces
+2	aurugine	aurugo, auruginis = by/with/from the jaundice	=>	aurugo, auruginis = by/with/from the mildew
+2	maleficiis	maleficium, malefici = to/for the crimes	=>	maleficium, malefici = to/for the sorceries
+2	gurges	gurges, gurgitis = the whirlpool (as the subject)	=>	gurges, gurgitis = the "flood" (as the subject)
+2	congressi	congredior, congredi, congressus sum = having met	=>	congredior, congredi, congressus sum = having joined in battle
+2	perturbabant	perturbo, perturbare, perturbavi, perturbatus = they were confusing	=>	perturbo, perturbare, perturbavi, perturbatus = they were disturbing
+2	abolitae	aboleo, abolere, abolevi, abolitus = (having been) destroyed	=>	aboleo, abolere, abolevi, abolitus = (having been) put end to. abolish
+2	mancipiorum	mancipium, mancipi = of the possessions	=>	mancipium, mancipi = of the slaves
+2	insistentes	insisto, insistere, institi = standing upon	=>	insisto, insistere, institi = pressing on
+2	siluestre	silvestris, silvestre = wooded	=>	silvestris, silvestre = wild
+2	scopis	scopa, scopae = to/for the butcher's brooms	=>	scopa, scopae = to/for the brooms
+2	decimatis	decimo, decimare, decimavi, decimatus = you all choose by lot every tenth man	=>	decimo, decimare, decimavi, decimatus = you all make tithe offering
+2	summiserunt	summitto, summittere, summisi, summissus = they allowed to grow long (or: they have allowed to grow long)	=>	summitto, summittere, summisi, summissus = they lowered (or: they have lowered)
+2	languens	langueo, languere = being tired	=>	langueo, languere = being listless
+2	interemistis	interemo, interemere, interemi, interemptus = you all did away with (or: you all have done away with)	=>	interemo, interemere, interemi, interemptus = you all killed (or: you all have killed)
+2	coriarium	coriarius, coriarii = the leather worker (as the object)	=>	coriarius, coriarii = the tanner (as the object)
+2	hospitatur	hospitor, hospitari, hospitatus sum = he/she/it is a guest	=>	hospitor, hospitari, hospitatus sum = he/she/it lodges
+2	sinceri	sincerus, sincera, sincerum = clean	=>	sincerus, sincera, sincerum = sound
+2	sincere	sincerus, sincera, sincerum = clean	=>	sincerus, sincera, sincerum = sound
+2	configuratus	configuro, configurare, configuravi, configuratus = (having been) molded	=>	configuro, configurare, configuravi, configuratus = (having been) formed from something
+2	inquiete	inquietus, inquieta, inquietum = rest	=>	inquietus, inquieta, inquietum = unquiet
+2	hospitalem	hospitalis, hospitale = of or for a guest	=>	hospitalis, hospitale = hospitable
+2	cupidum	cupidus, cupida, cupidum = eager	=>	cupidus, cupida, cupidum = greedy
+2	compagum	compages, compagis = of the actions of binding together	=>	compages, compagis = of the joints
+2	configurati	configuro, configurare, configuravi, configuratus = (having been) molded	=>	configuro, configurare, configuravi, configuratus = (having been) formed from something
+2	execratis	execror, execrari, execratus sum = having cursed	=>	execror, execrari, execratus sum = having detested
+2	gurgite	gurges, gurgitis = by/with/from the whirlpool	=>	gurges, gurgitis = by/with/from the "flood"
+2	coercere	coerceo, coercere, coercui, coercitus = to enclose	=>	coerceo, coercere, coercui, coercitus = to restrain
+2	securitati	securitas, securitatis = to/for the freedom from care	=>	securitas, securitatis = to/for the safety
+2	deuius	devius, devia, devium = remote	=>	devius, devia, devium = out-of-way
+2	flagitio	flagitium, flagiti = to/for the shame	=>	flagitium, flagiti = to/for the scandal
+2	perturbantur	perturbo, perturbare, perturbavi, perturbatus = they are (being) confused	=>	perturbo, perturbare, perturbavi, perturbatus = they are (being) disturbed
+2	perspicua	perspicuus, perspicua, perspicuum = transparent	=>	perspicuus, perspicua, perspicuum = evident
+2	mergebar	mergo, mergere, mersi, mersus = I was being dipped	=>	mergo, mergere, mersi, mersus = I was being sunk
+2	coercendis	coerceo, coercere, coercui, coercitus = (needing) to be enclosed	=>	coerceo, coercere, coercui, coercitus = (needing) to be restrained
+2	obiiciat	objicio, objicere, objeci, objectus = he/she/it may throw before	=>	objicio, objicere, objeci, objectus = he/she/it may object
+2	perturbor	perturbo, perturbare, perturbavi, perturbatus = I am (being) confused	=>	perturbo, perturbare, perturbavi, perturbatus = I am (being) disturbed
+2	aboleatur	aboleo, abolere, abolevi, abolitus = he/she/it may be destroyed	=>	aboleo, abolere, abolevi, abolitus = he/she/it may be put end to. abolish
+2	deflectitur	deflecto, deflectere, deflexi, deflexus = he/she/it is (being) bent downwards	=>	deflecto, deflectere, deflexi, deflexus = he/she/it is (being) turned
+2	mergimur	mergo, mergere, mersi, mersus = we are (being) dipped	=>	mergo, mergere, mersi, mersus = we are (being) sunk
+2	definientia	definio, definire, definivi, definitus = defining	=>	definio, definire, definivi, definitus = determining
+2	definimus	definio, definire, definivi, definitus = we define	=>	definio, definire, definivi, definitus = we determine
+2	cassae	cassus, cassa, cassum = hollow of	=>	cassus, cassa, cassum = useless
+2	repudiantur	repudio, repudiare, repudiavi, repudiatus = they are (being) rejected	=>	repudio, repudiare, repudiavi, repudiatus = they are (being) repudiated
+2	definiendum	definio, definire, definivi, definitus = (needing) to be defined	=>	definio, definire, definivi, definitus = (needing) to be determined
+2	deprauatam	depravo, depravare, depravavi, depravatus = (having been) distorted	=>	depravo, depravare, depravavi, depravatus = (having been) depraved
+2	cognitionum	cognitio, cognitionis = of the examinations	=>	cognitio, cognitionis = of the knowledges
+2	repudiandum	repudio, repudiare, repudiavi, repudiatus = (needing) to be rejected	=>	repudio, repudiare, repudiavi, repudiatus = (needing) to be repudiated
+2	insistimus	insisto, insistere, institi = we stand upon	=>	insisto, insistere, institi = we press on
+2	affectioni	affectio, affectionis = to/for the mental condition	=>	affectio, affectionis = to/for the affection
+2	repudiari	repudio, repudiare, repudiavi, repudiatus = to be rejected	=>	repudio, repudiare, repudiavi, repudiatus = to be repudiated
+2	condolentis	condoleo, condolere, condolui, condolitus = feeling severe pain	=>	condoleo, condolere, condolui, condolitus = feeling another's pain
+2	detestantem	detesto, detestare, detestatus = calling down solemn curse on	=>	detesto, detestare, detestatus = detesting
+2	conuitium	convitium, conviti = the noise (as the subject)	=>	convitium, conviti = the reprimand (as the subject)
+2	perturbans	perturbo, perturbare, perturbavi, perturbatus = confusing	=>	perturbo, perturbare, perturbavi, perturbatus = disturbing
+2	perturbet	perturbo, perturbare, perturbavi, perturbatus = he/she/it may confuse	=>	perturbo, perturbare, perturbavi, perturbatus = he/she/it may disturb
+2	complexi	complexus, complexus = of the surrounding	=>	complexus, complexus = of the clasp
+2	conuincit	convinco, convincere, convici, convictus = he/she/it conquers	=>	convinco, convincere, convici, convictus = he/she/it finds guilty
+2	speculabilibus	speculabilis = lookout	=>	speculabilis = watch tower
+2	perturbari	perturbo, perturbare, perturbavi, perturbatus = to be confused	=>	perturbo, perturbare, perturbavi, perturbatus = to be disturbed
+2	repudiaret	repudio, repudiare, repudiavi, repudiatus = he/she/it would reject	=>	repudio, repudiare, repudiavi, repudiatus = he/she/it would repudiate
+2	destituatur	destituo, destituere, destitui, destitutus = he/she/it may be fixed	=>	destituo, destituere, destitui, destitutus = he/she/it may be left destitute
+2	coerceretur	coerceo, coercere, coercui, coercitus = he/she/it would be enclosed	=>	coerceo, coercere, coercui, coercitus = he/she/it would be restrained
+2	abolet	aboleo, abolere, abolevi, abolitus = he/she/it destroys	=>	aboleo, abolere, abolevi, abolitus = he/she/it puts end to. abolish
+2	exequeris	exequor, exequi, executus sum = you follow	=>	exequor, exequi, executus sum = you execute
+2	detestandum	detesto, detestare, detestatus = (needing) to be called down solemn curse on	=>	detesto, detestare, detestatus = (needing) to be detested
+2	formidolosi	formidolosus, formidolosa, formidolosum = terrible	=>	formidolosus, formidolosa, formidolosum = fearful
+2	exequerentur	exequor, exequi, executus sum = they would follow	=>	exequor, exequi, executus sum = they would execute
+2	detestantis	detesto, detestare, detestatus = calling down solemn curse on	=>	detesto, detestare, detestatus = detesting
+2	arctetur	arcto, arctare, arctavi, arctatus = he/she/it may be wedged in	=>	arcto, arctare, arctavi, arctatus = he/she/it may be packed
+2	deprauati	depravo, depravare, depravavi, depravatus = (having been) distorted	=>	depravo, depravare, depravavi, depravatus = (having been) depraved
+2	conuincendos	convinco, convincere, convici, convictus = (needing) to be conquered	=>	convinco, convincere, convici, convictus = (needing) to be found guilty
+2	abolendam	aboleo, abolere, abolevi, abolitus = (needing) to be destroyed	=>	aboleo, abolere, abolevi, abolitus = (needing) to be put end to. abolish
+2	deterrentur	deterreo, deterrere, deterrui, deterritus = they are (being) detered	=>	deterreo, deterrere, deterrui, deterritus = they are (being) frightened
+2	conti	contus, conti = of the long pole esp. used on ship)	=>	contus, conti = of the lance
+2	coerceantur	coerceo, coercere, coercui, coercitus = they may be enclosed	=>	coerceo, coercere, coercui, coercitus = they may be restrained
+2	repudians	repudio, repudiare, repudiavi, repudiatus = rejecting	=>	repudio, repudiare, repudiavi, repudiatus = repudiating
+2	abolere	aboleo, abolere, abolevi, abolitus = to destroy	=>	aboleo, abolere, abolevi, abolitus = to put end to. abolish
+2	remunerationis	remuneratio, remunerationis = of the repaying	=>	remuneratio, remunerationis = of the recompense
+2	detractionibus	detractio, detractionis = to/for the removals	=>	detractio, detractionis = to/for the slanders
+2	expenditur	expendo, expendere, expendi, expensus = he/she/it is (being) paid	=>	expendo, expendere, expendi, expensus = he/she/it is (being) paid out
+2	ingratis	ingratus, ingrata, ingratum = unpleasant	=>	ingratus, ingrata, ingratum = ungrateful
+2	expendatur	expendo, expendere, expendi, expensus = he/she/it may be paid	=>	expendo, expendere, expendi, expensus = he/she/it may be paid out
+2	opportunitates	opportunitas, opportunitatis = the conveniences (as the subject)	=>	opportunitas, opportunitatis = the opportunities (as the subject)
+2	aggredienda	aggredio, aggredere, aggressi, aggressus = (needing) to be approached	=>	aggredio, aggredere, aggressi, aggressus = (needing) to be attacked
+2	expendat	expendo, expendere, expendi, expensus = he/she/it may pay	=>	expendo, expendere, expendi, expensus = he/she/it may pay out
+2	detestamur	detestor, detestari, detestatus sum = we call down solemn curse on	=>	detestor, detestari, detestatus sum = we detest
+2	abiectionis	abjectio, abjectionis = of the dejection	=>	abjectio, abjectionis = of the outcast
+2	insistat	insisto, insistere, institi = he/she/it may stand upon	=>	insisto, insistere, institi = he/she/it may press on
+2	insistant	insisto, insistere, institi = they may stand upon	=>	insisto, insistere, institi = they may press on
+2	obiicere	objicio, objicere, objeci, objectus = to throw before	=>	objicio, objicere, objeci, objectus = to object
+2	decimati	decimo, decimare, decimavi, decimatus = (having been) chosen by lot every tenth man	=>	decimo, decimare, decimavi, decimatus = (having been) made tithe offering
+2	interempto	interemo, interemere, interemi, interemptus = (having been) done away with	=>	interemo, interemere, interemi, interemptus = (having been) killed
+2	mersi	mergo, mergere, mersi, mersus = I dipped (or: I have dipped)	=>	mergo, mergere, mersi, mersus = I sank (or: I have sunk)
+2	definiuntur	definio, definire, definivi, definitus = they are (being) defined	=>	definio, definire, definivi, definitus = they are (being) determined
+2	torus	torus, tori = the swelling (as the subject)	=>	torus, tori = the bed (as the subject)
+2	arctatione	arctation = at/in wedging in	=>	arctation = at/in packing
+2	conuictam	convinco, convincere, convici, convictus = (having been) conquered	=>	convinco, convincere, convici, convictus = (having been) found guilty
+2	repudiando	repudio, repudiare, repudiavi, repudiatus = by rejecting	=>	repudio, repudiare, repudiavi, repudiatus = by repudiating
+2	exequendas	exequor, exequi, executus sum = (needing) to be followed	=>	exequor, exequi, executus sum = (needing) to be executed
+2	speculatiuorum	speculatiuus = lookout	=>	speculatiuus = watch tower
+2	deflecteretur	deflecto, deflectere, deflexi, deflexus = he/she/it would be bent downwards	=>	deflecto, deflectere, deflexi, deflexus = he/she/it would be turned
+1	siluestris	silvestris, silvestre = wooded	=>	silvestris, silvestre = wild
+1	complexusque	complexus, complexus = and the surrounding (as the subject)	=>	complexus, complexus = and the clasp (as the subject)
+1	foederari	foedero, foederare, foederavi, foederatus = to be sealed	=>	foedero, foederare, foederavi, foederatus = to be established by treaty
+1	pistor	pistor, pistoris = the pounder of far (as the subject)	=>	pistor, pistoris = the miller (as the subject)
+1	pistoribus	pistor, pistoris = to/for the pounders of far	=>	pistor, pistoris = to/for the millers
+1	pistoria	pistoria = the pounder of far (as the subject)	=>	pistoria = the miller (as the subject)
+1	flagitii	flagitium, flagiti = of the shame	=>	flagitium, flagiti = of the scandal
+1	succreuerit	succresco, succrescere, succrevi = he/she/it will have come up	=>	succresco, succrescere, succrevi = he/she/it will have grown up
+1	condixerat	condico, condicere, condixi, condictus = he/she/it had agreed	=>	condico, condicere, condixi, condictus = he/she/it had fixed
+1	contusum	contundo, contundere, contudi, contusus = to quell	=>	contundo, contundere, contudi, contusus = to pound
+1	speculis	specula, speculae = to/for the lookouts	=>	specula, speculae = to/for the watch towers
+1	coruscante	corusco, coruscare, coruscavi, coruscatus = brandishing	=>	corusco, coruscare, coruscavi, coruscatus = flashing
+1	ascellas	ascella, ascellae = the wings (as the object)	=>	ascella, ascellae = the armpits (as the object)
+1	execrandumque	execror, execrari, execratus sum = and (needing) to be cursed	=>	execror, execrari, execratus sum = and (needing) to be detested
+1	detestare	detestor, detestari, detestatus sum = you call down solemn curse on	=>	detestor, detestari, detestatus sum = you detest
+1	detestaberis	detestor, detestari, detestatus sum = you will call down solemn curse on	=>	detestor, detestari, detestatus sum = you will detest
+1	bubalum	bubalus, bubali = the antelope (as the object)	=>	bubalus, bubali = the wild ox (as the object)
+1	pinnulis	pinnula, pinnulae = to/for the smalls wing	=>	pinnula, pinnulae = to/for the little fins
+1	effugii	effugium, effugi = of the flight	=>	effugium, effugi = of the way of escape
+1	expendi	expendo, expendere, expendi, expensus = to be paid	=>	expendo, expendere, expendi, expensus = to be paid out
+1	absumat	absumo, absumere, absumpsi, absumptus = he/she/it may spend	=>	absumo, absumere, absumpsi, absumptus = he/she/it may consume
+1	amantissimus	amans, amantis = most loving / very loving	=>	amans, amantis = most beloved to / very beloved to
+1	arctauitque	arcto, arctare, arctavi, arctatus = and he/she/it wedged in (or: he/she/it has wedged in)	=>	arcto, arctare, arctavi, arctatus = and he/she/it packed (or: he/she/it has packed)
+1	deuios	devius, devia, devium = remote	=>	devius, devia, devium = out-of-way
+1	conglobatos	conglobo, conglobare, conglobavi, conglobatus = (having been) formed into a ball	=>	conglobo, conglobare, conglobavi, conglobatus = (having been) crowded together
+1	posteritatem	posteritas, posteritatis = the future time (as the object)	=>	posteritas, posteritatis = the posterity (as the object)
+1	exoluistis	exolvo, exolvere, exolvi, exolutus = you all unfastened (or: you all have unfastened)	=>	exolvo, exolvere, exolvi, exolutus = you all paid (or: you all have paid)
+1	exagitabat	exagito, exagitare, exagitavi, exagitatus = he/she/it was driving out	=>	exagito, exagitare, exagitavi, exagitatus = he/she/it was stirring up
+1	exagitat	exagito, exagitare, exagitavi, exagitatus = he/she/it drives out	=>	exagito, exagitare, exagitavi, exagitatus = he/she/it stirs up
+1	casso	cassus, cassa, cassum = hollow of	=>	cassus, cassa, cassum = useless
+1	condixi	condico, condicere, condixi, condictus = I agreed (or: I have agreed)	=>	condico, condicere, condixi, condictus = I fixed (or: I have fixed)
+1	exequemur	exequor, exequi, executus sum = we will follow	=>	exequor, exequi, executus sum = we will execute
+1	aggrediar	aggredior, aggredi, aggressus sum = I will approach	=>	aggredior, aggredi, aggressus sum = I will attack
+1	irrumpentes	irrumpo, irrumpere, irrupi, irruptus = invading	=>	irrumpo, irrumpere, irrupi, irruptus = breaking in
+1	irruperunt	irrumpo, irrumpere, irrupi, irruptus = they invaded (or: they have invaded)	=>	irrumpo, irrumpere, irrupi, irruptus = they broke in (or: they have broken in)
+1	bubalorum	bubalus, bubali = of the antelopes	=>	bubalus, bubali = of the wild oxen
+1	deprauatum	depravo, depravare, depravavi, depravatus = to distort	=>	depravo, depravare, depravavi, depravatus = to deprave
+1	elada	elatus, elata, elatum = raised	=>	elatus, elata, elatum = head high
+1	peculio	peculium, peculi = to/for the small savings	=>	peculium, peculi = to/for the private property
+1	aurugo	aurugo, auruginis = the jaundice (as the subject)	=>	aurugo, auruginis = the mildew (as the subject)
+1	externum	externus, externa, externum = outward	=>	externus, externa, externum = foreign
+1	expendebantur	expendo, expendere, expendi, expensus = they were being paid	=>	expendo, expendere, expendi, expensus = they were being paid out
+1	ignominiosa	ignominiosus, ignominiosa, ignominiosum = disgraced	=>	ignominiosus, ignominiosa, ignominiosum = disgraceful
+1	concrepare	concrepo, concrepare, concrepui, concrepitus = to make noise	=>	concrepo, concrepare, concrepui, concrepitus = to sound
+1	deterrentibus	deterreo, deterrere, deterrui, deterritus = detering	=>	deterreo, deterrere, deterrui, deterritus = frightening
+1	executi	exequor, exequi, executus sum = having followed	=>	exequor, exequi, executus sum = having executed
+1	expendas	expendo, expendere, expendi, expensus = you may pay	=>	expendo, expendere, expendi, expensus = you may pay out
+1	expendet	expendo, expendere, expendi, expensus = he/she/it will pay	=>	expendo, expendere, expendi, expensus = he/she/it will pay out
+1	exoluit	exolvo, exolvere, exolvi, exolutus = he/she/it unfastened (or: he/she/it has unfastened)	=>	exolvo, exolvere, exolvi, exolutus = he/she/it paid (or: he/she/it has paid)
+1	hyacinthini	hyacinthinus, hyacinthina, hyacinthinum = of to hyacinth	=>	hyacinthinus, hyacinthina, hyacinthinum = hyacinth-colored
+1	deprauentur	depravo, depravare, depravavi, depravatus = they may be distorted	=>	depravo, depravare, depravavi, depravatus = they may be depraved
+1	exarentur	exaro, exarare, exaravi, exaratus = they may be plowed or dig up	=>	exaro, exarare, exaravi, exaratus = they may be noted down
+1	arctabitur	arcto, arctare, arctavi, arctatus = he/she/it will be wedged in	=>	arcto, arctare, arctavi, arctatus = he/she/it will be packed
+1	formidolosa	formidolosus, formidolosa, formidolosum = terrible	=>	formidolosus, formidolosa, formidolosum = fearful
+1	maligneris	maligno, malignare, malignavi, malignatus = you may be maligned	=>	maligno, malignare, malignavi, malignatus = you may be acted maliciously
+1	malignantur	maligno, malignare, malignavi, malignatus = they are (being) maligned	=>	maligno, malignare, malignavi, malignatus = they are (being) acted maliciously
+1	supergressae	supergredior, supergredi, supergressus sum = having passed over or beyond	=>	supergredior, supergredi, supergressus sum = having exceeded
+1	execrabantur	execror, execrari, execratus sum = they were cursing	=>	execror, execrari, execratus sum = they were detesting
+1	exoluebam	exolvo, exolvere, exolvi, exolutus = I was unfastening	=>	exolvo, exolvere, exolvi, exolutus = I was paying
+1	malignatus	maligno, malignare, malignavi, malignatus = (having been) maligned	=>	maligno, malignare, malignavi, malignatus = (having been) acted maliciously
+1	anticipauerunt	anticipo, anticipare, anticipavi, anticipatus = they occupied beforehand (or: they have occupied beforehand)	=>	anticipo, anticipare, anticipavi, anticipatus = they anticipated (or: they have anticipated)
+1	anticipent	anticipo, anticipare, anticipavi, anticipatus = they may occupy beforehand	=>	anticipo, anticipare, anticipavi, anticipatus = they may anticipate
+1	malignauerunt	maligno, malignare, malignavi, malignatus = they maligned (or: they have maligned)	=>	maligno, malignare, malignavi, malignatus = they acted maliciously (or: they have acted maliciously)
+1	interemptorum	interemo, interemere, interemi, interemptus = (having been) done away with	=>	interemo, interemere, interemi, interemptus = (having been) killed
+1	hinnulus	hinnulus, hinnuli = the hinny (as the subject)	=>	hinnulus, hinnuli = the fawn (as the subject)
+1	deprauat	depravo, depravare, depravavi, depravatus = he/she/it distorts	=>	depravo, depravare, depravavi, depravatus = he/she/it depraves
+1	detestabitur	detestor, detestari, detestatus sum = he/she/it will call down solemn curse on	=>	detestor, detestari, detestatus sum = he/she/it will detest
+1	ignominiosus	ignominiosus, ignominiosa, ignominiosum = disgraced	=>	ignominiosus, ignominiosa, ignominiosum = disgraceful
+1	canities	canities, canitiei = the white coloring (as the subject)	=>	canities, canitiei = the gray hair (as the subject)
+1	supergressa	supergredior, supergredi, supergressus sum = having passed over or beyond	=>	supergredior, supergredi, supergressus sum = having exceeded
+1	supergressus	supergredior, supergredi, supergressus sum = having passed over or beyond	=>	supergredior, supergredi, supergressus sum = having exceeded
+1	aerumnis	aerumna, aerumnae = to/for the toils	=>	aerumna, aerumnae = to/for the hardships
+1	destitutos	destituo, destituere, destitui, destitutus = (having been) fixed	=>	destituo, destituere, destitui, destitutus = (having been) left destitute
+1	elatae	elatus, elata, elatum = raised	=>	elatus, elata, elatum = head high
+1	areolae	areola, areolae = of the open courtyard	=>	areola, areolae = of the garden plot
+1	areolam	areola, areolae = the open courtyard (as the object)	=>	areola, areolae = the garden plot (as the object)
+1	allocutionem	allocutio, allocutionis = the address (as the object)	=>	allocutio, allocutionis = the consolation (as the object)
+1	aerarios	aerarius, aerari = the lowest class citizens (as the object)	=>	aerarius, aerari = the coppersmiths (as the object)
+1	languente	langueo, languere = being tired	=>	langueo, languere = being listless
+1	languebant	langueo, languere = they were tired	=>	langueo, languere = they were listless
+1	exagitabantur	exagito, exagitare, exagitavi, exagitatus = they were being driven out	=>	exagito, exagitare, exagitavi, exagitatus = they were being stirred up
+1	allocutione	allocutio, allocutionis = by/with/from the address	=>	allocutio, allocutionis = by/with/from the consolation
+1	deflectatis	deflecto, deflectere, deflexi, deflexus = you all may bend downwards	=>	deflecto, deflectere, deflexi, deflexus = you all may turn
+1	execratus	execror, execrari, execratus sum = having cursed	=>	execror, execrari, execratus sum = having detested
+1	deflecte	deflecto, deflectere, deflexi, deflexus = (you) bend downwards!	=>	deflecto, deflectere, deflexi, deflexus = (you) turn!
+1	deprauabitur	depravo, depravare, depravavi, depravatus = he/she/it will be distorted	=>	depravo, depravare, depravavi, depravatus = he/she/it will be depraved
+1	conuitio	convitium, conviti = to/for the noise	=>	convitium, conviti = to/for the reprimand
+1	canitiei	canities, canitiei = of the white coloring	=>	canities, canitiei = of the gray hair
+1	hospitandi	hospitor, hospitari, hospitatus sum = of being a guest	=>	hospitor, hospitari, hospitatus sum = of lodging
+1	carbunculi	carbunculus, carbunculi = of the live coal	=>	carbunculus, carbunculi = of the precious stone
+1	propinquabit	propinquo, propinquare, propinquavi, propinquatus = he/she/it will bring near	=>	propinquo, propinquare, propinquavi, propinquatus = he/she/it will draw near
+1	propinquet	propinquo, propinquare, propinquavi, propinquatus = he/she/it may bring near	=>	propinquo, propinquare, propinquavi, propinquatus = he/she/it may draw near
+1	deflectens	deflecto, deflectere, deflexi, deflexus = bending downwards	=>	deflecto, deflectere, deflexi, deflexus = turning
+1	condolebit	condoleo, condolere, condolui, condolitus = he/she/it will feel severe pain	=>	condoleo, condolere, condolui, condolitus = he/she/it will feel another's pain
+1	abolerentur	aboleo, abolere, abolevi, abolitus = they would be destroyed	=>	aboleo, abolere, abolevi, abolitus = they would be put end to. abolish
+1	detestaris	detestor, detestari, detestatus sum = you call down solemn curse on	=>	detestor, detestari, detestatus sum = you detest
+1	caliginosum	caliginosus, caliginosa, caliginosum = foggy	=>	caliginosus, caliginosa, caliginosum = obscure
+1	scopa	scopa, scopae = the butcher's broom (as the subject)	=>	scopa, scopae = the broom (as the subject)
+1	exara	exaro, exarare, exaravi, exaratus = (you) plow or dig up!	=>	exaro, exarare, exaravi, exaratus = (you) note down!
+1	propinquemus	propinquo, propinquare, propinquavi, propinquatus = we may bring near	=>	propinquo, propinquare, propinquavi, propinquatus = we may draw near
+1	plastae	plastes, plastae = to/for the modeler	=>	plastes, plastae = to/for the creator
+1	caliginosis	caliginosus, caliginosa, caliginosum = foggy	=>	caliginosus, caliginosa, caliginosum = obscure
+1	curui	curvus, curva, curvum = curved	=>	curvus, curva, curvum = stooped
+1	caliginosos	caliginosus, caliginosa, caliginosum = foggy	=>	caliginosus, caliginosa, caliginosum = obscure
+1	foederabitur	foedero, foederare, foederavi, foederatus = he/she/it will be sealed	=>	foedero, foederare, foederavi, foederatus = he/she/it will be established by treaty
+1	concrepabunt	concrepo, concrepare, concrepui, concrepitus = they will make noise	=>	concrepo, concrepare, concrepui, concrepitus = they will sound
+1	auruginem	aurugo, auruginis = the jaundice (as the object)	=>	aurugo, auruginis = the mildew (as the object)
+1	condixerit	condico, condicere, condixi, condictus = he/she/it will have agreed	=>	condico, condicere, condixi, condictus = he/she/it will have fixed
+1	coruscantis	corusco, coruscare, coruscavi, coruscatus = brandishing	=>	corusco, coruscare, coruscavi, coruscatus = flashing
+1	cassam	cassus, cassa, cassum = hollow of	=>	cassus, cassa, cassum = useless
+1	areolis	areola, areolae = to/for the open courtyards	=>	areola, areolae = to/for the garden plots
+1	limati	limo, limare, limavi, limatus = (having been) filed	=>	limo, limare, limavi, limatus = (having been) polished
+1	limate	limo, limare, limavi, limatus = (you all) file!	=>	limo, limare, limavi, limatus = (you all) polish!
+1	propinquantes	propinquo, propinquare, propinquavi, propinquatus = bringing near	=>	propinquo, propinquare, propinquavi, propinquatus = drawing near
+1	coercui	coerceo, coercere, coercui, coercitus = I enclosed (or: I have enclosed)	=>	coerceo, coercere, coercui, coercitus = I restrained (or: I have restrained)
+1	contos	contus, conti = the long pole esp. used on ship) (as the subject)	=>	contus, conti = the lance (as the subject)
+1	externos	externus, externa, externum = outward	=>	externus, externa, externum = foreign
+1	foederabuntur	foedero, foederare, foederavi, foederatus = they will be sealed	=>	foedero, foederare, foederavi, foederatus = they will be established by treaty
+1	congredietur	congredior, congredi, congressus sum = he/she/it will meet	=>	congredior, congredi, congressus sum = he/she/it will join in battle
+1	conuicerat	convinco, convincere, convici, convictus = he/she/it had conquered	=>	convinco, convincere, convici, convictus = he/she/it had found guilty
+1	amantissimas	amans, amantis = most loving / very loving	=>	amans, amantis = most beloved to / very beloved to
+1	bubalis	bubalus, bubali = to/for the antelopes	=>	bubalus, bubali = to/for the wild oxen
+1	deterreat	deterreo, deterrere, deterrui, deterritus = he/she/it may deter	=>	deterreo, deterrere, deterrui, deterritus = he/she/it may frighten
+1	perturbabuntur	perturbo, perturbare, perturbavi, perturbatus = they will be confused	=>	perturbo, perturbare, perturbavi, perturbatus = they will be disturbed
+1	deterrebit	deterreo, deterrere, deterrui, deterritus = he/she/it will deter	=>	deterreo, deterrere, deterrui, deterritus = he/she/it will frighten
+1	figmento	figmentum, figmenti = to/for the figment	=>	figmentum, figmenti = to/for the thing formed
+1	deterrere	deterreo, deterrere, deterrui, deterritus = to deter	=>	deterreo, deterrere, deterrui, deterritus = to frighten
+1	concisione	concisio, concisionis = by/with/from the dividing up	=>	concisio, concisionis = by/with/from the cutting to pieces
+1	definierunt	definio, definire, definivi, definitus = they defined (or: they have defined)	=>	definio, definire, definivi, definitus = they determined (or: they have determined)
+1	formidolosis	formidolosus, formidolosa, formidolosum = terrible	=>	formidolosus, formidolosa, formidolosum = fearful
+1	anticipemus	anticipo, anticipare, anticipavi, anticipatus = we may occupy beforehand	=>	anticipo, anticipare, anticipavi, anticipatus = we may anticipate
+1	destituens	destituo, destituere, destitui, destitutus = fixing	=>	destituo, destituere, destitui, destitutus = leaving destitute
+1	hospitalis	hospitalis, hospitale = of or for a guest	=>	hospitalis, hospitale = hospitable
+1	exolues	exolvo, exolvere, exolvi, exolutus = you will unfasten	=>	exolvo, exolvere, exolvi, exolutus = you will pay
+1	interemerunt	interemo, interemere, interemi, interemptus = they did away with (or: they have done away with)	=>	interemo, interemere, interemi, interemptus = they killed (or: they have killed)
+1	congressis	congredior, congredi, congressus sum = having met	=>	congredior, congredi, congressus sum = having joined in battle
+1	conuentionem	conventio, conventionis = the assembly of the people (as the object)	=>	conventio, conventionis = the agreement (as the object)
+1	congressuri	congredior, congredi, congressus sum = about to meet	=>	congredior, congredi, congressus sum = about to join in battle
+1	celebritatem	celebritas, celebritatis = the crowded conditions (as the object)	=>	celebritas, celebritatis = the celebration (as the object)
+1	mergi	mergo, mergere, mersi, mersus = to be dipped	=>	mergo, mergere, mersi, mersus = to be sunk
+1	aerumnae	aerumna, aerumnae = of the toil	=>	aerumna, aerumnae = of the hardship
+1	prolixae	prolixus, prolixa, prolixum = luxuriant	=>	prolixus, prolixa, prolixum = long
+1	expirasset	expiro, expirare, expiravi, expiratus = he/she/it would have breathed out	=>	expiro, expirare, expiravi, expiratus = he/she/it would have died
+1	mergerentur	mergo, mergere, mersi, mersus = they would be dipped	=>	mergo, mergere, mersi, mersus = they would be sunk
+1	languentium	langueo, languere = being tired	=>	langueo, languere = being listless
+1	coriarii	coriarius, coriarii = of the leather worker	=>	coriarius, coriarii = of the tanner
+1	summitti	summitto, summittere, summisi, summissus = to be allowed to grow long	=>	summitto, summittere, summisi, summissus = to be lowered
+1	mergeretur	mergo, mergere, mersi, mersus = he/she/it would be dipped	=>	mergo, mergere, mersi, mersus = he/she/it would be sunk
+1	hospitaremur	hospitor, hospitari, hospitatus sum = we would be a guest	=>	hospitor, hospitari, hospitatus sum = we would lodge
+1	obiiciebant	objicio, objicere, objeci, objectus = they were throwing before	=>	objicio, objicere, objeci, objectus = they were objecting
+1	obiicientes	objicio, objicere, objeci, objectus = throwing before	=>	objicio, objicere, objeci, objectus = objecting
+1	summittentes	summitto, summittere, summisi, summissus = allowing to grow long	=>	summitto, summittere, summisi, summissus = lowering
+1	elatos	elatus, elata, elatum = raised	=>	elatus, elata, elatum = head high
+1	paedagogorum	paedagogus, paedagogi = of the slaves	=>	paedagogus, paedagogi = of the pedagogues
+1	hospitor	hospitor, hospitari, hospitatus sum = I am a guest	=>	hospitor, hospitari, hospitatus sum = I lodge
+1	destituimur	destituo, destituere, destitui, destitutus = we are (being) fixed	=>	destituo, destituere, destitui, destitutus = we are (being) left destitute
+1	lenitatis	lenitas, lenitatis = of the smoothness	=>	lenitas, lenitatis = of the gentleness
+1	concisionem	concisio, concisionis = the dividing up (as the object)	=>	concisio, concisionis = the cutting to pieces (as the object)
+1	supergrediatur	supergredior, supergredi, supergressus sum = he/she/it may pass over or beyond	=>	supergredior, supergredi, supergressus sum = he/she/it may exceed
+1	inquietos	inquietus, inquieta, inquietum = rest	=>	inquietus, inquieta, inquietum = unquiet
+1	mergunt	mergo, mergere, mersi, mersus = they dip	=>	mergo, mergere, mersi, mersus = they sink
+1	thorus	torus, tori = the swelling (as the subject)	=>	torus, tori = the bed (as the subject)
+1	coerceat	coerceo, coercere, coercui, coercitus = he/she/it may enclose	=>	coerceo, coercere, coercui, coercitus = he/she/it may restrain
+1	hospitales	hospitalis, hospitale = of or for a guest	=>	hospitalis, hospitale = hospitable
+1	exagitatae	exagito, exagitare, exagitavi, exagitatus = (having been) driven out	=>	exagito, exagitare, exagitavi, exagitatus = (having been) stirred up
+1	sinceram	sincerus, sincera, sincerum = clean	=>	sincerus, sincera, sincerum = sound
+1	deprauant	depravo, depravare, depravavi, depravatus = they distort	=>	depravo, depravare, depravavi, depravatus = they deprave
+1	nutuque	nutus, nutus = and by/with/from the nod	=>	nutus, nutus = and by/with/from the command
+1	stomachi	stomachus, stomachi = of the gullet	=>	stomachus, stomachi = of the stomach
+1	formidolosum	formidolosus, formidolosa, formidolosum = terrible	=>	formidolosus, formidolosa, formidolosum = fearful
+1	figmentorum	figmentum, figmenti = of the figments	=>	figmentum, figmenti = of the things formed
+1	paedagogum	paedagogus, paedagogi = the slave (as the object)	=>	paedagogus, paedagogi = the pedagogue (as the object)
+1	paedagogis	paedagogus, paedagogi = to/for the slaves	=>	paedagogus, paedagogi = to/for the pedagogues
+1	flagitiorum	flagitium, flagiti = of the shames	=>	flagitium, flagiti = of the scandals
+1	aerumnam	aerumna, aerumnae = the toil (as the object)	=>	aerumna, aerumnae = the hardship (as the object)
+1	repudietur	repudio, repudiare, repudiavi, repudiatus = he/she/it may be rejected	=>	repudio, repudiare, repudiavi, repudiatus = he/she/it may be repudiated
+1	perturbarent	perturbo, perturbare, perturbavi, perturbatus = they would confuse	=>	perturbo, perturbare, perturbavi, perturbatus = they would disturb
+1	perturbabar	perturbo, perturbare, perturbavi, perturbatus = I was being confused	=>	perturbo, perturbare, perturbavi, perturbatus = I was being disturbed
+1	detestans	detesto, detestare, detestatus = calling down solemn curse on	=>	detesto, detestare, detestatus = detesting
+1	exagitassem	exagito, exagitare, exagitavi, exagitatus = I would have driven out	=>	exagito, exagitare, exagitavi, exagitatus = I would have stirred up
+1	conuincente	convinco, convincere, convici, convictus = conquering	=>	convinco, convincere, convici, convictus = finding guilty
+1	thori	torus, tori = of the swelling	=>	torus, tori = of the bed
+1	detestatum	detesto, detestare, detestatus = to call	=>	detesto, detestare, detestatus = to detest
+1	repudiaui	repudio, repudiare, repudiavi, repudiatus = I rejected (or: I have rejected)	=>	repudio, repudiare, repudiavi, repudiatus = I repudiated (or: I have repudiated)
+1	deflexeram	deflecto, deflectere, deflexi, deflexus = I had bent downwards	=>	deflecto, deflectere, deflexi, deflexus = I had turned
+1	detestarer	detestor, detestari, detestatus sum = I would call down solemn curse on	=>	detestor, detestari, detestatus sum = I would detest
+1	definiebam	definio, definire, definivi, definitus = I was defining	=>	definio, definire, definivi, definitus = I was determining
+1	flagitiis	flagitium, flagiti = to/for the shames	=>	flagitium, flagiti = to/for the scandals
+1	lenitati	lenitas, lenitatis = to/for the smoothness	=>	lenitas, lenitatis = to/for the gentleness
+1	detestandam	detesto, detestare, detestatus = (needing) to be called down solemn curse on	=>	detesto, detestare, detestatus = (needing) to be detested
+1	irrumpunt	irrumpo, irrumpere, irrupi, irruptus = they invade	=>	irrumpo, irrumpere, irrupi, irruptus = they break in
+1	detestabar	detestor, detestari, detestatus sum = I was calling down solemn curse on	=>	detestor, detestari, detestatus sum = I was detesting
+1	crebrae	creber, crebra, crebrum = thick set	=>	creber, crebra, crebrum = frequent
+1	propinquabam	propinquo, propinquare, propinquavi, propinquatus = I was bringing near	=>	propinquo, propinquare, propinquavi, propinquatus = I was drawing near
+1	detestantibus	detesto, detestare, detestatus = calling down solemn curse on	=>	detesto, detestare, detestatus = detesting
+1	conuincere	convinco, convincere, convici, convictus = to conquer	=>	convinco, convincere, convici, convictus = to find guilty
+1	detestaretur	detestor, detestari, detestatus sum = he/she/it would call down solemn curse on	=>	detestor, detestari, detestatus sum = he/she/it would detest
+1	detestantes	detesto, detestare, detestatus = calling down solemn curse on	=>	detesto, detestare, detestatus = detesting
+1	conglobata	conglobo, conglobare, conglobavi, conglobatus = (having been) formed into a ball	=>	conglobo, conglobare, conglobavi, conglobatus = (having been) crowded together
+1	conglobaretur	conglobo, conglobare, conglobavi, conglobatus = he/she/it would be formed into a ball	=>	conglobo, conglobare, conglobavi, conglobatus = he/she/it would be crowded together
+1	irrumpat	irrumpo, irrumpere, irrupi, irruptus = he/she/it may invade	=>	irrumpo, irrumpere, irrupi, irruptus = he/she/it may break in
+1	sincerissima	sincerus, sincera, sincerum = most clean / very clean	=>	sincerus, sincera, sincerum = most sound / very sound
+1	remerguntur	mergo, mergere, mersi, mersus = they are (being) dipped	=>	mergo, mergere, mersi, mersus = they are (being) sunk
+1	crebris	creber, crebra, crebrum = thick set	=>	creber, crebra, crebrum = frequent
+1	conuincis	convinco, convincere, convici, convictus = you conquer	=>	convinco, convincere, convici, convictus = you find guilty
+1	absumebant	absumo, absumere, absumpsi, absumptus = they were spending	=>	absumo, absumere, absumpsi, absumptus = they were consuming
+1	perturbauerat	perturbo, perturbare, perturbavi, perturbatus = he/she/it had confused	=>	perturbo, perturbare, perturbavi, perturbatus = he/she/it had disturbed
+1	intolerabili	intolerabilis, intolerabile = unable to endure	=>	intolerabilis, intolerabile = insufferable
+1	coercendam	coerceo, coercere, coercui, coercitus = (needing) to be enclosed	=>	coerceo, coercere, coercui, coercitus = (needing) to be restrained
+1	exagitare	exagito, exagitare, exagitavi, exagitatus = to drive out	=>	exagito, exagitare, exagitavi, exagitatus = to stir up
+1	coercuit	coerceo, coercere, coercui, coercitus = he/she/it enclosed (or: he/she/it has enclosed)	=>	coerceo, coercere, coercui, coercitus = he/she/it restrained (or: he/she/it has restrained)
+1	mancipio	mancipium, mancipi = to/for the possession	=>	mancipium, mancipi = to/for the slaves
+1	coercebatur	coerceo, coercere, coercui, coercitus = he/she/it was being enclosed	=>	coerceo, coercere, coercui, coercitus = he/she/it was being restrained
+1	elatum	elatus, elata, elatum = raised	=>	elatus, elata, elatum = head high
+1	compagem	compages, compagis = the action of binding together (as the object)	=>	compages, compagis = the joint (as the object)
+1	praetoria	praetorium, praetori = the general's tents (as the subject)	=>	praetorium, praetori = the governor's residences (as the subject)
+1	coruscasti	corusco, coruscare, coruscavi, coruscatus = you brandished (or: you have brandished)	=>	corusco, coruscare, coruscavi, coruscatus = you flashed (or: you have flashed)
+1	absumuntur	absumo, absumere, absumpsi, absumptus = they are (being) spent	=>	absumo, absumere, absumpsi, absumptus = they are (being) consumed
+1	indefinite	definio, definire, definivi, definitus = (you all) define!	=>	definio, definire, definivi, definitus = (you all) determine!
+1	definite	definio, definire, definivi, definitus = (you all) define!	=>	definio, definire, definivi, definitus = (you all) determine!
+1	insiste	insisto, insistere, institi = (you) stand upon!	=>	insisto, insistere, institi = (you) press on!
+1	perspicuas	perspicuus, perspicua, perspicuum = transparent	=>	perspicuus, perspicua, perspicuum = evident
+1	caliginosam	caliginosus, caliginosa, caliginosum = foggy	=>	caliginosus, caliginosa, caliginosum = obscure
+1	coerces	coerceo, coercere, coercui, coercitus = you enclose	=>	coerceo, coercere, coercui, coercitus = you restrain
+1	temporanea	temporaneus, temporanea, temporaneum = opportune	=>	temporaneus, temporanea, temporaneum = early
+1	gurgitibus	gurges, gurgitis = to/for the whirlpools	=>	gurges, gurgitis = to/for the "flood"s
+1	perspicuam	perspicuus, perspicua, perspicuum = transparent	=>	perspicuus, perspicua, perspicuum = evident
+1	prouidentiis	providentia, providentiae = to/for the foresights	=>	providentia, providentiae = to/for the providences
+1	exequimur	exequor, exequi, executus sum = we follow	=>	exequor, exequi, executus sum = we execute
+1	problemata	problema, problematis = the problems (as the subject)	=>	problema, problematis = the enigmas (as the subject)
+1	praedefinitum	definio, definire, definivi, definitus = to define	=>	definio, definire, definivi, definitus = to determine
+1	intollerabilis	intolerabilis, intolerabile = unable to endure	=>	intolerabilis, intolerabile = insufferable
+1	obiiciendo	objicio, objicere, objeci, objectus = by throwing before	=>	objicio, objicere, objeci, objectus = by objecting
+1	prolixarum	prolixus, prolixa, prolixum = luxuriant	=>	prolixus, prolixa, prolixum = long
+1	destituerentur	destituo, destituere, destitui, destitutus = they would be fixed	=>	destituo, destituere, destitui, destitutus = they would be left destitute
+1	indefinitus	definio, definire, definivi, definitus = (having been) defined	=>	definio, definire, definivi, definitus = (having been) determined
+1	mergitur	mergo, mergere, mersi, mersus = he/she/it is (being) dipped	=>	mergo, mergere, mersi, mersus = he/she/it is (being) sunk
+1	pecudes	pecus, pecudis = the sheep (as the subject)	=>	pecus, pecudis = the animals (as the subject)
+1	perturbantia	perturbo, perturbare, perturbavi, perturbatus = confusing	=>	perturbo, perturbare, perturbavi, perturbatus = disturbing
+1	exequentium	exequor, exequi, executus sum = following	=>	exequor, exequi, executus sum = executing
+1	conuincunt	convinco, convincere, convici, convictus = they conquer	=>	convinco, convincere, convici, convictus = they find guilty
+1	condoletur	condoleo, condolere, condolui, condolitus = he/she/it is (being) felt severe pain	=>	condoleo, condolere, condolui, condolitus = he/she/it is (being) felt another's pain
+1	subcrescunt	succresco, succrescere, succrevi = they come up	=>	succresco, succrescere, succrevi = they grow up
+1	speculabile	speculabilis = lookout	=>	speculabilis = watch tower
+1	speculatiuos	speculatiuus = lookout	=>	speculatiuus = watch tower
+1	inuestigabilia	investigabilis, investigabile = searchable	=>	investigabilis, investigabile = unsearchable
+1	limationem	limation = the filing (as the object)	=>	limation = the polishing (as the object)
+1	exequentibus	exequor, exequi, executus sum = following	=>	exequor, exequi, executus sum = executing
+1	exequenti	exequor, exequi, executus sum = following	=>	exequor, exequi, executus sum = executing
+1	perturbemur	perturbo, perturbare, perturbavi, perturbatus = we may be confused	=>	perturbo, perturbare, perturbavi, perturbatus = we may be disturbed
+1	coercet	coerceo, coercere, coercui, coercitus = he/she/it encloses	=>	coerceo, coercere, coercui, coercitus = he/she/it restrains
+1	abolendum	aboleo, abolere, abolevi, abolitus = (needing) to be destroyed	=>	aboleo, abolere, abolevi, abolitus = (needing) to be put end to. abolish
+1	curuam	curvus, curva, curvum = curved	=>	curvus, curva, curvum = stooped
+1	repudiantes	repudio, repudiare, repudiavi, repudiatus = rejecting	=>	repudio, repudiare, repudiavi, repudiatus = repudiating
+1	posteritas	posteritas, posteritatis = the future time (as the subject)	=>	posteritas, posteritatis = the posterity (as the subject)
+1	deterritus	deterreo, deterrere, deterrui, deterritus = (having been) detered	=>	deterreo, deterrere, deterrui, deterritus = (having been) frightened
+1	destituente	destituo, destituere, destitui, destitutus = fixing	=>	destituo, destituere, destitui, destitutus = leaving destitute
+1	coerceatur	coerceo, coercere, coercui, coercitus = he/she/it may be enclosed	=>	coerceo, coercere, coercui, coercitus = he/she/it may be restrained
+1	conuincendam	convinco, convincere, convici, convictus = (needing) to be conquered	=>	convinco, convincere, convici, convictus = (needing) to be found guilty
+1	feminalium	feminal, feminalis = of the female external genitalia parts	=>	feminal, feminalis = of the breeches
+1	detestarentur	detestor, detestari, detestatus sum = they would call down solemn curse on	=>	detestor, detestari, detestatus sum = they would detest
+1	inuidos	invidus, invida, invidum = hateful	=>	invidus, invida, invidum = envious
+1	repudiabatur	repudio, repudiare, repudiavi, repudiatus = he/she/it was being rejected	=>	repudio, repudiare, repudiavi, repudiatus = he/she/it was being repudiated
+1	deterrendum	deterreo, deterrere, deterrui, deterritus = (needing) to be detered	=>	deterreo, deterrere, deterrui, deterritus = (needing) to be frightened
+1	disciplinatos	disciplinatus, disciplinata, disciplinatum = disciplined	=>	disciplinatus, disciplinata, disciplinatum = instructed
+1	arctabatur	arcto, arctare, arctavi, arctatus = he/she/it was being wedged in	=>	arcto, arctare, arctavi, arctatus = he/she/it was being packed
+1	concisio	concisio, concisionis = the dividing up (as the subject)	=>	concisio, concisionis = the cutting to pieces (as the subject)
+1	remunerationum	remuneratio, remunerationis = of the repayings	=>	remuneratio, remunerationis = of the recompenses
+1	arctat	arcto, arctare, arctavi, arctatus = he/she/it wedges in	=>	arcto, arctare, arctavi, arctatus = he/she/it packs
+1	limore	limor = at/in filing	=>	limor = at/in polishing
+1	arctans	arcto, arctare, arctavi, arctatus = wedging in	=>	arcto, arctare, arctavi, arctatus = packing
+1	defini	definio, definire, definivi, definitus = (you) define!	=>	definio, definire, definivi, definitus = (you) determine!
+1	propinquamus	propinquo, propinquare, propinquavi, propinquatus = we bring near	=>	propinquo, propinquare, propinquavi, propinquatus = we draw near
+1	condoleat	condoleo, condolere, condolui, condolitus = he/she/it may feel severe pain	=>	condoleo, condolere, condolui, condolitus = he/she/it may feel another's pain
+1	medietatum	medietas, medietatis = of the center points	=>	medietas, medietatis = of the halves
+1	medietates	medietas, medietatis = the center points (as the subject)	=>	medietas, medietatis = the halves (as the subject)
+1	deprauatae	depravo, depravare, depravavi, depravatus = (having been) distorted	=>	depravo, depravare, depravavi, depravatus = (having been) depraved
+1	obiiciebantur	objicio, objicere, objeci, objectus = they were being thrown before	=>	objicio, objicere, objeci, objectus = they were being objected
+1	expenderunt	expendo, expendere, expendi, expensus = they paid (or: they have paid)	=>	expendo, expendere, expendi, expensus = they paid out (or: they have paid out)
+1	malignandi	maligno, malignare, malignavi, malignatus = of maligning	=>	maligno, malignare, malignavi, malignatus = of acting maliciously
+1	conuentionis	conventio, conventionis = of the assembly of the people	=>	conventio, conventionis = of the agreement
+1	coerceri	coerceo, coercere, coercui, coercitus = to be enclosed	=>	coerceo, coercere, coercui, coercitus = to be restrained
+1	perturbatores	perturbator = the confusers (as the subject)	=>	perturbator = the disturbers (as the subject)
+1	definiantur	definio, definire, definivi, definitus = they may be defined	=>	definio, definire, definivi, definitus = they may be determined
+1	coercendus	coerceo, coercere, coercui, coercitus = (needing) to be enclosed	=>	coerceo, coercere, coercui, coercitus = (needing) to be restrained
+1	conuictos	convinco, convincere, convici, convictus = (having been) conquered	=>	convinco, convincere, convici, convictus = (having been) found guilty
+1	aboleuerit	aboleo, abolere, abolevi, abolitus = he/she/it will have destroyed	=>	aboleo, abolere, abolevi, abolitus = he/she/it will have put end to. abolish
+1	illusionis	illusio, illusionis = of the irony	=>	illusio, illusionis = of the mocking
+1	decimatum	decimo, decimare, decimavi, decimatus = to choose	=>	decimo, decimare, decimavi, decimatus = to make
+1	definitos	definio, definire, definivi, definitus = (having been) defined	=>	definio, definire, definivi, definitus = (having been) determined
+1	praecognitiones	cognitio, cognitionis = the examinations (as the subject)	=>	cognitio, cognitionis = the knowledges (as the subject)
+1	ingratissimus	ingratus, ingrata, ingratum = most unpleasant / very unpleasant	=>	ingratus, ingrata, ingratum = most ungrateful / very ungrateful
+1	ignominiosum	ignominiosus, ignominiosa, ignominiosum = disgraced	=>	ignominiosus, ignominiosa, ignominiosum = disgraceful
+1	expendant	expendo, expendere, expendi, expensus = they may pay	=>	expendo, expendere, expendi, expensus = they may pay out
+1	expendentes	expendo, expendere, expendi, expensus = paying	=>	expendo, expendere, expendi, expensus = paying out
+1	expendentem	expendo, expendere, expendi, expensus = paying	=>	expendo, expendere, expendi, expensus = paying out
+1	expenderent	expendo, expendere, expendi, expensus = they would pay	=>	expendo, expendere, expendi, expensus = they would pay out
+1	aggrediendo	aggredio, aggredere, aggressi, aggressus = by approaching	=>	aggredio, aggredere, aggressi, aggressus = by attacking
+1	externarum	externus, externa, externum = outward	=>	externus, externa, externum = foreign
+1	expendens	expendo, expendere, expendi, expensus = paying	=>	expendo, expendere, expendi, expensus = paying out
+1	aggrediatur	aggredior, aggredi, aggressus sum = he/she/it may approach	=>	aggredior, aggredi, aggressus sum = he/she/it may attack
+1	torica	toricus = swelling	=>	toricus = bed
+1	coercetur	coerceo, coercere, coercui, coercitus = he/she/it is (being) enclosed	=>	coerceo, coercere, coercui, coercitus = he/she/it is (being) restrained
+1	posteritate	posteritas, posteritatis = by/with/from the future time	=>	posteritas, posteritatis = by/with/from the posterity
+1	agrestis	agrestis, agreste = rustic	=>	agrestis, agreste = rude
+1	aboleretur	aboleo, abolere, abolevi, abolitus = he/she/it would be destroyed	=>	aboleo, abolere, abolevi, abolitus = he/she/it would be put end to. abolish
+1	aboletur	aboleo, abolere, abolevi, abolitus = he/she/it is (being) destroyed	=>	aboleo, abolere, abolevi, abolitus = he/she/it is (being) put end to. abolish
+1	lenitatem	lenitas, lenitatis = the smoothness (as the object)	=>	lenitas, lenitatis = the gentleness (as the object)
+1	supergredi	supergredior, supergredi, supergressus sum = to pass over or beyond	=>	supergredior, supergredi, supergressus sum = to exceed
+1	deterreretur	deterreo, deterrere, deterrui, deterritus = he/she/it would be detered	=>	deterreo, deterrere, deterrui, deterritus = he/she/it would be frightened
+1	deterrentis	deterreo, deterrere, deterrui, deterritus = detering	=>	deterreo, deterrere, deterrui, deterritus = frightening
+1	agrestem	agrestis, agreste = rustic	=>	agrestis, agreste = rude
+1	insistendum	insisto, insistere, institi = (needing) to be stood upon	=>	insisto, insistere, institi = (needing) to be pressed on
+1	allocutionis	allocutio, allocutionis = of the address	=>	allocutio, allocutionis = of the consolation
+1	scopalem	scopalis = butcher's broom	=>	scopalis = broom
+1	insisteret	insisto, insistere, institi = he/she/it would stand upon	=>	insisto, insistere, institi = he/she/it would press on
+1	reditibus	reditus, reditus = to/for the returns	=>	reditus, reditus = to/for the revenues
+1	exequorum	exequor = of the followings	=>	exequor = of the executings
+1	insistens	insisto, insistere, institi = standing upon	=>	insisto, insistere, institi = pressing on
+1	expendebatur	expendo, expendere, expendi, expensus = he/she/it was being paid	=>	expendo, expendere, expendi, expensus = he/she/it was being paid out
+1	anticipatur	anticipo, anticipare, anticipavi, anticipatus = he/she/it is (being) occupied beforehand	=>	anticipo, anticipare, anticipavi, anticipatus = he/she/it is (being) anticipated
+1	languentem	langueo, languere = being tired	=>	langueo, languere = being listless
+1	coruscat	corusco, coruscare, coruscavi, coruscatus = he/she/it brandishes	=>	corusco, coruscare, coruscavi, coruscatus = he/she/it flashes
+1	definiemus	definio, definire, definivi, definitus = we will define	=>	definio, definire, definivi, definitus = we will determine
+1	sincerissime	sincerus, sincera, sincerum = most clean / very clean	=>	sincerus, sincera, sincerum = most sound / very sound
+1	configuranda	configuro, configurare, configuravi, configuratus = (needing) to be molded	=>	configuro, configurare, configuravi, configuratus = (needing) to be formed from something
+1	detestandus	detesto, detestare, detestatus = (needing) to be called down solemn curse on	=>	detesto, detestare, detestatus = (needing) to be detested
+1	ingratissima	ingratus, ingrata, ingratum = most unpleasant / very unpleasant	=>	ingratus, ingrata, ingratum = most ungrateful / very ungrateful
+1	perturbamur	perturbo, perturbare, perturbavi, perturbatus = we are (being) confused	=>	perturbo, perturbare, perturbavi, perturbatus = we are (being) disturbed
+1	decimabatur	decimo, decimare, decimavi, decimatus = he/she/it was being chosen by lot every tenth man	=>	decimo, decimare, decimavi, decimatus = he/she/it was being made tithe offering
+1	obiicerent	objicio, objicere, objeci, objectus = they would throw before	=>	objicio, objicere, objeci, objectus = they would object
+1	solitarios	solitarius, solitarii = the hermit (as the subject)	=>	solitarius, solitarii = the person living alone (as the subject)
+1	configurabit	configuro, configurare, configuravi, configuratus = he/she/it will mold	=>	configuro, configurare, configuravi, configuratus = he/she/it will form from something
+1	configurantia	configuro, configurare, configuravi, configuratus = molding	=>	configuro, configurare, configuravi, configuratus = forming from something
+1	conuincebat	convinco, convincere, convici, convictus = he/she/it was conquering	=>	convinco, convincere, convici, convictus = he/she/it was finding guilty
+1	conuincens	convinco, convincere, convici, convictus = conquering	=>	convinco, convincere, convici, convictus = finding guilty
+1	crebra	creber, crebra, crebrum = thick set	=>	creber, crebra, crebrum = frequent
+1	configuratiuum	configuratiuus = molding	=>	configuratiuus = forming from something
+1	configurandi	configuro, configurare, configuravi, configuratus = of molding	=>	configuro, configurare, configuravi, configuratus = of forming from something
+1	merserit	mergo, mergere, mersi, mersus = he/she/it will have dipped	=>	mergo, mergere, mersi, mersus = he/she/it will have sunk
+1	arctata	arcto, arctare, arctavi, arctatus = (having been) wedged in	=>	arcto, arctare, arctavi, arctatus = (having been) packed
+1	absumatur	absumo, absumere, absumpsi, absumptus = he/she/it may be spent	=>	absumo, absumere, absumpsi, absumptus = he/she/it may be consumed
+1	arctaretur	arcto, arctare, arctavi, arctatus = he/she/it would be wedged in	=>	arcto, arctare, arctavi, arctatus = he/she/it would be packed
+1	absumitur	absumo, absumere, absumpsi, absumptus = he/she/it is (being) spent	=>	absumo, absumere, absumpsi, absumptus = he/she/it is (being) consumed
+1	configurata	configuro, configurare, configuravi, configuratus = (having been) molded	=>	configuro, configurare, configuravi, configuratus = (having been) formed from something
+1	illusione	illusio, illusionis = by/with/from the irony	=>	illusio, illusionis = by/with/from the mocking
+1	repudiauit	repudio, repudiare, repudiavi, repudiatus = he/she/it rejected (or: he/she/it has rejected)	=>	repudio, repudiare, repudiavi, repudiatus = he/she/it repudiated (or: he/she/it has repudiated)
+1	arctandi	arcto, arctare, arctavi, arctatus = of wedging in	=>	arcto, arctare, arctavi, arctatus = of packing
+1	arctatio	arctatio = the wedging in (as the subject)	=>	arctatio = the packing (as the subject)
+1	configuretur	configuro, configurare, configuravi, configuratus = he/she/it may be molded	=>	configuro, configurare, configuravi, configuratus = he/she/it may be formed from something
+1	configurantem	configuro, configurare, configuravi, configuratus = molding	=>	configuro, configurare, configuravi, configuratus = forming from something
+1	maleficiatus	maleficiatus = the crime (as the subject)	=>	maleficiatus = the sorcery (as the subject)
+1	repudiauerat	repudio, repudiare, repudiavi, repudiatus = he/she/it had rejected	=>	repudio, repudiare, repudiavi, repudiatus = he/she/it had repudiated
+1	tori	torus, tori = of the swelling	=>	torus, tori = of the bed
+1	destituendi	destituo, destituere, destitui, destitutus = of fixing	=>	destituo, destituere, destitui, destitutus = of leaving destitute
+1	arctare	arcto, arctare, arctavi, arctatus = to wedge in	=>	arcto, arctare, arctavi, arctatus = to pack
+1	obiiceretur	objicio, objicere, objeci, objectus = he/she/it would be thrown before	=>	objicio, objicere, objeci, objectus = he/she/it would be objected
+1	absumere	absumo, absumere, absumpsi, absumptus = to spend	=>	absumo, absumere, absumpsi, absumptus = to consume
+1	nutui	nutus, nutus = to/for the nod	=>	nutus, nutus = to/for the command
+1	perspicui	perspicuus, perspicua, perspicuum = transparent	=>	perspicuus, perspicua, perspicuum = evident
+1	abolitis	aboleo, abolere, abolevi, abolitus = (having been) destroyed	=>	aboleo, abolere, abolevi, abolitus = (having been) put end to. abolish
+1	prolixum	prolixus, prolixa, prolixum = luxuriant	=>	prolixus, prolixa, prolixum = long
+1	deflectat	deflecto, deflectere, deflexi, deflexus = he/she/it may bend downwards	=>	deflecto, deflectere, deflexi, deflexus = he/she/it may turn
+1	exequentur	exequor, exequi, executus sum = they will follow	=>	exequor, exequi, executus sum = they will execute
+1	interempti	interemo, interemere, interemi, interemptus = (having been) done away with	=>	interemo, interemere, interemi, interemptus = (having been) killed
+1	obiiciatur	objicio, objicere, objeci, objectus = he/she/it may be thrown before	=>	objicio, objicere, objeci, objectus = he/she/it may be objected
+1	disciplinati	disciplinatus, disciplinata, disciplinatum = disciplined	=>	disciplinatus, disciplinata, disciplinatum = instructed
+1	conuincendi	convinco, convincere, convici, convictus = of conquering	=>	convinco, convincere, convici, convictus = of finding guilty
+1	interemptis	interemo, interemere, interemi, interemptus = (having been) done away with	=>	interemo, interemere, interemi, interemptus = (having been) killed
+1	definiuisset	definio, definire, definivi, definitus = he/she/it would have defined	=>	definio, definire, definivi, definitus = he/she/it would have determined
+1	speculabilis	speculabilis = lookout	=>	speculabilis = watch tower
+1	expenduntur	expendo, expendere, expendi, expensus = they are (being) paid	=>	expendo, expendere, expendi, expensus = they are (being) paid out
+1	cognitioneni	cognitionenus = examination	=>	cognitionenus = knowledge
+1	obiiciet	objicio, objicere, objeci, objectus = he/she/it will throw before	=>	objicio, objicere, objeci, objectus = he/she/it will object
+1	subprouidentiae	providentia, providentiae = of the foresight	=>	providentia, providentiae = of the providence
+1	deflectatur	deflecto, deflectere, deflexi, deflexus = he/she/it may be bent downwards	=>	deflecto, deflectere, deflexi, deflexus = he/she/it may be turned
+1	destituti	destituo, destituere, destitui, destitutus = (having been) fixed	=>	destituo, destituere, destitui, destitutus = (having been) left destitute
+1	obiiciunt	objicio, objicere, objeci, objectus = they throw before	=>	objicio, objicere, objeci, objectus = they object
+1	deprauantes	depravo, depravare, depravavi, depravatus = distorting	=>	depravo, depravare, depravavi, depravatus = depraving
+1	propinquare	propinquo, propinquare, propinquavi, propinquatus = to bring near	=>	propinquo, propinquare, propinquavi, propinquatus = to draw near
+1	prolixis	prolixus, prolixa, prolixum = luxuriant	=>	prolixus, prolixa, prolixum = long
+1	deflectere	deflecto, deflectere, deflexi, deflexus = to bend downwards	=>	deflecto, deflectere, deflexi, deflexus = to turn
