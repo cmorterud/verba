@@ -76,6 +76,14 @@ const FORMS = [
   ["aeternam", "aeternus, aeterna, aeternum", "eternal"],
   ["hominem", "homo, hominis", null, "accusative"],
   ["qui", "qui / quis, quae / qua, quod / quid"],
+  // an indefinite pronoun's gloss follows the form's gender: aliquid is "something", never "anyone"
+  ["aliquid", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "something"],
+  ["aliquem", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "someone"],
+  ["alicuius", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "of someone"],
+  ["aliquis", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "someone"],
+  ["quicquam", "quicquam", "anything"],
+  ["quisquam", "quisquam", "anyone"],
+  ["quiddam", "quiddam", "a certain thing"],
   // spellings the printed texts use: æ and œ, j and v, capitals
   ["cælum", "caelum, caeli", null, "nominative"],
   ["cæli", "caelum, caeli", "of the heaven"],
