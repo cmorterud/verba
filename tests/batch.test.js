@@ -352,7 +352,7 @@ test("parse_agree: head and head+label agreement between two reads, by source an
 });
 
 test("parse prompt 2: linking-verb and connecting-word rules, version in run.json, head-is-sum flag", () => {
-  assert.strictEqual(P.PROMPT_VERSION, 2);
+  assert.strictEqual(P.promptVersionFor([parseItem("scg 1-1 p1 0")]), 2);   // no readings: the version 2 text
   assert.match(P.system, /predicate Y is the root/);
   assert.match(P.system, /autem, enim, igitur, ergo.*always cc/);
   assert.strictEqual(P.rootIsSum([[1, "nsubj", "NOUN"], [-1, "root", "VERB"]], ["Deus", "est"]), true);
@@ -361,4 +361,33 @@ test("parse prompt 2: linking-verb and connecting-word rules, version in run.jso
   wj(items, [parseItem("scg 1-1 p1 0")]);
   assert.strictEqual(cli(["plan", "parse", items, "--run", run]).status, 0);
   assert.strictEqual(JSON.parse(fs.readFileSync(path.join(run, "run.json"), "utf8")).promptVersion, 2);
+});
+
+test("parse prompt 3: readings given as input, version 3 only when items carry them", () => {
+  const R = require(path.join(ROOT, "tools/batch/readings.js"));
+  assert.strictEqual(R.describe({ pos: "N", case: "ABL", num: "S", gender: "N", head: "os" }), "noun, ablative singular neuter (from os)");
+  assert.strictEqual(R.describe({ pos: "V", num: "S", mood: "IND", person: "3", tense: "PRES", voice: "PASSIVE", head: "demonstro" }), "verb, 3 singular indicative present passive (from demonstro)");
+  assert.strictEqual(R.describe({ pos: "PREP", case: "ABL", head: "ex" }), "preposition, ablative");
+  assert.strictEqual(R.describe({ pos: "V", mood: "INF", tense: "PRES", voice: "ACTIVE", head: "esse" }), "verb, infinitive present active (from esse)");
+  const plain = parseItem("scg 1-1 p1 0"), withR = { ...plain, readings: plain.words.map((_, i) => "noun, nominative singular (from w" + i + ")") };
+  assert.strictEqual(P.promptVersionFor([plain]), 2);
+  assert.strictEqual(P.promptVersionFor([withR]), 3);
+  assert.doesNotMatch(P.prompt(plain), /reading/);
+  const pr = P.prompt(withR);
+  assert.match(pr, /Take the readings as given/);
+  assert.match(pr, new RegExp("0 " + plain.words[0] + ": noun, nominative singular"));
+  // readings of the wrong length are ignored
+  assert.doesNotMatch(P.prompt({ ...plain, readings: ["x"] }), /reading/);
+  const dir = tmp(), items = path.join(dir, "items.json"), run = path.join(dir, "run");
+  wj(items, [withR]);
+  assert.strictEqual(cli(["plan", "parse", items, "--run", run]).status, 0);
+  assert.strictEqual(JSON.parse(fs.readFileSync(path.join(run, "run.json"), "utf8")).promptVersion, 3);
+});
+
+test("parse_export: one pass as a parse file for measure.js, failed answers left out", () => {
+  const { exportPass } = require(path.join(ROOT, "tools/batch/parse_export.js"));
+  const items = [parseItem("scg 1-1 p1 0", 2), parseItem("scg 1-1 p1 9", 2)];
+  const out = exportPass(items, { i000000: { status: "ok", tokens: [[1, "nsubj", "NOUN"], [-1, "root", "VERB"]] }, i000001: { status: "failed" } });
+  assert.deepStrictEqual(Object.keys(out), ["scg 1-1 p1 0"]);
+  assert.deepStrictEqual(out["scg 1-1 p1 0"].tokens[1], [-1, "root", "VERB"]);
 });

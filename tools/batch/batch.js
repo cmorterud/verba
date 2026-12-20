@@ -46,7 +46,7 @@ async function plan(jobName, file, dir) {
   L.checkLimits(reqs);
   W(P(dir, "items.json"), items);
   L.writeJsonl(P(dir, "pass1-requests.jsonl"), reqs);
-  W(P(dir, "run.json"), { job: jobName, created: new Date().toISOString(), items: items.length, models: { 1: L.MODELS[1].id, 2: L.MODELS[2].id }, ...(job.promptVersion ? { promptVersion: job.promptVersion } : {}), batches: {} });
+  W(P(dir, "run.json"), { job: jobName, created: new Date().toISOString(), items: items.length, models: { 1: L.MODELS[1].id, 2: L.MODELS[2].id }, ...(job.promptVersion ? { promptVersion: job.promptVersionFor ? job.promptVersionFor(items) : job.promptVersion } : {}), batches: {} });
   console.log(`${items.length} items -> ${P(dir, "pass1-requests.jsonl")}`);
   L.printEstimate(L.estimate(reqs, 1, job));
   console.log("Pass 2 will read only the unsure/disagreeing items and an audit sample; its estimate is printed by `select`.");

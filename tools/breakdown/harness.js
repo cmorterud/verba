@@ -47,7 +47,7 @@ function sentences(text, book, k, t, opts = {}) {
     out.push({ lo, hi, s: B.auto(words, all, punct, lo, hi) });
     i = hi + 1;
   }
-  return { words, punct, out };
+  return { words, punct, out, readings: all };
 }
 // word roles of a worked-out sentence: { index: "S"|"V"|"O"|"C"|"L" }, and its clause count
 function roles(s) {

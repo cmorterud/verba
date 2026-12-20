@@ -22,7 +22,12 @@ const POS = ["NOUN", "PROPN", "VERB", "AUX", "ADJ", "ADV", "PRON", "DET", "NUM",
 // Version of the instructions below. 1: the first run (Dec 2026, 6,000 sentences). 2: states the "X est Y" and
 // autem/enim/igitur/ergo rules outright, with an example, because the two models read them differently (see README).
 // `plan` writes it into run.json, so a run says which prompt made it.
-const PROMPT_VERSION = 2;
+// 3: an item may carry `readings` (each word's case, number, gender, tense... from the site's tagger, see
+// readings.js), which the prompt gives as input so the model decides structure only. Items without readings get
+// exactly the version 2 prompt, so `plan` records 3 only when the items have readings and 2 otherwise.
+const PROMPT_VERSION = 3;
+const hasReadings = (it) => Array.isArray(it.readings) && it.readings.length === it.words.length;
+const READINGS_NOTE = "Each word below comes with its reading in this sentence (part of speech, case, number, gender, tense...), worked out by a tagger that is right about 9 times in 10. Take the readings as given: you decide only the structure (heads and relations) and use the readings to do it, for example a nominative noun is the subject, an accusative the object or the subject of an infinitive, a genitive hangs on a noun. Depart from a reading only when the sentence makes it impossible, and then set sure to false and say which word in why. Part of speech (pos) is yours to give.";
 const SAME_LAS = 0.9;      // two reads "agree" when this share of words have the same head and label
 
 const SCHEMA = {
@@ -112,7 +117,10 @@ module.exports = {
   system, schema: SCHEMA, maxTokens: 16000, expectOut: { 1: 1100, 2: 2200 },
   REL, POS, PROMPT_VERSION, promptVersion: PROMPT_VERSION, rootIsSum, derive, roleDistance, las, validate,
   load(file) { return JSON.parse(fs.readFileSync(file, "utf8")).map((x) => ({ baseline: {}, ...x })); },
-  prompt: (it) => `${it.text}\n\nwords:\n` + it.words.map((w, i) => `${i} ${w}`).join("\n"),
+  promptVersionFor: (items) => (items.some(hasReadings) ? 3 : 2),
+  prompt: (it) => hasReadings(it)
+    ? `${it.text}\n\n${READINGS_NOTE}\n\nwords and their readings:\n` + it.words.map((w, i) => `${i} ${w}: ${it.readings[i]}`).join("\n")
+    : `${it.text}\n\nwords:\n` + it.words.map((w, i) => `${i} ${w}`).join("\n"),
   // the first read goes to the second when it disagrees with the rules about more than this share of the S/V/O words
   differs: (a, it, { disagree = 0.5 } = {}) => roleDistance(a.tokens, it.baseline || {}) > disagree,
   // the cap on unsure items is shared out by source and sentence length (unsure is 61% of short, 93% of 20-29-word, 98% of 30+ sentences)
