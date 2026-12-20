@@ -6,7 +6,7 @@
 //   node tools/batch/batch.js submit  DIR --pass 1|2 [--yes] [--max-cost USD]
 //   node tools/batch/batch.js collect DIR --pass 1|2 [--wait]
 //   node tools/batch/batch.js sample  DIR [--n 5] [--random] [--seed S] [--pass 1|2] [--yes]   (a few real requests, to inspect)
-//   node tools/batch/batch.js retry   DIR [--yes] [--wait]   (resubmits only pass 1's failed items; run again to collect; merges the answers into pass1-results.json)
+//   node tools/batch/batch.js retry   DIR [--yes] [--wait] [--model opus|sonnet]   (resubmits only pass 1's failed items; run again to collect; merges the answers into pass1-results.json)
 //   node tools/batch/batch.js select  DIR [--audit 0.05] [--all] [--seed S] [--disagree 0.5] [--max-unsure N]   (--disagree: parse only; --max-unsure: read only N random unsure items)
 //   node tools/batch/batch.js finish  DIR [--out FILE]
 //   node tools/batch/batch.js run     <job> <items> --run DIR --mock     (all of it, mock only)
@@ -83,7 +83,7 @@ async function readResults(api, batchId, items, job) {
 }
 
 // Pass 1 again, for the items that have no usable answer (failed, cut off, refused, not valid). Only those are sent,
-// to the same model and with the same requests as before. First call: estimate, and with --yes submit them.
+// to the same model (or, with --model opus, another one) and with the same requests as before. First call: estimate, and with --yes submit them.
 // Next call (or --wait): collect, and replace each failed answer by the new one when the new one is usable.
 // The old results are kept in pass1-results.before-retry<N>.json. Can be repeated while items still fail.
 async function retry(dir) {
@@ -93,6 +93,9 @@ async function retry(dir) {
   const keys = Object.keys(run.batches).filter((k) => /^retry\d+$/.test(k));
   let key = keys.find((k) => !run.batches[k].collected);
   let api = null;
+  // `retry --model opus` re-reads the failed items with another model; the choice is kept on the batch, so collecting later bills at its price
+  if (key && run.batches[key].model) L.useFirstModel(run.batches[key].model);
+  else if (!key && opt.model) L.useFirstModel(opt.model);
   if (!key) {
     const p1 = J(f1);
     const all = L.buildRequests(job, items, 1);
@@ -106,7 +109,7 @@ async function retry(dir) {
     key = "retry" + (keys.length + 1);
     L.writeJsonl(P(dir, `pass1-${key}-requests.jsonl`), reqs);
     const b = await api.messages.batches.create({ requests: reqs });
-    run.batches[key] = { id: b.id, submitted: new Date().toISOString(), requests: reqs.length, estimateUsd: e.usd };
+    run.batches[key] = { id: b.id, submitted: new Date().toISOString(), requests: reqs.length, estimateUsd: e.usd, ...(opt.model ? { model: opt.model } : {}) };
     W(P(dir, "run.json"), run);
     console.log(`submitted ${b.id}`);
   }
@@ -123,12 +126,12 @@ async function retry(dir) {
   const p1 = J(f1);
   fs.copyFileSync(f1, P(dir, `pass1-results.before-${key}.json`));
   let fixed = 0;
-  for (const [cid, a] of Object.entries(out)) if (a.status === "ok") { p1[cid] = a; fixed++; }
+  for (const [cid, a] of Object.entries(out)) if (a.status === "ok") { p1[cid] = { ...a, readBy: L.MODELS[1].id }; fixed++; }
   W(f1, p1);
   b.collected = new Date().toISOString(); b.actualUsd = L.actualCost(1, usage);
   W(P(dir, "run.json"), run);
   const left = Object.values(p1).filter((a) => a.status !== "ok").length;
-  console.log(`retry: ${fixed} of ${Object.keys(out).length} now have an answer; ${left} still have none; billed about ${L.fmtUsd(b.actualUsd)}`);
+  console.log(`retry: ${fixed} of ${Object.keys(out).length} now have an answer; ${left} still have none; read by ${L.MODELS[1].id}; billed about ${L.fmtUsd(b.actualUsd)}`);
   if (left) console.log("Run `retry` again to try those once more, or leave them: `select` sends items with no answer to the second read.");
 }
 

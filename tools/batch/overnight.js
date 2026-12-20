@@ -9,7 +9,7 @@
 //   node tools/batch/overnight.js check                                             is the sign-in (or key) good right now? one tiny read-only call
 //   node tools/batch/overnight.js submit  DIR --pass 1|2 --max-cost USD [--chunks 1-4] [--yes]   submits every chunk not yet submitted (or only those numbered); prints the estimate first
 //   node tools/batch/overnight.js collect DIR --pass 1|2 [--wait]                   collects every submitted chunk not yet collected
-//   node tools/batch/overnight.js retry   DIR [--yes] [--wait]                      pass 1 again for just the items that failed, in every chunk
+//   node tools/batch/overnight.js retry   DIR [--yes] [--wait] [--model opus]       pass 1 again for just the items that failed, in every chunk (--model: read them with another model)
 //   node tools/batch/overnight.js second  DIR --max-read N [--audit 0.02] [--disagree 0.5] [--seed S]
 //                                                                                   picks at most about N items for the second read, over ALL chunks
 //   node tools/batch/overnight.js status  DIR                                       where every chunk is, and what has been billed
@@ -158,7 +158,7 @@ function retry(dir) {
     const run = runOf(dir, c);
     if (!run.batches[1] || !run.batches[1].collected) continue;
     console.log(`--- ${c.name}`);
-    if (!batch(["retry", chunkDir(dir, c), ...(opt.yes ? ["--yes"] : []), ...(opt.wait ? ["--wait"] : [])])) e.n++;
+    if (!batch(["retry", chunkDir(dir, c), ...(opt.yes ? ["--yes"] : []), ...(opt.wait ? ["--wait"] : []), ...(opt.model ? ["--model", String(opt.model)] : [])])) e.n++;
   }
   if (e.n) process.exitCode = 1;
 }
@@ -220,7 +220,7 @@ function status(dir) {
 function merge(dir, out) {
   const m = meta(dir), job = jobOf(m);
   if (!out) throw new Error("--out FILE.json is required");
-  const short = (p) => L.MODELS[p].id.replace(/^claude-/, "").replace(/-(\d)-(\d)$/, "-$1.$2");
+  const short = (p, id) => (id || L.MODELS[p].id).replace(/^claude-/, "").replace(/-(\d)-(\d)$/, "-$1.$2");
   const verses = {}, counts = { items: 0, haikuSure: 0, haikuUnsureKept: 0, sonnet: 0, sonnetUnsure: 0, unparsed: 0, audited: 0, auditMisses: 0 }, unparsed = [];
   let missing = 0;
   for (const c of m.chunks) {
@@ -237,7 +237,7 @@ function merge(dir, out) {
       if (why === "audit" && ok1 && ok2) { counts.audited++; if (a2.sure && !job.same(a1, a2)) counts.auditMisses++; }
       let ans = null, by = null;
       if (ok2) { ans = a2; by = short(2) + (ok1 ? ` (after ${short(1)})` : ""); counts.sonnet++; if (!a2.sure) counts.sonnetUnsure++; }
-      else if (ok1) { ans = a1; by = short(1); if (a1.sure) counts.haikuSure++; else counts.haikuUnsureKept++; }
+      else if (ok1) { ans = a1; by = a1.readBy ? short(null, a1.readBy) : short(1); if (a1.sure) counts.haikuSure++; else counts.haikuUnsureKept++; }
       if (!ans) { counts.unparsed++; unparsed.push(it.id); return; }
       const key = `${it.book} ${it.k}`;
       (verses[key] = verses[key] || []).push({ w: it.w, tokens: ans.tokens, sure: ans.sure === true, by, ...(why ? { why } : {}) });

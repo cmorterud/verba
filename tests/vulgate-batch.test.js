@@ -210,3 +210,28 @@ test("--model opus: pass 1 is Opus at twice Sonnet's batch price; the scorer nam
   assert.strictEqual(run(BATCH, ["collect", cdir, "--pass", "1", "--mock"]).status, 0);
   assert.match(S.score(cdir), /Opus read \d+/);
 });
+
+test("retry --model opus: only the failed items go to Opus, the answer keeps who read it, the merge says so", () => {
+  const dir = tmp(), items = path.join(dir, "items.json"), ovr = path.join(dir, "ovr");
+  fs.writeFileSync(items, JSON.stringify(built.trial));
+  assert.strictEqual(ovn(["plan", "vulgate", items, "--run", ovr, "--chunk", "100", "--model", "sonnet"]).status, 0);
+  for (const a of [["submit", ovr, "--pass", "1", "--mock"], ["collect", ovr, "--pass", "1", "--mock"]]) assert.strictEqual(ovn(a).status, 0);
+  // make two answers in chunk 1 fail, as a real run's malformed trees would
+  const f1 = path.join(ovr, "chunk-01", "pass1-results.json"), p1 = J(f1);
+  p1.i000003 = { status: "failed", why: "root must have head -1 and rel root" }; p1.i000007 = { status: "failed", why: "head out of range" };
+  fs.writeFileSync(f1, JSON.stringify(p1));
+  let r = ovn(["retry", ovr, "--model", "opus", "--yes", "--wait", "--mock"]);
+  assert.strictEqual(r.status, 0, r.stderr + r.stdout);
+  assert.match(r.stdout, /2 of \d+ items have no usable pass-1 answer/);
+  assert.match(r.stdout, /Pass 1 \(claude-opus-5-5\): 2 requests/);
+  assert.match(r.stdout, /now have an answer; \d+ still have none; read by claude-opus-5-5/);
+  const run = J(path.join(ovr, "chunk-01", "run.json"));
+  assert.strictEqual(run.batches.retry1.model, "opus");
+  assert.strictEqual(J(f1).i000003.readBy, "claude-opus-5-5");
+  assert.strictEqual(J(f1).i000000.readBy, undefined);
+  const out = path.join(dir, "m.json");
+  assert.strictEqual(ovn(["merge", ovr, "--out", out]).status, 0);
+  const by = Object.values(J(out).verses).flat().map((p) => p.by);
+  assert.strictEqual(by.filter((x) => x === "opus-5.5").length, 2);
+  assert.ok(by.every((x) => x === "opus-5.5" || x === "sonnet-5.5"));
+});
