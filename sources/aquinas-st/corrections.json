@@ -187165,5 +187165,2073 @@
   },
   "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
   "dispute": "suppl-91 a1.o3"
+ },
+ {
+  "leaf": 32,
+  "bbox": [
+   1308,
+   1609,
+   1370,
+   1646
+  ],
+  "ocr": "FaVa",
+  "reading": "Fi",
+  "join_next": {
+   "leaf": 32,
+   "bbox": [
+    492,
+    1666,
+    569,
+    1704
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "ia-1 a4.o1"
+ },
+ {
+  "leaf": 105,
+  "bbox": [
+   1171,
+   1227,
+   1340,
+   1265
+  ],
+  "ocr": "substanroia-",
+  "reading": "substan",
+  "join_next": {
+   "leaf": 105,
+   "bbox": [
+    247,
+    1272,
+    334,
+    1325
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "ia-8 a3.sc"
+ },
+ {
+  "leaf": 426,
+  "bbox": [
+   1213,
+   2288,
+   1379,
+   2325
+  ],
+  "ocr": "attribuicram.",
+  "reading": "attribui",
+  "join_next": {
+   "leaf": 426,
+   "bbox": [
+    312,
+    2348,
+    373,
+    2378
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "ia-39 a8.o2"
+ },
+ {
+  "leaf": 10043,
+  "bbox": [
+   1499,
+   1855,
+   1552,
+   1897
+  ],
+  "ocr": "si-",
+  "reading": "si",
+  "join_next": {
+   "leaf": 10043,
+   "bbox": [
+    303,
+    1925,
+    487,
+    1973
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "ia-53 a2.r"
+ },
+ {
+  "leaf": 10117,
+  "bbox": [
+   2788,
+   781,
+   2849,
+   822
+  ],
+  "ocr": "nhilo",
+  "reading": "ni",
+  "join_next": {
+   "leaf": 10117,
+   "bbox": [
+    1598,
+    842,
+    1684,
+    883
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "ia-61 a2.r"
+ },
+ {
+  "leaf": 10179,
+  "bbox": [
+   1518,
+   2285,
+   1580,
+   2338
+  ],
+  "ocr": "fdem,",
+  "reading": "fi",
+  "join_next": {
+   "leaf": 10179,
+   "bbox": [
+    331,
+    2342,
+    444,
+    2395
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "ia-68 a1.r"
+ },
+ {
+  "leaf": 10180,
+  "bbox": [
+   1666,
+   1839,
+   1726,
+   1879
+  ],
+  "ocr": "Zvisit",
+  "reading": "di",
+  "join_next": {
+   "leaf": 10180,
+   "bbox": [
+    490,
+    1902,
+    588,
+    1943
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "ia-68 a2.sc"
+ },
+ {
+  "leaf": 10342,
+  "bbox": [
+   1717,
+   965,
+   1759,
+   991
+  ],
+  "ocr": "agentis",
+  "reading": "a",
+  "join_next": {
+   "leaf": 10342,
+   "bbox": [
+    523,
+    1020,
+    660,
+    1075
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "ia-85 a1.ad3"
+ },
+ {
+  "leaf": 10371,
+  "bbox": [
+   1543,
+   856,
+   1586,
+   883
+  ],
+  "ocr": "a(à",
+  "reading": "a",
+  "join_next": {
+   "leaf": 10371,
+   "bbox": [
+    589,
+    915,
+    721,
+    947
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "ia-87 a3.o1"
+ },
+ {
+  "leaf": 20074,
+  "bbox": [
+   1342,
+   2827,
+   1406,
+   2864
+  ],
+  "ocr": "nà",
+  "reading": "in",
+  "join_next": {
+   "leaf": 20074,
+   "bbox": [
+    556,
+    2881,
+    810,
+    2933
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-6 a8.o1"
+ },
+ {
+  "leaf": 20122,
+  "bbox": [
+   1424,
+   1496,
+   1462,
+   1520
+  ],
+  "ocr": "aà",
+  "reading": "a",
+  "join_next": {
+   "leaf": 20122,
+   "bbox": [
+    613,
+    1534,
+    740,
+    1571
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-15 a1.o1"
+ },
+ {
+  "leaf": 20135,
+  "bbox": [
+   1251,
+   1866,
+   1421,
+   1902
+  ],
+  "ocr": "Philoso-",
+  "reading": "Philoso",
+  "join_next": {
+   "leaf": 20135,
+   "bbox": [
+    367,
+    1922,
+    467,
+    1971
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-17 a7.r"
+ },
+ {
+  "leaf": 20153,
+  "bbox": [
+   1318,
+   1777,
+   1383,
+   1803
+  ],
+  "ocr": "oluntatem,",
+  "reading": "vo",
+  "join_next": {
+   "leaf": 20153,
+   "bbox": [
+    325,
+    1826,
+    516,
+    1872
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-19 a1.o1"
+ },
+ {
+  "leaf": 20212,
+  "bbox": [
+   1383,
+   1772,
+   1421,
+   1796
+  ],
+  "ocr": "amori.",
+  "reading": "a",
+  "join_next": {
+   "leaf": 20212,
+   "bbox": [
+    364,
+    1812,
+    473,
+    1850
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-28 a4.o1"
+ },
+ {
+  "leaf": 20220,
+  "bbox": [
+   2503,
+   612,
+   2545,
+   635
+  ],
+  "ocr": "odiosum.",
+  "reading": "o",
+  "join_next": {
+   "leaf": 20220,
+   "bbox": [
+    1489,
+    649,
+    1652,
+    686
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-29 a6.ad2"
+ },
+ {
+  "leaf": 20227,
+  "bbox": [
+   2493,
+   2200,
+   2541,
+   2235
+  ],
+  "ocr": "smul",
+  "reading": "si",
+  "join_next": {
+   "leaf": 20227,
+   "bbox": [
+    1483,
+    2248,
+    1563,
+    2285
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-31 a1.r"
+ },
+ {
+  "leaf": 20273,
+  "bbox": [
+   1298,
+   1374,
+   1390,
+   1410
+  ],
+  "ocr": "Gret-",
+  "reading": "Gre",
+  "join_next": {
+   "leaf": 20273,
+   "bbox": [
+    539,
+    1437,
+    666,
+    1472
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-39 a1.o1"
+ },
+ {
+  "leaf": 20283,
+  "bbox": [
+   1357,
+   1388,
+   1407,
+   1422
+  ],
+  "ocr": "Abraham",
+  "reading": "A",
+  "join_next": {
+   "leaf": 20283,
+   "bbox": [
+    350,
+    1440,
+    511,
+    1477
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-40 a7.sc"
+ },
+ {
+  "leaf": 20308,
+  "bbox": [
+   1381,
+   1798,
+   1434,
+   1833
+  ],
+  "ocr": "Odium",
+  "reading": "O",
+  "join_next": {
+   "leaf": 20308,
+   "bbox": [
+    378,
+    1854,
+    482,
+    1890
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-46 a6.o1"
+ },
+ {
+  "leaf": 20404,
+  "bbox": [
+   1400,
+   854,
+   1442,
+   884
+  ],
+  "ocr": "omnia",
+  "reading": "o",
+  "join_next": {
+   "leaf": 20404,
+   "bbox": [
+    386,
+    900,
+    490,
+    936
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-60 a5.ad1"
+ },
+ {
+  "leaf": 20466,
+  "bbox": [
+   2511,
+   1112,
+   2561,
+   1148
+  ],
+  "ocr": "EIhic.",
+  "reading": "E",
+  "join_next": {
+   "leaf": 20466,
+   "bbox": [
+    1505,
+    1161,
+    1587,
+    1197
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-68 a7.ad3"
+ },
+ {
+  "leaf": 30013,
+  "bbox": [
+   1327,
+   1143,
+   1393,
+   1178
+  ],
+  "ocr": "ominis",
+  "reading": "ho",
+  "join_next": {
+   "leaf": 30013,
+   "bbox": [
+    334,
+    1195,
+    446,
+    1232
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-71 a2.r"
+ },
+ {
+  "leaf": 30098,
+  "bbox": [
+   2480,
+   1958,
+   2570,
+   2018
+  ],
+  "ocr": "Anerium,",
+  "reading": "Mi",
+  "join_next": {
+   "leaf": 30098,
+   "bbox": [
+    1507,
+    2015,
+    1665,
+    2060
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-81 a3.ad1"
+ },
+ {
+  "leaf": 30113,
+  "bbox": [
+   1309,
+   805,
+   1359,
+   840
+  ],
+  "ocr": "alm-",
+  "reading": "al",
+  "join_next": {
+   "leaf": 30113,
+   "bbox": [
+    300,
+    852,
+    415,
+    890
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-84 i"
+ },
+ {
+  "leaf": 30144,
+  "bbox": [
+   2463,
+   886,
+   2523,
+   923
+  ],
+  "ocr": "imile",
+  "reading": "si",
+  "join_next": {
+   "leaf": 30144,
+   "bbox": [
+    1464,
+    941,
+    1551,
+    978
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-88 a3.ad2"
+ },
+ {
+  "leaf": 30183,
+  "bbox": [
+   1291,
+   1913,
+   1385,
+   1960
+  ],
+  "ocr": "Ety-",
+  "reading": "Ety",
+  "join_next": {
+   "leaf": 30183,
+   "bbox": [
+    324,
+    1968,
+    403,
+    2005
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-95 a2.o2"
+ },
+ {
+  "leaf": 30183,
+  "bbox": [
+   1341,
+   2245,
+   1383,
+   2268
+  ],
+  "ocr": "omnes:",
+  "reading": "o",
+  "join_next": {
+   "leaf": 30183,
+   "bbox": [
+    324,
+    2298,
+    450,
+    2323
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-95 a2.o3"
+ },
+ {
+  "leaf": 30190,
+  "bbox": [
+   1350,
+   615,
+   1390,
+   638
+  ],
+  "ocr": "o3",
+  "reading": "o",
+  "join_next": {
+   "leaf": 30190,
+   "bbox": [
+    536,
+    654,
+    683,
+    691
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-96 a3.o1"
+ },
+ {
+  "leaf": 30208,
+  "bbox": [
+   2487,
+   827,
+   2531,
+   851
+  ],
+  "ocr": "omnino",
+  "reading": "o",
+  "join_next": {
+   "leaf": 30208,
+   "bbox": [
+    1472,
+    861,
+    1604,
+    898
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-99 a2.ad1"
+ },
+ {
+  "leaf": 30217,
+  "bbox": [
+   1302,
+   1631,
+   1371,
+   1678
+  ],
+  "ocr": "acies",
+  "reading": "fa",
+  "join_next": {
+   "leaf": 30217,
+   "bbox": [
+    315,
+    1687,
+    388,
+    1723
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-100 a4.o1"
+ },
+ {
+  "leaf": 30258,
+  "bbox": [
+   2437,
+   253,
+   2478,
+   277
+  ],
+  "ocr": "omnis",
+  "reading": "o",
+  "join_next": {
+   "leaf": 30258,
+   "bbox": [
+    1414,
+    293,
+    1512,
+    331
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-102 a6.ad6"
+ },
+ {
+  "leaf": 30271,
+  "bbox": [
+   1331,
+   1686,
+   1395,
+   1721
+  ],
+  "ocr": "Zdic.",
+  "reading": "Iu",
+  "join_next": {
+   "leaf": 30271,
+   "bbox": [
+    336,
+    1738,
+    406,
+    1775
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-105 a1.ad1"
+ },
+ {
+  "leaf": 30283,
+  "bbox": [
+   1228,
+   1439,
+   1406,
+   1476
+  ],
+  "ocr": "corpora-",
+  "reading": "corpora",
+  "join_next": {
+   "leaf": 30283,
+   "bbox": [
+    345,
+    1483,
+    401,
+    1531
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-106 a3.o3"
+ },
+ {
+  "leaf": 30284,
+  "bbox": [
+   2469,
+   3133,
+   2511,
+   3157
+  ],
+  "ocr": "omnem",
+  "reading": "o",
+  "join_next": {
+   "leaf": 30284,
+   "bbox": [
+    1451,
+    3187,
+    1582,
+    3211
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-106 a4.ad2"
+ },
+ {
+  "leaf": 30328,
+  "bbox": [
+   2505,
+   2316,
+   2547,
+   2349
+  ],
+  "ocr": "omnes",
+  "reading": "o",
+  "join_next": {
+   "leaf": 30328,
+   "bbox": [
+    1491,
+    2374,
+    1600,
+    2399
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-111 a3.ad3"
+ },
+ {
+  "leaf": 30359,
+  "bbox": [
+   1350,
+   1459,
+   1389,
+   1482
+  ],
+  "ocr": "opera",
+  "reading": "o",
+  "join_next": {
+   "leaf": 30359,
+   "bbox": [
+    331,
+    1511,
+    424,
+    1548
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iaiiae-114 a7.o2"
+ },
+ {
+  "leaf": 40314,
+  "bbox": [
+   1440,
+   1182,
+   1493,
+   1218
+  ],
+  "ocr": "itam",
+  "reading": "vi",
+  "join_next": {
+   "leaf": 40314,
+   "bbox": [
+    431,
+    1240,
+    508,
+    1270
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-33 a4.o3"
+ },
+ {
+  "leaf": 50041,
+  "bbox": [
+   2401,
+   2395,
+   2463,
+   2432
+  ],
+  "ocr": "egens",
+  "reading": "eli",
+  "join_next": {
+   "leaf": 50041,
+   "bbox": [
+    1401,
+    2463,
+    1495,
+    2501
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-58 a1.r"
+ },
+ {
+  "leaf": 50049,
+  "bbox": [
+   1248,
+   3202,
+   1335,
+   3238
+  ],
+  "ocr": "simLa-",
+  "reading": "sim",
+  "join_next": {
+   "leaf": 50049,
+   "bbox": [
+    270,
+    3256,
+    420,
+    3316
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-58 a10.o2"
+ },
+ {
+  "leaf": 50057,
+  "bbox": [
+   1340,
+   3259,
+   1379,
+   3283
+  ],
+  "ocr": "ocedit",
+  "reading": "pro",
+  "join_next": {
+   "leaf": 50057,
+   "bbox": [
+    301,
+    3297,
+    400,
+    3336
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-60 a1.r"
+ },
+ {
+  "leaf": 50121,
+  "bbox": [
+   1192,
+   2419,
+   1314,
+   2457
+  ],
+  "ocr": "mani-",
+  "reading": "mani",
+  "join_next": {
+   "leaf": 50121,
+   "bbox": [
+    249,
+    2470,
+    498,
+    2514
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-66 a4.o1"
+ },
+ {
+  "leaf": 50128,
+  "bbox": [
+   2458,
+   2313,
+   2594,
+   2400
+  ],
+  "ocr": "enis",
+  "reading": "huma",
+  "join_next": {
+   "leaf": 50128,
+   "bbox": [
+    1526,
+    2409,
+    1584,
+    2446
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-67 a1.ad2"
+ },
+ {
+  "leaf": 50139,
+  "bbox": [
+   2464,
+   2628,
+   2531,
+   2652
+  ],
+  "ocr": "a*",
+  "reading": "au",
+  "join_next": {
+   "leaf": 50139,
+   "bbox": [
+    1462,
+    2671,
+    1570,
+    2719
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-68 a4.ad2"
+ },
+ {
+  "leaf": 50219,
+  "bbox": [
+   2337,
+   1643,
+   2432,
+   1680
+  ],
+  "ocr": "mtitudo",
+  "reading": "mul",
+  "join_next": {
+   "leaf": 50219,
+   "bbox": [
+    1373,
+    1690,
+    1487,
+    1727
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-82 a1.r"
+ },
+ {
+  "leaf": 50255,
+  "bbox": [
+   1273,
+   532,
+   1356,
+   568
+  ],
+  "ocr": "Znora",
+  "reading": "Ho",
+  "join_next": {
+   "leaf": 50255,
+   "bbox": [
+    299,
+    596,
+    394,
+    620
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-86 a3.sc"
+ },
+ {
+  "leaf": 50349,
+  "bbox": [
+   2398,
+   2131,
+   2466,
+   2167
+  ],
+  "ocr": "DVers.",
+  "reading": "Di",
+  "join_next": {
+   "leaf": 50349,
+   "bbox": [
+    1404,
+    2180,
+    1528,
+    2216
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-95 a4.r"
+ },
+ {
+  "leaf": 50367,
+  "bbox": [
+   1218,
+   533,
+   1294,
+   567
+  ],
+  "ocr": "AuQungu-",
+  "reading": "Au",
+  "join_next": {
+   "leaf": 50367,
+   "bbox": [
+    235,
+    584,
+    404,
+    631
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-96 a4.o3"
+ },
+ {
+  "leaf": 50403,
+  "bbox": [
+   1302,
+   2228,
+   1376,
+   2265
+  ],
+  "ocr": "vir-",
+  "reading": "vir",
+  "join_next": {
+   "leaf": 50403,
+   "bbox": [
+    309,
+    2282,
+    398,
+    2320
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-101 a4.r"
+ },
+ {
+  "leaf": 50403,
+  "bbox": [
+   2443,
+   1699,
+   2496,
+   1735
+  ],
+  "ocr": "dscipulus",
+  "reading": "di",
+  "join_next": {
+   "leaf": 50403,
+   "bbox": [
+    1428,
+    1750,
+    1593,
+    1798
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-101 a4.ad2"
+ },
+ {
+  "leaf": 50410,
+  "bbox": [
+   1370,
+   2257,
+   1455,
+   2294
+  ],
+  "ocr": "Inore",
+  "reading": "Ho",
+  "join_next": {
+   "leaf": 50410,
+   "bbox": [
+    393,
+    2323,
+    485,
+    2348
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-103 a2.o3"
+ },
+ {
+  "leaf": 50437,
+  "bbox": [
+   1206,
+   2186,
+   1358,
+   2233
+  ],
+  "ocr": "gratitu-",
+  "reading": "gratitu",
+  "join_next": {
+   "leaf": 50437,
+   "bbox": [
+    289,
+    2240,
+    399,
+    2287
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-107 a2.sc"
+ },
+ {
+  "leaf": 60104,
+  "bbox": [
+   2458,
+   884,
+   2500,
+   921
+  ],
+  "ocr": "Zmentes",
+  "reading": "ti",
+  "join_next": {
+   "leaf": 60104,
+   "bbox": [
+    1423,
+    943,
+    1564,
+    975
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-129 a3.ad4"
+ },
+ {
+  "leaf": 60158,
+  "bbox": [
+   1261,
+   1234,
+   1361,
+   1270
+  ],
+  "ocr": "etorica",
+  "reading": "Rhe",
+  "join_next": {
+   "leaf": 60158,
+   "bbox": [
+    286,
+    1289,
+    404,
+    1326
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-138 a2.sc"
+ },
+ {
+  "leaf": 60214,
+  "bbox": [
+   1304,
+   582,
+   1339,
+   606
+  ],
+  "ocr": "edendi.",
+  "reading": "e",
+  "join_next": {
+   "leaf": 60214,
+   "bbox": [
+    270,
+    628,
+    395,
+    665
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-148 a4.r"
+ },
+ {
+  "leaf": 60248,
+  "bbox": [
+   2438,
+   2226,
+   2479,
+   2251
+  ],
+  "ocr": "omnium",
+  "reading": "o",
+  "join_next": {
+   "leaf": 60248,
+   "bbox": [
+    1401,
+    2268,
+    1552,
+    2306
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-152 a5.ad2"
+ },
+ {
+  "leaf": 60252,
+  "bbox": [
+   2443,
+   2413,
+   2484,
+   2437
+  ],
+  "ocr": "omnia",
+  "reading": "o",
+  "join_next": {
+   "leaf": 60252,
+   "bbox": [
+    1407,
+    2453,
+    1511,
+    2490
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-153 a4.r"
+ },
+ {
+  "leaf": 60254,
+  "bbox": [
+   1290,
+   1175,
+   1347,
+   1221
+  ],
+  "ocr": "ffectus",
+  "reading": "af",
+  "join_next": {
+   "leaf": 60254,
+   "bbox": [
+    265,
+    1232,
+    393,
+    1279
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-153 a5.r"
+ },
+ {
+  "leaf": 60276,
+  "bbox": [
+   2431,
+   910,
+   2508,
+   946
+  ],
+  "ocr": "AEpist.",
+  "reading": "Ra",
+  "join_next": {
+   "leaf": 60276,
+   "bbox": [
+    1428,
+    965,
+    1557,
+    1007
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-154 a7.r"
+ },
+ {
+  "leaf": 60365,
+  "bbox": [
+   1306,
+   1944,
+   1375,
+   1979
+  ],
+  "ocr": "Sue.",
+  "reading": "Su",
+  "join_next": {
+   "leaf": 60365,
+   "bbox": [
+    300,
+    1996,
+    413,
+    2044
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-162 a6.sc"
+ },
+ {
+  "leaf": 60382,
+  "bbox": [
+   2444,
+   3039,
+   2486,
+   3076
+  ],
+  "ocr": "ilud",
+  "reading": "il",
+  "join_next": {
+   "leaf": 60382,
+   "bbox": [
+    1410,
+    3092,
+    1478,
+    3129
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-165 a2.ad4"
+ },
+ {
+  "leaf": 60472,
+  "bbox": [
+   1333,
+   2286,
+   1398,
+   2323
+  ],
+  "ocr": "mnus",
+  "reading": "mi",
+  "join_next": {
+   "leaf": 60472,
+   "bbox": [
+    328,
+    2352,
+    397,
+    2377
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-180 a6.o2"
+ },
+ {
+  "leaf": 60475,
+  "bbox": [
+   1309,
+   829,
+   1349,
+   853
+  ],
+  "ocr": "o^",
+  "reading": "o",
+  "join_next": {
+   "leaf": 60475,
+   "bbox": [
+    285,
+    880,
+    417,
+    905
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-180 a7.r"
+ },
+ {
+  "leaf": 60503,
+  "bbox": [
+   1226,
+   1618,
+   1340,
+   1655
+  ],
+  "ocr": "prae-",
+  "reading": "prae",
+  "join_next": {
+   "leaf": 60503,
+   "bbox": [
+    265,
+    1661,
+    424,
+    1698
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-184 a7.r"
+ },
+ {
+  "leaf": 60516,
+  "bbox": [
+   2397,
+   2155,
+   2483,
+   2206
+  ],
+  "ocr": "epi13:",
+  "reading": "epi",
+  "join_next": {
+   "leaf": 60516,
+   "bbox": [
+    1404,
+    2219,
+    1607,
+    2261
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-185 a4.ad2"
+ },
+ {
+  "leaf": 60548,
+  "bbox": [
+   1218,
+   3164,
+   1332,
+   3201
+  ],
+  "ocr": "habe7",
+  "reading": "habe",
+  "join_next": {
+   "leaf": 60548,
+   "bbox": [
+    261,
+    3228,
+    321,
+    3256
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-187 a1.o3"
+ },
+ {
+  "leaf": 60551,
+  "bbox": [
+   1375,
+   3318,
+   1427,
+   3354
+  ],
+  "ocr": "Apostolum",
+  "reading": "A",
+  "join_next": {
+   "leaf": 60551,
+   "bbox": [
+    352,
+    3377,
+    543,
+    3425
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiaiiae-187 a3.o2"
+ },
+ {
+  "leaf": 70141,
+  "bbox": [
+   1216,
+   1544,
+   1352,
+   1591
+  ],
+  "ocr": "fratri-",
+  "reading": "fratri",
+  "join_next": {
+   "leaf": 70141,
+   "bbox": [
+    286,
+    1597,
+    358,
+    1632
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-4 a5.r"
+ },
+ {
+  "leaf": 70148,
+  "bbox": [
+   1359,
+   1129,
+   1410,
+   1176
+  ],
+  "ocr": "igura",
+  "reading": "fi",
+  "join_next": {
+   "leaf": 70148,
+   "bbox": [
+    343,
+    1195,
+    444,
+    1232
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-5 a4.r"
+ },
+ {
+  "leaf": 70155,
+  "bbox": [
+   1310,
+   3166,
+   1349,
+   3202
+  ],
+  "ocr": "Ii-",
+  "reading": "li",
+  "join_next": {
+   "leaf": 70155,
+   "bbox": [
+    293,
+    3218,
+    412,
+    3256
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-6 a4.sc"
+ },
+ {
+  "leaf": 70233,
+  "bbox": [
+   2432,
+   2360,
+   2483,
+   2405
+  ],
+  "ocr": "fdem",
+  "reading": "fi",
+  "join_next": {
+   "leaf": 70233,
+   "bbox": [
+    1426,
+    2410,
+    1508,
+    2446
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-13 a4.ad1"
+ },
+ {
+  "leaf": 70287,
+  "bbox": [
+   1253,
+   1843,
+   1308,
+   1879
+  ],
+  "ocr": "di-",
+  "reading": "di",
+  "join_next": {
+   "leaf": 70287,
+   "bbox": [
+    246,
+    1895,
+    398,
+    1933
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-18 a1.ad1"
+ },
+ {
+  "leaf": 70309,
+  "bbox": [
+   1224,
+   486,
+   1278,
+   522
+  ],
+  "ocr": "di-",
+  "reading": "di",
+  "join_next": {
+   "leaf": 70309,
+   "bbox": [
+    224,
+    538,
+    283,
+    585
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-21 a2.r"
+ },
+ {
+  "leaf": 70325,
+  "bbox": [
+   1200,
+   2076,
+   1284,
+   2112
+  ],
+  "ocr": "Emana",
+  "reading": "Hu",
+  "join_next": {
+   "leaf": 70325,
+   "bbox": [
+    227,
+    2138,
+    342,
+    2164
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-24 a1.o2"
+ },
+ {
+  "leaf": 70329,
+  "bbox": [
+   1255,
+   2095,
+   1292,
+   2119
+  ],
+  "ocr": "eMNnim",
+  "reading": "e",
+  "join_next": {
+   "leaf": 70329,
+   "bbox": [
+    288,
+    2136,
+    520,
+    2173
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-24 a3.o1"
+ },
+ {
+  "leaf": 70345,
+  "bbox": [
+   1215,
+   1103,
+   1297,
+   1127
+  ],
+  "ocr": "cor-",
+  "reading": "cor",
+  "join_next": {
+   "leaf": 70345,
+   "bbox": [
+    238,
+    1157,
+    332,
+    1196
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-27 a1.r"
+ },
+ {
+  "leaf": 70377,
+  "bbox": [
+   2342,
+   1310,
+   2391,
+   1344
+  ],
+  "ocr": "Abrahae.",
+  "reading": "A",
+  "join_next": {
+   "leaf": 70377,
+   "bbox": [
+    1433,
+    1368,
+    1589,
+    1405
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-31 i"
+ },
+ {
+  "leaf": 70442,
+  "bbox": [
+   2628,
+   1994,
+   2680,
+   2033
+  ],
+  "ocr": "Ibris",
+  "reading": "li",
+  "join_next": {
+   "leaf": 70442,
+   "bbox": [
+    1620,
+    2050,
+    1695,
+    2086
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-38 a6.ad3"
+ },
+ {
+  "leaf": 70455,
+  "bbox": [
+   2321,
+   1305,
+   2360,
+   1341
+  ],
+  "ocr": "Ibros",
+  "reading": "li",
+  "join_next": {
+   "leaf": 70455,
+   "bbox": [
+    1297,
+    1355,
+    1383,
+    1390
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-40 a2.ad3"
+ },
+ {
+  "leaf": 70581,
+  "bbox": [
+   2236,
+   2157,
+   2440,
+   2205
+  ],
+  "ocr": "quam.in-",
+  "reading": "in",
+  "join_next": {
+   "leaf": 70581,
+   "bbox": [
+    1377,
+    2207,
+    1532,
+    2249
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-56 a1.ad4"
+ },
+ {
+  "leaf": 70594,
+  "bbox": [
+   2576,
+   2873,
+   2686,
+   2919
+  ],
+  "ocr": "onoris:",
+  "reading": "ho",
+  "join_next": {
+   "leaf": 70594,
+   "bbox": [
+    1591,
+    2934,
+    1714,
+    2970
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-58 a3.r"
+ },
+ {
+  "leaf": 80062,
+  "bbox": [
+   1367,
+   955,
+   1488,
+   1004
+  ],
+  "ocr": "depupr-",
+  "reading": "depu",
+  "join_next": {
+   "leaf": 80062,
+   "bbox": [
+    424,
+    1017,
+    525,
+    1046
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-63 a5.o2"
+ },
+ {
+  "leaf": 80077,
+  "bbox": [
+   1277,
+   1752,
+   1352,
+   1788
+  ],
+  "ocr": "Av-",
+  "reading": "Au",
+  "join_next": {
+   "leaf": 80077,
+   "bbox": [
+    287,
+    1809,
+    437,
+    1854
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-64 a9.o1"
+ },
+ {
+  "leaf": 80117,
+  "bbox": [
+   1309,
+   2369,
+   1361,
+   2405
+  ],
+  "ocr": "isibilem",
+  "reading": "vi",
+  "join_next": {
+   "leaf": 80117,
+   "bbox": [
+    295,
+    2422,
+    437,
+    2459
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-68 a2.sc"
+ },
+ {
+  "leaf": 80127,
+  "bbox": [
+   1279,
+   329,
+   1382,
+   366
+  ],
+  "ocr": "iusti*",
+  "reading": "iusti",
+  "join_next": {
+   "leaf": 80127,
+   "bbox": [
+    320,
+    381,
+    414,
+    446
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-68 a10.r"
+ },
+ {
+  "leaf": 80147,
+  "bbox": [
+   1379,
+   2204,
+   1418,
+   2227
+  ],
+  "ocr": "omnem",
+  "reading": "o",
+  "join_next": {
+   "leaf": 80147,
+   "bbox": [
+    356,
+    2254,
+    482,
+    2279
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-71 a3.r"
+ },
+ {
+  "leaf": 80159,
+  "bbox": [
+   1310,
+   572,
+   1399,
+   607
+  ],
+  "ocr": "AVers.",
+  "reading": "Mu",
+  "join_next": {
+   "leaf": 80159,
+   "bbox": [
+    337,
+    624,
+    466,
+    662
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-72 a10.o3"
+ },
+ {
+  "leaf": 80226,
+  "bbox": [
+   1464,
+   2598,
+   1519,
+   2657
+  ],
+  "ocr": "acramentalibus",
+  "reading": "sa",
+  "join_next": {
+   "leaf": 80226,
+   "bbox": [
+    456,
+    2656,
+    749,
+    2693
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-77 a7.o1"
+ },
+ {
+  "leaf": 80306,
+  "bbox": [
+   1413,
+   2392,
+   1467,
+   2438
+  ],
+  "ocr": "fnem",
+  "reading": "fi",
+  "join_next": {
+   "leaf": 80306,
+   "bbox": [
+    400,
+    2453,
+    485,
+    2478
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-83 a5.ad8"
+ },
+ {
+  "leaf": 80309,
+  "bbox": [
+   1342,
+   1409,
+   1404,
+   1434
+  ],
+  "ocr": "vo4aie.",
+  "reading": "vo",
+  "join_next": {
+   "leaf": 80309,
+   "bbox": [
+    336,
+    1447,
+    527,
+    1483
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-83 a6.ad7"
+ },
+ {
+  "leaf": 80331,
+  "bbox": [
+   1354,
+   1751,
+   1395,
+   1775
+  ],
+  "ocr": "o(à",
+  "reading": "o",
+  "join_next": {
+   "leaf": 80331,
+   "bbox": [
+    540,
+    1791,
+    646,
+    1828
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-86 a1.o1"
+ },
+ {
+  "leaf": 80348,
+  "bbox": [
+   2518,
+   971,
+   2574,
+   1008
+  ],
+  "ocr": "in-",
+  "reading": "in",
+  "join_next": {
+   "leaf": 80348,
+   "bbox": [
+    1511,
+    1025,
+    1638,
+    1073
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "iiia-88 a2.ad3"
+ },
+ {
+  "leaf": 80647,
+  "bbox": [
+   1345,
+   1927,
+   1397,
+   1958
+  ],
+  "ocr": "Iun.",
+  "reading": "Iu",
+  "join_next": {
+   "leaf": 80647,
+   "bbox": [
+    328,
+    1968,
+    399,
+    2001
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "suppl-81 a4.ad4"
+ },
+ {
+  "leaf": 80701,
+  "bbox": [
+   1311,
+   2239,
+   1434,
+   2281
+  ],
+  "ocr": "Grego-",
+  "reading": "Grego",
+  "join_next": {
+   "leaf": 80701,
+   "bbox": [
+    365,
+    2284,
+    440,
+    2319
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "suppl-97 a4.o1"
+ },
+ {
+  "leaf": 80706,
+  "bbox": [
+   1387,
+   1942,
+   1474,
+   1982
+  ],
+  "ocr": "P-",
+  "reading": "Phy",
+  "join_next": {
+   "leaf": 80706,
+   "bbox": [
+    408,
+    1985,
+    464,
+    2015
+   ]
+  },
+  "by": "Claude Haiku 5.5 (joined across the line end; checked on the scan crop)",
+  "dispute": "suppl-98 a7.o3"
  }
 ]
