@@ -64,7 +64,7 @@
     else if (pos === "PRON") d = "pron";
     else if (pos === "VPAR") d = "ptc";
     else if (pos === "NUM") d = "num";
-    return { c: a.case, n: a.num === "S" ? "sg" : a.num === "P" ? "pl" : "", g: genders, d };
+    return { c: a.case, n: a.num === "S" ? "sg" : a.num === "P" ? "pl" : "", g: genders, d, p: pos };
   }
 
   // The sentence's answer (casectx.js) for this word, { c: ["DAT"], n: ["S"] }: drop the readings it rules out,
@@ -193,12 +193,54 @@
     // "\u00a0· ": a line of the hint may break after the dot, never before it
     if (sameG && gs[0]) hint += "\u00a0· " + gs[0];
     if (decls.length) hint += "\u00a0· " + decls.join(", ");
-    return { cases, hint };
+    return { cases, hint, ...genderOf(rs) };
+  }
+  // Gender, for the optional Gender switch. g: the badge ("f", "f/n"), none when the word fits all
+  // three; agr: true for an adjective, pronoun or participle, which takes the gender of a noun;
+  // need: what that noun must be, e.g. [["f","sg"],["f","pl"],["n","pl"]] (quae).
+  function genderOf(rs) {
+    const gs = new Set(), pairs = new Set();
+    for (const r of rs) {
+      if (!r.g) { gs.add("m").add("f").add("n"); continue; }
+      r.g.forEach((x) => { gs.add(x); if (r.n) pairs.add(x + " " + r.n); });
+    }
+    const out = {};
+    if (gs.size && gs.size < 3) out.g = ["m", "f", "n"].filter((x) => gs.has(x)).join("/");
+    if (rs.length && rs.every((r) => r.p && r.p !== "N")) {
+      out.agr = true;
+      if (!rs.some((r) => !r.g)) out.need = [...pairs].sort().map((x) => x.split(" "));
+    }
+    return out;
+  }
+  const GNAME = { m: "masculine", f: "feminine", n: "neuter" };
+  // [["f","sg"],["f","pl"],["n","pl"]] -> "feminine singular, or feminine/neuter plural"
+  function needText(need) {
+    if (!need || !need.length) return "";
+    const by = new Map();
+    for (const [g, n] of need) { if (!by.has(n)) by.set(n, []); by.get(n).push(g); }
+    const parts = ["sg", "pl"].filter((n) => by.has(n)).map((n) => by.get(n).map((g) => GNAME[g]).join("/") + " " + (n === "sg" ? "singular" : "plural"));
+    return parts.join(", or ");
+  }
+  // In a machine parse (bible/parse/<book>.json: t[j] = [head, relation, part of speech], heads
+  // counted in the same sentence), the noun word j agrees with: its head when it is an adjective or
+  // determiner of it, or, for a relative pronoun (quae, qui, quod), the noun the clause hangs on.
+  // Returns the index in t, or -1.
+  function partnerIndex(t, j) {
+    const me = t[j];
+    if (!me) return -1;
+    const nounish = (x) => x && /^(NOUN|PROPN|PRON|NUM)$/.test(x[2]);
+    const rel = (x) => !!x && /^acl/.test(x[1]);
+    const h = me[0];
+    if (/^(amod|det|nummod|acl)/.test(me[1]) && nounish(t[h])) return h;
+    // a relative pronoun is a word of its own clause; its verb hangs on the noun it refers to
+    if (me[2] !== "VERB" && h >= 0 && rel(t[h]) && nounish(t[t[h][0]])) return t[h][0];
+    // "per quam", "de quibus": the pronoun's noun-phrase head is the clause's verb
+    return -1;
   }
 
   let context = null;
   const api = {
-    describe, prepCase, twoCase, setEngine(e) { en = e; if (typeof document !== "undefined") apply(); },
+    describe, prepCase, twoCase, partnerIndex, needText, setEngine(e) { en = e; if (typeof document !== "undefined") apply(); },
     // fn(el) -> { nb, tag }: the page tells the marks where a word stands (app.js)
     setContext(fn) { context = fn; },
     // redraw the marks (a tags file arrived)
@@ -213,6 +255,10 @@
   let mode = "";
   try { mode = localStorage.getItem("verba-marks") || ""; } catch (e) {}
   if (!/^[ch]?$/.test(mode)) mode = "";
+  // the Gender switch is separate from the case colors: a small m / f / n after each noun, adjective
+  // and pronoun, and, for the word that is open, a mark on the noun it agrees with
+  let gmode = false;
+  try { gmode = localStorage.getItem("verba-gender") === "1"; } catch (e) {}
   const html = document.documentElement;
   const cache = new Map();
   const LABEL = { NOM: "nom", GEN: "gen", DAT: "dat", ACC: "acc", ABL: "abl", VOC: "voc", LOC: "loc" };
@@ -224,7 +270,7 @@
     return "linear-gradient(90deg," + cases.map((c, i) => `var(--k-${c}) ${(i * w).toFixed(1)}% ${((i + 1) * w).toFixed(1)}%`).join(",") + ")";
   }
   function unmark(el) {
-    delete el.dataset.mk; delete el.dataset.h; delete el.dataset.k;
+    delete el.dataset.mk; delete el.dataset.h; delete el.dataset.k; delete el.dataset.g; delete el.dataset.agr; const wt = el.querySelector(":scope>.wt"); if (wt) delete wt.dataset.g;
     el.style.removeProperty("--kg");
   }
   function markOne(el) {
@@ -241,17 +287,20 @@
     if (!d) return;
     if (d.verb) el.dataset.k = "VERB";
     if (d.hint) el.dataset.h = d.hint;
+    if (d.g) el.dataset.g = d.g;
+    if (d.need && d.need.length) el.dataset.agr = JSON.stringify(d.need);
     if (d.cases.length) {
       // the underline goes on the word itself, so it stays under the word when a hint widens the box
       if (el.childNodes.length === 1 && el.firstChild.nodeType === 3) { const t = document.createElement("span"); t.className = "wt"; t.textContent = w; el.replaceChildren(t); }
       el.dataset.k = d.cases.length === 1 ? d.cases[0] : "many";
+      if (d.g && el.firstChild.className === "wt") el.firstChild.dataset.g = d.g; // (the CSS badge reads it from the inner span)
       el.style.setProperty("--kg", stripes(d.cases));
     }
   }
   // words not yet marked, a slice at a time so a long question of the Summa doesn't freeze the page
   let busy = false;
   function apply() {
-    if (!mode || !en || busy) return;
+    if ((!mode && !gmode) || !en || busy) return;
     busy = true;
     const todo = Array.from(document.querySelectorAll(".rtext .w:not([data-mk])"));
     let i = 0;
@@ -271,7 +320,9 @@
   // the switch, under each reader's menus, and the key to the colors
   function controls() {
     const legend = ORDER.slice(0, 6).map((c) => `<span class="mkkey" data-k="${c}" title="${NAME[c]}">${LABEL[c]}</span>`).join("");
-    return `<span class="mkbar" role="group" aria-label="Grammar marks"><span class="mklbl">Cases:</span>` +
+    return `<span class="mkbar" role="group" aria-label="Gender marks"><span class="mklbl">Gender:</span>` +
+      [["", "Off"], ["1", "On"]].map(([m, t]) => `<button type="button" data-mkgender="${m}" aria-pressed="${(m === "1") === gmode}">${t}</button>`).join("") +
+      `</span><span class="mkbar" role="group" aria-label="Grammar marks"><span class="mklbl">Cases:</span>` +
       [["", "Off"], ["c", "Colors"], ["h", "Colors + hints"]].map(([m, t]) => `<button type="button" data-mkmode="${m}" aria-pressed="${m === mode}">${t}</button>`).join("") +
       `</span><span class="mklegend">${legend}<span class="mkkey mkverb">verb</span><span class="mkkey mkmany">striped: could be any of these</span></span>`;
   }
@@ -283,6 +334,31 @@
     document.querySelectorAll("[data-mkmode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mkmode === m)));
     apply();
   }
+  function setGender(on) {
+    gmode = on;
+    try { localStorage.setItem("verba-gender", on ? "1" : "0"); } catch (e) {}
+    html.classList.toggle("mk-g", on);
+    document.querySelectorAll("[data-mkgender]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.mkgender === "1") === on)));
+    if (!on) showPartner(null);
+    apply();
+  }
+  // the noun the open word agrees with (the page finds it from the machine parse), marked
+  let partnerEl = null;
+  function showPartner(el) {
+    if (partnerEl) partnerEl.classList.remove("agrees");
+    partnerEl = gmode && el ? el : null;
+    if (partnerEl) partnerEl.classList.add("agrees");
+  }
+  // a line for the popup: what noun the open word goes with. el: the word; partner: its noun, if known
+  function agreeNote(el, partner) {
+    if (!gmode || !el || !el.dataset.agr) return "";
+    const need = needText(JSON.parse(el.dataset.agr));
+    const esc = (t) => t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    const g = partner && partner.dataset.g;
+    const that = partner ? ` Here: <b>${esc(partner.textContent)}</b>${g ? " (" + g.split("/").map((x) => GNAME[x]).join("/") + ")" : ""}.` : "";
+    return `<p class="agn">Goes with a ${need} noun.${that}</p>`;
+  }
+  api.showPartner = showPartner; api.agreeNote = agreeNote;
   function init() {
     document.querySelectorAll(".rhint").forEach((p) => {
       if (p.nextElementSibling && p.nextElementSibling.classList.contains("mkrow")) return;
@@ -294,10 +370,13 @@
     document.addEventListener("click", (ev) => {
       const b = ev.target.closest && ev.target.closest("[data-mkmode]");
       if (b) setMode(b.dataset.mkmode);
+      const g = ev.target.closest && ev.target.closest("[data-mkgender]");
+      if (g) setGender(g.dataset.mkgender === "1");
     });
     // a reader draws a new chapter: mark it
-    const obs = new MutationObserver(() => { if (mode) apply(); });
+    const obs = new MutationObserver(() => { if (mode || gmode) apply(); });
     document.querySelectorAll(".rtext").forEach((t) => obs.observe(t, { childList: true }));
+    html.classList.toggle("mk-g", gmode);
     setMode(mode);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });

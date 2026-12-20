@@ -628,7 +628,7 @@ function goScg(delta) {
   window.scrollTo({ top: 0 });
 }
 let selW = null;
-function closePop() { $("pop").hidden = true; if (selW) selW.classList.remove("sel"); selW = null; }
+function closePop() { VerbaMarks.showPartner(null); $("pop").hidden = true; if (selW) selW.classList.remove("sel"); selW = null; }
 // Context tags (tags.js): per chapter, the reading a word has in its sentence, where it isn't the
 // one the dictionary alone ranks first. Loaded with the chapter; a popup opened before they
 // arrive ranks from the dictionary alone.
@@ -1025,6 +1025,23 @@ function scanSection(span) {
   if (!at) return "";
   return `<details class="pscan"${scanOpen ? " open" : ""}><summary>See it on the printed page</summary><div class="sbody"><p class="pn">Loading…</p></div></details>`;
 }
+// Gender switch: the noun an adjective or pronoun agrees with, marked in the text and named in the
+// popup. Found from the machine parse where the verse has one; otherwise only the genders it needs.
+function agreementShow(span, pop) {
+  VerbaMarks.showPartner(null);
+  if (!span.dataset.agr) return;
+  const at = wordPlace(span);
+  let partner = null;
+  const pf = at && parseFiles.get(at.text + "/" + at.book), pieces = pf && pf[at.k];
+  const piece = pieces && pieces.find((x) => at.i >= x.w[0] && at.i <= x.w[1]);
+  if (piece) {
+    const j = VerbaMarks.partnerIndex(piece.t, at.i - piece.w[0]);
+    if (j >= 0) partner = [...span.closest("[data-k]:not(.w)").querySelectorAll(".w")][piece.w[0] + j] || null;
+  }
+  VerbaMarks.showPartner(partner);
+  const note = VerbaMarks.agreeNote(span, partner);
+  if (note) { const at2 = pop.querySelector(".pscan"); if (at2) at2.insertAdjacentHTML("beforebegin", note); else pop.insertAdjacentHTML("beforeend", note); }
+}
 function openPop(span) {
   if (selW) selW.classList.remove("sel");
   selW = span;
@@ -1034,6 +1051,7 @@ function openPop(span) {
   pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), neighbors(span), !!wordPlace(span)) + scanSection(span)
     : `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3>${esc(span.textContent)}</h3><p class="pg">Loading the dictionary…</p>`;
   pop.hidden = false;
+  agreementShow(span, pop);
   const det = pop.querySelector(".pscan");
   if (det) {
     const at = wordPlace(span);

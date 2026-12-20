@@ -245,3 +245,18 @@ test("marks: after in/sub/super a word keeps only accusative and ablative readin
   assert.deepStrictEqual(d("me", "super"), ["ACC", "ABL"]);
   assert.deepStrictEqual(d("meo", "principio", "in"), ["ABL"]);
 });
+
+test("marks: gender and what noun an adjective or pronoun goes with", () => {
+  const M = require(path.join(ROOT, "marks.js"));
+  const q = M.describe("quae", en);
+  assert.ok(q.agr && q.g.includes("f"), JSON.stringify(q));
+  assert.ok(/feminine singular/.test(M.needText(q.need)), M.needText(q.need));
+  assert.ok(/neuter plural/.test(M.needText(q.need)), M.needText(q.need));
+  assert.strictEqual(M.describe("terra", en).g, "f");
+  assert.ok(!M.describe("terra", en).agr);
+  // parse: "verbum quod factum est": quod hangs on verbum through its clause
+  const t = [[1, "nsubj", "NOUN"], [-1, "root", "VERB"], [3, "det", "DET"], [1, "obj", "NOUN"]];
+  assert.strictEqual(M.partnerIndex(t, 2), 3);
+  const r = [[3, "nsubj", "PRON"], [0, "x", "X"], [0, "x", "X"], [4, "acl:relcl", "VERB"], [-1, "root", "NOUN"]];
+  assert.strictEqual(M.partnerIndex(r, 0), 4);
+});

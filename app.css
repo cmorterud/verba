@@ -363,3 +363,8 @@ footer .fsrc dd{margin:0}
 .bdver,.bdwarn{font-size:12.5px;margin:6px 0 0;line-height:1.45}
 .bdver{color:var(--mute)}
 .bdwarn{color:light-dark(#8a2a1a,#f2a08f);background:light-dark(#fdf0ec,#3a2420);border-radius:6px;padding:6px 8px}
+
+/* Gender switch (marks.js): a small m / f / n after the word; the noun the open word agrees with is boxed */
+.mk-g .rtext .w>.wt[data-g]::after{content:attr(data-g);font:600 .62em/1 "Source Sans 3",system-ui,sans-serif;vertical-align:super;margin-left:2px;color:var(--mute);letter-spacing:0}
+.rtext .w.agrees{outline:2px dashed var(--red);outline-offset:2px;border-radius:3px}
+.agn{margin:8px 0;font-size:15px;color:var(--ink)}
