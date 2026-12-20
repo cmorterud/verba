@@ -88,6 +88,26 @@
     },
     {
       "match": {
+        "stem": "accipi",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "receive, accept, take; grasp, undertake; admit, let in, hear, learn; obey;"
+      },
+      "why": "The usual Vulgate sense is receive/accept (James 1:7 accipiat aliquid a Domino = receive something from the Lord); Whitaker leads with 'take, grasp'"
+    },
+    {
+      "match": {
+        "stem": "aestim",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "think, suppose, consider; reckon, deem, judge; value, assess, appraise; estimate; esteem;"
+      },
+      "why": "In the Vulgate aestimo is think/consider (James 1:7 non aestimet homo ille = let not that man think; aestimans = thinking); Whitaker leads with 'value, assess'. Valuing (Leviticus 27) stays among the senses"
+    },
+    {
+      "match": {
         "stem": "existim",
         "pos": "V"
       },
