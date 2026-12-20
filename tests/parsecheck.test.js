@@ -71,6 +71,6 @@ test("parse checks: the breakdown panel marks subjects and objects the rules als
   assert.deepStrictEqual(s.verify.ok, [0]);
   const h = B.html(s, words, 0);
   assert.match(h, /1 of 2 subjects and objects/);
-  assert.match(h, /Grammar break/);
+  assert.match(h, /Probably wrong here/);
   assert.match(h, /class="bw rS vok"/);
 });
