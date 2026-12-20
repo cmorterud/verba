@@ -94,7 +94,7 @@ const FORMS = [
   ["dicendum", "dico, dicere, dixi, dictus", null, "gerundive"],
   ["ergo", "ergo", "therefore"],
   ["praeterea", "praeterea", "besides"],
-  ["anima", "anima, animae", "the soul (as the subject)"],
+  ["anima", "anima, animae", "the soul / life (as the subject)"],
   ["essentia", "essentia, essentiae", "the essence (as the subject)"],
   ["veritas", "veritas, veritatis", "the truth (as the subject)"],
   // the Biblical and Church sense first (tools/corrections.json)

@@ -459,3 +459,7 @@ Second batch (18 more entries: virga, animal, perficio, committo, aetas/etas, re
 mitigo, census, graviter, annuo, insto, invado, vaco, immunditia): 321 of 92,323 distinct words change
 (5,186 uses); see `before-after-two-senses-2.txt`. Skipped from the candidate list: words whose second sense
 is not clearly common (se, sextus, semetipse, praesto, thalamus, colonus, etc.).
+
+Third batch: anima now reads "the soul / life" (Douay: soul 694, life 141 of 922 uses; the Greek psyche and
+Hebrew nephesh are ambiguous the same way). 7 words, 7,871 uses; `before-after-anima.txt`. Checked and left
+alone: spiritus (spirit 572, Holy Ghost 93, wind/breath 42 of 716), caro (flesh 375 of 382), cor (heart 1,007 of 1,031).

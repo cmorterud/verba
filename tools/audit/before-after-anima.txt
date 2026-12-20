@@ -1,0 +1,8 @@
+7 of 92323 distinct words changed (7871 uses)
+3509	anima	anima, animae = the soul (as the subject)	=>	anima, animae = the soul / life (as the subject)
+2529	animae	anima, animae = of the soul	=>	anima, animae = of the soul / life
+1279	animam	anima, animae = the soul (as the object)	=>	anima, animae = the soul / life (as the object)
+277	animas	anima, animae = the souls (as the object)	=>	anima, animae = the souls / lives (as the object)
+148	animarum	anima, animae = of the souls	=>	anima, animae = of the souls / lives
+111	animabus	anima, animae = to/for the souls	=>	anima, animae = to/for the souls / lives
+18	animis	anima, animae = to/for the souls	=>	anima, animae = to/for the souls / lives
