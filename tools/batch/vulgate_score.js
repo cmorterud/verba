@@ -56,8 +56,8 @@ function score(dir, show = 0) {
   const ok = (a) => a && a.status === "ok";
   const lines = [];
   // who read in each pass: Haiku then Sonnet by default, Sonnet then a second Sonnet read in a run made with --model sonnet
-  const nm = (id) => (/sonnet/.test(id) ? "Sonnet" : /haiku/.test(id) ? "Haiku" : id);
-  const sonnetFirst = run.firstModel === "sonnet";
+  const nm = (id) => (/sonnet/.test(id) ? "Sonnet" : /opus/.test(id) ? "Opus" : /haiku/.test(id) ? "Haiku" : id);
+  const sonnetFirst = run.firstModel === "sonnet" || run.firstModel === "opus";   // pass 1 is not Haiku
   const A1 = nm(run.models[1]), A2 = sonnetFirst ? "Sonnet (2nd read)" : nm(run.models[2]);
   lines.push(`Vulgate trial: ${items.length} items, prompt version ${run.promptVersion || "?"}, models ${run.models[1]} / ${run.models[2]}`);
 

@@ -27,7 +27,7 @@ const system = (() => {
 // a third of the earlier guess. Haiku's are unchanged (no real Haiku figure has been reported for this job).
 const OUT = { haiku: { base: 150, perWord: 80 }, sonnet: { base: 100, perWord: 40 } };
 const wordsOf = (request) => Math.max(1, (String(request.params.messages[0].content).match(/\n\d+ /g) || []).length);
-const outFor = (request) => { const o = OUT[/sonnet/.test(request.params.model) ? "sonnet" : "haiku"]; return o.base + o.perWord * wordsOf(request); };
+const outFor = (request) => { const o = OUT[/sonnet|opus/.test(request.params.model) ? "sonnet" : "haiku"]; return o.base + o.perWord * wordsOf(request); };
 
 module.exports = {
   ...parse,

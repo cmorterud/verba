@@ -13,10 +13,12 @@ const MODELS = {
 };
 // The first read can be Sonnet instead of Haiku (`plan --model sonnet`, recorded in run.json as firstModel): pass 1 then
 // uses pass 2's model and settings, and a second read, if any, is a second independent Sonnet read.
+// `opus` is for small comparison runs: the batch price is $2 in / $10 out per million tokens, twice Sonnet's (checked 2026-12).
 function useFirstModel(name) {
   if (!name || name === "haiku") return;
-  if (name !== "sonnet") throw new Error("--model must be haiku or sonnet");
-  MODELS[1] = { ...MODELS[2] };
+  if (name === "sonnet") MODELS[1] = { ...MODELS[2] };
+  else if (name === "opus") MODELS[1] = { id: "claude-opus-5-5", in: 4.00, out: 20.00, effort: "medium" };
+  else throw new Error("--model must be haiku, sonnet or opus");
 }
 const BATCH_DISCOUNT = 0.5;
 const MAX_TOKENS = 4000;                       // room for adaptive thinking plus the short answer

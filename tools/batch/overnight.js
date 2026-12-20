@@ -4,12 +4,12 @@
 // batch.js run directory (so `plan`, `submit`, `collect`, `retry` and the rest behave as in README.md), and this
 // tool does each step for all chunks, remembers where every chunk is, and refuses to spend past a cap.
 //
-//   node tools/batch/overnight.js plan    <job> ITEMS --run DIR [--chunk 5000] [--model haiku|sonnet]   cuts ITEMS into chunks, prints the estimate; sends nothing
+//   node tools/batch/overnight.js plan    <job> ITEMS --run DIR [--chunk 5000] [--model haiku|sonnet|opus]   cuts ITEMS into chunks, prints the estimate; sends nothing
 //                                                                                   --model sonnet: Sonnet reads everything in pass 1 (no Haiku); the second read is then optional
 //   node tools/batch/overnight.js check                                             is the sign-in (or key) good right now? one tiny read-only call
 //   node tools/batch/overnight.js submit  DIR --pass 1|2 --max-cost USD [--chunks 1-4] [--yes]   submits every chunk not yet submitted (or only those numbered); prints the estimate first
 //   node tools/batch/overnight.js collect DIR --pass 1|2 [--wait]                   collects every submitted chunk not yet collected
-//   node tools/batch/overnight.js retry   DIR [--yes] [--wait]                      pass 1 again for just the items that failed, in every chunk
+//   node tools/batch/overnight.js retry   DIR [--yes] [--wait] [--model opus]       pass 1 again for just the items that failed, in every chunk (--model: read them with another model)
 //   node tools/batch/overnight.js second  DIR --max-read N [--audit 0.02] [--disagree 0.5] [--seed S]
 //                                                                                   picks at most about N items for the second read, over ALL chunks
 //   node tools/batch/overnight.js status  DIR                                       where every chunk is, and what has been billed
@@ -128,7 +128,8 @@ function submit(dir, pass) {
   let failed = 0;
   for (const c of todo) {
     // re-check before every chunk, so a chunk that bills more than estimated stops the rest
-    const now = committed(dir, m) + (e.usd / todo.length) * MARGIN;
+    const mine = totalEstimate(dir, m, pass, (x) => x === c).usd;   // this chunk's own estimate, not an average
+    const now = committed(dir, m) + mine * MARGIN;
     if (!opt.mock && now > Number(opt["max-cost"])) { console.log(`stopping before ${c.name}: ${L.fmtUsd(now)} would pass the cap`); failed++; break; }
     console.log(`--- ${c.name}`);
     if (!batch(["submit", chunkDir(dir, c), "--pass", String(pass), ...(opt.yes ? ["--yes"] : [])])) { failed++; console.log(`${c.name} was not submitted; run the same command again to retry it`); }
@@ -157,7 +158,7 @@ function retry(dir) {
     const run = runOf(dir, c);
     if (!run.batches[1] || !run.batches[1].collected) continue;
     console.log(`--- ${c.name}`);
-    if (!batch(["retry", chunkDir(dir, c), ...(opt.yes ? ["--yes"] : []), ...(opt.wait ? ["--wait"] : [])])) e.n++;
+    if (!batch(["retry", chunkDir(dir, c), ...(opt.yes ? ["--yes"] : []), ...(opt.wait ? ["--wait"] : []), ...(opt.model ? ["--model", String(opt.model)] : [])])) e.n++;
   }
   if (e.n) process.exitCode = 1;
 }
@@ -219,7 +220,7 @@ function status(dir) {
 function merge(dir, out) {
   const m = meta(dir), job = jobOf(m);
   if (!out) throw new Error("--out FILE.json is required");
-  const short = (p) => L.MODELS[p].id.replace(/^claude-/, "").replace(/-(\d)-(\d)$/, "-$1.$2");
+  const short = (p, id) => (id || L.MODELS[p].id).replace(/^claude-/, "").replace(/-(\d)-(\d)$/, "-$1.$2");
   const verses = {}, counts = { items: 0, haikuSure: 0, haikuUnsureKept: 0, sonnet: 0, sonnetUnsure: 0, unparsed: 0, audited: 0, auditMisses: 0 }, unparsed = [];
   let missing = 0;
   for (const c of m.chunks) {
@@ -236,7 +237,7 @@ function merge(dir, out) {
       if (why === "audit" && ok1 && ok2) { counts.audited++; if (a2.sure && !job.same(a1, a2)) counts.auditMisses++; }
       let ans = null, by = null;
       if (ok2) { ans = a2; by = short(2) + (ok1 ? ` (after ${short(1)})` : ""); counts.sonnet++; if (!a2.sure) counts.sonnetUnsure++; }
-      else if (ok1) { ans = a1; by = short(1); if (a1.sure) counts.haikuSure++; else counts.haikuUnsureKept++; }
+      else if (ok1) { ans = a1; by = a1.readBy ? short(null, a1.readBy) : short(1); if (a1.sure) counts.haikuSure++; else counts.haikuUnsureKept++; }
       if (!ans) { counts.unparsed++; unparsed.push(it.id); return; }
       const key = `${it.book} ${it.k}`;
       (verses[key] = verses[key] || []).push({ w: it.w, tokens: ans.tokens, sure: ans.sure === true, by, ...(why ? { why } : {}) });
