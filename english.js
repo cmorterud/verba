@@ -317,8 +317,19 @@
     if (/^anyone\/anybody\/anything/.test(m) && /^(aliqu|alic)/.test(stem)) words = ["someone", "something", "some people", "some things"];
     else if (/^anyone\/anybody\/anything/.test(m)) words = ["anyone", "anything", "any people", "any things"];
     else if (/^any, anyone/.test(m) || /^any; anything/.test(m) || /^(quisq|quicq)/.test(stem)) words = ["anyone", "anything", "any people", "any things"];
-    else if (/^each, each one/.test(m)) words = ["each one", "each thing", "each of them", "each of them"];
+    else if (/^each, each one/.test(m) || /^each one, every single one/.test(m)) words = ["each one", "each thing", "each of them", "each of them"];
     else if (/^a certain \(one\)/.test(m)) words = ["a certain person", "a certain thing", "certain people", "certain things"];
+    // seipsum, ipsum: "himself/herself/itself" for one thing, "themselves" for more than one
+    else if (/^(he himself|himself\/herself\/itself)/.test(m)) {
+      if (pl) return "themselves";
+      return { M: "himself", F: "herself", N: "itself" }[a.gender] || "himself/herself/itself";
+    }
+    // quidlibet, quidvis: "whatever" for the neuter, "whoever" for the masculine and feminine
+    // quicumque (masculine or feminine): "whoever"; neuter: "whatever"
+    else if (/^who\/whatever, no matter who/.test(m)) return n ? "whatever" : "whoever";
+    else if (/^whoever(\/whatever)? (you please|it be)/.test(m)) return (n ? "whatever " : "whoever ") + m.match(/(you please|it be)/)[1];
+    // quippiam ("some one"), quispiam: "something" for the neuter, "someone" otherwise
+    else if (m === "some one" || /^some\/any one\/thing/.test(m) || /^any\/somebody, any, some/.test(m)) words = ["someone", "something", "some people", "some things"];
     else return null;
     return words[(pl ? 2 : 0) + (n ? 1 : 0)];
   }
@@ -412,7 +423,11 @@
       if (a.gender && a.gender !== "X" && pos !== "N" && !(pos === "PRON" && a.gender === "C")) push(a.gender);
       if (pos === "N" && e && e.a.gender) push(e.a.gender === "X" ? null : e.a.gender);
       if (a.case === "X") notes.push("This word does not change its ending (indeclinable).");
-      if (pos === "N") {
+      if (pos === "N" && /^no one, nobody/i.test(meanSrc || "")) {
+        // nemo: a pronoun in all but its listing, so no "the" and no "(as the subject)"
+        const NEMO = { GEN: "of no one", DAT: "to/for no one", ABL: "by/with/from no one" };
+        english = NEMO[a.case] || "no one";
+      } else if (pos === "N") {
         const proper = e ? /^[A-Z]/.test(e.stems[0]) : /^[A-Z]/.test(r.u.orig);
         english = nounPhrase(gloss, a, proper);
       } else if (pos === "ADJ") {

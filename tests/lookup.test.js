@@ -268,3 +268,19 @@ test("marks: gender and what noun an adjective or pronoun goes with", () => {
   const r = [[3, "nsubj", "PRON"], [0, "x", "X"], [0, "x", "X"], [4, "acl:relcl", "VERB"], [-1, "root", "NOUN"]];
   assert.strictEqual(M.partnerIndex(r, 0), 4);
 });
+
+// Indefinite and reflexive pronouns: one dictionary entry covers every gender and number, so the
+// first reading must follow the form (aliquid "something", seipsos "themselves").
+const GENDER_FORMS = [
+  ["aliquid", "something"], ["aliquem", "someone"], ["aliqua", "some"], ["quicquam", "anything"],
+  ["quisque", "each one"], ["quidque", "each thing"], ["quiddam", "a certain thing"], ["quippiam", "something"],
+  ["quidlibet", "whatever you please"], ["quidvis", "whatever it be"], ["quilibet", "whoever you please"],
+  ["seipsum", "himself"], ["nemo", "no one"], ["quicumque", "whoever"], ["seipsos", "themselves"], ["seipsa", "herself"], ["seipsis", "to/for themselves"],
+];
+for (const [form, english] of GENDER_FORMS) {
+  test(`lookup: ${form} is first read as "${english}"`, () => {
+    const f = first(form);
+    assert.ok(f, `${form}: no match at all`);
+    assert.strictEqual(f.english, english, `${form}: translation`);
+  });
+}
