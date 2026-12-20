@@ -1,8 +1,8 @@
 ## vulgate: OCR checked with the Verba engine
 
-- Words: 627506. Parse as Latin: 602069 (95.9%).
-- Automatic fixes: 979 note-mark, 379 letter-swap, 309 ligature, 350 split, 11 joined. Reviewed against the page image: 13693 (see corrections.json for who read each).
-- Flagged for review: 79371 (Archive OCR differs 45574, grammar 9505, may run on to the next line 1295, unusual form 2542, low confidence 8195, name? 18390, could be 4323, not Latin 4505, hyphen not joined 79).
+- Words: 627482. Parse as Latin: 602093 (96.0%).
+- Automatic fixes: 979 note-mark, 379 letter-swap, 309 ligature, 350 split, 11 joined. Reviewed against the page image: 13717 (see corrections.json for who read each).
+- Flagged for review: 79318 (Archive OCR differs 45572, grammar 9501, may run on to the next line 1295, low confidence 8192, unusual form 2512, name? 18390, could be 4323, not Latin 4487, hyphen not joined 67).
 - **38 corrections in corrections.json matched no word.**
 
 ### Automatic fixes
@@ -336,7 +336,6 @@
 | 25 | sit | üt | Archive OCR differs |  |
 | 25 | lignumque | bicis | Archive OCR differs |  |
 | 25 | faciens | laciens | Archive OCR differs |  |
-| 25 | unumquodque |  | unusual form |  |
 | 25 | cæli, | cli, | Archive OCR differs, low confidence |  |
 | 25 | ac | àe | Archive OCR differs |  |
 | 25 | præesset | praesset | Archive OCR differs |  |
@@ -716,5 +715,6 @@
 | 30 | arca | area | Archive OCR differs |  |
 | 30 | aquæ | aquie | Archive OCR differs |  |
 | 30 | prævaluerunt | przvaluerunt | Archive OCR differs |  |
+| 30 | cælo. | czlo. | Archive OCR differs |  |
 
-...and 78971 more in words.json.
+...and 78918 more in words.json.

@@ -256561,5 +256561,317 @@
   "by": "Claude Haiku 5.5 (read from the page image)",
   "dispute": "Apc 19:10",
   "note": "not Scripture text: box on margin note"
+ },
+ {
+  "leaf": 63,
+  "bbox": [
+   1933,
+   2649,
+   2040,
+   2676
+  ],
+  "ocr": "sum-",
+  "reading": "summitate",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Gn 44:1"
+ },
+ {
+  "leaf": 63,
+  "bbox": [
+   141,
+   2699,
+   285,
+   2740
+  ],
+  "ocr": "mitate",
+  "reading": "",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Gn 44:1"
+ },
+ {
+  "leaf": 187,
+  "bbox": [
+   1826,
+   1423,
+   2000,
+   1477
+  ],
+  "ocr": "egredie-",
+  "reading": "egredietur",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Dt 23:10"
+ },
+ {
+  "leaf": 187,
+  "bbox": [
+   95,
+   1495,
+   162,
+   1530
+  ],
+  "ocr": "tur",
+  "reading": "",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Dt 23:10"
+ },
+ {
+  "leaf": 307,
+  "bbox": [
+   1901,
+   1856,
+   1994,
+   1884
+  ],
+  "ocr": "con-",
+  "reading": "convivium",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "3 Rg 1:41"
+ },
+ {
+  "leaf": 307,
+  "bbox": [
+   94,
+   1903,
+   250,
+   1944
+  ],
+  "ocr": "vivium",
+  "reading": "",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "3 Rg 1:41"
+ },
+ {
+  "leaf": 561,
+  "bbox": [
+   1928,
+   2288,
+   2032,
+   2331
+  ],
+  "ocr": "salu-",
+  "reading": "salutare",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Ps 95:2"
+ },
+ {
+  "leaf": 561,
+  "bbox": [
+   394,
+   2365,
+   481,
+   2400
+  ],
+  "ocr": "tare",
+  "reading": "",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Ps 95:2"
+ },
+ {
+  "leaf": 667,
+  "bbox": [
+   1959,
+   3230,
+   2028,
+   3270
+  ],
+  "ocr": "ho-",
+  "reading": "hominibus:",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Sir 25:1"
+ },
+ {
+  "leaf": 667,
+  "bbox": [
+   397,
+   3292,
+   592,
+   3355
+  ],
+  "ocr": "minibus:",
+  "reading": "",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Sir 25:1"
+ },
+ {
+  "leaf": 827,
+  "bbox": [
+   1928,
+   1056,
+   2023,
+   1097
+  ],
+  "ocr": "ado-",
+  "reading": "adolescentiæ",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Ez 16:60"
+ },
+ {
+  "leaf": 827,
+  "bbox": [
+   120,
+   1110,
+   323,
+   1151
+  ],
+  "ocr": "lescentiæ",
+  "reading": "",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Ez 16:60"
+ },
+ {
+  "leaf": 849,
+  "bbox": [
+   1933,
+   2466,
+   2006,
+   2506
+  ],
+  "ocr": "mi-",
+  "reading": "miserebor",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Ez 39:25"
+ },
+ {
+  "leaf": 849,
+  "bbox": [
+   93,
+   2528,
+   255,
+   2568
+  ],
+  "ocr": "serebor",
+  "reading": "",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Ez 39:25"
+ },
+ {
+  "leaf": 849,
+  "bbox": [
+   1914,
+   2538,
+   2003,
+   2578
+  ],
+  "ocr": "por-",
+  "reading": "portabunt",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Ez 39:26"
+ },
+ {
+  "leaf": 849,
+  "bbox": [
+   93,
+   2586,
+   245,
+   2627
+  ],
+  "ocr": "tabunt",
+  "reading": "",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Ez 39:26"
+ },
+ {
+  "leaf": 1063,
+  "bbox": [
+   1855,
+   2131,
+   2036,
+   2184
+  ],
+  "ocr": "Scriptu-",
+  "reading": "Scripturas",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Lc 24:45"
+ },
+ {
+  "leaf": 1063,
+  "bbox": [
+   127,
+   2201,
+   203,
+   2229
+  ],
+  "ocr": "ras.",
+  "reading": "",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Lc 24:45"
+ },
+ {
+  "leaf": 1105,
+  "bbox": [
+   1860,
+   794,
+   2034,
+   834
+  ],
+  "ocr": "advena-",
+  "reading": "advenarum",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Act 13:43"
+ },
+ {
+  "leaf": 1105,
+  "bbox": [
+   145,
+   857,
+   247,
+   893
+  ],
+  "ocr": "rum,",
+  "reading": "",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Act 13:43"
+ },
+ {
+  "leaf": 1109,
+  "bbox": [
+   1867,
+   2889,
+   2003,
+   2930
+  ],
+  "ocr": "irride-",
+  "reading": "irridebant",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Act 17:32"
+ },
+ {
+  "leaf": 1109,
+  "bbox": [
+   110,
+   2954,
+   222,
+   3001
+  ],
+  "ocr": "bant,",
+  "reading": "",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Act 17:32"
+ },
+ {
+  "leaf": 1125,
+  "bbox": [
+   1982,
+   1183,
+   2075,
+   1211
+  ],
+  "ocr": "con-",
+  "reading": "consideravit",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Rom 4:19"
+ },
+ {
+  "leaf": 1125,
+  "bbox": [
+   161,
+   1233,
+   359,
+   1275
+  ],
+  "ocr": "sideravit",
+  "reading": "",
+  "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
+  "dispute": "Rom 4:19"
  }
 ]
