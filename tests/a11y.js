@@ -65,6 +65,81 @@ const STATES = [
 ];
 const SCREENS = [["light", 1000, "light"], ["dark", 1000, "dark"], ["phone", 360, "light"]];
 
+// Keyboard only, the way someone without a mouse reads: no pointer, only keys. Returns the number of failures.
+async function keyboard(browser, BASE) {
+  const fails = [];
+  const check = async (name, fn) => {
+    const ctx = await browser.newContext({ viewport: { width: 1000, height: 900 } });
+    const pg = await ctx.newPage();
+    await pg.route((u) => !u.href.startsWith(BASE), (r) => r.abort());
+    try { await fn(pg); } catch (e) { fails.push(name); console.log(`FAIL keyboard: ${name}: ${e.message.split("\n")[0]}`); }
+    await ctx.close();
+  };
+  const ok = (c, m) => { if (!c) throw new Error(m); };
+  const open = async (pg) => {
+    await pg.goto(BASE + "bible/jo/1/");
+    await pg.waitForSelector("#rText .w");
+    await pg.evaluate(() => window.dispatchEvent(new Event("pointerdown")));
+    await pg.waitForFunction(() => typeof popHTML === "function" && (() => { try { return /pbig/.test(popHTML("est", null, null, false)); } catch (e) { return false; } })(), null, { timeout: 60000 });
+    await pg.keyboard.press("Shift");
+    await pg.focus("#rText");
+    await pg.keyboard.press("Enter");
+    await pg.waitForSelector("#pop .pbig");
+  };
+  const active = (pg) => pg.evaluate(() => { const a = document.activeElement; return a ? (a.id ? "#" + a.id : a.tagName.toLowerCase() + (a.className ? "." + a.className : "")) : ""; });
+  await check("the text can be focused and shows where focus is", async (pg) => {
+    await pg.goto(BASE + "bible/jo/1/"); await pg.waitForSelector("#rText .w");
+    await pg.keyboard.press("Shift"); await pg.focus("#rText");
+    const o = await pg.evaluate(() => { const s = getComputedStyle(document.getElementById("rText")); return [s.outlineStyle, parseFloat(s.outlineWidth)]; });
+    ok(o[0] !== "none" && o[1] >= 2, `no visible focus outline on the text: ${o}`);
+  });
+  await check("Enter looks a word up and a screen reader is told what it means", async (pg) => {
+    await open(pg);
+    const said = await pg.textContent("#live");
+    ok(said && said.length > 8 && /[a-z]{3}/i.test(said), `nothing is announced: ${JSON.stringify(said)}`);
+    ok(said.toLowerCase().includes((await pg.textContent("#pop h3")).toLowerCase()), `the announcement doesn't name the word: ${said}`);
+  });
+  await check("Tab from the text goes into the popup; Shift+Tab comes back", async (pg) => {
+    await open(pg);
+    await pg.keyboard.press("Tab");
+    ok(await pg.evaluate(() => document.getElementById("pop").contains(document.activeElement)), `Tab went to ${await active(pg)}, not into the popup`);
+    await pg.keyboard.press("Shift+Tab");
+    await pg.keyboard.press("Shift+Tab");
+    ok((await active(pg)) === "#rText", `Shift+Tab went to ${await active(pg)}, not back to the text`);
+  });
+  await check("Escape closes the popup and focus returns to the text", async (pg) => {
+    await open(pg);
+    await pg.keyboard.press("Tab");
+    await pg.keyboard.press("Escape");
+    ok(await pg.locator("#pop").isHidden(), "the popup is still open");
+    ok((await active(pg)) === "#rText", `focus is on ${await active(pg)}`);
+  });
+  await check("the Close button works from the keyboard and returns focus to the text", async (pg) => {
+    await open(pg);
+    await pg.focus("#pop [data-popclose]");
+    await pg.keyboard.press("Enter");
+    ok(await pg.locator("#pop").isHidden(), "the popup is still open");
+    ok((await active(pg)) === "#rText", `focus is on ${await active(pg)}`);
+  });
+  await check("the arrow keys move to the next word and announce it", async (pg) => {
+    await open(pg);
+    const a = await pg.textContent("#live");
+    await pg.keyboard.press("ArrowRight");
+    const b = await pg.textContent("#live");
+    ok(a !== b, `the announcement didn't change: ${a}`);
+  });
+  await check("a grammar term opens from the keyboard and says it is open", async (pg) => {
+    await open(pg);
+    await pg.evaluate(() => { document.getElementById("pop").innerHTML = popHTML("facta", null, null, true); });
+    const t = pg.locator("#pop .term").first();
+    ok(await t.count(), "the popup has no grammar term to open");
+    ok((await t.getAttribute("aria-expanded")) === "false", "a term doesn't say it is closed");
+    await t.focus(); await pg.keyboard.press("Enter");
+    ok((await t.getAttribute("aria-expanded")) === "true" && (await pg.locator("#pop .termx").count()) === 1, "the term didn't open");
+  });
+  return fails.length;
+}
+
 async function main() {
   const server = await serve();
   const BASE = `http://127.0.0.1:${server.address().port}/`;
@@ -99,6 +174,7 @@ async function main() {
       await ctx.close();
     }
   }
+  bad += await keyboard(browser, BASE);
   await browser.close();
   server.close();
   console.log(`${runs} page states checked with axe-core, ${bad ? bad + " problem(s)" : "no problems"}`);
