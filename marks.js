@@ -54,8 +54,22 @@
     return { c: a.case, n: a.num === "S" ? "sg" : a.num === "P" ? "pl" : "", g: genders, d };
   }
 
+  // A verb (finite or infinitive) is marked by weight and a highlight, not by a case color.
+  const TENSE_S = { PRES: "pres", IMPF: "impf", FUT: "fut", PERF: "perf", PLUP: "plup", FUTP: "fut perf" };
+  const MOOD_S = { SUB: "subj", IMP: "imper", INF: "inf" };
+  function verbHint(its) {
+    const hs = [...new Set(its.map((it) => {
+      const a = it.x.a || {};
+      const who = a.mood === "INF" ? "" : (a.person || "") + (a.num === "S" ? "sg" : a.num === "P" ? "pl" : "");
+      return [who, TENSE_S[a.tense], MOOD_S[a.mood], a.voice === "PASSIVE" ? "pass" : ""].filter(Boolean).join(" ");
+    }))];
+    return "verb" + (hs.length === 1 && hs[0] ? "\u00a0\u00b7 " + hs[0] : "");
+  }
+  const isVerb = (it) => !!(it.x && it.x.pos === "V" && it.e && it.e.pos === "V");
+
   // What to show for one word: { cases: ["GEN", "DAT", "NOM"], hint: "gen/dat sg, nom pl · f · 1st" },
-  // { cases: [], hint: "indecl" } for an indeclinable noun, or null for a verb, adverb, unknown word...
+  // { cases: [], hint: "indecl" } for an indeclinable noun, { cases: [], verb: true, hint: "verb · 3sg perf" }
+  // for a verb, or null for an adverb, unknown word...
   // ctx (optional): { nb: the words just after and before it, tag: its context tag (tags.js) }
   function describe(word, engine, ctx) {
     const E = engine || en;
@@ -63,11 +77,12 @@
     if (!res.length) return null;
     // "facta sunt", "locutus est": a participle with a form of esse is a verb, with no case
     const cmp = ctx && ctx.nb && V.compound(res, ctx.nb);
-    if (cmp) return { cases: [], hint: "verb\u00a0· " + cmp.label.replace("indicative", "").replace("perfect", "perf").replace("passive", "pass").replace("subjunctive", "subj").replace("infinitive", "inf").replace(/ ,/, ",").replace(/(\d)\w\w person (s|p)\w+/, "$1$2").trim() };
+    if (cmp) return { cases: [], verb: true, hint: "verb\u00a0· " + cmp.label.replace("indicative", "").replace("perfect", "perf").replace("passive", "pass").replace("subjunctive", "subj").replace("infinitive", "inf").replace(/ ,/, ",").replace(/(\d)\w\w person (s|p)\w+/, "$1$2").trim() };
     // the reading the sentence calls for, where a tag names it: just its case
     if (ctx && ctx.tag) {
       const hit = res.filter((r) => TG.sig(E, r) === ctx.tag);
       if (hit.length) {
+        if (hit.every(isVerb)) return { cases: [], verb: true, hint: verbHint(hit) };
         const rs = hit.map(reading);
         if (rs.some((r) => !r)) return null;
         return hintFor(rs);
@@ -78,6 +93,9 @@
     const groups = V.groupResults(res);
     const tops = groups.filter((g) => g.best === groups[0].best);
     let rs = [];
+    // all verbs: mark it as a verb
+    const topItems = tops.flatMap((g) => g.items);
+    if (topItems.length && topItems.every(isVerb)) return { cases: [], verb: true, hint: verbHint(topItems) };
     for (const g of tops) {
       const mine = g.items.map((it) => [it, reading(it)]).filter(([, r]) => r);
       if (!mine.length) return null;
@@ -168,6 +186,7 @@
       cache.set(k, d);
     }
     if (!d) return;
+    if (d.verb) el.dataset.k = "VERB";
     if (d.hint) el.dataset.h = d.hint;
     if (d.cases.length) {
       // the underline goes on the word itself, so it stays under the word when a hint widens the box
@@ -201,7 +220,7 @@
     const legend = ORDER.slice(0, 6).map((c) => `<span class="mkkey" data-k="${c}" title="${NAME[c]}">${LABEL[c]}</span>`).join("");
     return `<span class="mkbar" role="group" aria-label="Grammar marks"><span class="mklbl">Cases:</span>` +
       [["", "Off"], ["c", "Colors"], ["h", "Colors + hints"]].map(([m, t]) => `<button type="button" data-mkmode="${m}" aria-pressed="${m === mode}">${t}</button>`).join("") +
-      `</span><span class="mklegend">${legend}<span class="mkkey mkmany">striped: could be any of these</span></span>`;
+      `</span><span class="mklegend">${legend}<span class="mkkey mkverb">verb</span><span class="mkkey mkmany">striped: could be any of these</span></span>`;
   }
   function setMode(m) {
     mode = m;
