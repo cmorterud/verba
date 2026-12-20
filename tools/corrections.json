@@ -2645,6 +2645,963 @@
         "mean": "agent, doer, that which acts (opposed to the thing acted on; very common in Aquinas: agens naturale, 'a natural agent'); advocate, pleader;"
       },
       "why": "Whitaker has only 'advocate, pleader', rated E; Aquinas uses agens as a noun, 'the agent', everywhere"
+    },
+    {
+      "match": {
+        "stem": "coram",
+        "pos": "ADV",
+        "mean_starts": "in person, face-to-face; in one's presen"
+      },
+      "set": {
+        "mean": "in one's presence, before one's eyes; in person, face-to-face; publicly/openly;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (713 uses) read 'in one's presence, before one's eyes'; the popup showed 'in person'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "loc",
+        "pos": "N",
+        "mean_starts": "seat, rank, position; soldier's post; quarters; category; book passage,"
+      },
+      "set": {
+        "mean": "place; seat, rank, position; soldier's post; quarters; category; book passage, topic;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (700 uses) the Douay-Rheims renders this word 'place', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "cunct",
+        "pos": "ADJ",
+        "mean_starts": "altogether (usu. pl.), in a body; every,"
+      },
+      "set": {
+        "mean": "every, all, entire; altogether (usu. pl.), in a body; total/complete; whole of;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (596 uses) read 'every, all, entire'; the popup showed 'altogether'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "quare",
+        "pos": "ADV",
+        "mean_starts": "in what way? how? by which means, whereb"
+      },
+      "set": {
+        "mean": "why; in what way? how? by which means, whereby; wherefore, therefore, hence;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (226 uses) read 'why'; the popup showed 'in what way? how? by which means'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "compl",
+        "pos": "V",
+        "mean_starts": "fill (up/in); be big enough to fill; occ"
+      },
+      "set": {
+        "mean": "fulfill, make up, complete, satisfy; fill (up/in); be big enough to fill; occupy space, crowd; furnish/supply/man; finish, complete, perfect; make pregnant;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (144 uses) read 'fulfill, make up, complete, satisfy'; the popup showed '(having been) filled'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "parvul",
+        "pos": "N",
+        "mean_starts": "infancy, childhood; small child, infant;"
+      },
+      "set": {
+        "mean": "small child, infant; infancy, childhood;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (135 uses) read 'small child, infant'; the popup showed 'the infancy (as the subject)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "sustin",
+        "pos": "V",
+        "mean_starts": "support; check; put off; put up with; su"
+      },
+      "set": {
+        "mean": "put up with; support; check; put off; sustain; hold back;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (135 uses) read 'put up with'; the popup showed 'to support'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "invicem",
+        "pos": "ADV",
+        "mean_starts": "in turn; by turns; reciprocally/mutually"
+      },
+      "set": {
+        "mean": "reciprocally/mutually; in turn; by turns; [ab invicem => from one another];"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (116 uses) read 'reciprocally/mutually'; the popup showed 'in turn'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "eru",
+        "pos": "V",
+        "mean_starts": "pluck/dig/root up, overthrow, destroy; e"
+      },
+      "set": {
+        "mean": "deliver; pluck/dig/root up, overthrow, destroy; elicit;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (105 uses) the Douay-Rheims renders this word 'deliver', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "thron",
+        "pos": "N",
+        "mean_starts": "Lamentations (pl. of Jeremiah); (book of"
+      },
+      "set": {
+        "mean": "throne; Lamentations (pl. of Jeremiah); (book of OT); dirge, song of mourning; elegy;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (92 uses) the Douay-Rheims renders this word 'throne', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "mor",
+        "pos": "V",
+        "mean_starts": "delay; stay, stay behind; devote attenti"
+      },
+      "set": {
+        "mean": "stay, stay behind; delay; devote attention to;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (85 uses) read 'stay, stay behind'; the popup showed 'having delayed'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "sens",
+        "pos": "N",
+        "mean_starts": "feeling, sense;"
+      },
+      "set": {
+        "mean": "understanding, mind; feeling, sense;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (74 uses) the Douay-Rheims renders this word 'understanding, mind', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "eripi",
+        "pos": "V",
+        "mean_starts": "snatch away, take by force; rescue;"
+      },
+      "set": {
+        "mean": "rescue; snatch away, take by force;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (70 uses) read 'rescue'; the popup showed 'he/she/it snatched away (or: he/she/it has snatched away)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "praeb",
+        "pos": "V",
+        "mean_starts": "present/show/put forward; offer; expose "
+      },
+      "set": {
+        "mean": "make available, supply, provide; present/show/put forward; offer; expose physically oneself; expose/submit/allow; be the cause, occasion, produce; render;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (63 uses) read 'make available, supply, provide'; the popup showed 'he/she/it presented forward (or: he/she/it has presented forward)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "detrah",
+        "pos": "V",
+        "mean_starts": "drag/pull/strip/take down/away/off; remo"
+      },
+      "set": {
+        "mean": "detract (from in speech), disparage; drag/pull/strip/take down/away/off; remove; exclude, omit, cut out; subtract; lessen, cause diminishment/detriment; detach, dislodge (troops); draw (into action); demolish; abstract, derive; draw off (blood); promote discharge of; force down, induce to come down;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (63 uses) read 'detract (from in speech), disparage'; the popup showed 'dragging down'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "manifest",
+        "pos": "ADJ",
+        "mean_starts": "detected, plainly guilty; flagrant, plai"
+      },
+      "set": {
+        "mean": "clear, evident, plain, obvious; detected, plainly guilty; flagrant, plain; caught in act/redhanded; undoubted; conspicuous, noticeable; unmistakable;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (59 uses) read 'clear, evident, plain, obvious'; the popup showed 'detected'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "adjutor",
+        "pos": "N",
+        "mean_starts": "assistant, deputy; accomplice; supporter"
+      },
+      "set": {
+        "mean": "supporter; assistant, deputy; accomplice; secretary; assistant schoolmaster;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (55 uses) read 'supporter'; the popup showed 'the assistant (as the subject)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "erubesc",
+        "pos": "V",
+        "mean_starts": "redden, blush, blush at; blush for shame"
+      },
+      "set": {
+        "mean": "blush for shame, be ashamed of; redden, blush, blush at;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (53 uses) read 'blush for shame, be ashamed of'; the popup showed 'they may redden'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "munitio",
+        "pos": "N",
+        "mean_starts": "fortifying; fortification;"
+      },
+      "set": {
+        "mean": "fortification; fortifying;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (52 uses) read 'fortification'; the popup showed 'the fortifyings (as the subject)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "vill",
+        "pos": "N",
+        "mean_starts": "farm/country home/estate; large country "
+      },
+      "set": {
+        "mean": "village (L+S); farm/country home/estate; large country residence/seat, villa;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (51 uses) read 'village (L+S)'; the popup showed 'of the farm home'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "salt",
+        "pos": "N",
+        "mean_starts": "narrow passage (forest/mountain); defile"
+      },
+      "set": {
+        "mean": "woodland with glades (pl.); narrow passage (forest/mountain); defile, pass;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (45 uses) read 'woodland with glades (pl.)'; the popup showed 'the narrow passage (as the subject)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "maledict",
+        "pos": "N",
+        "mean_starts": "insult, reproach, taunt;"
+      },
+      "set": {
+        "mean": "curse; insult, reproach, taunt;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (43 uses) the Douay-Rheims renders this word 'curse', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "inced",
+        "pos": "V",
+        "mean_starts": "advance, march; approach; step, walk, ma"
+      },
+      "set": {
+        "mean": "step, walk, march along; advance, march; approach;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (43 uses) read 'step, walk, march along'; the popup showed 'advancing'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "expl",
+        "pos": "V",
+        "mean_starts": "fill out; fill, fill up, complete, finis"
+      },
+      "set": {
+        "mean": "fill, fill up, complete, finish; fill out; satisfy, satiate;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (38 uses) read 'fill, fill up, complete, finish'; the popup showed 'you all fill out'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "obstupesc",
+        "pos": "V",
+        "mean_starts": "be stupefied; be struck dumb; be astound"
+      },
+      "set": {
+        "mean": "be astounded; be stupefied; be struck dumb;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (33 uses) read 'be astounded'; the popup showed 'they were stupefied'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "acquiesc",
+        "pos": "V",
+        "mean_starts": "lie with (w/cum), rest/relax; repose (death); acquiesce/assent/submit; "
+      },
+      "set": {
+        "mean": "acquiesce/assent/submit; lie with (w/cum), rest/relax; repose (death); subside;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (32 uses) read 'acquiesce/assent/submit'; the popup showed 'to lie with'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "vel",
+        "pos": "N",
+        "mean_starts": "sail, covering; curtain; [vela vento dar"
+      },
+      "set": {
+        "mean": "curtain; sail, covering; [vela vento dare => sail away];"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (32 uses) read 'curtain'; the popup showed 'the sail (as the subject)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "delici",
+        "pos": "N",
+        "mean_starts": "favorite/pet/darling/beloved; man w/fine"
+      },
+      "set": {
+        "mean": "delights, pleasures; favorite/pet/darling/beloved; man w/fine taste/gourmet; voluptuary;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (31 uses) the Douay-Rheims renders this word 'delights, pleasures', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "ferment",
+        "pos": "N",
+        "mean_starts": "fermentation, leavening (process/cause);"
+      },
+      "set": {
+        "mean": "yeast; fermentation, leavening (process/cause); ferment/passion; sour/spoil;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (31 uses) read 'yeast'; the popup showed 'to/for the fermentation'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "pang",
+        "pos": "V",
+        "mean_starts": "compose; insert, drive in, fasten; plant; fix, settle, agree upon, stip"
+      },
+      "set": {
+        "mean": "fix, settle, agree upon, stipulate; compose; insert, drive in, fasten; plant;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (28 uses) read 'fix, settle, agree upon, stipulate'; the popup showed 'he/she/it composed (or: he/she/it has composed)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "deinceps",
+        "pos": "ADV",
+        "mean_starts": "in order/succession/turn; one after/besi"
+      },
+      "set": {
+        "mean": "thereafter; in order/succession/turn; one after/beside another, successively; etc; very next hereafter;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (27 uses) read 'thereafter'; the popup showed 'in order'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "stupor",
+        "pos": "N",
+        "mean_starts": "numbness, torpor; stupefaction; stupidit"
+      },
+      "set": {
+        "mean": "stupefaction; numbness, torpor; stupidity;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (27 uses) read 'stupefaction'; the popup showed 'the numbness (as the object)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "languor",
+        "pos": "N",
+        "mean_starts": "faintness, feebleness; languor apathy;"
+      },
+      "set": {
+        "mean": "sickness, infirmity; faintness, feebleness; languor apathy;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (27 uses) the Douay-Rheims renders this word 'sickness, infirmity', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "infidel",
+        "pos": "ADJ",
+        "mean_starts": "treacherous, disloyal;"
+      },
+      "set": {
+        "mean": "unbelieving; treacherous, disloyal;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (27 uses) the Douay-Rheims renders this word 'unbelieving', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "ops",
+        "pos": "N",
+        "mean_starts": "power, might; help; influence; resources"
+      },
+      "set": {
+        "mean": "resources/wealth (pl.); power, might; help; influence;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (25 uses) read 'resources/wealth (pl.)'; the popup showed 'the powers (as the subject)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "recens",
+        "pos": "V",
+        "mean_starts": "review/examine/survey/muster; enumerate/count, make census/roll; pass i"
+      },
+      "set": {
+        "mean": "enumerate/count, make census/roll; review/examine/survey/muster; pass in review;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (25 uses) read 'enumerate/count, make census/roll'; the popup showed 'he/she/it reviewed (or: he/she/it has reviewed)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "ort",
+        "pos": "N",
+        "mean_starts": "rising (sun/star); sunrise, daybreak, da"
+      },
+      "set": {
+        "mean": "birth; rising (sun/star); sunrise, daybreak, dawn, east; the East; beginning/dawning; ancestry; coming into being; source; springing up (wind);"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (24 uses) read 'birth'; the popup showed 'the rising (as the subject)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "necnon",
+        "pos": "ADV",
+        "mean_starts": "nor; and not, not, neither, not even; an"
+      },
+      "set": {
+        "mean": "and also, and indeed; nor; and not, not, neither, not even;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (23 uses) read 'and also, and indeed'; the popup showed 'nor'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "exasper",
+        "pos": "V",
+        "mean_starts": "roughen; irritate;"
+      },
+      "set": {
+        "mean": "irritate; roughen;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (23 uses) read 'irritate'; the popup showed 'roughening'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "praest",
+        "pos": "V",
+        "mean_starts": "excel, surpass, be outstanding/superior/best/greater/preferable (to); prevail; furnish/supply, make available, hand over; tender/offer/present; play part; apply, bring to bear; fulfill, make good; keep word; be responsibl"
+      },
+      "set": {
+        "mean": "furnish/supply, make available, hand over; excel, surpass, be outstanding/superior/best/greater/preferable (to); prevail; tender/offer/present; play part; apply, bring to bear; fulfill, make good; keep word; be responsible for;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (23 uses) read 'furnish/supply, make available, hand over'; the popup showed 'to excel'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "differ",
+        "pos": "V",
+        "mean_starts": "postpone/delay/differ; put off, keep wai"
+      },
+      "set": {
+        "mean": "differ, disagree; postpone/delay/differ; put off, keep waiting; give respite to; spread abroad; scatter/disperse; separate; defame; confound/bewilder, distract;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (22 uses) read 'differ, disagree'; the popup showed 'he/she/it postpones'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "aemul",
+        "pos": "V",
+        "mean_starts": "ape, imitate, emulate; be envious, jealous of, vie with a rival; copy ("
+      },
+      "set": {
+        "mean": "be envious, jealous of, vie with a rival; ape, imitate, emulate; copy (book);"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (22 uses) read 'be envious, jealous of, vie with a rival'; the popup showed 'you all ape'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "obe",
+        "pos": "V",
+        "mean_starts": "go to meet; attend to; fall; die;"
+      },
+      "set": {
+        "mean": "die; go to meet; attend to; fall;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (21 uses) read 'die'; the popup showed 'to go'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "aggrav",
+        "pos": "V",
+        "mean_starts": "aggravate, exaggerate; weigh down, oppre"
+      },
+      "set": {
+        "mean": "weigh down, oppress; aggravate, exaggerate; make heavier; embarrass further;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (20 uses) read 'weigh down, oppress'; the popup showed '(having been) aggravated'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "sustent",
+        "pos": "V",
+        "mean_starts": "endure, hold out;"
+      },
+      "set": {
+        "mean": "uphold, hold up; endure, hold out;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (20 uses) the Douay-Rheims renders this word 'uphold, hold up', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "ter",
+        "pos": "V",
+        "mean_starts": "rub, wear away, wear out; tread;"
+      },
+      "set": {
+        "mean": "tread; rub, wear away, wear out;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (19 uses) read 'tread'; the popup showed 'about to rub'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "evacu",
+        "pos": "V",
+        "mean_starts": "empty (vessel); purge, evacuate (bowels)"
+      },
+      "set": {
+        "mean": "make void; empty (vessel); purge, evacuate (bowels);"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (19 uses) the Douay-Rheims renders this word 'make void', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "ingens",
+        "pos": "ADJ",
+        "mean_starts": "not natural, immoderate; huge, vast, eno"
+      },
+      "set": {
+        "mean": "huge, vast, enormous; not natural, immoderate; mighty; remarkable, momentous;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (18 uses) read 'huge, vast, enormous'; the popup showed 'not natural'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "propitiatori",
+        "pos": "N",
+        "mean_starts": "atonement; means of reconciliation; plac"
+      },
+      "set": {
+        "mean": "place of atonement; atonement; means of reconciliation;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (17 uses) read 'place of atonement'; the popup showed 'the atonement (as the subject)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "offensio",
+        "pos": "N",
+        "mean_starts": "displeasure; accident;"
+      },
+      "set": {
+        "mean": "stumbling block; displeasure; accident;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (17 uses) the Douay-Rheims renders this word 'stumbling block', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "occisio",
+        "pos": "N",
+        "mean_starts": "murder, killing; slaughter;"
+      },
+      "set": {
+        "mean": "slaughter; murder, killing;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (17 uses) read 'slaughter'; the popup showed 'of the murder'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "innoxi",
+        "pos": "ADJ",
+        "mean_starts": "harmless, innocuous; unhurt, unharmed;"
+      },
+      "set": {
+        "mean": "innocent, harmless; harmless, innocuous; unhurt, unharmed;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (15 uses) the Douay-Rheims renders this word 'innocent, harmless', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "debil",
+        "pos": "ADJ",
+        "mean_starts": "weak/feeble/frail; crippled/disabled; wa"
+      },
+      "set": {
+        "mean": "crippled/disabled; weak/feeble/frail; wanting/deprived (competence); ineffective;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (15 uses) read 'crippled/disabled'; the popup showed 'weak'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "transig",
+        "pos": "V",
+        "mean_starts": "stab, pierce; finish, settle, complete, "
+      },
+      "set": {
+        "mean": "finish, settle, complete, accomplish; stab, pierce; perform; bargain, transact;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (14 uses) read 'finish, settle, complete, accomplish'; the popup showed '(having been) stabbed'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "crimen",
+        "pos": "N",
+        "mean_starts": "indictment/charge/accusation; blame/repr"
+      },
+      "set": {
+        "mean": "crime/offense/fault; indictment/charge/accusation; blame/reproach/slander; verdict/judgment (L+S); sin/guilt; cause of a crime, criminal (L+S); adultery;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (14 uses) read 'crime/offense/fault'; the popup showed 'by/with/from the indictment'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "frust",
+        "pos": "N",
+        "mean_starts": "crumb, morsel, scrap of food;"
+      },
+      "set": {
+        "mean": "pieces, fragments; crumb, morsel, scrap of food;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (14 uses) the Douay-Rheims renders this word 'pieces, fragments', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "pusill",
+        "pos": "N",
+        "mean_starts": "small/tiny/little amount; trifle (L+S); "
+      },
+      "set": {
+        "mean": "little while; small/tiny/little amount; trifle (L+S); very little;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (14 uses) read 'little while'; the popup showed 'the small amount (as the subject)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "pulment",
+        "pos": "N",
+        "mean_starts": "appetizer, small meat/fish starter porti"
+      },
+      "set": {
+        "mean": "relish/condiment/food (L+S); appetizer, small meat/fish starter portion; savory;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (13 uses) read 'relish/condiment/food (L+S)'; the popup showed 'the appetizer (as the subject)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "macul",
+        "pos": "V",
+        "mean_starts": "spot; pollute; dishonor, taint;"
+      },
+      "set": {
+        "mean": "pollute; spot; dishonor, taint;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (13 uses) read 'pollute'; the popup showed '(having been) spotted'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "clangor",
+        "pos": "N",
+        "mean_starts": "clang, noise; blare/blast (trumpet); cry"
+      },
+      "set": {
+        "mean": "blare/blast (trumpet); clang, noise; crying/clamor (bird); barking/baying (dog);"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (13 uses) read 'blare/blast (trumpet)'; the popup showed 'the clang (as the object)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "vermicul",
+        "pos": "N",
+        "mean_starts": "grub, larva;"
+      },
+      "set": {
+        "mean": "scarlet; grub, larva;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (13 uses) the Douay-Rheims renders this word 'scarlet', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "simul",
+        "pos": "V",
+        "mean_starts": "imitate, copy; pretend (to have/be); loo"
+      },
+      "set": {
+        "mean": "pretend (to have/be); imitate, copy; look like; simulate; counterfeit; feint;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (13 uses) read 'pretend (to have/be)'; the popup showed 'imitating'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "hospiti",
+        "pos": "N",
+        "mean_starts": "hospitality, entertainment; lodging; gue"
+      },
+      "set": {
+        "mean": "lodging; hospitality, entertainment; guest room/lodging; inn;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (12 uses) read 'lodging'; the popup showed 'the hospitality (as the subject)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "aemulator",
+        "pos": "N",
+        "mean_starts": "imitator, rival;"
+      },
+      "set": {
+        "mean": "zealous one; imitator, rival;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (12 uses) the Douay-Rheims renders this word 'zealous one', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "prompt",
+        "pos": "ADJ",
+        "mean_starts": "set forth, brought forward, manifest, di"
+      },
+      "set": {
+        "mean": "willing, ready, eager, quick; set forth, brought forward, manifest, disclosed;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (12 uses) read 'willing, ready, eager, quick'; the popup showed 'set forth'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "imput",
+        "pos": "V",
+        "mean_starts": "charge, enter as debt/credit; take into "
+      },
+      "set": {
+        "mean": "impute, ascribe; charge, enter as debt/credit; take into account; lay to charge; claim credit/recompense for; make a favor a cause for obligation;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (12 uses) read 'impute, ascribe'; the popup showed 'he/she/it will charge'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "constru",
+        "pos": "V",
+        "mean_starts": "heap/pile/load (up); make/build/construc"
+      },
+      "set": {
+        "mean": "make/build/construct; heap/pile/load (up); arrange (in group); amass, collect;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (12 uses) read 'make/build/construct'; the popup showed '(having been) heaped'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "demor",
+        "pos": "V",
+        "mean_starts": "detain, cause delay, keep waiting/back, "
+      },
+      "set": {
+        "mean": "delay/linger/stay; detain, cause delay, keep waiting/back, hold up; keep (from);"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (12 uses) read 'delay/linger/stay'; the popup showed 'having detained'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "lact",
+        "pos": "V",
+        "mean_starts": "entice, lead on, induce; wheedle, cajole"
+      },
+      "set": {
+        "mean": "give suck; entice, lead on, induce; wheedle, cajole, dupe;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (11 uses) the Douay-Rheims renders this word 'give suck', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "transmitt",
+        "pos": "V",
+        "mean_starts": "send across; go across; transmit;"
+      },
+      "set": {
+        "mean": "go across; send across; transmit;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (11 uses) read 'go across'; the popup showed '(having been) sent across'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "crepido",
+        "pos": "N",
+        "mean_starts": "pedestal/base/foundation; dam, retaining"
+      },
+      "set": {
+        "mean": "rim; pedestal/base/foundation; dam, retaining wall, bank; pier/quay, sidewalk;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (11 uses) read 'rim'; the popup showed 'the pedestal (as the object)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "discern",
+        "pos": "V",
+        "mean_starts": "see, discern; distinguish, separate;"
+      },
+      "set": {
+        "mean": "distinguish, separate; see, discern;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (11 uses) read 'distinguish, separate'; the popup showed 'he/she/it sees'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "conger",
+        "pos": "V",
+        "mean_starts": "collect, bring/get together, amass; heap"
+      },
+      "set": {
+        "mean": "heap/pile up/on; collect, bring/get together, amass; build, construct; compile; consign (to one's stomach); assemble/crowd together; give repeatedly, shower;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (11 uses) read 'heap/pile up/on'; the popup showed 'he/she/it collected (or: he/she/it has collected)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "palp",
+        "pos": "V",
+        "mean_starts": "stroke; coax, flatter, wheedle;"
+      },
+      "set": {
+        "mean": "grope, feel; stroke; coax, flatter, wheedle;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (10 uses) the Douay-Rheims renders this word 'grope, feel', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "calamitas",
+        "pos": "N",
+        "mean_starts": "loss, damage, harm; misfortune/disaster;"
+      },
+      "set": {
+        "mean": "misfortune/disaster; loss, damage, harm; military defeat; blight, crop failure;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (10 uses) read 'misfortune/disaster'; the popup showed 'the loss (as the subject)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "dedic",
+        "pos": "V",
+        "mean_starts": "declare/proclaim; census return; dedicat"
+      },
+      "set": {
+        "mean": "dedicate/consecrate; declare/proclaim; census return; devote/apply/commit (to);"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (10 uses) read 'dedicate/consecrate'; the popup showed 'they declared (or: they have declared)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "angusti",
+        "pos": "V",
+        "mean_starts": "narrow, reduce width/size/amount, constr"
+      },
+      "set": {
+        "mean": "distress; narrow, reduce width/size/amount, constrict, limit; choke, crowd together/hamper;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): in the Vulgate verses (10 uses) the Douay-Rheims renders this word 'distress', which none of Whitaker's meanings has; put first. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "facultas",
+        "pos": "N",
+        "mean_starts": "means; ability, skill; opportunity, chan"
+      },
+      "set": {
+        "mean": "resources (pl.), supplies; means; ability, skill; opportunity, chance;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (9 uses) read 'resources (pl.), supplies'; the popup showed 'the means (as the subject)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "circumveni",
+        "pos": "V",
+        "mean_starts": "encircle, surround; assail, beset; enclo"
+      },
+      "set": {
+        "mean": "defraud/trick; encircle, surround; assail, beset; enclose; circumvent; surpass;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (9 uses) read 'defraud/trick'; the popup showed 'he/she/it encircled (or: he/she/it has encircled)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "moli",
+        "pos": "V",
+        "mean_starts": "struggle, labor, labor at; construct, bu"
+      },
+      "set": {
+        "mean": "undertake, set in motion, plan; struggle, labor, labor at; construct, build;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (9 uses) read 'undertake, set in motion, plan'; the popup showed 'he/she/it was struggling'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "feri",
+        "pos": "V",
+        "mean_starts": "hit, strike; strike a bargain; kill, sla"
+      },
+      "set": {
+        "mean": "strike a bargain; hit, strike; kill, slay;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (9 uses) read 'strike a bargain'; the popup showed 'he/she/it would hit'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "submitt",
+        "pos": "V",
+        "mean_starts": "allow to grow long; emit, put forth, rai"
+      },
+      "set": {
+        "mean": "lower, moderate, relieve; allow to grow long; emit, put forth, raise; submit;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (9 uses) read 'lower, moderate, relieve'; the popup showed 'they allowed to grow long (or: they have allowed to grow long)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "obduc",
+        "pos": "V",
+        "mean_starts": "lead or draw before; cover/lay over; ove"
+      },
+      "set": {
+        "mean": "cover/lay over; lead or draw before; overspread; wrinkle; screen;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (8 uses) read 'cover/lay over'; the popup showed '(having been) led or draw before'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "supradic",
+        "pos": "V",
+        "mean_starts": "say in addition to; say above, say befor"
+      },
+      "set": {
+        "mean": "say above, say before; say in addition to;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (8 uses) read 'say above, say before'; the popup showed '(having been) said in addition to'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "stimul",
+        "pos": "N",
+        "mean_starts": "spur/goad; trap/spike in earth; prick/st"
+      },
+      "set": {
+        "mean": "prick/sting/cause of torment/torture instrument; spur/goad; trap/spike in earth;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (8 uses) read 'prick/sting/cause of torment/torture instrument'; the popup showed 'the spur (as the object)'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "nit",
+        "pos": "V",
+        "mean_starts": "press/lean upon; struggle; advance; depend on (with abl.); strive, labo"
+      },
+      "set": {
+        "mean": "strive, labor; press/lean upon; struggle; advance; depend on (with abl.);"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (8 uses) read 'strive, labor'; the popup showed 'they press upon'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "refulg",
+        "pos": "V",
+        "mean_starts": "flash back, reflect light; shine brightl"
+      },
+      "set": {
+        "mean": "shine brightly; flash back, reflect light; gleam, glitter, glisten;"
+      },
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (8 uses) read 'shine brightly'; the popup showed 'flashing back'. Moved to the front, no new text. Haiku first read, Sonnet second read."
     }
   ],
   "add": [
