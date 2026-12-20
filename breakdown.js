@@ -40,6 +40,7 @@
     relative: { name: "relative clause", text: "A clause starting with <i>qui, quae, quod</i> (“who, which”) that describes a noun in the rest of the sentence. The pronoun takes its gender and number from that noun, but its case from its own job inside the clause: in <i>usus, quem … sequendum censet</i>, <i>quem</i> is masculine singular like <i>usus</i> but accusative." },
     "abl-abs": { name: "ablative absolute", text: "A noun and a participle, both in the ablative, set beside the sentence: <i>his dictis</i>, “these things having been said”, so “after this was said”. Translate with “when”, “since”, “after” or “although”, whichever fits." },
     article: { name: "Summa article", text: "Every article of the <i>Summa Theologiae</i> runs the same way. It asks a question (<i>Utrum Deus sit</i>, “whether God exists”), gives the objections (<i>Videtur quod…</i>, “it seems that…”, then <i>Praeterea</i>, “besides”), sets one authority against them (<i>Sed contra est quod…</i>, “but on the contrary…”), answers (<i>Respondeo dicendum quod…</i>, “I answer that it must be said that…”), and ends by replying to each objection in turn (<i>Ad primum ergo dicendum quod…</i>, “to the first, then, it must be said that…”)." },
+    checked: { name: "how the grammar is checked", text: "Most Bible breakdowns are read by an AI model (Claude), not by a person. To check its reading without relying on AI, Verba works out each sentence a second time with its own rules, which use only the dictionary and the grammar of Latin endings. A ✓ marks a subject or object that the rules found too. A warning appears when the AI's reading breaks a rule of grammar: for example, a subject that can't be nominative, or an adjective that can't agree with its noun. We measured both against scholars' hand-made analyses of the Vulgate New Testament (the PROIEL treebank). Words with a ✓ were right 97% of the time, and words without one 89%. Eight warnings in ten pointed at a real mistake. A reading without a warning can still be wrong, because grammar often allows more than one reading. The code and the numbers are open, in the <a href=\"https://github.com/cmorterud/verba/blob/main/tools/parsecheck/README.md\">Verba repository</a>." },
     quod: { name: "quod clause", text: "<i>quod</i> + a verb can mean “that” (the fact that, what is said) or “because”. In <i>ponitur quod sapientis est ordinare</i> it is “that”: what is laid down." },
   };
   const KIND = {
@@ -55,6 +56,14 @@
 
   // The sentence that word i of a paragraph's breakdowns is in
   const sentenceAt = (list, i) => (list || []).find((s) => i >= s.w[0] && i <= s.w[1]) || null;
+
+  // what the no-AI checks say about an AI parse (see verify)
+  function verifyHTML(vf, words) {
+    if (!vf) return "";
+    let h = vf.so.length ? `<p class="bdver">✓ ${vf.ok.length} of ${vf.so.length} subjects and objects also found by Verba's grammar rules (no AI). ${termButton("checked", "How we check")}</p>` : "";
+    if (vf.bad.length) h += `<p class="bdwarn"><b>⚠ Probably wrong here:</b> ${vf.bad.map((f) => esc(f.msg)).join("; ")}.${vf.so.length ? "" : " " + termButton("checked", "How we check")}</p>`;
+    return h;
+  }
 
   // The clauses in reading order: each one right after the clause it hangs on (depth first)
   function order(s) {
@@ -87,10 +96,11 @@
       for (const i of c.w) clauseOf.set(i, c.id);
       for (const [i, r] of Object.entries(c.roles || {})) roleOf.set(+i, r);
     }
+    const vf = s.verify, okSet = new Set(vf ? vf.ok : []), badSet = new Set(vf ? vf.bad.map((f) => f.i) : []);
     const rw = (i) => {
       const r = roleOf.get(i), c = clauseOf.get(i);
       const on = !step || shown.has(c);
-      return `<span class="bw${r && on ? " r" + r : ""}${step && c === cur ? " bcur" : ""}${on ? "" : " boff"}"${r && on ? ` title="${ROLE[r]}"` : ""}>${esc(words[i] || "")}</span>`;
+      return `<span class="bw${r && on ? " r" + r : ""}${on && okSet.has(i) ? " vok" : ""}${on && badSet.has(i) ? " vbad" : ""}${step && c === cur ? " bcur" : ""}${on ? "" : " boff"}"${r && on ? ` title="${ROLE[r]}"` : ""}>${esc(words[i] || "")}</span>`;
     };
     // the whole sentence, with each clause other than the main one in brackets
     const open = new Map(), close = new Map();
@@ -131,11 +141,11 @@
         : `<button type="button" data-bdstep="1">Build it up step by step</button>`) + `</div>`;
     return `<div class="bdh"><b>Sentence breakdown</b><button type="button" class="px" data-bdclose aria-label="Close">×</button></div>` +
       `<p class="bds">${sent}</p>` +
-      `<p class="bdkey"><span class="bw rS">subject</span> <span class="bw rV">verb</span> <span class="bw rO">object</span> <span class="bw rC">complement</span> <span class="bw rL">linking word</span> <span class="bk d1">[ ]</span> a clause inside the sentence</p>` +
+      `<p class="bdkey"><span class="bw rS">subject</span> <span class="bw rV">verb</span> <span class="bw rO">object</span> <span class="bw rC">complement</span> <span class="bw rL">linking word</span> <span class="bk d1">[ ]</span> a clause inside the sentence${vf ? ` <span class="bw vok"></span> confirmed by grammar rules` : ""}</p>` +
       nav + `<ol class="bdt">${items}</ol>` +
       (!s.en ? "" : step && n < seq.length ? `<p class="bdsofar"><b>So far:</b> “${built}”</p>` : `<p class="bdsoft"><b>Word for word:</b> “${built}”</p><p class="bdsoft"><b>In plain English:</b> “${esc(s.en)}”</p>`) +
       (step && n < seq.length ? nav : "") +
-      (s.parsed ? `<p class="bdsrc">Read by an AI model (Claude) and not checked by a person${s.sure ? "" : "; the model itself marked this one as unsure"}: it can be wrong, and it gives no translation.</p>` : s.auto ? `<p class="bdsrc">Worked out by Verba from its dictionary and the sentence's commas, by rules, not by a person: it can be wrong, and it gives no translation.</p>`
+      (s.parsed ? `<p class="bdsrc">Read by an AI model (Claude) and not checked by a person${s.sure ? "" : "; the model itself marked this one as unsure"}: it can be wrong, and it gives no translation.</p>` + verifyHTML(vf, words) : s.auto ? `<p class="bdsrc">Worked out by Verba from its dictionary and the sentence's commas, by rules, not by a person: it can be wrong, and it gives no translation.</p>`
         : `<p class="bdsrc">Written with an AI model (Claude) and checked; it may still have mistakes.</p>`);
   }
 
@@ -619,7 +629,23 @@
     clauses.sort((a, b) => (a.parent ? 1 : 0) - (b.parent ? 1 : 0)); // the main clause first
     return { w: piece.w.slice(), parsed: true, sure: piece.s !== 0, clauses };
   }
-  const api = { fromParse, TERMS, termButton, noteHTML, sentenceAt, order, html, readings, auto, sentenceSpan };
+  // How far an AI parse's breakdown is backed by checks that use no AI (tools/parsecheck/README.md):
+  // autos: the rule-based breakdowns (auto()) of the same words; flags: grammar breaks found by
+  // parsecheck.js, [{ i: word index in the paragraph, msg }]. Each subject or object the rules also
+  // found is "confirmed". Adds s.verify = { so: [word indices of S/O], ok: [confirmed], bad: flags }.
+  function verify(s, autos, flags) {
+    const rule = new Map();
+    for (const a of autos || []) for (const c of a.clauses) for (const [i, r] of Object.entries(c.roles || {})) rule.set(+i, r);
+    const so = [], ok = [];
+    for (const c of s.clauses) for (const [i, r] of Object.entries(c.roles || {})) {
+      if (r !== "S" && r !== "O") continue;
+      so.push(+i);
+      if (rule.get(+i) === r) ok.push(+i);
+    }
+    s.verify = { so: so.sort((a, b) => a - b), ok: ok.sort((a, b) => a - b), bad: (flags || []).filter((f) => f.i >= s.w[0] && f.i <= s.w[1]) };
+    return s;
+  }
+  const api = { fromParse, verify, TERMS, termButton, noteHTML, sentenceAt, order, html, readings, auto, sentenceSpan };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.VerbaBreakdown = api;
 })(typeof window !== "undefined" ? window : this);
