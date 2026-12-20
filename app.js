@@ -628,7 +628,18 @@ function goScg(delta) {
   window.scrollTo({ top: 0 });
 }
 let selW = null;
-function closePop() { VerbaMarks.showPartner(null); $("pop").hidden = true; if (selW) selW.classList.remove("sel"); selW = null; }
+// Closing the popup while focus is inside it (its Close button, a link, Escape) puts focus back on the text it came from, so a keyboard reader isn't sent to the top of the page.
+function closePop() {
+  VerbaMarks.showPartner(null);
+  const box = selW && selW.closest(".rtext"), inside = $("pop").contains(document.activeElement);
+  $("pop").hidden = true; if (selW) selW.classList.remove("sel"); selW = null;
+  if (inside && box) box.focus({ preventScroll: true });
+}
+// What a screen reader says when a word is looked up: the word and its first meaning (the popup itself is far from the text in the page).
+function announce(pop) {
+  const h = pop.querySelector("h3"), m = pop.querySelector(".pbig"), k = pop.querySelector(".pkind");
+  $("live").textContent = [h && h.textContent, m && m.textContent, k && k.textContent].filter(Boolean).join(". ");
+}
 // Context tags (tags.js): per chapter, the reading a word has in its sentence, where it isn't the
 // one the dictionary alone ranks first. Loaded with the chapter; a popup opened before they
 // arrive ranks from the dictionary alone.
@@ -797,7 +808,7 @@ function openBreakdown(span) {
 function toggleTerm(btn) {
   const line = btn.closest("p, li, .pkind") || btn.parentElement;
   const next = line.nextElementSibling;
-  if (next && next.classList.contains("termx")) { const same = next.dataset.term === btn.dataset.term; next.remove(); if (same) return; }
+  if (next && next.classList.contains("termx")) { const same = next.dataset.term === btn.dataset.term; next.remove(); line.querySelectorAll("[data-term]").forEach((b) => b.setAttribute("aria-expanded", "false")); if (same) return; }
   const t = VerbaBreakdown.TERMS[btn.dataset.term];
   if (!t) return;
   const box = document.createElement("div");
@@ -805,6 +816,7 @@ function toggleTerm(btn) {
   box.dataset.term = btn.dataset.term;
   box.innerHTML = `<b>${esc(t.name[0].toUpperCase() + t.name.slice(1))}.</b> ${t.text}`;
   line.after(box);
+  btn.setAttribute("aria-expanded", "true");
 }
 // grammar words in the popup's top lines that open an explanation
 const TERM_WORDS = { gerundive: "gerundive", gerund: "gerund", participle: "participle", supine: "supine", infinitive: "infinitive", subjunctive: "subjunctive", imperative: "imperative", passive: "passive", deponent: "deponent" };
@@ -1051,6 +1063,8 @@ function openPop(span) {
   pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), neighbors(span), !!wordPlace(span)) + scanSection(span)
     : `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3>${esc(span.textContent)}</h3><p class="pg">Loading the dictionary…</p>`;
   pop.hidden = false;
+  pop.setAttribute("aria-label", "Word lookup: " + span.textContent);
+  announce(pop);
   agreementShow(span, pop);
   const det = pop.querySelector(".pscan");
   if (det) {
@@ -1169,7 +1183,17 @@ function wordStep(ev) {
   }
   return false;
 }
+// Tab from the text goes into the open popup (it sits far below in the page), and Shift+Tab from the popup's first control goes back to the text.
+function popTab(ev) {
+  if (ev.key !== "Tab" || !selW || $("pop").hidden || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  const box = selW.closest(".rtext"), pop = $("pop");
+  const items = [...pop.querySelectorAll("button, a[href], summary, input, [tabindex='0']")].filter((e) => !e.disabled && e.getClientRects().length);
+  if (!items.length) return;
+  if (!ev.shiftKey && document.activeElement === box) { ev.preventDefault(); (items.find((e) => !e.matches("[data-popclose]")) || items[0]).focus(); }
+  else if (ev.shiftKey && document.activeElement === items[0]) { ev.preventDefault(); box.focus({ preventScroll: true }); }
+}
 document.addEventListener("keydown", (ev) => {
+  popTab(ev);
   if (ev.key === "Escape") { const box = selW && selW.closest(".rtext"); closePop(); hideTip(true); if (box) box.focus({ preventScroll: true }); }
   if (wordStep(ev)) return;
   if (view === "read" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {

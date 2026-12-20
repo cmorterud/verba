@@ -50,7 +50,7 @@
   const KIND_TERM = { relative: "relative", ut: "ut-clause", quod: "quod", "acc-inf": "acc-inf", "abl-abs": "abl-abs" };
   const ROLE = { S: "subject", V: "verb", O: "object", C: "complement", L: "linking word" };
 
-  const termButton = (key, label) => TERMS[key] ? `<button type="button" class="term" data-term="${esc(key)}">${esc(label || TERMS[key].name)}</button>` : esc(label || key);
+  const termButton = (key, label) => TERMS[key] ? `<button type="button" class="term" data-term="${esc(key)}" aria-expanded="false">${esc(label || TERMS[key].name)}</button>` : esc(label || key);
   // a note's markup: *latin* in italics, [[term]] or [[term|label]] as a term button
   const noteHTML = (s) => esc(s).replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, k, l) => termButton(k, l)).replace(/\*([^*]+)\*/g, "<i>$1</i>");
 
