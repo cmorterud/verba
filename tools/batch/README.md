@@ -329,6 +329,11 @@ node tools/batch/overnight.js merge /tmp/vo --out /tmp/vulgate-parse.json
 - **Anthropic's terms.** The note under `parse` applies unchanged: this tool does not assume anything about what
   the outputs may be used for beyond reviewing and checking the rule-based breakdown; read the current terms yourself
   before training on or publishing them.
+- **What to compare in the trial.** On the 300 Aquinas test sentences scored against the Index Thomisticus, Sonnet
+  beat Haiku on subjects and objects (S 89.8 vs 84.2, O 96.0 vs 90.9, old prompt). So read all 500 with both models
+  (as the trial commands do) and compare three outcomes in `vulgate_score.js`: Haiku alone, Sonnet alone, and the mix
+  you would actually run (Haiku on everything plus Sonnet on a capped sample, as `second --max-read` does). `--readings`
+  stays optional: try the trial with and without it if you want to know whether it helps.
 - **Prompt version 3 (case readings).** PR 67 adds each word's popup reading to the parse input (`items/parse.js
   --readings`). `items/vulgate.js --readings` does the same here, once that PR is merged (it needs
   `tools/batch/readings.js`; checked by merging both locally: tests pass and the prompt carries the readings). The
