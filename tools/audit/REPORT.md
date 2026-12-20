@@ -1,0 +1,244 @@
+# Meaning audit of the Vulgate (Dec 2026)
+
+Question (Cody): how do we know we are not missing other wrong first meanings, like aestimo/accipio (James 1:7)?
+
+## Method
+Every Vulgate word is read as the popup shows it first (`tools/audit/extract.js`), and what the popup prints (e.g. "he/she/it may think") is looked for in the Douay-Rheims English of the verse (`tools/audit/score.py`, same crude word-stem match as `tools/douay`, compared with a random verse). Entries read 8+ times whose printed English is not in the verses, and that the first Douay pass (`tools/douay`) had not already read, were picked (`select.py`): 872 entries, 52,000 uses. Haiku read five verses of each (`items.js`), Sonnet read the 341 where Haiku found a problem or was unsure, independently.
+
+## Counts
+- Picked and read by Haiku: 872 entries (8+ uses).
+- Haiku found nothing wrong: 531 (+63 unsure, sent on). Sent to Sonnet: 341.
+- Sonnet: popup is fine 49; a meaning further down the list is the right one 79; no listed meaning fits 40; the headword is a different word than the verses use (a name, or a look-alike word) 107; the two readers disagree 66.
+- Fixed in `tools/corrections.json`: 87 entries (4,809 uses). Regression snapshot of the first reading of every distinct word in all four texts: 1,255 of 93,180 words change (15,762 uses); each is a gloss change for these entries.
+- Left for Cody: 32 clear but not applied, 66 disagreements, 107 wrong-word.
+- Not read yet: 813 entries used 3 to 7 times (3,584 uses, flagged by the same score); everything used 1 or 2 times (not scored); entries whose first English is only a grammar word (his, not, all) and prepositions, conjunctions, pronouns, numerals (the match test cannot judge them).
+
+## Clear but not applied (check wording)
+| Entry | Uses | Popup shows | Sonnet's pick | Reads |
+|---|---|---|---|---|
+| saeculum | 323 | the ages (as the subject) | 5 = (in saecula => forever) / for ever | Haiku 5, Sonnet 5 |
+| porro | 279 | at distance | 0 / now, but | Haiku 0, Sonnet 0 |
+| ultra | 254 | beyond | 3 = more, more than, in addition, besides | Haiku 3, Sonnet 3 |
+| major | 155 | the ancestors (as the subject) | 0 / elders, greater | Haiku 0, Sonnet 0 |
+| amplus | 131 | greater / rather great | 0 / more | Haiku 0, Sonnet 0 |
+| orbis | 77 | the circle (as the subject) | 4 = [orbis terrarum => world/(circle of lands)] / world | Haiku 4, Sonnet 4 |
+| quippe | 73 | of course | 0 / for | Haiku 0, Sonnet 0 |
+| gero | 70 | (having been) borne | 0 / do, acts done | Haiku 0, Sonnet 0 |
+| extremus | 52 | to/for the rears | 0 / end, tip | Haiku 0, Sonnet 0 |
+| suburbanus | 42 | to/for the people dwelling near the city | 0 / suburbs | Haiku 0, Sonnet 0 |
+| continuus | 35 | incessant | 0 / immediately | Haiku 0, Sonnet 0 |
+| maritus | 32 | nuptial | 0 / husband | Haiku 0, Sonnet 0 |
+| omnino | 31 | entirely | 2 = [after negatives/with numerals => at all/in a | Haiku 2, Sonnet 2 |
+| recenseo | 23 | (having been) reviewed | 2 = enumerate/count, make census/roll | Haiku 2, Sonnet 2 |
+| penitus | 22 | inner | 0 / utterly, at all | Haiku 0, Sonnet 0 |
+| coeo | 19 | to fit | 2 = have sexual intercourse | Haiku 2, Sonnet 2 |
+| acquiesco | 17 | he/she/it lay with (or: he/she/it has lain with) | 3 = acquiesce/assent/submit / agree, consent | Haiku 3, Sonnet 3 |
+| immineo | 16 | threatening | 2 = overhang, be imminent | Haiku 2, Sonnet 2 |
+| commune | 15 | the joint property (as the subject) | 0 / common | Haiku 0, Sonnet 0 |
+| planta | 13 | the cutting (as the subject) | 0 / sole, foot | Haiku 0, Sonnet 0 |
+| recludo | 13 | he/she/it will open | 0 / shut up | Haiku 0, Sonnet 0 |
+| obruo | 12 | they will cover up | 0 / stone | Haiku 0, Sonnet 0 |
+| hyacinthina | 12 | the amethyst (as the subject) | 0 / violet | Haiku 0, Sonnet 0 |
+| afficio | 12 | they will affect | 3 = cause (hurt/death), afflict, weaken | Haiku 3, Sonnet 3 |
+| luminare | 11 | the window-shutters (as the subject) | 0 / lights | Haiku 0, Sonnet 0 |
+| sagum | 11 | of the cloak | 0 / curtain | Haiku 0, Sonnet 0 |
+| exigo | 9 | you will drive out | 0 / exact | Haiku 0, Sonnet 0 |
+| labrum | 9 | the lip (as the subject) | 0 / laver | Haiku 0, Sonnet 0 |
+| aversio | 9 | by/with/from the loathing | 0 / rebellion, apostasy | Haiku 0, Sonnet 0 |
+| parum | 8 | least, not at all | 3 = (SUPER) not at all / not | Haiku 3, Sonnet 3 |
+| utensilis | 8 | useful | 0 / furniture, vessels | Haiku 0, Sonnet 0 |
+| seductus | 8 | distant | 0 / seduced, deceived | Haiku 0, Sonnet 0 |
+
+## Readers disagree
+| Entry | Uses | Popup shows | Sonnet's pick | Reads |
+|---|---|---|---|---|
+| fero | 404 | he/she/it brought (or: he/she/it has brought) | 4 = carry off, win, receive, produce / took | Haiku 4, Sonnet 4 (unsure) |
+| custodio | 356 | (you all) guard! | 2 = take heed/care, observe | Haiku 2, Sonnet 2 (unsure) |
+| pereo | 262 | he/she/it will die | 2 = be ruined, be destroyed | Haiku 2, Sonnet 2 (unsure) |
+| orior | 126 | rising | 0 / east | Haiku 1, Sonnet 0 (unsure) |
+| permaneo | 115 | he/she/it lasts | 2 = remain | Haiku 1, Sonnet 2 (unsure) |
+| malitia | 112 | the ill will (as the subject) | 2 = wickedness | Haiku 2, Sonnet 2 (unsure) |
+| induco | 101 | I will lead in | 3 = introduce | Haiku 1, Sonnet 3 (unsure) |
+| comprehendo | 86 | he/she/it grasped (or: he/she/it has grasped) | 3 = catch/seize/grasp firmly | Haiku 3, Sonnet 3 (unsure) |
+| tabula | 77 | the metal tablets (as the object) | 6 = plank/board, flat piece of wood / boards | Haiku 6, Sonnet 6 (unsure) |
+| caedo | 76 | (having been) chopped | 2 = strike, smite, murder / strike, slay | Haiku 1, Sonnet 2 (unsure) |
+| impero | 74 | to order | 2 = rule (over) (w/DAT) / rule, reign | Haiku 2, Sonnet 2 (unsure) |
+| rapio | 66 | (having been) dragged off | 4 = seize, carry off | Haiku 4, Sonnet 4 (unsure) |
+| sterno | 56 | to spread | 0 / bed, paved | Haiku 1, Sonnet 0 (unsure) |
+| efficio | 55 | (having been) brought about | 0 / become, be made | Haiku 4, Sonnet 0 |
+| quemadmodum | 55 | in what way | 2 = as, just as | Haiku 2, Sonnet 2 (unsure) |
+| conspergo | 54 | (having been) sprinkled | 0 / temper, mix | Haiku 1, Sonnet 0 |
+| gyrus | 50 | the circle (as the object) | 2 = circuit / round about | Haiku 2, Sonnet 2 (unsure) |
+| concupiscentia | 48 | the longing (as the subject) | 2 = concupiscence / concupiscence, lust | Haiku 3, Sonnet 2 (unsure) |
+| committo | 45 | they brought together (or: they have brought together) | 4 = engage (battle), set against / join battle | Haiku 4, Sonnet 4 (unsure) |
+| contritio | 45 | the grief (as the subject) | 0 / destruction, affliction | Haiku 0, Sonnet 0 (unsure) |
+| intendo | 44 | (you) hold out! | 0 / attend, look intently | Haiku 0, Sonnet 0 (unsure) |
+| pronus | 38 | leaning forward | 2 = prone / prone, flat | Haiku 2, Sonnet 2 (unsure) |
+| gratus | 37 | pleasing | 0 / without cause, acceptable | Haiku 0, Sonnet 0 (unsure) |
+| humilitas | 37 | by/with/from the insignificance | 5 = humbleness / lowness, humility | Haiku 5, Sonnet 5 (unsure) |
+| extermino | 37 | (having been) banished | 0 / destroy, lay waste | Haiku 0, Sonnet 0 (unsure) |
+| occupo | 35 | he/she/it seized (or: he/she/it has seized) | 4 = capture, occupy / take, secure | Haiku 1, Sonnet 4 (unsure) |
+| comparo | 31 | (having been) prepared | 0 / compare | Haiku 7, Sonnet 0 |
+| insto | 31 | pursuing | 2 = approach, press hard | Haiku 2, Sonnet 2 (unsure) |
+| calumnia | 29 | the sophistry (as the object) | 2 = false accusation/claim/statement/pretenses/ob / calumny, oppression | Haiku 2, Sonnet 2 (unsure) |
+| inanis | 26 | void | 2 = vain / vain, empty | Haiku 2, Sonnet 2 (unsure) |
+| incurvo | 25 | (having been) made crooked or bent | 2 = cause to bend down / bow down | Haiku 1, Sonnet 2 |
+| principatus | 25 | the first place (as the object) | 2 = rule / rule, pre-eminence | Haiku 2, Sonnet 2 (unsure) |
+| claritas | 25 | the clarity (as the object) | 0 / glory | Haiku 5, Sonnet 0 |
+| defluo | 24 | he/she/it will flow down | 2 = descend/fall / fall away, fall off | Haiku 2, Sonnet 2 (unsure) |
+| studium | 23 | the eagernesses (as the subject) | 0 / doings | Haiku 2, Sonnet 0 |
+| conversor | 23 | having consorted | 3 = conduct oneself, behave/act / converse | Haiku 3, Sonnet 3 (unsure) |
+| attero | 22 | (having been) rubbed | 0 / destroy | Haiku 6, Sonnet 0 (unsure) |
+| invado | 20 | he/she/it entered (or: he/she/it has entered) | 3 = take possession of / seize | Haiku 3, Sonnet 3 (unsure) |
+| jucunditas | 20 | by/with/from the charm | 0 / joy, mirth | Haiku 2, Sonnet 0 |
+| vaco | 17 | he/she/it will be empty | 0 / give oneself to | Haiku 3, Sonnet 0 (unsure) |
+| mansuesco | 17 | (having been) tamed | 0 / meek | Haiku 3, Sonnet 0 |
+| maledicus | 16 | slanderous | 4 = evil-speaking | Haiku 2, Sonnet 4 (unsure) |
+| deprehendo | 16 | (having been) seized | 6 = discover, discern, recognize | Haiku 6, Sonnet 6 (unsure) |
+| continens | 16 | bordering | 0 / containing, contents | Haiku 0, Sonnet 0 (unsure) |
+| demonstro | 15 | you pointed out (or: you have pointed out) | 2 = explain/describe/show, give an account of / show | Haiku 1, Sonnet 2 |
+| suspicor | 14 | having mistrusted | 2 = suppose / think, deem | Haiku 2, Sonnet 2 (unsure) |
+| dumtaxat | 14 | this extent | 2 = as long as / yet so, provided that | Haiku 2, Sonnet 2 (unsure) |
+| lustro | 14 | (having been) reviewed | 3 = traverse/roam/move over/through / go through, survey | Haiku 3, Sonnet 3 (unsure) |
+| praeclarus | 14 | very clear | 2 = splendid / fine, noble | Haiku 2, Sonnet 2 (unsure) |
+| thalamus | 14 | the bedroom (as the object) | 0 / chamber | Haiku 1, Sonnet 0 |
+| occubo | 13 | he/she/it would have lain | 2 = lie dead / die, set | Haiku 2, Sonnet 2 (unsure) |
+| colonus | 13 | the farmer (as the subject) | 3 = settler, colonist / sojourner | Haiku 1, Sonnet 3 (unsure) |
+| conficio | 13 | (having been) made | 0 / spent | Haiku 5, Sonnet 0 (unsure) |
+| commentarius | 13 | to/for the notebooks | 0 / recorder | Haiku 2, Sonnet 0 |
+| exprimo | 12 | (having been) squeezed | 4 = pronounce, express | Haiku 3, Sonnet 4 (unsure) |
+| sphaerula | 12 | and of the small ball | 0 / bowl | Haiku 1, Sonnet 0 |
+| graviter | 11 | violently | 3 = severely | Haiku 5, Sonnet 3 (unsure) |
+| conversio | 11 | the rotation in complete circle (as the object) | 0 / conversion, captivity | Haiku 4, Sonnet 0 |
+| maledicens | 10 | slanderous | 0 / cursing | Haiku 2, Sonnet 0 |
+| perverto | 10 | you will have overthrown | 3 = destroy, ruin, corrupt / pervert | Haiku 2, Sonnet 3 |
+| Orientalis | 9 | Easterner (as the subject) | 0 / east, eastern | Haiku 2, Sonnet 0 |
+| honorabilis | 9 | honorific | 3 = honorable, that procures honor/esteem / honourable | Haiku 2, Sonnet 3 |
+| insidiator | 8 | the one lying in ambush (as the object) | 0 / traitor | Haiku 0, Sonnet 0 (unsure) |
+| omitto | 8 | to lay aside | 3 = let go / leave, cease | Haiku 3, Sonnet 3 (unsure) |
+| census | 8 | the census (as the subject) | 2 = wealth/property / riches, record | Haiku 1, Sonnet 2 (unsure) |
+| mitigo | 8 | he/she/it softens | 3 = soothe / appease | Haiku 3, Sonnet 3 (unsure) |
+
+## Headword is a different word than the verses use (Sonnet)
+These are not meaning problems: the popup reads the word as one dictionary entry but the verses show another (often a proper name such as Idumea read as umeo, or a look-alike form). They need a reading fix, not a gloss fix.
+| Entry | Uses | Popup shows | What the verses show |
+|---|---|---|---|
+| desero | 367 | (having been) left | desert |
+| rego | 239 | to be ruled | king |
+| jus | 221 | or the law (as the subject) | Josue (name) |
+| sino | 161 | (you) allow! | sin / but if |
+| cubo | 156 | (having been) lain | cubit |
+| torreo | 124 | parching | torrent |
+| no | 120 | I may be swum | Nabat, Abner (names) |
+| alum | 102 | the species of comfrey plant (as the subject) | Absalom (name) |
+| custodia | 94 | the protection (as the object) | keep (verb custodio) |
+| levis | 90 | light | Levi (name) |
+| asa | 82 | the altar (as the subject) | Asa (name) |
+| paulus | 77 | little | Paul |
+| libanus | 74 | cake | Libanus (mountain) |
+| solum | 72 | the bottom (as the subject) | only |
+| corus | 64 | O north-west wind! (speaking to) | Core (name) / measure |
+| spondeo | 61 | (having been) promised | bridegroom, spouse |
+| edus | 56 | the kid (as the object) | Edom (name) |
+| par | 56 | equal | Phares (name) / bear |
+| vecto | 55 | you may transport | bar |
+| sella | 54 | of the seats | Sellum (name) |
+| abra | 54 | the maid (as the object) | Abram (name) |
+| libra | 52 | of the scales | book |
+| aro | 51 | I may be plowed | Aroer (name) |
+| silus | 47 | snub-nosed | Silo |
+| asser | 45 | the pole (as the subject) | Aser |
+| loco | 45 | (you) place! | locus (place) |
+| fax | 41 | of the torch | facio (do) |
+| ora | 41 | the shore (as the subject) | os (mouth); oro (pray) |
+| vadum | 40 | to/for the shallow place | vado (go) |
+| alec | 40 | the herrings (as the subject) | Amalec |
+| geno | 39 | to give birth to | genus (race) |
+| adolesco | 39 | growing up | adoleo (burn) |
+| dilectus | 39 | the levy (as the subject) | dilectus (beloved) |
+| familiaris | 35 | domestic | familia (family) |
+| caneo | 33 | being covered in white | cano (sing) |
+| cavus | 32 | hollow | beware |
+| pando | 29 | (having been) spread out | suffer / raisins |
+| pello | 28 | you will beat | skin, curtain |
+| anus | 27 | old | Anna / Ani (name) |
+| Palatium | 27 | at/in Palatine Hill | palace |
+| gaza | 26 | the treasure (as the object) | Gaza (city) |
+| merx | 26 | the commodities (as the subject) | reward, merchandise |
+| pendo | 25 | he/she/it will weigh out | hang |
+| sapa | 24 | the new wine (as the subject) | Saba (name) |
+| mico | 24 | (you) vibrate! | Micha (name) |
+| anno | 23 | (you) swim to! | Anna (name) |
+| lacus | 23 | to/for the pits | Lachis (city) |
+| abium | 23 | the beings away (as the subject) | Abia (name) |
+| cio | 23 | you move | Cis (name) |
+| sero | 22 | (you) wreath! | sero (sow); Eser |
+| luo | 22 | (having been) paid | lutum (clay) |
+| caros | 22 | the variety of plant hypericum (as the object) | Accaron (name) |
+| caleo | 21 | (needing) to be been kept warm | calendae (new moon) |
+| uber | 21 | fertile | breast (uber noun) |
+| capto | 21 | (you) try for! | capio (take) |
+| amos | 21 | the love (as the subject) | Amos (name) |
+| sinum | 20 | the bowl for serving wine (as the subject) | lap, bosom; Sina |
+| passus | 20 | the step (as the subject) | suffer (patior) |
+| austrum | 20 | the purple dye (as the subject) | south (auster) |
+| levit | 19 | you may lift up | Levites (Levite) |
+| pullum | 18 | the dark-gray cloth (as the subject) | colt (pullus) |
+| similo | 18 | (you) imitate! | fine flour (simila) |
+| rogus | 18 | to/for the funeral pyre | rogo (ask, beseech) |
+| labes | 17 | of the landslips | lip, ledge (labium) |
+| tersus | 17 | neat | Thersa (name) |
+| penis | 17 | by/with/from the male sexual organ | almost (pene); with (penes) |
+| aria | 17 | the open spaces (as the object) | Amaria (name) |
+| pario | 16 | he/she/it may acquire | bear, bring forth |
+| agens | 16 | the agent (as the subject) | give (thanks), do |
+| osseus | 16 | bone- | Osee (name) |
+| parcus | 16 | sparing | spare |
+| Gallus | 16 | Gaul (as the subject) | cock |
+| motus | 14 | the movement (as the subject) | moved (moveo) |
+| mistes | 14 | of the initiates | mingled (misceo) |
+| concilio | 14 | I unite | council, assembly |
+| arte | 13 | closely | art (ars) |
+| effero | 13 | he/she/it may make wild | carry out |
+| mica | 13 | of the particle | Micha (name) |
+| subo | 13 | (you) be in heat! | Soba (name) |
+| cudo | 13 | (having been) beaten | Chusi (name) |
+| unio | 13 | I will unite | Onias (name) |
+| niteo | 12 | he/she/it was being shone | strive, rely upon |
+| sueo | 12 | to be accustomed | Assuerus (name) |
+| Venus | 11 | of Venus | come (venio) |
+| beo | 11 | I am (being) blessed | Beor (name) |
+| refert | 11 | he/she/it would have ited matters a difference of importance | report, relate |
+| neo | 11 | I will spin | Nebo/Neri (name) |
+| cuneus | 11 | the wedge (as the subject) | company, band |
+| vastus | 11 | huge | Vasthi (name) |
+| bannus | 11 | of the proclamation | Bani (name) |
+| sipo | 11 | (you) throw! | Siba (name) |
+| balis | 10 | by/with/from the unidentified plant | Bale/Bala (name) |
+| satus | 10 | sprung | corn field; measure |
+| pasca | 10 | the vinegar mixed in water (as the object) | feed |
+| camus | 10 | the necklace (as the subject) | Chamos (idol) |
+| bellicum | 10 | the signals for march (as the subject) | of war (adj.) |
+| baanus | 10 | palm branch | Baana (name) |
+| bannum | 10 | the proclamations (as the subject) | Banaias (name) |
+| batus | 10 | the bramble (as the subject) | bate (measure) |
+| persido | 10 | (you) settle down! | Persis (Persia) |
+| belo | 9 | (you) bleat! | Bela (name) |
+| gerra | 9 | the wicker-work screen (as the subject) | Gera (name) |
+| salpa | 9 | the kind of stock-fish (as the subject) | Salphaad (name) |
+| umeo | 9 | I may be wet | Idumea (Edom) |
+| ammoneo | 8 | (having been) admonished | Ammonites |
+| Regulus | 8 | Regulus (as the subject) | basilisk, petty king |
+| sebum | 8 | the suets (as the subject) | Seba (name) |
+
+## Church Latin dictionaries we could use (Cody's question)
+| Source | Licence / status | Usable? | Helps first glosses? |
+|---|---|---|---|
+| Whitaker's WORDS (already in) | free to use (WHITAKER-LICENCE.txt) | yes | Its age/area flags exist (1,884 entries area E = ecclesiastical, 1,939 age F medieval) but it lists senses in classical order; the flags do not say which sense the Vulgate uses |
+| Lewis & Short, Perseus XML (`PerseusDL/lexica`, github) | CC BY-SA, credit Perseus; 51,645 entries, clean text, not OCR | yes, with credit and a source list | Best new source: classical-first, but later "Eccl."/"Vulg." quotations mark Church senses (3,355 entries); e.g. thronus "an angelic order ... Vulg.". Can confirm, not reorder, by itself. Replaces the noisy archive.org OCR tested earlier |
+| Du Cange, Glossarium mediae et infimae latinitatis (1678) | public domain | yes (tested in an earlier thread) | Medieval/Church usage, but entries are in Latin and long; slow to use for single glosses |
+| Souter, Glossary of Later Latin to 600 A.D. (1949) | Oxford 1949; copyright in the US unclear (renewal unknown), expired in the UK | not until the status is checked | Very good for Vulgate senses; Whitaker already quotes it ("Souter") in a few meanings |
+| Deferrari, Lexicon of St. Thomas Aquinas (1948-49) | Catholic University of America Press; no free licence found | no | Aquinas only, and it lists uses rather than short glosses |
+| Niermeyer (Mediae Latinitatis Lexicon Minus), Blaise (Dictionnaire latin-français des auteurs chrétiens) | in copyright | no | would be ideal, cannot use |
+
+Recommendation: use the Douay-Rheims check (this audit) to choose first glosses and Perseus Lewis & Short only as a second witness, because it is free (CC BY-SA, one-way compatible with the repository's GPL-3.0) and clean. Souter is the next best if Cody can confirm its status.

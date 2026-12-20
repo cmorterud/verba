@@ -1,0 +1,1256 @@
+1255 of 93180 distinct words changed (15762 uses)
+1059	manifestum	manifestus, manifesta, manifestum = detected	=>	manifestus, manifesta, manifestum = clear
+939	loco	locus, loci = to/for the seat	=>	locus, loci = to/for the place
+861	coram	coram = in person	=>	coram = in one's presence
+833	locum	locus, loci = the seat (as the object)	=>	locus, loci = the place (as the object)
+760	sensus	sensus, sensus = the feeling (as the subject)	=>	sensus, sensus = the understanding (as the subject)
+715	inuicem	invicem = in turn	=>	invicem = reciprocally
+372	locus	locus, loci = the seat (as the subject)	=>	locus, loci = the place (as the subject)
+370	quare	quare = in what way? how? by which means	=>	quare = why
+359	differentia	differo, differre, distuli, dilatus = postponing	=>	differo, differre, distuli, dilatus = differing
+346	sensum	sensus, sensus = the feeling (as the object)	=>	sensus, sensus = the understanding (as the object)
+344	cunctis	cunctus, cuncta, cunctum = altogether	=>	cunctus, cuncta, cunctum = every
+336	sensu	sensus, sensus = by/with/from the feeling	=>	sensus, sensus = by/with/from the understanding
+312	differt	differo, differre, distuli, dilatus = he/she/it postpones	=>	differo, differre, distuli, dilatus = he/she/it differs
+279	differunt	differo, differre, distuli, dilatus = they postpone	=>	differo, differre, distuli, dilatus = they differ
+274	manifeste	manifestus, manifesta, manifestum = detected	=>	manifestus, manifesta, manifestum = clear
+182	cuncta	cunctus, cuncta, cunctum = altogether	=>	cunctus, cuncta, cunctum = every
+155	supradictis	supradico, supradicere, supradixi, supradictus = (having been) said in addition to	=>	supradico, supradicere, supradixi, supradictus = (having been) said above
+153	sensibus	sensus, sensus = to/for the feelings	=>	sensus, sensus = to/for the understandings
+148	facultatem	facultas, facultatis = the means (as the object)	=>	facultas, facultatis = the resources (as the object)
+120	loci	locus, loci = of the seat	=>	locus, loci = of the place
+101	sustinere	sustineo, sustinere, sustinui, sustentus = to support	=>	sustineo, sustinere, sustinui, sustentus = to put up with
+101	infideles	infidelis, infidele = treacherous	=>	infidelis, infidele = unbelieving
+98	manifesta	manifestus, manifesta, manifestum = detected	=>	manifestus, manifesta, manifestum = clear
+76	infidelibus	infidelis, infidele = treacherous	=>	infidelis, infidele = unbelieving
+75	infidelis	infidelis, infidele = treacherous	=>	infidelis, infidele = unbelieving
+71	infidelium	infidelis, infidele = treacherous	=>	infidelis, infidele = unbelieving
+65	sensuum	sensus, sensus = of the feelings	=>	sensus, sensus = of the understandings
+63	differre	differo, differre, distuli, dilatus = to postpone	=>	differo, differre, distuli, dilatus = to differ
+61	deinceps	deinceps = in order	=>	deinceps = thereafter
+61	imputatur	imputo, imputare, imputavi, imputatus = he/she/it is (being) charged	=>	imputo, imputare, imputavi, imputatus = he/she/it is (being) imputed
+61	sustentationem	sustentation = the enduring (as the object)	=>	sustentation = the upholding (as the object)
+58	completa	compleo, complere, complevi, completus = (having been) filled	=>	compleo, complere, complevi, completus = (having been) fulfilled
+57	paruuli	parvulus, parvuli = of the infancy	=>	parvulus, parvuli = of the small child
+54	sustinet	sustineo, sustinere, sustinui, sustentus = he/she/it supports	=>	sustineo, sustinere, sustinui, sustentus = he/she/it puts up with
+54	thronum	thronus, throni = the Lamentations (as the object)	=>	thronus, throni = the throne (as the object)
+53	paruulis	parvulus, parvuli = to/for the infancies	=>	parvulus, parvuli = to/for the small children
+52	facultas	facultas, facultatis = the means (as the subject)	=>	facultas, facultatis = the resources (as the subject)
+51	crimen	crimen, criminis = the indictment (as the subject)	=>	crimen, criminis = the crime (as the subject)
+50	sensui	sensus, sensus = to/for the feeling	=>	sensus, sensus = to/for the understanding
+47	adiutor	adjutor, adjutoris = the assistant (as the subject)	=>	adjutor, adjutoris = the supporter (as the subject)
+47	sustinuit	sustineo, sustinere, sustinui, sustentus = he/she/it supported (or: he/she/it has supported)	=>	sustineo, sustinere, sustinui, sustentus = he/she/it put up with (or: he/she/it has put up with)
+46	locorum	locus, loci = of the seats	=>	locus, loci = of the places
+44	paruulus	parvulus, parvuli = the infancy (as the subject)	=>	parvulus, parvuli = the small child (as the subject)
+44	aggrauat	aggravo, aggravare, aggravavi, aggravatus = he/she/it aggravates	=>	aggravo, aggravare, aggravavi, aggravatus = he/she/it weighs down
+44	differant	differo, differre, distuli, dilatus = they may postpone	=>	differo, differre, distuli, dilatus = they may differ
+42	crimine	crimen, criminis = by/with/from the indictment	=>	crimen, criminis = by/with/from the crime
+41	nititur	nitor, niti, nisus sum = he/she/it presses upon	=>	nitor, niti, nisus sum = he/she/it strives
+41	praebet	praebeo, praebere, praebui, praebitus = he/she/it presents forward	=>	praebeo, praebere, praebui, praebitus = he/she/it makes available
+40	praestat	praesto, praestare, praestavi, praestatus = he/she/it excels	=>	praesto, praestare, praestavi, praestatus = he/she/it furnishes
+39	paruulos	parvulus, parvuli = the infancy (as the subject)	=>	parvulus, parvuli = the small child (as the subject)
+39	completum	compleo, complere, complevi, completus = to fill	=>	compleo, complere, complevi, completus = to fulfill
+38	praestare	praesto, praestare, praestavi, praestatus = to excel	=>	praesto, praestare, praestavi, praestatus = to furnish
+38	completur	compleo, complere, complevi, completus = he/she/it is (being) filled	=>	compleo, complere, complevi, completus = he/she/it is (being) fulfilled
+37	differentes	differo, differre, distuli, dilatus = postponing	=>	differo, differre, distuli, dilatus = differing
+36	uelum	velum, veli = the sail (as the subject)	=>	velum, veli = the curtain (as the subject)
+35	ortus	ortus, ortus = the rising (as the subject)	=>	ortus, ortus = the birth (as the subject)
+34	infideli	infidelis, infidele = treacherous	=>	infidelis, infidele = unbelieving
+33	deliciis	delicia, deliciae = to/for the favorites	=>	delicia, deliciae = to/for the delights
+33	occisionem	occisio, occisionis = the murder (as the object)	=>	occisio, occisionis = the slaughter (as the object)
+32	cuncti	cunctus, cuncta, cunctum = altogether	=>	cunctus, cuncta, cunctum = every
+31	throno	thronus, throni = to/for the Lamentations	=>	thronus, throni = to/for the throne
+29	cunctos	cunctus, cuncta, cunctum = altogether	=>	cunctus, cuncta, cunctum = every
+28	differens	differo, differre, distuli, dilatus = postponing	=>	differo, differre, distuli, dilatus = differing
+27	criminis	crimen, criminis = of the indictment	=>	crimen, criminis = of the crime
+27	occisio	occisio, occisionis = the murder (as the subject)	=>	occisio, occisionis = the slaughter (as the subject)
+27	differri	differo, differre, distuli, dilatus = to be postponed	=>	differo, differre, distuli, dilatus = to be differed
+26	necnon	necnon = nor	=>	necnon = and also
+26	throni	thronus, throni = of the Lamentations	=>	thronus, throni = of the throne
+26	manifestam	manifestus, manifesta, manifestum = detected	=>	manifestus, manifesta, manifestum = clear
+25	fermento	fermentum, fermenti = to/for the fermentation	=>	fermentum, fermenti = to/for the yeast
+25	differat	differo, differre, distuli, dilatus = he/she/it may postpone	=>	differo, differre, distuli, dilatus = he/she/it may differ
+25	praebuit	praebeo, praebere, praebui, praebitus = he/she/it presented forward (or: he/she/it has presented forward)	=>	praebeo, praebere, praebui, praebitus = he/she/it made available (or: he/she/it has made available)
+25	aggrauatur	aggravo, aggravare, aggravavi, aggravatus = he/she/it is (being) aggravated	=>	aggravo, aggravare, aggravavi, aggravatus = he/she/it is (being) weighed down
+24	praebere	praebeo, praebere, praebui, praebitus = to present forward	=>	praebeo, praebere, praebui, praebitus = to make available
+23	sustinent	sustineo, sustinere, sustinui, sustentus = they support	=>	sustineo, sustinere, sustinui, sustentus = they put up with
+23	euacuatur	evacuo, evacuare, evacuavi, evacuatus = he/she/it is (being) emptied	=>	evacuo, evacuare, evacuavi, evacuatus = he/she/it is (being) made void
+22	recensiti	recenseo, recensere, recensui, recensitus = (having been) reviewed	=>	recenseo, recensere, recensui, recensitus = (having been) enumerated
+22	maledictum	maledictum, maledicti = the insult (as the subject)	=>	maledictum, maledicti = the curse (as the subject)
+22	uillae	villa, villae = of the farm home	=>	villa, villae = of the village
+22	saltus	saltus, saltus = the narrow passage (as the subject)	=>	saltus, saltus = the woodland with glades (as the subject)
+22	sustentari	sustento, sustentare, sustentavi, sustentatus = to be endured	=>	sustento, sustentare, sustentavi, sustentatus = to be upheld
+21	paruulum	parvulus, parvuli = the infancy (as the object)	=>	parvulus, parvuli = the small child (as the object)
+21	eripuit	eripio, eripere, eripui, ereptus = he/she/it snatched away (or: he/she/it has snatched away)	=>	eripio, eripere, eripui, ereptus = he/she/it rescued (or: he/she/it has rescued)
+21	languores	languor, languoris = the faintnesses (as the subject)	=>	languor, languoris = the sicknesses (as the subject)
+21	completam	compleo, complere, complevi, completus = (having been) filled	=>	compleo, complere, complevi, completus = (having been) fulfilled
+21	manifestus	manifestus, manifesta, manifestum = detected	=>	manifestus, manifesta, manifestum = clear
+21	promptus	promptus, prompta, promptum = set forth	=>	promptus, prompta, promptum = willing
+20	maledicta	maledictum, maledicti = the insults (as the subject)	=>	maledictum, maledicti = the curses (as the subject)
+20	maledicti	maledictum, maledicti = of the insult	=>	maledictum, maledicti = of the curse
+20	discernere	discerno, discernere, discrevi, discretus = to see	=>	discerno, discernere, discrevi, discretus = to distinguish
+20	munitiones	munitio, munitionis = the fortifyings (as the subject)	=>	munitio, munitionis = the fortifications (as the subject)
+20	eripe	eripio, eripere, eripui, ereptus = (you) snatch away!	=>	eripio, eripere, eripui, ereptus = (you) rescue!
+20	infidelem	infidelis, infidele = treacherous	=>	infidelis, infidele = unbelieving
+20	complet	compleo, complere, complevi, completus = he/she/it fills	=>	compleo, complere, complevi, completus = he/she/it fulfills
+19	paruulorum	parvulus, parvuli = of the infancies	=>	parvulus, parvuli = of the small children
+19	propitiatorium	propitiatorium, propitiatorii = the atonement (as the subject)	=>	propitiatorium, propitiatorii = the place of atonement (as the subject)
+19	palpabile	palpabilis = stroking	=>	palpabilis = groping
+18	pepigit	pango, pangere, pepigi, pactus = he/she/it composed (or: he/she/it has composed)	=>	pango, pangere, pepigi, pactus = he/she/it fixed (or: he/she/it has fixed)
+18	opes	ops, opis = the powers (as the subject)	=>	ops, opis = the resources (as the subject)
+18	erue	eruo, eruere, erui, erutus = (you) pluck up!	=>	eruo, eruere, erui, erutus = (you) deliver!
+18	manifestius	manifestus, manifesta, manifestum = more detected / rather detected	=>	manifestus, manifesta, manifestum = more clear / rather clear
+18	praestatur	praesto, praestare, praestavi, praestatus = he/she/it is (being) exceled	=>	praesto, praestare, praestavi, praestatus = he/she/it is (being) furnished
+17	cunctas	cunctus, cuncta, cunctum = altogether	=>	cunctus, cuncta, cunctum = every
+17	eruit	eruo, eruere, erui, erutus = he/she/it plucked up (or: he/she/it has plucked up)	=>	eruo, eruere, erui, erutus = he/she/it delivered (or: he/she/it has delivered)
+17	delicias	delicia, deliciae = the favorites (as the object)	=>	delicia, deliciae = the delights (as the object)
+17	compleuit	compleo, complere, complevi, completus = he/she/it filled (or: he/she/it has filled)	=>	compleo, complere, complevi, completus = he/she/it fulfilled (or: he/she/it has fulfilled)
+17	sustinens	sustineo, sustinere, sustinui, sustentus = supporting	=>	sustineo, sustinere, sustinui, sustentus = putting up with
+17	pusillum	pusillum, pusilli = the small amount (as the subject)	=>	pusillum, pusilli = the little while (as the subject)
+17	thronus	thronus, throni = the Lamentations (as the subject)	=>	thronus, throni = the throne (as the subject)
+17	stuporem	stupor, stuporis = the numbness (as the object)	=>	stupor, stuporis = the stupefaction (as the object)
+17	manifesto	manifestus, manifesta, manifestum = detected	=>	manifestus, manifesta, manifestum = clear
+17	stupor	stupor, stuporis = the numbness (as the subject)	=>	stupor, stuporis = the stupefaction (as the subject)
+17	occisionis	occisio, occisionis = of the murder	=>	occisio, occisionis = of the slaughter
+17	crimina	crimen, criminis = the indictments (as the subject)	=>	crimen, criminis = the crimes (as the subject)
+17	euacuat	evacuo, evacuare, evacuavi, evacuatus = he/she/it empties	=>	evacuo, evacuare, evacuavi, evacuatus = he/she/it makes void
+16	compleatur	compleo, complere, complevi, completus = he/she/it may be filled	=>	compleo, complere, complevi, completus = he/she/it may be fulfilled
+16	criminibus	crimen, criminis = to/for the indictments	=>	crimen, criminis = to/for the crimes
+16	erubescentia	erubesco, erubescere, erubui = reddening	=>	erubesco, erubescere, erubui = blushing for shame
+15	cunctae	cunctus, cuncta, cunctum = altogether	=>	cunctus, cuncta, cunctum = every
+15	cunctus	cunctus, cuncta, cunctum = altogether	=>	cunctus, cuncta, cunctum = every
+15	praebens	praebeo, praebere, praebui, praebitus = presenting forward	=>	praebeo, praebere, praebui, praebitus = making available
+15	fermentum	fermentum, fermenti = the fermentation (as the subject)	=>	fermentum, fermenti = the yeast (as the subject)
+15	frusta	frustum, frusti = the crumbs (as the subject)	=>	frustum, frusti = the pieces (as the subject)
+15	morabitur	moror, morari, moratus sum = he/she/it will delay	=>	moror, morari, moratus sum = he/she/it will stay
+15	opibus	ops, opis = to/for the powers	=>	ops, opis = to/for the resources
+15	complentur	compleo, complere, complevi, completus = they are (being) filled	=>	compleo, complere, complevi, completus = they are (being) fulfilled
+15	munitionem	munitio, munitionis = the fortifying (as the object)	=>	munitio, munitionis = the fortification (as the object)
+15	sustinebit	sustineo, sustinere, sustinui, sustentus = he/she/it will support	=>	sustineo, sustinere, sustinui, sustentus = he/she/it will put up with
+15	manifestis	manifestus, manifesta, manifestum = detected	=>	manifestus, manifesta, manifestum = clear
+15	sustineat	sustineo, sustinere, sustinui, sustentus = he/she/it may support	=>	sustineo, sustinere, sustinui, sustentus = he/she/it may put up with
+15	simulat	simulo, simulare, simulavi, simulatus = he/she/it imitates	=>	simulo, simulare, simulavi, simulatus = he/she/it pretends
+14	cunctorum	cunctus, cuncta, cunctum = altogether	=>	cunctus, cuncta, cunctum = every
+14	facultate	facultas, facultatis = by/with/from the means	=>	facultas, facultatis = by/with/from the resources
+14	differtur	differo, differre, distuli, dilatus = he/she/it is (being) postponed	=>	differo, differre, distuli, dilatus = he/she/it is (being) differed
+14	completi	compleo, complere, complevi, completus = (having been) filled	=>	compleo, complere, complevi, completus = (having been) fulfilled
+14	languorem	languor, languoris = the faintness (as the object)	=>	languor, languoris = the sickness (as the object)
+14	complebitur	compleo, complere, complevi, completus = he/she/it will be filled	=>	compleo, complere, complevi, completus = he/she/it will be fulfilled
+14	nituntur	nitor, niti, nisus sum = they press upon	=>	nitor, niti, nisus sum = they strive
+14	sustinebunt	sustineo, sustinere, sustinui, sustentus = they will support	=>	sustineo, sustinere, sustinui, sustentus = they will put up with
+14	thronorum	thronus, throni = of the Lamentations	=>	thronus, throni = of the thrones
+13	complete	compleo, complere, complevi, completus = (you all) fill!	=>	compleo, complere, complevi, completus = (you all) fulfill!
+13	detrahere	detraho, detrahere, detraxi, detractus = to drag down	=>	detraho, detrahere, detraxi, detractus = to detract
+13	eruere	eruo, eruere, erui, erutus = to pluck up	=>	eruo, eruere, erui, erutus = to deliver
+13	morabatur	moror, morari, moratus sum = he/she/it was delaying	=>	moror, morari, moratus sum = he/she/it was staying
+13	ingenti	ingens, ingentis = not natural	=>	ingens, ingentis = huge
+13	complesset	compleo, complere, complevi, completus = he/she/it would have filled	=>	compleo, complere, complevi, completus = he/she/it would have fulfilled
+13	erubescant	erubesco, erubescere, erubui = they may redden	=>	erubesco, erubescere, erubui = they may blush for shame
+13	exasperans	exaspero, exasperare, exasperavi, exasperatus = roughening	=>	exaspero, exasperare, exasperavi, exasperatus = irritating
+13	deliciae	delicia, deliciae = of the favorite	=>	delicia, deliciae = of the delights
+13	detrahit	detraho, detrahere, detraxi, detractus = he/she/it drags down	=>	detraho, detrahere, detraxi, detractus = he/she/it detracts
+13	euacuabitur	evacuo, evacuare, evacuavi, evacuatus = he/she/it will be emptied	=>	evacuo, evacuare, evacuavi, evacuatus = he/she/it will be made void
+13	completo	compleo, complere, complevi, completus = (you) fill! (in future / as a rule)	=>	compleo, complere, complevi, completus = (you) fulfill! (in future / as a rule)
+13	sustinendo	sustineo, sustinere, sustinui, sustentus = by supporting	=>	sustineo, sustinere, sustinui, sustentus = by putting up with
+12	sustentare	sustento, sustentare, sustentavi, sustentatus = to endure	=>	sustento, sustentare, sustentavi, sustentatus = to uphold
+12	morabantur	moror, morari, moratus sum = they were delaying	=>	moror, morari, moratus sum = they were staying
+12	eruat	eruo, eruere, erui, erutus = he/she/it may pluck up	=>	eruo, eruere, erui, erutus = he/she/it may deliver
+12	munitionibus	munitio, munitionis = to/for the fortifyings	=>	munitio, munitionis = to/for the fortifications
+12	saltum	saltus, saltus = the narrow passage (as the object)	=>	saltus, saltus = the woodland with glades (as the object)
+12	debiles	debilis, debile = weak	=>	debilis, debile = crippled
+12	praestitum	praesto, praestare, praestiti, praestitus = to excel	=>	praesto, praestare, praestiti, praestitus = to furnish
+12	praestari	praesto, praestare, praestavi, praestatus = to be exceled	=>	praesto, praestare, praestavi, praestatus = to be furnished
+12	aggrauatio	aggravatio = the aggravating (as the subject)	=>	aggravatio = the weighing down (as the subject)
+11	cunctarum	cunctus, cuncta, cunctum = altogether	=>	cunctus, cuncta, cunctum = every
+11	acquieuit	acquiesco, acquiescere, acquievi, acquietus = he/she/it lay with (or: he/she/it has lain with)	=>	acquiesco, acquiescere, acquievi, acquietus = he/she/it acquiesced (or: he/she/it has acquiesced)
+11	compleretur	compleo, complere, complevi, completus = he/she/it would be filled	=>	compleo, complere, complevi, completus = he/she/it would be fulfilled
+11	recensuit	recenseo, recensere, recensui, recensus = he/she/it reviewed (or: he/she/it has reviewed)	=>	recenseo, recensere, recensui, recensus = he/she/it enumerated (or: he/she/it has enumerated)
+11	acquiescere	acquiesco, acquiescere, acquiei, acquietus = to lie with	=>	acquiesco, acquiescere, acquiei, acquietus = to acquiesce
+11	languoribus	languor, languoris = to/for the faintnesses	=>	languor, languoris = to/for the sicknesses
+11	facultates	facultas, facultatis = the means (as the subject)	=>	facultas, facultatis = the resources (as the subject)
+11	obstupuerunt	obstupesco, obstupescere, obstupui = they were stupefied	=>	obstupesco, obstupescere, obstupui = they were astounded
+11	aggrauans	aggravo, aggravare, aggravavi, aggravatus = aggravating	=>	aggravo, aggravare, aggravavi, aggravatus = weighing down
+11	erubescentiam	erubescentia = the reddening (as the object)	=>	erubescentia = the blushing for shame (as the object)
+11	promptam	promptus, prompta, promptum = set forth	=>	promptus, prompta, promptum = willing
+10	cunctam	cunctus, cuncta, cunctum = altogether	=>	cunctus, cuncta, cunctum = every
+10	expletis	expleo, explere, explevi, expletus = you all fill out	=>	expleo, explere, explevi, expletus = you all fill
+10	moratur	moror, morari, moratus sum = he/she/it delays	=>	moror, morari, moratus sum = he/she/it stays
+10	innoxium	innoxius, innoxia, innoxium = harmless	=>	innoxius, innoxia, innoxium = innocent
+10	uillam	villa, villae = the farm home (as the object)	=>	villa, villae = the village (as the object)
+10	debile	debilis, debile = weak	=>	debilis, debile = crippled
+10	saltu	saltus, saltus = by/with/from the narrow passage	=>	saltus, saltus = by/with/from the woodland with glades
+10	maledicto	maledictum, maledicti = to/for the insult	=>	maledictum, maledicti = to/for the curse
+10	sustinuerunt	sustineo, sustinere, sustinui, sustentus = they supported (or: they have supported)	=>	sustineo, sustinere, sustinui, sustentus = they put up with (or: they have put up with)
+10	imputetur	imputo, imputare, imputavi, imputatus = he/she/it may be charged	=>	imputo, imputare, imputavi, imputatus = he/she/it may be imputed
+10	debilem	debilis, debile = weak	=>	debilis, debile = crippled
+10	manifesti	manifestus, manifesta, manifestum = detected	=>	manifestus, manifesta, manifestum = clear
+10	prompta	promptus, prompta, promptum = set forth	=>	promptus, prompta, promptum = willing
+10	compleri	compleo, complere, complevi, completus = to be filled	=>	compleo, complere, complevi, completus = to be fulfilled
+10	aggrauare	aggravo, aggravare, aggravavi, aggravatus = to aggravate	=>	aggravo, aggravare, aggravavi, aggravatus = to weigh down
+10	promptius	promptus, prompta, promptum = more set forth / rather set forth	=>	promptus, prompta, promptum = more willing / rather willing
+10	sustinendum	sustineo, sustinere, sustinui, sustentus = (needing) to be supported	=>	sustineo, sustinere, sustinui, sustentus = (needing) to be put up with
+9	moratus	moror, morari, moratus sum = having delayed	=>	moror, morari, moratus sum = having stayed
+9	praebe	praebeo, praebere, praebui, praebitus = (you) present forward!	=>	praebeo, praebere, praebui, praebitus = (you) make available!
+9	pulmentum	pulmentum, pulmenti = the appetizer (as the subject)	=>	pulmentum, pulmenti = the relish (as the subject)
+9	moreris	moror, morari, moratus sum = you may delay	=>	moror, morari, moratus sum = you may stay
+9	eruam	eruo, eruere, erui, erutus = I will pluck up	=>	eruo, eruere, erui, erutus = I will deliver
+9	aemulator	aemulator, aemulatoris = the imitator (as the subject)	=>	aemulator, aemulatoris = the zealous one (as the subject)
+9	uermiculo	vermiculus, vermiculi = to/for the grub	=>	vermiculus, vermiculi = to/for the scarlet
+9	erui	eruo, eruere, erui, erutus = to be plucked up	=>	eruo, eruere, erui, erutus = to be delivered
+9	uillas	villa, villae = the farm homes (as the object)	=>	villa, villae = the villages (as the object)
+9	hospitio	hospitium, hospiti = to/for the hospitality	=>	hospitium, hospiti = to/for the lodging
+9	languor	languor, languoris = the faintness (as the subject)	=>	languor, languoris = the sickness (as the subject)
+9	ingens	ingens, ingentis = not natural	=>	ingens, ingentis = huge
+9	praeberet	praebeo, praebere, praebui, praebitus = he/she/it would present forward	=>	praebeo, praebere, praebui, praebitus = he/she/it would make available
+9	sustine	sustineo, sustinere, sustinui, sustentus = (you) support!	=>	sustineo, sustinere, sustinui, sustentus = (you) put up with!
+9	transigere	transigo, transigere, transegi, transactus = to stab	=>	transigo, transigere, transegi, transactus = to finish
+9	sustinui	sustineo, sustinere, sustinui, sustentus = I supported (or: I have supported)	=>	sustineo, sustinere, sustinui, sustentus = I put up with (or: I have put up with)
+9	discernit	discerno, discernere, discrevi, discretus = he/she/it sees	=>	discerno, discernere, discrevi, discretus = he/she/it distinguishes
+9	prompti	promptus, prompta, promptum = set forth	=>	promptus, prompta, promptum = willing
+9	palpate	palpo, palpare, palpavi, palpatus = (you all) stroke!	=>	palpo, palpare, palpavi, palpatus = (you all) grope!
+9	promptum	promptus, prompta, promptum = set forth	=>	promptus, prompta, promptum = willing
+9	praebeat	praebeo, praebere, praebui, praebitus = he/she/it may present forward	=>	praebeo, praebere, praebui, praebitus = he/she/it may make available
+9	praestant	praesto, praestare, praestavi, praestatus = they excel	=>	praesto, praestare, praestavi, praestatus = they furnish
+9	supradicta	supradico, supradicere, supradixi, supradictus = (having been) said in addition to	=>	supradico, supradicere, supradixi, supradictus = (having been) said above
+9	sustineri	sustineo, sustinere, sustinui, sustentus = to be supported	=>	sustineo, sustinere, sustinui, sustentus = to be put up with
+9	ope	ops, opis = by/with/from the power	=>	ops, opis = by/with/from the resources
+9	aggrauetur	aggravo, aggravare, aggravavi, aggravatus = he/she/it may be aggravated	=>	aggravo, aggravare, aggravavi, aggravatus = he/she/it may be weighed down
+9	differatur	differo, differre, distuli, dilatus = he/she/it may be postponed	=>	differo, differre, distuli, dilatus = he/she/it may be differed
+8	obitum	obeo, obire, obivi, obitus = to go	=>	obeo, obire, obivi, obitus = to die
+8	stupore	stupor, stuporis = by/with/from the numbness	=>	stupor, stuporis = by/with/from the stupefaction
+8	transmisso	transmitto, transmittere, transmisi, transmissus = (having been) sent across	=>	transmitto, transmittere, transmisi, transmissus = (having been) gone across
+8	eripere	eripio, eripere, eripui, ereptus = to snatch away	=>	eripio, eripere, eripui, ereptus = to rescue
+8	complebuntur	compleo, complere, complevi, completus = they will be filled	=>	compleo, complere, complevi, completus = they will be fulfilled
+8	crepidinem	crepido, crepidinis = the pedestal (as the object)	=>	crepido, crepidinis = the rim (as the object)
+8	completis	compleo, complere, complevi, completus = you all fill	=>	compleo, complere, complevi, completus = you all fulfill
+8	uilla	villa, villae = the farm home (as the subject)	=>	villa, villae = the village (as the subject)
+8	detrahentes	detraho, detrahere, detraxi, detractus = dragging down	=>	detraho, detrahere, detraxi, detractus = detracting
+8	praestitit	praesto, praestare, praestiti, praestitus = he/she/it exceled (or: he/she/it has exceled)	=>	praesto, praestare, praestiti, praestitus = he/she/it furnished (or: he/she/it has furnished)
+8	stimulum	stimulus, stimuli = the spur (as the object)	=>	stimulus, stimuli = the prick of torment instrument (as the object)
+8	incedere	incedo, incedere, incessi, incessus = to advance	=>	incedo, incedere, incessi, incessus = to step
+8	debilis	debilis, debile = weak	=>	debilis, debile = crippled
+8	offensionis	offensio, offensionis = of the displeasure	=>	offensio, offensionis = of the stumbling block
+8	incedit	incedo, incedere, incessi, incessus = he/she/it advances	=>	incedo, incedere, incessi, incessus = he/she/it steps
+8	adiutores	adjutor, adjutoris = the assistants (as the subject)	=>	adjutor, adjutoris = the supporters (as the subject)
+8	praestet	praesto, praestare, praestavi, praestatus = he/she/it may excel	=>	praesto, praestare, praestavi, praestatus = he/she/it may furnish
+8	offensionem	offensio, offensionis = the displeasure (as the object)	=>	offensio, offensionis = the stumbling block (as the object)
+8	occisione	occisio, occisionis = by/with/from the murder	=>	occisio, occisionis = by/with/from the slaughter
+8	sustinetur	sustineo, sustinere, sustinui, sustentus = he/she/it is (being) supported	=>	sustineo, sustinere, sustinui, sustentus = he/she/it is (being) put up with
+8	discernatur	discerno, discernere, discrevi, discretus = he/she/it may be seen	=>	discerno, discernere, discrevi, discretus = he/she/it may be distinguished
+8	manifestissima	manifestus, manifesta, manifestum = most detected / very detected	=>	manifestus, manifesta, manifestum = most clear / very clear
+8	imputandum	imputo, imputare, imputavi, imputatus = (needing) to be charged	=>	imputo, imputare, imputavi, imputatus = (needing) to be imputed
+8	sustentetur	sustento, sustentare, sustentavi, sustentatus = he/she/it may be endured	=>	sustento, sustentare, sustentavi, sustentatus = he/she/it may be upheld
+8	simulata	simulo, simulare, simulavi, simulatus = (having been) imitated	=>	simulo, simulare, simulavi, simulatus = (having been) pretended
+8	praebetur	praebeo, praebere, praebui, praebitus = he/she/it is (being) presented forward	=>	praebeo, praebere, praebui, praebitus = he/she/it is (being) made available
+8	simulare	simulo, simulare, simulavi, simulatus = to imitate	=>	simulo, simulare, simulavi, simulatus = to pretend
+8	sustinenda	sustineo, sustinere, sustinui, sustentus = (needing) to be supported	=>	sustineo, sustinere, sustinui, sustentus = (needing) to be put up with
+7	completae	compleo, complere, complevi, completus = (having been) filled	=>	compleo, complere, complevi, completus = (having been) fulfilled
+7	complens	compleo, complere, complevi, completus = filling	=>	compleo, complere, complevi, completus = fulfilling
+7	cunctum	cunctus, cuncta, cunctum = altogether	=>	cunctus, cuncta, cunctum = every
+7	uillis	villa, villae = at/in farm homes	=>	villa, villae = at/in villages
+7	pepigi	pango, pangere, pepigi, pactus = I composed (or: I have composed)	=>	pango, pangere, pepigi, pactus = I fixed (or: I have fixed)
+7	discernendi	discerno, discernere, discrevi, discretus = of seeing	=>	discerno, discernere, discrevi, discretus = of distinguishing
+7	sustineant	sustineo, sustinere, sustinui, sustentus = they may support	=>	sustineo, sustinere, sustinui, sustentus = they may put up with
+7	erubescat	erubesco, erubescere, erubui = he/she/it may redden	=>	erubesco, erubescere, erubui = he/she/it may blush for shame
+7	complebo	compleo, complere, complevi, completus = I will fill	=>	compleo, complere, complevi, completus = I will fulfill
+7	complerentur	compleo, complere, complevi, completus = they would be filled	=>	compleo, complere, complevi, completus = they would be fulfilled
+7	eripiet	eripio, eripere, eripui, ereptus = he/she/it will snatch away	=>	eripio, eripere, eripui, ereptus = he/she/it will rescue
+7	dilata	differo, differre, distuli, dilatus = (having been) postponed	=>	differo, differre, distuli, dilatus = (having been) differed
+7	sustentatur	sustento, sustentare, sustentavi, sustentatus = he/she/it is (being) endured	=>	sustento, sustentare, sustentavi, sustentatus = he/she/it is (being) upheld
+7	deliciarum	delicia, deliciae = of the favorites	=>	delicia, deliciae = of the delights
+7	sustentatione	sustentation = at/in enduring	=>	sustentation = at/in upholding
+7	offensione	offensio, offensionis = by/with/from the displeasure	=>	offensio, offensionis = by/with/from the stumbling block
+7	aemulamini	aemulor, aemulari, aemulatus sum = you all ape	=>	aemulor, aemulari, aemulatus sum = you all are envious
+7	expleri	expleo, explere, explevi, expletus = to be filled out	=>	expleo, explere, explevi, expletus = to be filled
+7	discernitur	discerno, discernere, discrevi, discretus = he/she/it is (being) seen	=>	discerno, discernere, discrevi, discretus = he/she/it is (being) distinguished
+7	debiliori	debilis, debile = more weak / rather weak	=>	debilis, debile = more crippled / rather crippled
+7	praestita	praesto, praestare, praestiti, praestitus = (having been) exceled	=>	praesto, praestare, praestiti, praestitus = (having been) furnished
+7	detrahitur	detraho, detrahere, detraxi, detractus = he/she/it is (being) dragged down	=>	detraho, detrahere, detraxi, detractus = he/she/it is (being) detracted
+6	hospitium	hospitium, hospiti = the hospitality (as the subject)	=>	hospitium, hospiti = the lodging (as the subject)
+6	moraretur	moror, morari, moratus sum = he/she/it would delay	=>	moror, morari, moratus sum = he/she/it would stay
+6	facultatibus	facultas, facultatis = to/for the means	=>	facultas, facultatis = to/for the resources
+6	expleret	expleo, explere, explevi, expletus = he/she/it would fill out	=>	expleo, explere, explevi, expletus = he/she/it would fill
+6	cunctisque	cunctus, cuncta, cunctum = and altogether	=>	cunctus, cuncta, cunctum = and every
+6	morantur	moror, morari, moratus sum = they delay	=>	moror, morari, moratus sum = they stay
+6	ingentia	ingens, ingentis = not natural	=>	ingens, ingentis = huge
+6	eruet	eruo, eruere, erui, erutus = he/she/it will pluck up	=>	eruo, eruere, erui, erutus = he/she/it will deliver
+6	obstupuit	obstupesco, obstupescere, obstupui = he/she/it was stupefied	=>	obstupesco, obstupescere, obstupui = he/she/it was astounded
+6	praebebat	praebeo, praebere, praebui, praebitus = he/she/it was presenting forward	=>	praebeo, praebere, praebui, praebitus = he/she/it was making available
+6	completus	compleo, complere, complevi, completus = (having been) filled	=>	compleo, complere, complevi, completus = (having been) fulfilled
+6	erubuit	erubesco, erubescere, erubui = he/she/it reddened (or: he/she/it has reddened)	=>	erubesco, erubescere, erubui = he/she/it blushed for shame (or: he/she/it has blushed for shame)
+6	erubesco	erubesco, erubescere, erubui = I redden	=>	erubesco, erubescere, erubui = I blush for shame
+6	sustinemus	sustineo, sustinere, sustinui, sustentus = we support	=>	sustineo, sustinere, sustinui, sustentus = we put up with
+6	aemulari	aemulor, aemulari, aemulatus sum = to ape	=>	aemulor, aemulari, aemulatus sum = to be envious
+6	eruisti	eruo, eruere, erui, erutus = you plucked up (or: you have plucked up)	=>	eruo, eruere, erui, erutus = you delivered (or: you have delivered)
+6	detrahentem	detraho, detrahere, detraxi, detractus = dragging down	=>	detraho, detrahere, detraxi, detractus = detracting
+6	simulator	simulo, simulare, simulavi, simulatus = (you) be imitated! (in future / as a rule)	=>	simulo, simulare, simulavi, simulatus = (you) be pretended! (in future / as a rule)
+6	acquiescit	acquiesco, acquiescere, acquiei, acquietus = he/she/it lies with	=>	acquiesco, acquiescere, acquiei, acquietus = he/she/it acquiesces
+6	erubescit	erubesco, erubescere, erubui = he/she/it reddens	=>	erubesco, erubescere, erubui = he/she/it blushes for shame
+6	stimulus	stimulus, stimuli = the spur (as the subject)	=>	stimulus, stimuli = the prick of torment instrument (as the subject)
+6	compleantur	compleo, complere, complevi, completus = they may be filled	=>	compleo, complere, complevi, completus = they may be fulfilled
+6	differret	differo, differre, distuli, dilatus = he/she/it would postpone	=>	differo, differre, distuli, dilatus = he/she/it would differ
+6	transmittit	transmitto, transmittere, transmisi, transmissus = he/she/it sends across	=>	transmitto, transmittere, transmisi, transmissus = he/she/it goes across
+6	facultatis	facultas, facultatis = of the means	=>	facultas, facultatis = of the resources
+6	praebendam	praebeo, praebere, praebui, praebitus = (needing) to be presented forward	=>	praebeo, praebere, praebui, praebitus = (needing) to be made available
+6	sustentationis	sustentation = of the enduring	=>	sustentation = of the upholding
+6	sustentatio	sustentatio = the enduring (as the subject)	=>	sustentatio = the upholding (as the subject)
+6	facultatum	facultas, facultatis = of the means	=>	facultas, facultatis = of the resources
+6	differretur	differo, differre, distuli, dilatus = he/she/it would be postponed	=>	differo, differre, distuli, dilatus = he/she/it would be differed
+5	erubescebant	erubesco, erubescere, erubui = they were reddening	=>	erubesco, erubescere, erubui = they were blushing for shame
+5	incedentes	incedo, incedere, incessi, incessus = advancing	=>	incedo, incedere, incessi, incessus = stepping
+5	transactis	transigo, transigere, transegi, transactus = (having been) stabbed	=>	transigo, transigere, transegi, transactus = (having been) finished
+5	obiit	obeo, obire, obivi, obitus = he/she/it went to meet (or: he/she/it has gone to meet)	=>	obeo, obire, obivi, obitus = he/she/it died (or: he/she/it has died)
+5	transacta	transigo, transigere, transegi, transactus = (having been) stabbed	=>	transigo, transigere, transegi, transactus = (having been) finished
+5	distulit	differo, differre, distuli, dilatus = he/she/it postponed (or: he/she/it has postponed)	=>	differo, differre, distuli, dilatus = he/she/it differed (or: he/she/it has differed)
+5	cunctaque	cunctus, cuncta, cunctum = and altogether	=>	cunctus, cuncta, cunctum = and every
+5	cunctique	cunctus, cuncta, cunctum = and altogether	=>	cunctus, cuncta, cunctum = and every
+5	cunctamque	cunctus, cuncta, cunctum = and altogether	=>	cunctus, cuncta, cunctum = and every
+5	cuncto	cunctus, cuncta, cunctum = altogether	=>	cunctus, cuncta, cunctum = every
+5	uela	velum, veli = the sails (as the subject)	=>	velum, veli = the curtains (as the subject)
+5	praebuerunt	praebeo, praebere, praebui, praebitus = they presented forward (or: they have presented forward)	=>	praebeo, praebere, praebui, praebitus = they made available (or: they have made available)
+5	maculata	maculo, maculare, maculavi, maculatus = (having been) spotted	=>	maculo, maculare, maculavi, maculatus = (having been) polluted
+5	recensuerunt	recenseo, recensere, recensui, recensus = they reviewed (or: they have reviewed)	=>	recenseo, recensere, recensui, recensus = they enumerated (or: they have enumerated)
+5	maculatur	maculo, maculare, maculavi, maculatus = he/she/it is (being) spotted	=>	maculo, maculare, maculavi, maculatus = he/she/it is (being) polluted
+5	praestiterunt	praesto, praestare, praestiti, praestitus = they exceled (or: they have exceled)	=>	praesto, praestare, praestiti, praestitus = they furnished (or: they have furnished)
+5	compleret	compleo, complere, complevi, completus = he/she/it would fill	=>	compleo, complere, complevi, completus = he/she/it would fulfill
+5	compleueris	compleo, complere, complevi, completus = you will have filled	=>	compleo, complere, complevi, completus = you will have fulfilled
+5	expleta	expleo, explere, explevi, expletus = (having been) filled out	=>	expleo, explere, explevi, expletus = (having been) filled
+5	aggrauata	aggravo, aggravare, aggravavi, aggravatus = (having been) aggravated	=>	aggravo, aggravare, aggravavi, aggravatus = (having been) weighed down
+5	aggrauauit	aggravo, aggravare, aggravavi, aggravatus = he/she/it aggravated (or: he/she/it has aggravated)	=>	aggravo, aggravare, aggravavi, aggravatus = he/she/it weighed down (or: he/she/it has weighed down)
+5	incedens	incedo, incedere, incessi, incessus = advancing	=>	incedo, incedere, incessi, incessus = stepping
+5	paruulo	parvulus, parvuli = to/for the infancy	=>	parvulus, parvuli = to/for the small child
+5	clangorem	clangor, clangoris = the clang (as the object)	=>	clangor, clangoris = the blare (as the object)
+5	discernendum	discerno, discernere, discrevi, discretus = (needing) to be seen	=>	discerno, discernere, discrevi, discretus = (needing) to be distinguished
+5	praestaret	praesto, praestare, praestavi, praestatus = he/she/it would excel	=>	praesto, praestare, praestavi, praestatus = he/she/it would furnish
+5	eruens	eruo, eruere, erui, erutus = plucking up	=>	eruo, eruere, erui, erutus = delivering
+5	praestitisti	praesto, praestare, praestiti, praestitus = you exceled (or: you have exceled)	=>	praesto, praestare, praestiti, praestitus = you furnished (or: you have furnished)
+5	praebent	praebeo, praebere, praebui, praebitus = they present forward	=>	praebeo, praebere, praebui, praebitus = they make available
+5	languore	languor, languoris = by/with/from the faintness	=>	languor, languoris = by/with/from the sickness
+5	offensio	offensio, offensionis = the displeasure (as the subject)	=>	offensio, offensionis = the stumbling block (as the subject)
+5	eriperet	eripio, eripere, eripui, ereptus = he/she/it would snatch away	=>	eripio, eripere, eripui, ereptus = he/she/it would rescue
+5	explere	expleo, explere, explevi, expletus = to fill out	=>	expleo, explere, explevi, expletus = to fill
+5	moliuntur	molior, moliri, molitus sum = they struggle	=>	molior, moliri, molitus sum = they undertake
+5	calamitas	calamitas, calamitatis = the loss (as the subject)	=>	calamitas, calamitatis = the misfortune (as the subject)
+5	detrahebant	detraho, detrahere, detraxi, detractus = they were dragging down	=>	detraho, detrahere, detraxi, detractus = they were detracting
+5	sustinete	sustineo, sustinere, sustinui, sustentus = (you all) support!	=>	sustineo, sustinere, sustinui, sustentus = (you all) put up with!
+5	obstupescite	obstupesco, obstupescere, obstupui = (you all) be stupefied!	=>	obstupesco, obstupescere, obstupui = (you all) be astounded!
+5	eripiat	eripio, eripere, eripui, ereptus = he/she/it may snatch away	=>	eripio, eripere, eripui, ereptus = he/she/it may rescue
+5	opem	ops, opis = the power (as the object)	=>	ops, opis = the resources (as the object)
+5	adiutorem	adjutor, adjutoris = the assistant (as the object)	=>	adjutor, adjutoris = the supporter (as the object)
+5	obstupescent	obstupesco, obstupescere, obstupui = they will be stupefied	=>	obstupesco, obstupescere, obstupui = they will be astounded
+5	refulgens	refulgeo, refulgere, refulsi = flashing back	=>	refulgeo, refulgere, refulsi = shining brightly
+5	incessu	incedo, incedere, incessi, incessus = to advance	=>	incedo, incedere, incessi, incessus = to step
+5	infideliter	infideliter = treacherously	=>	infideliter = unbelievingly
+5	erubescet	erubesco, erubescere, erubui = he/she/it will redden	=>	erubesco, erubescere, erubui = he/she/it will blush for shame
+5	erubescere	erubesco, erubescere, erubui = to redden	=>	erubesco, erubescere, erubui = to blush for shame
+5	detraham	detraho, detrahere, detraxi, detractus = I will drag down	=>	detraho, detrahere, detraxi, detractus = I will detract
+5	thronos	thronus, throni = the Lamentations (as the subject)	=>	thronus, throni = the throne (as the subject)
+5	erubescunt	erubesco, erubescere, erubui = they redden	=>	erubesco, erubescere, erubui = they blush for shame
+5	refulsit	refulgeo, refulgere, refulsi = he/she/it flashed back (or: he/she/it has flashed back)	=>	refulgeo, refulgere, refulsi = he/she/it shone brightly (or: he/she/it has shone brightly)
+5	promptiores	promptus, prompta, promptum = more set forth / rather set forth	=>	promptus, prompta, promptum = more willing / rather willing
+5	sustinuerit	sustineo, sustinere, sustinui, sustentus = he/she/it will have supported	=>	sustineo, sustinere, sustinui, sustentus = he/she/it will have put up with
+5	euacuetur	evacuo, evacuare, evacuavi, evacuatus = he/she/it may be emptied	=>	evacuo, evacuare, evacuavi, evacuatus = he/she/it may be made void
+5	euacuabuntur	evacuo, evacuare, evacuavi, evacuatus = they will be emptied	=>	evacuo, evacuare, evacuavi, evacuatus = they will be made void
+5	stimulis	stimulus, stimuli = to/for the spurs	=>	stimulus, stimuli = to/for the pricks of torment instrument
+5	manifestissime	manifestus, manifesta, manifestum = most detected / very detected	=>	manifestus, manifesta, manifestum = most clear / very clear
+5	praebendo	praebeo, praebere, praebui, praebitus = by presenting forward	=>	praebeo, praebere, praebui, praebitus = by making available
+5	manifestior	manifestus, manifesta, manifestum = more detected / rather detected	=>	manifestus, manifesta, manifestum = more clear / rather clear
+5	construitur	construo, construere, construxi, constructus = he/she/it is (being) heaped	=>	construo, construere, construxi, constructus = he/she/it is (being) made
+5	discerni	discerno, discernere, discrevi, discretus = to be seen	=>	discerno, discernere, discrevi, discretus = to be distinguished
+5	discernat	discerno, discernere, discrevi, discretus = he/she/it may see	=>	discerno, discernere, discrevi, discretus = he/she/it may distinguish
+5	complendum	compleo, complere, complevi, completus = (needing) to be filled	=>	compleo, complere, complevi, completus = (needing) to be fulfilled
+5	incompletum	compleo, complere, complevi, completus = to fill	=>	compleo, complere, complevi, completus = to fulfill
+5	completiue	compleo, complere, complevi, completus = or (having been) filled	=>	compleo, complere, complevi, completus = or (having been) fulfilled
+5	sustentandam	sustento, sustentare, sustentavi, sustentatus = (needing) to be endured	=>	sustento, sustentare, sustentavi, sustentatus = (needing) to be upheld
+5	incompleta	compleo, complere, complevi, completus = (having been) filled	=>	compleo, complere, complevi, completus = (having been) fulfilled
+5	debili	debilis, debile = weak	=>	debilis, debile = crippled
+5	occisiones	occisio, occisionis = the murders (as the subject)	=>	occisio, occisionis = the slaughters (as the subject)
+5	nitatur	nitor, niti, nisus sum = he/she/it may press upon	=>	nitor, niti, nisus sum = he/she/it may strive
+4	sustinebat	sustineo, sustinere, sustinui, sustentus = he/she/it was supporting	=>	sustineo, sustinere, sustinui, sustentus = he/she/it was putting up with
+4	cunctosque	cunctus, cuncta, cunctum = and altogether	=>	cunctus, cuncta, cunctum = and every
+4	innoxii	innoxius, innoxia, innoxium = harmless	=>	innoxius, innoxia, innoxium = innocent
+4	expleto	expleo, explere, explevi, expletus = (you) fill out! (in future / as a rule)	=>	expleo, explere, explevi, expletus = (you) fill! (in future / as a rule)
+4	palpari	palpo, palpare, palpavi, palpatus = to be stroked	=>	palpo, palpare, palpavi, palpatus = to be groped
+4	uermiculum	vermiculus, vermiculi = the grub (as the object)	=>	vermiculus, vermiculi = the scarlet (as the object)
+4	dedicauerunt	dedico, dedicare, dedicavi, dedicatus = they declared (or: they have declared)	=>	dedico, dedicare, dedicavi, dedicatus = they dedicated (or: they have dedicated)
+4	incedebat	incedo, incedere, incessi, incessus = he/she/it was advancing	=>	incedo, incedere, incessi, incessus = he/she/it was stepping
+4	tritura	tero, terere, trivi, tritus = about to rub	=>	tero, terere, trivi, tritus = about to tread
+4	congessit	congero, congerere, congessi, congestus = he/she/it collected (or: he/she/it has collected)	=>	congero, congerere, congessi, congestus = he/she/it heaped up (or: he/she/it has heaped up)
+4	construatur	construo, construere, construxi, constructus = he/she/it may be heaped	=>	construo, construere, construxi, constructus = he/she/it may be made
+4	cunctasque	cunctus, cuncta, cunctum = and altogether	=>	cunctus, cuncta, cunctum = and every
+4	morati	moror, morari, moratus sum = having delayed	=>	moror, morari, moratus sum = having stayed
+4	opum	ops, opis = of the powers	=>	ops, opis = of the resources
+4	ingentes	ingens, ingentis = not natural	=>	ingens, ingentis = huge
+4	acquiescas	acquiesco, acquiescere, acquiei, acquietus = you may lie with	=>	acquiesco, acquiescere, acquiei, acquietus = you may acquiesce
+4	sustentat	sustento, sustentare, sustentavi, sustentatus = he/she/it endures	=>	sustento, sustentare, sustentavi, sustentatus = he/she/it upholds
+4	incedebant	incedo, incedere, incessi, incessus = they were advancing	=>	incedo, incedere, incessi, incessus = they were stepping
+4	expletus	expleo, explere, explevi, expletus = (having been) filled out	=>	expleo, explere, explevi, expletus = (having been) filled
+4	uermiculus	vermiculus, vermiculi = the grub (as the subject)	=>	vermiculus, vermiculi = the scarlet (as the subject)
+4	praebete	praebeo, praebere, praebui, praebitus = (you all) present forward!	=>	praebeo, praebere, praebui, praebitus = (you all) make available!
+4	compleuerunt	compleo, complere, complevi, completus = they filled (or: they have filled)	=>	compleo, complere, complevi, completus = they fulfilled (or: they have fulfilled)
+4	erubui	erubesco, erubescere, erubui = I reddened (or: I have reddened)	=>	erubesco, erubescere, erubui = I blushed for shame (or: I have blushed for shame)
+4	praebui	praebeo, praebere, praebui, praebitus = I presented forward (or: I have presented forward)	=>	praebeo, praebere, praebui, praebitus = I made available (or: I have made available)
+4	incedentem	incedo, incedere, incessi, incessus = advancing	=>	incedo, incedere, incessi, incessus = stepping
+4	erubescam	erubesco, erubescere, erubui = I will redden	=>	erubesco, erubescere, erubui = I will blush for shame
+4	imputauit	imputo, imputare, imputavi, imputatus = he/she/it charged (or: he/she/it has charged)	=>	imputo, imputare, imputavi, imputatus = he/she/it imputed (or: he/she/it has imputed)
+4	sustinentes	sustineo, sustinere, sustinui, sustentus = supporting	=>	sustineo, sustinere, sustinui, sustentus = putting up with
+4	detrahunt	detraho, detrahere, detraxi, detractus = they drag down	=>	detraho, detrahere, detraxi, detractus = they detract
+4	detrahat	detraho, detrahere, detraxi, detractus = he/she/it may drag down	=>	detraho, detrahere, detraxi, detractus = he/she/it may detract
+4	euacuabit	evacuo, evacuare, evacuavi, evacuatus = he/she/it will empty	=>	evacuo, evacuare, evacuavi, evacuatus = he/she/it will make void
+4	stimulo	stimulus, stimuli = to/for the spur	=>	stimulus, stimuli = to/for the prick of torment instrument
+4	offensiones	offensio, offensionis = the displeasures (as the subject)	=>	offensio, offensionis = the stumbling blocks (as the subject)
+4	detrahe	detraho, detrahere, detraxi, detractus = (you) drag down!	=>	detraho, detrahere, detraxi, detractus = (you) detract!
+4	erubuerunt	erubesco, erubescere, erubui = they reddened (or: they have reddened)	=>	erubesco, erubescere, erubui = they blushed for shame (or: they have blushed for shame)
+4	sustentet	sustento, sustentare, sustentavi, sustentatus = he/she/it may endure	=>	sustento, sustentare, sustentavi, sustentatus = he/she/it may uphold
+4	offensionibus	offensio, offensionis = to/for the displeasures	=>	offensio, offensionis = to/for the stumbling blocks
+4	sustineret	sustineo, sustinere, sustinui, sustentus = he/she/it would support	=>	sustineo, sustinere, sustinui, sustentus = he/she/it would put up with
+4	aemulatores	aemulator, aemulatoris = the imitators (as the subject)	=>	aemulator, aemulatoris = the zealous ones (as the subject)
+4	simulans	simulo, simulare, simulavi, simulatus = imitating	=>	simulo, simulare, simulavi, simulatus = pretending
+4	sustinetis	sustineo, sustinere, sustinui, sustentus = you all support	=>	sustineo, sustinere, sustinui, sustentus = you all put up with
+4	debilibus	debilis, debile = weak	=>	debilis, debile = crippled
+4	euacuans	evacuo, evacuare, evacuavi, evacuatus = emptying	=>	evacuo, evacuare, evacuavi, evacuatus = making void
+4	constructum	construo, construere, construxi, constructus = to heap	=>	construo, construere, construxi, constructus = to make
+4	praestitisset	praesto, praestare, praestiti, praestitus = he/she/it would have exceled	=>	praesto, praestare, praestiti, praestitus = he/she/it would have furnished
+4	morantes	moror, morari, moratus sum = delaying	=>	moror, morari, moratus sum = staying
+4	niti	nitor, niti, nisus sum = to press upon	=>	nitor, niti, nisus sum = to strive
+4	terentius	terentior = more rubbing / rather rubbing	=>	terentior = more treading / rather treading
+4	eripi	eripio, eripere, eripui, ereptus = to be snatched away	=>	eripio, eripere, eripui, ereptus = to be rescued
+4	discernens	discerno, discernere, discrevi, discretus = seeing	=>	discerno, discernere, discrevi, discretus = distinguishing
+4	imputari	imputo, imputare, imputavi, imputatus = to be charged	=>	imputo, imputare, imputavi, imputatus = to be imputed
+4	manifestissimum	manifestus, manifesta, manifestum = most detected / very detected	=>	manifestus, manifesta, manifestum = most clear / very clear
+4	praebendum	praebeo, praebere, praebui, praebitus = (needing) to be presented forward	=>	praebeo, praebere, praebui, praebitus = (needing) to be made available
+4	manifestae	manifestus, manifesta, manifestum = detected	=>	manifestus, manifesta, manifestum = clear
+4	imputantur	imputo, imputare, imputavi, imputatus = they are (being) charged	=>	imputo, imputare, imputavi, imputatus = they are (being) imputed
+4	differrent	differo, differre, distuli, dilatus = they would postpone	=>	differo, differre, distuli, dilatus = they would differ
+4	imputaretur	imputo, imputare, imputavi, imputatus = he/she/it would be charged	=>	imputo, imputare, imputavi, imputatus = he/she/it would be imputed
+4	simulant	simulo, simulare, simulavi, simulatus = they imitate	=>	simulo, simulare, simulavi, simulatus = they pretend
+4	debilius	debilis, debile = more weak / rather weak	=>	debilis, debile = more crippled / rather crippled
+4	aggrauari	aggravo, aggravare, aggravavi, aggravatus = to be aggravated	=>	aggravo, aggravare, aggravavi, aggravatus = to be weighed down
+4	promptior	promptus, prompta, promptum = more set forth / rather set forth	=>	promptus, prompta, promptum = more willing / rather willing
+4	euacuata	evacuo, evacuare, evacuavi, evacuatus = (having been) emptied	=>	evacuo, evacuare, evacuavi, evacuatus = (having been) made void
+4	imputat	imputo, imputare, imputavi, imputatus = he/she/it charges	=>	imputo, imputare, imputavi, imputatus = he/she/it imputes
+4	aggrauantur	aggravo, aggravare, aggravavi, aggravatus = they are (being) aggravated	=>	aggravo, aggravare, aggravavi, aggravatus = they are (being) weighed down
+4	praestiti	praesto, praestare, praestiti, praestitus = I exceled (or: I have exceled)	=>	praesto, praestare, praestiti, praestitus = I furnished (or: I have furnished)
+4	sustentantur	sustento, sustentare, sustentavi, sustentatus = they are (being) endured	=>	sustento, sustentare, sustentavi, sustentatus = they are (being) upheld
+4	molitur	molior, moliri, molitus sum = he/she/it struggles	=>	molior, moliri, molitus sum = he/she/it undertakes
+4	detrahendum	detraho, detrahere, detraxi, detractus = (needing) to be dragged down	=>	detraho, detrahere, detraxi, detractus = (needing) to be detracted
+4	detrahendo	detraho, detrahere, detraxi, detractus = by dragging down	=>	detraho, detrahere, detraxi, detractus = by detracting
+4	sustinendi	sustineo, sustinere, sustinui, sustentus = of supporting	=>	sustineo, sustinere, sustinui, sustentus = of putting up with
+4	sustinentia	sustineo, sustinere, sustinui, sustentus = supporting	=>	sustineo, sustinere, sustinui, sustentus = putting up with
+4	discernuntur	discerno, discernere, discrevi, discretus = they are (being) seen	=>	discerno, discernere, discrevi, discretus = they are (being) distinguished
+4	palpatur	palpo, palpare, palpavi, palpatus = he/she/it is (being) stroked	=>	palpo, palpare, palpavi, palpatus = he/she/it is (being) groped
+4	palpabilia	palpabilis = stroking	=>	palpabilis = groping
+3	compleuitque	compleo, complere, complevi, completus = and he/she/it filled (or: he/she/it has filled)	=>	compleo, complere, complevi, completus = and he/she/it fulfilled (or: he/she/it has fulfilled)
+3	cunctorumque	cunctus, cuncta, cunctum = and altogether	=>	cunctus, cuncta, cunctum = and every
+3	acquiesceret	acquiesco, acquiescere, acquiei, acquietus = he/she/it would lie with	=>	acquiesco, acquiescere, acquiei, acquietus = he/she/it would acquiesce
+3	compleuerat	compleo, complere, complevi, completus = he/she/it had filled	=>	compleo, complere, complevi, completus = he/she/it had fulfilled
+3	obstupuerit	obstupesco, obstupescere, obstupui = he/she/it will have been stupefied	=>	obstupesco, obstupescere, obstupui = he/she/it will have been astounded
+3	obiisset	obeo, obire, obivi, obitus = he/she/it would have gone to meet	=>	obeo, obire, obivi, obitus = he/she/it would have died
+3	calamitatis	calamitas, calamitatis = of the loss	=>	calamitas, calamitatis = of the misfortune
+3	detrahes	detraho, detrahere, detraxi, detractus = you will drag down	=>	detraho, detrahere, detraxi, detractus = you will detract
+3	propitiatorii	propitiatorium, propitiatorii = of the atonement	=>	propitiatorium, propitiatorii = of the place of atonement
+3	propitiatorio	propitiatorium, propitiatorii = to/for the atonement	=>	propitiatorium, propitiatorii = to/for the place of atonement
+3	sustentanda	sustento, sustentare, sustentavi, sustentatus = (needing) to be endured	=>	sustento, sustentare, sustentavi, sustentatus = (needing) to be upheld
+3	fermenti	fermentum, fermenti = of the fermentation	=>	fermentum, fermenti = of the yeast
+3	incedunt	incedo, incedere, incessi, incessus = they advance	=>	incedo, incedere, incessi, incessus = they step
+3	incedam	incedo, incedere, incessi, incessus = I will advance	=>	incedo, incedere, incessi, incessus = I will step
+3	detrahetur	detraho, detrahere, detraxi, detractus = he/she/it will be dragged down	=>	detraho, detrahere, detraxi, detractus = he/she/it will be detracted
+3	cunctusque	cunctus, cuncta, cunctum = and altogether	=>	cunctus, cuncta, cunctum = and every
+3	clangor	clangor, clangoris = the clang (as the subject)	=>	clangor, clangoris = the blare (as the subject)
+3	detrahet	detraho, detrahere, detraxi, detractus = he/she/it will drag down	=>	detraho, detrahere, detraxi, detractus = he/she/it will detract
+3	detraxit	detraho, detrahere, detraxi, detractus = he/she/it dragged down (or: he/she/it has dragged down)	=>	detraho, detrahere, detraxi, detractus = he/she/it detracted (or: he/she/it has detracted)
+3	tere	tero, terere, trivi, tritus = (you) rub!	=>	tero, terere, trivi, tritus = (you) tread!
+3	innoxius	innoxius, innoxia, innoxium = harmless	=>	innoxius, innoxia, innoxium = innocent
+3	dedicauit	dedico, dedicare, dedicavi, dedicatus = he/she/it declared (or: he/she/it has declared)	=>	dedico, dedicare, dedicavi, dedicatus = he/she/it dedicated (or: he/she/it has dedicated)
+3	palpare	palpo, palpare, palpavi, palpatus = to stroke	=>	palpo, palpare, palpavi, palpatus = to grope
+3	distuli	differo, differre, distuli, dilatus = I postponed (or: I have postponed)	=>	differo, differre, distuli, dilatus = I differed (or: I have differed)
+3	simulantes	simulo, simulare, simulavi, simulatus = imitating	=>	simulo, simulare, simulavi, simulatus = pretending
+3	praestiterit	praesto, praestare, praestiti, praestitus = he/she/it will have exceled	=>	praesto, praestare, praestiti, praestitus = he/she/it will have furnished
+3	eruerunt	eruo, eruere, erui, erutus = they plucked up (or: they have plucked up)	=>	eruo, eruere, erui, erutus = they delivered (or: they have delivered)
+3	compleuerit	compleo, complere, complevi, completus = he/she/it will have filled	=>	compleo, complere, complevi, completus = he/she/it will have fulfilled
+3	clangore	clangor, clangoris = by/with/from the clang	=>	clangor, clangoris = by/with/from the blare
+3	praebebant	praebeo, praebere, praebui, praebitus = they were presenting forward	=>	praebeo, praebere, praebui, praebitus = they were making available
+3	praebes	praebeo, praebere, praebui, praebitus = you present forward	=>	praebeo, praebere, praebui, praebitus = you make available
+3	saltibus	saltus, saltus = to/for the narrow passages	=>	saltus, saltus = to/for the woodlands with glades
+3	constructa	construo, construere, construxi, constructus = (having been) heaped	=>	construo, construere, construxi, constructus = (having been) made
+3	palpabunt	palpo, palpare, palpavi, palpatus = they will stroke	=>	palpo, palpare, palpavi, palpatus = they will grope
+3	erubescitis	erubesco, erubescere, erubui = you all redden	=>	erubesco, erubescere, erubui = you all blush for shame
+3	demorabitur	demoror, demorari, demoratus sum = he/she/it will detain	=>	demoror, demorari, demoratus sum = he/she/it will delay
+3	eruas	eruo, eruere, erui, erutus = you may pluck up	=>	eruo, eruere, erui, erutus = you may deliver
+3	eripuisti	eripio, eripere, eripui, ereptus = you snatched away (or: you have snatched away)	=>	eripio, eripere, eripui, ereptus = you rescued (or: you have rescued)
+3	eripite	eripio, eripere, eripui, ereptus = (you all) snatch away!	=>	eripio, eripere, eripui, ereptus = (you all) rescue!
+3	aemuleris	aemulor, aemulari, aemulatus sum = you may ape	=>	aemulor, aemulari, aemulatus sum = you may be envious
+3	sustinentibus	sustineo, sustinere, sustinui, sustentus = supporting	=>	sustineo, sustinere, sustinui, sustentus = putting up with
+3	obierunt	obeo, obire, obivi, obitus = they went to meet (or: they have gone to meet)	=>	obeo, obire, obivi, obitus = they died (or: they have died)
+3	erubescite	erubesco, erubescere, erubui = (you all) redden!	=>	erubesco, erubescere, erubui = (you all) blush for shame!
+3	aggraua	aggravo, aggravare, aggravavi, aggravatus = (you) aggravate!	=>	aggravo, aggravare, aggravavi, aggravatus = (you) weigh down!
+3	detraxi	detraho, detrahere, detraxi, detractus = I dragged down (or: I have dragged down)	=>	detraho, detrahere, detraxi, detractus = I detracted (or: I have detracted)
+3	morabuntur	moror, morari, moratus sum = they will delay	=>	moror, morari, moratus sum = they will stay
+3	sustinebimus	sustineo, sustinere, sustinui, sustentus = we will support	=>	sustineo, sustinere, sustinui, sustentus = we will put up with
+3	compleat	compleo, complere, complevi, completus = he/she/it may fill	=>	compleo, complere, complevi, completus = he/she/it may fulfill
+3	acquiescunt	acquiesco, acquiescere, acquiei, acquietus = they lie with	=>	acquiesco, acquiescere, acquiei, acquietus = they acquiesce
+3	ingentem	ingens, ingentis = not natural	=>	ingens, ingentis = huge
+3	prompto	promptus, prompta, promptum = set forth	=>	promptus, prompta, promptum = willing
+3	sustineo	sustineo, sustinere, sustinui, sustentus = I support	=>	sustineo, sustinere, sustinui, sustentus = I put up with
+3	erubuerit	erubesco, erubescere, erubui = he/she/it will have reddened	=>	erubesco, erubescere, erubui = he/she/it will have blushed for shame
+3	discreuit	discerno, discernere, discrevi, discretus = he/she/it saw (or: he/she/it has seen)	=>	discerno, discernere, discrevi, discretus = he/she/it distinguished (or: he/she/it has distinguished)
+3	sustinuisset	sustineo, sustinere, sustinui, sustentus = he/she/it would have supported	=>	sustineo, sustinere, sustinui, sustentus = he/she/it would have put up with
+3	euacuet	evacuo, evacuare, evacuavi, evacuatus = he/she/it may empty	=>	evacuo, evacuare, evacuavi, evacuatus = he/she/it may make void
+3	manifestos	manifestus, manifesta, manifestum = detected	=>	manifestus, manifesta, manifestum = clear
+3	dedicatum	dedico, dedicare, dedicavi, dedicatus = to declare	=>	dedico, dedicare, dedicavi, dedicatus = to dedicate
+3	languoris	languor, languoris = of the faintness	=>	languor, languoris = of the sickness
+3	differebam	differo, differre, distuli, dilatus = I was postponing	=>	differo, differre, distuli, dilatus = I was differing
+3	sustentaretur	sustento, sustentare, sustentavi, sustentatus = he/she/it would be endured	=>	sustento, sustentare, sustentavi, sustentatus = he/she/it would be upheld
+3	discerno	discerno, discernere, discrevi, discretus = I see	=>	discerno, discernere, discrevi, discretus = I distinguish
+3	expletur	expleo, explere, explevi, expletus = he/she/it is (being) filled out	=>	expleo, explere, explevi, expletus = he/she/it is (being) filled
+3	refulgentia	refulgeo, refulgere, refulsi = flashing back	=>	refulgeo, refulgere, refulsi = shining brightly
+3	differentium	differo, differre, distuli, dilatus = postponing	=>	differo, differre, distuli, dilatus = differing
+3	explendam	expleo, explere, explevi, expletus = (needing) to be filled out	=>	expleo, explere, explevi, expletus = (needing) to be filled
+3	differentibus	differo, differre, distuli, dilatus = postponing	=>	differo, differre, distuli, dilatus = differing
+3	discernendo	discerno, discernere, discrevi, discretus = by seeing	=>	discerno, discernere, discrevi, discretus = by distinguishing
+3	manifestas	manifestus, manifesta, manifestum = detected	=>	manifestus, manifesta, manifestum = clear
+3	immoratur	moror, morari, moratus sum = he/she/it delays	=>	moror, morari, moratus sum = he/she/it stays
+3	incederet	incedo, incedere, incessi, incessus = he/she/it would advance	=>	incedo, incedere, incessi, incessus = he/she/it would step
+3	exasperantur	exaspero, exasperare, exasperavi, exasperatus = they are (being) roughened	=>	exaspero, exasperare, exasperavi, exasperatus = they are (being) irritated
+3	incompleto	compleo, complere, complevi, completus = (you) fill! (in future / as a rule)	=>	compleo, complere, complevi, completus = (you) fulfill! (in future / as a rule)
+3	promptae	promptus, prompta, promptum = set forth	=>	promptus, prompta, promptum = willing
+3	aggrauet	aggravo, aggravare, aggravavi, aggravatus = he/she/it may aggravate	=>	aggravo, aggravare, aggravavi, aggravatus = he/she/it may weigh down
+3	aggrauaret	aggravo, aggravare, aggravavi, aggravatus = he/she/it would aggravate	=>	aggravo, aggravare, aggravavi, aggravatus = he/she/it would weigh down
+3	aggrauaretur	aggravo, aggravare, aggravavi, aggravatus = he/she/it would be aggravated	=>	aggravo, aggravare, aggravavi, aggravatus = he/she/it would be weighed down
+3	discretiuus	discretiuus = seeing	=>	discretiuus = distinguishing
+3	simulatorie	simulatorius = imitating	=>	simulatorius = pretending
+3	manifestissimis	manifestus, manifesta, manifestum = most detected / very detected	=>	manifestus, manifesta, manifestum = most clear / very clear
+3	eripitur	eripio, eripere, eripui, ereptus = he/she/it is (being) snatched away	=>	eripio, eripere, eripui, ereptus = he/she/it is (being) rescued
+3	simulatis	simulo, simulare, simulavi, simulatus = you all imitate	=>	simulo, simulare, simulavi, simulatus = you all pretend
+3	praebenda	praebeo, praebere, praebui, praebitus = (needing) to be presented forward	=>	praebeo, praebere, praebui, praebitus = (needing) to be made available
+3	praestito	praesto, praestare, praestiti, praestitus = (having been) exceled	=>	praesto, praestare, praestiti, praestitus = (having been) furnished
+3	detrahens	detraho, detrahere, detraxi, detractus = dragging down	=>	detraho, detrahere, detraxi, detractus = detracting
+3	sustentandi	sustento, sustentare, sustentavi, sustentatus = of enduring	=>	sustento, sustentare, sustentavi, sustentatus = of upholding
+3	transmittitur	transmitto, transmittere, transmisi, transmissus = he/she/it is (being) sent across	=>	transmitto, transmittere, transmisi, transmissus = he/she/it is (being) gone across
+3	sustinentur	sustineo, sustinere, sustinui, sustentus = they are (being) supported	=>	sustineo, sustinere, sustinui, sustentus = they are (being) put up with
+3	sustentandae	sustento, sustentare, sustentavi, sustentatus = (needing) to be endured	=>	sustento, sustentare, sustentavi, sustentatus = (needing) to be upheld
+3	sustententur	sustento, sustentare, sustentavi, sustentatus = they may be endured	=>	sustento, sustentare, sustentavi, sustentatus = they may be upheld
+3	palpandum	palpo, palpare, palpavi, palpatus = (needing) to be stroked	=>	palpo, palpare, palpavi, palpatus = (needing) to be groped
+3	explentur	expleo, explere, explevi, expletus = they are (being) filled out	=>	expleo, explere, explevi, expletus = they are (being) filled
+3	explent	expleo, explere, explevi, expletus = they fill out	=>	expleo, explere, explevi, expletus = they fill
+3	complendam	compleo, complere, complevi, completus = (needing) to be filled	=>	compleo, complere, complevi, completus = (needing) to be fulfilled
+2	cunctumque	cunctus, cuncta, cunctum = and altogether	=>	cunctus, cuncta, cunctum = and every
+2	pepigerant	pango, pangere, pepigi, pactus = they had composed	=>	pango, pangere, pepigi, pactus = they had fixed
+2	aggrauatum	aggravo, aggravare, aggravavi, aggravatus = to aggravate	=>	aggravo, aggravare, aggravavi, aggravatus = to weigh
+2	compleuerint	compleo, complere, complevi, completus = they will have filled	=>	compleo, complere, complevi, completus = they will have fulfilled
+2	acquiesce	acquiesco, acquiescere, acquiei, acquietus = (you) lie with!	=>	acquiesco, acquiescere, acquiei, acquietus = (you) acquiesce!
+2	circumuenit	circumvenio, circumvenire, circumveni, circumventus = he/she/it encircled (or: he/she/it has encircled)	=>	circumvenio, circumvenire, circumveni, circumventus = he/she/it defrauded (or: he/she/it has defrauded)
+2	acquieuerunt	acquiesco, acquiescere, acquievi, acquietus = they lay with (or: they have lain with)	=>	acquiesco, acquiescere, acquievi, acquietus = they acquiesced (or: they have acquiesced)
+2	acquiescens	acquiesco, acquiescere, acquiei, acquietus = lying with	=>	acquiesco, acquiescere, acquiei, acquietus = acquiescing
+2	praebebantur	praebeo, praebere, praebui, praebitus = they were being presented forward	=>	praebeo, praebere, praebui, praebitus = they were being made available
+2	praebebit	praebeo, praebere, praebui, praebitus = he/she/it will present forward	=>	praebeo, praebere, praebui, praebitus = he/she/it will make available
+2	explentibus	expleo, explere, explevi, expletus = filling out	=>	expleo, explere, explevi, expletus = filling
+2	expleant	expleo, explere, explevi, expletus = they may fill out	=>	expleo, explere, explevi, expletus = they may fill
+2	pulmenti	pulmentum, pulmenti = of the appetizer	=>	pulmentum, pulmenti = of the relish
+2	sustentabant	sustento, sustentare, sustentavi, sustentatus = they were enduring	=>	sustento, sustentare, sustentavi, sustentatus = they were upholding
+2	acquiesces	acquiesco, acquiescere, acquiei, acquietus = you will lie with	=>	acquiesco, acquiescere, acquiei, acquietus = you will acquiesce
+2	promptissima	promptus, prompta, promptum = most set forth / very set forth	=>	promptus, prompta, promptum = most willing / very willing
+2	explendum	expleo, explere, explevi, expletus = (needing) to be filled out	=>	expleo, explere, explevi, expletus = (needing) to be filled
+2	maculaberis	maculo, maculare, maculavi, maculatus = you will be spotted	=>	maculo, maculare, maculavi, maculatus = you will be polluted
+2	praebebunt	praebeo, praebere, praebui, praebitus = they will present forward	=>	praebeo, praebere, praebui, praebitus = they will make available
+2	imputatis	imputo, imputare, imputavi, imputatus = you all charge	=>	imputo, imputare, imputavi, imputatus = you all impute
+2	incederent	incedo, incedere, incessi, incessus = they would advance	=>	incedo, incedere, incessi, incessus = they would step
+2	terebat	tero, terere, trivi, tritus = he/she/it was rubbing	=>	tero, terere, trivi, tritus = he/she/it was treading
+2	sustentent	sustento, sustentare, sustentavi, sustentatus = they may endure	=>	sustento, sustentare, sustentavi, sustentatus = they may uphold
+2	imputabitur	imputo, imputare, imputavi, imputatus = he/she/it will be charged	=>	imputo, imputare, imputavi, imputatus = he/she/it will be imputed
+2	clangoris	clangor, clangoris = of the clang	=>	clangor, clangoris = of the blare
+2	cunctarumque	cunctus, cuncta, cunctum = and altogether	=>	cunctus, cuncta, cunctum = and every
+2	supradictarum	supradico, supradicere, supradixi, supradictus = (having been) said in addition to	=>	supradico, supradicere, supradixi, supradictus = (having been) said above
+2	eruerit	eruo, eruere, erui, erutus = he/she/it will have plucked up	=>	eruo, eruere, erui, erutus = he/she/it will have delivered
+2	compleamus	compleo, complere, complevi, completus = we may fill	=>	compleo, complere, complevi, completus = we may fulfill
+2	morere	moror, morari, moratus sum = you may delay	=>	moror, morari, moratus sum = you may stay
+2	complentes	compleo, complere, complevi, completus = filling	=>	compleo, complere, complevi, completus = fulfilling
+2	incedant	incedo, incedere, incessi, incessus = they may advance	=>	incedo, incedere, incessi, incessus = they may step
+2	simulauerant	simulo, simulare, simulavi, simulatus = they had imitated	=>	simulo, simulare, simulavi, simulatus = they had pretended
+2	praestiturum	praesto, praestare, praestiti, praestitus = about to excel	=>	praesto, praestare, praestiti, praestitus = about to furnish
+2	compleatis	compleo, complere, complevi, completus = you all may fill	=>	compleo, complere, complevi, completus = you all may fulfill
+2	erueret	eruo, eruere, erui, erutus = he/she/it would pluck up	=>	eruo, eruere, erui, erutus = he/she/it would deliver
+2	praesta	praesto, praestare, praestavi, praestatus = (you) excel!	=>	praesto, praestare, praestavi, praestatus = (you) furnish!
+2	praebebo	praebeo, praebere, praebui, praebitus = I will present forward	=>	praebeo, praebere, praebui, praebitus = I will make available
+2	morabor	moror, morari, moratus sum = I will delay	=>	moror, morari, moratus sum = I will stay
+2	praebuerat	praebeo, praebere, praebui, praebitus = he/she/it had presented forward	=>	praebeo, praebere, praebui, praebitus = he/she/it had made available
+2	exasperaueritis	exaspero, exasperare, exasperavi, exasperatus = you all will have roughened	=>	exaspero, exasperare, exasperavi, exasperatus = you all will have irritated
+2	recensui	recenseo, recensere, recensui, recensus = I reviewed (or: I have reviewed)	=>	recenseo, recensere, recensui, recensus = I enumerated (or: I have enumerated)
+2	transacto	transigo, transigere, transegi, transactus = (having been) stabbed	=>	transigo, transigere, transegi, transactus = (having been) finished
+2	simula	simulo, simulare, simulavi, simulatus = (you) imitate!	=>	simulo, simulare, simulavi, simulatus = (you) pretend!
+2	moliebatur	molior, moliri, molitus sum = he/she/it was struggling	=>	molior, moliri, molitus sum = he/she/it was undertaking
+2	detrahenda	detraho, detrahere, detraxi, detractus = (needing) to be dragged down	=>	detraho, detrahere, detraxi, detractus = (needing) to be detracted
+2	sustinuisti	sustineo, sustinere, sustinui, sustentus = you supported (or: you have supported)	=>	sustineo, sustinere, sustinui, sustentus = you put up with (or: you have put up with)
+2	supradicti	supradico, supradicere, supradixi, supradictus = (having been) said in addition to	=>	supradico, supradicere, supradixi, supradictus = (having been) said above
+2	sustentabatur	sustento, sustentare, sustentavi, sustentatus = he/she/it was being endured	=>	sustento, sustentare, sustentavi, sustentatus = he/she/it was being upheld
+2	erubescerem	erubesco, erubescere, erubui = I would redden	=>	erubesco, erubescere, erubui = I would blush for shame
+2	incessus	incedo, incedere, incessi, incessus = (having been) advanced	=>	incedo, incedere, incessi, incessus = (having been) stepped
+2	feriatur	ferio, ferire = he/she/it may be hit	=>	ferio, ferire = he/she/it may be struck a bargain
+2	adiutoribus	adjutor, adjutoris = to/for the assistants	=>	adjutor, adjutoris = to/for the supporters
+2	sustentaret	sustento, sustentare, sustentavi, sustentatus = he/she/it would endure	=>	sustento, sustentare, sustentavi, sustentatus = he/she/it would uphold
+2	praestares	praesto, praestare, praestavi, praestatus = you would excel	=>	praesto, praestare, praestavi, praestatus = you would furnish
+2	praebuitque	praebeo, praebere, praebui, praebitus = and he/she/it presented forward (or: he/she/it has presented forward)	=>	praebeo, praebere, praebui, praebitus = and he/she/it made available (or: he/she/it has made available)
+2	complesti	compleo, complere, complevi, completus = you filled (or: you have filled)	=>	compleo, complere, complevi, completus = you fulfilled (or: you have fulfilled)
+2	supradicto	supradico, supradicere, supradixi, supradictus = (having been) said in addition to	=>	supradico, supradicere, supradixi, supradictus = (having been) said above
+2	construxit	construo, construere, construxi, constructus = he/she/it heaped (or: he/she/it has heaped)	=>	construo, construere, construxi, constructus = he/she/it made (or: he/she/it has made)
+2	imputabit	imputo, imputare, imputavi, imputatus = he/she/it will charge	=>	imputo, imputare, imputavi, imputatus = he/she/it will impute
+2	detraxerunt	detraho, detrahere, detraxi, detractus = they dragged down (or: they have dragged down)	=>	detraho, detrahere, detraxi, detractus = they detracted (or: they have detracted)
+2	complebunt	compleo, complere, complevi, completus = they will fill	=>	compleo, complere, complevi, completus = they will fulfill
+2	obducta	obduco, obducere, obduxi, obductus = (having been) led or draw before	=>	obduco, obducere, obduxi, obductus = (having been) covered over
+2	sustentans	sustento, sustentare, sustentavi, sustentatus = enduring	=>	sustento, sustentare, sustentavi, sustentatus = upholding
+2	eruite	eruo, eruere, erui, erutus = (you all) pluck up!	=>	eruo, eruere, erui, erutus = (you all) deliver!
+2	nitimini	nitor, niti, nisus sum = you all press upon	=>	nitor, niti, nisus sum = you all strive
+2	sustentas	sustineo, sustinere, sustinui, sustentus = (having been) supported	=>	sustineo, sustinere, sustinui, sustentus = (having been) put up with
+2	calamitates	calamitas, calamitatis = the losses (as the subject)	=>	calamitas, calamitatis = the misfortunes (as the subject)
+2	eripiar	eripio, eripere, eripui, ereptus = I will be snatched away	=>	eripio, eripere, eripui, ereptus = I will be rescued
+2	eripies	eripio, eripere, eripui, ereptus = you will snatch away	=>	eripio, eripere, eripui, ereptus = you will rescue
+2	eripiens	eripio, eripere, eripui, ereptus = snatching away	=>	eripio, eripere, eripui, ereptus = rescuing
+2	incedo	incedo, incedere, incessi, incessus = I advance	=>	incedo, incedere, incessi, incessus = I step
+2	sustinuissem	sustineo, sustinere, sustinui, sustentus = I would have supported	=>	sustineo, sustinere, sustinui, sustentus = I would have put up with
+2	exasperant	exaspero, exasperare, exasperavi, exasperatus = they roughen	=>	exaspero, exasperare, exasperavi, exasperatus = they irritate
+2	erubescentes	erubesco, erubescere, erubui = reddening	=>	erubesco, erubescere, erubui = blushing for shame
+2	adiutori	adjutor, adjutoris = to/for the assistant	=>	adjutor, adjutoris = to/for the supporter
+2	erepta	eripio, eripere, eripui, ereptus = (having been) snatched away	=>	eripio, eripere, eripui, ereptus = (having been) rescued
+2	detraxerint	detraho, detrahere, detraxi, detractus = they will have dragged down	=>	detraho, detrahere, detraxi, detractus = they will have detracted
+2	eruaris	eruo, eruere, erui, erutus = you may be plucked up	=>	eruo, eruere, erui, erutus = you may be delivered
+2	terit	tero, terere, trivi, tritus = he/she/it rubs	=>	tero, terere, trivi, tritus = he/she/it treads
+2	lactat	lacto, lactare, lactavi, lactatus = he/she/it entices	=>	lacto, lactare, lactavi, lactatus = he/she/it gives suck
+2	detrahent	detraho, detrahere, detraxi, detractus = they will drag down	=>	detraho, detrahere, detraxi, detractus = they will detract
+2	submiserit	submitto, submittere, submisi, submissus = he/she/it will have allowed to grow long	=>	submitto, submittere, submisi, submissus = he/she/it will have lowered
+2	morante	moror, morari, moratus sum = delaying	=>	moror, morari, moratus sum = staying
+2	detrahas	detraho, detrahere, detraxi, detractus = you may drag down	=>	detraho, detrahere, detraxi, detractus = you may detract
+2	praestabant	praesto, praestare, praestavi, praestatus = they were exceling	=>	praesto, praestare, praestavi, praestatus = they were furnishing
+2	hospitii	hospitium, hospiti = of the hospitality	=>	hospitium, hospiti = of the lodging
+2	sustinentiam	sustinentia = the supporting (as the object)	=>	sustinentia = the putting up with (as the object)
+2	differas	differo, differre, distuli, dilatus = you may postpone	=>	differo, differre, distuli, dilatus = you may differ
+2	differentem	differo, differre, distuli, dilatus = postponing	=>	differo, differre, distuli, dilatus = differing
+2	maledictis	maledictum, maledicti = to/for the insults	=>	maledictum, maledicti = to/for the curses
+2	praestes	praesto, praestare, praestavi, praestatus = you may excel	=>	praesto, praestare, praestavi, praestatus = you may furnish
+2	submittit	submitto, submittere, submisi, submissus = he/she/it allows to grow long	=>	submitto, submittere, submisi, submissus = he/she/it lowers
+2	obductum	obduco, obducere, obduxi, obductus = to lead	=>	obduco, obducere, obduxi, obductus = to cover
+2	obitu	obeo, obire, obivi, obitus = to go	=>	obeo, obire, obivi, obitus = to die
+2	aemulatur	aemulor, aemulari, aemulatus sum = he/she/it apes	=>	aemulor, aemulari, aemulatus sum = he/she/it is envious
+2	erubescetis	erubesco, erubescere, erubui = you all will redden	=>	erubesco, erubescere, erubui = you all will blush for shame
+2	sustinuimus	sustineo, sustinere, sustinui, sustentus = we supported (or: we have supported)	=>	sustineo, sustinere, sustinui, sustentus = we put up with (or: we have put up with)
+2	erubescent	erubesco, erubescere, erubui = they will redden	=>	erubesco, erubescere, erubui = they will blush for shame
+2	erubesces	erubesco, erubescere, erubui = you will redden	=>	erubesco, erubescere, erubui = you will blush for shame
+2	obstupescet	obstupesco, obstupescere, obstupui = he/she/it will be stupefied	=>	obstupesco, obstupescere, obstupui = he/she/it will be astounded
+2	obducam	obduco, obducere, obduxi, obductus = I will lead or draw before	=>	obduco, obducere, obduxi, obductus = I will cover over
+2	submiserunt	submitto, submittere, submisi, submissus = they allowed to grow long (or: they have allowed to grow long)	=>	submitto, submittere, submisi, submissus = they lowered (or: they have lowered)
+2	lactauerunt	lacto, lactare, lactavi, lactatus = they enticed (or: they have enticed)	=>	lacto, lactare, lactavi, lactatus = they gave suck (or: they have given suck)
+2	eripiunt	eripio, eripere, eripui, ereptus = they snatch away	=>	eripio, eripere, eripui, ereptus = they rescue
+2	exasperantem	exaspero, exasperare, exasperavi, exasperatus = roughening	=>	exaspero, exasperare, exasperavi, exasperatus = irritating
+2	obstupescere	obstupesco, obstupescere, obstupui = to be stupefied	=>	obstupesco, obstupescere, obstupui = to be astounded
+2	congere	congero, congerere, congessi, congestus = (you) collect!	=>	congero, congerere, congessi, congestus = (you) heap up!
+2	crepidinis	crepido, crepidinis = of the pedestal	=>	crepido, crepidinis = of the rim
+2	munitione	munitio, munitionis = by/with/from the fortifying	=>	munitio, munitionis = by/with/from the fortification
+2	abobi	obeo, obire, obivi, obitus = (you) go to meet!	=>	obeo, obire, obivi, obitus = (you) die!
+2	demorabantur	demoror, demorari, demoratus sum = they were detaining	=>	demoror, demorari, demoratus sum = they were delaying
+2	exasperatus	exaspero, exasperare, exasperavi, exasperatus = (having been) roughened	=>	exaspero, exasperare, exasperavi, exasperatus = (having been) irritated
+2	completurus	compleo, complere, complevi, completus = about to fill	=>	compleo, complere, complevi, completus = about to fulfill
+2	demorati	demoror, demorari, demoratus sum = having detained	=>	demoror, demorari, demoratus sum = having delayed
+2	praestabat	praesto, praestare, praestavi, praestatus = he/she/it was exceling	=>	praesto, praestare, praestavi, praestatus = he/she/it was furnishing
+2	demoratus	demoror, demorari, demoratus sum = having detained	=>	demoror, demorari, demoratus sum = having delayed
+2	locumque	locus, loci = and the seat (as the object)	=>	locus, loci = and the place (as the object)
+2	aemulentur	aemulor, aemulari, aemulatus sum = they may ape	=>	aemulor, aemulari, aemulatus sum = they may be envious
+2	euacuaui	evacuo, evacuare, evacuavi, evacuatus = I emptied (or: I have emptied)	=>	evacuo, evacuare, evacuavi, evacuatus = I made void (or: I have made void)
+2	angustiamini	angustio, angustiare, angustiavi, angustiatus = you all are (being) narrowed	=>	angustio, angustiare, angustiavi, angustiatus = you all are (being) distressed
+2	praestabit	praesto, praestare, praestavi, praestatus = he/she/it will excel	=>	praesto, praestare, praestavi, praestatus = he/she/it will furnish
+2	sustineretis	sustineo, sustinere, sustinui, sustentus = you all would support	=>	sustineo, sustinere, sustinui, sustentus = you all would put up with
+2	euacuatum	evacuo, evacuare, evacuavi, evacuatus = to empty	=>	evacuo, evacuare, evacuavi, evacuatus = to make
+2	angustiati	angustio, angustiare, angustiavi, angustiatus = (having been) narrowed	=>	angustio, angustiare, angustiavi, angustiatus = (having been) distressed
+2	detractos	detraho, detrahere, detraxi, detractus = (having been) dragged down	=>	detraho, detrahere, detraxi, detractus = (having been) detracted
+2	opis	ops, opis = of the power	=>	ops, opis = of the resources
+2	praebentes	praebeo, praebere, praebui, praebitus = presenting forward	=>	praebeo, praebere, praebui, praebitus = making available
+2	ingentibus	ingens, ingentis = not natural	=>	ingens, ingentis = huge
+2	feriretur	ferio, ferire = he/she/it would be hit	=>	ferio, ferire = he/she/it would be struck a bargain
+2	locos	locus, loci = the seat (as the subject)	=>	locus, loci = the place (as the subject)
+2	discernerem	discerno, discernere, discrevi, discretus = I would see	=>	discerno, discernere, discrevi, discretus = I would distinguish
+2	erubescendo	erubesco, erubescere, erubui = by reddening	=>	erubesco, erubescere, erubui = by blushing for shame
+2	dilatam	differo, differre, distuli, dilatus = (having been) postponed	=>	differo, differre, distuli, dilatus = (having been) differed
+2	congesta	congero, congerere, congessi, congestus = (having been) collected	=>	congero, congerere, congessi, congestus = (having been) heaped up
+2	immorari	moror, morari, moratus sum = to delay	=>	moror, morari, moratus sum = to stay
+2	praestabis	praesto, praestare, praestavi, praestatus = you will excel	=>	praesto, praestare, praestavi, praestatus = you will furnish
+2	praestetur	praesto, praestare, praestavi, praestatus = he/she/it may be exceled	=>	praesto, praestare, praestavi, praestatus = he/she/it may be furnished
+2	discreuisse	discerno, discernere, discrevi, discretus = to have seen	=>	discerno, discernere, discrevi, discretus = to have distinguished
+2	discernebat	discerno, discernere, discrevi, discretus = he/she/it was seeing	=>	discerno, discernere, discrevi, discretus = he/she/it was distinguishing
+2	sensusque	sensus, sensus = and the feeling (as the subject)	=>	sensus, sensus = and the understanding (as the subject)
+2	praebeant	praebeo, praebere, praebui, praebitus = they may present forward	=>	praebeo, praebere, praebui, praebitus = they may make available
+2	nitimur	nitor, niti, nisus sum = we press upon	=>	nitor, niti, nisus sum = we strive
+2	discernamus	discerno, discernere, discrevi, discretus = we may see	=>	discerno, discernere, discrevi, discretus = we may distinguish
+2	submittimus	submitto, submittere, submisi, submissus = we allow to grow long	=>	submitto, submittere, submisi, submissus = we lower
+2	praeberi	praebeo, praebere, praebui, praebitus = to be presented forward	=>	praebeo, praebere, praebui, praebitus = to be made available
+2	debilioris	debilis, debile = more weak / rather weak	=>	debilis, debile = more crippled / rather crippled
+2	construi	construo, construere, construxi, constructus = to be heaped	=>	construo, construere, construxi, constructus = to be made
+2	construendam	construo, construere, construxi, constructus = (needing) to be heaped	=>	construo, construere, construxi, constructus = (needing) to be made
+2	dedicatae	dedico, dedicare, dedicavi, dedicatus = (having been) declared	=>	dedico, dedicare, dedicavi, dedicatus = (having been) dedicated
+2	discernentes	discerno, discernere, discrevi, discretus = seeing	=>	discerno, discernere, discrevi, discretus = distinguishing
+2	contranitatur	nitor, niti, nisus sum = he/she/it may press upon	=>	nitor, niti, nisus sum = he/she/it may strive
+2	contranituntur	nitor, niti, nisus sum = they press upon	=>	nitor, niti, nisus sum = they strive
+2	inferio	ferio, ferire = I hit	=>	ferio, ferire = I strike a bargain
+2	complendos	compleo, complere, complevi, completus = (needing) to be filled	=>	compleo, complere, complevi, completus = (needing) to be fulfilled
+2	discernebant	discerno, discernere, discrevi, discretus = they were seeing	=>	discerno, discernere, discrevi, discretus = they were distinguishing
+2	aggrauantem	aggravo, aggravare, aggravavi, aggravatus = aggravating	=>	aggravo, aggravare, aggravavi, aggravatus = weighing down
+2	debilior	debilis, debile = more weak / rather weak	=>	debilis, debile = more crippled / rather crippled
+2	incompletae	compleo, complere, complevi, completus = (having been) filled	=>	compleo, complere, complevi, completus = (having been) fulfilled
+2	completas	compleo, complere, complevi, completus = (having been) filled	=>	compleo, complere, complevi, completus = (having been) fulfilled
+2	transmitteret	transmitto, transmittere, transmisi, transmissus = he/she/it would send across	=>	transmitto, transmittere, transmisi, transmissus = he/she/it would go across
+2	euacuantur	evacuo, evacuare, evacuavi, evacuatus = they are (being) emptied	=>	evacuo, evacuare, evacuavi, evacuatus = they are (being) made void
+2	teris	tero, terere, trivi, tritus = you rub	=>	tero, terere, trivi, tritus = you tread
+2	deret	tero, terere, trivi, tritus = he/she/it will rub	=>	tero, terere, trivi, tritus = he/she/it will tread
+2	sustentandum	sustento, sustentare, sustentavi, sustentatus = (needing) to be endured	=>	sustento, sustentare, sustentavi, sustentatus = (needing) to be upheld
+2	uelo	velum, veli = to/for the sail	=>	velum, veli = to/for the curtain
+2	manifestiorem	manifestus, manifesta, manifestum = more detected / rather detected	=>	manifestus, manifesta, manifestum = more clear / rather clear
+2	construebant	construo, construere, construxi, constructus = they were heaping	=>	construo, construere, construxi, constructus = they were making
+2	imputabant	imputo, imputare, imputavi, imputatus = they were charging	=>	imputo, imputare, imputavi, imputatus = they were imputing
+2	immoretur	moror, morari, moratus sum = he/she/it may delay	=>	moror, morari, moratus sum = he/she/it may stay
+2	sustentarentur	sustento, sustentare, sustentavi, sustentatus = they would be endured	=>	sustento, sustentare, sustentavi, sustentatus = they would be upheld
+2	euacuari	evacuo, evacuare, evacuavi, evacuatus = to be emptied	=>	evacuo, evacuare, evacuavi, evacuatus = to be made void
+2	euacuanda	evacuo, evacuare, evacuavi, evacuatus = (needing) to be emptied	=>	evacuo, evacuare, evacuavi, evacuatus = (needing) to be made void
+2	imputare	imputo, imputare, imputavi, imputatus = to charge	=>	imputo, imputare, imputavi, imputatus = to impute
+2	submittere	submitto, submittere, submisi, submissus = to allow to grow long	=>	submitto, submittere, submisi, submissus = to lower
+2	eripiendus	eripio, eripere, eripui, ereptus = (needing) to be snatched away	=>	eripio, eripere, eripui, ereptus = (needing) to be rescued
+2	differenda	differo, differre, distuli, dilatus = (needing) to be postponed	=>	differo, differre, distuli, dilatus = (needing) to be differed
+2	sustinendis	sustineo, sustinere, sustinui, sustentus = (needing) to be supported	=>	sustineo, sustinere, sustinui, sustentus = (needing) to be put up with
+2	praebendae	praebeo, praebere, praebui, praebitus = (needing) to be presented forward	=>	praebeo, praebere, praebui, praebitus = (needing) to be made available
+2	transmitti	transmitto, transmittere, transmisi, transmissus = to be sent across	=>	transmitto, transmittere, transmisi, transmissus = to be gone across
+2	palpo	palpo, palpare, palpavi, palpatus = I stroke	=>	palpo, palpare, palpavi, palpatus = I grope
+2	morari	moror, morari, moratus sum = to delay	=>	moror, morari, moratus sum = to stay
+2	praestandum	praesto, praestare, praestavi, praestatus = (needing) to be exceled	=>	praesto, praestare, praestavi, praestatus = (needing) to be furnished
+2	detrahentis	detraho, detrahere, detraxi, detractus = dragging down	=>	detraho, detrahere, detraxi, detractus = detracting
+2	praestanda	praesto, praestare, praestavi, praestatus = (needing) to be exceled	=>	praesto, praestare, praestavi, praestatus = (needing) to be furnished
+2	praebendarum	praebeo, praebere, praebui, praebitus = (needing) to be presented forward	=>	praebeo, praebere, praebui, praebitus = (needing) to be made available
+2	complere	compleo, complere, complevi, completus = to fill	=>	compleo, complere, complevi, completus = to fulfill
+2	obi	obeo, obire, obivi, obitus = (you) go to meet!	=>	obeo, obire, obivi, obitus = (you) die!
+2	differebant	differo, differre, distuli, dilatus = they were postponing	=>	differo, differre, distuli, dilatus = they were differing
+2	eripit	eripio, eripere, eripui, ereptus = he/she/it snatches away	=>	eripio, eripere, eripui, ereptus = he/she/it rescues
+2	delicia	delicia, deliciae = the favorite (as the subject)	=>	delicia, deliciae = the delights (as the subject)
+2	dedicatur	dedico, dedicare, dedicavi, dedicatus = he/she/it is (being) declared	=>	dedico, dedicare, dedicavi, dedicatus = he/she/it is (being) dedicated
+2	simulate	simulo, simulare, simulavi, simulatus = (you all) imitate!	=>	simulo, simulare, simulavi, simulatus = (you all) pretend!
+2	refulget	refulgeo, refulgere, refulsi = he/she/it flashes back	=>	refulgeo, refulgere, refulsi = he/she/it shines brightly
+2	imputet	imputo, imputare, imputavi, imputatus = he/she/it may charge	=>	imputo, imputare, imputavi, imputatus = he/she/it may impute
+2	teria	terium = the rubbings (as the subject)	=>	terium = the treadings (as the subject)
+2	differendo	differo, differre, distuli, dilatus = by postponing	=>	differo, differre, distuli, dilatus = by differing
+2	debilium	debilis, debile = weak	=>	debilis, debile = crippled
+2	praestitisse	praesto, praestare, praestiti, praestitus = to have exceled	=>	praesto, praestare, praestiti, praestitus = to have furnished
+2	palpandam	palpo, palpare, palpavi, palpatus = (needing) to be stroked	=>	palpo, palpare, palpavi, palpatus = (needing) to be groped
+2	differendus	differo, differre, distuli, dilatus = (needing) to be postponed	=>	differo, differre, distuli, dilatus = (needing) to be differed
+2	differendum	differo, differre, distuli, dilatus = (needing) to be postponed	=>	differo, differre, distuli, dilatus = (needing) to be differed
+2	erubescentiae	erubescentia = of the reddening	=>	erubescentia = of the blushing for shame
+2	differetur	differo, differre, distuli, dilatus = he/she/it will be postponed	=>	differo, differre, distuli, dilatus = he/she/it will be differed
+2	praestabitur	praesto, praestare, praestavi, praestatus = he/she/it will be exceled	=>	praesto, praestare, praestavi, praestatus = he/she/it will be furnished
+2	deri	tero, terere, trivi, tritus = to be rubbed	=>	tero, terere, trivi, tritus = to be trodden
+1	obduxero	obduco, obducere, obduxi, obductus = I will have led or draw before	=>	obduco, obducere, obduxi, obductus = I will have covered over
+1	compleant	compleo, complere, complevi, completus = they may fill	=>	compleo, complere, complevi, completus = they may fulfill
+1	lactaret	lacto, lactare, lactavi, lactatus = he/she/it would entice	=>	lacto, lactare, lactavi, lactatus = he/she/it would give suck
+1	palpato	palpo, palpare, palpavi, palpatus = (you) stroke! (in future / as a rule)	=>	palpo, palpare, palpavi, palpatus = (you) grope! (in future / as a rule)
+1	compleuero	compleo, complere, complevi, completus = I will have filled	=>	compleo, complere, complevi, completus = I will have fulfilled
+1	detractisque	detraho, detrahere, detraxi, detractus = and (having been) dragged down	=>	detraho, detrahere, detraxi, detractus = and (having been) detracted
+1	expleuisti	expleo, explere, explevi, expletus = you filled out (or: you have filled out)	=>	expleo, explere, explevi, expletus = you filled (or: you have filled)
+1	acquiescamus	acquiesco, acquiescere, acquiei, acquietus = we may lie with	=>	acquiesco, acquiescere, acquiei, acquietus = we may acquiesce
+1	morarentur	moror, morari, moratus sum = they would delay	=>	moror, morari, moratus sum = they would stay
+1	innoxias	innoxius, innoxia, innoxium = harmless	=>	innoxius, innoxia, innoxium = innocent
+1	molimur	molior, moliri, molitus sum = we struggle	=>	molior, moliri, molitus sum = we undertake
+1	sustentauitque	sustento, sustentare, sustentavi, sustentatus = and he/she/it endured (or: he/she/it has endured)	=>	sustento, sustentare, sustentavi, sustentatus = and he/she/it upheld (or: he/she/it has upheld)
+1	maculasti	maculo, maculare, maculavi, maculatus = you spotted (or: you have spotted)	=>	maculo, maculare, maculavi, maculatus = you polluted (or: you have polluted)
+1	exasperauerunt	exaspero, exasperare, exasperavi, exasperatus = they roughened (or: they have roughened)	=>	exaspero, exasperare, exasperavi, exasperatus = they irritated (or: they have irritated)
+1	acquiescant	acquiesco, acquiescere, acquiei, acquietus = they may lie with	=>	acquiesco, acquiescere, acquiei, acquietus = they may acquiesce
+1	praebuistis	praebeo, praebere, praebui, praebitus = you all presented forward (or: you all have presented forward)	=>	praebeo, praebere, praebui, praebitus = you all made available (or: you all have made available)
+1	pepigique	pango, pangere, pepigi, pactus = and I composed (or: I have composed)	=>	pango, pangere, pepigi, pactus = and I fixed (or: I have fixed)
+1	eruisset	eruo, eruere, erui, erutus = he/she/it would have plucked up	=>	eruo, eruere, erui, erutus = he/she/it would have delivered
+1	clangorque	clangor, clangoris = and the clang (as the subject)	=>	clangor, clangoris = and the blare (as the subject)
+1	detractaque	detraho, detrahere, detraxi, detractus = and (having been) dragged down	=>	detraho, detrahere, detraxi, detractus = and (having been) detracted
+1	expleti	expleo, explere, explevi, expletus = (having been) filled out	=>	expleo, explere, explevi, expletus = (having been) filled
+1	maculatus	maculo, maculare, maculavi, maculatus = (having been) spotted	=>	maculo, maculare, maculavi, maculatus = (having been) polluted
+1	uermiculumque	vermiculus, vermiculi = and the grub (as the object)	=>	vermiculus, vermiculi = and the scarlet (as the object)
+1	eruti	eruo, eruere, erui, erutus = (having been) plucked up	=>	eruo, eruere, erui, erutus = (having been) delivered
+1	transmittetis	transmitto, transmittere, transmisi, transmissus = you all will send across	=>	transmitto, transmittere, transmisi, transmissus = you all will go across
+1	incederetis	incedo, incedere, incessi, incessus = you all would advance	=>	incedo, incedere, incessi, incessus = you all would step
+1	recensentes	recenseo, recensere, recensui, recensus = reviewing	=>	recenseo, recensere, recensui, recensus = enumerating
+1	recensitae	recenseo, recensere, recensui, recensitus = (having been) reviewed	=>	recenseo, recensere, recensui, recensitus = (having been) enumerated
+1	recensebis	recenseo, recensere, recensui, recensus = you will review	=>	recenseo, recensere, recensui, recensus = you will enumerate
+1	explendos	expleo, explere, explevi, expletus = (needing) to be filled out	=>	expleo, explere, explevi, expletus = (needing) to be filled
+1	recenseri	recenseo, recensere, recensui, recensus = to be reviewed	=>	recenseo, recensere, recensui, recensus = to be enumerated
+1	congessi	congero, congerere, congessi, congestus = I collected (or: I have collected)	=>	congero, congerere, congessi, congestus = I heaped up (or: I have heaped up)
+1	innoxia	innoxius, innoxia, innoxium = harmless	=>	innoxius, innoxia, innoxium = innocent
+1	eruamini	eruo, eruere, erui, erutus = you all may be plucked up	=>	eruo, eruere, erui, erutus = you all may be delivered
+1	aemularis	aemulor, aemulari, aemulatus sum = you ape	=>	aemulor, aemulari, aemulatus sum = you are envious
+1	detraxeruntque	detraho, detrahere, detraxi, detractus = and they dragged down (or: they have dragged down)	=>	detraho, detrahere, detraxi, detractus = and they detracted (or: they have detracted)
+1	pulmentis	pulmentum, pulmenti = to/for the appetizers	=>	pulmentum, pulmenti = to/for the relishes
+1	sustinebitis	sustineo, sustinere, sustinui, sustentus = you all will support	=>	sustineo, sustinere, sustinui, sustentus = you all will put up with
+1	tritam	tero, terere, trivi, tritus = (having been) rubbed	=>	tero, terere, trivi, tritus = (having been) trodden
+1	congesseris	congero, congerere, congessi, congestus = you will have collected	=>	congero, congerere, congessi, congestus = you will have heaped up
+1	complebit	compleo, complere, complevi, completus = he/she/it will fill	=>	compleo, complere, complevi, completus = he/she/it will fulfill
+1	distulerit	differo, differre, distuli, dilatus = he/she/it will have postponed	=>	differo, differre, distuli, dilatus = he/she/it will have differed
+1	recensuimus	recenseo, recensere, recensui, recensus = we reviewed (or: we have reviewed)	=>	recenseo, recensere, recensui, recensus = we enumerated (or: we have enumerated)
+1	obierit	obeo, obire, obivi, obitus = he/she/it will have gone to meet	=>	obeo, obire, obivi, obitus = he/she/it will have died
+1	praebuerit	praebeo, praebere, praebui, praebitus = he/she/it will have presented forward	=>	praebeo, praebere, praebui, praebitus = he/she/it will have made available
+1	maculatum	maculo, maculare, maculavi, maculatus = to spot	=>	maculo, maculare, maculavi, maculatus = to pollute
+1	dedicet	dedico, dedicare, dedicavi, dedicatus = he/she/it may declare	=>	dedico, dedicare, dedicavi, dedicatus = he/she/it may dedicate
+1	terentis	tero, terere, trivi, tritus = rubbing	=>	tero, terere, trivi, tritus = treading
+1	palpes	palpo, palpare, palpavi, palpatus = you may stroke	=>	palpo, palpare, palpavi, palpatus = you may grope
+1	sustineas	sustineo, sustinere, sustinui, sustentus = you may support	=>	sustineo, sustinere, sustinui, sustentus = you may put up with
+1	feriret	ferio, ferire = he/she/it would hit	=>	ferio, ferire = he/she/it would strike a bargain
+1	ferio	ferio, ferire = I hit	=>	ferio, ferire = I strike a bargain
+1	detrahentque	detraho, detrahere, detraxi, detractus = and they will drag down	=>	detraho, detrahere, detraxi, detractus = and they will detract
+1	eruatis	eruo, eruere, erui, erutus = you all may pluck up	=>	eruo, eruere, erui, erutus = you all may deliver
+1	ferire	ferio, ferire = to hit	=>	ferio, ferire = to strike a bargain
+1	congesto	congero, congerere, congessi, congestus = (having been) collected	=>	congero, congerere, congessi, congestus = (having been) heaped up
+1	trita	tero, terere, trivi, tritus = (having been) rubbed	=>	tero, terere, trivi, tritus = (having been) trodden
+1	construximus	construo, construere, construxi, constructus = we heaped (or: we have heaped)	=>	construo, construere, construxi, constructus = we made (or: we have made)
+1	feriretis	ferio, ferire = you all would hit	=>	ferio, ferire = you all would strike a bargain
+1	pepigeram	pango, pangere, pepigi, pactus = I had composed	=>	pango, pangere, pepigi, pactus = I had fixed
+1	erubescerent	erubesco, erubescere, erubui = they would redden	=>	erubesco, erubescere, erubui = they would blush for shame
+1	transmittunt	transmitto, transmittere, transmisi, transmissus = they send across	=>	transmitto, transmittere, transmisi, transmissus = they go across
+1	congeritur	congero, congerere, congessi, congestus = he/she/it is (being) collected	=>	congero, congerere, congessi, congestus = he/she/it is (being) heaped up
+1	complebant	compleo, complere, complevi, completus = they were filling	=>	compleo, complere, complevi, completus = they were fulfilling
+1	expletisque	expleo, explere, explevi, expletus = and you all fill out	=>	expleo, explere, explevi, expletus = and you all fill
+1	praeberetis	praebeo, praebere, praebui, praebitus = you all would present forward	=>	praebeo, praebere, praebui, praebitus = you all would make available
+1	supradictas	supradico, supradicere, supradixi, supradictus = (having been) said in addition to	=>	supradico, supradicere, supradixi, supradictus = (having been) said above
+1	promptissimi	promptus, prompta, promptum = most set forth / very set forth	=>	promptus, prompta, promptum = most willing / very willing
+1	ingentique	ingens, ingentis = and not natural	=>	ingens, ingentis = and huge
+1	morata	moror, morari, moratus sum = having delayed	=>	moror, morari, moratus sum = having stayed
+1	lactauit	lacto, lactare, lactavi, lactatus = he/she/it enticed (or: he/she/it has enticed)	=>	lacto, lactare, lactavi, lactatus = he/she/it gave suck (or: he/she/it has given suck)
+1	aggrauatis	aggravo, aggravare, aggravavi, aggravatus = you all aggravate	=>	aggravo, aggravare, aggravavi, aggravatus = you all weigh down
+1	lactabant	lacto, lactare, lactavi, lactatus = they were enticing	=>	lacto, lactare, lactavi, lactatus = they were giving suck
+1	eruent	eruo, eruere, erui, erutus = they will pluck up	=>	eruo, eruere, erui, erutus = they will deliver
+1	eruebamque	eruo, eruere, erui, erutus = and I was plucking up	=>	eruo, eruere, erui, erutus = and I was delivering
+1	innoxio	innoxius, innoxia, innoxium = harmless	=>	innoxius, innoxia, innoxium = innocent
+1	nisusque	nitor, niti, nisus sum = and having pressed upon	=>	nitor, niti, nisus sum = and having striven
+1	eruimus	eruo, eruere, erui, erutus = we plucked up (or: we have plucked up)	=>	eruo, eruere, erui, erutus = we delivered (or: we have delivered)
+1	aggrauati	aggravo, aggravare, aggravavi, aggravatus = (having been) aggravated	=>	aggravo, aggravare, aggravavi, aggravatus = (having been) weighed down
+1	nisus	nitor, niti, nisus sum = having pressed upon	=>	nitor, niti, nisus sum = having striven
+1	praebebisque	praebeo, praebere, praebui, praebitus = and you will present forward	=>	praebeo, praebere, praebui, praebitus = and you will make available
+1	praebente	praebeo, praebere, praebui, praebitus = presenting forward	=>	praebeo, praebere, praebui, praebitus = making available
+1	simulas	simulo, simulare, simulavi, simulatus = you imitate	=>	simulo, simulare, simulavi, simulatus = you pretend
+1	sustentor	sustento, sustentare, sustentavi, sustentatus = I am (being) endured	=>	sustento, sustentare, sustentavi, sustentatus = I am (being) upheld
+1	submittite	submitto, submittere, submisi, submissus = (you all) allow to grow long!	=>	submitto, submittere, submisi, submissus = (you all) lower!
+1	sustentate	sustento, sustentare, sustentavi, sustentatus = (you all) endure!	=>	sustento, sustentare, sustentavi, sustentatus = (you all) uphold!
+1	pepigitque	pango, pangere, pepigi, pactus = and he/she/it composed (or: he/she/it has composed)	=>	pango, pangere, pepigi, pactus = and he/she/it fixed (or: he/she/it has fixed)
+1	munitio	munitio, munitionis = the fortifying (as the subject)	=>	munitio, munitionis = the fortification (as the subject)
+1	acquieuitque	acquiesco, acquiescere, acquievi, acquietus = and he/she/it lay with (or: he/she/it has lain with)	=>	acquiesco, acquiescere, acquievi, acquietus = and he/she/it acquiesced (or: he/she/it has acquiesced)
+1	offensioni	offensio, offensionis = to/for the displeasure	=>	offensio, offensionis = to/for the stumbling block
+1	sustinuerant	sustineo, sustinere, sustinui, sustentus = they had supported	=>	sustineo, sustinere, sustinui, sustentus = they had put up with
+1	dedicato	dedico, dedicare, dedicavi, dedicatus = (you) declare! (in future / as a rule)	=>	dedico, dedicare, dedicavi, dedicatus = (you) dedicate! (in future / as a rule)
+1	dedicasset	dedico, dedicare, dedicavi, dedicatus = he/she/it would have declared	=>	dedico, dedicare, dedicavi, dedicatus = he/she/it would have dedicated
+1	incessisti	incedo, incedere, incessi, incessus = you advanced (or: you have advanced)	=>	incedo, incedere, incessi, incessus = you stepped (or: you have stepped)
+1	obducebatur	obduco, obducere, obduxi, obductus = he/she/it was being led or draw before	=>	obduco, obducere, obduxi, obductus = he/she/it was being covered over
+1	complessent	compleo, complere, complevi, completus = they would have filled	=>	compleo, complere, complevi, completus = they would have fulfilled
+1	acquieuisti	acquiesco, acquiescere, acquievi, acquietus = you lay with (or: you have lain with)	=>	acquiesco, acquiescere, acquievi, acquietus = you acquiesced (or: you have acquiesced)
+1	praebuere	praebeo, praebere, praebui, praebitus = they presented forward (or: they have presented forward)	=>	praebeo, praebere, praebui, praebitus = they made available (or: they have made available)
+1	detraherent	detraho, detrahere, detraxi, detractus = they would drag down	=>	detraho, detrahere, detraxi, detractus = they would detract
+1	acquiescentes	acquiesco, acquiescere, acquiei, acquietus = lying with	=>	acquiesco, acquiescere, acquiei, acquietus = acquiescing
+1	construxitque	construo, construere, construxi, constructus = and he/she/it heaped (or: he/she/it has heaped)	=>	construo, construere, construxi, constructus = and he/she/it made (or: he/she/it has made)
+1	recenseas	recenseo, recensere, recensui, recensus = you may review	=>	recenseo, recensere, recensui, recensus = you may enumerate
+1	recenseat	recenseo, recensere, recensui, recensus = he/she/it may review	=>	recenseo, recensere, recensui, recensus = he/she/it may enumerate
+1	construxerunt	construo, construere, construxi, constructus = they heaped (or: they have heaped)	=>	construo, construere, construxi, constructus = they made (or: they have made)
+1	molirentur	molior, moliri, molitus sum = they would struggle	=>	molior, moliri, molitus sum = they would undertake
+1	recenserem	recenseo, recensere, recensui, recensus = I would review	=>	recenseo, recensere, recensui, recensus = I would enumerate
+1	eripias	eripio, eripere, eripui, ereptus = you may snatch away	=>	eripio, eripere, eripui, ereptus = you may rescue
+1	construe	construo, construere, construxi, constructus = (you) heap!	=>	construo, construere, construxi, constructus = (you) make!
+1	transmisisti	transmitto, transmittere, transmisi, transmissus = you sent across (or: you have sent across)	=>	transmitto, transmittere, transmisi, transmissus = you went across (or: you have gone across)
+1	hospitia	hospitium, hospiti = the hospitalities (as the subject)	=>	hospitium, hospiti = the lodgings (as the subject)
+1	angustiatus	angustio, angustiare, angustiavi, angustiatus = (having been) narrowed	=>	angustio, angustiare, angustiavi, angustiatus = (having been) distressed
+1	moliebantur	molior, moliri, molitus sum = they were struggling	=>	molior, moliri, molitus sum = they were undertaking
+1	sustentata	sustento, sustentare, sustentavi, sustentatus = (having been) endured	=>	sustento, sustentare, sustentavi, sustentatus = (having been) upheld
+1	transigentes	transigo, transigere, transegi, transactus = stabbing	=>	transigo, transigere, transegi, transactus = finishing
+1	lactatus	lacto, lactare, lactavi, lactatus = (having been) enticed	=>	lacto, lactare, lactavi, lactatus = (having been) given suck
+1	calamitatem	calamitas, calamitatis = the loss (as the object)	=>	calamitas, calamitatis = the misfortune (as the object)
+1	sustineam	sustineo, sustinere, sustinui, sustentus = I may support	=>	sustineo, sustinere, sustinui, sustentus = I may put up with
+1	detraxistis	detraho, detrahere, detraxi, detractus = you all dragged down (or: you all have dragged down)	=>	detraho, detrahere, detraxi, detractus = you all detracted (or: you all have detracted)
+1	explete	expleo, explere, explevi, expletus = (you all) fill out!	=>	expleo, explere, explevi, expletus = (you all) fill!
+1	incesseris	incedo, incedere, incessi, incessus = you will have advanced	=>	incedo, incedere, incessi, incessus = you will have stepped
+1	euacuasti	evacuo, evacuare, evacuavi, evacuatus = you emptied (or: you have emptied)	=>	evacuo, evacuare, evacuavi, evacuatus = you made void (or: you have made void)
+1	sustinuero	sustineo, sustinere, sustinui, sustentus = I will have supported	=>	sustineo, sustinere, sustinui, sustentus = I will have put up with
+1	expleuerit	expleo, explere, explevi, expletus = he/she/it will have filled out	=>	expleo, explere, explevi, expletus = he/she/it will have filled
+1	incedentibus	incedo, incedere, incessi, incessus = advancing	=>	incedo, incedere, incessi, incessus = stepping
+1	calamitate	calamitas, calamitatis = by/with/from the loss	=>	calamitas, calamitatis = by/with/from the misfortune
+1	incedebam	incedo, incedere, incessi, incessus = I was advancing	=>	incedo, incedere, incessi, incessus = I was stepping
+1	praebebis	praebeo, praebere, praebui, praebitus = you will present forward	=>	praebeo, praebere, praebui, praebitus = you will make available
+1	feriet	ferio, ferire = he/she/it will hit	=>	ferio, ferire = he/she/it will strike a bargain
+1	discerne	discerno, discernere, discrevi, discretus = (you) see!	=>	discerno, discernere, discrevi, discretus = (you) distinguish!
+1	distulisti	differo, differre, distuli, dilatus = you postponed (or: you have postponed)	=>	differo, differre, distuli, dilatus = you differed (or: you have differed)
+1	eripiam	eripio, eripere, eripui, ereptus = I will snatch away	=>	eripio, eripere, eripui, ereptus = I will rescue
+1	lactauerint	lacto, lactare, lactavi, lactatus = they will have enticed	=>	lacto, lactare, lactavi, lactatus = they will have given suck
+1	acquieuerint	acquiesco, acquiescere, acquievi, acquietus = they will have lain with	=>	acquiesco, acquiescere, acquievi, acquietus = they will have acquiesced
+1	moliaris	molior, moliri, molitus sum = you may struggle	=>	molior, moliri, molitus sum = you may undertake
+1	detrahentia	detraho, detrahere, detraxi, detractus = dragging down	=>	detraho, detrahere, detraxi, detractus = detracting
+1	acquiescet	acquiesco, acquiescere, acquiei, acquietus = he/she/it will lie with	=>	acquiesco, acquiescere, acquiei, acquietus = he/she/it will acquiesce
+1	aemuletur	aemulor, aemulari, aemulatus sum = he/she/it may ape	=>	aemulor, aemulari, aemulatus sum = he/she/it may be envious
+1	lactes	lacto, lactare, lactavi, lactatus = you may entice	=>	lacto, lactare, lactavi, lactatus = you may give suck
+1	feriente	ferio, ferire = hitting	=>	ferio, ferire = striking a bargain
+1	obstupescas	obstupesco, obstupescere, obstupui = you may be stupefied	=>	obstupesco, obstupescere, obstupui = you may be astounded
+1	stimuli	stimulus, stimuli = of the spur	=>	stimulus, stimuli = of the prick of torment instrument
+1	uermiculatas	vermiculatus = grub	=>	vermiculatus = scarlet
+1	circumueniamus	circumvenio, circumvenire, circumveni, circumventus = we may encircle	=>	circumvenio, circumvenire, circumveni, circumventus = we may defraud
+1	acquiescent	acquiesco, acquiescere, acquiei, acquietus = they will lie with	=>	acquiesco, acquiescere, acquiei, acquietus = they will acquiesce
+1	expleuit	expleo, explere, explevi, expletus = he/she/it filled out (or: he/she/it has filled out)	=>	expleo, explere, explevi, expletus = he/she/it filled (or: he/she/it has filled)
+1	angustiauerunt	angustio, angustiare, angustiavi, angustiatus = they narrowed (or: they have narrowed)	=>	angustio, angustiare, angustiavi, angustiatus = they distressed (or: they have distressed)
+1	circumuenientium	circumvenio, circumvenire, circumveni, circumventus = encircling	=>	circumvenio, circumvenire, circumveni, circumventus = defrauding
+1	maculauerunt	maculo, maculare, maculavi, maculatus = they spotted (or: they have spotted)	=>	maculo, maculare, maculavi, maculatus = they polluted (or: they have polluted)
+1	sustinebant	sustineo, sustinere, sustinui, sustentus = they were supporting	=>	sustineo, sustinere, sustinui, sustentus = they were putting up with
+1	sustentationes	sustentation = the endurings (as the subject)	=>	sustentation = the upholdings (as the subject)
+1	exasperat	exaspero, exasperare, exasperavi, exasperatus = he/she/it roughens	=>	exaspero, exasperare, exasperavi, exasperatus = he/she/it irritates
+1	exasperes	exaspero, exasperare, exasperavi, exasperatus = you may roughen	=>	exaspero, exasperare, exasperavi, exasperatus = you may irritate
+1	angustianti	angustio, angustiare, angustiavi, angustiatus = narrowing	=>	angustio, angustiare, angustiavi, angustiatus = distressing
+1	demorabuntur	demoror, demorari, demoratus sum = they will detain	=>	demoror, demorari, demoratus sum = they will delay
+1	exterat	tero, terere, trivi, tritus = he/she/it may rub	=>	tero, terere, trivi, tritus = he/she/it may tread
+1	obitus	obeo, obire, obivi, obitus = (having been) gone to meet	=>	obeo, obire, obivi, obitus = (having been) died
+1	angustiabit	angustio, angustiare, angustiavi, angustiatus = he/she/it will narrow	=>	angustio, angustiare, angustiavi, angustiatus = he/she/it will distress
+1	demoreris	demoror, demorari, demoratus sum = you may detain	=>	demoror, demorari, demoratus sum = you may delay
+1	sustinebo	sustineo, sustinere, sustinui, sustentus = I will support	=>	sustineo, sustinere, sustinui, sustentus = I will put up with
+1	aggrauor	aggravo, aggravare, aggravavi, aggravatus = I am (being) aggravated	=>	aggravo, aggravare, aggravavi, aggravatus = I am (being) weighed down
+1	angustiabitur	angustio, angustiare, angustiavi, angustiatus = he/she/it will be narrowed	=>	angustio, angustiare, angustiavi, angustiatus = he/she/it will be distressed
+1	palpet	palpo, palpare, palpavi, palpatus = he/she/it may stroke	=>	palpo, palpare, palpavi, palpatus = he/she/it may grope
+1	erubescas	erubesco, erubescere, erubui = you may redden	=>	erubesco, erubescere, erubui = you may blush for shame
+1	transigit	transigo, transigere, transegi, transactus = he/she/it stabs	=>	transigo, transigere, transegi, transactus = he/she/it finishes
+1	aemulabitur	aemulor, aemulari, aemulatus sum = he/she/it will ape	=>	aemulor, aemulari, aemulatus sum = he/she/it will be envious
+1	detracta	detraho, detrahere, detraxi, detractus = (having been) dragged down	=>	detraho, detrahere, detraxi, detractus = (having been) detracted
+1	detraheris	detraho, detrahere, detraxi, detractus = you are (being) dragged down	=>	detraho, detrahere, detraxi, detractus = you are (being) detracted
+1	occisioni	occisio, occisionis = to/for the murder	=>	occisio, occisionis = to/for the slaughter
+1	terens	tero, terere, trivi, tritus = rubbing	=>	tero, terere, trivi, tritus = treading
+1	adiutoris	adjutor, adjutoris = of the assistant	=>	adjutor, adjutoris = of the supporter
+1	moramini	moror, morari, moratus sum = you all delay	=>	moror, morari, moratus sum = you all stay
+1	erubesce	erubesco, erubescere, erubui = (you) redden!	=>	erubesco, erubescere, erubui = (you) blush for shame!
+1	detraheret	detraho, detrahere, detraxi, detractus = he/she/it would drag down	=>	detraho, detrahere, detraxi, detractus = he/she/it would detract
+1	teruntur	tero, terere, trivi, tritus = they are (being) rubbed	=>	tero, terere, trivi, tritus = they are (being) trodden
+1	detrahentur	detraho, detrahere, detraxi, detractus = they will be dragged down	=>	detraho, detrahere, detraxi, detractus = they will be detracted
+1	palpatio	palpatio = the stroking (as the subject)	=>	palpatio = the groping (as the subject)
+1	trieris	tero, terere, trivi, tritus = you will have rubbed	=>	tero, terere, trivi, tritus = you will have trodden
+1	debilia	debilis, debile = weak	=>	debilis, debile = crippled
+1	sustinebis	sustineo, sustinere, sustinui, sustentus = you will support	=>	sustineo, sustinere, sustinui, sustentus = you will put up with
+1	praebuisti	praebeo, praebere, praebui, praebitus = you presented forward (or: you have presented forward)	=>	praebeo, praebere, praebui, praebitus = you made available (or: you have made available)
+1	complebis	compleo, complere, complevi, completus = you will fill	=>	compleo, complere, complevi, completus = you will fulfill
+1	aggrauasti	aggravo, aggravare, aggravavi, aggravatus = you aggravated (or: you have aggravated)	=>	aggravo, aggravare, aggravavi, aggravatus = you weighed down (or: you have weighed down)
+1	pepigisti	pango, pangere, pepigi, pactus = you composed (or: you have composed)	=>	pango, pangere, pepigi, pactus = you fixed (or: you have fixed)
+1	palpauimus	palpo, palpare, palpavi, palpatus = we stroked (or: we have stroked)	=>	palpo, palpare, palpavi, palpatus = we groped (or: we have groped)
+1	lactaberis	lacto, lactare, lactavi, lactatus = you will be enticed	=>	lacto, lactare, lactavi, lactatus = you will be given suck
+1	incedet	incedo, incedere, incessi, incessus = he/she/it will advance	=>	incedo, incedere, incessi, incessus = he/she/it will step
+1	trito	tero, terere, trivi, tritus = (having been) rubbed	=>	tero, terere, trivi, tritus = (having been) trodden
+1	pulmento	pulmentum, pulmenti = to/for the appetizer	=>	pulmentum, pulmenti = to/for the relish
+1	submisit	submitto, submittere, submisi, submissus = he/she/it allowed to grow long (or: he/she/it has allowed to grow long)	=>	submitto, submittere, submisi, submissus = he/she/it lowered (or: he/she/it has lowered)
+1	ophi	ops, opis = to/for the power	=>	ops, opis = to/for the resources
+1	triturae	tero, terere, trivi, tritus = about to rub	=>	tero, terere, trivi, tritus = about to tread
+1	discernent	discerno, discernere, discrevi, discretus = they will see	=>	discerno, discernere, discrevi, discretus = they will distinguish
+1	submittebant	submitto, submittere, submisi, submissus = they were allowing to grow long	=>	submitto, submittere, submisi, submissus = they were lowering
+1	compleas	compleo, complere, complevi, completus = you may fill	=>	compleo, complere, complevi, completus = you may fulfill
+1	exasperantis	exaspero, exasperare, exasperavi, exasperatus = roughening	=>	exaspero, exasperare, exasperavi, exasperatus = irritating
+1	differentur	differo, differre, distuli, dilatus = they will be postponed	=>	differo, differre, distuli, dilatus = they will be differed
+1	ferietque	ferio, ferire = and he/she/it will hit	=>	ferio, ferire = and he/she/it will strike a bargain
+1	obstupescunt	obstupesco, obstupescere, obstupui = they are stupefied	=>	obstupesco, obstupescere, obstupui = they are astounded
+1	saltui	saltus, saltus = to/for the narrow passage	=>	saltus, saltus = to/for the woodland with glades
+1	detraxero	detraho, detrahere, detraxi, detractus = I will have dragged down	=>	detraho, detrahere, detraxi, detractus = I will have detracted
+1	saltuum	saltus, saltus = of the narrow passages	=>	saltus, saltus = of the woodlands with glades
+1	aemulata	aemulo, aemulare, aemulavi, aemulatus = (having been) aped	=>	aemulo, aemulare, aemulavi, aemulatus = (having been) been envious
+1	imputabuntur	imputo, imputare, imputavi, imputatus = they will be charged	=>	imputo, imputare, imputavi, imputatus = they will be imputed
+1	eruero	eruo, eruere, erui, erutus = I will have plucked up	=>	eruo, eruere, erui, erutus = I will have delivered
+1	sustinueritis	sustineo, sustinere, sustinui, sustentus = you all will have supported	=>	sustineo, sustinere, sustinui, sustentus = you all will have put up with
+1	crepidine	crepido, crepidinis = by/with/from the pedestal	=>	crepido, crepidinis = by/with/from the rim
+1	crepido	crepido, crepidinis = the pedestal (as the subject)	=>	crepido, crepidinis = the rim (as the subject)
+1	simulabunt	simulo, simulare, simulavi, simulatus = they will imitate	=>	simulo, simulare, simulavi, simulatus = they will pretend
+1	intriuerat	tero, terere, trivi, tritus = he/she/it had rubbed	=>	tero, terere, trivi, tritus = he/she/it had trodden
+1	lactabo	lacto, lactare, lactavi, lactatus = I will entice	=>	lacto, lactare, lactavi, lactatus = I will give suck
+1	ferietis	ferio, ferire = you all will hit	=>	ferio, ferire = you all will strike a bargain
+1	trituram	tero, terere, trivi, tritus = about to rub	=>	tero, terere, trivi, tritus = about to tread
+1	eruentur	eruo, eruere, erui, erutus = they will be plucked up	=>	eruo, eruere, erui, erutus = they will be delivered
+1	angustiaretur	angustio, angustiare, angustiavi, angustiatus = he/she/it would be narrowed	=>	angustio, angustiare, angustiavi, angustiatus = he/she/it would be distressed
+1	stuporis	stupor, stuporis = of the numbness	=>	stupor, stuporis = of the stupefaction
+1	complent	compleo, complere, complevi, completus = they fill	=>	compleo, complere, complevi, completus = they fulfill
+1	erutus	eruo, eruere, erui, erutus = (having been) plucked up	=>	eruo, eruere, erui, erutus = (having been) delivered
+1	aggrauauerunt	aggravo, aggravare, aggravavi, aggravatus = they aggravated (or: they have aggravated)	=>	aggravo, aggravare, aggravavi, aggravatus = they weighed down (or: they have weighed down)
+1	construendos	construo, construere, construxi, constructus = (needing) to be heaped	=>	construo, construere, construxi, constructus = (needing) to be made
+1	munitionis	munitio, munitionis = of the fortifying	=>	munitio, munitionis = of the fortification
+1	construxisti	construo, construere, construxi, constructus = you heaped (or: you have heaped)	=>	construo, construere, construxi, constructus = you made (or: you have made)
+1	construens	construo, construere, construxi, constructus = heaping	=>	construo, construere, construxi, constructus = making
+1	moliri	molior, moliri, molitus sum = to struggle	=>	molior, moliri, molitus sum = to undertake
+1	aemulatorem	aemulator, aemulatoris = the imitator (as the object)	=>	aemulator, aemulatoris = the zealous one (as the object)
+1	praebitionis	praebition = of the presenting forward	=>	praebition = of the making available
+1	aemulabantur	aemulor, aemulari, aemulatus sum = they were aping	=>	aemulor, aemulari, aemulatus sum = they were envious
+1	feriatis	ferio, ferire = you all may hit	=>	ferio, ferire = you all may strike a bargain
+1	simularetur	simulo, simulare, simulavi, simulatus = he/she/it would be imitated	=>	simulo, simulare, simulavi, simulatus = he/she/it would be pretended
+1	praebiturum	praebeo, praebere, praebui, praebitus = about to present forward	=>	praebeo, praebere, praebui, praebitus = about to make available
+1	sustentato	sustento, sustentare, sustentavi, sustentatus = (you) endure! (in future / as a rule)	=>	sustento, sustentare, sustentavi, sustentatus = (you) uphold! (in future / as a rule)
+1	adiutore	adjutor, adjutoris = by/with/from the assistant	=>	adjutor, adjutoris = by/with/from the supporter
+1	congestorum	congero, congerere, congessi, congestus = (having been) collected	=>	congero, congerere, congessi, congestus = (having been) heaped up
+1	praestaturum	praesto, praestare, praestavi, praestatus = about to excel	=>	praesto, praestare, praestavi, praestatus = about to furnish
+1	acquiescentibus	acquiesco, acquiescere, acquiei, acquietus = lying with	=>	acquiesco, acquiescere, acquiei, acquietus = acquiescing
+1	obstupescebant	obstupesco, obstupescere, obstupui = they were stupefied	=>	obstupesco, obstupescere, obstupui = they were astounded
+1	complebantur	compleo, complere, complevi, completus = they were being filled	=>	compleo, complere, complevi, completus = they were being fulfilled
+1	uillasque	villa, villae = and the farm homes (as the object)	=>	villa, villae = and the villages (as the object)
+1	simularent	simulo, simulare, simulavi, simulatus = they would imitate	=>	simulo, simulare, simulavi, simulatus = they would pretend
+1	demorabatur	demoror, demorari, demoratus sum = he/she/it was detaining	=>	demoror, demorari, demoratus sum = he/she/it was delaying
+1	aemulantes	aemulo, aemulare, aemulavi, aemulatus = aping	=>	aemulo, aemulare, aemulavi, aemulatus = being envious
+1	circumueniens	circumvenio, circumvenire, circumveni, circumventus = encircling	=>	circumvenio, circumvenire, circumveni, circumventus = defrauding
+1	submittentes	submitto, submittere, submisi, submissus = allowing to grow long	=>	submitto, submittere, submisi, submissus = lowering
+1	submitti	submitto, submittere, submisi, submissus = to be allowed to grow long	=>	submitto, submittere, submisi, submissus = to be lowered
+1	sustinerem	sustineo, sustinere, sustinui, sustentus = I would support	=>	sustineo, sustinere, sustinui, sustentus = I would put up with
+1	moraremur	moror, morari, moratus sum = we would delay	=>	moror, morari, moratus sum = we would stay
+1	moraris	moror, morari, moratus sum = you delay	=>	moror, morari, moratus sum = you stay
+1	eripui	eripio, eripere, eripui, ereptus = I snatched away (or: I have snatched away)	=>	eripio, eripere, eripui, ereptus = I rescued (or: I have rescued)
+1	transacti	transigo, transigere, transegi, transactus = (having been) stabbed	=>	transigo, transigere, transegi, transactus = (having been) finished
+1	demorarentur	demoror, demorari, demoratus sum = they would detain	=>	demoror, demorari, demoratus sum = they would delay
+1	imputabatur	imputo, imputare, imputavi, imputatus = he/she/it was being charged	=>	imputo, imputare, imputavi, imputatus = he/she/it was being imputed
+1	praestabo	praesto, praestare, praestavi, praestatus = I will excel	=>	praesto, praestare, praestavi, praestatus = I will furnish
+1	aemulandum	aemulo, aemulare, aemulavi, aemulatus = (needing) to be aped	=>	aemulo, aemulare, aemulavi, aemulatus = (needing) to be been envious
+1	congeres	congero, congerere, congessi, congestus = you will collect	=>	congero, congerere, congessi, congestus = you will heap up
+1	praestatis	praesto, praestare, praestavi, praestatus = you all excel	=>	praesto, praestare, praestavi, praestatus = you all furnish
+1	aemulamur	aemulor, aemulari, aemulatus sum = we ape	=>	aemulor, aemulari, aemulatus sum = we are envious
+1	emulamini	aemulor, aemulari, aemulatus sum = you all ape	=>	aemulor, aemulari, aemulatus sum = you all are envious
+1	euacuauerit	evacuo, evacuare, evacuavi, evacuatus = he/she/it will have emptied	=>	evacuo, evacuare, evacuavi, evacuatus = he/she/it will have made void
+1	circumueniamur	circumvenio, circumvenire, circumveni, circumventus = we may be encircled	=>	circumvenio, circumvenire, circumveni, circumventus = we may be defrauded
+1	angustiamur	angustio, angustiare, angustiavi, angustiatus = we are (being) narrowed	=>	angustio, angustiare, angustiavi, angustiatus = we are (being) distressed
+1	circumuenimus	circumvenio, circumvenire, circumveni, circumventus = we encircled (or: we have encircled)	=>	circumvenio, circumvenire, circumveni, circumventus = we defrauded (or: we have defrauded)
+1	erubescamus	erubesco, erubescere, erubui = we may redden	=>	erubesco, erubescere, erubui = we may blush for shame
+1	munitionum	munitio, munitionis = of the fortifyings	=>	munitio, munitionis = of the fortifications
+1	aemulor	aemulor, aemulari, aemulatus sum = I ape	=>	aemulor, aemulari, aemulatus sum = I am envious
+1	circumueni	circumvenio, circumvenire, circumveni, circumventus = I encircled (or: I have encircled)	=>	circumvenio, circumvenire, circumveni, circumventus = I defrauded (or: I have defrauded)
+1	acquieui	acquiesco, acquiescere, acquievi, acquietus = I lay with (or: I have lain with)	=>	acquiesco, acquiescere, acquievi, acquietus = I acquiesced (or: I have acquiesced)
+1	euacuandam	evacuo, evacuare, evacuavi, evacuatus = (needing) to be emptied	=>	evacuo, evacuare, evacuavi, evacuatus = (needing) to be made void
+1	eruissetis	eruo, eruere, erui, erutus = you all would have plucked up	=>	eruo, eruere, erui, erutus = you all would have delivered
+1	aemulantur	aemulor, aemulari, aemulatus sum = they ape	=>	aemulor, aemulari, aemulatus sum = they are envious
+1	aemulemini	aemulor, aemulari, aemulatus sum = you all may ape	=>	aemulor, aemulari, aemulatus sum = you all may be envious
+1	euacuati	evacuo, evacuare, evacuavi, evacuatus = (having been) emptied	=>	evacuo, evacuare, evacuavi, evacuatus = (having been) made void
+1	praestate	praesto, praestare, praestavi, praestatus = (you all) excel!	=>	praesto, praestare, praestavi, praestatus = (you all) furnish!
+1	sustinentiae	sustinentia = of the supporting	=>	sustinentia = of the putting up with
+1	circumueniat	circumvenio, circumvenire, circumveni, circumventus = he/she/it may encircle	=>	circumvenio, circumvenire, circumveni, circumventus = he/she/it may defraud
+1	imputa	imputo, imputare, imputavi, imputatus = (you) charge!	=>	imputo, imputare, imputavi, imputatus = (you) impute!
+1	sustinuistis	sustineo, sustinere, sustinui, sustentus = you all supported (or: you all have supported)	=>	sustineo, sustinere, sustinui, sustentus = you all put up with (or: you all have put up with)
+1	maculat	maculo, maculare, maculavi, maculatus = he/she/it spots	=>	maculo, maculare, maculavi, maculatus = he/she/it pollutes
+1	maculant	maculo, maculare, maculavi, maculatus = they spot	=>	maculo, maculare, maculavi, maculatus = they pollute
+1	maculatam	maculo, maculare, maculavi, maculatus = (having been) spotted	=>	maculo, maculare, maculavi, maculatus = (having been) polluted
+1	aemulare	aemulor, aemulari, aemulatus sum = you ape	=>	aemulor, aemulari, aemulatus sum = you are envious
+1	feriendo	ferio, ferire = by hitting	=>	ferio, ferire = by striking a bargain
+1	dilatus	differo, differre, distuli, dilatus = (having been) postponed	=>	differo, differre, distuli, dilatus = (having been) differed
+1	terent	tero, terere, trivi, tritus = they will rub	=>	tero, terere, trivi, tritus = they will tread
+1	transactas	transigo, transigere, transegi, transactus = (having been) stabbed	=>	transigo, transigere, transegi, transactus = (having been) finished
+1	discerneretur	discerno, discernere, discrevi, discretus = he/she/it would be seen	=>	discerno, discernere, discrevi, discretus = he/she/it would be distinguished
+1	pulmenta	pulmentum, pulmenti = the appetizers (as the subject)	=>	pulmentum, pulmenti = the relishes (as the subject)
+1	feriebant	ferio, ferire = they were hitting	=>	ferio, ferire = they were striking a bargain
+1	praestandam	praesto, praestare, praestavi, praestatus = (needing) to be exceled	=>	praesto, praestare, praestavi, praestatus = (needing) to be furnished
+1	expleuisset	expleo, explere, explevi, expletus = he/she/it would have filled out	=>	expleo, explere, explevi, expletus = he/she/it would have filled
+1	frustum	frustum, frusti = the crumb (as the subject)	=>	frustum, frusti = the pieces (as the subject)
+1	discernebam	discerno, discernere, discrevi, discretus = I was seeing	=>	discerno, discernere, discrevi, discretus = I was distinguishing
+1	stimulos	stimulus, stimuli = the spur (as the subject)	=>	stimulus, stimuli = the prick of torment instrument (as the subject)
+1	discreueras	discerno, discernere, discrevi, discretus = you had seen	=>	discerno, discernere, discrevi, discretus = you had distinguished
+1	ereptum	eripio, eripere, eripui, ereptus = to snatch	=>	eripio, eripere, eripui, ereptus = to rescue
+1	simulataeque	simulo, simulare, simulavi, simulatus = and (having been) imitated	=>	simulo, simulare, simulavi, simulatus = and (having been) pretended
+1	praestandi	praesto, praestare, praestavi, praestatus = of exceling	=>	praesto, praestare, praestavi, praestatus = of furnishing
+1	moliti	molior, moliri, molitus sum = having struggled	=>	molior, moliri, molitus sum = having undertaken
+1	tritas	tero, terere, trivi, tritus = (having been) rubbed	=>	tero, terere, trivi, tritus = (having been) trodden
+1	euacuares	evacuo, evacuare, evacuavi, evacuatus = you would empty	=>	evacuo, evacuare, evacuavi, evacuatus = you would make void
+1	immoratus	moror, morari, moratus sum = having delayed	=>	moror, morari, moratus sum = having stayed
+1	erubescebam	erubesco, erubescere, erubui = I was reddening	=>	erubesco, erubescere, erubui = I was blushing for shame
+1	erueras	eruo, eruere, erui, erutus = you had plucked up	=>	eruo, eruere, erui, erutus = you had delivered
+1	submisso	submitto, submittere, submisi, submissus = (having been) allowed to grow long	=>	submitto, submittere, submisi, submissus = (having been) lowered
+1	refulges	refulgeo, refulgere, refulsi = you flash back	=>	refulgeo, refulgere, refulsi = you shine brightly
+1	eruuntur	eruo, eruere, erui, erutus = they are (being) plucked up	=>	eruo, eruere, erui, erutus = they are (being) delivered
+1	eruerentur	eruo, eruere, erui, erutus = they would be plucked up	=>	eruo, eruere, erui, erutus = they would be delivered
+1	transactam	transigo, transigere, transegi, transactus = (having been) stabbed	=>	transigo, transigere, transegi, transactus = (having been) finished
+1	praebeo	praebeo, praebere, praebui, praebitus = I present forward	=>	praebeo, praebere, praebui, praebitus = I make available
+1	palpa	palpo, palpare, palpavi, palpatus = (you) stroke!	=>	palpo, palpare, palpavi, palpatus = (you) grope!
+1	eripietur	eripio, eripere, eripui, ereptus = he/she/it will be snatched away	=>	eripio, eripere, eripui, ereptus = he/she/it will be rescued
+1	euacuaret	evacuo, evacuare, evacuavi, evacuatus = he/she/it would empty	=>	evacuo, evacuare, evacuavi, evacuatus = he/she/it would make void
+1	praeberem	praebeo, praebere, praebui, praebitus = I would present forward	=>	praebeo, praebere, praebui, praebitus = I would make available
+1	detraherem	detraho, detrahere, detraxi, detractus = I would drag down	=>	detraho, detrahere, detraxi, detractus = I would detract
+1	promptasque	promptus, prompta, promptum = and set forth	=>	promptus, prompta, promptum = and willing
+1	eripiendum	eripio, eripere, eripui, ereptus = (needing) to be snatched away	=>	eripio, eripere, eripui, ereptus = (needing) to be rescued
+1	completumque	compleo, complere, complevi, completus = and to fill	=>	compleo, complere, complevi, completus = and to fulfill
+1	praebentibus	praebeo, praebere, praebui, praebitus = presenting forward	=>	praebeo, praebere, praebui, praebitus = making available
+1	molireris	molior, moliri, molitus sum = you would struggle	=>	molior, moliri, molitus sum = you would undertake
+1	locatiuam	locatiuus = seat	=>	locatiuus = place
+1	refulgentem	refulgeo, refulgere, refulsi = flashing back	=>	refulgeo, refulgere, refulsi = shining brightly
+1	transmittatur	transmitto, transmittere, transmisi, transmissus = he/she/it may be sent across	=>	transmitto, transmittere, transmisi, transmissus = he/she/it may be gone across
+1	transmissa	transmitto, transmittere, transmisi, transmissus = (having been) sent across	=>	transmitto, transmittere, transmisi, transmissus = (having been) gone across
+1	differentis	differo, differre, distuli, dilatus = postponing	=>	differo, differre, distuli, dilatus = differing
+1	manifestissimus	manifestus, manifesta, manifestum = most detected / very detected	=>	manifestus, manifesta, manifestum = most clear / very clear
+1	palpat	palpo, palpare, palpavi, palpatus = he/she/it strokes	=>	palpo, palpare, palpavi, palpatus = he/she/it gropes
+1	incompletus	compleo, complere, complevi, completus = (having been) filled	=>	compleo, complere, complevi, completus = (having been) fulfilled
+1	aggrauabatur	aggravo, aggravare, aggravavi, aggravatus = he/she/it was being aggravated	=>	aggravo, aggravare, aggravavi, aggravatus = he/she/it was being weighed down
+1	aggrauatione	aggravation = at/in aggravating	=>	aggravation = at/in weighing down
+1	derantur	tero, terere, trivi, tritus = they may be rubbed	=>	tero, terere, trivi, tritus = they may be trodden
+1	transmisisset	transmitto, transmittere, transmisi, transmissus = he/she/it would have sent across	=>	transmitto, transmittere, transmisi, transmissus = he/she/it would have gone across
+1	contranititur	nitor, niti, nisus sum = he/she/it presses upon	=>	nitor, niti, nisus sum = he/she/it strives
+1	imputentur	imputo, imputare, imputavi, imputatus = they may be charged	=>	imputo, imputare, imputavi, imputatus = they may be imputed
+1	imputarentur	imputo, imputare, imputavi, imputatus = they would be charged	=>	imputo, imputare, imputavi, imputatus = they would be imputed
+1	angustiabatur	angustio, angustiare, angustiavi, angustiatus = he/she/it was being narrowed	=>	angustio, angustiare, angustiavi, angustiatus = he/she/it was being distressed
+1	praestabatur	praesto, praestare, praestavi, praestatus = he/she/it was being exceled	=>	praesto, praestare, praestavi, praestatus = he/she/it was being furnished
+1	complenda	compleo, complere, complevi, completus = (needing) to be filled	=>	compleo, complere, complevi, completus = (needing) to be fulfilled
+1	explebantur	expleo, explere, explevi, expletus = they were being filled out	=>	expleo, explere, explevi, expletus = they were being filled
+1	simulabat	simulo, simulare, simulavi, simulatus = he/she/it was imitating	=>	simulo, simulare, simulavi, simulatus = he/she/it was pretending
+1	complesse	compleo, complere, complevi, completus = to have filled	=>	compleo, complere, complevi, completus = to have fulfilled
+1	submissam	submitto, submittere, submisi, submissus = (having been) allowed to grow long	=>	submitto, submittere, submisi, submissus = (having been) lowered
+1	manifestiori	manifestus, manifesta, manifestum = more detected / rather detected	=>	manifestus, manifesta, manifestum = more clear / rather clear
+1	aggrauationi	aggravation = to/for the aggravating	=>	aggravation = to/for the weighing down
+1	aggrauatus	aggravo, aggravare, aggravavi, aggravatus = (having been) aggravated	=>	aggravo, aggravare, aggravavi, aggravatus = (having been) weighed down
+1	incedat	incedo, incedere, incessi, incessus = he/she/it may advance	=>	incedo, incedere, incessi, incessus = he/she/it may step
+1	refulserunt	refulgeo, refulgere, refulsi = they flashed back (or: they have flashed back)	=>	refulgeo, refulgere, refulsi = they shone brightly (or: they have shone brightly)
+1	explendae	expleo, explere, explevi, expletus = (needing) to be filled out	=>	expleo, explere, explevi, expletus = (needing) to be filled
+1	aggrauationis	aggravation = of the aggravating	=>	aggravation = of the weighing down
+1	maculetur	maculo, maculare, maculavi, maculatus = he/she/it may be spotted	=>	maculo, maculare, maculavi, maculatus = he/she/it may be polluted
+1	expleantur	expleo, explere, explevi, expletus = they may be filled out	=>	expleo, explere, explevi, expletus = they may be filled
+1	discernimus	discerno, discernere, discrevi, discretus = we see	=>	discerno, discernere, discrevi, discretus = we distinguish
+1	explendas	expleo, explere, explevi, expletus = (needing) to be filled out	=>	expleo, explere, explevi, expletus = (needing) to be filled
+1	euacuarentur	evacuo, evacuare, evacuavi, evacuatus = they would be emptied	=>	evacuo, evacuare, evacuavi, evacuatus = they would be made void
+1	different	differo, differre, distuli, dilatus = they will postpone	=>	differo, differre, distuli, dilatus = they will differ
+1	sustentamento	sustentamentum = to/for the enduring	=>	sustentamentum = to/for the upholding
+1	sustentamentum	sustentamentum = the enduring (as the subject)	=>	sustentamentum = the upholding (as the subject)
+1	construebatur	construo, construere, construxi, constructus = he/she/it was being heaped	=>	construo, construere, construxi, constructus = he/she/it was being made
+1	congesserat	congero, congerere, congessi, congestus = he/she/it had collected	=>	congero, congerere, congessi, congestus = he/she/it had heaped up
+1	construuntur	construo, construere, construxi, constructus = they are (being) heaped	=>	construo, construere, construxi, constructus = they are (being) made
+1	praeberent	praebeo, praebere, praebui, praebitus = they would present forward	=>	praebeo, praebere, praebui, praebitus = they would make available
+1	obit	obeo, obire, obivi, obitus = he/she/it goes to meet	=>	obeo, obire, obivi, obitus = he/she/it dies
+1	obierat	obeo, obire, obivi, obitus = he/she/it had gone to meet	=>	obeo, obire, obivi, obitus = he/she/it had died
+1	euacuationi	evacuation = to/for the emptying	=>	evacuation = to/for the making void
+1	imputando	imputo, imputare, imputavi, imputatus = by charging	=>	imputo, imputare, imputavi, imputatus = by imputing
+1	promptioris	promptus, prompta, promptum = more set forth / rather set forth	=>	promptus, prompta, promptum = more willing / rather willing
+1	sustineretur	sustineo, sustinere, sustinui, sustentus = he/she/it would be supported	=>	sustineo, sustinere, sustinui, sustentus = he/she/it would be put up with
+1	aemulanda	aemulo, aemulare, aemulavi, aemulatus = (needing) to be aped	=>	aemulo, aemulare, aemulavi, aemulatus = (needing) to be been envious
+1	sustineantur	sustineo, sustinere, sustinui, sustentus = they may be supported	=>	sustineo, sustinere, sustinui, sustentus = they may be put up with
+1	euacuatio	evacuatio = the emptying (as the subject)	=>	evacuatio = the making void (as the subject)
+1	palpans	palpo, palpare, palpavi, palpatus = stroking	=>	palpo, palpare, palpavi, palpatus = groping
+1	detrahi	detraho, detrahere, detraxi, detractus = to be dragged down	=>	detraho, detrahere, detraxi, detractus = to be detracted
+1	transigi	transigo, transigere, transegi, transactus = to be stabbed	=>	transigo, transigere, transegi, transactus = to be finished
+1	praebentis	praebeo, praebere, praebui, praebitus = presenting forward	=>	praebeo, praebere, praebui, praebitus = making available
+1	aggrauando	aggravo, aggravare, aggravavi, aggravatus = by aggravating	=>	aggravo, aggravare, aggravavi, aggravatus = by weighing down
+1	acquiescat	acquiesco, acquiescere, acquiei, acquietus = he/she/it may lie with	=>	acquiesco, acquiescere, acquiei, acquietus = he/she/it may acquiesce
+1	discernunt	discerno, discernere, discrevi, discretus = they see	=>	discerno, discernere, discrevi, discretus = they distinguish
+1	discernant	discerno, discernere, discrevi, discretus = they may see	=>	discerno, discernere, discrevi, discretus = they may distinguish
+1	discernenda	discerno, discernere, discrevi, discretus = (needing) to be seen	=>	discerno, discernere, discrevi, discretus = (needing) to be distinguished
+1	incedendo	incedo, incedere, incessi, incessus = by advancing	=>	incedo, incedere, incessi, incessus = by stepping
+1	circumueniendum	circumvenio, circumvenire, circumveni, circumventus = (needing) to be encircled	=>	circumvenio, circumvenire, circumveni, circumventus = (needing) to be defrauded
+1	simulatas	simulo, simulare, simulavi, simulatus = (having been) imitated	=>	simulo, simulare, simulavi, simulatus = (having been) pretended
+1	feriat	ferio, ferire = he/she/it may hit	=>	ferio, ferire = he/she/it may strike a bargain
+1	sustentationi	sustentation = to/for the enduring	=>	sustentation = to/for the upholding
+1	iffideles	infidelis, infidele = treacherous	=>	infidelis, infidele = unbelieving
+1	praestando	praesto, praestare, praestavi, praestatus = by exceling	=>	praesto, praestare, praestavi, praestatus = by furnishing
+1	detrahentium	detraho, detrahere, detraxi, detractus = dragging down	=>	detraho, detrahere, detraxi, detractus = detracting
+1	aggrauantes	aggravo, aggravare, aggravavi, aggravatus = aggravating	=>	aggravo, aggravare, aggravavi, aggravatus = weighing down
+1	detractorum	detraho, detrahere, detraxi, detractus = (having been) dragged down	=>	detraho, detrahere, detraxi, detractus = (having been) detracted
+1	differs	differo, differre, distuli, dilatus = you postpone	=>	differo, differre, distuli, dilatus = you differ
+1	dedicant	dedico, dedicare, dedicavi, dedicatus = they declare	=>	dedico, dedicare, dedicavi, dedicatus = they dedicate
+1	differuntur	differo, differre, distuli, dilatus = they are (being) postponed	=>	differo, differre, distuli, dilatus = they are (being) differed
+1	praestauit	praesto, praestare, praestavi, praestatus = he/she/it exceled (or: he/she/it has exceled)	=>	praesto, praestare, praestavi, praestatus = he/she/it furnished (or: he/she/it has furnished)
+1	immorata	moror, morari, moratus sum = having delayed	=>	moror, morari, moratus sum = having stayed
+1	dedicatis	dedico, dedicare, dedicavi, dedicatus = you all declare	=>	dedico, dedicare, dedicavi, dedicatus = you all dedicate
+1	simulando	simulo, simulare, simulavi, simulatus = by imitating	=>	simulo, simulare, simulavi, simulatus = by pretending
+1	opte	optus = power	=>	optus = resources
+1	aggrauant	aggravo, aggravare, aggravavi, aggravatus = they aggravate	=>	aggravo, aggravare, aggravavi, aggravatus = they weigh down
+1	terio	terio = the rubbing (as the subject)	=>	terio = the treading (as the subject)
+1	simulauit	simulo, simulare, simulavi, simulatus = he/she/it imitated (or: he/she/it has imitated)	=>	simulo, simulare, simulavi, simulatus = he/she/it pretended (or: he/she/it has pretended)
+1	simulent	simulo, simulare, simulavi, simulatus = they may imitate	=>	simulo, simulare, simulavi, simulatus = they may pretend
+1	simulandi	simulo, simulare, simulavi, simulatus = of imitating	=>	simulo, simulare, simulavi, simulatus = of pretending
+1	obstupescibilis	obstupescibilis = being stupefied	=>	obstupescibilis = being astounded
+1	feriunt	ferio, ferire = they hit	=>	ferio, ferire = they strike a bargain
+1	mnititur	nitor, niti, nisus sum = he/she/it presses upon	=>	nitor, niti, nisus sum = he/she/it strives
+1	transmittant	transmitto, transmittere, transmisi, transmissus = they may send across	=>	transmitto, transmittere, transmisi, transmissus = they may go across
+1	erubescibilia	erubescibilis = reddening	=>	erubescibilis = blushing for shame
+1	praestabunt	praesto, praestare, praestavi, praestatus = they will excel	=>	praesto, praestare, praestavi, praestatus = they will furnish
+1	nisu	nitor, niti, nisus sum = to press	=>	nitor, niti, nisus sum = to strive
+1	construere	construo, construere, construxi, constructus = to heap	=>	construo, construere, construxi, constructus = to make
+1	ortale	ortalis = rising	=>	ortalis = birth
+1	acquiescerent	acquiesco, acquiescere, acquiei, acquietus = they would lie with	=>	acquiesco, acquiescere, acquiei, acquietus = they would acquiesce
+1	sustentant	sustento, sustentare, sustentavi, sustentatus = they endure	=>	sustento, sustentare, sustentavi, sustentatus = they uphold
+1	constructiuae	construo, construere, construxi, constructus = or (having been) heaped	=>	construo, construere, construxi, constructus = or (having been) made
+1	ueli	velum, veli = of the sail	=>	velum, veli = of the curtain
+1	submissum	submitto, submittere, submisi, submissus = to allow	=>	submitto, submittere, submisi, submissus = to lower
+1	refulgentiam	refulgentia = the flashing back (as the object)	=>	refulgentia = the shining brightly (as the object)
+1	sustinendam	sustineo, sustinere, sustinui, sustentus = (needing) to be supported	=>	sustineo, sustinere, sustinui, sustentus = (needing) to be put up with
+1	transigitur	transigo, transigere, transegi, transactus = he/she/it is (being) stabbed	=>	transigo, transigere, transegi, transactus = he/she/it is (being) finished
+1	sustentarent	sustento, sustentare, sustentavi, sustentatus = they would endure	=>	sustento, sustentare, sustentavi, sustentatus = they would uphold
+1	simulatae	simulo, simulare, simulavi, simulatus = (having been) imitated	=>	simulo, simulare, simulavi, simulatus = (having been) pretended
+1	congeras	congero, congerere, congessi, congestus = you may collect	=>	congero, congerere, congessi, congestus = you may heap up
+1	discernendam	discerno, discernere, discrevi, discretus = (needing) to be seen	=>	discerno, discernere, discrevi, discretus = (needing) to be distinguished
+1	dedicent	dedico, dedicare, dedicavi, dedicatus = they may declare	=>	dedico, dedicare, dedicavi, dedicatus = they may dedicate
+1	incedimus	incedo, incedere, incessi, incessus = we advance	=>	incedo, incedere, incessi, incessus = we step
+1	praebendus	praebeo, praebere, praebui, praebitus = (needing) to be presented forward	=>	praebeo, praebere, praebui, praebitus = (needing) to be made available
+1	praestitis	praesto, praestare, praestiti, praestitus = (having been) exceled	=>	praesto, praestare, praestiti, praestitus = (having been) furnished
+1	innoxiam	innoxius, innoxia, innoxium = harmless	=>	innoxius, innoxia, innoxium = innocent
+1	eter	tero, terere, trivi, tritus = (you) rub!	=>	tero, terere, trivi, tritus = (you) tread!
+1	teri	tero, terere, trivi, tritus = to be rubbed	=>	tero, terere, trivi, tritus = to be trodden
+1	transmissam	transmitto, transmittere, transmisi, transmissus = (having been) sent across	=>	transmitto, transmittere, transmisi, transmissus = (having been) gone across
+1	refulgere	refulgeo, refulgere, refulsi = to flash back	=>	refulgeo, refulgere, refulsi = to shine brightly
+1	interue	tero, terere, trivi, tritus = or (you) rub!	=>	tero, terere, trivi, tritus = or (you) tread!
+1	erubuisse	erubesco, erubescere, erubui = to have reddened	=>	erubesco, erubescere, erubui = to have blushed for shame
+1	derent	tero, terere, trivi, tritus = they will rub	=>	tero, terere, trivi, tritus = they will tread
+1	maculari	maculo, maculare, maculavi, maculatus = to be spotted	=>	maculo, maculare, maculavi, maculatus = to be polluted
+1	incessit	incedo, incedere, incessi, incessus = he/she/it advanced (or: he/she/it has advanced)	=>	incedo, incedere, incessi, incessus = he/she/it stepped (or: he/she/it has stepped)
+1	hospitiolum	hospitiolum = the hospitality (as the subject)	=>	hospitiolum = the lodging (as the subject)
+1	sustentando	sustento, sustentare, sustentavi, sustentatus = by enduring	=>	sustento, sustentare, sustentavi, sustentatus = by upholding
+1	opina	opina = the power (as the subject)	=>	opina = the resources (as the subject)
+1	obstupescentem	obstupesco, obstupescere, obstupui = being stupefied	=>	obstupesco, obstupescere, obstupui = being astounded
+1	aemularentur	aemulor, aemulari, aemulatus sum = they would ape	=>	aemulor, aemulari, aemulatus sum = they would be envious
+1	distulerunt	differo, differre, distuli, dilatus = they postponed (or: they have postponed)	=>	differo, differre, distuli, dilatus = they differed (or: they have differed)
+1	eripiebat	eripio, eripere, eripui, ereptus = he/she/it was snatching away	=>	eripio, eripere, eripui, ereptus = he/she/it was rescuing
+1	differebatur	differo, differre, distuli, dilatus = he/she/it was being postponed	=>	differo, differre, distuli, dilatus = he/she/it was being differed
+1	trii	tero, terere, trivi, tritus = I rubbed (or: I have rubbed)	=>	tero, terere, trivi, tritus = I trod (or: I have trodden)
+1	praestitam	praesto, praestare, praestiti, praestitus = (having been) exceled	=>	praesto, praestare, praestiti, praestitus = (having been) furnished
+1	palpantium	palpo, palpare, palpavi, palpatus = stroking	=>	palpo, palpare, palpavi, palpatus = groping
+1	euacuare	evacuo, evacuare, evacuavi, evacuatus = to empty	=>	evacuo, evacuare, evacuavi, evacuatus = to make void
+1	teram	tero, terere, trivi, tritus = I will rub	=>	tero, terere, trivi, tritus = I will tread
+1	contranitantur	nitor, niti, nisus sum = they may press upon	=>	nitor, niti, nisus sum = they may strive
+1	moriuis	moriuus = delaying	=>	moriuus = staying
+1	eruta	eruo, eruere, erui, erutus = (having been) plucked up	=>	eruo, eruere, erui, erutus = (having been) delivered
+1	sustentante	sustento, sustentare, sustentavi, sustentatus = enduring	=>	sustento, sustentare, sustentavi, sustentatus = upholding
+1	imputatum	imputo, imputare, imputavi, imputatus = to charge	=>	imputo, imputare, imputavi, imputatus = to impute
+1	dedicatus	dedico, dedicare, dedicavi, dedicatus = (having been) declared	=>	dedico, dedicare, dedicavi, dedicatus = (having been) dedicated
+1	dedicata	dedico, dedicare, dedicavi, dedicatus = (having been) declared	=>	dedico, dedicare, dedicavi, dedicatus = (having been) dedicated
+1	euacuauit	evacuo, evacuare, evacuavi, evacuatus = he/she/it emptied (or: he/she/it has emptied)	=>	evacuo, evacuare, evacuavi, evacuatus = he/she/it made void (or: he/she/it has made void)
+1	detrahebatur	detraho, detrahere, detraxi, detractus = he/she/it was being dragged down	=>	detraho, detrahere, detraxi, detractus = he/she/it was being detracted
+1	terendo	tero, terere, trivi, tritus = by rubbing	=>	tero, terere, trivi, tritus = by treading
+1	tritae	tero, terere, trivi, tritus = (having been) rubbed	=>	tero, terere, trivi, tritus = (having been) trodden
+1	sustinuisse	sustineo, sustinere, sustinui, sustentus = to have supported	=>	sustineo, sustinere, sustinui, sustentus = to have put up with
+1	criminum	crimen, criminis = of the indictments	=>	crimen, criminis = of the crimes
+1	transmisit	transmitto, transmittere, transmisi, transmissus = he/she/it sent across (or: he/she/it has sent across)	=>	transmitto, transmittere, transmisi, transmissus = he/she/it went across (or: he/she/it has gone across)
+1	transmittere	transmitto, transmittere, transmisi, transmissus = to send across	=>	transmitto, transmittere, transmisi, transmissus = to go across
+1	expletam	expleo, explere, explevi, expletus = (having been) filled out	=>	expleo, explere, explevi, expletus = (having been) filled
+1	transmissum	transmitto, transmittere, transmisi, transmissus = to send	=>	transmitto, transmittere, transmisi, transmissus = to go
+1	transmittebant	transmitto, transmittere, transmisi, transmissus = they were sending across	=>	transmitto, transmittere, transmisi, transmissus = they were going across
+1	dedicare	dedico, dedicare, dedicavi, dedicatus = to declare	=>	dedico, dedicare, dedicavi, dedicatus = to dedicate
+1	sustenta	sustineo, sustinere, sustinui, sustentus = (having been) supported	=>	sustineo, sustinere, sustinui, sustentus = (having been) put up with
+1	praeberetur	praebeo, praebere, praebui, praebitus = he/she/it would be presented forward	=>	praebeo, praebere, praebui, praebitus = he/she/it would be made available
+1	praestaretur	praesto, praestare, praestavi, praestatus = he/she/it would be exceled	=>	praesto, praestare, praestavi, praestatus = he/she/it would be furnished
+1	sustineatur	sustineo, sustinere, sustinui, sustentus = he/she/it may be supported	=>	sustineo, sustinere, sustinui, sustentus = he/she/it may be put up with
+1	submittitur	submitto, submittere, submisi, submissus = he/she/it is (being) allowed to grow long	=>	submitto, submittere, submisi, submissus = he/she/it is (being) lowered
+1	refulgebat	refulgeo, refulgere, refulsi = he/she/it was flashing back	=>	refulgeo, refulgere, refulsi = he/she/it was shining brightly
+1	differantur	differo, differre, distuli, dilatus = they may be postponed	=>	differo, differre, distuli, dilatus = they may be differed
+1	praestent	praesto, praestare, praestavi, praestatus = they may excel	=>	praesto, praestare, praestavi, praestatus = they may furnish
+1	expleatur	expleo, explere, explevi, expletus = he/she/it may be filled out	=>	expleo, explere, explevi, expletus = he/she/it may be filled
+1	palpanti	palpo, palpare, palpavi, palpatus = stroking	=>	palpo, palpare, palpavi, palpatus = groping
+1	palpabilis	palpabilis = stroking	=>	palpabilis = groping
+1	palpetur	palpo, palpare, palpavi, palpatus = he/she/it may be stroked	=>	palpo, palpare, palpavi, palpatus = he/she/it may be groped
+1	coope	ops, opis = by/with/from the power	=>	ops, opis = by/with/from the resources
+1	detraheretur	detraho, detrahere, detraxi, detractus = he/she/it would be dragged down	=>	detraho, detrahere, detraxi, detractus = he/she/it would be detracted
+1	sensumque	sensus, sensus = and the feeling (as the object)	=>	sensus, sensus = and the understanding (as the object)
+1	praebeatur	praebeo, praebere, praebui, praebitus = he/she/it may be presented forward	=>	praebeo, praebere, praebui, praebitus = he/she/it may be made available
+1	construendum	construo, construere, construxi, constructus = (needing) to be heaped	=>	construo, construere, construxi, constructus = (needing) to be made
+1	maledictace	maledictac = insult	=>	maledictac = curse
+1	sustinenti	sustineo, sustinere, sustinui, sustentus = supporting	=>	sustineo, sustinere, sustinui, sustentus = putting up with
+1	sustinerent	sustineo, sustinere, sustinui, sustentus = they would support	=>	sustineo, sustinere, sustinui, sustentus = they would put up with
+1	eriperentur	eripio, eripere, eripui, ereptus = they would be snatched away	=>	eripio, eripere, eripui, ereptus = they would be rescued
+1	moretur	moror, morari, moratus sum = he/she/it may delay	=>	moror, morari, moratus sum = he/she/it may stay
+1	languorum	languor, languoris = of the faintnesses	=>	languor, languoris = of the sicknesses
+1	manifestioribus	manifestus, manifesta, manifestum = more detected / rather detected	=>	manifestus, manifesta, manifestum = more clear / rather clear
+1	molorem	molor = the struggling (as the object)	=>	molor = the undertaking (as the object)
+1	eru	eruo, eruere, erui, erutus = (you) pluck up!	=>	eruo, eruere, erui, erutus = (you) deliver!
+1	emorabitur	moror, morari, moratus sum = he/she/it will delay	=>	moror, morari, moratus sum = he/she/it will stay
+1	differamus	differo, differre, distuli, dilatus = we may postpone	=>	differo, differre, distuli, dilatus = we may differ
+1	complendas	compleo, complere, complevi, completus = (needing) to be filled	=>	compleo, complere, complevi, completus = (needing) to be fulfilled
+1	explebitur	expleo, explere, explevi, expletus = he/she/it will be filled out	=>	expleo, explere, explevi, expletus = he/she/it will be filled
+1	discretiua	discretiuus = seeing	=>	discretiuus = distinguishing
+1	sustinendos	sustineo, sustinere, sustinui, sustentus = (needing) to be supported	=>	sustineo, sustinere, sustinui, sustentus = (needing) to be put up with
+1	uila	villa, villae = the farm home (as the subject)	=>	villa, villae = the village (as the subject)
+1	lactitia	lactitium = the enticings (as the subject)	=>	lactitium = the giving sucks (as the subject)
+1	opi	ops, opis = to/for the power	=>	ops, opis = to/for the resources
+1	sensisis	sensis = of the feeling	=>	sensis = of the understanding
+1	thronis	thronus, throni = to/for the Lamentations	=>	thronus, throni = to/for the thrones
+1	sustentemus	sustento, sustentare, sustentavi, sustentatus = we may endure	=>	sustento, sustentare, sustentavi, sustentatus = we may uphold
+1	sustentantes	sustento, sustentare, sustentavi, sustentatus = enduring	=>	sustento, sustentare, sustentavi, sustentatus = upholding
+1	sustentabantur	sustento, sustentare, sustentavi, sustentatus = they were being endured	=>	sustento, sustentare, sustentavi, sustentatus = they were being upheld
+1	molientes	molior, moliri, molitus sum = struggling	=>	molior, moliri, molitus sum = undertaking
+1	discernendis	discerno, discernere, discrevi, discretus = (needing) to be seen	=>	discerno, discernere, discrevi, discretus = (needing) to be distinguished
+1	comcompleretur	compleo, complere, complevi, completus = he/she/it would be filled	=>	compleo, complere, complevi, completus = he/she/it would be fulfilled
+1	palpatus	palpo, palpare, palpavi, palpatus = (having been) stroked	=>	palpo, palpare, palpavi, palpatus = (having been) groped
+1	uilam	villa, villae = the farm home (as the object)	=>	villa, villae = the village (as the object)
+1	lactet	lacto, lactare, lactavi, lactatus = he/she/it may entice	=>	lacto, lactare, lactavi, lactatus = he/she/it may give suck
+1	dilati	differo, differre, distuli, dilatus = (having been) postponed	=>	differo, differre, distuli, dilatus = (having been) differed
+1	euacuentur	evacuo, evacuare, evacuavi, evacuatus = they may be emptied	=>	evacuo, evacuare, evacuavi, evacuatus = they may be made void
