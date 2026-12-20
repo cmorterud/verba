@@ -20,6 +20,18 @@
   for (const w of "a ab abs de e ex cum sine pro prae coram tenus palam".split(" ")) PREP[w] = "ABL";
   for (const w of ("ad ante apud adversus circa circum contra erga extra infra inter intra iuxta ob penes per post praeter prope propter secundum supra trans ultra circiter cis citra versus").split(" ")) PREP[w] = "ACC";
   const prepOf = (w) => (w ? PREP[norm(w)] || "" : "");
+  // in/sub/super/subter take the accusative or the ablative. Which one depends on the meaning, so
+  // nothing is guessed: after one of them a word keeps only its accusative and ablative readings
+  // (a nominative or genitive reading is out), and stays striped if it can be both.
+  const TWO = new Set(["in", "sub", "super", "subter"]);
+  const twoOf = (w) => !!w && TWO.has(norm(w));
+  function twoCase(ctx, E) {
+    const nb = ctx && ctx.nb;
+    if (!nb) return false;
+    if (twoOf(nb[1])) return true;
+    if (!nb[1] || !twoOf(nb.before)) return false;
+    return (E || en).analyze(nb[1]).map(reading).filter(Boolean).some((r) => r.c === "ACC" || r.c === "ABL");
+  }
   // The case the preposition just before a word fixes: "post me" (acc), "a me" (abl), and the word
   // after an adjective or noun that follows the preposition ("cum amico meo": meo is ablative too).
   // ctx.nb = [the word after, the word before], .before = the one before that.
@@ -109,6 +121,9 @@
     if (pc) {
       const fit = rs.filter((r) => r.c === pc);
       if (fit.length) rs = fit;
+    } else if (twoCase(ctx, E)) {
+      const fit = rs.filter((r) => r.c === "ACC" || r.c === "ABL");
+      if (fit.length) rs = fit;
     }
     return hintFor(rs);
   }
@@ -145,7 +160,7 @@
 
   let context = null;
   const api = {
-    describe, prepCase, setEngine(e) { en = e; if (typeof document !== "undefined") apply(); },
+    describe, prepCase, twoCase, setEngine(e) { en = e; if (typeof document !== "undefined") apply(); },
     // fn(el) -> { nb, tag }: the page tells the marks where a word stands (app.js)
     setContext(fn) { context = fn; },
     // redraw the marks (a tags file arrived)
@@ -179,7 +194,7 @@
     const w = el.textContent;
     const ctx = context ? context(el) : null;
     // the context changes the marks only for a tagged word or one next to a form of esse
-    const k = norm(w) + (ctx ? "|" + (ctx.tag || "") + "|" + ctx.nb.map((x, i) => (V.isEsse(x) ? i + norm(x) : "")).join(",") + (ctx.nb[1] ? "|" + (prepOf(ctx.nb[1]) || (prepOf(ctx.nb.before) ? "2" + norm(ctx.nb[1]) + prepOf(ctx.nb.before) : "")) : "") + (ctx.nb.before && V.isEsse(ctx.nb[1]) ? "|" + norm(ctx.nb.before) : "") : "");
+    const k = norm(w) + (ctx ? "|" + (ctx.tag || "") + "|" + ctx.nb.map((x, i) => (V.isEsse(x) ? i + norm(x) : "")).join(",") + (ctx.nb[1] ? "|" + (prepOf(ctx.nb[1]) || (twoOf(ctx.nb[1]) ? "T" : "") || (twoOf(ctx.nb.before) ? "T" + norm(ctx.nb[1]) : "") || (prepOf(ctx.nb.before) ? "2" + norm(ctx.nb[1]) + prepOf(ctx.nb.before) : "")) : "") + (ctx.nb.before && V.isEsse(ctx.nb[1]) ? "|" + norm(ctx.nb.before) : "") : "");
     let d = cache.get(k);
     if (d === undefined) {
       try { d = describe(w, null, ctx); } catch (e) { d = null; }
