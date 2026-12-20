@@ -36,7 +36,7 @@ function readTreebank(dir) {
       const c = line.split("\t");
       if (!/^\d+$/.test(c[0])) continue;   // no multiword or empty nodes
       const m = /Ref=([A-Z0-9]+)_(\d+)\.(\d+)/.exec(c[9]);
-      cur.toks.push({ id: +c[0], form: c[1], head: +c[6], rel: c[7], upos: c[3], ref: m && BOOK[m[1]] ? `${BOOK[m[1]]} ${m[2]}:${m[3]}` : null });
+      cur.toks.push({ id: +c[0], form: c[1], head: +c[6], rel: c[7], upos: c[3], feats: c[5], ref: m && BOOK[m[1]] ? `${BOOK[m[1]]} ${m[2]}:${m[3]}` : null });
     }
   }
   return out;

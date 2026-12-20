@@ -658,7 +658,38 @@ function neighbors(span) {
   return out;
 }
 // what the case marks need to know about a word's place (marks.js)
-VerbaMarks.setContext((el) => ({ nb: neighbors(el), tag: el.closest("#gText, #sText") ? tagAt(wordPlace(el)) : null }));
+VerbaMarks.setContext((el) => ({ nb: neighbors(el), tag: el.closest("#gText, #sText") ? tagAt(wordPlace(el)) : null, want: sentenceWant(el) }));
+// What the sentence says each word's case is (casectx.js): from the model's parse where the verse has one,
+// else from the rules' subjects and objects. Worked out once per paragraph, with the marks.
+const wantCache = new WeakMap();
+function sentenceWant(el) {
+  if (!window.VerbaCaseCtx || !en) return null;
+  const para = el.closest("[data-k]:not(.w)");
+  if (!para) return null;
+  const at = wordPlace(el);
+  const pf = at && parseFiles.get(at.text + "/" + at.book), pieces = pf && pf[at.k];
+  let c = wantCache.get(para);
+  if (!c || c.parsed !== !!pieces) {
+    c = { parsed: !!pieces, w: [] };
+    try {
+      const { words, punct } = paraWords(para);
+      const rs = words.map((w) => VerbaBreakdown.readings(en, L, en.analyze(w)));
+      const covered = new Array(words.length).fill(false);
+      for (const p of pieces || []) {
+        if (p.t.length !== p.w[1] - p.w[0] + 1 || p.w[1] >= words.length) continue;
+        VerbaCaseCtx.resolveParse(p.t, words.slice(p.w[0], p.w[1] + 1), rs.slice(p.w[0], p.w[1] + 1)).forEach((x, k) => { c.w[p.w[0] + k] = x; covered[p.w[0] + k] = true; });
+      }
+      // sentences the parse leaves out: the rules (not on the verses of a parse, where they would second-guess it)
+      for (let i = 0; i < words.length;) {
+        const [lo, hi] = VerbaBreakdown.sentenceSpan(punct, i);
+        if (!covered.slice(lo, hi + 1).some(Boolean)) VerbaCaseCtx.resolveAuto(VerbaBreakdown.auto(words, rs, punct, lo, hi), words, rs, c.w);
+        i = hi + 1;
+      }
+    } catch (e) { c.w = []; }
+    wantCache.set(para, c);
+  }
+  return (at && c.w[at.i]) || null;
+}
 function tagAt(at) {
   const t = at && tagFiles.get(at.text + "/" + at.book);
   return (t && t[at.k] && t[at.k][at.i]) || null;
@@ -676,7 +707,7 @@ function loadBreakdowns(text, book) {
   // machine parses (<text>/parse/<book>.json, from tools/breakdown/export_parse.js), the fallback
   // between a written breakdown and the rules
   if (!parseIndex.has(text)) parseIndex.set(text, getJSON(text + "/parse/index.json").catch(() => []));
-  parseIndex.get(text).then((list) => { if (list.includes(book)) getJSON(text + "/parse/" + book + ".json").then((t) => parseFiles.set(k, t), () => {}); });
+  parseIndex.get(text).then((list) => { if (list.includes(book)) getJSON(text + "/parse/" + book + ".json").then((t) => { parseFiles.set(k, t); VerbaMarks.refresh(); }, () => {}); });
 }
 const parseIndex = new Map(), parseFiles = new Map();
 // a paragraph's words and what follows each: "." (a stop), "," or ""

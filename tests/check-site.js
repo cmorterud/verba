@@ -24,7 +24,7 @@ const read = (rel) => fs.readFileSync(file(rel), "utf8");
 
 // ---------- the files every visit needs ----------
 for (const f of ["index.html", "404.html", "sitemap.xml", "robots.txt", "app.js", "app.css", "site.js", "lookup.js", "engine.js",
-  "english.js", "grammar.js", "marks.js", "cards.js", "wordlist.json", "examples.json", "tags.js", "breakdown.js", "parsecheck.js", "data.json", "bible/books.json", "confessions/books.json", "summa/index.json", "scg/index.json",
+  "english.js", "grammar.js", "marks.js", "cards.js", "wordlist.json", "examples.json", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "data.json", "bible/books.json", "confessions/books.json", "summa/index.json", "scg/index.json",
   "bible/scan/index.json", "confessions/scan/index.json", "summa/scan/index.json", "scg/scan/index.json"]) {
   if (!exists(f)) fail(`missing ${f}`);
 }
