@@ -128,7 +128,8 @@ function submit(dir, pass) {
   let failed = 0;
   for (const c of todo) {
     // re-check before every chunk, so a chunk that bills more than estimated stops the rest
-    const now = committed(dir, m) + (e.usd / todo.length) * MARGIN;
+    const mine = totalEstimate(dir, m, pass, (x) => x === c).usd;   // this chunk's own estimate, not an average
+    const now = committed(dir, m) + mine * MARGIN;
     if (!opt.mock && now > Number(opt["max-cost"])) { console.log(`stopping before ${c.name}: ${L.fmtUsd(now)} would pass the cap`); failed++; break; }
     console.log(`--- ${c.name}`);
     if (!batch(["submit", chunkDir(dir, c), "--pass", String(pass), ...(opt.yes ? ["--yes"] : [])])) { failed++; console.log(`${c.name} was not submitted; run the same command again to retry it`); }
