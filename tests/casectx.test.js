@@ -50,3 +50,20 @@ test("casectx: when the sentence's answer fits no reading, the marks stay as the
     amo -1 root VERB`);
   assert.deepStrictEqual(cases(words, w, 0), M.describe("rosae", H.en).cases);
 });
+
+test("casectx: a word that goes with a vocative is vocative too (fratres mei)", () => {
+  const { words, w } = want(`
+    existimate -1 root VERB
+    fratres 0 vocative NOUN
+    mei 1 det DET`);
+  assert.deepStrictEqual(cases(words, w, 1), ["VOC"]);
+  assert.deepStrictEqual(cases(words, w, 2), ["VOC"]);
+});
+test("marks: existimate / laudate are commands (verbs), not vocative participles", () => {
+  for (const x of ["existimate", "laudate"]) {
+    const d = M.describe(x, H.en);
+    assert.strictEqual(d.verb, true, x);
+  }
+  // the sentence may still call a participle form a vocative
+  assert.deepStrictEqual(M.describe("dilecte", H.en).cases.includes("VOC"), true);
+});
