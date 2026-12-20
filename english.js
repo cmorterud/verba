@@ -46,6 +46,19 @@
     return v + "s";
   }
 
+
+  // ---- numbers: cardinal word -> ordinal / distributive / adverb ----
+  const ORDINAL = { one: "first", two: "second", three: "third", four: "fourth", five: "fifth", six: "sixth", seven: "seventh", eight: "eighth", nine: "ninth", ten: "tenth", eleven: "eleventh", twelve: "twelfth", thirteen: "thirteenth", fourteen: "fourteenth", fifteen: "fifteenth", sixteen: "sixteenth", seventeen: "seventeenth", eighteen: "eighteenth", nineteen: "nineteenth", twenty: "twentieth", thirty: "thirtieth", forty: "fortieth", fifty: "fiftieth", sixty: "sixtieth", seventy: "seventieth", eighty: "eightieth", ninety: "ninetieth", hundred: "hundredth", thousand: "thousandth" };
+  const TIMES = { one: "once", two: "twice", three: "three times" };
+  function numberForm(gloss, sort) {
+    const m = /^(.*?)([a-z]+)$/.exec(String(gloss || "").trim());
+    if (!m || !ORDINAL[m[2]]) return gloss;
+    if (sort === "ORD") return "the " + m[1] + ORDINAL[m[2]];
+    if (sort === "DIST") return gloss + " each";
+    const whole = String(gloss).trim();
+    return TIMES[whole] || whole + " times";
+  }
+
   // ---- gloss extraction ----
   function firstGloss(mean) {
     let m = (mean || "")
@@ -355,6 +368,9 @@
     }
     const pos = r.u ? r.u.pos : r.x ? r.x.pos : e.pos;
     const a = r.u ? r.u.a : r.x ? r.x.a : {};
+    // Whitaker gives one cardinal meaning ("three") to a number's every form; the stem the form uses
+    // (ordinal, distributive, adverb) says "third", "three each", "three times" (tertius is not "three")
+    if (pos === "NUM" && a.sort && /^(ORD|DIST|ADVERB)$/.test(a.sort)) gloss = numberForm(gloss, a.sort);
     const kind = r.u ? r.u.a.kind : e && e.a.kind;
     const deponent = kind === "DEP";
     const push = (k) => {

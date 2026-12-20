@@ -1,0 +1,226 @@
+225 of 92323 distinct words changed (61137 uses)
+22159	de	de = down from	=>	de = from
+14565	enim	enim = namely	=>	enim = for
+6268	propter	propter = near	=>	propter = because of
+5162	nisi	nisi = if not	=>	nisi = unless
+3559	tertium	tertius = three	=>	tertius = the third
+1350	tertio	tertius = to/for three	=>	tertius = to/for the third
+1123	quartum	quartus = four	=>	quartus = the fourth
+686	quarto	quartus = to/for four	=>	quartus = to/for the fourth
+516	quintum	quintus = five	=>	quintus = the fifth
+412	donec	donec = while	=>	donec = until
+402	an	an = can it be that	=>	an = or
+373	tertia	tertius = three	=>	tertius = the third
+329	quinto	quintus = to/for five	=>	quintus = to/for the fifth
+323	sextum	sextus = six	=>	sextus = the sixth
+259	sexto	sextus = to/for six	=>	sextus = to/for the sixth
+250	septimo	septimus = to/for seven	=>	septimus = to/for the seventh
+192	semel	un = one	=>	un = once
+192	septimum	septimus = seven	=>	septimus = the seventh
+165	octauo	octavus = to/for eight	=>	octavus = to/for the eighth
+162	uae	vae = alas	=>	vae = woe
+154	octauum	octavus = eight	=>	octavus = the eighth
+113	decimas	decimus = ten	=>	decimus = the tenth
+112	trans	trans = across	=>	trans = beyond
+97	quarta	quartus = four	=>	quartus = the fourth
+95	tertius	tertius = three	=>	tertius = the third
+89	bis	du = two	=>	du = twice
+78	nono	nonus = to/for nine	=>	nonus = to/for the ninth
+78	etenim	etenim = and indeed	=>	etenim = for
+77	insuper	insuper = above	=>	insuper = moreover
+77	nonum	nonus = nine	=>	nonus = the ninth
+75	decimo	decimus = to/for ten	=>	decimus = to/for the tenth
+65	decimum	decimus = ten	=>	decimus = the tenth
+62	quinta	quintus = five	=>	quintus = the fifth
+61	tertiam	tertius = three	=>	tertius = the third
+59	decimae	decimus = of ten	=>	decimus = of the tenth
+54	sexta	sextus = six	=>	sextus = the sixth
+52	siquidem	siquidem = accordingly	=>	siquidem = since
+51	septima	septimus = seven	=>	septimus = the seventh
+43	duodecimo	duodecimus = to/for twelve	=>	duodecimus = to/for the twelfth
+42	ter	tr = three	=>	tr = three times
+42	undecimo	undecimus = to/for eleven	=>	undecimus = to/for the eleventh
+41	decimam	decimus = ten	=>	decimus = the tenth
+39	quartus	quartus = four	=>	quartus = the fourth
+35	septies	septem = seven	=>	septem = seven times
+34	quartam	quartus = four	=>	quartus = the fourth
+32	uigesimo	vicesimus = to/for twenty	=>	vicesimus = to/for the twentieth
+31	septimus	septimus = seven	=>	septimus = the seventh
+31	tertiae	tertius = of three	=>	tertius = of the third
+28	decima	decimus = ten	=>	decimus = the tenth
+28	quartadecima	quartadecimus = fourteen	=>	quartadecimus = the fourteenth
+27	octaua	octavus = eight	=>	octavus = the eighth
+27	centesimo	centesimus = to/for one hundred	=>	centesimus = to/for the one hundredth
+26	decimarum	decimus = of ten	=>	decimus = of the tenth
+23	quintus	quintus = five	=>	quintus = the fifth
+23	sextus	sextus = six	=>	sextus = the sixth
+22	undecimum	undecimus = eleven	=>	undecimus = the eleventh
+21	uigesima	vicesimus = twenty	=>	vicesimus = the twentieth
+20	nonam	nonus = nine	=>	nonus = the ninth
+19	tertii	tertius = of three	=>	tertius = of the third
+18	trigesimo	trigesimus = to/for thirty	=>	trigesimus = to/for the thirtieth
+17	quintadecima	quintadecimus = fifteen	=>	quintadecimus = the fifteenth
+15	quintam	quintus = five	=>	quintus = the fifth
+15	septimi	septimus = of seven	=>	septimus = of the seventh
+14	decimis	decimus = to/for ten	=>	decimus = to/for the tenth
+14	octauus	octavus = eight	=>	octavus = the eighth
+14	nona	nonus = nine	=>	nonus = the ninth
+14	duodecimum	duodecimus = twelve	=>	duodecimus = the twelfth
+13	quadragesimo	quadragesimus = to/for forty	=>	quadragesimus = to/for the fortieth
+13	decies	decem = ten	=>	decem = ten times
+13	sextam	sextus = six	=>	sextus = the sixth
+12	tertiadecima	tertius = three	=>	tertius = the third
+10	tertiodecimo	tertius = to/for three	=>	tertius = to/for the third
+10	septimae	septimus = of seven	=>	septimus = of the seventh
+9	quamobrem	quamobrem = why	=>	quamobrem = therefore
+9	quinquagesimum	quinquagesimus = fifty	=>	quinquagesimus = the fiftieth
+9	trigesimum	trigesimus = thirty	=>	trigesimus = the thirtieth
+9	centesimum	centesimus = one hundred	=>	centesimus = the one hundredth
+8	septena	septeni = seven	=>	septeni = seven each
+8	quintodecimo	quintus = to/for five	=>	quintus = to/for the fifth
+8	quinquagenos	quinquageni = fifty	=>	quinquageni = fifty each
+8	quinquagesimo	quinquagesimus = to/for fifty	=>	quinquagesimus = to/for the fiftieth
+8	decimus	decimus = ten	=>	decimus = the tenth
+8	centena	centeni = one hundred	=>	centeni = one hundred each
+8	millies	mill = thousand	=>	mill = thousand times
+7	quartodecimo	quartus = to/for four	=>	quartus = to/for the fourth
+7	sexagesimum	sexagesimus = sixty	=>	sexagesimus = the sixtieth
+7	nonus	nonus = nine	=>	nonus = the ninth
+7	quintae	quintus = of five	=>	quintus = of the fifth
+7	centesimus	centesimus = one hundred	=>	centesimus = the one hundredth
+6	bina	bini = two	=>	bini = two each
+6	quinquies	quinque = five	=>	quinque = five times
+6	duodecima	duodecimus = twelve	=>	duodecimus = the twelfth
+6	duodecimus	duodecimus = twelve	=>	duodecimus = the twelfth
+6	quinti	quintus = of five	=>	quintus = of the fifth
+6	quarti	quartus = of four	=>	quartus = of the fourth
+6	septuagesimo	septuagesimus = to/for seventy	=>	septuagesimus = to/for the seventieth
+6	decimotertio	tertius = to/for three	=>	tertius = to/for the third
+6	sextae	sextus = of six	=>	sextus = of the sixth
+5	uigesimum	vicesimus = twenty	=>	vicesimus = the twentieth
+5	undecimus	undecimus = eleven	=>	undecimus = the eleventh
+5	undecima	undecimus = eleven	=>	undecimus = the eleventh
+5	duodecimi	duodecimus = of twelve	=>	duodecimus = of the twelfth
+5	centies	centum = one hundred	=>	centum = one hundred times
+5	sexagesimo	sexagesimus = to/for sixty	=>	sexagesimus = to/for the sixtieth
+4	bini	bini = two	=>	bini = two each
+4	octauodecimo	octavodecimus = to/for eighteen	=>	octavodecimus = to/for the eighteenth
+4	decimi	decimus = of ten	=>	decimus = of the tenth
+4	noni	nonus = of nine	=>	nonus = of the ninth
+4	tertias	tertius = three	=>	tertius = the third
+4	quartae	quartus = of four	=>	quartus = of the fourth
+4	sexagesimus	sexagesimus = sixty	=>	sexagesimus = the sixtieth
+4	decimumtertium	tertius = three	=>	tertius = the third
+4	quadragesimae	quadragesimus = of forty	=>	quadragesimus = of the fortieth
+4	septennis	septeni = to/for seven	=>	septeni = to/for seven each
+3	septuagies	septuaginta = seventy	=>	septuaginta = seventy times
+3	septimodecimo	septimus = to/for seven	=>	septimus = to/for the seventh
+3	binas	bini = two	=>	bini = two each
+3	binae	bini = two	=>	bini = two each
+3	senos	seni = six	=>	seni = six each
+3	tertios	tertius = three	=>	tertius = the third
+3	sextadecima	sextus = six	=>	sextus = the sixth
+3	decimoquinto	quintus = to/for five	=>	quintus = to/for the fifth
+3	decimoquarto	quartus = to/for four	=>	quartus = to/for the fourth
+3	tricesimus	tricesimus = thirty	=>	tricesimus = the thirtieth
+2	sexcentesimo	centesimus = to/for one hundred	=>	centesimus = to/for the one hundredth
+2	senna	seni = six	=>	seni = six each
+2	uigesimam	vicesimus = twenty	=>	vicesimus = the twentieth
+2	denos	deni = ten	=>	deni = ten each
+2	quinquagesimus	quinquagesimus = fifty	=>	quinquagesimus = the fiftieth
+2	millenos	milleni = thousand	=>	milleni = thousand each
+2	uigesimus	vicesimus = twenty	=>	vicesimus = the twentieth
+2	octogesimo	octogesimus = to/for eighty	=>	octogesimus = to/for the eightieth
+2	octaui	octavus = of eight	=>	octavus = of the eighth
+2	sexies	sex = six	=>	sex = six times
+2	decimaseptima	septimus = seven	=>	septimus = the seventh
+2	decimaoctaua	octavus = eight	=>	octavus = the eighth
+2	decimanona	decimus = ten	=>	decimus = the tenth
+2	dena	deni = ten	=>	deni = ten each
+2	quartumdecimum	quartus = four	=>	quartus = the fourth
+2	undecimi	undecimus = of eleven	=>	undecimus = of the eleventh
+2	centesimi	centesimus = of one hundred	=>	centesimus = of the one hundredth
+2	undecimam	undecimus = eleven	=>	undecimus = the eleventh
+2	binos	bini = two	=>	bini = two each
+2	ternum	terni = of three	=>	terni = of three each
+2	uicies	viginti = twenty	=>	viginti = twenty times
+2	undeuicesimo	undevicesimus = to/for nineteen	=>	undevicesimus = to/for the nineteenth
+2	octauam	octavus = eight	=>	octavus = the eighth
+2	terna	terni = three	=>	terni = three each
+2	decimumquartum	quartus = four	=>	quartus = the fourth
+2	quartis	quartus = to/for four	=>	quartus = to/for the fourth
+2	trigesimus	trigesimus = thirty	=>	trigesimus = the thirtieth
+2	henim	enim = namely	=>	enim = for
+2	sextodecimo	sextus = to/for six	=>	sextus = to/for the sixth
+2	adtertium	tertius = three	=>	tertius = the third
+2	tertiom	tertius = three	=>	tertius = the third
+2	tertiis	tertius = to/for three	=>	tertius = to/for the third
+2	tricesimum	tricesimus = thirty	=>	tricesimus = the thirtieth
+1	quinquagenas	quinquageni = fifty	=>	quinquageni = fifty each
+1	decimamque	decimus = and ten	=>	decimus = and the tenth
+1	quintamque	quintus = and five	=>	quintus = and the fifth
+1	quadragesimus	quadragesimus = forty	=>	quadragesimus = the fortieth
+1	septiesque	septem = and seven	=>	septem = and seven times
+1	ternos	terni = three	=>	terni = three each
+1	tertiusque	tertius = and three	=>	tertius = and the third
+1	centeni	centeni = one hundred	=>	centeni = one hundred each
+1	milleni	milleni = thousand	=>	milleni = thousand each
+1	quadringentesimo	quadringentesimus = to/for four hundred	=>	quadringentesimus = to/for the four hundredth
+1	decimaquarta	quartus = four	=>	quartus = the fourth
+1	decimaquinta	quintus = five	=>	quintus = the fifth
+1	decimasexta	sextus = six	=>	sextus = the sixth
+1	septimadecima	septimus = seven	=>	septimus = the seventh
+1	octauadecima	octavus = eight	=>	octavus = the eighth
+1	nonadecima	nonus = nine	=>	nonus = the ninth
+1	binique	bini = and two	=>	bini = and two each
+1	decimasque	decimus = and ten	=>	decimus = and the tenth
+1	centesimam	centesimus = one hundred	=>	centesimus = the one hundredth
+1	uicenorum	viceni = of twenty	=>	viceni = of twenty each
+1	tertiusdecimus	tertius = three	=>	tertius = the third
+1	quartamdecimam	quartus = four	=>	quartus = the fourth
+1	quintamdecimam	quintus = five	=>	quintus = the fifth
+1	nonusdecimus	nonus = nine	=>	nonus = the ninth
+1	trigesimoseptimo	septimus = to/for seven	=>	septimus = to/for the seventh
+1	septuagesimus	septuagesimus = seventy	=>	septuagesimus = the seventieth
+1	quadragesimi	quadragesimus = of forty	=>	quadragesimus = of the fortieth
+1	quinquagesimi	quinquagesimus = of fifty	=>	quinquagesimus = of the fiftieth
+1	sexagesimoquinto	quintus = to/for five	=>	quintus = to/for the fifth
+1	millenis	milleni = to/for thousand	=>	milleni = to/for thousand each
+1	quingentenis	quingenten = to/for five hundred	=>	quingenten = to/for five hundred each
+1	quadragesimonono	quadragesimus = to/for forty	=>	quadragesimus = to/for the fortieth
+1	septimam	septimus = seven	=>	septimus = the seventh
+1	centenos	centeni = one hundred	=>	centeni = one hundred each
+1	ternas	terni = three	=>	terni = three each
+1	quadragenas	quadrageni = forty	=>	quadrageni = forty each
+1	senas	seni = six	=>	seni = six each
+1	sexti	sextus = of six	=>	sextus = of the sixth
+1	undeuigesimum	undevicesimus = nineteen	=>	undevicesimus = the nineteenth
+1	duodetricesimum	duodetricesimus = twenty eight	=>	duodetricesimus = the twenty eighth
+1	undetricesimum	undetricesimus = twenty nine	=>	undetricesimus = the twenty ninth
+1	undeuigesimo	undevicesimus = to/for nineteen	=>	undevicesimus = to/for the nineteenth
+1	octies	octo = eight	=>	octo = eight times
+1	decimosexto	sextus = to/for six	=>	sextus = to/for the sixth
+1	tertiumdecimum	tertius = three	=>	tertius = the third
+1	quaternarum	quaterni = of four	=>	quaterni = of four each
+1	quintumdecimum	quintus = five	=>	quintus = the fifth
+1	quadragesimam	quadragesimus = forty	=>	quadragesimus = the fortieth
+1	sexagesimam	sexagesimus = sixty	=>	sexagesimus = the sixtieth
+1	aenim	enim = namely	=>	enim = for
+1	quinquagesimae	quinquagesimus = of fifty	=>	quinquagesimus = of the fiftieth
+1	quaterdecies	quatuordecim = fourteen	=>	quatuordecim = fourteen times
+1	quadragesimum	quadragesimus = forty	=>	quadragesimus = the fortieth
+1	nonae	nonus = of nine	=>	nonus = of the ninth
+1	quadragesima	quadragesimus = forty	=>	quadragesimus = the fortieth
+1	quina	quini = five	=>	quini = five each
+1	semelipso	un = one	=>	un = once
+1	sena	seni = six	=>	seni = six each
+1	octauarum	octavus = of eight	=>	octavus = of the eighth
+1	trigesimoprimo	primus = to/for one	=>	primus = to/for the first
+1	quartaedecimae	quartus = of four	=>	quartus = of the fourth
+1	duodena	duodeni = twelve	=>	duodeni = twelve each
+1	terquarto	tr = three	=>	tr = three times
+1	octauas	octavus = eight	=>	octavus = the eighth
+1	consena	seni = six	=>	seni = six each
+1	decimumsextum	sextus = six	=>	sextus = the sixth
+1	semelipsis	un = one	=>	un = once
+1	duodecimam	duodecimus = twelve	=>	duodecimus = the twelfth

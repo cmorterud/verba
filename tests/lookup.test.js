@@ -289,3 +289,14 @@ for (const [form, english] of GENDER_FORMS) {
     assert.strictEqual(f.english, english, `${form}: translation`);
   });
 }
+
+// Numbers: Whitaker gives one cardinal meaning to every form of a number; the ordinal, distributive and
+// adverb forms must read "the third", "three each", "three times" (tertius was shown as "three").
+for (const [form, english] of [
+  ["tertius", "the third"], ["tertio", "to/for the third"], ["decimo", "to/for the tenth"], ["quartum", "the fourth"],
+  ["bini", "two each"], ["bis", "twice"], ["semel", "once"], ["ter", "three times"], ["tria", "three"], ["decem", "ten"],
+]) {
+  test(`lookup: number ${form} reads "${english}"`, () => {
+    assert.strictEqual(first(form).english, english);
+  });
+}

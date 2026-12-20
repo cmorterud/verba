@@ -422,3 +422,25 @@ Same as the 3-7 run: Haiku read with "don't know" allowed, Sonnet re-checked eve
 | pertraho | (having been) drawn or drag through or to | consider thoroughly |
 | phalanga | the rollers to move ships engines (as the object) | bands (of troops) |
 | pigrit | you may be hesitated | be slack |
+
+## Function words (prepositions, conjunctions, pronouns, numerals, interjections)
+The Douay-Rheims word-match test cannot judge these, so Haiku read each of the 169 entries (202,195 uses, all of them) with five verses and the Douay-Rheims, "don't know" allowed (`/tmp` items built by `items.js`, answers not kept in the repo).
+
+- **Bug found and fixed in `english.js`:** Whitaker gives one cardinal meaning to every form of a number, so ordinals, distributives and adverbs were shown as cardinals: tertius "three", quartus "four", decimus "ten", semel/bis/ter "one/two/three". Now "the third", "the fourth", "the tenth", "once", "twice", "three times", "two each". About 60 ordinal forms change, 225 distinct words in all (`before-after-function-words.txt`). Tests added.
+- **Meaning order fixed (12 entries, `tools/corrections.json`):** propter "because of" (was "near", 673 uses), enim "for" (was "namely", 2,432), de "from, out of" (was "down from", 4,832), nisi "unless" (was "if not"), donec "until" (was "while"), etenim "for", insuper "moreover" (adverb and preposition), siquidem "since, for", trans "beyond", vae "woe", an "or" (was "can it be that"), quamobrem "therefore".
+- **Left for Cody (both senses are common or my fix did not display well):**
+
+| Entry | Uses | Popup shows | Haiku's reading |
+|---|---|---|---|
+| a, ab, abs | 3,850 | by | verses say "from" (but "by" is right for the agent, a Deo) |
+| iste | 876 | that | English says "this/these" |
+| quidam | 281 | certain | English says "some" |
+| qui/quis/quod | 18,548 | who | English often "that" |
+| sive | 198 | or if | English "whether" |
+| aliqui/aliquis | 210 | something | English "any" |
+| quilibet/quaelibet | 1,100 | whoever you please | English "any"; I tried "anyone/anything" but the neuter read "anyone", so left alone |
+| prae | 90 | before | English "above, more than" |
+| e | 78 | out of | Haiku saw "over against" in the idiom e regione |
+| o | 79 | Oh! | mostly a plain vocative "O" |
+| Eli | 19 | My God | verses are the name Eliab |
+| quidnam, quaecumque | 27 | what? / whoever | worded differently in the verses |

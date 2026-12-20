@@ -7606,6 +7606,149 @@
         "mean": "by compulsion; briefly/concisely/shortly; exactly/accurately; in forced manner;"
       },
       "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (1 uses) read 'by compulsion'; the popup showed 'briefly'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+    },
+    {
+      "match": {
+        "stem": "de",
+        "pos": "PREP",
+        "mean_starts": "down/away from, from, off"
+      },
+      "set": {
+        "mean": "from, out of; about, of, concerning; down/away from, off; according to; with regard to;"
+      },
+      "why": "Function-word audit (Dec 2026): Haiku read example verses with the Douay-Rheims, Sonnet checked; the Vulgate's de is 'from/out of/about', 'down from' is the classical sense (Dt 6:21 'out of Egypt')."
+    },
+    {
+      "match": {
+        "stem": "propter",
+        "pos": "PREP",
+        "mean_starts": "near; on account of"
+      },
+      "set": {
+        "mean": "because of, on account of; near; by means of;"
+      },
+      "why": "Function-word audit (Dec 2026): Haiku read example verses with the Douay-Rheims, Sonnet checked; 'because of' (Mt 27:19, Ct 3:8); 'near' fits no verse. 673 uses."
+    },
+    {
+      "match": {
+        "stem": "enim",
+        "pos": "CONJ",
+        "mean_starts": "namely (postpos.)"
+      },
+      "set": {
+        "mean": "for; indeed; in fact; namely (postpos.); I mean, for instance, that is to say;"
+      },
+      "why": "Function-word audit (Dec 2026): Haiku read example verses with the Douay-Rheims, Sonnet checked; enim is 'for' in the verses (Jo 19:12, Mt 26:9). 2,432 uses."
+    },
+    {
+      "match": {
+        "stem": "nisi",
+        "pos": "CONJ",
+        "mean_starts": "if not; except, unless"
+      },
+      "set": {
+        "mean": "unless, except; if not;"
+      },
+      "why": "Function-word audit (Dec 2026): Haiku read example verses with the Douay-Rheims, Sonnet checked; 'unless' (1Cor 14:6, Jdc 11:25)."
+    },
+    {
+      "match": {
+        "stem": "donec",
+        "pos": "CONJ",
+        "mean_starts": "while, as long as, until"
+      },
+      "set": {
+        "mean": "until, till; while, as long as;"
+      },
+      "why": "Function-word audit (Dec 2026): Haiku read example verses with the Douay-Rheims, Sonnet checked; 'until' (Jr 27:8, Ps 72:17)."
+    },
+    {
+      "match": {
+        "stem": "etenim",
+        "pos": "CONJ",
+        "mean_starts": "and indeed, because, since"
+      },
+      "set": {
+        "mean": "for, because, since; and indeed, as a matter of fact (independent reason, emphasis);"
+      },
+      "why": "Function-word audit (Dec 2026): Haiku read example verses with the Douay-Rheims, Sonnet checked; all five verses read 'For'."
+    },
+    {
+      "match": {
+        "stem": "insuper",
+        "pos": "ADV",
+        "mean_starts": "above, on top; in addition"
+      },
+      "set": {
+        "mean": "moreover, in addition (to); above, on top; over;"
+      },
+      "why": "Function-word audit (Dec 2026): Haiku read example verses with the Douay-Rheims, Sonnet checked; 'moreover' in all five verses (Ps 15:9, 4Rg 3:18)."
+    },
+    {
+      "match": {
+        "stem": "insuper",
+        "pos": "PREP",
+        "mean_starts": "above, on top; in addition"
+      },
+      "set": {
+        "mean": "moreover, in addition (to); above, on top; over;"
+      },
+      "why": "Function-word audit (Dec 2026): Haiku read example verses with the Douay-Rheims, Sonnet checked; 'moreover' in all five verses (Ps 15:9, 4Rg 3:18)."
+    },
+    {
+      "match": {
+        "stem": "siquidem",
+        "pos": "CONJ",
+        "mean_starts": "accordingly; if indeed"
+      },
+      "set": {
+        "mean": "since, for, in that; if indeed/in fact/it is possible, even supposing; accordingly;"
+      },
+      "why": "Function-word audit (Dec 2026): Haiku read example verses with the Douay-Rheims, Sonnet checked; read 'For' (Lc 6:33)."
+    },
+    {
+      "match": {
+        "stem": "trans",
+        "pos": "PREP",
+        "mean_starts": "across, over; beyond"
+      },
+      "set": {
+        "mean": "beyond, across; over; on the other side; (only local relations);"
+      },
+      "why": "Function-word audit (Dec 2026): Haiku read example verses with the Douay-Rheims, Sonnet checked; 'beyond the Jordan' (Nm 32:32, Dt 1:1)."
+    },
+    {
+      "match": {
+        "stem": "vae",
+        "pos": "INTERJ",
+        "mean_starts": "alas, woe, ah"
+      },
+      "set": {
+        "mean": "woe, alas, ah; oh dear; Bah!, Curses!;"
+      },
+      "why": "Function-word audit (Dec 2026): Haiku read example verses with the Douay-Rheims, Sonnet checked; the verses say 'woe'."
+    },
+    {
+      "match": {
+        "stem": "an",
+        "pos": "CONJ",
+        "mean_starts": "can it be that (introduces question expecting negative"
+      },
+      "set": {
+        "mean": "or; whether; (utrum ... an = whether ... or); can it be that (introduces question expecting negative answer/further question); either;"
+      },
+      "why": "Function-word audit (Dec 2026): Haiku read example verses with the Douay-Rheims, Sonnet checked; 'Or distress? Or famine?' (Rom 8:35), 'or of men' (Lc 20:4)."
+    },
+    {
+      "match": {
+        "stem": "quamobrem",
+        "pos": "CONJ",
+        "mean_starts": "why, for what reason"
+      },
+      "set": {
+        "mean": "therefore, wherefore, on account of which; why, for what reason, on what account;"
+      },
+      "why": "Function-word audit (Dec 2026): Haiku read example verses with the Douay-Rheims, Sonnet checked; 'Wherefore a man shall leave father and mother' (Gn 2:24)."
     }
   ],
   "add": [
