@@ -48,7 +48,8 @@ import summa  # noqa: E402
 from summa import (LETTERS, NOT_PRINTED, WORD, line_tokens, proper_nouns_from, save_json,  # noqa: E402
                    sentence_case, tokens_text)
 from summa_layout import (_heading_number, _lev, _ordinals, caps_ratio, classify_page, column_bounds,  # noqa: E402
-                          in_columns, line_text, ordinal_value, page_scale, pitch_by_line, size_class)
+                          guess_gutter, in_columns, line_text, ordinal_value, page_scale, pitch_by_line,
+                          size_class)
 
 SCAN_ID = "aquinas-scg"
 OCR = os.path.join(ROOT, "ocr", SCAN_ID)
@@ -78,6 +79,7 @@ def load_config():
 
 
 REREAD = {}
+VALLEY_LEAVES = set()    # pages whose gutter valley_gutter found
 REREAD_WORDS = set()   # (leaf, x0, y0) of every word read again by scg_reread.py
 
 
@@ -93,6 +95,37 @@ def reread_lines():
     return REREAD["pages"]
 
 
+VALLEY_RULE = set("|!l1I[]")
+# Pages whose valley is too faint for valley_gutter (47 lines, one of them the opening of Book IV),
+# with the x of the dip in the words' coverage, read off by hand: leaf -> gutter.
+GUTTER_BY_HAND = {20057: 1440}
+VALLEY_RATIO = 0.3  # words over the gutter, against over the columns' middles
+
+
+def valley_gutter(page):
+    """The gutter of a page reorder_columns.py found none on, from the valley in the words'
+    coverage: the x between 35% and 65% of the width that the fewest words cover, if that
+    is under 30% of what covers the columns' middles (reorder_columns.py wants under 15%:
+    a few words the OCR boxed across the gutter put 17-27% of the SCG's pages above that,
+    and Tesseract had read those two-column pages straight across, so that a line held a
+    left line and the right line beside it)."""
+    width = page["size"][0]
+    words = [w for line in page["lines"] for w in line["words"]
+             if not (set(w[0]) <= VALLEY_RULE and len(w[0]) <= 2)]
+    if len(words) < 80:
+        return None
+    cover = [0] * (width + 1)
+    for w in words:
+        for x in range(max(0, w[1]), min(width, w[3])):
+            cover[x] += 1
+    step = max(1, width // 400)
+    best = min(range(int(width * 0.35), int(width * 0.65), step), key=lambda x: sum(cover[x - step:x + step + 1]))
+    mid = min(max(cover[int(width * 0.2):int(width * 0.3)] or [0]), max(cover[int(width * 0.7):int(width * 0.8)] or [0]))
+    if mid < 10 or cover[best] > VALLEY_RATIO * mid:
+        return None
+    return best
+
+
 def load_page(leaf, scale):
     path = os.path.join(OCR, f"{leaf:04d}.json")
     if not os.path.exists(path):
@@ -100,6 +133,11 @@ def load_page(leaf, scale):
     with open(path, encoding="utf-8") as f:
         page = json.load(f)
     page["pitch_scale"] = scale
+    if (page.get("layout") or {}).get("gutter") is None and guess_gutter(page) is None:
+        g = GUTTER_BY_HAND.get(leaf) or valley_gutter(page)
+        if g is not None:
+            page["layout"] = {"gutter": g, "by": "scg.py valley_gutter"}
+            VALLEY_LEAVES.add(leaf)
     for line in reread_lines().get(str(leaf), []):
         page["lines"].append({"bbox": line["bbox"], "words": [list(w) for w in line["words"]]})
         for w in line["words"]:
