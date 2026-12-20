@@ -58,7 +58,7 @@ function estimate(requests, pass, job) {
   const m = MODELS[pass];
   let inTok = 0;
   for (const r of requests) inTok += tokensOf(JSON.stringify(r.params.system || "").length + JSON.stringify(r.params.messages).length);
-  const n = requests.length, outTok = n * ((job && job.expectOut || EXPECT_OUT)[pass]), worstOut = requests.reduce((s, r) => s + (r.params.max_tokens || MAX_TOKENS), 0);
+  const n = requests.length, outTok = job && job.outFor ? requests.reduce((t, r) => t + job.outFor(r, pass), 0) : n * ((job && job.expectOut || EXPECT_OUT)[pass]), worstOut = requests.reduce((s, r) => s + (r.params.max_tokens || MAX_TOKENS), 0);
   const cost = (i, o) => BATCH_DISCOUNT * (i * m.in + o * m.out) / 1e6;
   return { pass, model: m.id, requests: n, inTokens: inTok, outTokens: outTok, usd: cost(inTok, outTok), worstUsd: cost(inTok, worstOut) };
 }

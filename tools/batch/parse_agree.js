@@ -20,7 +20,7 @@ function agree(items, p1, p2) {
     let h = 0, l = 0;
     a.tokens.forEach((t, j) => { if (t[0] === b.tokens[j][0]) { h++; if (t[1] === b.tokens[j][1]) l++; } });
     const n = a.tokens.length;
-    rows.push({ id: it.id, src: it.src, n, uas: h / n, las: l / n, same: l === n, bothSure: a.sure === true && b.sure === true });
+    rows.push({ id: it.id, src: it.group || it.src, n, uas: h / n, las: l / n, same: l === n, bothSure: a.sure === true && b.sure === true });
   });
   return rows;
 }
