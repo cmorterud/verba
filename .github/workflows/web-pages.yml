@@ -134,6 +134,6 @@ jobs:
           aws s3 cp /tmp/web/web-pages.json "s3://$R2_BUCKET/web/$SOURCE/web-pages/${{ github.run_id }}-${{ matrix.shard }}.json" \
             --endpoint-url "$endpoint"
           first=$(ls /tmp/web/*.webp | head -1); first=${first##*/}
-          url="https://verba-scans.codymorterud.com/web/$SOURCE/$first"
+          url="https://scans.verbalatin.org/web/$SOURCE/$first"
           if curl -sfI "$url" | grep -qi "content-type: image/webp"; then echo "Served: $url"
           else echo "::warning::$url is not served as a WebP image yet"; fi
