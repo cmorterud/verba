@@ -1,8 +1,9 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // Grammar marks in the readers: a switch above each text (off by default) colors every noun,
 // adjective, pronoun and participle by its case, and can write a short hint under the word
-// ("abl sg f · 1st": case, number, gender, declension). Nothing is guessed from context: a form
-// that could be several cases (rosae: gen/dat sg, nom pl) gets a striped underline of each case's
+// ("abl sg f · 1st": case, number, gender, declension). Where a verse has a model's parse, or the rules
+// find the verb and its subject and object (casectx.js), the sentence settles the case; a form that
+// could still be several cases (rosae: gen/dat sg, nom pl) gets a striped underline of each case's
 // color and a hint naming them all. The marks come from the same lookup as the word popup.
 // The page loads this file after lookup.js; describe() also runs under Node for tests.
 (function (root) {
