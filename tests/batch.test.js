@@ -334,3 +334,31 @@ test("select --max-unsure through the CLI, after a retry", () => {
   assert.match(all, /"unsure":8/);
   assert.match(cap, /"unsure":3/); assert.match(cap, /5 more unsure items are not reread/);
 });
+
+test("parse_agree: head and head+label agreement between two reads, by source and length", () => {
+  const { agree, report } = require(path.join(ROOT, "tools/batch/parse_agree.js"));
+  const items = [{ id: "scg a", src: "scg" }, { id: "summa b", src: "summa" }, { id: "scg c", src: "scg" }];
+  const T = (x) => ({ status: "ok", sure: true, tokens: x });
+  const p1 = { i000000: T([[1, "nsubj", "NOUN"], [-1, "root", "VERB"]]), i000001: T([[1, "nsubj", "NOUN"], [-1, "root", "VERB"]]), i000002: { status: "failed" } };
+  const p2 = { i000000: T([[1, "nsubj", "NOUN"], [-1, "root", "VERB"]]), i000001: T([[1, "obj", "NOUN"], [-1, "root", "VERB"]]), i000002: T([[-1, "root", "VERB"]]) };
+  const rows = agree(items, p1, p2);
+  assert.strictEqual(rows.length, 2);                      // the failed one is left out
+  const r = report(rows);
+  assert.strictEqual(r.all.head, 1);                       // same heads everywhere
+  assert.strictEqual(r.all.headLabel, 0.75);               // one of four labels differs
+  assert.strictEqual(r.all.identical, 0.5);
+  assert.strictEqual(r.bySource.scg.identical, 1);
+  assert.strictEqual(r.bySource.summa.headLabel, 0.5);
+});
+
+test("parse prompt 2: linking-verb and connecting-word rules, version in run.json, head-is-sum flag", () => {
+  assert.strictEqual(P.PROMPT_VERSION, 2);
+  assert.match(P.system, /predicate Y is the root/);
+  assert.match(P.system, /autem, enim, igitur, ergo.*always cc/);
+  assert.strictEqual(P.rootIsSum([[1, "nsubj", "NOUN"], [-1, "root", "VERB"]], ["Deus", "est"]), true);
+  assert.strictEqual(P.rootIsSum([[1, "nsubj", "NOUN"], [-1, "root", "VERB"]], ["Deus", "creat"]), false);
+  const dir = tmp(), items = path.join(dir, "items.json"), run = path.join(dir, "run");
+  wj(items, [parseItem("scg 1-1 p1 0")]);
+  assert.strictEqual(cli(["plan", "parse", items, "--run", run]).status, 0);
+  assert.strictEqual(JSON.parse(fs.readFileSync(path.join(run, "run.json"), "utf8")).promptVersion, 2);
+});
