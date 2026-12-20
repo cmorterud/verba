@@ -19,6 +19,10 @@ const fs = require("fs");
 const REL = ["root", "nsubj", "nsubj:pass", "csubj", "obj", "iobj", "obl", "obl:agent", "advmod", "amod", "nmod", "appos", "det", "case", "mark", "cc", "conj",
   "aux", "aux:pass", "cop", "acl", "acl:relcl", "advcl", "advcl:abs", "ccomp", "xcomp", "vocative", "expl", "nummod", "parataxis", "discourse", "flat", "fixed", "dep"];
 const POS = ["NOUN", "PROPN", "VERB", "AUX", "ADJ", "ADV", "PRON", "DET", "NUM", "ADP", "CCONJ", "SCONJ", "PART", "INTJ", "X"];
+// Version of the instructions below. 1: the first run (Dec 2026, 6,000 sentences). 2: states the "X est Y" and
+// autem/enim/igitur/ergo rules outright, with an example, because the two models read them differently (see README).
+// `plan` writes it into run.json, so a run says which prompt made it.
+const PROMPT_VERSION = 2;
 const SAME_LAS = 0.9;      // two reads "agree" when this share of words have the same head and label
 
 const SCHEMA = {
@@ -38,6 +42,8 @@ const system = [
   "The tree has exactly one root, with head -1 and rel root: normally the main verb; in a fragment, the head of the fragment. Every other word has the number of another word as head. No word is its own head and there are no cycles.",
   "Relations (Universal Dependencies names): nsubj, nsubj:pass (subject of a passive verb), csubj (a clause as subject), obj (direct object), iobj, obl (oblique noun phrase: ablative or prepositional adjunct), obl:agent (a/ab + ablative agent), advmod, amod, nmod (genitive or noun attached to a noun), appos, det (demonstrative, quantifier, possessive determiners such as hic, omnis, suus), case (a preposition hangs on its noun), mark (ut, quod, cum, si, ne, quia, quoniam and other subordinators hang on their clause's verb), cc (et, sed, vel, autem, enim, ergo...), conj (the second and later members of a coordination hang on the first), aux (a form of sum helping a verb), aux:pass (sum with a perfect passive participle), cop (est linking a subject to a predicate noun or adjective: the predicate is the head), acl (participle or clause modifying a noun), acl:relcl (relative clause, hanging on the noun it describes; its verb is the head), advcl (adverbial clause: cum, si, quia, ut of purpose or result), advcl:abs (ablative absolute: the participle or predicate, whose subject is nsubj), ccomp (a clause that completes a verb: ut or quod clause, indirect question, accusative + infinitive: the infinitive is the head, its accusative subject is nsubj), xcomp (infinitive or predicate without its own subject), vocative, expl, nummod, parataxis, discourse, flat (parts of a name), fixed (parts of a fixed expression), dep (only if nothing else fits).",
   "Parts of speech: NOUN, PROPN, VERB, AUX, ADJ, ADV, PRON, DET, NUM, ADP, CCONJ, SCONJ, PART, INTJ, X.",
+  "Linking verb: in 'X est Y', where Y is a noun or adjective that says what X is (Creatio non est motus; Dei cognitio non est ratiocinativa), the predicate Y is the root (head -1, rel root), X is its nsubj (csubj if X is an infinitive or a clause), and est, sunt, sit, esse is its cop, hanging on Y. Never make est the root when it links a subject to a predicate. est is the root only when it stands alone as the whole predicate (existence, 'there is': Deus est), and with a participle or perfect passive it is aux or aux:pass on the participle.",
+  "Little connecting words: autem, enim, igitur, ergo, vero, quidem, namque, quoniam enim and the like are always cc, hanging on the verb or predicate of their clause. Never use discourse or advmod for them. Use discourse only for interjections.",
   "Latin points: a relative pronoun is the subject, object or adjunct inside its own clause (rel from that clause's verb) and the clause hangs on the noun it describes. Take the case of each word from its ending and the sentence, not from its position. In an accusative + infinitive the accusative is nsubj of the infinitive. With a gerundive, esse and a dative of agent, take the sentence as a whole. Fixed Summa formulas (Respondeo dicendum quod, Sed contra est quod, Ad primum ergo dicendum quod, Videtur quod) are parsed like any other sentence: dicendum is the root there, est or esse its cop or aux.",
   "Set sure to false if two readings are both plausible, a word's reading is unclear, or the sentence is damaged or too fragmentary to parse. Give a reason in one short sentence.",
 ].join("\n");
@@ -61,6 +67,11 @@ function validate(a, item) {
   for (let j = 0; j < n; j++) { let k = j, s = 0; while (toks[k].head !== -1) { k = toks[k].head; if (++s > n) return "cycle"; } }
   return { tokens: toks.map((t) => [t.head, t.rel, t.pos]), sure: a.sure, why: String(a.why || "").slice(0, 400) };
 }
+
+// A check, not a rule: true when the root of the parse is a form of sum. Haiku (prompt 1) did this 50 times in 291
+// sentences where Sonnet made the predicate the root; some are right (Deus est), so it only flags.
+const SUM = new Set(["est", "sunt", "sit", "sint", "esse", "erat", "erant", "erit", "erunt", "fuit", "fuerunt", "fuerit", "essent", "esset", "sum", "es", "sumus", "estis", "eram", "fuisse", "futurum"]);
+const rootIsSum = (tokens, words) => tokens.some((t, j) => t[0] === -1 && SUM.has(String(words[j]).toLowerCase()));
 
 // ---- subjects, verbs and objects of a parse, as breakdown.js names them (to compare with its rules) ----
 // A subject or object passes along conjunctions (caelum et terram), as tools/breakdown/gold.js does.
@@ -99,7 +110,7 @@ function las(a, b) {
 
 module.exports = {
   system, schema: SCHEMA, maxTokens: 16000, expectOut: { 1: 1100, 2: 2200 },
-  REL, POS, derive, roleDistance, las, validate,
+  REL, POS, PROMPT_VERSION, promptVersion: PROMPT_VERSION, rootIsSum, derive, roleDistance, las, validate,
   load(file) { return JSON.parse(fs.readFileSync(file, "utf8")).map((x) => ({ baseline: {}, ...x })); },
   prompt: (it) => `${it.text}\n\nwords:\n` + it.words.map((w, i) => `${i} ${w}`).join("\n"),
   // the first read goes to the second when it disagrees with the rules about more than this share of the S/V/O words

@@ -350,3 +350,15 @@ test("parse_agree: head and head+label agreement between two reads, by source an
   assert.strictEqual(r.bySource.scg.identical, 1);
   assert.strictEqual(r.bySource.summa.headLabel, 0.5);
 });
+
+test("parse prompt 2: linking-verb and connecting-word rules, version in run.json, head-is-sum flag", () => {
+  assert.strictEqual(P.PROMPT_VERSION, 2);
+  assert.match(P.system, /predicate Y is the root/);
+  assert.match(P.system, /autem, enim, igitur, ergo.*always cc/);
+  assert.strictEqual(P.rootIsSum([[1, "nsubj", "NOUN"], [-1, "root", "VERB"]], ["Deus", "est"]), true);
+  assert.strictEqual(P.rootIsSum([[1, "nsubj", "NOUN"], [-1, "root", "VERB"]], ["Deus", "creat"]), false);
+  const dir = tmp(), items = path.join(dir, "items.json"), run = path.join(dir, "run");
+  wj(items, [parseItem("scg 1-1 p1 0")]);
+  assert.strictEqual(cli(["plan", "parse", items, "--run", run]).status, 0);
+  assert.strictEqual(JSON.parse(fs.readFileSync(path.join(run, "run.json"), "utf8")).promptVersion, 2);
+});

@@ -178,6 +178,25 @@ node tools/batch/batch.js plan parse /tmp/parse-items/items.json --run /tmp/pars
   510 two-read sentences are the hard ones (they were picked because Haiku was unsure or disagreed with the
   rules), so expect lower numbers there than on the random test set. If Sonnet's parses are later hand-corrected,
   `parse_score.js` scores any parse file against the corrected one.
+- **Prompt versions.** `run.json` records `promptVersion`. Version 1 (the first 6,000-sentence run) let Haiku make
+  `est` the head of "X est Y" and call autem/enim/igitur `discourse`, while Sonnet followed the written rules.
+  Version 2 states both rules outright with an example. `parse_agree.js` prints the version and how many sentences
+  have a form of *sum* as head in each read (a flag to look at, not an error: "Deus est" is right).
+  To compare, rerun the 300 test sentences into a **new** run directory, never an old one:
+
+  ```sh
+  git fetch origin claude/project-thread-6b66hv && git checkout claude/project-thread-6b66hv
+  node tools/batch/batch.js plan parse /tmp/pi/test-set.json --run /tmp/pt2        # prints the estimate, sends nothing
+  node tools/batch/batch.js submit /tmp/pt2 --pass 1 --yes                          # Haiku, about $0.10
+  node tools/batch/batch.js collect /tmp/pt2 --pass 1 --wait
+  node tools/batch/batch.js select /tmp/pt2 --all                                   # prints the estimate for Sonnet
+  node tools/batch/batch.js submit /tmp/pt2 --pass 2 --yes                          # Sonnet, about $1 to $4
+  node tools/batch/batch.js collect /tmp/pt2 --pass 2 --wait
+  node tools/batch/parse_agree.js /tmp/pt2 --show 10
+  ```
+
+  Before (prompt 1, `/tmp/pt`): head 81.7%, head+label 73.2%, identical trees 12.4%, head is *sum* Haiku 50 and
+  Sonnet 28 of 291. Still a measure of agreement between models, not of truth.
 - **Checking the pipeline against the Index Thomisticus first.** The treebank's Contra Gentiles sentences
   can score the model's parses with the existing tool, as it scores the rules:
   `node tools/batch/items/parse.js /tmp/pp --scg 300 --summa 0 --books 1-1,1-2,1-3,1-4,1-5 --test 0`, run it, then

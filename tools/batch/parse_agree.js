@@ -41,7 +41,19 @@ function report(rows) {
   for (const b of ["under 10 words", "10-19 words", "20 or more words"]) out.byLength[b] = group(rows.filter((r) => band(r.n) === b));
   return out;
 }
-module.exports = { agree, report, group };
+// sentences whose root is a form of sum, in each read (a flag to look at, not an error: "Deus est" is right)
+function sumRoots(items, p1, p2) {
+  const rootIsSum = require("./jobs/parse.js").rootIsSum, out = { first: [], second: [] };
+  items.forEach((it, i) => {
+    const cid = "i" + String(i).padStart(6, "0");
+    const a = p1[cid], b = p2[cid];
+    if (!a || !b || a.status !== "ok" || b.status !== "ok") return;     // only sentences both models read
+    if (rootIsSum(a.tokens, it.words)) out.first.push(it.id);
+    if (rootIsSum(b.tokens, it.words)) out.second.push(it.id);
+  });
+  return out;
+}
+module.exports = { agree, report, group, sumRoots };
 
 if (require.main === module) {
   const dir = process.argv[2];
@@ -54,6 +66,9 @@ if (require.main === module) {
   line("all", r.all);
   for (const [k, g] of Object.entries(r.bySource)) line(k, g);
   for (const [k, g] of Object.entries(r.byLength)) line(k, g);
+  const sr = sumRoots(J("items.json"), J("pass1-results.json"), J("pass2-results.json"));
+  const run = fs.existsSync(path.join(dir, "run.json")) ? J("run.json") : {};
+  console.log(`prompt version: ${run.promptVersion || 1 + " (run made before versions were recorded)"}; sentences whose head is a form of sum: Haiku ${sr.first.length}, Sonnet ${sr.second.length}`);
   const i = process.argv.indexOf("--show");
   if (i > 0) {
     console.log("least agreement:");
