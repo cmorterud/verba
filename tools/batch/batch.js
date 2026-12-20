@@ -2,7 +2,7 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // Model review through the Message Batches API, in two passes. See README.md.
 //
-//   node tools/batch/batch.js plan    <tags|examples|senses|parse> <items> --run DIR [--limit N]
+//   node tools/batch/batch.js plan    <tags|examples|senses|parse|vulgate> <items> --run DIR [--limit N] [--model haiku|sonnet]   (--model: who reads in pass 1; default haiku)
 //   node tools/batch/batch.js submit  DIR --pass 1|2 [--yes] [--max-cost USD]
 //   node tools/batch/batch.js collect DIR --pass 1|2 [--wait]
 //   node tools/batch/batch.js sample  DIR [--n 5] [--random] [--seed S] [--pass 1|2] [--yes]   (a few real requests, to inspect)
@@ -32,11 +32,13 @@ function client(dir, items) {
 const jobOf = (dir) => JOBS[J(P(dir, "run.json")).job];
 function load(dir) {
   const run = J(P(dir, "run.json"));
+  L.useFirstModel(run.firstModel);                 // a run made with --model sonnet keeps reading with Sonnet in pass 1
   return { run, items: J(P(dir, "items.json")), job: JOBS[run.job] };
 }
 
 async function plan(jobName, file, dir) {
   const job = JOBS[jobName];
+  L.useFirstModel(opt.model);
   if (!job) throw new Error("job must be one of: " + Object.keys(JOBS.defaultOut).join(", "));
   let items = job.load(file);
   if (opt.limit) items = items.slice(0, Number(opt.limit));
@@ -46,7 +48,7 @@ async function plan(jobName, file, dir) {
   L.checkLimits(reqs);
   W(P(dir, "items.json"), items);
   L.writeJsonl(P(dir, "pass1-requests.jsonl"), reqs);
-  W(P(dir, "run.json"), { job: jobName, created: new Date().toISOString(), items: items.length, models: { 1: L.MODELS[1].id, 2: L.MODELS[2].id }, ...(job.promptVersion ? { promptVersion: job.promptVersionFor ? job.promptVersionFor(items) : job.promptVersion } : {}), batches: {} });
+  W(P(dir, "run.json"), { job: jobName, created: new Date().toISOString(), items: items.length, models: { 1: L.MODELS[1].id, 2: L.MODELS[2].id }, firstModel: opt.model || "haiku", ...(job.promptVersion ? { promptVersion: job.promptVersionFor ? job.promptVersionFor(items) : job.promptVersion } : {}), batches: {} });
   console.log(`${items.length} items -> ${P(dir, "pass1-requests.jsonl")}`);
   L.printEstimate(L.estimate(reqs, 1, job));
   console.log("Pass 2 will read only the unsure/disagreeing items and an audit sample; its estimate is printed by `select`.");

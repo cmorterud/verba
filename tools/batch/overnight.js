@@ -4,9 +4,10 @@
 // batch.js run directory (so `plan`, `submit`, `collect`, `retry` and the rest behave as in README.md), and this
 // tool does each step for all chunks, remembers where every chunk is, and refuses to spend past a cap.
 //
-//   node tools/batch/overnight.js plan    <job> ITEMS --run DIR [--chunk 5000]     cuts ITEMS into chunks, prints the estimate; sends nothing
+//   node tools/batch/overnight.js plan    <job> ITEMS --run DIR [--chunk 5000] [--model haiku|sonnet]   cuts ITEMS into chunks, prints the estimate; sends nothing
+//                                                                                   --model sonnet: Sonnet reads everything in pass 1 (no Haiku); the second read is then optional
 //   node tools/batch/overnight.js check                                             is the sign-in (or key) good right now? one tiny read-only call
-//   node tools/batch/overnight.js submit  DIR --pass 1|2 --max-cost USD [--yes]     submits every chunk not yet submitted; prints the estimate first
+//   node tools/batch/overnight.js submit  DIR --pass 1|2 --max-cost USD [--chunks 1-4] [--yes]   submits every chunk not yet submitted (or only those numbered); prints the estimate first
 //   node tools/batch/overnight.js collect DIR --pass 1|2 [--wait]                   collects every submitted chunk not yet collected
 //   node tools/batch/overnight.js retry   DIR [--yes] [--wait]                      pass 1 again for just the items that failed, in every chunk
 //   node tools/batch/overnight.js second  DIR --max-read N [--audit 0.02] [--disagree 0.5] [--seed S]
@@ -42,7 +43,9 @@ const cust = L.customId;
 function meta(dir) {
   const f = P(dir, "overnight.json");
   if (!fs.existsSync(f)) throw new Error(`${dir} is not an overnight run (no overnight.json). Make one with: overnight.js plan`);
-  return J(f);
+  const m = J(f);
+  L.useFirstModel(m.firstModel);                   // a Sonnet-first run reads pass 1 with Sonnet everywhere in this tool
+  return m;
 }
 const chunkDir = (dir, c) => P(dir, c.name);
 const runOf = (dir, c) => J(P(chunkDir(dir, c), "run.json"));
@@ -62,6 +65,7 @@ function plan(jobName, file, dir) {
   if (!job) throw new Error("job must be one of: " + Object.keys(JOBS.defaultOut).join(", "));
   if (!dir) throw new Error("--run DIR is required");
   if (fs.existsSync(P(dir, "overnight.json"))) throw new Error(`${dir} already holds an overnight run; use a new directory (nothing is overwritten)`);
+  L.useFirstModel(opt.model);
   const items = job.load(file), size = Number(opt.chunk || 5000);
   if (!items.length) throw new Error("no items");
   fs.mkdirSync(P(dir, "inputs"), { recursive: true });
@@ -70,11 +74,11 @@ function plan(jobName, file, dir) {
     const name = "chunk-" + String(n).padStart(2, "0"), part = items.slice(lo, lo + size);
     const inp = P(dir, "inputs", name + ".json");
     W(inp, part);
-    if (!batch(["plan", jobName, inp, "--run", P(dir, name)])) throw new Error("plan failed for " + name);
+    if (!batch(["plan", jobName, inp, "--run", P(dir, name), ...(opt.model ? ["--model", String(opt.model)] : [])])) throw new Error("plan failed for " + name);
     chunks.push({ name, items: part.length, first: part[0].id, last: part[part.length - 1].id });
   }
   const sha = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
-  W(P(dir, "overnight.json"), { job: jobName, created: new Date().toISOString(), items: items.length, chunkSize: size, itemsSha256: sha, chunks });
+  W(P(dir, "overnight.json"), { job: jobName, created: new Date().toISOString(), items: items.length, chunkSize: size, itemsSha256: sha, firstModel: opt.model || "haiku", chunks });
   const tot = totalEstimate(dir, meta(dir), 1);
   console.log(`\n${items.length} items in ${chunks.length} chunks of up to ${size}. Pass 1 estimate for everything: ${L.fmtUsd(tot.usd)} (worst case ${L.fmtUsd(tot.worstUsd)}).`);
   console.log(`Submitting needs --max-cost; ${L.fmtUsd(tot.usd * MARGIN)} (estimate x ${MARGIN}) is the least it would accept for pass 1.`);
@@ -103,7 +107,9 @@ async function check() {
 // ---- submit / collect ----
 function submit(dir, pass) {
   const m = meta(dir);
-  const todo = m.chunks.filter((c) => {
+  const only = opt.chunks && opt.chunks !== true ? String(opt.chunks).split("-").map(Number) : null;   // --chunks 1-4 (or 3)
+  const todo = m.chunks.filter((c, k) => {
+    if (only && (k + 1 < only[0] || k + 1 > (only[1] || only[0]))) return false;
     const f = P(chunkDir(dir, c), `pass${pass}-requests.jsonl`);
     return fs.existsSync(f) && fs.readFileSync(f, "utf8").trim() && !runOf(dir, c).batches[pass];
   });
@@ -159,7 +165,7 @@ function retry(dir) {
 // ---- second read over all chunks ----
 function second(dir) {
   const m = meta(dir), job = jobOf(m);
-  if (opt["max-read"] == null || opt["max-read"] === true) throw new Error("--max-read N is required: the most items Sonnet should read (about $0.02 each; see the estimate printed here)");
+  if (opt["max-read"] == null || opt["max-read"] === true) throw new Error("--max-read N is required: the most items Sonnet should read (about half a cent each for Sonnet; see the estimate printed here)");
   const maxRead = Number(opt["max-read"]);
   for (const c of m.chunks) if (!runOf(dir, c).batches[1] || !runOf(dir, c).batches[1].collected) throw new Error(`${c.name}: pass 1 is not collected yet`);
   const items = [], p1 = {}, offs = [];
@@ -190,7 +196,7 @@ function second(dir) {
   });
   W(P(dir, "second.json"), { maxRead, selected: sel.indexes.length, count, unsureNotReread: sel.unsureLeft || 0 });
   console.log(`${sel.indexes.length} of ${items.length} items go to the second read:`, JSON.stringify(count));
-  if (sel.unsureLeft) console.log(`${sel.unsureLeft} more unsure items are not reread; they keep Haiku's answer, marked sure:false in the merged file.`);
+  if (sel.unsureLeft) console.log(`${sel.unsureLeft} more unsure items are not reread; they keep their first-read answer, marked sure:false in the merged file.`);
   console.log(`Pass 2 (${L.MODELS[2].id}): ${total.requests} requests; estimate ${L.fmtUsd(total.usd)} at batch rates (worst case ${L.fmtUsd(total.worstUsd)}).`);
   console.log(`Next: node tools/batch/overnight.js submit ${dir} --pass 2 --max-cost <USD> --yes`);
 }
@@ -213,6 +219,7 @@ function status(dir) {
 function merge(dir, out) {
   const m = meta(dir), job = jobOf(m);
   if (!out) throw new Error("--out FILE.json is required");
+  const short = (p) => L.MODELS[p].id.replace(/^claude-/, "").replace(/-(\d)-(\d)$/, "-$1.$2");
   const verses = {}, counts = { items: 0, haikuSure: 0, haikuUnsureKept: 0, sonnet: 0, sonnetUnsure: 0, unparsed: 0, audited: 0, auditMisses: 0 }, unparsed = [];
   let missing = 0;
   for (const c of m.chunks) {
@@ -228,8 +235,8 @@ function merge(dir, out) {
       counts.items++;
       if (why === "audit" && ok1 && ok2) { counts.audited++; if (a2.sure && !job.same(a1, a2)) counts.auditMisses++; }
       let ans = null, by = null;
-      if (ok2) { ans = a2; by = "sonnet-5.5" + (ok1 ? " (after haiku)" : ""); counts.sonnet++; if (!a2.sure) counts.sonnetUnsure++; }
-      else if (ok1) { ans = a1; by = "haiku-5.5"; if (a1.sure) counts.haikuSure++; else counts.haikuUnsureKept++; }
+      if (ok2) { ans = a2; by = short(2) + (ok1 ? ` (after ${short(1)})` : ""); counts.sonnet++; if (!a2.sure) counts.sonnetUnsure++; }
+      else if (ok1) { ans = a1; by = short(1); if (a1.sure) counts.haikuSure++; else counts.haikuUnsureKept++; }
       if (!ans) { counts.unparsed++; unparsed.push(it.id); return; }
       const key = `${it.book} ${it.k}`;
       (verses[key] = verses[key] || []).push({ w: it.w, tokens: ans.tokens, sure: ans.sure === true, by, ...(why ? { why } : {}) });
@@ -244,7 +251,7 @@ function merge(dir, out) {
   fs.writeFileSync(out, text + "\n");
   fs.writeFileSync(out + ".gz", zlib.gzipSync(text, { level: 9 }));
   console.log(`${Object.keys(verses).length} verses, ${counts.items - counts.unparsed} of ${counts.items} items parsed -> ${out} (${(text.length / 1e6).toFixed(1)} MB) and ${out}.gz (${(fs.statSync(out + ".gz").size / 1e6).toFixed(1)} MB)`);
-  console.log(`  Sonnet read ${counts.sonnet} (${counts.sonnetUnsure} still unsure); Haiku alone: ${counts.haikuSure} sure, ${counts.haikuUnsureKept} unsure and not reread; no usable answer: ${counts.unparsed}${missing ? `; ${missing} items in chunks not collected` : ""}`);
+  console.log(`  second read by ${short(2)}: ${counts.sonnet} (${counts.sonnetUnsure} still unsure); first read alone (${short(1)}): ${counts.haikuSure} sure, ${counts.haikuUnsureKept} unsure and not reread; no usable answer: ${counts.unparsed}${missing ? `; ${missing} items in chunks not collected` : ""}`);
   if (counts.audited) console.log(`  audit: ${counts.audited} confident Haiku answers reread, ${counts.auditMisses} differ (${(100 * counts.auditMisses / counts.audited).toFixed(1)}%)${counts.auditMisses / counts.audited > 0.1 ? "  WARNING: over 10%" : ""}`);
   console.log(`  billed about ${L.fmtUsd(spent(dir, m))}`);
 }

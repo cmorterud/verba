@@ -21,10 +21,13 @@ const system = (() => {
 
 // Output tokens grow with the number of words (one {i, head, rel, pos} per word, plus thinking). The `parse` job's
 // fixed 1,100 / 2,200 are for its 12-word average; a Vulgate verse averages 17 words, so the estimate scales:
-// fixed + per word, matching 1,100 and 2,200 at 12 words. A guess until `sample` gives the real tokens.
-const OUT = { 1: { base: 150, perWord: 80 }, 2: { base: 300, perWord: 160 } };
+// fixed + per word. Still an estimate until `sample` gives the real tokens.
+// Calibrated on real billing (2026-12): Sonnet has billed about a third of the `parse` job's printed estimate
+// (about $0.004 per 12-word Aquinas sentence, where 2,200 output tokens would print $0.012), so its numbers here are
+// a third of the earlier guess. Haiku's are unchanged (no real Haiku figure has been reported for this job).
+const OUT = { haiku: { base: 150, perWord: 80 }, sonnet: { base: 100, perWord: 40 } };
 const wordsOf = (request) => Math.max(1, (String(request.params.messages[0].content).match(/\n\d+ /g) || []).length);
-const outFor = (request, pass) => OUT[pass].base + OUT[pass].perWord * wordsOf(request);
+const outFor = (request) => { const o = OUT[/sonnet/.test(request.params.model) ? "sonnet" : "haiku"]; return o.base + o.perWord * wordsOf(request); };
 
 module.exports = {
   ...parse,

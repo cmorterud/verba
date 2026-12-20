@@ -143,10 +143,54 @@ test("vulgate_score: a perfect parse of John 1:1 scores V, S, O all right; the r
   const tokens = [T(1, "case", "ADP"), T(2, "obl", "NOUN"), T(-1, "root", "VERB"), T(2, "nsubj", "NOUN"), T(6, "cc", "CCONJ"), T(6, "nsubj", "NOUN"), T(2, "conj", "VERB"), T(8, "case", "ADP"), T(6, "obl", "PROPN"), T(11, "cc", "CCONJ"), T(11, "nsubj", "PROPN"), T(2, "conj", "VERB"), T(11, "obj", "NOUN")];
   assert.strictEqual(tokens.length, it.words.length);
   fs.writeFileSync(path.join(dir, "items.json"), JSON.stringify([it]));
-  fs.writeFileSync(path.join(dir, "run.json"), JSON.stringify({ job: "vulgate", models: { 1: "h", 2: "s" }, batches: {} }));
+  fs.writeFileSync(path.join(dir, "run.json"), JSON.stringify({ job: "vulgate", models: { 1: "claude-haiku-5-5", 2: "claude-sonnet-5-5" }, batches: {} }));
   fs.writeFileSync(path.join(dir, "pass1-results.json"), JSON.stringify({ i000000: { status: "ok", tokens, sure: true, why: "" } }));
   const out = S.score(dir);
   assert.match(out, /Haiku\s+V F1 100\.0%/);
   assert.match(out, /S F1 100\.0%/);
   assert.match(out, /rules\s+V F1/);
+});
+
+test("Sonnet first (--model sonnet): pass 1 is Sonnet, second read optional, merge labels, --chunks, scorer names the models", () => {
+  const dir = tmp(), items = path.join(dir, "items.json"), ovr = path.join(dir, "ovr");
+  fs.writeFileSync(items, JSON.stringify(built.trial));
+  let r = ovn(["plan", "vulgate", items, "--run", ovr, "--chunk", "20", "--model", "sonnet"]);
+  assert.strictEqual(r.status, 0, r.stderr);
+  assert.strictEqual(J(path.join(ovr, "overnight.json")).firstModel, "sonnet");
+  const run1 = J(path.join(ovr, "chunk-01", "run.json"));
+  assert.strictEqual(run1.firstModel, "sonnet"); assert.strictEqual(run1.models[1], "claude-sonnet-5-5");
+  const req = L.readJsonl(path.join(ovr, "chunk-01", "pass1-requests.jsonl"))[0];
+  assert.strictEqual(req.params.model, "claude-sonnet-5-5");
+  assert.strictEqual(req.params.output_config.effort, "medium");
+  // only chunk 2
+  r = ovn(["submit", ovr, "--pass", "1", "--chunks", "2", "--mock"]);
+  assert.strictEqual(r.status, 0, r.stderr);
+  assert.deepStrictEqual(J(path.join(ovr, "chunk-01", "run.json")).batches, {});
+  assert.ok(J(path.join(ovr, "chunk-02", "run.json")).batches[1]);
+  for (const a of [["submit", ovr, "--pass", "1", "--mock"], ["collect", ovr, "--pass", "1", "--mock"]]) { r = ovn(a); assert.strictEqual(r.status, 0, r.stderr + r.stdout); }
+  // no second read at all: merge works and says who read
+  const out = path.join(dir, "m.json");
+  r = ovn(["merge", ovr, "--out", out]);
+  assert.strictEqual(r.status, 0, r.stderr);
+  const f = J(out);
+  assert.strictEqual(f.counts.items, built.trial.length); assert.strictEqual(f.counts.sonnet, 0);
+  assert.ok(Object.values(f.verses).flat().every((p) => p.by === "sonnet-5.5"));
+  // a capped second read is a second Sonnet read, labelled as such
+  r = ovn(["second", ovr, "--max-read", "6", "--disagree", "1", "--audit", "0", "--mock"]);
+  assert.strictEqual(r.status, 0, r.stderr);
+  for (const a of [["submit", ovr, "--pass", "2", "--mock"], ["collect", ovr, "--pass", "2", "--mock"]]) { r = ovn(a); assert.strictEqual(r.status, 0, r.stderr + r.stdout); }
+  r = ovn(["merge", ovr, "--out", out]);
+  assert.strictEqual(r.status, 0, r.stderr);
+  assert.ok(Object.values(J(out).verses).flat().some((p) => p.by === "sonnet-5.5 (after sonnet-5.5)"));
+  // the scorer, on one chunk
+  assert.match(S.score(path.join(ovr, "chunk-01")), /Sonnet read \d+, Sonnet \(2nd read\)/);
+});
+
+test("Sonnet's Vulgate estimate follows the calibrated numbers: about $0.005 per average verse, not $0.017", () => {
+  const dir = tmp();
+  const f = path.join(dir, "i.json"); fs.writeFileSync(f, JSON.stringify(built.trial));
+  const r = run(BATCH, ["plan", "vulgate", f, "--run", path.join(dir, "r"), "--model", "sonnet"]);
+  const m = r.stdout.match(/estimated cost at batch rates: \$([0-9.]+)/);
+  const per = Number(m[1]) / built.trial.length;
+  assert.ok(per > 0.003 && per < 0.008, String(per));
 });

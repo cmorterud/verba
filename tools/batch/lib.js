@@ -11,6 +11,13 @@ const MODELS = {
   1: { id: "claude-haiku-5-5", in: 0.10, out: 0.50, effort: "low" },
   2: { id: "claude-sonnet-5-5", in: 2.00, out: 10.00, effort: "medium" },
 };
+// The first read can be Sonnet instead of Haiku (`plan --model sonnet`, recorded in run.json as firstModel): pass 1 then
+// uses pass 2's model and settings, and a second read, if any, is a second independent Sonnet read.
+function useFirstModel(name) {
+  if (!name || name === "haiku") return;
+  if (name !== "sonnet") throw new Error("--model must be haiku or sonnet");
+  MODELS[1] = { ...MODELS[2] };
+}
 const BATCH_DISCOUNT = 0.5;
 const MAX_TOKENS = 4000;                       // room for adaptive thinking plus the short answer
 const EXPECT_OUT = { 1: 400, 2: 900 };         // typical output tokens per item (thinking included); a job can set its own (expectOut)
@@ -187,7 +194,8 @@ function mockClient(items, policy, stateFile) {
     messages: { batches: {
       async create({ requests }) {
         const id = "msgbatch_mock" + (batches.size + 1);
-        const pass = requests[0] && requests[0].params.model === MODELS[2].id ? 2 : 1;
+        // the pass is told by the model; when both passes use one model (sonnet first), the first batch of a run is pass 1
+        const pass = MODELS[1].id === MODELS[2].id ? (batches.size ? 2 : 1) : (requests[0] && requests[0].params.model === MODELS[2].id ? 2 : 1);
         const results = requests.map((r) => {
           const i = Number(r.custom_id.slice(1)), it = items[i];
           const ans = (policy || dflt)(it, pass, i);
@@ -204,4 +212,4 @@ function mockClient(items, policy, stateFile) {
   };
 }
 
-module.exports = { friendlyError, hash01, MODELS, MAX_TOKENS, SCHEMA, KEY_VAR, redact, liveClient, estimate, actualCost, fmtUsd, printEstimate, customId, buildRequests, writeJsonl, readJsonl, checkLimits, parseAnswer, selectSecond, finalize, mockClient };
+module.exports = { useFirstModel, friendlyError, hash01, MODELS, MAX_TOKENS, SCHEMA, KEY_VAR, redact, liveClient, estimate, actualCost, fmtUsd, printEstimate, customId, buildRequests, writeJsonl, readJsonl, checkLimits, parseAnswer, selectSecond, finalize, mockClient };
