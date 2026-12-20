@@ -237,3 +237,11 @@ test("marks: verbs are marked as verbs, with no case", () => {
   assert.ok(!M.describe("Deus", en).verb);
   assert.strictEqual(M.describe("et", en), null);
 });
+test("marks: after in/sub/super a word keeps only accusative and ablative readings", () => {
+  const M = require(path.join(ROOT, "marks.js"));
+  const d = (w, prev, before) => { const nb = ["", prev || ""]; nb.before = before || ""; return M.describe(w, en, { nb }).cases; };
+  assert.deepStrictEqual(d("principio"), ["DAT", "ABL"]);
+  assert.deepStrictEqual(d("principio", "in"), ["ABL"]);
+  assert.deepStrictEqual(d("me", "super"), ["ACC", "ABL"]);
+  assert.deepStrictEqual(d("meo", "principio", "in"), ["ABL"]);
+});
