@@ -125,7 +125,15 @@
     const tops = groups.filter((g) => g.best === groups[0].best);
     let rs = [];
     // all verbs: mark it as a verb
-    const topItems = tops.flatMap((g) => g.items);
+    let topItems = tops.flatMap((g) => g.items);
+    // -ate/-ete/-ite: "existimate" is the command (imperative), not the vocative of a perfect participle
+    // ("O dilecte"): where a finite verb reading shares the word, the participle's vocative-only reading is dropped
+    // (unless the sentence itself calls the word a vocative)
+    const wantsVoc = ctx && ctx.want && ctx.want.c && ctx.want.c.includes("VOC");
+    if (!wantsVoc && topItems.some(isVerb)) {
+      const rest = topItems.filter((it) => !(it.x && it.x.pos === "VPAR" && it.x.a && it.x.a.case === "VOC"));
+      if (rest.length && rest.every(isVerb)) topItems = rest;
+    }
     if (topItems.length && topItems.every(isVerb)) return { cases: [], verb: true, hint: verbHint(topItems) };
     for (const g of tops) {
       const mine = g.items.map((it) => [it, reading(it)]).filter(([, r]) => r);

@@ -121,6 +121,8 @@ function resolveParse(tokens, words, readings) {
           const f = (x) => hs.some((y) => cOk(x.c, y.c) && (!adj || (nOk(x.n, y.n) && gOk(x.g, y.g))));
           // conj: "Petrus et Maria" differ in number and gender, but the word that follows et stands in the same case
           keep(i, f);
+          // "fratres mei": the head is vocative, so the word that goes with it is too (mei has the nominative's form)
+          if (hs.every((y) => y.c === "VOC") && st[i].some((x) => x.c === "NOM")) st[i] = st[i].filter((x) => x.c === "NOM" || x.c === "VOC").map((x) => ({ ...x, c: "VOC" }));
         }
       }
     }
