@@ -31,7 +31,7 @@ for vi,v in enumerate(verses):
 res=[]
 SKIP={'PREP','CONJ','PRON','INTERJ','PACK','NUM'}
 for id_,s in S.items():
-    if s['pos'] in SKIP or s['n']<3: continue
+    if s['pos'] in SKIP or s['n']<int(os.environ.get('MINN','3')): continue
     occ=s['occ'][:400]
     row={'id':id_,'h':s['h'],'pos':s['pos'],'n':s['n'],'mean':s['mean'][:200],'shown':[e for e,_ in s['eng'].most_common(4)]}
     # shown English: hit when any content word of what the popup prints is in the verse's English

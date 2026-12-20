@@ -327,3 +327,98 @@ Same method, but Haiku could answer "don't know" (Cody preferred that to false c
 | concha | 3 | the mollusks (as the object) | 4 / 0 |
 | lenticula | 3 | the lentil (as the object) | 2 / 0 |
 | insulto | 3 | they were leaping | 4 / 5 |
+
+## Entries used once or twice (third run)
+Same as the 3-7 run: Haiku read with "don't know" allowed, Sonnet re-checked every fix Haiku proposed, a fix is applied only if both agree and the headword is the word in the verses. These entries have one or two verses each, so the evidence is thin; that is why 536 are "don't know".
+
+- Read by Haiku: 1,915 entries (2,463 uses). Fine: 1004. Don't know: 536. Haiku proposed a fix: 446.
+- After Sonnet: agreed a listed meaning should come first 228; agreed no listed meaning fits 56 (not applied); headword is a different word than the verses 64; disagree 27.
+- Applied: 216 entries. Before/after (`before-after-once-twice.txt`): 790 of 92,366 distinct words change (5,178 uses). 12 agreed fixes were left out on a second look or because a twin entry made the match ambiguous.
+
+### Headword is a different word than the verses use (first 40 of 64)
+| Entry | Popup shows | Verses show |
+|---|---|---|
+| Germanus | Germans (as the subject) | germanus (brother, companion) |
+| Spurius | Spurius (as the subject) | spurius (baseborn) |
+| adolor | he/she/it may fawn upon | adoleo (burn incense) |
+| apsum | you are away | apis (bee) |
+| callus | O hard skin! (speaking to) | callis |
+| catus | knowing | cata (Greek: by, each) |
+| cenchris | the kind of snake (as the subject) | Cenchrae (place) |
+| cupa | to/for the barrels | cupio (desire) |
+| faedus | O kid! (speaking to) | foedus (shameful) |
+| icon | of the givings an exact image | Iconium (place) |
+| lacrymatus | tear | lacrimor |
+| lento | I may bend under strain | lens (lentil) |
+| messia | the harvest (as the object) | Messias |
+| ostiarium | the door taxes (as the subject) | ostiarius (doorkeeper) |
+| sepia | the cuttlefish (as the object) | sepio (hedge up) |
+| suavium | of the kiss | suavis (sweet) |
+| tribulis | and the fellow tribesman (as the subject) | tribulus (thistle, thorn) |
+| Celtus | Celts | chisel |
+| Coum | Coan wine (as the subject) | Cos |
+| Pertinax | Pertinax (as the subject) | stubborn (adj. pertinax) |
+| Surus | Syrian | sura (calf of leg) |
+| Tyria | at/in Tyre | Tyrians |
+| accano | (you) sing to! | Acan (name) |
+| acer | sharp | acervus (heap) |
+| agonium | the victims (as the subject) | agony |
+| atta | by/with/from the father | Atad (name) |
+| attritus | the action of rubbing (as the subject) | bruised |
+| bacula | to/for the small berries | staff (baculum) |
+| basium | the kiss (as the subject) | basis (base) |
+| caeptus | onion | coeptus (begun) |
+| camum | the kind of beer (as the subject) | camus (bit) |
+| cassis | the hunting net (as the subject) | helmet |
+| celum | the chisel (as the subject) | heaven |
+| chium | the small single seed of Alpine Raetic grape (as the subject) | Chios |
+| contor | having delayed | ask |
+| detracto | I am (being) refused | detractor |
+| districtus | busy | drawn |
+| evocatus | of the veteran | called |
+| extalis | bowels | extum (bowels) |
+| fundibularia | at/in catapults | fundibularius (slinger) |
+
+### No listed meaning fits (both readers; first 40 of 56)
+| Entry | Popup shows | English in the verses |
+|---|---|---|
+| argentarius | the banker (as the subject) | silversmith |
+| cholera | the European cholera (as the subject) | choler |
+| clusor | the one who encloses (as the object) | smith |
+| fractio | by/with/from the fraction | breaking |
+| fundibularium | at/in catapult | slingers |
+| hamula | the small hooks (as the object) | basins |
+| insulsus | boring | unsavoury |
+| lapicidinus | stone-cutter | quarries |
+| lunaticus | moon | lunatic |
+| lustration | of the reviewing | purification |
+| natatorius | swimming | pool |
+| nominatissimus | most naming / very naming | renowned |
+| petisso | they will long for | ask/demand |
+| rusticatio | the living in the country (as the object) | husbandry |
+| scrutum | the trashes (as the subject) | small wares |
+| susceptio | by/with/from the undertaking | protection |
+| sustentation | the upholdings (as the subject) | forbearance |
+| tonsion | at/in thundering | shearing |
+| vinarius | the vintners (as the object) | of wine |
+| antiquo | he/she/it is (being) rejected | decay, grow old |
+| appositio | the comparisons (as the subject) | dishes set out |
+| bolis | the kind of meteor (as the object) | sounding lead |
+| coemptio | the fictitious marriage to free heiress (as the object) | buying up |
+| commolior | having set in motion | grind |
+| conquisitio | the levy (as the subject) | disputing |
+| declinabilis | declinable | without wavering |
+| distentio | the spasm (as the object) | distraction |
+| exanimo | (having been) killed | swoon |
+| experiens | most active / very active | experienced |
+| gemmaria | the bud (as the subject) | lapidary's |
+| importabilis | bringing in | insupportable |
+| insimulo | to accuse | unfeigned |
+| laicus | the layman (as the subject) | common (not holy) |
+| modiolus | of the peck | hub, nave |
+| obloquor | interposing remarks | detract |
+| opinatus | most supposed / very supposed | renowned |
+| pellicanus | mistress | pelican |
+| pertraho | (having been) drawn or drag through or to | consider thoroughly |
+| phalanga | the rollers to move ships engines (as the object) | bands (of troops) |
+| pigrit | you may be hesitated | be slack |
