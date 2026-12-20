@@ -1,0 +1,356 @@
+355 of 92323 distinct words changed (31228 uses)
+14423	a	a = by	=>	a = by / from
+7155	ab	ab = by	=>	ab = by / from
+3071	circa	circa = around	=>	circa = around / about
+1762	usque	usque = all the way	=>	usque = all the way / until
+1628	ante	ante = in front of	=>	ante = in front of / before
+184	inducit	induco, inducere, induxi, inductus = he/she/it leads in	=>	induco, inducere, induxi, inductus = he/she/it leads in / brings upon
+109	disciplinam	disciplina, disciplinae = the teaching (as the object)	=>	disciplina, disciplinae = the teaching / discipline (as the object)
+103	inducere	induco, inducere, induxi, inductus = to lead in	=>	induco, inducere, induxi, inductus = to lead in / bring upon
+99	comprehendit	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it grasped (or: he/she/it has grasped)	=>	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it grasped / seized (or: he/she/it has grasped / seized)
+95	inducitur	induco, inducere, induxi, inductus = he/she/it is (being) led in	=>	induco, inducere, induxi, inductus = he/she/it is (being) led in / brought upon
+89	inducta	induco, inducere, induxi, inductus = (having been) led in	=>	induco, inducere, induxi, inductus = (having been) led in / brought upon
+85	decretis	decerno, decernere, decrevi, decretus = (having been) decided	=>	decerno, decernere, decrevi, decretus = (having been) decided / decreed
+68	disciplina	disciplina, disciplinae = the teaching (as the subject)	=>	disciplina, disciplinae = the teaching / discipline (as the subject)
+63	imperat	impero, imperare, imperavi, imperatus = he/she/it orders	=>	impero, imperare, imperavi, imperatus = he/she/it orders / rules over
+63	disciplinae	disciplina, disciplinae = of the teaching	=>	disciplina, disciplinae = of the teaching / discipline
+57	comprehenditur	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it is (being) grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it is (being) grasped / seized
+53	abs	abs = by	=>	abs = by / from
+52	permanet	permaneo, permanere, permansi, permansus = he/she/it lasts	=>	permaneo, permanere, permansi, permansus = he/she/it lasts / remains
+44	comprehenduntur	comprehendo, comprehendere, comprehendi, comprehensus = they are (being) grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = they are (being) grasped / seized
+44	comprehendi	comprehendo, comprehendere, comprehendi, comprehensus = to be grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = to be grasped / seized
+43	tabulas	tabula, tabulae = the metal tablets (as the object)	=>	tabula, tabulae = the metal tablets / boards (as the object)
+40	tabulis	tabula, tabulae = to/for the metal tablets	=>	tabula, tabulae = to/for the metal tablets / boards
+39	signatum	signo, signare, signavi, signatus = to mark	=>	signo, signare, signavi, signatus = to mark / seal
+37	comprehendere	comprehendo, comprehendere, comprehendi, comprehensus = to grasp	=>	comprehendo, comprehendere, comprehendi, comprehensus = to grasp / seize
+36	inducat	induco, inducere, induxi, inductus = he/she/it may lead in	=>	induco, inducere, induxi, inductus = he/she/it may lead in / bring upon
+36	permanens	permaneo, permanere, permansi, permansus = lasting	=>	permaneo, permanere, permansi, permansus = lasting / remaining
+36	inducuntur	induco, inducere, induxi, inductus = they are (being) led in	=>	induco, inducere, induxi, inductus = they are (being) led in / brought upon
+36	inducunt	induco, inducere, induxi, inductus = they lead in	=>	induco, inducere, induxi, inductus = they lead in / bring upon
+35	aequo	aequus, aequa, aequum = level	=>	aequus, aequa, aequum = level / just
+34	imperare	impero, imperare, imperavi, imperatus = to order	=>	impero, imperare, imperavi, imperatus = to order / rule over
+33	permanere	permaneo, permanere, permansi, permansus = to last	=>	permaneo, permanere, permansi, permansus = to last / remain
+32	uanitas	vanitas, vanitatis = the emptiness (as the subject)	=>	vanitas, vanitatis = the emptiness / vanity (as the subject)
+31	induci	induco, inducere, induxi, inductus = to be led in	=>	induco, inducere, induxi, inductus = to be led in / brought upon
+30	induxit	induco, inducere, induxi, inductus = he/she/it led in (or: he/she/it has led in)	=>	induco, inducere, induxi, inductus = he/she/it led in / brought upon (or: he/she/it has led in / brought upon)
+30	tabulae	tabula, tabulae = of the metal tablet	=>	tabula, tabulae = of the metal tablet / board
+29	tabula	tabula, tabulae = the metal tablet (as the subject)	=>	tabula, tabulae = the metal tablet / board (as the subject)
+27	uanitate	vanitas, vanitatis = by/with/from the emptiness	=>	vanitas, vanitatis = by/with/from the emptiness / vanity
+27	uanitatem	vanitas, vanitatis = the emptiness (as the object)	=>	vanitas, vanitatis = the emptiness / vanity (as the object)
+25	inducens	induco, inducere, induxi, inductus = leading in	=>	induco, inducere, induxi, inductus = leading in / bringing upon
+24	inducam	induco, inducere, induxi, inductus = I will lead in	=>	induco, inducere, induxi, inductus = I will lead in / bring upon
+24	comprehendat	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it may grasp	=>	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it may grasp / seize
+24	imperatur	impero, imperare, imperavi, imperatus = he/she/it is (being) ordered	=>	impero, imperare, imperavi, imperatus = he/she/it is (being) ordered / ruled over
+23	permansit	permaneo, permanere, permansi, permansus = he/she/it lasted (or: he/she/it has lasted)	=>	permaneo, permanere, permansi, permansus = he/she/it lasted / remained (or: he/she/it has lasted / remained)
+22	permanebit	permaneo, permanere, permansi, permansus = he/she/it will last	=>	permaneo, permanere, permansi, permansus = he/she/it will last / remain
+22	permaneat	permaneo, permanere, permansi, permansus = he/she/it may last	=>	permaneo, permanere, permansi, permansus = he/she/it may last / remain
+20	imperatus	impero, imperare, imperavi, imperatus = (having been) ordered	=>	impero, imperare, imperavi, imperatus = (having been) ordered / ruled over
+19	signati	signo, signare, signavi, signatus = (having been) marked	=>	signo, signare, signavi, signatus = (having been) marked / sealed
+18	aequa	aequus, aequa, aequum = level	=>	aequus, aequa, aequum = level / just
+17	imperans	impero, imperare, imperavi, imperatus = ordering	=>	impero, imperare, imperavi, imperatus = ordering / ruling over
+17	inductae	induco, inducere, induxi, inductus = (having been) led in	=>	induco, inducere, induxi, inductus = (having been) led in / brought upon
+16	imperantis	impero, imperare, imperavi, imperatus = ordering	=>	impero, imperare, imperavi, imperatus = ordering / ruling over
+15	imperantur	impero, imperare, imperavi, imperatus = they are (being) ordered	=>	impero, imperare, imperavi, imperatus = they are (being) ordered / ruled over
+15	imperauit	impero, imperare, imperavi, imperatus = he/she/it ordered (or: he/she/it has ordered)	=>	impero, imperare, imperavi, imperatus = he/she/it ordered / ruled over (or: he/she/it has ordered / ruled over)
+15	induceret	induco, inducere, induxi, inductus = he/she/it would lead in	=>	induco, inducere, induxi, inductus = he/she/it would lead in / bring upon
+15	inductam	induco, inducere, induxi, inductus = (having been) led in	=>	induco, inducere, induxi, inductus = (having been) led in / brought upon
+14	decreto	decerno, decernere, decrevi, decretus = (having been) decided	=>	decerno, decernere, decrevi, decretus = (having been) decided / decreed
+14	signata	signo, signare, signavi, signatus = (having been) marked	=>	signo, signare, signavi, signatus = (having been) marked / sealed
+14	uanitatis	vanitas, vanitatis = of the emptiness	=>	vanitas, vanitatis = of the emptiness / vanity
+14	inducendum	induco, inducere, induxi, inductus = (needing) to be led in	=>	induco, inducere, induxi, inductus = (needing) to be led in / brought upon
+13	uanitates	vanitas, vanitatis = the emptinesses (as the subject)	=>	vanitas, vanitatis = the emptinesses / vanities (as the subject)
+13	permanserit	permaneo, permanere, permansi, permansus = he/she/it will have lasted	=>	permaneo, permanere, permansi, permansus = he/she/it will have lasted / remained
+13	comprehendens	comprehendo, comprehendere, comprehendi, comprehensus = grasping	=>	comprehendo, comprehendere, comprehendi, comprehensus = grasping / seizing
+13	imperando	impero, imperare, imperavi, imperatus = by ordering	=>	impero, imperare, imperavi, imperatus = by ordering / ruling over
+12	comprehenderunt	comprehendo, comprehendere, comprehendi, comprehensus = they grasped (or: they have grasped)	=>	comprehendo, comprehendere, comprehendi, comprehensus = they grasped / seized (or: they have grasped / seized)
+12	inducendo	induco, inducere, induxi, inductus = by leading in	=>	induco, inducere, induxi, inductus = by leading in / bringing upon
+11	imperatum	impero, imperare, imperavi, imperatus = to order	=>	impero, imperare, imperavi, imperatus = to order / rule
+11	comprehensa	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped / seized
+11	imperet	impero, imperare, imperavi, imperatus = he/she/it may order	=>	impero, imperare, imperavi, imperatus = he/she/it may order / rule over
+10	permanserunt	permaneo, permanere, permansi, permansus = they lasted (or: they have lasted)	=>	permaneo, permanere, permansi, permansus = they lasted / remained (or: they have lasted / remained)
+10	comprehendet	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it will grasp	=>	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it will grasp / seize
+10	disciplinis	disciplina, disciplinae = to/for the teachings	=>	disciplina, disciplinae = to/for the teachings / disciplines
+10	inductum	induco, inducere, induxi, inductus = to lead	=>	induco, inducere, induxi, inductus = to lead / bring
+9	comprehendam	comprehendo, comprehendere, comprehendi, comprehensus = I will grasp	=>	comprehendo, comprehendere, comprehendi, comprehensus = I will grasp / seize
+9	permanent	permaneo, permanere, permansi, permansus = they last	=>	permaneo, permanere, permansi, permansus = they last / remain
+9	permaneant	permaneo, permanere, permansi, permansus = they may last	=>	permaneo, permanere, permansi, permansus = they may last / remain
+9	permanentis	permaneo, permanere, permansi, permansus = lasting	=>	permaneo, permanere, permansi, permansus = lasting / remaining
+9	permanentes	permaneo, permanere, permansi, permansus = lasting	=>	permaneo, permanere, permansi, permansus = lasting / remaining
+9	disciplinas	disciplina, disciplinae = the teachings (as the object)	=>	disciplina, disciplinae = the teachings / disciplines (as the object)
+9	permanentia	permaneo, permanere, permansi, permansus = lasting	=>	permaneo, permanere, permansi, permansus = lasting / remaining
+9	signatur	signo, signare, signavi, signatus = he/she/it is (being) marked	=>	signo, signare, signavi, signatus = he/she/it is (being) marked / sealed
+9	inductas	induco, inducere, induxi, inductus = (having been) led in	=>	induco, inducere, induxi, inductus = (having been) led in / brought upon
+8	comprehendunt	comprehendo, comprehendere, comprehendi, comprehensus = they grasp	=>	comprehendo, comprehendere, comprehendi, comprehensus = they grasp / seize
+8	imperata	impero, imperare, imperavi, imperatus = (having been) ordered	=>	impero, imperare, imperavi, imperatus = (having been) ordered / ruled over
+8	imperauerat	impero, imperare, imperavi, imperatus = he/she/it had ordered	=>	impero, imperare, imperavi, imperatus = he/she/it had ordered / ruled over
+8	caesis	caedo, caedere, caecidi, caesus = (having been) chopped	=>	caedo, caedere, caecidi, caesus = (having been) chopped / struck
+8	decreuerunt	decerno, decernere, decrevi, decretus = they decided (or: they have decided)	=>	decerno, decernere, decrevi, decretus = they decided / decreed (or: they have decided / decreed)
+8	uanitati	vanitas, vanitatis = to/for the emptiness	=>	vanitas, vanitatis = to/for the emptiness / vanity
+8	decreta	decerno, decernere, decrevi, decretus = (having been) decided	=>	decerno, decernere, decrevi, decretus = (having been) decided / decreed
+8	imperari	impero, imperare, imperavi, imperatus = to be ordered	=>	impero, imperare, imperavi, imperatus = to be ordered / ruled over
+8	permanentibus	permaneo, permanere, permansi, permansus = lasting	=>	permaneo, permanere, permansi, permansus = lasting / remaining
+8	inducimur	induco, inducere, induxi, inductus = we are (being) led in	=>	induco, inducere, induxi, inductus = we are (being) led in / brought upon
+8	inducentes	induco, inducere, induxi, inductus = leading in	=>	induco, inducere, induxi, inductus = leading in / bringing upon
+8	inducendam	induco, inducere, induxi, inductus = (needing) to be led in	=>	induco, inducere, induxi, inductus = (needing) to be led in / brought upon
+8	signatam	signo, signare, signavi, signatus = (having been) marked	=>	signo, signare, signavi, signatus = (having been) marked / sealed
+7	induxisti	induco, inducere, induxi, inductus = you led in (or: you have led in)	=>	induco, inducere, induxi, inductus = you led in / brought upon (or: you have led in / brought upon)
+7	permanente	permaneo, permanere, permansi, permansus = lasting	=>	permaneo, permanere, permansi, permansus = lasting / remaining
+7	imperaret	impero, imperare, imperavi, imperatus = he/she/it would order	=>	impero, imperare, imperavi, imperatus = he/she/it would order / rule over
+7	uanitatibus	vanitas, vanitatis = to/for the emptinesses	=>	vanitas, vanitatis = to/for the emptinesses / vanities
+7	signauit	signo, signare, signavi, signatus = he/she/it marked (or: he/she/it has marked)	=>	signo, signare, signavi, signatus = he/she/it marked / sealed (or: he/she/it has marked / sealed)
+7	decreuit	decerno, decernere, decrevi, decretus = he/she/it decided (or: he/she/it has decided)	=>	decerno, decernere, decrevi, decretus = he/she/it decided / decreed (or: he/she/it has decided / decreed)
+7	comprehendantur	comprehendo, comprehendere, comprehendi, comprehensus = they may be grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = they may be grasped / seized
+7	imperante	impero, imperare, imperavi, imperatus = ordering	=>	impero, imperare, imperavi, imperatus = ordering / ruling over
+7	comprehensum	comprehendo, comprehendere, comprehendi, comprehensus = to grasp	=>	comprehendo, comprehendere, comprehendi, comprehensus = to grasp / seize
+7	comprehendendum	comprehendo, comprehendere, comprehendi, comprehensus = (needing) to be grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = (needing) to be grasped / seized
+7	inductus	induco, inducere, induxi, inductus = (having been) led in	=>	induco, inducere, induxi, inductus = (having been) led in / brought upon
+7	inducebat	induco, inducere, induxi, inductus = he/she/it was leading in	=>	induco, inducere, induxi, inductus = he/she/it was leading in / bringing upon
+7	inductis	induco, inducere, induxi, inductus = (having been) led in	=>	induco, inducere, induxi, inductus = (having been) led in / brought upon
+7	inducti	induco, inducere, induxi, inductus = (having been) led in	=>	induco, inducere, induxi, inductus = (having been) led in / brought upon
+6	caedentes	caedo, caedere, caecidi, caesus = chopping	=>	caedo, caedere, caecidi, caesus = chopping / striking
+6	comprehenderent	comprehendo, comprehendere, comprehendi, comprehensus = they would grasp	=>	comprehendo, comprehendere, comprehendi, comprehensus = they would grasp / seize
+6	induxerunt	induco, inducere, induxi, inductus = they led in (or: they have led in)	=>	induco, inducere, induxi, inductus = they led in / brought upon (or: they have led in / brought upon)
+6	permanes	permaneo, permanere, permansi, permansus = you last	=>	permaneo, permanere, permansi, permansus = you last / remain
+6	comprehensus	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped / seized
+6	decernunt	decerno, decernere, decrevi, decretus = they decide	=>	decerno, decernere, decrevi, decretus = they decide / decree
+6	inducas	induco, inducere, induxi, inductus = you may lead in	=>	induco, inducere, induxi, inductus = you may lead in / bring upon
+6	comprehenderet	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it would grasp	=>	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it would grasp / seize
+6	disciplinarum	disciplina, disciplinae = of the teachings	=>	disciplina, disciplinae = of the teachings / disciplines
+6	signare	signo, signare, signavi, signatus = to mark	=>	signo, signare, signavi, signatus = to mark / seal
+6	inducant	induco, inducere, induxi, inductus = they may lead in	=>	induco, inducere, induxi, inductus = they may lead in / bring upon
+6	permaneret	permaneo, permanere, permansi, permansus = he/she/it would last	=>	permaneo, permanere, permansi, permansus = he/she/it would last / remain
+6	inducatur	induco, inducere, induxi, inductus = he/she/it may be led in	=>	induco, inducere, induxi, inductus = he/she/it may be led in / brought upon
+6	inducto	induco, inducere, induxi, inductus = (having been) led in	=>	induco, inducere, induxi, inductus = (having been) led in / brought upon
+6	inducendi	induco, inducere, induxi, inductus = of leading in	=>	induco, inducere, induxi, inductus = of leading in / bringing upon
+6	inducentem	induco, inducere, induxi, inductus = leading in	=>	induco, inducere, induxi, inductus = leading in / bringing upon
+5	comprehenderit	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it will have grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it will have grasped / seized
+5	inducent	induco, inducere, induxi, inductus = they will lead in	=>	induco, inducere, induxi, inductus = they will lead in / bring upon
+5	comprehendes	comprehendo, comprehendere, comprehendi, comprehensus = you will grasp	=>	comprehendo, comprehendere, comprehendi, comprehensus = you will grasp / seize
+5	caedere	caedo, caedere, caecidi, caesus = to chop	=>	caedo, caedere, caecidi, caesus = to chop / strike
+5	caedam	caedo, caedere, caecidi, caesus = I will chop	=>	caedo, caedere, caecidi, caesus = I will chop / strike
+5	caedebant	caedo, caedere, caecidi, caesus = they were chopping	=>	caedo, caedere, caecidi, caesus = they were chopping / striking
+5	permanebunt	permaneo, permanere, permansi, permansus = they will last	=>	permaneo, permanere, permansi, permansus = they will last / remain
+5	imperant	impero, imperare, imperavi, imperatus = they order	=>	impero, imperare, imperavi, imperatus = they order / rule over
+5	induxi	induco, inducere, induxi, inductus = I led in (or: I have led in)	=>	induco, inducere, induxi, inductus = I led in / brought upon (or: I have led in / brought upon)
+5	induxero	induco, inducere, induxi, inductus = I will have led in	=>	induco, inducere, induxi, inductus = I will have led in / brought upon
+5	permanerent	permaneo, permanere, permansi, permansus = they would last	=>	permaneo, permanere, permansi, permansus = they would last / remain
+5	comprehendatis	comprehendo, comprehendere, comprehendi, comprehensus = you all may grasp	=>	comprehendo, comprehendere, comprehendi, comprehensus = you all may grasp / seize
+5	comprehendatur	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it may be grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it may be grasped / seized
+5	signato	signo, signare, signavi, signatus = (you) mark! (in future / as a rule)	=>	signo, signare, signavi, signatus = (you) mark! / seal! (in future / as a rule)
+5	inducentia	induco, inducere, induxi, inductus = leading in	=>	induco, inducere, induxi, inductus = leading in / bringing upon
+5	imperatiue	impero, imperare, imperavi, imperatus = or (having been) ordered	=>	impero, imperare, imperavi, imperatus = or (having been) ordered / ruled over
+4	tabulam	tabula, tabulae = the metal tablet (as the object)	=>	tabula, tabulae = the metal tablet / board (as the object)
+4	caesa	caedo, caedere, caecidi, caesus = (having been) chopped	=>	caedo, caedere, caecidi, caesus = (having been) chopped / struck
+4	inducet	induco, inducere, induxi, inductus = he/she/it will lead in	=>	induco, inducere, induxi, inductus = he/she/it will lead in / bring upon
+4	impera	impero, imperare, imperavi, imperatus = (you) order!	=>	impero, imperare, imperavi, imperatus = (you) order! / rule over!
+4	aequi	aequus, aequa, aequum = level	=>	aequus, aequa, aequum = level / just
+4	uanitatum	vanitas, vanitatis = of the emptinesses	=>	vanitas, vanitatis = of the emptinesses / vanities
+4	comprehensi	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped / seized
+4	comprehendant	comprehendo, comprehendere, comprehendi, comprehensus = they may grasp	=>	comprehendo, comprehendere, comprehendi, comprehensus = they may grasp / seize
+4	imperas	impero, imperare, imperavi, imperatus = you order	=>	impero, imperare, imperavi, imperatus = you order / rule over
+4	permanentem	permaneo, permanere, permansi, permansus = lasting	=>	permaneo, permanere, permansi, permansus = lasting / remaining
+4	imperanti	impero, imperare, imperavi, imperatus = ordering	=>	impero, imperare, imperavi, imperatus = ordering / ruling over
+4	comprehendentis	comprehendo, comprehendere, comprehendi, comprehensus = grasping	=>	comprehendo, comprehendere, comprehendi, comprehensus = grasping / seizing
+4	imperetur	impero, imperare, imperavi, imperatus = he/she/it may be ordered	=>	impero, imperare, imperavi, imperatus = he/she/it may be ordered / ruled over
+4	inducendus	induco, inducere, induxi, inductus = (needing) to be led in	=>	induco, inducere, induxi, inductus = (needing) to be led in / brought upon
+3	decreueram	decerno, decernere, decrevi, decretus = I had decided	=>	decerno, decernere, decrevi, decretus = I had decided / decreed
+3	decernite	decerno, decernere, decrevi, decretus = (you all) decide!	=>	decerno, decernere, decrevi, decretus = (you all) decide! / decree!
+3	caedens	caedo, caedere, caecidi, caesus = chopping	=>	caedo, caedere, caecidi, caesus = chopping / striking
+3	caederent	caedo, caedere, caecidi, caesus = they would chop	=>	caedo, caedere, caecidi, caesus = they would chop / strike
+3	caesus	caedo, caedere, caecidi, caesus = (having been) chopped	=>	caedo, caedere, caecidi, caesus = (having been) chopped / struck
+3	caesi	caedo, caedere, caecidi, caesus = (having been) chopped	=>	caedo, caedere, caecidi, caesus = (having been) chopped / struck
+3	inducturus	induco, inducere, induxi, inductus = about to lead in	=>	induco, inducere, induxi, inductus = about to lead in / bring upon
+3	signatae	signo, signare, signavi, signatus = (having been) marked	=>	signo, signare, signavi, signatus = (having been) marked / sealed
+3	signantes	signo, signare, signavi, signatus = marking	=>	signo, signare, signavi, signatus = marking / sealing
+3	signatus	signo, signare, signavi, signatus = (having been) marked	=>	signo, signare, signavi, signatus = (having been) marked / sealed
+3	imperantes	impero, imperare, imperavi, imperatus = ordering	=>	impero, imperare, imperavi, imperatus = ordering / ruling over
+3	caesum	caedo, caedere, caecidi, caesus = to chop	=>	caedo, caedere, caecidi, caesus = to chop / strike
+3	decreuimus	decerno, decernere, decrevi, decretus = we decided (or: we have decided)	=>	decerno, decernere, decrevi, decretus = we decided / decreed (or: we have decided / decreed)
+3	decreti	decerno, decernere, decrevi, decretus = (having been) decided	=>	decerno, decernere, decrevi, decretus = (having been) decided / decreed
+3	inducerent	induco, inducere, induxi, inductus = they would lead in	=>	induco, inducere, induxi, inductus = they would lead in / bring upon
+3	comprehendisse	comprehendo, comprehendere, comprehendi, comprehensus = to have grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = to have grasped / seized
+3	imperandi	impero, imperare, imperavi, imperatus = of ordering	=>	impero, imperare, imperavi, imperatus = of ordering / ruling over
+3	inducamus	induco, inducere, induxi, inductus = we may lead in	=>	induco, inducere, induxi, inductus = we may lead in / bring upon
+3	comprehensorum	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped / seized
+3	induxerat	induco, inducere, induxi, inductus = he/she/it had led in	=>	induco, inducere, induxi, inductus = he/she/it had led in / brought upon
+3	imperati	impero, imperare, imperavi, imperatus = (having been) ordered	=>	impero, imperare, imperavi, imperatus = (having been) ordered / ruled over
+3	imperantem	impero, imperare, imperavi, imperatus = ordering	=>	impero, imperare, imperavi, imperatus = ordering / ruling over
+3	imperandum	impero, imperare, imperavi, imperatus = (needing) to be ordered	=>	impero, imperare, imperavi, imperatus = (needing) to be ordered / ruled over
+3	imperato	impero, imperare, imperavi, imperatus = (you) order! (in future / as a rule)	=>	impero, imperare, imperavi, imperatus = (you) order! / rule over! (in future / as a rule)
+3	induceretur	induco, inducere, induxi, inductus = he/she/it would be led in	=>	induco, inducere, induxi, inductus = he/she/it would be led in / brought upon
+3	inducebantur	induco, inducere, induxi, inductus = they were being led in	=>	induco, inducere, induxi, inductus = they were being led in / brought upon
+3	inducerentur	induco, inducere, induxi, inductus = they would be led in	=>	induco, inducere, induxi, inductus = they would be led in / brought upon
+3	inducendos	induco, inducere, induxi, inductus = (needing) to be led in	=>	induco, inducere, induxi, inductus = (needing) to be led in / brought upon
+2	induces	induco, inducere, induxi, inductus = you will lead in	=>	induco, inducere, induxi, inductus = you will lead in / bring upon
+2	imperauerunt	impero, imperare, imperavi, imperatus = they ordered (or: they have ordered)	=>	impero, imperare, imperavi, imperatus = they ordered / ruled over (or: they have ordered / ruled over)
+2	caedimur	caedo, caedere, caecidi, caesus = we are (being) chopped	=>	caedo, caedere, caecidi, caesus = we are (being) chopped / struck
+2	caeditur	caedo, caedere, caecidi, caesus = he/she/it is (being) chopped	=>	caedo, caedere, caecidi, caesus = he/she/it is (being) chopped / struck
+2	caedetur	caedo, caedere, caecidi, caesus = he/she/it will be chopped	=>	caedo, caedere, caecidi, caesus = he/she/it will be chopped / struck
+2	inducentque	induco, inducere, induxi, inductus = and they will lead in	=>	induco, inducere, induxi, inductus = and they will lead in / bring upon
+2	decreuerat	decerno, decernere, decrevi, decretus = he/she/it had decided	=>	decerno, decernere, decrevi, decretus = he/she/it had decided / decreed
+2	imperarat	impero, imperare, imperavi, imperatus = he/she/it had ordered	=>	impero, imperare, imperavi, imperatus = he/she/it had ordered / ruled over
+2	permaneas	permaneo, permanere, permansi, permansus = you may last	=>	permaneo, permanere, permansi, permansus = you may last / remain
+2	caedenda	caedo, caedere, caecidi, caesus = (needing) to be chopped	=>	caedo, caedere, caecidi, caesus = (needing) to be chopped / struck
+2	caedent	caedo, caedere, caecidi, caesus = they will chop	=>	caedo, caedere, caecidi, caesus = they will chop / strike
+2	comprehendetis	comprehendo, comprehendere, comprehendi, comprehensus = you all will grasp	=>	comprehendo, comprehendere, comprehendi, comprehensus = you all will grasp / seize
+2	caederentur	caedo, caedere, caecidi, caesus = they would be chopped	=>	caedo, caedere, caecidi, caesus = they would be chopped / struck
+2	decreuitque	decerno, decernere, decrevi, decretus = and he/she/it decided (or: he/she/it has decided)	=>	decerno, decernere, decrevi, decretus = and he/she/it decided / decreed (or: he/she/it has decided / decreed)
+2	caedite	caedo, caedere, caecidi, caesus = (you all) chop!	=>	caedo, caedere, caecidi, caesus = (you all) chop! / strike!
+2	imperent	impero, imperare, imperavi, imperatus = they may order	=>	impero, imperare, imperavi, imperatus = they may order / rule over
+2	imperaturus	impero, imperare, imperavi, imperatus = about to order	=>	impero, imperare, imperavi, imperatus = about to order / rule over
+2	imperabit	impero, imperare, imperavi, imperatus = he/she/it will order	=>	impero, imperare, imperavi, imperatus = he/she/it will order / rule over
+2	caesorum	caedo, caedere, caecidi, caesus = (having been) chopped	=>	caedo, caedere, caecidi, caesus = (having been) chopped / struck
+2	caedentem	caedo, caedere, caecidi, caesus = chopping	=>	caedo, caedere, caecidi, caesus = chopping / striking
+2	comprehendite	comprehendo, comprehendere, comprehendi, comprehensus = (you all) grasp!	=>	comprehendo, comprehendere, comprehendi, comprehensus = (you all) grasp! / seize!
+2	comprehendissent	comprehendo, comprehendere, comprehendi, comprehensus = they would have grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = they would have grasped / seized
+2	decreui	decerno, decernere, decrevi, decretus = I decided (or: I have decided)	=>	decerno, decernere, decrevi, decretus = I decided / decreed (or: I have decided / decreed)
+2	decerne	decerno, decernere, decrevi, decretus = (you) decide!	=>	decerno, decernere, decrevi, decretus = (you) decide! / decree!
+2	signat	signo, signare, signavi, signatus = he/she/it marks	=>	signo, signare, signavi, signatus = he/she/it marks / seals
+2	permane	permaneo, permanere, permansi, permansus = (you) last!	=>	permaneo, permanere, permansi, permansus = (you) last! / remain!
+2	permanebitis	permaneo, permanere, permansi, permansus = you all will last	=>	permaneo, permanere, permansi, permansus = you all will last / remain
+2	inducerem	induco, inducere, induxi, inductus = I would lead in	=>	induco, inducere, induxi, inductus = I would lead in / bring upon
+2	induc	induco, inducere, induxi, inductus = (you) lead in!	=>	induco, inducere, induxi, inductus = (you) lead in! / bring upon!
+2	caedat	caedo, caedere, caecidi, caesus = he/she/it may chop	=>	caedo, caedere, caecidi, caesus = he/she/it may chop / strike
+2	caesos	caedo, caedere, caecidi, caesus = (having been) chopped	=>	caedo, caedere, caecidi, caesus = (having been) chopped / struck
+2	comprehensae	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped / seized
+2	permanebis	permaneo, permanere, permansi, permansus = you will last	=>	permaneo, permanere, permansi, permansus = you will last / remain
+2	aequae	aequus, aequa, aequum = level	=>	aequus, aequa, aequum = level / just
+2	superinduceret	induco, inducere, induxi, inductus = he/she/it would lead in	=>	induco, inducere, induxi, inductus = he/she/it would lead in / bring upon
+2	permanebat	permaneo, permanere, permansi, permansus = he/she/it was lasting	=>	permaneo, permanere, permansi, permansus = he/she/it was lasting / remaining
+2	comprehenderetur	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it would be grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it would be grasped / seized
+2	imperasti	impero, imperare, imperavi, imperatus = you ordered (or: you have ordered)	=>	impero, imperare, imperavi, imperatus = you ordered / ruled over (or: you have ordered / ruled over)
+2	permanetis	permaneo, permanere, permansi, permansus = you all last	=>	permaneo, permanere, permansi, permansus = you all last / remain
+2	permanserint	permaneo, permanere, permansi, permansus = they will have lasted	=>	permaneo, permanere, permansi, permansus = they will have lasted / remained
+2	permanebo	permaneo, permanere, permansi, permansus = I will last	=>	permaneo, permanere, permansi, permansus = I will last / remain
+2	caedit	caedo, caedere, caecidi, caesus = he/she/it chops	=>	caedo, caedere, caecidi, caesus = he/she/it chops / strikes
+2	signemus	signo, signare, signavi, signatus = we may mark	=>	signo, signare, signavi, signatus = we may mark / seal
+2	signatorum	signo, signare, signavi, signatus = (having been) marked	=>	signo, signare, signavi, signatus = (having been) marked / sealed
+2	signari	signo, signare, signavi, signatus = to be marked	=>	signo, signare, signavi, signatus = to be marked / sealed
+2	permanenti	permaneo, permanere, permansi, permansus = lasting	=>	permaneo, permanere, permansi, permansus = lasting / remaining
+2	comprehensam	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped / seized
+2	comprehendente	comprehendo, comprehendere, comprehendi, comprehensus = grasping	=>	comprehendo, comprehendere, comprehendi, comprehensus = grasping / seizing
+2	induxisset	induco, inducere, induxi, inductus = he/she/it would have led in	=>	induco, inducere, induxi, inductus = he/she/it would have led in / brought upon
+2	comprehenderentur	comprehendo, comprehendere, comprehendi, comprehensus = they would be grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = they would be grasped / seized
+2	comprehendamus	comprehendo, comprehendere, comprehendi, comprehensus = we may grasp	=>	comprehendo, comprehendere, comprehendi, comprehensus = we may grasp / seize
+2	decerni	decerno, decernere, decrevi, decretus = to be decided	=>	decerno, decernere, decrevi, decretus = to be decided / decreed
+2	decernitur	decerno, decernere, decrevi, decretus = he/she/it is (being) decided	=>	decerno, decernere, decrevi, decretus = he/she/it is (being) decided / decreed
+2	inducentis	induco, inducere, induxi, inductus = leading in	=>	induco, inducere, induxi, inductus = leading in / bringing upon
+2	comprehenderim	comprehendo, comprehendere, comprehendi, comprehensus = I may have grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = I may have grasped / seized
+2	decernit	decerno, decernere, decrevi, decretus = he/she/it decides	=>	decerno, decernere, decrevi, decretus = he/she/it decides / decrees
+2	decernentis	decerno, decernere, decrevi, decretus = deciding	=>	decerno, decernere, decrevi, decretus = deciding / decreeing
+2	signatis	signo, signare, signavi, signatus = you all mark	=>	signo, signare, signavi, signatus = you all mark / seal
+2	comprehendimus	comprehendo, comprehendere, comprehendi, comprehensus = we grasped (or: we have grasped)	=>	comprehendo, comprehendere, comprehendi, comprehensus = we grasped / seized (or: we have grasped / seized)
+2	comprehendentium	comprehendo, comprehendere, comprehendi, comprehensus = grasping	=>	comprehendo, comprehendere, comprehendi, comprehensus = grasping / seizing
+2	inducenda	induco, inducere, induxi, inductus = (needing) to be led in	=>	induco, inducere, induxi, inductus = (needing) to be led in / brought upon
+2	comprehendendi	comprehendo, comprehendere, comprehendi, comprehensus = of grasping	=>	comprehendo, comprehendere, comprehendi, comprehensus = of grasping / seizing
+1	induxeras	induco, inducere, induxi, inductus = you had led in	=>	induco, inducere, induxi, inductus = you had led in / brought upon
+1	induxerim	induco, inducere, induxi, inductus = I may have led in	=>	induco, inducere, induxi, inductus = I may have led in / brought upon
+1	inducesque	induco, inducere, induxi, inductus = and you will lead in	=>	induco, inducere, induxi, inductus = and you will lead in / bring upon
+1	induceres	induco, inducere, induxi, inductus = you would lead in	=>	induco, inducere, induxi, inductus = you would lead in / bring upon
+1	induxitque	induco, inducere, induxi, inductus = and he/she/it led in (or: he/she/it has led in)	=>	induco, inducere, induxi, inductus = and he/she/it led in / brought upon (or: he/she/it has led in / brought upon)
+1	decernet	decerno, decernere, decrevi, decretus = he/she/it will decide	=>	decerno, decernere, decrevi, decretus = he/she/it will decide / decree
+1	aequusque	aequus, aequa, aequum = and level	=>	aequus, aequa, aequum = and level / just
+1	inducamque	induco, inducere, induxi, inductus = and I will lead in	=>	induco, inducere, induxi, inductus = and I will lead in / bring upon
+1	caedebat	caedo, caedere, caecidi, caesus = he/she/it was chopping	=>	caedo, caedere, caecidi, caesus = he/she/it was chopping / striking
+1	imperauerit	impero, imperare, imperavi, imperatus = he/she/it will have ordered	=>	impero, imperare, imperavi, imperatus = he/she/it will have ordered / ruled over
+1	imperate	impero, imperare, imperavi, imperatus = (you all) order!	=>	impero, imperare, imperavi, imperatus = (you all) order! / rule over!
+1	caedant	caedo, caedere, caecidi, caesus = they may chop	=>	caedo, caedere, caecidi, caesus = they may chop / strike
+1	decreueruntque	decerno, decernere, decrevi, decretus = and they decided (or: they have decided)	=>	decerno, decernere, decrevi, decretus = and they decided / decreed (or: they have decided / decreed)
+1	caedentibus	caedo, caedere, caecidi, caesus = chopping	=>	caedo, caedere, caecidi, caesus = chopping / striking
+1	decreuisset	decerno, decernere, decrevi, decretus = he/she/it would have decided	=>	decerno, decernere, decrevi, decretus = he/she/it would have decided / decreed
+1	imperes	impero, imperare, imperavi, imperatus = you may order	=>	impero, imperare, imperavi, imperatus = you may order / rule over
+1	imperabant	impero, imperare, imperavi, imperatus = they were ordering	=>	impero, imperare, imperavi, imperatus = they were ordering / ruling over
+1	decreuisti	decerno, decernere, decrevi, decretus = you decided (or: you have decided)	=>	decerno, decernere, decrevi, decretus = you decided / decreed (or: you have decided / decreed)
+1	comprehenditque	comprehendo, comprehendere, comprehendi, comprehensus = and he/she/it grasped (or: he/she/it has grasped)	=>	comprehendo, comprehendere, comprehendi, comprehensus = and he/she/it grasped / seized (or: he/she/it has grasped / seized)
+1	permaneatque	permaneo, permanere, permansi, permansus = and he/she/it may last	=>	permaneo, permanere, permansi, permansus = and he/she/it may last / remain
+1	caedendos	caedo, caedere, caecidi, caesus = (needing) to be chopped	=>	caedo, caedere, caecidi, caesus = (needing) to be chopped / struck
+1	caesuri	caedo, caedere, caecidi, caesus = about to chop	=>	caedo, caedere, caecidi, caesus = about to chop / strike
+1	caedemus	caedo, caedere, caecidi, caesus = we will chop	=>	caedo, caedere, caecidi, caesus = we will chop / strike
+1	caedente	caedo, caedere, caecidi, caesus = chopping	=>	caedo, caedere, caecidi, caesus = chopping / striking
+1	decernente	decerno, decernere, decrevi, decretus = deciding	=>	decerno, decernere, decrevi, decretus = deciding / decreeing
+1	superinduxit	induco, inducere, induxi, inductus = he/she/it led in (or: he/she/it has led in)	=>	induco, inducere, induxi, inductus = he/she/it led in / brought upon (or: he/she/it has led in / brought upon)
+1	decernere	decerno, decernere, decrevi, decretus = to decide	=>	decerno, decernere, decrevi, decretus = to decide / decree
+1	signant	signo, signare, signavi, signatus = they mark	=>	signo, signare, signavi, signatus = they mark / seal
+1	permanseritis	permaneo, permanere, permansi, permansus = you all will have lasted	=>	permaneo, permanere, permansi, permansus = you all will have lasted / remained
+1	permanebant	permaneo, permanere, permansi, permansus = they were lasting	=>	permaneo, permanere, permansi, permansus = they were lasting / remaining
+1	imperarem	impero, imperare, imperavi, imperatus = I would order	=>	impero, imperare, imperavi, imperatus = I would order / rule over
+1	decreueris	decerno, decernere, decrevi, decretus = you will have decided	=>	decerno, decernere, decrevi, decretus = you will have decided / decreed
+1	signasti	signo, signare, signavi, signatus = you marked (or: you have marked)	=>	signo, signare, signavi, signatus = you marked / sealed (or: you have marked / sealed)
+1	decernes	decerno, decernere, decrevi, decretus = you will decide	=>	decerno, decernere, decrevi, decretus = you will decide / decree
+1	signaui	signo, signare, signavi, signatus = I marked (or: I have marked)	=>	signo, signare, signavi, signatus = I marked / sealed (or: I have marked / sealed)
+1	comprehendetur	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it will be grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = he/she/it will be grasped / seized
+1	induxissem	induco, inducere, induxi, inductus = I would have led in	=>	induco, inducere, induxi, inductus = I would have led in / brought upon
+1	superinducerem	induco, inducere, induxi, inductus = I would lead in	=>	induco, inducere, induxi, inductus = I would lead in / bring upon
+1	caedet	caedo, caedere, caecidi, caesus = he/she/it will chop	=>	caedo, caedere, caecidi, caesus = he/she/it will chop / strike
+1	imperabatis	impero, imperare, imperavi, imperatus = you all were ordering	=>	impero, imperare, imperavi, imperatus = you all were ordering / ruling over
+1	imperantium	impero, imperare, imperavi, imperatus = ordering	=>	impero, imperare, imperavi, imperatus = ordering / ruling over
+1	aequis	aequus, aequa, aequum = level	=>	aequus, aequa, aequum = level / just
+1	inducitis	induco, inducere, induxi, inductus = you all lead in	=>	induco, inducere, induxi, inductus = you all lead in / bring upon
+1	signatique	signo, signare, signavi, signatus = and (having been) marked	=>	signo, signare, signavi, signatus = and (having been) marked / sealed
+1	comprehenderis	comprehendo, comprehendere, comprehendi, comprehensus = you will have grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = you will have grasped / seized
+1	superinducere	induco, inducere, induxi, inductus = to lead in	=>	induco, inducere, induxi, inductus = to lead in / bring upon
+1	aequam	aequus, aequa, aequum = level	=>	aequus, aequa, aequum = level / just
+1	decernamus	decerno, decernere, decrevi, decretus = we may decide	=>	decerno, decernere, decrevi, decretus = we may decide / decree
+1	impero	impero, imperare, imperavi, imperatus = I order	=>	impero, imperare, imperavi, imperatus = I order / rule over
+1	comprehensos	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped / seized
+1	inducantur	induco, inducere, induxi, inductus = they may be led in	=>	induco, inducere, induxi, inductus = they may be led in / brought upon
+1	permansistis	permaneo, permanere, permansi, permansus = you all lasted (or: you all have lasted)	=>	permaneo, permanere, permansi, permansus = you all lasted / remained (or: you all have lasted / remained)
+1	comprehendentes	comprehendo, comprehendere, comprehendi, comprehensus = grasping	=>	comprehendo, comprehendere, comprehendi, comprehensus = grasping / seizing
+1	permanebimus	permaneo, permanere, permansi, permansus = we will last	=>	permaneo, permanere, permansi, permansus = we will last / remain
+1	permanseris	permaneo, permanere, permansi, permansus = you will have lasted	=>	permaneo, permanere, permansi, permansus = you will have lasted / remained
+1	permaneamus	permaneo, permanere, permansi, permansus = we may last	=>	permaneo, permanere, permansi, permansus = we may last / remain
+1	decernitis	decerno, decernere, decrevi, decretus = you all decide	=>	decerno, decernere, decrevi, decretus = you all decide / decree
+1	permansissent	permaneo, permanere, permansi, permansus = they would have lasted	=>	permaneo, permanere, permansi, permansus = they would have lasted / remained
+1	signaueris	signo, signare, signavi, signatus = you will have marked	=>	signo, signare, signavi, signatus = you will have marked / sealed
+1	signabar	signo, signare, signavi, signatus = I was being marked	=>	signo, signare, signavi, signatus = I was being marked / sealed
+1	decernentium	decerno, decernere, decrevi, decretus = deciding	=>	decerno, decernere, decrevi, decretus = deciding / decreeing
+1	caedebamur	caedo, caedere, caecidi, caesus = we were being chopped	=>	caedo, caedere, caecidi, caesus = we were being chopped / struck
+1	caederer	caedo, caedere, caecidi, caesus = I would be chopped	=>	caedo, caedere, caecidi, caesus = I would be chopped / struck
+1	imperasse	impero, imperare, imperavi, imperatus = to have ordered	=>	impero, imperare, imperavi, imperatus = to have ordered / ruled over
+1	decreuerant	decerno, decernere, decrevi, decretus = they had decided	=>	decerno, decernere, decrevi, decretus = they had decided / decreed
+1	permanendum	permaneo, permanere, permansi, permansus = (needing) to be lasted	=>	permaneo, permanere, permansi, permansus = (needing) to be lasted / remained
+1	decernam	decerno, decernere, decrevi, decretus = I will decide	=>	decerno, decernere, decrevi, decretus = I will decide / decree
+1	praesignata	signo, signare, signavi, signatus = (having been) marked	=>	signo, signare, signavi, signatus = (having been) marked / sealed
+1	permanentium	permaneo, permanere, permansi, permansus = lasting	=>	permaneo, permanere, permansi, permansus = lasting / remaining
+1	incomprehensam	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped / seized
+1	comprehendentem	comprehendo, comprehendere, comprehendi, comprehensus = grasping	=>	comprehendo, comprehendere, comprehendi, comprehensus = grasping / seizing
+1	comprehensis	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = (having been) grasped / seized
+1	signetur	signo, signare, signavi, signatus = he/she/it may be marked	=>	signo, signare, signavi, signatus = he/she/it may be marked / sealed
+1	praesignandum	signo, signare, signavi, signatus = (needing) to be marked	=>	signo, signare, signavi, signatus = (needing) to be marked / sealed
+1	imperatos	impero, imperare, imperavi, imperatus = (having been) ordered	=>	impero, imperare, imperavi, imperatus = (having been) ordered / ruled over
+1	imperatis	impero, imperare, imperavi, imperatus = you all order	=>	impero, imperare, imperavi, imperatus = you all order / rule over
+1	imperatae	impero, imperare, imperavi, imperatus = (having been) ordered	=>	impero, imperare, imperavi, imperatus = (having been) ordered / ruled over
+1	comprehendenda	comprehendo, comprehendere, comprehendi, comprehensus = (needing) to be grasped	=>	comprehendo, comprehendere, comprehendi, comprehensus = (needing) to be grasped / seized
+1	inducenti	induco, inducere, induxi, inductus = leading in	=>	induco, inducere, induxi, inductus = leading in / bringing upon
+1	imperantibus	impero, imperare, imperavi, imperatus = ordering	=>	impero, imperare, imperavi, imperatus = ordering / ruling over
+1	induximus	induco, inducere, induxi, inductus = we led in (or: we have led in)	=>	induco, inducere, induxi, inductus = we led in / brought upon (or: we have led in / brought upon)
+1	inducentibus	induco, inducere, induxi, inductus = leading in	=>	induco, inducere, induxi, inductus = leading in / bringing upon
+1	inducendis	induco, inducere, induxi, inductus = (needing) to be led in	=>	induco, inducere, induxi, inductus = (needing) to be led in / brought upon
+1	imperatas	impero, imperare, imperavi, imperatus = (having been) ordered	=>	impero, imperare, imperavi, imperatus = (having been) ordered / ruled over
+1	decernentes	decerno, decernere, decrevi, decretus = deciding	=>	decerno, decernere, decrevi, decretus = deciding / decreeing
+1	decernimus	decerno, decernere, decrevi, decretus = we decide	=>	decerno, decernere, decrevi, decretus = we decide / decree
+1	insignandis	signo, signare, signavi, signatus = (needing) to be marked	=>	signo, signare, signavi, signatus = (needing) to be marked / sealed
+1	decerneret	decerno, decernere, decrevi, decretus = he/she/it would decide	=>	decerno, decernere, decrevi, decretus = he/she/it would decide / decree
+1	decernens	decerno, decernere, decrevi, decretus = deciding	=>	decerno, decernere, decrevi, decretus = deciding / decreeing
+1	decernebant	decerno, decernere, decrevi, decretus = they were deciding	=>	decerno, decernere, decrevi, decretus = they were deciding / decreeing
+1	praeinducta	induco, inducere, induxi, inductus = (having been) led in	=>	induco, inducere, induxi, inductus = (having been) led in / brought upon
+1	decrerit	decerno, decernere, decrevi, decretus = he/she/it will have decided	=>	decerno, decernere, decrevi, decretus = he/she/it will have decided / decreed
+1	permansisse	permaneo, permanere, permansi, permansus = to have lasted	=>	permaneo, permanere, permansi, permansus = to have lasted / remained
+1	signatas	signo, signare, signavi, signatus = (having been) marked	=>	signo, signare, signavi, signatus = (having been) marked / sealed
+1	permansuri	permaneo, permanere, permansi, permansus = about to last	=>	permaneo, permanere, permansi, permansus = about to last / remain
+1	comprehendis	comprehendo, comprehendere, comprehendi, comprehensus = you grasp	=>	comprehendo, comprehendere, comprehendi, comprehensus = you grasp / seize
+1	caese	caedo, caedere, caecidi, caesus = (having been) chopped	=>	caedo, caedere, caecidi, caesus = (having been) chopped / struck
+1	permansurum	permaneo, permanere, permansi, permansus = about to last	=>	permaneo, permanere, permansi, permansus = about to last / remain
+1	signando	signo, signare, signavi, signatus = by marking	=>	signo, signare, signavi, signatus = by marking / sealing
+1	tabularum	tabula, tabulae = of the metal tablets	=>	tabula, tabulae = of the metal tablets / boards
+1	ande	ante = in front of	=>	ante = in front of / before
+1	decretorum	decerno, decernere, decrevi, decretus = (having been) decided	=>	decerno, decernere, decrevi, decretus = (having been) decided / decreed
+1	inducentur	induco, inducere, induxi, inductus = they will be led in	=>	induco, inducere, induxi, inductus = they will be led in / brought upon
+1	inducendae	induco, inducere, induxi, inductus = (needing) to be led in	=>	induco, inducere, induxi, inductus = (needing) to be led in / brought upon
+1	caed	caedo, caedere, caecidi, caesus = (you) chop!	=>	caedo, caedere, caecidi, caesus = (you) chop! / strike!
+1	superinductam	induco, inducere, induxi, inductus = (having been) led in	=>	induco, inducere, induxi, inductus = (having been) led in / brought upon
+1	superinducendo	induco, inducere, induxi, inductus = by leading in	=>	induco, inducere, induxi, inductus = by leading in / bringing upon
+1	inducebatur	induco, inducere, induxi, inductus = he/she/it was being led in	=>	induco, inducere, induxi, inductus = he/she/it was being led in / brought upon
+1	comprehendenti	comprehendo, comprehendere, comprehendi, comprehensus = grasping	=>	comprehendo, comprehendere, comprehendi, comprehensus = grasping / seizing
+1	imperabat	impero, imperare, imperavi, imperatus = he/she/it was ordering	=>	impero, imperare, imperavi, imperatus = he/she/it was ordering / ruling over
+1	inducamur	induco, inducere, induxi, inductus = we may be led in	=>	induco, inducere, induxi, inductus = we may be led in / brought upon
