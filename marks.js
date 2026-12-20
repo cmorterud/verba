@@ -1,8 +1,9 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // Grammar marks in the readers: a switch above each text (off by default) colors every noun,
 // adjective, pronoun and participle by its case, and can write a short hint under the word
-// ("abl sg f · 1st": case, number, gender, declension). Nothing is guessed from context: a form
-// that could be several cases (rosae: gen/dat sg, nom pl) gets a striped underline of each case's
+// ("abl sg f · 1st": case, number, gender, declension). Where a verse has a model's parse, or the rules
+// find the verb and its subject and object (casectx.js), the sentence settles the case; a form that
+// could still be several cases (rosae: gen/dat sg, nom pl) gets a striped underline of each case's
 // color and a hint naming them all. The marks come from the same lookup as the word popup.
 // The page loads this file after lookup.js; describe() also runs under Node for tests.
 (function (root) {
@@ -66,6 +67,23 @@
     return { c: a.case, n: a.num === "S" ? "sg" : a.num === "P" ? "pl" : "", g: genders, d };
   }
 
+  // The sentence's answer (casectx.js) for this word, { c: ["DAT"], n: ["S"] }: drop the readings it rules out,
+  // number first, then (if nothing fits) case alone; if no reading fits at all, keep them all.
+  // (null if no reading fits the case: the caller may look at other words' readings)
+  function narrow(rs, want, soft) {
+    if (!want || !want.c) return rs;
+    // a vocative has the nominative's form (Magister, Pater): say vocative where the sentence says so
+    if (want.c.length === 1 && want.c[0] === "VOC" && !rs.some((r) => r.c === "VOC")) rs = rs.filter((r) => r.c === "NOM").map((r) => ({ ...r, c: "VOC" }));
+    const inC = rs.filter((r) => want.c.includes(r.c));
+    if (!inC.length) return soft ? rs : null;
+    if (want.n) {
+      const nn = want.n.map((x) => (x === "S" ? "sg" : "pl"));
+      const both = inC.filter((r) => !r.n || nn.includes(r.n));
+      if (both.length) return both;
+    }
+    return inC;
+  }
+
   // A verb (finite or infinitive) is marked by weight and a highlight, not by a case color.
   const TENSE_S = { PRES: "pres", IMPF: "impf", FUT: "fut", PERF: "perf", PLUP: "plup", FUTP: "fut perf" };
   const MOOD_S = { SUB: "subj", IMP: "imper", INF: "inf" };
@@ -82,7 +100,8 @@
   // What to show for one word: { cases: ["GEN", "DAT", "NOM"], hint: "gen/dat sg, nom pl · f · 1st" },
   // { cases: [], hint: "indecl" } for an indeclinable noun, { cases: [], verb: true, hint: "verb · 3sg perf" }
   // for a verb, or null for an adverb, unknown word...
-  // ctx (optional): { nb: the words just after and before it, tag: its context tag (tags.js) }
+  // ctx (optional): { nb: the words just after and before it, tag: its context tag (tags.js),
+  // want: what the sentence says it is, { c: [cases], n: ["S"|"P"] } (casectx.js) }
   function describe(word, engine, ctx) {
     const E = engine || en;
     const res = E.analyze(word);
@@ -97,7 +116,7 @@
         if (hit.every(isVerb)) return { cases: [], verb: true, hint: verbHint(hit) };
         const rs = hit.map(reading);
         if (rs.some((r) => !r)) return null;
-        return hintFor(rs);
+        return hintFor(narrow(rs, ctx.want, true));
       }
     }
     // the word the popup puts first (Maria is not also "seas", from mare), and any that score the same;
@@ -116,6 +135,17 @@
     // rare endings (Deum as "of the gods", caelum as a genitive plural) only when nothing common fits
     const common = rs.filter(([it]) => !it.x.freq || it.x.freq <= "B");
     rs = (common.length ? common : rs).map(([, r]) => r);
+    // the sentence settles it, where a parse or the subject/object rules say what the word is here
+    if (ctx && ctx.want) {
+      let n = narrow(rs, ctx.want);
+      if (!n) {
+        // not the word the popup puts first (pedes "feet", not "foot soldier"): any word that fits what the sentence says
+        const every = groups.flatMap((g) => g.items.map((it) => [it, reading(it)]).filter(([, r]) => r));
+        const okc = every.filter(([it]) => !it.x.freq || it.x.freq <= "B").map(([, r]) => r);
+        n = narrow(okc, ctx.want);
+      }
+      rs = n || rs;
+    }
     // the preposition before it settles the case, if the word can be in that case at all
     const pc = prepCase(word, ctx, E);
     if (pc) {
@@ -194,7 +224,7 @@
     const w = el.textContent;
     const ctx = context ? context(el) : null;
     // the context changes the marks only for a tagged word or one next to a form of esse
-    const k = norm(w) + (ctx ? "|" + (ctx.tag || "") + "|" + ctx.nb.map((x, i) => (V.isEsse(x) ? i + norm(x) : "")).join(",") + (ctx.nb[1] ? "|" + (prepOf(ctx.nb[1]) || (twoOf(ctx.nb[1]) ? "T" : "") || (twoOf(ctx.nb.before) ? "T" + norm(ctx.nb[1]) : "") || (prepOf(ctx.nb.before) ? "2" + norm(ctx.nb[1]) + prepOf(ctx.nb.before) : "")) : "") + (ctx.nb.before && V.isEsse(ctx.nb[1]) ? "|" + norm(ctx.nb.before) : "") : "");
+    const k = norm(w) + (ctx ? "|" + (ctx.tag || "") + "|" + ctx.nb.map((x, i) => (V.isEsse(x) ? i + norm(x) : "")).join(",") + (ctx.nb[1] ? "|" + (prepOf(ctx.nb[1]) || (twoOf(ctx.nb[1]) ? "T" : "") || (twoOf(ctx.nb.before) ? "T" + norm(ctx.nb[1]) : "") || (prepOf(ctx.nb.before) ? "2" + norm(ctx.nb[1]) + prepOf(ctx.nb.before) : "")) : "") + (ctx.nb.before && V.isEsse(ctx.nb[1]) ? "|" + norm(ctx.nb.before) : "") + (ctx.want ? "|" + ctx.want.c.join("") + (ctx.want.n || "") : "") : "");
     let d = cache.get(k);
     if (d === undefined) {
       try { d = describe(w, null, ctx); } catch (e) { d = null; }
