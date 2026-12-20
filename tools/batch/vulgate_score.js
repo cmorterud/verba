@@ -3,12 +3,12 @@
 // Scores a `vulgate` trial run (a batch.js run directory made from tools/batch/items/vulgate.js's trial.json).
 //   node tools/batch/vulgate_score.js RUNDIR [--show 10]
 // 1. John 1:1-18, the only hand-written breakdowns (bible/breakdown/jo.json): precision, recall and F1 of the
-//    words marked verb (V), subject (S), object (O) by Haiku's parse, Sonnet's parse (if pass 2 was run) and the
+//    words marked verb (V), subject (S), object (O) by the first read's parse (Haiku, or Sonnet in a run made with --model sonnet), the second read's parse (if pass 2 was run) and the
 //    rule-based breakdown, each against the written one. The parse's V/S/O are derived from its tree
 //    (jobs/parse.js `derive`), so this is a measure of the roles, not of every label.
 // 2. Every trial item: how often each read agrees with the rules' subjects, verbs and objects (1 - role distance),
-//    how often Haiku was unsure or failed, by book group.
-// 3. Haiku against Sonnet (parse_agree.js): agreement between models, NOT truth.
+//    how often the first read was unsure or failed, by book group.
+// 3. First read against second read (parse_agree.js): agreement between models, NOT truth.
 // 4. Cost: what the trial billed (from run.json) and what the whole Vulgate would cost at that rate.
 // Needs no key and no network. The John verses are 18 items: small numbers, read them as a rough guide.
 "use strict";
@@ -55,6 +55,10 @@ function score(dir, show = 0) {
   const cid = (i) => "i" + String(i).padStart(6, "0");
   const ok = (a) => a && a.status === "ok";
   const lines = [];
+  // who read in each pass: Haiku then Sonnet by default, Sonnet then a second Sonnet read in a run made with --model sonnet
+  const nm = (id) => (/sonnet/.test(id) ? "Sonnet" : /haiku/.test(id) ? "Haiku" : id);
+  const sonnetFirst = run.firstModel === "sonnet";
+  const A1 = nm(run.models[1]), A2 = sonnetFirst ? "Sonnet (2nd read)" : nm(run.models[2]);
   lines.push(`Vulgate trial: ${items.length} items, prompt version ${run.promptVersion || "?"}, models ${run.models[1]} / ${run.models[2]}`);
 
   // 1. John gold
@@ -68,15 +72,15 @@ function score(dir, show = 0) {
     if (ok(p1[cid(i)])) { s1.add(g, absRoles(p1[cid(i)].tokens, lo), lo, hi); n1++; }
     if (ok(p2[cid(i)])) { s2.add(g, absRoles(p2[cid(i)].tokens, lo), lo, hi); n2++; }
   });
-  lines.push("", `1. John 1:1-18 against the hand-written breakdowns (${nGold} verses in the trial; Haiku read ${n1}, Sonnet ${n2})`);
+  lines.push("", `1. John 1:1-18 against the hand-written breakdowns (${nGold} verses in the trial; ${A1} read ${n1}, ${A2} ${n2})`);
   lines.push(sr.line("rules"));
-  if (n1) lines.push(s1.line("Haiku"));
-  if (n2) lines.push(s2.line("Sonnet"));
+  if (n1) lines.push(s1.line(A1));
+  if (n2) lines.push(s2.line(sonnetFirst ? "2nd read" : A2));
   if (!nGold) lines.push("  (no gold verses in this run: build it with items/vulgate.js, whose trial always holds them)");
 
   // 2. per group: unsure, failed, agreement with the rules
   const groups = [...new Set(items.map((x) => x.group))].sort();
-  lines.push("", "2. By book group (Haiku's read): items, failed, unsure, agreement with the rules' subjects/verbs/objects");
+  lines.push("", `2. By book group (${A1}'s first read): items, failed, unsure, agreement with the rules' subjects/verbs/objects`);
   const sum = { n: 0, f: 0, u: 0, d: 0, d2: 0, n2: 0 };
   for (const g of groups) {
     let n = 0, f = 0, u = 0, d = 0, nd = 0, d2 = 0, nd2 = 0;
@@ -89,7 +93,7 @@ function score(dir, show = 0) {
       d += 1 - PJ.roleDistance(a.tokens, it.baseline || {}); nd++;
       if (ok(p2[cid(i)])) { d2 += 1 - PJ.roleDistance(p2[cid(i)].tokens, it.baseline || {}); nd2++; }
     });
-    lines.push(`  ${g.padEnd(14)} ${String(n).padStart(4)} items  failed ${String(f).padStart(3)}  unsure ${pct(u / (n - f || 1))}  Haiku agrees with rules ${pct(d / (nd || 1))}${nd2 ? `  Sonnet agrees with rules ${pct(d2 / nd2)} (${nd2} read)` : ""}`);
+    lines.push(`  ${g.padEnd(14)} ${String(n).padStart(4)} items  failed ${String(f).padStart(3)}  unsure ${pct(u / (n - f || 1))}  ${A1} agrees with rules ${pct(d / (nd || 1))}${nd2 ? `  ${A2} agrees with rules ${pct(d2 / nd2)} (${nd2} read)` : ""}`);
     sum.n += n; sum.f += f; sum.u += u; sum.d += d; sum.n2 += nd;
   }
   lines.push(`  ${"all".padEnd(14)} ${String(sum.n).padStart(4)} items  failed ${String(sum.f).padStart(3)}  unsure ${pct(sum.u / (sum.n - sum.f || 1))}`);
@@ -97,12 +101,12 @@ function score(dir, show = 0) {
   // 3. Haiku against Sonnet
   if (Object.keys(p2).length) {
     const rows = A.agree(items, p1, p2), r = A.report(rows);
-    lines.push("", `3. Haiku against Sonnet on the ${rows.length} items both read (agreement between models, not truth)`);
+    lines.push("", `3. ${A1} against ${A2} on the ${rows.length} items both read (agreement between models, not truth)`);
     const l = (name, g) => lines.push(`  ${name.padEnd(14)} ${String(g.sentences).padStart(4)} items  same head ${pct(g.head)}  same head+label ${pct(g.headLabel)}  identical trees ${pct(g.identical)}`);
     l("all", r.all);
     for (const [k, g] of Object.entries(r.bySource)) l(k, g);
     if (show) { lines.push("  least agreement:"); for (const x of rows.slice().sort((a, b) => a.las - b.las).slice(0, show)) lines.push(`    ${x.id}: ${pct(x.las)} (${x.n} words)`); }
-  } else lines.push("", "3. Haiku against Sonnet: pass 2 not run yet.");
+  } else lines.push("", `3. ${A1} against a second read: pass 2 not run yet (a ${A1}-only run needs none).`);
 
   // 4. cost
   const b1 = run.batches[1], b2 = run.batches[2];

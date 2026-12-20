@@ -266,9 +266,11 @@ node tools/batch/batch.js plan parse /tmp/parse-items/items.json --run /tmp/pars
 
 Estimated cost, from this tool's own `plan` on real sampled sentences (about 1,030 input and 1,100 output
 tokens per sentence at pass 1; Sonnet about 1,030 in and 2,200 out): **pass 1 about $0.33 per 1,000
-sentences; pass 2 about $12 per 1,000 sentences it reads.** If 45% go to pass 2, 6,000 sentences cost about
-$2 + $32 = **$35**; 3,000 about $17. The disagreement rate is the unknown; `sample --pass 1` and `select` tell
-you before the big spend. These are estimates from character counts, not billed amounts.
+sentences; pass 2 about $12 per 1,000 sentences it reads.** **Real billing has been lower for Sonnet: about
+$0.004 per Aquinas sentence, a third of the printed $0.012** (the printed output size is a cautious guess), so read
+the printed Sonnet figures for `parse` as roughly 3x too high. Haiku's real figure has not been reported yet. The
+disagreement rate is the unknown for a second read; `sample --pass 1` and `select` tell you before the big spend.
+These are estimates from character counts, not billed amounts.
 
 ### `vulgate`: the whole Vulgate, parsed offline (trial first, then the overnight run)
 
@@ -295,30 +297,53 @@ node tools/batch/items/vulgate.js /tmp/vi        # about 1 minute; same files ev
   eight book groups (pentateuch, history, wisdom/psalms, prophets, gospels, Paul, Acts + Catholic epistles,
   apocalypse). Pick is by hash, so the same every time.
 
-#### Trial: 500 verses, about $9
+**Who reads first.** Cody's choice (2026-12-20) is **Sonnet 5.5 up front, no Haiku first pass**: on the 300 Aquinas
+test sentences scored against the Index Thomisticus Sonnet beat Haiku on subjects and objects (S 89.8 vs 84.2,
+O 96.0 vs 90.9, old prompt). Add `--model sonnet` to `plan` (batch.js or overnight.js) and pass 1 uses Sonnet with the
+same settings as a Sonnet second read; the choice is recorded in `run.json` (`firstModel`) and in `overnight.json`, so
+every later step (`submit`, `collect`, `select`, `second`, `merge`, `vulgate_score.js`) follows it without the flag.
+Without `--model` pass 1 is Haiku, as before. A second read is then **optional**: skip it, or run `second --max-read N`
+for a capped, independent second Sonnet read of the verses where pass 1 failed, was unsure or disagrees with the rule
+parser, plus a small audit sample. `--readings` stays optional too: it helped Sonnet's subjects but hurt Haiku in the
+Index Thomisticus check.
+
+#### Trial: 500 verses, Sonnet only, about $3
 
 ```sh
 git pull && cd tools/batch && npm install && cd ../..            # once
 ant auth login && ant auth status                                 # once; browser sign-in, see the credentials note above
 unset ANTHROPIC_API_KEY
 node tools/batch/overnight.js check                              # one tiny read-only call: is the sign-in good?
-node tools/batch/items/vulgate.js /tmp/vi
-node tools/batch/batch.js plan vulgate /tmp/vi/trial.json --run /tmp/vt           # prints the estimate (about $0.23 for Haiku)
-node tools/batch/batch.js sample /tmp/vt --n 5 --random --yes                      # five real requests, a few minutes, pennies
-cat /tmp/vt/sample-pass1/report.txt                                                 # read the prompts, the raw answers, the real tokens and cost
-node tools/batch/batch.js submit /tmp/vt --pass 1 --yes --max-cost 3
-node tools/batch/batch.js collect /tmp/vt --pass 1 --wait
-node tools/batch/batch.js select /tmp/vt --all                                      # Sonnet reads all 500 in the trial: prints about $8
-node tools/batch/batch.js submit /tmp/vt --pass 2 --yes --max-cost 15
-node tools/batch/batch.js collect /tmp/vt --pass 2 --wait
-node tools/batch/vulgate_score.js /tmp/vt --show 10
+node tools/batch/items/vulgate.js /tmp/vi                        # add --readings to try prompt 3; use the same choice overnight
+node tools/batch/overnight.js plan vulgate /tmp/vi/trial.json --run /tmp/vt --chunk 500 --model sonnet   # prints the estimate (about $2.7); sends nothing
+node tools/batch/batch.js sample /tmp/vt/chunk-01 --n 5 --random --yes             # five real requests, a few minutes, cents
+cat /tmp/vt/chunk-01/sample-pass1/report.txt                                        # read the prompts, the raw answers, the real tokens and cost
+node tools/batch/overnight.js submit /tmp/vt --pass 1 --max-cost 5                  # no --yes: prints the estimate and the cap check only
+node tools/batch/overnight.js submit /tmp/vt --pass 1 --max-cost 5 --yes
+node tools/batch/overnight.js collect /tmp/vt --pass 1 --wait
+node tools/batch/vulgate_score.js /tmp/vt/chunk-01 --show 10
 ```
 
-`vulgate_score.js` prints: (1) V/S/O precision, recall and F1 of Haiku's parse, Sonnet's parse and the rule parser,
-each against the hand-written John 1:1-18 (18 verses: a rough guide, not a benchmark); (2) per book group, how
-often Haiku failed or was unsure and how far each read agrees with the rules; (3) Haiku against Sonnet (agreement
-between models, **not truth**); (4) what the trial billed, and what the whole Vulgate would cost at that rate.
-The trial's cost per item replaces the guesses below: look at it before the overnight run.
+The `--max-cost 5` is a ceiling, not a prediction: the tool refuses unless (printed estimate x 1.5) is under it
+($2.71 x 1.5 = $4.07), so a cap of $5 passes and a cap of $3 would not. The sample (1% of the trial) tells you the real
+tokens; if its report shows the whole trial would cost much less than printed, that is the number to believe.
+`vulgate_score.js` prints: (1) V/S/O precision, recall and F1 of the parse and of the rule parser, each against the
+hand-written John 1:1-18 (18 verses: a rough guide, not a benchmark); (2) per book group, how often Sonnet failed or
+was unsure and how far it agrees with the rules; (3) a comparison with a second read, if you ran one; (4) what the
+trial billed, and what the whole Vulgate would cost at that rate. To compare Haiku-only, Sonnet-only and a mixed run,
+make a second plan of the same trial file without `--model` and run it the same way (about $0.25).
+
+#### Smaller budget: the New Testament first
+
+`items/vulgate.js --testament NT` makes the same files for the 27 New Testament books only (7,953 items, 127k words).
+Its printed estimate is **$41** (about $0.0052 per item), so `--max-cost 62` passes. Add the Old Testament later, in
+whatever pieces the budget allows (the Pentateuch is about $32, the Psalms and wisdom books about $27, estimates):
+
+```sh
+node tools/batch/items/vulgate.js /tmp/vnt --testament NT
+node tools/batch/overnight.js plan vulgate /tmp/vnt/items.json --run /tmp/vntp --chunk 5000 --model sonnet
+node tools/batch/overnight.js submit /tmp/vntp --pass 1 --max-cost 62 --yes
+```
 
 #### Overnight: all 35,759 items
 
@@ -326,11 +351,14 @@ The trial's cost per item replaces the guesses below: look at it before the over
 256 MB per batch). Each chunk is an ordinary run directory, so everything above works on one chunk too.
 
 ```sh
-node tools/batch/overnight.js plan vulgate /tmp/vi/items.json --run /tmp/vo --chunk 5000   # prints the whole estimate; sends nothing
+node tools/batch/overnight.js plan vulgate /tmp/vi/items.json --run /tmp/vo --chunk 5000 --model sonnet   # prints the whole estimate (about $193); sends nothing
 node tools/batch/overnight.js check
-node tools/batch/overnight.js submit /tmp/vo --pass 1 --max-cost 30                        # no --yes: prints the estimate and the cap check only
-node tools/batch/overnight.js submit /tmp/vo --pass 1 --max-cost 30 --yes                  # sends the 8 batches, then you can close the lid
+node tools/batch/overnight.js submit /tmp/vo --pass 1 --max-cost 300                       # no --yes: prints the estimate and the cap check only
+node tools/batch/overnight.js submit /tmp/vo --pass 1 --max-cost 300 --yes                 # sends the 8 batches, then you can close the lid
 ```
+
+To spend less first, send part of it: `--chunks 1-4` (Genesis to the Kings, about $106 printed; `--max-cost 165`),
+check the results in the morning, then run `submit ... --chunks 5-8` for the rest (about $87).
 
 Next morning:
 
@@ -339,19 +367,31 @@ node tools/batch/overnight.js check                    # if it fails: ant auth l
 node tools/batch/overnight.js collect /tmp/vo --pass 1 --wait      # safe to run again; skips chunks already collected
 node tools/batch/overnight.js status /tmp/vo
 node tools/batch/overnight.js retry /tmp/vo --yes --wait           # only if some items failed (status or collect says so)
-node tools/batch/overnight.js second /tmp/vo --max-read 3000       # picks the Sonnet sample over ALL chunks and prints its estimate
-node tools/batch/overnight.js submit /tmp/vo --pass 2 --max-cost 80 --yes
+node tools/batch/overnight.js merge /tmp/vo --out /tmp/vulgate-parse.json      # one file keyed by verse; a second read is optional
+```
+
+Optional capped second read (a second independent Sonnet read; skip it if the trial shows the first read is good enough):
+
+```sh
+node tools/batch/overnight.js second /tmp/vo --max-read 2000       # picks the sample over ALL chunks and prints its estimate
+node tools/batch/overnight.js submit /tmp/vo --pass 2 --max-cost 40 --yes
 node tools/batch/overnight.js collect /tmp/vo --pass 2 --wait
 node tools/batch/overnight.js merge /tmp/vo --out /tmp/vulgate-parse.json
 ```
 
-- **What it costs (estimate; the trial replaces it).** Pass 1 (Haiku 5.5): **about $16** for everything
-  (worst case, every answer hitting its token cap: $146). Pass 2 (Sonnet 5.5): about **$0.017 per item read**, so
-  `--max-read 3000` is about $50 and `--max-read 1000` about $17. On Aquinas Haiku was unsure of 60-98% of
-  sentences, so if the Vulgate is similar most items would qualify for a second read and the cap decides: 3,000 is
-  about 8% of the items, picked at random and spread over book groups and lengths. Items where pass 1 failed or
-  disagrees with the rules, plus the audit sample, are always included and count toward the cap. Estimates come from character counts and the typical answer size scaled
-  by words per verse, not from real tokens: `sample` and the trial give the real ones.
+- **What it costs (estimates; the trial replaces them).** Calibrated on real billing, the printed estimate for
+  Sonnet is now about **$0.0054 per average verse** (17.7 words): **about $193 for all 35,759 items** (first four
+  chunks $106), with the 500-verse trial at **$2.71**. Real Sonnet billing on Aquinas ran at a third of the old
+  printed estimate (about $0.004 per sentence), and the numbers here are that calibration, so expect the bill to land
+  at or somewhat below the printed figure: roughly $120-190 for everything, if the Vulgate behaves like Aquinas. The
+  worst case, if every answer ran to its token cap, is thousands of dollars and cannot happen in practice; that is why
+  the cap is checked against the estimate, and why the Console limit below matters. Haiku first
+  (`--model haiku`, the default): about $16 for everything, and a second Sonnet read costs about $0.0055 per item
+  read ($0.017 was the old, three times too high figure). On Aquinas the first read was unsure of 60-98% of
+  sentences, so with a cap the sample is random and spread over book groups and lengths. Items where pass 1 failed or
+  disagrees with the rules, plus the audit sample, are always included and count toward the cap. Estimates come from
+  character counts and a typical answer size scaled by words per verse, not from real tokens: `sample` and the trial
+  give the real ones.
 - **The spend cap.** `submit` needs `--max-cost USD` (the total you accept for the run) and `--yes`. It refuses
   unless (already billed or committed) + (this step's estimate x 1.5) is under the cap, and re-checks before each
   chunk. This is a guard on the estimate, not a promise: the API itself says batches "might go slightly over" a
@@ -382,11 +422,6 @@ node tools/batch/overnight.js merge /tmp/vo --out /tmp/vulgate-parse.json
 - **Anthropic's terms.** The note under `parse` applies unchanged: this tool does not assume anything about what
   the outputs may be used for beyond reviewing and checking the rule-based breakdown; read the current terms yourself
   before training on or publishing them.
-- **What to compare in the trial.** On the 300 Aquinas test sentences scored against the Index Thomisticus, Sonnet
-  beat Haiku on subjects and objects (S 89.8 vs 84.2, O 96.0 vs 90.9, old prompt). So read all 500 with both models
-  (as the trial commands do) and compare three outcomes in `vulgate_score.js`: Haiku alone, Sonnet alone, and the mix
-  you would actually run (Haiku on everything plus Sonnet on a capped sample, as `second --max-read` does). `--readings`
-  stays optional: try the trial with and without it if you want to know whether it helps.
 - **Prompt version 3 (case readings).** PR 67 adds each word's popup reading to the parse input (`items/parse.js
   --readings`). `items/vulgate.js --readings` does the same here, once that PR is merged (it needs
   `tools/batch/readings.js`; checked by merging both locally: tests pass and the prompt carries the readings). The
