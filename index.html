@@ -77,7 +77,7 @@
       <div class="rbar">
         <label class="sr" for="rBook">Book</label><select id="rBook"></select>
         <label class="sr" for="rCh">Chapter</label><select id="rCh"></select>
-        <span class="rnav"><button type="button" id="rPrev" aria-label="Previous chapter">‹ Prev</button><button type="button" id="rNext" aria-label="Next chapter">Next ›</button></span>
+        <span class="rnav"><button type="button" id="rPrev">‹ Prev<span class="sr"> chapter</span></button><button type="button" id="rNext">Next<span class="sr"> chapter</span> ›</button></span>
       </div>
       <p class="rhint">Tap any word to look it up. <span class="unkkey">Dotted words</span> are not in the dictionary.</p>
       <h2 class="vh" id="rTitle"></h2>
@@ -89,7 +89,7 @@
       <div class="rbar">
         <label class="sr" for="cBook">Book</label><select id="cBook"></select>
         <label class="sr" for="cCap">Chapter</label><select id="cCap"></select>
-        <span class="rnav"><button type="button" id="cPrev" aria-label="Previous book">‹ Prev</button><button type="button" id="cNext" aria-label="Next book">Next ›</button></span>
+        <span class="rnav"><button type="button" id="cPrev">‹ Prev<span class="sr"> book</span></button><button type="button" id="cNext">Next<span class="sr"> book</span> ›</button></span>
       </div>
       <p class="rhint">Tap any word to look it up.</p>
       <h2 class="vh" id="cTitle"></h2>
@@ -102,7 +102,7 @@
         <label class="sr" for="sPart">Part</label><select id="sPart"></select>
         <label class="sr" for="sQ">Question</label><select id="sQ"></select>
         <label class="sr" for="sArt">Article</label><select id="sArt"></select>
-        <span class="rnav"><button type="button" id="sPrev" aria-label="Previous question">‹ Prev</button><button type="button" id="sNext" aria-label="Next question">Next ›</button></span>
+        <span class="rnav"><button type="button" id="sPrev">‹ Prev<span class="sr"> question</span></button><button type="button" id="sNext">Next<span class="sr"> question</span> ›</button></span>
       </div>
       <p class="rhint">Tap any word to look it up.</p>
       <h2 class="vh" id="sTitle"></h2>
@@ -114,7 +114,7 @@
       <div class="rbar">
         <label class="sr" for="gBook">Book</label><select id="gBook"></select>
         <label class="sr" for="gCh">Chapter</label><select id="gCh"></select>
-        <span class="rnav"><button type="button" id="gPrev" aria-label="Previous chapter">‹ Prev</button><button type="button" id="gNext" aria-label="Next chapter">Next ›</button></span>
+        <span class="rnav"><button type="button" id="gPrev">‹ Prev<span class="sr"> chapter</span></button><button type="button" id="gNext">Next<span class="sr"> chapter</span> ›</button></span>
       </div>
       <p class="rhint">Tap any word to look it up.</p>
       <h2 class="vh" id="gTitle"></h2>
@@ -127,10 +127,11 @@
       <p class="lead">The 500 words you will meet most in the Latin Vulgate, most frequent first, with the meaning the Bible and the Church use first. Look at the word, say what you think it means, then check. Words you miss come back soon; words you know come back after longer and longer. Your progress stays in this browser.</p>
       <p class="cardstats" id="cardStats" aria-live="polite"></p>
       <div id="cardBox"></div>
-      <details class="forms"><summary>See the whole list</summary><div id="cardList" class="scroll"></div></details>
+      <details class="forms"><summary>See the whole list</summary><div id="cardList" class="scroll" tabindex="0" role="region" aria-label="The whole word list"></div></details>
       <p class="note"><button type="button" class="more" id="cardReset">Start again</button></p>
       <p class="note">Counted in the Clementine Vulgate as read on this site; the meanings are the dictionary's first meaning for each word, shortened.</p>
     </div>
+    <div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
     <div id="pop" class="pop" hidden role="dialog" aria-label="Word lookup"></div>
     <div id="tip" class="pop tip" hidden role="dialog" aria-label="What this label means"></div>
     <div id="vBible" hidden><p class="note">Loading the Bible check…</p></div>
@@ -157,7 +158,7 @@
       <dt>Summa</dt><dd>St. Thomas Aquinas, <i>Summa Theologiae</i>, Leonine edition (Rome, 1888 to 1906). Scans of tomes <a href="https://archive.org/details/operaomniaiussui04thom">IV</a> <a href="https://archive.org/details/operaomniaiussu05thom">V</a> <a href="https://archive.org/details/operaomniaiussui06thom">VI</a> <a href="https://archive.org/details/operaomniaiussui07thom">VII</a> <a href="https://archive.org/details/operaomniaiussui08thom">VIII</a> <a href="https://archive.org/details/operaomniaiussui09thom">IX</a> <a href="https://archive.org/details/operaomniaiussui10thom">X</a> <a href="https://archive.org/details/operaomniaiussui11thom">XI</a> <a href="https://archive.org/details/operaomniaiussui12thom">XII</a></dd>
       <dt>Contra Gentiles</dt><dd>St. Thomas Aquinas, <i>Summa contra Gentiles</i>, Leonine edition (Rome, 1918 to 1930). Scans of tomes <a href="https://archive.org/details/operaomniaiussui13thom">XIII</a> <a href="https://archive.org/details/ilide.info-sancti-thomae-aquinatis-doctoris-angelici-opera-omnia-iussu-impensaqu">XIV</a> <a href="https://archive.org/details/sanctithomaeaqui0015unse">XV</a></dd>
     </dl>
-    <p class="fnote"><a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the texts were made</a> · <a href="https://github.com/cmorterud/verba/issues">Report a mistake</a></p>
+    <p class="fnote"><a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the texts were made</a> · <a href="https://github.com/cmorterud/verba/issues">Report a mistake</a> · <a href="https://github.com/cmorterud/verba/blob/main/ACCESSIBILITY.md">Accessibility</a></p>
     <p class="fnote fsmall">English glosses are rough, literal guides; read them in context. Dictionary: Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (<a href="https://github.com/cmorterud/verba/blob/main/WHITAKER-LICENCE.txt">free-use licence</a>). Code: <a href="https://github.com/cmorterud/verba">GitHub</a>, <a href="https://github.com/cmorterud/verba/blob/main/LICENSE">GPLv3</a>.</p>
     <p class="fnote fsmall">Browse: <a href="bible/">Bible</a> · <a href="confessions/">Confessions</a> · <a href="summa/">Summa</a> · <a href="scg/">Contra Gentiles</a> · <a href="words/">Dictionary A to Z</a></p>
     <p class="fnote fsmall">Tools: <a href="#endings" data-view="end">Ending finder</a> · <a href="#bible-check" data-view="bible">Bible check</a> · <a href="#declensions" data-view="decl">Grammar guide</a></p>

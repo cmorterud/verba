@@ -50,7 +50,7 @@
   const KIND_TERM = { relative: "relative", ut: "ut-clause", quod: "quod", "acc-inf": "acc-inf", "abl-abs": "abl-abs" };
   const ROLE = { S: "subject", V: "verb", O: "object", C: "complement", L: "linking word" };
 
-  const termButton = (key, label) => TERMS[key] ? `<button type="button" class="term" data-term="${esc(key)}">${esc(label || TERMS[key].name)}</button>` : esc(label || key);
+  const termButton = (key, label) => TERMS[key] ? `<button type="button" class="term" data-term="${esc(key)}" aria-expanded="false">${esc(label || TERMS[key].name)}</button>` : esc(label || key);
   // a note's markup: *latin* in italics, [[term]] or [[term|label]] as a term button
   const noteHTML = (s) => esc(s).replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, k, l) => termButton(k, l)).replace(/\*([^*]+)\*/g, "<i>$1</i>");
 
@@ -128,7 +128,7 @@
       const eng = esc(c.en || "").replace(/\{(\w+)\}/g, (m, id) => letter.has(id) ? ` <span class="bdref">[${letter.get(id)}]</span>` : "").replace(/^[ ,]+|[ ,.]+$/g, "");
       return `<li class="bdc d${d % 4}${c.id === cur ? " bcur" : ""}" style="margin-left:${d * 18}px">` +
         `<p class="bdk"><span class="bdl">${letter.get(c.id)}</span> ${kt ? termButton(kt, KIND[c.kind]) : `<b>${esc(KIND[c.kind] || c.kind)}</b>`}${hang}</p>` +
-        `<p class="bdla">${lat}</p>${c.en ? `<p class="bden">“${eng}”</p>` : ""}` +
+        `<p class="bdla" lang="la">${lat}</p>${c.en ? `<p class="bden">“${eng}”</p>` : ""}` +
         // stepping through, only the newest clause keeps its notes, so the page stays short
         (c.notes && c.notes.length && (!step || c.id === cur) ? `<ul class="bdn">${c.notes.map((x) => `<li>${noteHTML(x)}</li>`).join("")}</ul>` : "") + `</li>`;
     }).join("");
@@ -140,7 +140,7 @@
         (n < seq.length ? `<button type="button" class="bdnext" data-bdstep="${n + 1}">Next ›</button><button type="button" class="bdall" data-bdstep="0">Show all</button>` : `<button type="button" class="bdall" data-bdstep="0">Show it all</button>`)
         : `<button type="button" data-bdstep="1">Build it up step by step</button>`) + `</div>`;
     return `<div class="bdh"><b>Sentence breakdown</b><button type="button" class="px" data-bdclose aria-label="Close">×</button></div>` +
-      `<p class="bds">${sent}</p>` +
+      `<p class="bds" lang="la">${sent}</p>` +
       `<p class="bdkey"><span class="bw rS">subject</span> <span class="bw rV">verb</span> <span class="bw rO">object</span> <span class="bw rC">complement</span> <span class="bw rL">linking word</span> <span class="bk d1">[ ]</span> a clause inside the sentence${vf ? ` <span class="bw vok"></span> confirmed by grammar rules` : ""}</p>` +
       nav + `<ol class="bdt">${items}</ol>` +
       (!s.en ? "" : step && n < seq.length ? `<p class="bdsofar"><b>So far:</b> “${built}”</p>` : `<p class="bdsoft"><b>Word for word:</b> “${built}”</p><p class="bdsoft"><b>In plain English:</b> “${esc(s.en)}”</p>`) +
