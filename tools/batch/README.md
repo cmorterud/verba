@@ -217,6 +217,125 @@ sentences; pass 2 about $12 per 1,000 sentences it reads.** If 45% go to pass 2,
 $2 + $32 = **$35**; 3,000 about $17. The disagreement rate is the unknown; `sample --pass 1` and `select` tell
 you before the big spend. These are estimates from character counts, not billed amounts.
 
+### `vulgate`: the whole Vulgate, parsed offline (trial first, then the overnight run)
+
+The same dependency parse as `parse`, for the Latin Vulgate the site shows (the Hetzenauer 1914 scan text in
+`bible/*.json`). Results are kept offline (a file, not a Release yet, and **not wired into the site**); nothing
+calls an API at runtime. Build on `parse`: `jobs/vulgate.js` takes the parse job's instructions and swaps only
+the two Aquinas-specific sentences, so rule changes in `jobs/parse.js` (a new prompt version, new input fields in
+`prompt`) reach it too. A test fails if those two sentences are reworded there, so the swap cannot silently stop.
+
+```sh
+node tools/batch/items/vulgate.js /tmp/vi        # about 1 minute; same files every time
+```
+
+- **Items.** One per verse: **35,759 items from 35,809 verses** (633k words, 17.7 words on average, 45 at most).
+  A verse over 45 words (86 of them) is cut at its own stops, joined up to 45 words, and a single stretch still too
+  long is cut at a comma. An item's id is `bible <book> <chapter>:<verse> <first word index>` (`bible jo 1:1 0`);
+  `w` is its word range in the verse, so a result maps straight back onto the reader's word numbers. Every item
+  carries the rule-based breakdown's S/V/O guesses (`baseline`) for the second-read rule.
+- **Skipped** (in `skipped.json` with the reason, never silently): empty verses, any verse with a digit in it, and
+  verses where over 80% of the words are unknown to the dictionary (143 today, all lists of names in Genesis, 1 Par,
+  Neh, Esr, Jos, Nm: a list of names is not a sentence). OCR damage that still spells real words cannot be seen from
+  here; the second read and the unsure flag are what catch it.
+- **Trial** `trial.json`: 500 items, John 1:1-18 (the 18 hand-written verses, `gold`) plus 482 shared equally among
+  eight book groups (pentateuch, history, wisdom/psalms, prophets, gospels, Paul, Acts + Catholic epistles,
+  apocalypse). Pick is by hash, so the same every time.
+
+#### Trial: 500 verses, about $9
+
+```sh
+git pull && cd tools/batch && npm install && cd ../..            # once
+ant auth login && ant auth status                                 # once; browser sign-in, see the credentials note above
+unset ANTHROPIC_API_KEY
+node tools/batch/overnight.js check                              # one tiny read-only call: is the sign-in good?
+node tools/batch/items/vulgate.js /tmp/vi
+node tools/batch/batch.js plan vulgate /tmp/vi/trial.json --run /tmp/vt           # prints the estimate (about $0.23 for Haiku)
+node tools/batch/batch.js sample /tmp/vt --n 5 --random --yes                      # five real requests, a few minutes, pennies
+cat /tmp/vt/sample-pass1/report.txt                                                 # read the prompts, the raw answers, the real tokens and cost
+node tools/batch/batch.js submit /tmp/vt --pass 1 --yes --max-cost 3
+node tools/batch/batch.js collect /tmp/vt --pass 1 --wait
+node tools/batch/batch.js select /tmp/vt --all                                      # Sonnet reads all 500 in the trial: prints about $8
+node tools/batch/batch.js submit /tmp/vt --pass 2 --yes --max-cost 15
+node tools/batch/batch.js collect /tmp/vt --pass 2 --wait
+node tools/batch/vulgate_score.js /tmp/vt --show 10
+```
+
+`vulgate_score.js` prints: (1) V/S/O precision, recall and F1 of Haiku's parse, Sonnet's parse and the rule parser,
+each against the hand-written John 1:1-18 (18 verses: a rough guide, not a benchmark); (2) per book group, how
+often Haiku failed or was unsure and how far each read agrees with the rules; (3) Haiku against Sonnet (agreement
+between models, **not truth**); (4) what the trial billed, and what the whole Vulgate would cost at that rate.
+The trial's cost per item replaces the guesses below: look at it before the overnight run.
+
+#### Overnight: all 35,759 items
+
+`overnight.js` cuts the items into chunks of 5,000 (8 chunks, about 28 MB each; the API takes 100,000 requests or
+256 MB per batch). Each chunk is an ordinary run directory, so everything above works on one chunk too.
+
+```sh
+node tools/batch/overnight.js plan vulgate /tmp/vi/items.json --run /tmp/vo --chunk 5000   # prints the whole estimate; sends nothing
+node tools/batch/overnight.js check
+node tools/batch/overnight.js submit /tmp/vo --pass 1 --max-cost 30                        # no --yes: prints the estimate and the cap check only
+node tools/batch/overnight.js submit /tmp/vo --pass 1 --max-cost 30 --yes                  # sends the 8 batches, then you can close the lid
+```
+
+Next morning:
+
+```sh
+node tools/batch/overnight.js check                    # if it fails: ant auth login, then check again
+node tools/batch/overnight.js collect /tmp/vo --pass 1 --wait      # safe to run again; skips chunks already collected
+node tools/batch/overnight.js status /tmp/vo
+node tools/batch/overnight.js retry /tmp/vo --yes --wait           # only if some items failed (status or collect says so)
+node tools/batch/overnight.js second /tmp/vo --max-read 3000       # picks the Sonnet sample over ALL chunks and prints its estimate
+node tools/batch/overnight.js submit /tmp/vo --pass 2 --max-cost 80 --yes
+node tools/batch/overnight.js collect /tmp/vo --pass 2 --wait
+node tools/batch/overnight.js merge /tmp/vo --out /tmp/vulgate-parse.json
+```
+
+- **What it costs (estimate; the trial replaces it).** Pass 1 (Haiku 5.5): **about $16** for everything
+  (worst case, every answer hitting its token cap: $146). Pass 2 (Sonnet 5.5): about **$0.017 per item read**, so
+  `--max-read 3000` is about $50 and `--max-read 1000` about $17. On Aquinas Haiku was unsure of 60-98% of
+  sentences, so if the Vulgate is similar most items would qualify for a second read and the cap decides: 3,000 is
+  about 8% of the items, picked at random and spread over book groups and lengths. Items where pass 1 failed or
+  disagrees with the rules, plus the audit sample, are always included and count toward the cap. Estimates come from character counts and the typical answer size scaled
+  by words per verse, not from real tokens: `sample` and the trial give the real ones.
+- **The spend cap.** `submit` needs `--max-cost USD` (the total you accept for the run) and `--yes`. It refuses
+  unless (already billed or committed) + (this step's estimate x 1.5) is under the cap, and re-checks before each
+  chunk. This is a guard on the estimate, not a promise: the API itself says batches "might go slightly over" a
+  workspace spend limit. **The hard limit is the one in the Claude Console**: before launching, set a monthly or
+  workspace spend limit there a little above the cap (Console > Spending > Spend limits).
+- **Resumable.** Each chunk's state is in its own `run.json`. `submit` skips chunks already sent, `collect` skips
+  chunks already collected and carries on past a failed one, `status` shows where everything is. Nothing in an
+  existing run directory is overwritten (`plan` refuses a directory that already holds a run). Batch results are
+  kept by Anthropic for **29 days after creation**; a batch not finished in 24 hours expires and its unprocessed
+  requests are not billed (they show as failed: `retry` resubmits just those). Most batches finish within an hour.
+- **Queue limits.** The Start tier lets 200,000 requests wait in the batch queue at once (Build 300,000), so all
+  35,759 can be submitted together; pass 2 comes after pass 1 is collected.
+- **Signing in overnight.** `ant auth login` stores a short-lived access token and a refresh token in
+  `~/.config/anthropic/credentials/<profile>.json`; the SDK renews the access token from the refresh token by
+  itself (the docs call `ant auth print-credentials --access-token` tokens short-lived and say nothing renews them
+  in `ANTHROPIC_AUTH_TOKEN`, so do not use that for this run). **The docs do not give the refresh token's lifetime.**
+  So: run `check` right before you leave, and again in the morning. Submitting needs the credential once, at
+  launch; the batches then run on Anthropic's side without it. `collect` needs it again, but you can run it any
+  time in the next 29 days, so an expired sign-in only costs you `ant auth login` and rerunning the same command.
+  A key (`ANTHROPIC_API_KEY`) does not expire but should be used only in your own shell.
+- **Merged file.** `merge` writes `FILE.json` and `FILE.json.gz`: `{ format, job, promptVersion, models, counts,
+  unparsed, spentUsd, verses: { "<book> <chapter>:<verse>": [ { w, tokens: [[head, rel, pos], ...], sure, by, why? } ] } }`.
+  A verse cut into pieces has several entries ordered by `w`. `by` is `haiku-5.5` or `sonnet-5.5 (after haiku)`;
+  `sure: false` means the answer was unsure and not settled by a second read. `unparsed` lists items with no usable
+  answer (kept out rather than guessed). The audit rate is printed; over 10% is flagged. Nothing is written into
+  `sources/parse/` or the site: the file is for you to read, and later to attach to a Release hash-pinned like the
+  OCR data (about 16 MB raw, a few MB gzipped) rather than commit.
+- **Anthropic's terms.** The note under `parse` applies unchanged: this tool does not assume anything about what
+  the outputs may be used for beyond reviewing and checking the rule-based breakdown; read the current terms yourself
+  before training on or publishing them.
+- **Prompt version 3.** Another thread adds contextual case readings to the parse input. Nothing here depends on it:
+  the Vulgate items file has the same fields as `parse` items, `jobs/vulgate.js` reuses `parse.prompt`, and the
+  version number comes from `jobs/parse.js`. If that change adds fields to items, add them in
+  `items/vulgate.js` `build()` where each item is made (one place); the plan, runs and merge need no change. A run
+  records `promptVersion`, so a trial at version 2 and the overnight run at 3 would be told apart: run the trial with
+  the prompt you will use overnight.
+
 ## Notes for changing it
 
 - One answer shape for all jobs: `{pick, sure, why}`, `pick` 0 = none of the options; validated against the
