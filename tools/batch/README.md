@@ -333,6 +333,18 @@ was unsure and how far it agrees with the rules; (3) a comparison with a second 
 trial billed, and what the whole Vulgate would cost at that rate. To compare Haiku-only, Sonnet-only and a mixed run,
 make a second plan of the same trial file without `--model` and run it the same way (about $0.25).
 
+#### Smaller budget: the New Testament first
+
+`items/vulgate.js --testament NT` makes the same files for the 27 New Testament books only (7,953 items, 127k words).
+Its printed estimate is **$41** (about $0.0052 per item), so `--max-cost 62` passes. Add the Old Testament later, in
+whatever pieces the budget allows (the Pentateuch is about $32, the Psalms and wisdom books about $27, estimates):
+
+```sh
+node tools/batch/items/vulgate.js /tmp/vnt --testament NT
+node tools/batch/overnight.js plan vulgate /tmp/vnt/items.json --run /tmp/vntp --chunk 5000 --model sonnet
+node tools/batch/overnight.js submit /tmp/vntp --pass 1 --max-cost 62 --yes
+```
+
 #### Overnight: all 35,759 items
 
 `overnight.js` cuts the items into chunks of 5,000 (8 chunks, about 28 MB each; the API takes 100,000 requests or

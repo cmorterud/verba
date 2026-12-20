@@ -7,7 +7,7 @@
 //
 //   node tools/batch/items/vulgate.js OUTDIR [--max-words 45] [--trial 500] [--seed S] [--no-baseline]
 //        [--max-unknown 0.8] [--books gn,jo] [--readings]
-//   --books: only those book ids, for trying it out.
+//   --books: only those book ids, for trying it out; --testament NT (or OT): only that testament's books.
 //   --readings: add each word's popup reading to the items as `readings` (prompt version 3, as items/parse.js --readings);
 //   needs tools/batch/readings.js (PR 67). Use the same choice for the trial and for the overnight run.
 //
@@ -141,9 +141,14 @@ if (require.main === module) {
     else if (argv[i] === "--readings") opt.readings = true;
     else if (argv[i].startsWith("--")) { opt[argv[i].slice(2).replace(/-(\w)/g, (_, c) => c.toUpperCase())] = argv[i + 1]; i++; } else pos.push(argv[i]);
   }
-  if (!pos[0]) { console.log("usage: node tools/batch/items/vulgate.js OUTDIR [--max-words 45] [--trial 500] [--seed S] [--max-unknown 0.8] [--books gn,jo] [--readings] [--no-baseline]"); process.exit(1); }
+  if (!pos[0]) { console.log("usage: node tools/batch/items/vulgate.js OUTDIR [--max-words 45] [--trial 500] [--seed S] [--max-unknown 0.8] [--books gn,jo | --testament NT] [--readings] [--no-baseline]"); process.exit(1); }
   for (const k of ["maxWords", "trial", "maxUnknown"]) if (opt[k] != null) opt[k] = Number(opt[k]);
   if (opt.books) opt.books = opt.books.split(",");
+  if (opt.testament) {   // --testament NT (or OT): the books of that testament, from bible/books.json
+    const idx = JSON.parse(fs.readFileSync(path.join(H.ROOT, "bible", "books.json"), "utf8")).filter((b) => b.testament === String(opt.testament).toUpperCase());
+    if (!idx.length) throw new Error("--testament must be NT or OT");
+    opt.books = idx.map((b) => b.id);
+  }
   const r = build(opt);
   fs.mkdirSync(pos[0], { recursive: true });
   const w = (f, o) => fs.writeFileSync(path.join(pos[0], f), JSON.stringify(o) + "\n");
