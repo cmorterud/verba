@@ -6,7 +6,10 @@
 // `parse` job reads, plus the rules' subject/verb/object guesses (`baseline`), so the same checks work.
 //
 //   node tools/batch/items/vulgate.js OUTDIR [--max-words 45] [--trial 500] [--seed S] [--no-baseline]
-//        [--max-unknown 0.8] [--books gn,jo]   (--books: only those book ids, for trying it out)
+//        [--max-unknown 0.8] [--books gn,jo] [--readings]
+//   --books: only those book ids, for trying it out.
+//   --readings: add each word's popup reading to the items as `readings` (prompt version 3, as items/parse.js --readings);
+//   needs tools/batch/readings.js (PR 67). Use the same choice for the trial and for the overnight run.
 //
 // writes OUTDIR/items.json     every item to parse (the whole Vulgate except skipped verses), in book order
 //        OUTDIR/trial.json     --trial items, stratified by book group (see GROUPS); John 1:1-18 (the only
@@ -82,6 +85,7 @@ function baselineFor(para, lo, hi) {
 
 function build(opt = {}) {
   const o = { maxWords: 45, trial: 500, seed: "verba", baseline: true, maxUnknown: 0.8, ...opt };
+  const R = o.readings ? require("../readings.js") : null;   // only with --readings: describes the first reading of each word
   const items = [], skipped = [], summary = { items: 0, verses: 0, skipped: {}, split: 0, byGroup: {} };
   for (const bk of T.load("bible").books) {
     if (o.books && !o.books.includes(bk.id)) continue;
@@ -96,7 +100,7 @@ function build(opt = {}) {
       if (/\d/.test(p.t)) { skip("digit"); continue; }
       const unknown = words.filter((w) => !H.en.analyze(w).length);
       if (unknown.length / words.length > o.maxUnknown) { skip("unknown-words", { unknown }); continue; }
-      const para = o.baseline ? H.sentences("bible", bk.id, p.k, p.t) : null;
+      const para = o.baseline || R ? H.sentences("bible", bk.id, p.k, p.t) : null;
       const ps = pieces(punct, o.maxWords);
       if (ps.length > 1) summary.split++;
       for (const [lo, hi] of ps) {
@@ -107,6 +111,7 @@ function build(opt = {}) {
           words: w, punct: pu,
           text: w.map((x, i) => x + (pu[i] === "," || (pu[i] === "." && i === w.length - 1) ? pu[i] : "")).join(" "),
           baseline: para ? baselineFor(para, lo, hi) : {},
+          ...(R ? { readings: para.readings.slice(lo, hi + 1).map((rs) => R.describe(rs[0])) } : {}),
           ...(isGold(bk.id, p.ch, p.v) ? { gold: true } : {}),
         });
         g.items++; g.words += w.length;
@@ -133,9 +138,10 @@ if (require.main === module) {
   const argv = process.argv.slice(2), pos = [], opt = {};
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--no-baseline") opt.baseline = false;
+    else if (argv[i] === "--readings") opt.readings = true;
     else if (argv[i].startsWith("--")) { opt[argv[i].slice(2).replace(/-(\w)/g, (_, c) => c.toUpperCase())] = argv[i + 1]; i++; } else pos.push(argv[i]);
   }
-  if (!pos[0]) { console.log("usage: node tools/batch/items/vulgate.js OUTDIR [--max-words 45] [--trial 500] [--seed S] [--max-unknown 0.8] [--no-baseline]"); process.exit(1); }
+  if (!pos[0]) { console.log("usage: node tools/batch/items/vulgate.js OUTDIR [--max-words 45] [--trial 500] [--seed S] [--max-unknown 0.8] [--books gn,jo] [--readings] [--no-baseline]"); process.exit(1); }
   for (const k of ["maxWords", "trial", "maxUnknown"]) if (opt[k] != null) opt[k] = Number(opt[k]);
   if (opt.books) opt.books = opt.books.split(",");
   const r = build(opt);

@@ -329,12 +329,13 @@ node tools/batch/overnight.js merge /tmp/vo --out /tmp/vulgate-parse.json
 - **Anthropic's terms.** The note under `parse` applies unchanged: this tool does not assume anything about what
   the outputs may be used for beyond reviewing and checking the rule-based breakdown; read the current terms yourself
   before training on or publishing them.
-- **Prompt version 3.** Another thread adds contextual case readings to the parse input. Nothing here depends on it:
-  the Vulgate items file has the same fields as `parse` items, `jobs/vulgate.js` reuses `parse.prompt`, and the
-  version number comes from `jobs/parse.js`. If that change adds fields to items, add them in
-  `items/vulgate.js` `build()` where each item is made (one place); the plan, runs and merge need no change. A run
-  records `promptVersion`, so a trial at version 2 and the overnight run at 3 would be told apart: run the trial with
-  the prompt you will use overnight.
+- **Prompt version 3 (case readings).** PR 67 adds each word's popup reading to the parse input (`items/parse.js
+  --readings`). `items/vulgate.js --readings` does the same here, once that PR is merged (it needs
+  `tools/batch/readings.js`; checked by merging both locally: tests pass and the prompt carries the readings). The
+  plan records `promptVersion` 3 for such items and 2 otherwise. **Decide before the trial and use the same choice
+  overnight**: run the trial with the prompt you will use for the whole Bible. The readings come from the site's
+  tagger, which on Aquinas is weakest at nominative against accusative, and the Vulgate has no tag files yet, so
+  compare the two trial scores (the John 1 numbers) before choosing.
 
 ## Notes for changing it
 
