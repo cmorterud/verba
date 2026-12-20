@@ -68,6 +68,9 @@ if os.path.exists(corr_path):
                 e[3] = e[3][:3] + st["freq"] + e[3][4:]
             if "mean" in st:
                 e[4] = st["mean"]
+            if "also" in st:  # a second common sense shown beside the first ("by / from")
+                while len(e) < 5: e.append("")
+                e[5:] = [st["also"]]
             if "rank" in st:
                 ranked.append((e, st["rank"]))
             applied += 1

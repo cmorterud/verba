@@ -7749,6 +7749,204 @@
         "mean": "therefore, wherefore, on account of which; why, for what reason, on what account;"
       },
       "why": "Function-word audit (Dec 2026): Haiku read example verses with the Douay-Rheims, Sonnet checked; 'Wherefore a man shall leave father and mother' (Gn 2:24)."
+    },
+    {
+      "match": {
+        "stem": "a",
+        "pos": "PREP",
+        "mean_starts": "by (agent)"
+      },
+      "set": {
+        "also": "from"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "ab",
+        "pos": "PREP",
+        "mean_starts": "by (agent)"
+      },
+      "set": {
+        "also": "from"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "abs",
+        "pos": "PREP",
+        "mean_starts": "by (agent)"
+      },
+      "set": {
+        "also": "from"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "ante",
+        "pos": "PREP",
+        "mean_starts": "in front/presence"
+      },
+      "set": {
+        "also": "before"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "circa",
+        "pos": "ADV",
+        "mean_starts": "around, all"
+      },
+      "set": {
+        "also": "about"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "circa",
+        "pos": "PREP",
+        "mean_starts": "around, on bounds"
+      },
+      "set": {
+        "also": "about"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "usque",
+        "pos": "ADV",
+        "mean_starts": "all the way"
+      },
+      "set": {
+        "also": "until"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "vanitas",
+        "pos": "N",
+        "mean_starts": "emptiness"
+      },
+      "set": {
+        "also": "vanity"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "imper",
+        "pos": "V",
+        "mean_starts": "order, command, levy"
+      },
+      "set": {
+        "also": "rule over"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "disciplin",
+        "pos": "N",
+        "mean_starts": "teaching, instruction"
+      },
+      "set": {
+        "also": "discipline"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "tabul",
+        "pos": "N",
+        "mean_starts": "metal/stone tablet"
+      },
+      "set": {
+        "also": "board"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "aequ",
+        "pos": "ADJ",
+        "mean_starts": "level, even"
+      },
+      "set": {
+        "also": "just"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "sign",
+        "pos": "V",
+        "mean_starts": "mark, stamp"
+      },
+      "set": {
+        "also": "seal"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "induc",
+        "pos": "V",
+        "mean_starts": "lead in, bring in"
+      },
+      "set": {
+        "also": "bring upon"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "caed",
+        "pos": "V",
+        "mean_starts": "chop, hew"
+      },
+      "set": {
+        "also": "strike"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "decern",
+        "pos": "V",
+        "mean_starts": "decide/settle"
+      },
+      "set": {
+        "also": "decree"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "perman",
+        "pos": "V",
+        "mean_starts": "last, continue"
+      },
+      "set": {
+        "also": "remain"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "comprehend",
+        "pos": "V",
+        "mean_starts": "grasp, comprehend"
+      },
+      "set": {
+        "also": "seize"
+      },
+      "why": "Show two common senses (Dec 2026)"
     }
   ],
   "add": [

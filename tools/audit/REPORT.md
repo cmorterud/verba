@@ -444,3 +444,13 @@ The Douay-Rheims word-match test cannot judge these, so Haiku read each of the 1
 | o | 79 | Oh! | mostly a plain vocative "O" |
 | Eli | 19 | My God | verses are the name Eliab |
 | quidnam, quaecumque | 27 | what? / whoever | worded differently in the verses |
+
+## Two common senses shown together (Dec 2026)
+
+Cody asked that words with two common senses show both. A correction can now carry `set.also`
+(a second gloss, stored as the 6th element of the entry); `english.js` `describe` renders the entry
+twice and joins the words that differ with a slash ("by / from", "he orders / rules over").
+Applied to 17 entries (a, ab, abs, ante, circa x2, usque, vanitas, impero, permaneo, disciplina,
+tabula, aequus, signo, induco, caedo, decerno, comprehendo). 355 of 92,323 distinct words change
+(31,228 uses); see `before-after-two-senses.txt`. The remaining ~45 candidates are in
+`two-common-senses.md` and can be added the same way.

@@ -60,6 +60,7 @@
       a: obj(ENTRY_LAYOUT[e[1]], e[2]),
       f: flagsObj(e[3]),
       mean: e[4],
+      also: e[5] || "",
     }));
     this.infl = data.i.map((x, id) => ({
       id,

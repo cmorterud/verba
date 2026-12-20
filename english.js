@@ -347,13 +347,37 @@
     return words[(pl ? 2 : 0) + (n ? 1 : 0)];
   }
 
+  // A word with two common senses ("a/ab": "by" and "from") shows both: the words the two readings share
+  // stay, the words that differ are joined with a slash ("he orders / rules").
   function describe(r, engine) {
+    const d = describeOne(r, engine);
+    const e = r.e;
+    if (!e || !e.also || r.u || e.derived) return d;
+    const d2 = describeOne(r, engine, e.also);
+    const merge = (x, y) => {
+      const A = x.split(" "), B = y.split(" ");
+      let i = 0;
+      while (i < A.length && i < B.length && A[i] === B[i]) i++;
+      let j = 0;
+      while (j < A.length - i && j < B.length - i && A[A.length - 1 - j] === B[B.length - 1 - j]) j++;
+      const m1 = A.slice(i, A.length - j).join(" "), m2 = B.slice(i, B.length - j).join(" ");
+      if (!m1 || !m2) return x;
+      return A.slice(0, i).concat([m1 + " / " + m2], A.slice(A.length - j)).join(" ");
+    };
+    // the perfect shows "he ordered  (or: he has ordered)": merge each half on its own
+    const parts = (t) => /^(.*?)\s+\(or: (.*)\)$/.exec(t) || [t, t, null];
+    const p1 = parts(d.english), p2 = parts(d2.english);
+    d.english = merge(p1[1], p2[1]) + (p1[2] && p2[2] ? " (or: " + merge(p1[2], p2[2]) + ")" : p1[2] ? " (or: " + p1[2] + ")" : "");
+    return d;
+  }
+
+  function describeOne(r, engine, alt) {
     // returns {tags:[{label,help}], english: string, note: string}
     const tags = [];
     let english = "";
     const notes = [];
     const e = r.e;
-    const meanSrc = r.u ? r.u.mean : e.mean;
+    const meanSrc = alt || (r.u ? r.u.mean : e.mean);
     let gloss = firstGloss(meanSrc);
     if (e && e.derived) {
       const bg = firstGloss(e.derived.from.mean);

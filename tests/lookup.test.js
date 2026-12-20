@@ -300,3 +300,13 @@ for (const [form, english] of [
     assert.strictEqual(first(form).english, english);
   });
 }
+
+// Words with two common senses show both ("by / from"): the shared words stay, the differing ones are joined.
+for (const [form, english] of [
+  ["a", "by / from"], ["ab", "by / from"], ["ante", "in front of / before"], ["usque", "all the way / until"],
+  ["imperare", "to order / rule over"], ["permanere", "to last / remain"], ["disciplinae", "of the teaching / discipline"],
+]) {
+  test(`lookup: two senses ${form} reads "${english}"`, () => {
+    assert.strictEqual(first(form).english, english);
+  });
+}
