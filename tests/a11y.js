@@ -140,6 +140,61 @@ async function keyboard(browser, BASE) {
   return fails.length;
 }
 
+// Zoom and text size: at 320 px wide (what 400% zoom leaves) and with the larger text spacing WCAG 1.4.12 asks
+// pages to survive, nothing scrolls sideways; touch controls are at least 24 px; Latin is marked as Latin.
+async function reflow(browser, BASE) {
+  const PAGES = ["", "bible/jo/1/", "confessions/1/", "summa/ia/2/", "scg/1/1/", "#cards", "#declensions", "#endings", "#bible-check", "word/est/"];
+  let bad = 0;
+  const fail = (m) => { bad++; console.log("FAIL " + m); };
+  for (const [label, w, h, spacing] of [["at 320 px wide", 320, 256, false], ["with larger text spacing", 1000, 800, true]]) {
+    for (const u of PAGES) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+      const pg = await ctx.newPage();
+      await pg.route((x) => !x.href.startsWith(BASE), (r) => r.abort());
+      await pg.goto(BASE + u);
+      if (u === "#cards") await pg.click("[data-view=cards]");
+      await pg.waitForTimeout(1200);
+      if (spacing) await pg.addStyleTag({ content: "*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important} p{margin-bottom:2em!important}" });
+      await pg.waitForTimeout(300);
+      const r = await pg.evaluate(() => {
+        const clipped = [];
+        for (const e of document.querySelectorAll("body *")) {
+          const c = getComputedStyle(e);
+          if (e.scrollWidth > e.clientWidth + 1 && /hidden|clip/.test(c.overflowX) && e.clientWidth > 0 && c.display !== "inline" && !/\bsr\b/.test(e.className) && !e.closest(".sr")) clipped.push(e.tagName + "." + e.className);
+        }
+        return { sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, clipped: clipped.slice(0, 4) };
+      });
+      if (r.sw > r.cw + 1) fail(`${u || "/"} ${label}: the page scrolls sideways (${r.sw}px on ${r.cw}px)`);
+      if (r.clipped.length) fail(`${u || "/"} ${label}: text is cut off in ${r.clipped.join(", ")}`);
+      await ctx.close();
+    }
+  }
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true });
+  const pg = await ctx.newPage();
+  await pg.route((x) => !x.href.startsWith(BASE), (r) => r.abort());
+  for (const u of ["", "bible/jo/1/", "#cards", "#endings", "#declensions", "#bible-check"]) {
+    await pg.goto(BASE + u);
+    await pg.waitForTimeout(1000);
+    const small = await pg.evaluate(() => [...document.querySelectorAll("button,a[href],summary,input,select")].filter((e) => {
+      const r = e.getBoundingClientRect(), c = getComputedStyle(e);
+      return r.width && r.height && c.visibility !== "hidden" && (r.width < 24 || r.height < 24) && !e.closest(".sr") && c.display !== "inline";
+    }).map((e) => `${e.tagName}.${e.className} ${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`).slice(0, 5));
+    if (small.length) fail(`${u || "/"}: touch targets under 24 px: ${small.join("; ")}`);
+  }
+  // Latin is marked as Latin: the readers' texts, and the word in a popup
+  await pg.goto(BASE + "bible/jo/1/");
+  await pg.waitForSelector("#rText .w");
+  await pg.evaluate(() => window.dispatchEvent(new Event("pointerdown")));
+  await pg.waitForFunction(() => { try { return /pbig/.test(popHTML("est", null, null, false)); } catch (e) { return false; } }, null, { timeout: 60000 });
+  await pg.locator("#rText .w").nth(5).click();
+  await pg.waitForSelector("#pop .pbig");
+  if ((await pg.getAttribute("#rText", "lang")) !== "la") fail("the Bible text isn't marked lang=la");
+  if ((await pg.getAttribute("#pop h3", "lang")) !== "la") fail("the popup's word isn't marked lang=la");
+  if ((await pg.getAttribute("html", "lang")) !== "en") fail("the page isn't marked lang=en");
+  await ctx.close();
+  return bad;
+}
+
 async function main() {
   const server = await serve();
   const BASE = `http://127.0.0.1:${server.address().port}/`;
@@ -175,6 +230,7 @@ async function main() {
     }
   }
   bad += await keyboard(browser, BASE);
+  bad += await reflow(browser, BASE);
   await browser.close();
   server.close();
   console.log(`${runs} page states checked with axe-core, ${bad ? bad + " problem(s)" : "no problems"}`);

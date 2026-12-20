@@ -802,7 +802,7 @@ function openBreakdown(span) {
   [...para.querySelectorAll(".w")].forEach((w, i) => { if (i >= s.w[0] && i <= s.w[1]) w.classList.add("bdsel"); });
   drawBreakdown();
   closePop();
-  el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  el.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
 // a grammar term's explanation, opened under the line it is in (tap again to close)
 function toggleTerm(btn) {
@@ -875,7 +875,7 @@ function popHTML(word, tag, nb, canBreak) {
   const moved = tagged !== res;
   res = tagged;
   const n = norm(word);
-  let h = `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3>${esc(word)}</h3>`;
+  let h = `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3 lang="la">${esc(word)}</h3>`;
   if (!res.length) {
     h += nameSet && nameSet.has(n) || /^[A-Z]/.test(word) ? `<p class="pg">Probably a proper name. It is not in the dictionary.</p>` : `<p class="pg">Not in the dictionary.</p>`;
     const s = en.suggest(word, { max: 3, budgetMs: 150 });
@@ -965,7 +965,7 @@ function cropHTML(scan, base, e, near, big) {
   const pct = (v, of) => (100 * v / of).toFixed(3) + "%";
   const src = base + scan.image.replace("{leaf}", e[0]);
   const box = near ? "" : `<i class="sbox" style="left:${pct(e[1] - cx, cw)};top:${pct(e[2] - cy, ch)};width:${pct(e[3] - e[1], cw)};height:${pct(e[4] - e[2], ch)}"></i>`;
-  return `<div class="scrop" style="aspect-ratio:${cw}/${ch}"><img alt="" src="${esc(src)}" style="left:${pct(-cx, cw)};top:${pct(-cy, ch)};width:${pct(pw, cw)}" onerror="this.parentNode.classList.add('sfail')">${box}</div>`;
+  return `<div class="scrop" style="aspect-ratio:${cw}/${ch}"><img alt="${near ? "The same place in another printed copy" : "A photo of the printed page at this word, the word boxed"}" src="${esc(src)}" style="left:${pct(-cx, cw)};top:${pct(-cy, ch)};width:${pct(pw, cw)}" onerror="this.parentNode.classList.add('sfail')">${box}</div>`;
 }
 // How a word's reading differs from what Tesseract read: [ocr, rule, reviewer?], from the
 // word list (ocr/<source>/words.json), where every correction is logged
@@ -1061,7 +1061,7 @@ function openPop(span) {
   if (view === "conf") { const v = span.closest(".v"); if (v && v.id) { cSec = v.id.slice(1); saveConf(); } }
   const pop = $("pop");
   pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), neighbors(span), !!wordPlace(span)) + scanSection(span)
-    : `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3>${esc(span.textContent)}</h3><p class="pg">Loading the dictionary…</p>`;
+    : `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3 lang="la">${esc(span.textContent)}</h3><p class="pg">Loading the dictionary…</p>`;
   pop.hidden = false;
   pop.setAttribute("aria-label", "Word lookup: " + span.textContent);
   announce(pop);

@@ -119,7 +119,7 @@
     const di = !r.u && (r.e.pos === "N" || r.e.pos === "ADJ") ? G.declInfo(en, r.e, r.x) : null;
     const declLine = di ? `<p class="decl"><b>${esc(di.name)}.</b> ${esc(di.text)}${di.link ? ` <a href="${routeURL(di.link)}">See the chart</a>` : ""}</p>` : "";
     return `<article class="card">
-      <div class="top">${norm(hw.text.split(/[ ,/]/)[0]) !== norm(word) ? `<span class="posn">from</span>` : ""}<h2 class="hw">${esc(hw.text)}</h2>${hw.note ? `<span class="posn">${esc(hw.note)}</span>` : ""}${badges(f)}</div>
+      <div class="top">${norm(hw.text.split(/[ ,/]/)[0]) !== norm(word) ? `<span class="posn">from</span>` : ""}<h2 class="hw" lang="la">${esc(hw.text)}</h2>${hw.note ? `<span class="posn">${esc(hw.note)}</span>` : ""}${badges(f)}</div>
       ${g.fam ? sensesHTML(g.fam) : `<p class="mean">${esc(cleanMean(mean))}</p>`}
       ${declLine}
       ${openChart ? `<details class="forms" open data-done="1" data-e="${E.id}"><summary>All forms of ${esc(hw.text.split(",")[0])}</summary><div>${tableHTML(E, hitForms)}</div></details>` : ""}

@@ -168,7 +168,7 @@ table.guide td,table.guide th{white-space:normal}
 .ef{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
 #eq{flex:0 1 260px;font-size:20px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);min-height:52px}
 .chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
-.chk input{width:20px;height:20px}
+.chk input{width:24px;height:24px}
 .echips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
 .echips button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;min-height:40px;font-weight:600}
 .echips button:hover{border-color:var(--red)}
