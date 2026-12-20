@@ -194,3 +194,19 @@ test("Sonnet's Vulgate estimate follows the calibrated numbers: about $0.005 per
   const per = Number(m[1]) / built.trial.length;
   assert.ok(per > 0.003 && per < 0.008, String(per));
 });
+
+test("--model opus: pass 1 is Opus at twice Sonnet's batch price; the scorer names it", () => {
+  const dir = tmp(), f = path.join(dir, "i.json"); fs.writeFileSync(f, JSON.stringify(built.trial));
+  const price = (model) => { const r = run(BATCH, ["plan", "vulgate", f, "--run", path.join(dir, model), "--model", model]); return Number(r.stdout.match(/estimated cost at batch rates: \$([0-9.]+)/)[1]); };
+  const s = price("sonnet"), o = price("opus");
+  assert.ok(Math.abs(o / s - 2) < 0.02, `${o} vs ${s}`);
+  const req = L.readJsonl(path.join(dir, "opus", "pass1-requests.jsonl"))[0];
+  assert.strictEqual(req.params.model, "claude-opus-5-5");
+  assert.strictEqual(J(path.join(dir, "opus", "run.json")).firstModel, "opus");
+  assert.strictEqual(run(BATCH, ["plan", "vulgate", f, "--run", path.join(dir, "x"), "--model", "gpt"]).status, 1);
+  // mock run end to end, then the scorer
+  const cdir = path.join(dir, "opus");
+  assert.strictEqual(run(BATCH, ["submit", cdir, "--pass", "1", "--mock"]).status, 0);
+  assert.strictEqual(run(BATCH, ["collect", cdir, "--pass", "1", "--mock"]).status, 0);
+  assert.match(S.score(cdir), /Opus read \d+/);
+});

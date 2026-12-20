@@ -4,7 +4,7 @@
 // batch.js run directory (so `plan`, `submit`, `collect`, `retry` and the rest behave as in README.md), and this
 // tool does each step for all chunks, remembers where every chunk is, and refuses to spend past a cap.
 //
-//   node tools/batch/overnight.js plan    <job> ITEMS --run DIR [--chunk 5000] [--model haiku|sonnet]   cuts ITEMS into chunks, prints the estimate; sends nothing
+//   node tools/batch/overnight.js plan    <job> ITEMS --run DIR [--chunk 5000] [--model haiku|sonnet|opus]   cuts ITEMS into chunks, prints the estimate; sends nothing
 //                                                                                   --model sonnet: Sonnet reads everything in pass 1 (no Haiku); the second read is then optional
 //   node tools/batch/overnight.js check                                             is the sign-in (or key) good right now? one tiny read-only call
 //   node tools/batch/overnight.js submit  DIR --pass 1|2 --max-cost USD [--chunks 1-4] [--yes]   submits every chunk not yet submitted (or only those numbered); prints the estimate first
