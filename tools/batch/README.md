@@ -197,6 +197,59 @@ node tools/batch/batch.js plan parse /tmp/parse-items/items.json --run /tmp/pars
 
   Before (prompt 1, `/tmp/pt`): head 81.7%, head+label 73.2%, identical trees 12.4%, head is *sum* Haiku 50 and
   Sonnet 28 of 291. Still a measure of agreement between models, not of truth.
+- **Readings as input (prompt version 3).** `items/parse.js --readings` adds to each sentence a line per word with the
+  reading the site's popup shows first for it in that sentence (part of speech, case, number, gender, tense,
+  mood, voice, person, and the dictionary word: `noun, ablative singular neuter (from os)`; `readings.js`). The
+  prompt gives them as input ("take the readings as given, you decide only the structure"), so the model does not
+  have to guess a case from an ending. The readings come from the context tags (`tools/tags`: UD LLCT/CIRCSE-trained
+  tagger, plus model-reviewed words in Book I) and are right about 9 times in 10 (below), so the prompt tells the
+  model to depart from one only when the sentence makes it impossible, and then to set `sure` to false. Items without
+  `readings` get exactly the version 2 prompt, so `run.json` says `promptVersion` 3 only for runs whose items carry
+  readings. The sentences sampled are the same with and without the flag (same seed, same test set).
+
+  Rerun the same 300 test sentences with readings, into a **new** directory (`/tmp/pt3`; old run directories are
+  not touched), and compare with the prompt 2 numbers (`/tmp/pt2`: Haiku vs Sonnet head 85.4%, head+label 79.0%,
+  identical trees 27.1%, 0% identical at 20+ words):
+
+  ```sh
+  git fetch origin claude/project-thread-lxf7ln && git checkout claude/project-thread-lxf7ln
+  node tools/batch/items/parse.js /tmp/pi3 --scg 3000 --summa 3000 --test 300 --readings   # same 300 sentences as /tmp/pi
+  node tools/batch/batch.js plan parse /tmp/pi3/test-set.json --run /tmp/pt3        # estimate (~$0.11 Haiku); sends nothing
+  node tools/batch/batch.js submit /tmp/pt3 --pass 1 --yes
+  node tools/batch/batch.js collect /tmp/pt3 --pass 1 --wait
+  node tools/batch/batch.js select /tmp/pt3 --all                                   # estimate for Sonnet, about $1 to $4
+  node tools/batch/batch.js submit /tmp/pt3 --pass 2 --yes
+  node tools/batch/batch.js collect /tmp/pt3 --pass 2 --wait
+  node tools/batch/parse_agree.js /tmp/pt3 --show 10                                # prints prompt version 3 and the numbers
+  ```
+
+  Agreement between the two models measures consistency, not truth: with readings given, both models could agree
+  more simply because both lean on the same (sometimes wrong) readings. To check truth, score each model against the
+  Index Thomisticus Treebank on the Contra Gentiles half of the test set (about 150 sentences; the treebank
+  covers the work, so most have gold). **Measuring only; nothing is trained on the treebank.**
+
+  ```sh
+  git clone --depth 1 https://github.com/UniversalDependencies/UD_Latin-ITTB /tmp/ittb       # once
+  for P in pt2 pt3; do for N in 1 2; do
+    node tools/batch/parse_export.js /tmp/$P --pass $N /tmp/$P-pass$N.json
+    echo "== $P pass $N (1 Haiku, 2 Sonnet)"; node tools/breakdown/measure.js ittb /tmp/ittb --parsed /tmp/$P-pass$N.json
+  done; done
+  ```
+
+  `parse_export.js` writes one pass of a run to a file of your choosing and nothing else (no `finish`, so the test
+  sentences never reach `sources/parse/`). `measure.js` skips sentences the treebank lacks or reads differently, and
+  prints precision, recall and F1 for subjects (S), objects (O) and verbs (V); the rules score V 96, S 81, O 69.
+- **How good are the readings?** `node tools/tags/ittb_scg.js /tmp/ittb /tmp/ittb-scg.jsonl`, then
+  `node tools/tags/measure_features.js /tmp/ittb-scg.jsonl --tags scg/tags`: per feature, against the treebank's
+  hand tags (measuring only). Result on 293,761 Contra Gentiles words (Dec 2026): right dictionary word 91.7%;
+  part of speech 96.6% for nouns, 99.9% finite verbs, 92% pronouns and adverbs, 82.8% for participles; case 90.1%
+  (noun 91.6, adjective 86.7, determiner 87.5, participle 88.5); number 98.0; gender 95.2; mood 99.4; tense 99.0;
+  voice 98.8; person 99.8. The weak spot is **case, mostly nominative vs accusative** (about 1,700 nouns and 1,000
+  determiners that are nominative in the treebank are read as accusative, and 770 the other way), which is the
+  subject/object decision itself, so a wrong reading here costs the parser exactly where it matters. Next:
+  participle vs adjective vs noun (about 3,000 words), conjunction vs pronoun (quod, quia: 1,300), neuter
+  adjectives and determiners (gender masculine read as neuter, 650). Books II-IV are tagger only (88-89%); the
+  Summa's readings have never been measured (no hand-tagged text).
 - **Checking the pipeline against the Index Thomisticus first.** The treebank's Contra Gentiles sentences
   can score the model's parses with the existing tool, as it scores the rules:
   `node tools/batch/items/parse.js /tmp/pp --scg 300 --summa 0 --books 1-1,1-2,1-3,1-4,1-5 --test 0`, run it, then
