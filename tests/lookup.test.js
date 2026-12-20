@@ -230,3 +230,10 @@ test("marks: the preposition before a word settles its case", () => {
   assert.deepStrictEqual(d("Deus", "cum"), ["NOM"]);
   assert.strictEqual(M.prepCase("me", { nb: ["", "ex"] }, en), "ABL");
 });
+test("marks: verbs are marked as verbs, with no case", () => {
+  const M = require(path.join(ROOT, "marks.js"));
+  assert.deepStrictEqual(M.describe("dixit", en), { cases: [], verb: true, hint: "verb\u00a0· 3sg perf" });
+  assert.ok(M.describe("sunt", en).verb);
+  assert.ok(!M.describe("Deus", en).verb);
+  assert.strictEqual(M.describe("et", en), null);
+});
