@@ -8145,6 +8145,17 @@
         "also": "filth"
       },
       "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "anim",
+        "pos": "N",
+        "mean_starts": "soul, spirit"
+      },
+      "set": {
+        "also": "life"
+      },
+      "why": "Show two common senses (Dec 2026): anima = soul / life (Greek psyche, Hebrew nephesh); Douay reads 'soul' 694, 'life' 141 of 922 uses"
     }
   ],
   "add": [
