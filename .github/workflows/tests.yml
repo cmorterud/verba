@@ -30,6 +30,7 @@ jobs:
         with:
           filter: blob:none
           sparse-checkout: |
+            assets
             bible
             confessions
             summa
