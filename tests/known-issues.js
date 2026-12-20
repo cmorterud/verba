@@ -48,7 +48,8 @@ function counts(found) {
 if (require.main === module) {
   if (!process.argv.includes("--update")) { console.error("usage: node tests/known-issues.js --update"); process.exit(2); }
   const C = require("./lib/checks.js");
-  const data = { texts: counts(C.textIssues()), scans: counts(C.scanIssues()) };
+  const R = require("./lib/reading.js");
+  const data = { texts: counts(C.textIssues()), scans: counts(C.scanIssues()), reading: counts(R.readingIssues()) };
   // one bucket per line: readable diffs
   const body = "{\n" + Object.entries(data).map(([g, checks]) => `  ${JSON.stringify(g)}: {\n` + Object.entries(checks).map(([c, b]) =>
     `    ${JSON.stringify(c)}: {\n` + Object.entries(b).map(([k, n]) => `      ${JSON.stringify(k)}: ${n}`).join(",\n") + "\n    }").join(",\n") + "\n  }").join(",\n") + "\n}\n";

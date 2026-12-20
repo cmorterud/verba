@@ -1,10 +1,12 @@
 # Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 #
 # The tests in tests/ (node --test, no packages to install), on every pull request: the dictionary
-# lookup of common forms, the texts the readers show (counts, order, no new OCR leftovers) and the
-# scan maps behind the word popup. About ten seconds. Problems the texts already had are counted
-# in tests/known-issues.json; a change fails only where it adds to them.
-# The built site itself is checked in pages.yml (tests/check-site.js after the build).
+# lookup of common forms, the popup and case marks for every word of the texts, the texts the
+# readers show (counts, order, no new OCR leftovers or broken words), the scan maps behind the word
+# popup, the site's addresses and files, the breakdowns, parse checks and word list. About forty
+# seconds. Problems the texts already had are counted in tests/known-issues.json; a change fails
+# only where it adds to them.
+# The built site itself is checked in pages.yml (tests/check-site.js and tests/browser.js after the build).
 name: Tests
 
 on:

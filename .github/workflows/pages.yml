@@ -6,7 +6,9 @@
 #
 # Needs, once: Settings > Pages > Build and deployment > Source: "GitHub Actions".
 # On pull requests the site is only built and checked (tests/check-site.js): every page is there,
-# whole, in the sitemap, and every link inside the site leads somewhere. A failed check stops the deploy; on push to main the unit tests run first and gate it too.
+# whole, in the sitemap, and every link inside the site leads somewhere; then tests/browser.js opens
+# it in Chromium and reads it as a reader would (popups, case colors, breakdowns, word list, phone
+# screens). A failed check stops the deploy; on push to main the unit tests run first and gate it too.
 name: Deploy the site
 
 on:
@@ -24,6 +26,7 @@ on:
       - "scg/**"
       - "tools/site/**"
       - "tests/check-site.js"
+      - "tests/browser.js"
       - "tests/lib/**"
       - "tests/known-issues.json"
       - ".github/workflows/pages.yml"
@@ -69,6 +72,16 @@ jobs:
 
       - name: Check the site
         run: node tests/check-site.js _site
+
+      # Chromium through Playwright (pinned; nothing else is installed), then the reader's checks
+      # against the built site served from this machine. About a minute with the install.
+      - name: Install a browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.66.1
+          npx playwright install --with-deps chromium
+
+      - name: Read the site in a browser
+        run: node tests/browser.js _site
 
       - name: Upload the site
         if: github.event_name != 'pull_request'

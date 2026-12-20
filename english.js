@@ -304,6 +304,9 @@
     return { rows, other };
   }
 
+  // what a suffix means, without the dictionary's own notes on how it is built ("[N -> ADJ]", "(Cicero -> Ciceronianus)")
+  const suffixMean = (m) => m.split(";")[0].replace(/\s*\[[^\]]*\]/g, "").replace(/\s*\([^)]*[-=]>[^)]*\)/g, "").replace(/\s+/g, " ").trim();
+
   function describe(r, engine) {
     // returns {tags:[{label,help}], english: string, note: string}
     const tags = [];
@@ -402,7 +405,7 @@
         const ic = IC[adj.toLowerCase()];
         english = a.comp === "COMP" ? (ic ? ic[0] : "more " + adj) + " / rather " + adj : a.comp === "SUPER" ? (ic ? ic[1] : "most " + adj) + " / very " + adj : adj;
         const caseLbl = (term(a.case) || {}).label;
-        if (caseLbl) notes.push("Adjectives match the noun they describe. This form goes with a " + ((term(a.gender) || {}).label || "") + " " + ((term(a.num) || {}).label || "") + " noun in the " + caseLbl + ".");
+        if (caseLbl) notes.push("Adjectives match the noun they describe. This form goes with a " + [(term(a.gender) || {}).label, (term(a.num) || {}).label, "noun"].filter(Boolean).join(" ") + " in the " + caseLbl + ".");
       } else {
         const OBL = { i: "me", we: "us", he: "him", she: "her", they: "them", who: "whom", "he/she/it": "him/her/it" };
         let pg = gloss;
@@ -435,6 +438,8 @@
         notes.push(e.pos === "CONJ" ? "A conjunction: it joins words or clauses. It never changes form." : "An interjection: an exclamation. It never changes form.");
       }
     }
+    // a word with no forms to translate (cumi, eleison: an indeclinable verb) still says what it means
+    if (!english.trim()) english = gloss;
     const T2 = r.trick;
     if (T2) {
       const f = (x) => (x || "").replace(/u(?=[aeio])/g, (m, i, str) => (i === 0 || "aeio".includes(str[i - 1]) ? "v" : m));
@@ -443,7 +448,7 @@
       else if (T2.kind === "medieval") notes.unshift("Probably a later or Church Latin spelling of " + f(T2.form) + ". Check the context.");
       else if (T2.kind === "prefix") notes.unshift("Same word as " + f(T2.form) + ": the prefix's last letter changes to match the next one (ad + s → ass).");
       else if (T2.kind === "prefixed") notes.unshift("Compound word: " + T2.prefix + "- (" + T2.mean.replace(/;\s*$/, "") + ") + " + f(T2.rest) + ".");
-      else if (T2.kind === "suffix") notes.unshift("Not listed in the dictionary itself. It is built from " + (e && e.derived ? engine.dictionaryForm(e.derived.from).text + " (" + firstGloss(e.derived.from.mean) + ")" : "another word") + " + the ending -" + T2.suffix + " (" + (e && e.derived ? e.derived.suffix.mean.split(";")[0] : "") + "). The translation is a best guess from that pattern.");
+      else if (T2.kind === "suffix") notes.unshift("Not listed in the dictionary itself. It is built from " + (e && e.derived ? engine.dictionaryForm(e.derived.from).text + " (" + firstGloss(e.derived.from.mean) + ")" : "another word") + " + the ending -" + T2.suffix + " (" + (e && e.derived ? suffixMean(e.derived.suffix.mean) : "") + "). The translation is a best guess from that pattern.");
       else if (T2.kind === "compound") notes.unshift("Two words written as one: " + T2.parts.map(f).join(" + ") + ".");
     }
     if (r.genComp) notes.unshift("A regular " + (a.comp === "COMP" ? "comparative" : "superlative") + " formed from the adjective's stem.");

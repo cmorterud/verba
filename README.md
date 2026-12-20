@@ -192,20 +192,27 @@ node tools/check_vulgate.js
 
 ## Tests
 
-A small set of checks runs on every pull request (`tests.yml` and `pages.yml`). Nothing to install.
+Checks run on every pull request (`tests.yml` and `pages.yml`). The unit tests need nothing installed; the browser checks need Playwright.
 
 ```sh
-node --test "tests/*.test.js"                                    # about 5 seconds
+node --test "tests/*.test.js"                                    # about 40 seconds
 node tools/site/build.js /tmp/site && node tests/check-site.js /tmp/site
+npm install --no-save playwright && npx playwright install chromium
+node tests/browser.js /tmp/site                                  # about 15 seconds
+node tests/reading-report.js reading-report.md                   # every broken word, to fix from
 ```
 
 What they catch:
 
 - **`lookup.test.js`**: the first meaning shown for about fifty common forms (*sitis* is "you all may be", not "thirst").
+- **`popup.test.js`**: every one of the ~105,000 word forms in the texts gets a popup that reads as English (no empty “” translation, no "undefined"), and well-formed case and gender marks.
 - **`texts.test.js`**: the texts are whole and in order, with no new OCR junk (glued footnote numbers like *4Abel*, stray symbols, broken-off paragraphs).
+- **`reading.test.js`**: no new words broken at a line end (*sum- mitate*), split in two (*pec catum*), printed twice, or missing from the dictionary (*guartum*).
 - **`scan-maps.test.js`**: every word points to a real spot on a scan page.
+- **`site.test.js`**: every chapter's address leads back to it, and every script the page loads is in the build.
 - **`check-site.js`**: the built site has every page, the sitemap matches, and no internal link is dead. A failure stops the deploy.
-- Also `breakdown`, `cards` and `tags` tests for those features.
+- **`browser.js`**: the built site in Chromium, with no internet: each reader draws its text, tapped words open a popup that fits the screen, case colors, hints, gender and the sentence breakdown work, as do the dictionary, the word list and the grammar tab. Phone screens don't scroll sideways, and no page throws an error or asks for a missing file. A failure stops the deploy.
+- Also `breakdown`, `casectx`, `cards`, `parsecheck` and `tags` tests for those features.
 
 **Known OCR problems** are counted in `tests/known-issues.json`. A change only fails if it makes them worse. After fixing some, run `node tests/known-issues.js --update` to lower the counts.
 
