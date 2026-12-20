@@ -577,6 +577,9 @@
     // -re is far more often the infinitive than the rarer 2nd-singular passive in -re (= -ris):
     // dicere = "to say", not "you will be said"
     if (r.x && r.x.pos === "V" && r.x.a.mood === "INF" && r.x.a.tense === "PRES") s += 2;
+    // quis, aliquis, quisquam: the nominative singular. Whitaker also lists them as an old short form
+    // of dative/ablative plural (quis = quibus), which is far rarer.
+    if (r.x && r.x.pos === "PRON" && r.x.end === "is" && (r.x.a.case === "DAT" || r.x.a.case === "ABL") && r.x.a.num === "P" && r.e && /^(qu|aliqu|[a-z]*qu)$/.test(r.e.stems[0] || "")) s -= 6;
     if (r.u) s += 20;
     if ("FGH".includes(f.age)) s -= 15; // medieval / scholarly / modern
     if ("AB".includes(f.age)) s -= 5;

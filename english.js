@@ -307,6 +307,22 @@
   // what a suffix means, without the dictionary's own notes on how it is built ("[N -> ADJ]", "(Cicero -> Ciceronianus)")
   const suffixMean = (m) => m.split(";")[0].replace(/\s*\[[^\]]*\]/g, "").replace(/\s*\([^)]*[-=]>[^)]*\)/g, "").replace(/\s+/g, " ").trim();
 
+  // The English for an indefinite pronoun (aliquis, quisquam, quisque, quidam) in the form's gender and
+  // number, or null when the entry is not one of these. Whitaker gives one gloss for all genders.
+  function indefinite(mean, e, a) {
+    const m = (mean || "").trim().toLowerCase();
+    const n = a.gender === "N", pl = a.num === "P";
+    const stem = e && e.stems ? e.stems.join(" ") : "";
+    let words;
+    if (/^anyone\/anybody\/anything/.test(m) && /^(aliqu|alic)/.test(stem)) words = ["someone", "something", "some people", "some things"];
+    else if (/^anyone\/anybody\/anything/.test(m)) words = ["anyone", "anything", "any people", "any things"];
+    else if (/^any, anyone/.test(m) || /^any; anything/.test(m) || /^(quisq|quicq)/.test(stem)) words = ["anyone", "anything", "any people", "any things"];
+    else if (/^each, each one/.test(m)) words = ["each one", "each thing", "each of them", "each of them"];
+    else if (/^a certain \(one\)/.test(m)) words = ["a certain person", "a certain thing", "certain people", "certain things"];
+    else return null;
+    return words[(pl ? 2 : 0) + (n ? 1 : 0)];
+  }
+
   function describe(r, engine) {
     // returns {tags:[{label,help}], english: string, note: string}
     const tags = [];
@@ -409,10 +425,15 @@
       } else {
         const OBL = { i: "me", we: "us", he: "him", she: "her", they: "them", who: "whom", "he/she/it": "him/her/it" };
         let pg = gloss;
+        // indefinite pronouns: the dictionary lists one gloss for every gender ("anyone/anybody/anything"),
+        // so aliquid read "anyone". The neuter says "thing", the masculine/feminine "someone", and so on.
+        const ind = indefinite(meanSrc || "", e, a);
+        if (ind) pg = ind;
         // is, ea, id ("he/she/it/they (by GENDER/NUMBER)"): the pronoun the form's gender and number
         // give, so eas is "them", not "him"
         if (/^he\/she\/it/i.test(meanSrc || "")) pg = a.num === "P" ? "they" : a.gender === "F" ? "she" : a.gender === "N" ? "it" : a.gender === "M" ? "he" : "he/she/it";
-        if (a.gender === "N" && /^who\b/i.test(pg)) pg = /\?/.test(pg) ? "what?" : "which, what";
+        if (ind) { /* already fitted to gender and number */ }
+        else if (a.gender === "N" && /^who\b/i.test(pg)) pg = /\?/.test(pg) || /^who\/what\/which\?/i.test(meanSrc || "") ? "what?" : "which, what";
         else if (a.case && a.case !== "NOM" && a.case !== "VOC" && OBL[pg.toLowerCase()]) pg = OBL[pg.toLowerCase()];
         english = pg;
         if (a.case === "GEN") english = "of " + pg;
