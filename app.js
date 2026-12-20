@@ -705,16 +705,29 @@ function breakdownAt(at, para) {
   const pf = parseFiles.get(at.text + "/" + at.book), pieces = pf && pf[at.k];
   const piece = pieces && pieces.find((x) => at.i >= x.w[0] && at.i <= x.w[1]);
   const fp = piece && VerbaBreakdown.fromParse(piece, words);
-  if (fp) return fp;
-  const [lo, hi] = VerbaBreakdown.sentenceSpan(punct, at.i);
-  const rs = words.map((w, i) => {
+  // each word's readings with its context tag (what the rules go by), between lo and hi
+  const tagged = (lo, hi) => words.map((w, i) => {
     if (i < lo || i > hi) return null;
     let res = en.analyze(w);
     const tag = tagAt({ ...at, i });
     if (tag) res = VerbaTags.apply(en, res, tag);
     return VerbaBreakdown.readings(en, L, res);
   });
-  return VerbaBreakdown.auto(words, rs, punct, lo, hi);
+  if (fp) {
+    // check the AI parse with no AI: the rules' own breakdown of the same sentences, and the grammar
+    // checks (parsecheck.js), which ask what each word can be at all (every reading, no tag)
+    const lo = piece.w[0], hi = piece.w[1], rs = tagged(lo, hi), autos = [];
+    for (let i = lo; i <= hi;) { const [a, b] = VerbaBreakdown.sentenceSpan(punct, i); autos.push(VerbaBreakdown.auto(words, rs, punct, a, Math.min(b, hi))); i = b + 1; }
+    let flags = [];
+    if (window.VerbaParseCheck) {
+      const ws = words.slice(lo, hi + 1);
+      flags = VerbaParseCheck.check(piece.t, ws, ws.map((w) => VerbaBreakdown.readings(en, L, en.analyze(w))))
+        .filter((f) => !f.soft).map((f) => ({ i: lo + f.i, msg: f.msg }));
+    }
+    return VerbaBreakdown.verify(fp, autos, flags);
+  }
+  const [lo, hi] = VerbaBreakdown.sentenceSpan(punct, at.i);
+  return VerbaBreakdown.auto(words, tagged(lo, hi), punct, lo, hi);
 }
 let bd = null; // the open breakdown: { el, para, s, step }
 function closeBreakdown() {

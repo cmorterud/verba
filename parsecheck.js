@@ -1,6 +1,6 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // Deterministic checks on a dependency parse of one Latin sentence (a model's parse of a Vulgate verse, see
-// tools/batch): rules from Latin grammar that a right parse can (almost) never break, tested against every
+// tools/batch), shared by the page (app.js, the breakdown panel's grammar check) and tools/parsecheck: rules from Latin grammar that a right parse can (almost) never break, tested against every
 // reading Verba's dictionary allows for each word. A flag means "no reading of this word fits what the parse says
 // it does", not "the tagger's first reading disagrees", so a flag stands whichever reading the context needs.
 // No model, no network, no training data: only the dictionary (data.json via engine.js) and the rules below.
@@ -14,6 +14,7 @@
 // Each rule's false-alarm rate was measured by running it over hand-made parses (the PROIEL treebank of the
 // Vulgate New Testament, measuring only, see README.md): a rule that fires often on right parses is in SOFT and
 // does not count towards a verse's flag.
+(function (root) {
 "use strict";
 
 const NOMINAL = new Set(["N", "PRON", "ADJ", "VPAR", "NUM", "SUPINE"]);
@@ -54,6 +55,7 @@ const finiteR = (r) => r.pos === "V" && /^(IND|SUB|IMP)$/.test(r.mood || "");
 const isSum = (rs) => rs.some((r) => r.head === "sum" || r.kind === "TO_BE");
 const isFio = (rs) => rs.some((r) => /^(fio|facio)$/.test(r.head) && r.voice === "PASSIVE") || rs.some((r) => r.head === "fio");
 
+const POSNAME = { NOUN: "a noun", VERB: "a verb", AUX: "a verb", ADJ: "an adjective", PRON: "a pronoun", DET: "a pronoun", ADP: "a preposition", CCONJ: "a conjunction", SCONJ: "a conjunction" };
 // which dictionary parts of speech can stand behind a model's (Universal Dependencies) part of speech
 const POS_OK = {
   NOUN: (r) => NOMINAL.has(r.pos) || (r.pos === "V" && r.mood === "INF"),
@@ -135,7 +137,7 @@ function check(tokens, words, readings) {
     const rs = R(i), r = rel(i), p = pos(i), h = head(i);
     // part of speech
     const ok = POS_OK[p];
-    if (ok && words[i].length > 1 && !rs.some(ok)) add("pos", i, `${words[i]} as ${p}: no such reading`);
+    if (ok && words[i].length > 1 && !rs.some(ok)) add("pos", i, `${words[i]} is read as ${POSNAME[p] || p}, which it can't be`);
     const cs = cases(rs, words[i]);
     // subject case
     if (/^nsubj/.test(r) && isNominalPos(p) && p !== "PROPN" && cs && !cs.has("NOM") && !cs.has("VOC")) {
@@ -171,8 +173,8 @@ function check(tokens, words, readings) {
         else if (!perFits) add("agree-verb", i, `${words[i]} (person ${per}) and ${words[v]} differ in person`);
       }
     }
-    if (r === "cop" && !isSum(rs)) add("cop", i, `${words[i]} is no form of sum`);
-    if (r === "aux:pass" && !isSum(rs) && !isFio(rs)) add("aux-pass", i, `${words[i]} is no form of sum`);
+    if (r === "cop" && !isSum(rs)) add("cop", i, `${words[i]} is used as “is”, but it is no form of sum`);
+    if (r === "aux:pass" && !isSum(rs) && !isFio(rs)) add("aux-pass", i, `${words[i]} is used as a helping verb (“is”, “was”), but it is no form of sum`);
     if (r === "advcl:abs" && cs && !cs.has("ABL")) add("abl-abs", i, `${words[i]} can't be ablative`);
     if (h >= 0 && h < n && rel(h) === "advcl:abs" && /^nsubj/.test(r) && cs && !cs.has("ABL")) add("abl-abs", i, `${words[i]} (subject of an ablative absolute) can't be ablative`);
   }
@@ -181,13 +183,13 @@ function check(tokens, words, readings) {
     const rs = R(i), r = rel(i), p = pos(i), h = head(i), cs = cases(rs, words[i]);
     // a word that can only be nominative/vocative used as an object, oblique or genitive-like modifier
     if (/^(iobj|obl)$/.test(r) && isNominalPos(p) && cs && [...cs].every((c) => c === "NOM" || c === "VOC") && !kids[i].some((k) => rel(k) === "case"))
-      add("nom-only", i, `${words[i]} can only be nominative, not ${r}`);
+      add("nom-only", i, `${words[i]} can only be nominative, yet it is not the subject`);
     // a preposition after its noun (only cum is put after: mecum, quibuscum)
     if (r === "case" && h >= 0 && h < n && h < i && !/^cum$/i.test(words[i]) && rs.some((x) => x.pos === "PREP") && isNominalPos(pos(h)))
       add("prep-order", i, `${words[i]} comes after ${words[h]}`);
     // aux:pass belongs on a participle
     if (r === "aux:pass" && h >= 0 && h < n && known(h) && !partic(R(h)) && !R(h).some((x) => x.pos === "ADJ"))
-      add("aux-head", i, `${words[i]} (aux:pass) on ${words[h]}, which is no participle`);
+      add("aux-head", i, `${words[h]} is treated as a participle (like “made” in “was made”), but it can't be one`);
     // a subject and its predicate adjective or participle (with sum): same number and gender
     if (/^nsubj/.test(r) && isNominalPos(p) && h >= 0 && h < n && known(h) && /^(ADJ|VERB)$/.test(pos(h)) && kids[h].some((k) => /^(cop|aux)/.test(rel(k)))
         && !kids[i].some((k) => rel(k) === "conj") && !kids[h].some((k) => rel(k) === "case")) {
@@ -210,4 +212,7 @@ function check(tokens, words, readings) {
   return flags;
 }
 
-module.exports = { check, cases, forms, SOFT, base };
+const api = { check, cases, forms, SOFT, base };
+if (typeof module !== "undefined" && module.exports) module.exports = api;
+else root.VerbaParseCheck = api;
+})(typeof window !== "undefined" ? window : this);

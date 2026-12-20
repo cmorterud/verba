@@ -56,6 +56,17 @@
   // The sentence that word i of a paragraph's breakdowns is in
   const sentenceAt = (list, i) => (list || []).find((s) => i >= s.w[0] && i <= s.w[1]) || null;
 
+  // what the no-AI checks say about an AI parse (see verify)
+  function verifyHTML(vf, words) {
+    if (!vf) return "";
+    const so = vf.so.length, ok = vf.ok.length;
+    let h = so ? `<p class="bdver"><b>✓ Confirmed:</b> ${ok} of ${so} subject${so === 1 ? "" : "s"} and object${so === 1 ? "" : "s"} here ${ok === 1 ? "was" : "were"} also found by Verba's own grammar rules, which use the dictionary and no AI. ` +
+      `Tested against scholars' hand-made parses of the Vulgate (PROIEL), words that both found were right 97% of the time; words only the AI found, about 89%.</p>` : "";
+    if (vf.bad.length) h += `<p class="bdwarn"><b>⚠ Grammar break:</b> this reading breaks a rule of Latin grammar: ${vf.bad.map((f) => esc(f.msg)).join("; ")}. So it is probably wrong at ${vf.bad.length === 1 ? "that word" : "those words"}. ` +
+      `In the same tests, 8 in 10 such flags were real errors.</p>`;
+    return h;
+  }
+
   // The clauses in reading order: each one right after the clause it hangs on (depth first)
   function order(s) {
     const out = [], kids = (id) => s.clauses.filter((c) => (c.parent || null) === id);
@@ -87,10 +98,11 @@
       for (const i of c.w) clauseOf.set(i, c.id);
       for (const [i, r] of Object.entries(c.roles || {})) roleOf.set(+i, r);
     }
+    const vf = s.verify, okSet = new Set(vf ? vf.ok : []), badSet = new Set(vf ? vf.bad.map((f) => f.i) : []);
     const rw = (i) => {
       const r = roleOf.get(i), c = clauseOf.get(i);
       const on = !step || shown.has(c);
-      return `<span class="bw${r && on ? " r" + r : ""}${step && c === cur ? " bcur" : ""}${on ? "" : " boff"}"${r && on ? ` title="${ROLE[r]}"` : ""}>${esc(words[i] || "")}</span>`;
+      return `<span class="bw${r && on ? " r" + r : ""}${on && okSet.has(i) ? " vok" : ""}${on && badSet.has(i) ? " vbad" : ""}${step && c === cur ? " bcur" : ""}${on ? "" : " boff"}"${r && on ? ` title="${ROLE[r]}"` : ""}>${esc(words[i] || "")}</span>`;
     };
     // the whole sentence, with each clause other than the main one in brackets
     const open = new Map(), close = new Map();
@@ -131,11 +143,11 @@
         : `<button type="button" data-bdstep="1">Build it up step by step</button>`) + `</div>`;
     return `<div class="bdh"><b>Sentence breakdown</b><button type="button" class="px" data-bdclose aria-label="Close">×</button></div>` +
       `<p class="bds">${sent}</p>` +
-      `<p class="bdkey"><span class="bw rS">subject</span> <span class="bw rV">verb</span> <span class="bw rO">object</span> <span class="bw rC">complement</span> <span class="bw rL">linking word</span> <span class="bk d1">[ ]</span> a clause inside the sentence</p>` +
+      `<p class="bdkey"><span class="bw rS">subject</span> <span class="bw rV">verb</span> <span class="bw rO">object</span> <span class="bw rC">complement</span> <span class="bw rL">linking word</span> <span class="bk d1">[ ]</span> a clause inside the sentence${vf ? ` <span class="bw vok">word</span> confirmed by grammar rules` : ""}</p>` +
       nav + `<ol class="bdt">${items}</ol>` +
       (!s.en ? "" : step && n < seq.length ? `<p class="bdsofar"><b>So far:</b> “${built}”</p>` : `<p class="bdsoft"><b>Word for word:</b> “${built}”</p><p class="bdsoft"><b>In plain English:</b> “${esc(s.en)}”</p>`) +
       (step && n < seq.length ? nav : "") +
-      (s.parsed ? `<p class="bdsrc">Read by an AI model (Claude) and not checked by a person${s.sure ? "" : "; the model itself marked this one as unsure"}: it can be wrong, and it gives no translation.</p>` : s.auto ? `<p class="bdsrc">Worked out by Verba from its dictionary and the sentence's commas, by rules, not by a person: it can be wrong, and it gives no translation.</p>`
+      (s.parsed ? `<p class="bdsrc">Read by an AI model (Claude) and not checked by a person${s.sure ? "" : "; the model itself marked this one as unsure"}: it can be wrong, and it gives no translation.</p>` + verifyHTML(vf, words) : s.auto ? `<p class="bdsrc">Worked out by Verba from its dictionary and the sentence's commas, by rules, not by a person: it can be wrong, and it gives no translation.</p>`
         : `<p class="bdsrc">Written with an AI model (Claude) and checked; it may still have mistakes.</p>`);
   }
 
@@ -619,7 +631,23 @@
     clauses.sort((a, b) => (a.parent ? 1 : 0) - (b.parent ? 1 : 0)); // the main clause first
     return { w: piece.w.slice(), parsed: true, sure: piece.s !== 0, clauses };
   }
-  const api = { fromParse, TERMS, termButton, noteHTML, sentenceAt, order, html, readings, auto, sentenceSpan };
+  // How far an AI parse's breakdown is backed by checks that use no AI (tools/parsecheck/README.md):
+  // autos: the rule-based breakdowns (auto()) of the same words; flags: grammar breaks found by
+  // parsecheck.js, [{ i: word index in the paragraph, msg }]. Each subject or object the rules also
+  // found is "confirmed". Adds s.verify = { so: [word indices of S/O], ok: [confirmed], bad: flags }.
+  function verify(s, autos, flags) {
+    const rule = new Map();
+    for (const a of autos || []) for (const c of a.clauses) for (const [i, r] of Object.entries(c.roles || {})) rule.set(+i, r);
+    const so = [], ok = [];
+    for (const c of s.clauses) for (const [i, r] of Object.entries(c.roles || {})) {
+      if (r !== "S" && r !== "O") continue;
+      so.push(+i);
+      if (rule.get(+i) === r) ok.push(+i);
+    }
+    s.verify = { so: so.sort((a, b) => a - b), ok: ok.sort((a, b) => a - b), bad: (flags || []).filter((f) => f.i >= s.w[0] && f.i <= s.w[1]) };
+    return s;
+  }
+  const api = { fromParse, verify, TERMS, termButton, noteHTML, sentenceAt, order, html, readings, auto, sentenceSpan };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.VerbaBreakdown = api;
 })(typeof window !== "undefined" ? window : this);

@@ -16,7 +16,7 @@
 // --split: which part of the treebank's verses to score (the rules were tuned looking at train/dev; test is held out).
 "use strict";
 const fs = require("fs"), path = require("path");
-const L = require("./lib.js"), Rules = require("./rules.js");
+const L = require("./lib.js"), Rules = require("../../parsecheck.js");
 
 const BOOK = { MATT: "mt", MARK: "mc", LUKE: "lc", JOHN: "jo", ACTS: "act", ROM: "rom", "1COR": "1cor", "2COR": "2cor", GAL: "gal", EPH: "eph",
   PHIL: "phlp", COL: "col", "1THESS": "1thes", "2THESS": "2thes", "1TIM": "1tim", "2TIM": "2tim", TIT: "tit", PHILEM: "phlm", HEB: "hbr", JAS: "jac",
@@ -173,6 +173,44 @@ function main() {
   console.log(`   all hard rules: really wrong ${pc(tot.wrong, tot.scored)} of ${tot.scored} scorable flags`);
   console.log(`   recall: ${wrongInFlag} of ${wrongTotal} wrong words are in a flag (${pc(wrongInFlag, wrongTotal)})`);
   for (const x of showList) console.log("     " + x);
+
+  // 4. the breakdown panel's "confirmed" mark, as the page works it out (breakdown.js fromParse + verify, the rules'
+  //    auto() on the same words): of the subjects and objects the panel shows, how many the treebank agrees with,
+  //    confirmed (the rules found the same) or not. The treebank's own S/O come from its tree the same way the batch
+  //    tool reads a parse (jobs/parse.js derive).
+  const H = require("../breakdown/harness.js"), PJ = require("../batch/jobs/parse.js"), T = require("../../tests/lib/texts.js");
+  const groles = new Map();
+  for (const s of tb) {
+    const ids = new Map(s.toks.map((t, k) => [t.id, k]));
+    const d = PJ.derive(s.toks.map((t) => [t.head === 0 ? -1 : ids.get(t.head), t.rel, t.upos]));
+    s.toks.forEach((t, k) => { if (t.ref) { if (!groles.has(t.ref)) groles.set(t.ref, []); groles.get(t.ref).push({ form: t.form, role: d[k] || null }); } });
+  }
+  const texts = new Map();
+  for (const b of T.load("bible").books) for (const p of b.paras) texts.set(b.id + " " + p.k, { b: b.id, k: p.k, t: p.t });
+  const conf = { yes: { n: 0, ok: 0 }, no: { n: 0, ok: 0 } };
+  for (const [key, pieces] of Object.entries(parses)) {
+    const g = groles.get(key), x = texts.get(key);
+    if (!g || !x) continue;
+    const r = H.sentences("bible", x.b, x.k, x.t);
+    const map = align(r.words, g.map((t) => t.form));
+    for (const p of pieces) {
+      const fp = L.B.fromParse(p, r.words);
+      if (!fp) continue;
+      const autos = r.out.filter((o) => o.lo <= p.w[1] && o.hi >= p.w[0]).map((o) => o.s);
+      L.B.verify(fp, autos, []);
+      const okSet = new Set(fp.verify.ok), role = new Map();
+      for (const c of fp.clauses) for (const [i, ro] of Object.entries(c.roles)) role.set(+i, ro);
+      for (const i of fp.verify.so) {
+        const j = map.get(i);
+        if (j == null) continue;
+        const b = okSet.has(i) ? conf.yes : conf.no;
+        b.n++; if (g[j].role === role.get(i)) b.ok++;
+      }
+    }
+  }
+  console.log(`\n4. Subjects and objects in the breakdown panel, against the treebank's (${split}):`);
+  console.log(`   confirmed by the rules: ${conf.yes.n} words, treebank agrees ${pc(conf.yes.ok, conf.yes.n)}`);
+  console.log(`   AI only:                ${conf.no.n} words, treebank agrees ${pc(conf.no.ok, conf.no.n)}`);
 }
 if (require.main === module) main();
 module.exports = { readTreebank, align, norm };

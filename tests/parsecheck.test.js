@@ -1,11 +1,11 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-// The deterministic parse checks (tools/parsecheck/rules.js): right parses of plain sentences pass, and
+// The deterministic parse checks (parsecheck.js): right parses of plain sentences pass, and
 // each kind of grammar break is caught.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
 const L = require("../tools/parsecheck/lib.js");
-const R = require("../tools/parsecheck/rules.js");
+const R = require("../parsecheck.js");
 
 // tokens as "word head rel POS" lines, head = word index or -1
 function run(spec) {
@@ -59,4 +59,18 @@ test("parse checks: grammar breaks are flagged", () => {
     Petrus 1 nsubj PROPN
     dixit -1 root VERB
     Ioannes 1 nsubj PROPN`), ["two-subj"]);
+});
+
+test("parse checks: the breakdown panel marks subjects and objects the rules also found", () => {
+  const B = L.B;
+  const words = ["Deus", "amat", "hominem"];
+  const s = B.fromParse({ w: [0, 2], t: [[1, "nsubj", "NOUN"], [-1, "root", "VERB"], [1, "obj", "NOUN"]] }, words);
+  const auto = { clauses: [{ roles: { 0: "S", 1: "V", 2: "S" } }] };
+  B.verify(s, [auto], [{ i: 2, msg: "test" }]);
+  assert.deepStrictEqual(s.verify.so, [0, 2]);
+  assert.deepStrictEqual(s.verify.ok, [0]);
+  const h = B.html(s, words, 0);
+  assert.match(h, /1 of 2 subjects and objects/);
+  assert.match(h, /Grammar break/);
+  assert.match(h, /class="bw rS vok"/);
 });

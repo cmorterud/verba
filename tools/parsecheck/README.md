@@ -14,7 +14,7 @@ node tools/parsecheck/proiel.js /tmp/proiel [--split test] [--rule pos --show 20
 ## What is checked
 
 Every rule asks what a word **can** be (all its dictionary readings, not the one the popup shows first),
-so a flag means no reading of the word fits what the parse makes it do. The rules (`rules.js`):
+so a flag means no reading of the word fits what the parse makes it do. The rules (`parsecheck.js` at the top of the repository, which the page also runs):
 
 | rule | flags |
 |---|---|
@@ -57,3 +57,13 @@ passes is not confirmed: it is as good as any other parse, about 84% of heads ri
 
 "Head or relation differs" counts the treebank's labelling conventions as errors too, so the 28% baseline overstates
 how often the model is really wrong; the comparison between flagged and unflagged words is fair either way.
+
+## On the site
+
+The breakdown panel runs the same checks live for an AI parse (app.js `breakdownAt`, breakdown.js `verify`):
+
+- **✓ confirmed**: a subject or object that the rule-based breakdown (`auto()`, dictionary and rules, no AI) also
+  found. Against PROIEL (`proiel.js`, section 4): confirmed words 97.4% right (10,754 words), AI-only 89.1%
+  (6,020 words). About two thirds of the subjects and objects shown are confirmed.
+- **⚠ grammar break**: a hard rule of `parsecheck.js` fires; the words are underlined and the rule is named.
+- Anything else stays "read by an AI model", as before.

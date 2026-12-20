@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-// Runs the deterministic parse checks (rules.js) over the model parses of the Vulgate and reports what they flag.
+// Runs the deterministic parse checks (parsecheck.js) over the model parses of the Vulgate and reports what they flag.
 //   node tools/parsecheck/check.js [PARSES] [--json OUT] [--show 20] [--rule agree-verb]
 // PARSES: a bible/parse-style directory (default bible/parse) or a merged verba-parse-vulgate-1 file (.json/.json.gz).
 // --json writes every flag: { "<book> <c>:<v>": [{ piece, i, word, rule, msg, soft }] }, for a review list or the site.
 // No model, no network.
 "use strict";
 const fs = require("fs");
-const L = require("./lib.js"), Rules = require("./rules.js");
+const L = require("./lib.js"), Rules = require("../../parsecheck.js");
 
 function run(parses) {
   const flags = {}, stats = { verses: 0, pieces: 0, words: 0, verseFlagged: 0, pieceFlagged: 0, byRule: {}, unsure: { n: 0, flagged: 0 }, sure: { n: 0, flagged: 0 }, missing: 0 };

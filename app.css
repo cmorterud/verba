@@ -356,3 +356,8 @@ footer .fsrc dd{margin:0}
 .cardbtns button{min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--line);background:var(--card)}
 .cardbtns #cardYes,.cardbtns #cardShow{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
 .cardbtns button:hover{border-color:var(--red)}
+.bw.vok::after{content:"✓";font-size:10px;vertical-align:super;margin-left:1px;color:light-dark(#1f6b3a,#86d3a0);font-weight:700}
+.bw.vbad{text-decoration:underline wavy #c0392b;text-underline-offset:4px}
+.bdver,.bdwarn{font-size:12.5px;margin:6px 0 0;line-height:1.45}
+.bdver{color:var(--mute)}
+.bdwarn{color:light-dark(#8a2a1a,#f2a08f);background:light-dark(#fdf0ec,#3a2420);border-radius:6px;padding:6px 8px}
