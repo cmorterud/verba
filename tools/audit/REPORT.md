@@ -452,5 +452,10 @@ Cody asked that words with two common senses show both. A correction can now car
 twice and joins the words that differ with a slash ("by / from", "he orders / rules over").
 Applied to 17 entries (a, ab, abs, ante, circa x2, usque, vanitas, impero, permaneo, disciplina,
 tabula, aequus, signo, induco, caedo, decerno, comprehendo). 355 of 92,323 distinct words change
-(31,228 uses); see `before-after-two-senses.txt`. The remaining ~45 candidates are in
+
 `two-common-senses.md` and can be added the same way.
+
+Second batch (18 more entries: virga, animal, perficio, committo, aetas/etas, retro, fingo, inanis, demonstro,
+mitigo, census, graviter, annuo, insto, invado, vaco, immunditia): 321 of 92,323 distinct words change
+(5,186 uses); see `before-after-two-senses-2.txt`. Skipped from the candidate list: words whose second sense
+is not clearly common (se, sextus, semetipse, praesto, thalamus, colonus, etc.).
