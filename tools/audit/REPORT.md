@@ -242,3 +242,88 @@ These are not meaning problems: the popup reads the word as one dictionary entry
 | Niermeyer (Mediae Latinitatis Lexicon Minus), Blaise (Dictionnaire latin-français des auteurs chrétiens) | in copyright | no | would be ideal, cannot use |
 
 Recommendation: use the Douay-Rheims check (this audit) to choose first glosses and Perseus Lewis & Short only as a second witness, because it is free (CC BY-SA, one-way compatible with the repository's GPL-3.0) and clean. Souter is the next best if Cody can confirm its status.
+
+## Entries used 3 to 7 times (second run, same day)
+Same method, but Haiku could answer "don't know" (Cody preferred that to false claims), and Sonnet then re-checked every fix Haiku proposed. A fix is applied only when both agree on the same meaning and the headword is the word the verses use.
+
+- Read by Haiku: 813 entries (3,543 uses). Fine: 362. Don't know: 223 (verses are names, split, or too few). Haiku proposed a fix: 228.
+- After Sonnet's check: both agree a listed meaning should come first: 162; both agree no listed meaning fits: 28 (not applied, new English needed); the headword is another word than the verses show: 29; disagree: 9.
+- Applied: 148 entries in `tools/corrections.json`. Before/after snapshot (`before-after-rare.txt`): 852 of 93,180 distinct words change (6,510 uses). Left of the 162: 14 not applied (tueor and lenio twin entries; mereor, whose test pins "earns"; fundus, recondo, competo, lividus, ambitio, luteus, frigo, celeuma, vacuitas on a second look).
+
+### No listed meaning fits (both readers; for Cody)
+| Entry | Uses | Popup shows | English in the verses |
+|---|---|---|---|
+| emereo | 7 | they earn | buy |
+| reticulum | 7 | the small net (as the subject) | caul (of the liver) |
+| occumbo | 6 | he/she/it would meet with | set, go down |
+| pupilla | 6 | the orphan girl (as the object) | apple of the eye |
+| supporto | 6 | carrying up | bear with, support |
+| compungo | 6 | (having been) pricked | be sorry, have compunction |
+| impendeo | 5 | they were overhanging | spend |
+| praecisus | 5 | abrupt | cut |
+| romphea | 5 | the long spear (as the subject) | sword |
+| verendus | 4 | awesome | nakedness, private parts |
+| praecino | 4 | he/she/it was predicting | sing |
+| cyathus | 4 | the 1 sextarius (as the subject) | cup |
+| reticulus | 4 | and the small net (as the object) | caul |
+| onocrotalus | 4 | the pelican (as the object) | bittern |
+| dissero | 4 | he/she/it was planting at intervals | discuss, reason |
+| trulla | 4 | the ladle (as the object) | trowel |
+| vitrum | 4 | the woad (as the subject) | glass |
+| framea | 4 | the spear used by the Germani (as the object) | sword |
+| otiosus | 4 | to/for the private citizen | idle |
+| vindex | 4 | the defender (as the subject) | avenger |
+| ignobilitas | 4 | the obscurity (as the object) | dishonour |
+| ostendo | 3 | (having been) shown | wonders |
+| crustula | 3 | the little rind (as the object) | small cake |
+| jubileus | 3 | wild shout | jubilee |
+| probatissimus | 3 | most testing / very testing | finest, choicest |
+| privatus | 3 | private | deprived of |
+| eruca | 3 | the rocket (as the subject) | palmerworm |
+| circumfulcio | 3 | he/she/it supported up around (or: he/she/it has supported up around) | shine round about |
+
+### Headword is a different word than the verses use
+| Entry | Uses | Popup shows | Verses show |
+|---|---|---|---|
+| pilum | 7 | of the javelin | hair / pestle (pilus, pilum) |
+| clavo | 7 | I may nail | clavis, key |
+| conserva | 7 | the fellow-slave (as the subject) | conservo, keep |
+| Ion | 7 | at/in Isis | Jonas (prophet) |
+| strido | 7 | I am (being) creaked | stridor, gnashing |
+| chus | 6 | the liquid measure (as the subject) | Chus (name) |
+| sido | 6 | I settle? | Sidon (city) |
+| thema | 6 | the theme (as the subject) | Thema (name) |
+| Rufus | 6 | Rufus (as the subject) | rufus, red |
+| Melita | 6 | at/in Malta | Ismaelites |
+| suo | 6 | I will be sewn together | Suar (name) |
+| Ilion | 6 | Ilium (as the subject) | flanks |
+| repo | 6 | you would be crept | find |
+| mina | 6 | of the Greek weight unit | threats |
+| saga | 5 | the witch (as the subject) | curtains |
+| libet | 5 | to it pleases | freely |
+| Ser | 5 | Chinese (as the subject) | sow |
+| avium | 5 | the pathless region (as the subject) | bird |
+| circus | 4 | the race course (as the object) | circum (around) |
+| coctio | 3 | by/with/from the dealer | pottage |
+| papilio | 3 | of the butterfly | tent |
+| concio | 3 | I move | assembly |
+| calx | 3 | by/with/from the heel | lime, plaster |
+| optio | 3 | the adjutant (as the subject) | choice |
+| cellarius | 3 | of the stewards | storehouse |
+| rudis | 3 | the stick (as the subject) | raw, unskilled |
+| medium | 3 | of the middle | Medus (a Mede) |
+| nequior | 3 | the being unables (as the subject) | more wicked |
+| praetorius | 3 | to/for the ex-praetor | praetorium, palace |
+
+### Readers disagree
+| Entry | Uses | Popup shows | Haiku / Sonnet |
+|---|---|---|---|
+| prodo | 6 | you will have projected | 8 / 0 |
+| cupiditas | 5 | by/with/from the enthusiasm | 4 / 0 |
+| pigmentum | 4 | the colorings (as the subject) | 0 / 5 |
+| incanto | 4 | singing | 3 / 0 |
+| constanter | 4 | firmly | 3 / 0 |
+| globus | 3 | the ball (as the object) | 3 / 2 |
+| concha | 3 | the mollusks (as the object) | 4 / 0 |
+| lenticula | 3 | the lentil (as the object) | 2 / 0 |
+| insulto | 3 | they were leaping | 4 / 5 |
