@@ -135,7 +135,7 @@
       nav + `<ol class="bdt">${items}</ol>` +
       (!s.en ? "" : step && n < seq.length ? `<p class="bdsofar"><b>So far:</b> “${built}”</p>` : `<p class="bdsoft"><b>Word for word:</b> “${built}”</p><p class="bdsoft"><b>In plain English:</b> “${esc(s.en)}”</p>`) +
       (step && n < seq.length ? nav : "") +
-      (s.auto ? `<p class="bdsrc">Worked out by Verba from its dictionary and the sentence's commas, by rules, not by a person: it can be wrong, and it gives no translation.</p>`
+      (s.parsed ? `<p class="bdsrc">Read by an AI model (Claude) and not checked by a person${s.sure ? "" : "; the model itself marked this one as unsure"}: it can be wrong, and it gives no translation.</p>` : s.auto ? `<p class="bdsrc">Worked out by Verba from its dictionary and the sentence's commas, by rules, not by a person: it can be wrong, and it gives no translation.</p>`
         : `<p class="bdsrc">Written with an AI model (Claude) and checked; it may still have mistakes.</p>`);
   }
 
@@ -552,7 +552,74 @@
     return [lo, hi];
   }
 
-  const api = { TERMS, termButton, noteHTML, sentenceAt, order, html, readings, auto, sentenceSpan };
+
+  // A sentence breakdown made from a model's dependency parse (bible/parse/<book>.json, made by
+  // tools/breakdown/export_parse.js). piece: { w: [first, last], t: [[head, rel, pos], ...], s }
+  // with one token per word, head -1 for the root; words: the paragraph's words. A clause is the
+  // root, or a word that starts one (relative, adverbial, completing and subject clauses, verbs
+  // joined to another verb); every other word belongs to the clause of its nearest such ancestor.
+  // There is no translation. Returns null if the parse does not fit the words.
+  function fromParse(piece, words) {
+    const t = piece.t, n = t.length, off = piece.w[0];
+    if (!n || piece.w[1] - off + 1 !== n || off + n > words.length) return null;
+    const w = (i) => String(words[off + i] || "").toLowerCase();
+    const kids = t.map(() => []);
+    t.forEach((x, i) => { if (x[0] >= 0) kids[x[0]].push(i); });
+    const root = t.findIndex((x) => x[0] < 0);
+    if (root < 0) return null;
+    const verbal = (i) => t[i][2] === "VERB" || t[i][2] === "AUX" || kids[i].some((k) => t[k][1] === "cop" || t[k][1].startsWith("nsubj"));
+    const head = new Set([root]);
+    t.forEach((x, i) => {
+      if (["acl:relcl", "advcl", "advcl:abs", "ccomp", "csubj"].includes(x[1])) head.add(i);
+      else if ((x[1] === "conj" || x[1] === "parataxis") && verbal(i)) head.add(i);
+    });
+    const up = (i) => { while (i >= 0 && !head.has(i)) i = t[i][0]; return i; };
+    const owner = t.map((x, i) => up(i));
+    const heads = [...head].sort((a, b) => a - b);
+    const id = new Map(heads.map((h, k) => [h, String.fromCharCode(97 + k)]));
+    const markOf = (h) => { const m = kids[h].find((k) => t[k][1] === "mark"); return m == null ? "" : w(m); };
+    const info = new Map();
+    const build = (h) => {
+      if (info.has(h)) return info.get(h);
+      const r = t[h][1], p = h === root ? -1 : up(t[h][0]);
+      let o = { kind: "main", parent: null, to: null };
+      if (r === "conj" && p >= 0 && t[h][0] === p) { const q = build(p); o = { kind: q.kind, parent: q.parent, to: q.to }; }
+      else if (r === "conj" && p >= 0) o = { kind: "other", parent: p, to: t[h][0] };
+      else if (r !== "root" && r !== "parataxis" && p >= 0) {
+        const m = markOf(h);
+        let kind = "other";
+        if (r === "acl:relcl") kind = "relative";
+        else if (r === "advcl:abs") kind = "abl-abs";
+        else if (/^(ut|uti|ne|utinam)$/.test(m)) kind = "ut";
+        else if (m === "cum") kind = "cum";
+        else if (/^(si|nisi|etsi|sin)$/.test(m)) kind = "if";
+        else if (/^(quod|quia|quoniam)$/.test(m)) kind = "quod";
+        else if (r === "ccomp" && !m && (/(re|ri|isse)$/.test(w(h)) || kids[h].some((k) => t[k][1] === "nsubj"))) kind = "acc-inf";
+        o = { kind, parent: p, to: t[h][0] };
+      }
+      info.set(h, o);
+      return o;
+    };
+    const clauses = heads.map((h) => {
+      const o = build(h), own = t.map((x, i) => i).filter((i) => owner[i] === h);
+      const roles = {};
+      for (const i of own) {
+        const [hd, rel, pos] = t[i];
+        if (i === h ? verbal(h) && pos !== "NOUN" && pos !== "PROPN" && pos !== "ADJ" && pos !== "PRON" : (rel === "cop" || rel === "aux" || rel === "aux:pass") && hd === h) roles[off + i] = "V";
+        else if (hd === h && rel.startsWith("nsubj") && pos !== "SCONJ") roles[off + i] = "S";
+        else if (hd === h && rel === "obj") roles[off + i] = "O";
+        else if (hd === h && (rel === "mark" || rel === "cc")) roles[off + i] = "L";
+        else if (o.kind === "relative" && /^(qu|cui)/.test(w(i)) && (pos === "PRON" || pos === "DET")) roles[off + i] = "L";
+      }
+      // a verb "to be" with a predicate: the predicate is the complement
+      if (kidsCop(h)) roles[off + h] = "C";
+      return { id: id.get(h), kind: o.kind, ...(o.parent != null ? { parent: id.get(o.parent), to: off + o.to } : {}), w: own.map((i) => off + i), roles };
+    });
+    function kidsCop(h) { return kids[h].some((k) => t[k][1] === "cop") && !t[h][1].startsWith("x"); }
+    clauses.sort((a, b) => (a.parent ? 1 : 0) - (b.parent ? 1 : 0)); // the main clause first
+    return { w: piece.w.slice(), parsed: true, sure: piece.s !== 0, clauses };
+  }
+  const api = { fromParse, TERMS, termButton, noteHTML, sentenceAt, order, html, readings, auto, sentenceSpan };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.VerbaBreakdown = api;
 })(typeof window !== "undefined" ? window : this);

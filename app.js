@@ -673,7 +673,12 @@ function loadBreakdowns(text, book) {
   bdFiles.set(k, null);
   if (!bdIndex.has(text)) bdIndex.set(text, getJSON(text + "/breakdown/index.json").catch(() => []));
   bdIndex.get(text).then((list) => { if (list.includes(book)) getJSON(text + "/breakdown/" + book + ".json").then((t) => bdFiles.set(k, t), () => {}); });
+  // machine parses (<text>/parse/<book>.json, from tools/breakdown/export_parse.js), the fallback
+  // between a written breakdown and the rules
+  if (!parseIndex.has(text)) parseIndex.set(text, getJSON(text + "/parse/index.json").catch(() => []));
+  parseIndex.get(text).then((list) => { if (list.includes(book)) getJSON(text + "/parse/" + book + ".json").then((t) => parseFiles.set(k, t), () => {}); });
 }
+const parseIndex = new Map(), parseFiles = new Map();
 // a paragraph's words and what follows each: "." (a stop), "," or ""
 function paraWords(para) {
   // (a word's text may sit in its own inner span, as the case colors put it: marks.js)
@@ -697,6 +702,10 @@ function breakdownAt(at, para) {
   const s = t && VerbaBreakdown.sentenceAt(t[at.k], at.i);
   if (s || !en || !para) return s || null;
   const { words, punct } = paraWords(para);
+  const pf = parseFiles.get(at.text + "/" + at.book), pieces = pf && pf[at.k];
+  const piece = pieces && pieces.find((x) => at.i >= x.w[0] && at.i <= x.w[1]);
+  const fp = piece && VerbaBreakdown.fromParse(piece, words);
+  if (fp) return fp;
   const [lo, hi] = VerbaBreakdown.sentenceSpan(punct, at.i);
   const rs = words.map((w, i) => {
     if (i < lo || i > hi) return null;
