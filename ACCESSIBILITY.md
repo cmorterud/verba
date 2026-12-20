@@ -24,7 +24,7 @@ Every change to the site is checked automatically by [axe-core](https://github.c
 
 ## Tell us
 
-If something doesn't work for you, please [open an issue](https://github.com/cmorterud/verba/issues) saying what you were doing, the page and the device or assistive technology you use. Accessibility problems get priority.
+If something doesn't work for you, please email [contact@verbalatin.org](mailto:contact@verbalatin.org) or [open an issue](https://github.com/cmorterud/verba/issues), saying what you were doing, the page and the device or assistive technology you use. Accessibility problems get priority.
 
 This statement is not legal advice or a legal certification of compliance; it describes what the site does and how it is checked.
 
