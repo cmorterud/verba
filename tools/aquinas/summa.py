@@ -769,6 +769,7 @@ SWAPS = {}  # sources/aquinas-st/summa-swaps.json (tools/aquinas/summa_swaps.js)
 # sources/aquinas-st/corrections.json: readings checked on the page images (the review of
 # the places where the second scan disagrees), by "<leaf>:<x0>:<y0>"; loaded by build
 REVIEWED = {}
+JOINED, JOIN_MISSED = [], []  # words joined across a line end by corrections.json "join_next"
 LETTER_SPAN = re.compile(r"[^\W\d_](?:.*[^\W\d_])?")
 
 
@@ -781,18 +782,35 @@ def tokens_text(tokens):
     place on the scan: [leaf, x0, y0, x1, y1] or [..., 0, [ocr, rule]] where the reading
     differs from what the OCR read."""
     parts, places = [], []
+    pending = None  # the box of the second half of a word joined across a line end
     for t in tokens:
         text = NOT_PRINTED.sub("", t["t"]).strip()
         if not text:
             continue
         key = f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}"
         rev = REVIEWED.get(key)
+        if pending is not None and not WORD.search(text):
+            continue  # the hyphen mark at the line end, between the two halves
+        if pending is not None:
+            # corrections.json "join_next": this token is the second half, and the reader's
+            # first half is already in parts[-1]; one word, so no place of its own
+            box, pending = pending, None
+            if [t["leaf"], *t["bbox"]] == box and not (rev and rev["reading"] == ""):
+                # the second half's own reading when the reader gave one, else what the OCR read
+                parts[-1] += rev["reading"] if rev else text
+                JOINED.append(key)
+                continue
+            JOIN_MISSED.append(f"{key} bbox {t['bbox']} ocr {t.get('ocr')}")
         if rev and rev["reading"] == "":
             continue  # not Thomas's text (ornament, note mark, printer's signature, show-through)
         if not WORD.search(text) and parts and re.fullmatch(r"[.,;:!?)»]+", text):
             parts[-1] += text  # punctuation the OCR set apart
             continue
-        if rev and rev["ocr"] in text:
+        if rev and rev.get("join_next"):
+            # the first half of a word joined across a line end: the reading is the whole first half
+            text = rev["reading"]
+            t["rule"], t["by"] = "review", rev["by"]
+        elif rev and rev["ocr"] in text:
             text = text.replace(rev["ocr"], rev["reading"], 1)
             t["rule"], t["by"] = "review", rev["by"]
         elif rev and letters(text).lower() == letters(rev["ocr"]).lower():
@@ -811,6 +829,8 @@ def tokens_text(tokens):
             e += [0, [t["ocr"], t["rule"]] + ([t["by"]] if t.get("by") else [])]
         for _ in WORD.findall(text):
             places.append(e)
+        if rev and rev.get("join_next"):
+            pending = [rev["join_next"]["leaf"], *rev["join_next"]["bbox"]]
     text = " ".join(parts)
     text = re.sub(r"\s+([,.;:!?])", r"\1", text)
     return text, places
@@ -940,6 +960,8 @@ def cmd_build():
             "image": f"{SCAN_ID}/{{leaf}}.webp", "pages": pages}]}, indent=None)
     write_report(book)
     print(f"{sum(1 for _ in seen)} questions written to {SITE}")
+    print(f"joins across a line end: {len(JOINED)} made, {len(JOIN_MISSED)} with no second half where the correction said", file=sys.stderr)
+    for k in JOIN_MISSED: print("  join missed at", k, file=sys.stderr)
 
 
 def write_report(book):
