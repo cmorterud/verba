@@ -131,6 +131,11 @@ const FORMS = [
   ["meretur", "mereor, mereri, meritus sum", "he/she/it earns", "deponent"],
   ["imitantur", "imitor, imitari, imitatus sum", "they imitate", "deponent"],
   ["dominator", "dominator, dominatoris", null, "nominative"],
+  // James 1:7 "non ergo aestimet homo ille": aestimo is "think/consider" in the Vulgate, not "value"
+  ["aestimet", "aestimo, aestimare, aestimavi, aestimatus", "he/she/it may think", "subjunctive"],
+  ["æstimet", "aestimo, aestimare, aestimavi, aestimatus", "he/she/it may think", "subjunctive"],
+  ["accipiat", "accipio, accipere, accepi, acceptus", "he/she/it may receive", "subjunctive"],
+  ["aestimans", "aestimo, aestimare, aestimavi, aestimatus", null, "participle"],
   // Vulgate senses first (Dec 2026 review of the most frequent words)
   ["gratia", "gratia, gratiae", "the grace (as the subject)"],
   ["spiritus", "spiritus, spiritus", "the spirit (as the subject)"],
