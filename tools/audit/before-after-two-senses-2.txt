@@ -1,0 +1,322 @@
+321 of 92323 distinct words changed (5186 uses)
+448	animalia	animal, animalis = the animals (as the subject)	=>	animal, animalis = the animals / beasts (as the subject)
+418	animal	animal, animalis = the animal (as the subject)	=>	animal, animalis = the animal / beast (as the subject)
+326	animalibus	animal, animalis = to/for the animals	=>	animal, animalis = to/for the animals / beasts
+264	perficitur	perficio, perficere, perfeci, perfectus = he/she/it is (being) completed	=>	perficio, perficere, perfeci, perfectus = he/she/it is (being) completed / accomplished
+222	animalis	animal, animalis = of the animal	=>	animal, animalis = of the animal / beast
+218	instanti	insto, instare, institi = pursuing	=>	insto, instare, institi = pursuing / pressing hard
+211	animalium	animal, animalis = of the animals	=>	animal, animalis = of the animals / beasts
+120	inanis	inanis, inane = void	=>	inanis, inane = void / vain
+118	perficit	perficio, perficere, perfeci, perfectus = he/she/it completes	=>	perficio, perficere, perfeci, perfectus = he/she/it completes / accomplishes
+102	animali	animal, animalis = to/for the animal	=>	animal, animalis = to/for the animal / beast
+102	committitur	committo, committere, commisi, commissus = he/she/it is (being) brought together	=>	committo, committere, commisi, commissus = he/she/it is (being) brought together / entrusted
+88	aetate	aetas, aetatis = by/with/from the lifetime	=>	aetas, aetatis = by/with/from the lifetime / age
+88	demonstrat	demonstro, demonstrare, demonstravi, demonstratus = he/she/it points out	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it points out / shows
+85	immunditia	immunditia, immunditiae = the dirtiness (as the subject)	=>	immunditia, immunditiae = the dirtiness / filth (as the subject)
+71	aetatis	aetas, aetatis = of the lifetime	=>	aetas, aetatis = of the lifetime / age
+70	uirga	virga, virgae = the switch (as the subject)	=>	virga, virgae = the switch / sprout (as the subject)
+66	committit	committo, committere, commisi, commissus = he/she/it brings together	=>	committo, committere, commisi, commissus = he/she/it brings together / entrusts
+64	instans	insto, instare, institi = pursuing	=>	insto, instare, institi = pursuing / pressing hard
+57	retro	retro = backwards	=>	retro = backwards / behind
+54	aetatem	aetas, aetatis = the lifetime (as the object)	=>	aetas, aetatis = the lifetime / age (as the object)
+54	commissa	committo, committere, commisi, commissus = (having been) brought together	=>	committo, committere, commisi, commissus = (having been) brought together / entrusted
+52	committere	committo, committere, commisi, commissus = to bring together	=>	committo, committere, commisi, commissus = to bring together / entrust
+52	commisit	committo, committere, commisi, commissus = he/she/it brought together (or: he/she/it has brought together)	=>	committo, committere, commisi, commissus = he/she/it brought together / entrusted (or: he/she/it has brought together / entrusted)
+51	perfici	perficio, perficere, perfeci, perfectus = to be completed	=>	perficio, perficere, perfeci, perfectus = to be completed / accomplished
+49	perficiunt	perficio, perficere, perfeci, perfectus = they complete	=>	perficio, perficere, perfeci, perfectus = they complete / accomplish
+48	immunditiam	immunditia, immunditiae = the dirtiness (as the object)	=>	immunditia, immunditiae = the dirtiness / filth (as the object)
+46	grauiter	graviter = violently	=>	graviter = violently / grievously
+44	perficere	perficio, perficere, perfeci, perfectus = to complete	=>	perficio, perficere, perfeci, perfectus = to complete / accomplish
+44	committuntur	committo, committere, commisi, commissus = they are (being) brought together	=>	committo, committere, commisi, commissus = they are (being) brought together / entrusted
+42	uirgam	virga, virgae = the switch (as the object)	=>	virga, virgae = the switch / sprout (as the object)
+41	commissum	committo, committere, commisi, commissus = to bring	=>	committo, committere, commisi, commissus = to bring / entrust
+41	perficiatur	perficio, perficere, perfeci, perfectus = he/she/it may be completed	=>	perficio, perficere, perfeci, perfectus = he/she/it may be completed / accomplished
+36	inanem	inanis, inane = void	=>	inanis, inane = void / vain
+32	perficiuntur	perficio, perficere, perfeci, perfectus = they are (being) completed	=>	perficio, perficere, perfeci, perfectus = they are (being) completed / accomplished
+30	aetas	aetas, aetatis = the lifetime (as the subject)	=>	aetas, aetatis = the lifetime / age (as the subject)
+29	inani	inanis, inane = void	=>	inanis, inane = void / vain
+28	uacare	vaco, vacare, vacavi, vacatus = to be empty	=>	vaco, vacare, vacavi, vacatus = to be empty / idle
+26	instantia	insto, instare, institi = pursuing	=>	insto, instare, institi = pursuing / pressing hard
+25	commisso	committo, committere, commisi, commissus = (having been) brought together	=>	committo, committere, commisi, commissus = (having been) brought together / entrusted
+24	perficiens	perficio, perficere, perfeci, perfectus = completing	=>	perficio, perficere, perfeci, perfectus = completing / accomplishing
+22	fingit	fingo, fingere, finxi, fictus = he/she/it molds	=>	fingo, fingere, finxi, fictus = he/she/it molds / feigns
+22	uacet	vaco, vacare, vacavi, vacatus = he/she/it may be empty	=>	vaco, vacare, vacavi, vacatus = he/she/it may be empty / idle
+22	animale	animal, animalis = to/for the animal	=>	animal, animalis = to/for the animal / beast
+21	commissam	committo, committere, commisi, commissus = (having been) brought together	=>	committo, committere, commisi, commissus = (having been) brought together / entrusted
+20	immunditiae	immunditia, immunditiae = of the dirtiness	=>	immunditia, immunditiae = of the dirtiness / filth
+20	demonstrari	demonstro, demonstrare, demonstravi, demonstratus = to be pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = to be pointed out / shown
+20	demonstratiue	demonstro, demonstrare, demonstravi, demonstratus = or (having been) pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = or (having been) pointed out / shown
+20	committi	committo, committere, commisi, commissus = to be brought together	=>	committo, committere, commisi, commissus = to be brought together / entrusted
+19	inane	inanis, inane = void	=>	inanis, inane = void / vain
+19	perficiat	perficio, perficere, perfeci, perfectus = he/she/it may complete	=>	perficio, perficere, perfeci, perfectus = he/she/it may complete / accomplish
+19	demonstratur	demonstro, demonstrare, demonstravi, demonstratus = he/she/it is (being) pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it is (being) pointed out / shown
+18	mitigat	mitigo, mitigare, mitigavi, mitigatus = he/she/it softens	=>	mitigo, mitigare, mitigavi, mitigatus = he/she/it softens / appeases
+18	commiserunt	committo, committere, commisi, commissus = they brought together (or: they have brought together)	=>	committo, committere, commisi, commissus = they brought together / entrusted (or: they have brought together / entrusted)
+18	perficiendum	perficio, perficere, perfeci, perfectus = (needing) to be completed	=>	perficio, perficere, perfeci, perfectus = (needing) to be completed / accomplished
+16	finxit	fingo, fingere, finxi, fictus = he/she/it molded (or: he/she/it has molded)	=>	fingo, fingere, finxi, fictus = he/she/it molded / feigned (or: he/she/it has molded / feigned)
+16	demonstrare	demonstro, demonstrare, demonstravi, demonstratus = to point out	=>	demonstro, demonstrare, demonstravi, demonstratus = to point out / show
+15	fictus	fingo, fingere, finxi, fictus = (having been) molded	=>	fingo, fingere, finxi, fictus = (having been) molded / feigned
+14	uirgae	virga, virgae = of the switch	=>	virga, virgae = of the switch / sprout
+14	inania	inanis, inane = void	=>	inanis, inane = void / vain
+14	committat	committo, committere, commisi, commissus = he/she/it may bring together	=>	committo, committere, commisi, commissus = he/she/it may bring together / entrust
+14	uacandum	vaco, vacare, vacavi, vacatus = (needing) to be been empty	=>	vaco, vacare, vacavi, vacatus = (needing) to be been empty / idle
+13	uirgas	virga, virgae = the switches (as the object)	=>	virga, virgae = the switches / sprouts (as the object)
+13	uacat	vaco, vacare, vacavi, vacatus = he/she/it is empty	=>	vaco, vacare, vacavi, vacatus = he/she/it is empty / idle
+13	ficta	fingo, fingere, finxi, fictus = (having been) molded	=>	fingo, fingere, finxi, fictus = (having been) molded / feigned
+12	inuasit	invado, invadere, invasi, invasus = he/she/it entered (or: he/she/it has entered)	=>	invado, invadere, invasi, invasus = he/she/it entered / invaded (or: he/she/it has entered / invaded)
+12	immunditias	immunditia, immunditiae = the dirtinesses (as the object)	=>	immunditia, immunditiae = the dirtinesses / filths (as the object)
+12	uacent	vaco, vacare, vacavi, vacatus = they may be empty	=>	vaco, vacare, vacavi, vacatus = they may be empty / idle
+12	demonstrandum	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be pointed out / shown
+11	immunditiis	immunditia, immunditiae = to/for the dirtinesses	=>	immunditia, immunditiae = to/for the dirtinesses / filths
+11	demonstrauit	demonstro, demonstrare, demonstravi, demonstratus = he/she/it pointed out (or: he/she/it has pointed out)	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it pointed out / showed (or: he/she/it has pointed out / shown)
+11	demonstrant	demonstro, demonstrare, demonstravi, demonstratus = they point out	=>	demonstro, demonstrare, demonstravi, demonstratus = they point out / show
+11	commissae	committo, committere, commisi, commissus = (having been) brought together	=>	committo, committere, commisi, commissus = (having been) brought together / entrusted
+10	perfecit	perficio, perficere, perfeci, perfectus = he/she/it completed (or: he/she/it has completed)	=>	perficio, perficere, perfeci, perfectus = he/she/it completed / accomplished (or: he/she/it has completed / accomplished)
+10	committunt	committo, committere, commisi, commissus = they bring together	=>	committo, committere, commisi, commissus = they bring together / entrust
+10	commissis	committo, committere, commisi, commissus = (having been) brought together	=>	committo, committere, commisi, commissus = (having been) brought together / entrusted
+10	perficiantur	perficio, perficere, perfeci, perfectus = they may be completed	=>	perficio, perficere, perfeci, perfectus = they may be completed / accomplished
+10	commissi	committo, committere, commisi, commissus = (having been) brought together	=>	committo, committere, commisi, commissus = (having been) brought together / entrusted
+9	perfice	perficio, perficere, perfeci, perfectus = (you) complete!	=>	perficio, perficere, perfeci, perfectus = (you) complete! / accomplish!
+9	perficiet	perficio, perficere, perfeci, perfectus = he/she/it will complete	=>	perficio, perficere, perfeci, perfectus = he/she/it will complete / accomplish
+9	aetates	aetas, aetatis = the lifetimes (as the subject)	=>	aetas, aetatis = the lifetimes / ages (as the subject)
+9	demonstrandam	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be pointed out / shown
+9	perficeretur	perficio, perficere, perfeci, perfectus = he/she/it would be completed	=>	perficio, perficere, perfeci, perfectus = he/she/it would be completed / accomplished
+9	mitiget	mitigo, mitigare, mitigavi, mitigatus = he/she/it may soften	=>	mitigo, mitigare, mitigavi, mitigatus = he/she/it may soften / appease
+8	uacant	vaco, vacare, vacavi, vacatus = they are empty	=>	vaco, vacare, vacavi, vacatus = they are empty / idle
+8	immunditiarum	immunditia, immunditiae = of the dirtinesses	=>	immunditia, immunditiae = of the dirtinesses / filths
+8	demonstrato	demonstro, demonstrare, demonstravi, demonstratus = (you) point out! (in future / as a rule)	=>	demonstro, demonstrare, demonstravi, demonstratus = (you) point out! / show! (in future / as a rule)
+8	demonstret	demonstro, demonstrare, demonstravi, demonstratus = he/she/it may point out	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it may point out / show
+8	perficiendo	perficio, perficere, perfeci, perfectus = by completing	=>	perficio, perficere, perfeci, perfectus = by completing / accomplishing
+8	committeret	committo, committere, commisi, commissus = he/she/it would bring together	=>	committo, committere, commisi, commissus = he/she/it would bring together / entrust
+8	perficiant	perficio, perficere, perfeci, perfectus = they may complete	=>	perficio, perficere, perfeci, perfectus = they may complete / accomplish
+8	perficietur	perficio, perficere, perfeci, perfectus = he/she/it will be completed	=>	perficio, perficere, perfeci, perfectus = he/she/it will be completed / accomplished
+7	perfecisti	perficio, perficere, perfeci, perfectus = you completed (or: you have completed)	=>	perficio, perficere, perfeci, perfectus = you completed / accomplished (or: you have completed / accomplished)
+7	fingere	fingo, fingere, finxi, fictus = to mold	=>	fingo, fingere, finxi, fictus = to mold / feign
+7	demonstrata	demonstro, demonstrare, demonstravi, demonstratus = (having been) pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = (having been) pointed out / shown
+7	demonstratum	demonstro, demonstrare, demonstravi, demonstratus = to point	=>	demonstro, demonstrare, demonstravi, demonstratus = to point / show
+7	perficientes	perficio, perficere, perfeci, perfectus = completing	=>	perficio, perficere, perfeci, perfectus = completing / accomplishing
+7	instantis	insto, instare, institi = pursuing	=>	insto, instare, institi = pursuing / pressing hard
+7	demonstrans	demonstro, demonstrare, demonstravi, demonstratus = pointing out	=>	demonstro, demonstrare, demonstravi, demonstratus = pointing out / showing
+7	mitigatur	mitigo, mitigare, mitigavi, mitigatus = he/she/it is (being) softened	=>	mitigo, mitigare, mitigavi, mitigatus = he/she/it is (being) softened / appeased
+7	commisisse	committo, committere, commisi, commissus = to have brought together	=>	committo, committere, commisi, commissus = to have brought together / entrusted
+6	commiserit	committo, committere, commisi, commissus = he/she/it will have brought together	=>	committo, committere, commisi, commissus = he/she/it will have brought together / entrusted
+6	demonstratus	demonstro, demonstrare, demonstravi, demonstratus = (having been) pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = (having been) pointed out / shown
+6	census	census, census = the census (as the subject)	=>	census, census = the census / wealth (as the subject)
+6	commiserat	committo, committere, commisi, commissus = he/she/it had brought together	=>	committo, committere, commisi, commissus = he/she/it had brought together / entrusted
+6	aetati	aetas, aetatis = to/for the lifetime	=>	aetas, aetatis = to/for the lifetime / age
+6	committens	committo, committere, commisi, commissus = bringing together	=>	committo, committere, commisi, commissus = bringing together / entrusting
+5	instante	insto, instare, institi = pursuing	=>	insto, instare, institi = pursuing / pressing hard
+5	committant	committo, committere, commisi, commissus = they may bring together	=>	committo, committere, commisi, commissus = they may bring together / entrust
+5	uacabat	vaco, vacare, vacavi, vacatus = he/she/it was empty	=>	vaco, vacare, vacavi, vacatus = he/she/it was empty / idle
+5	instantibus	insto, instare, institi = pursuing	=>	insto, instare, institi = pursuing / pressing hard
+5	instabat	insto, instare, institi = he/she/it was pursuing	=>	insto, instare, institi = he/she/it was pursuing / pressing hard
+5	annuit	annuo, annuere, annui, annutus = he/she/it designated (or: he/she/it has designated)	=>	annuo, annuere, annui, annutus = he/she/it designated / consented (or: he/she/it has designated / consented)
+5	fictum	fingo, fingere, finxi, fictus = to mold	=>	fingo, fingere, finxi, fictus = to mold / feign
+5	instat	insto, instare, institi = he/she/it pursues	=>	insto, instare, institi = he/she/it pursues / presses hard
+5	censum	census, census = the census (as the object)	=>	census, census = the census / wealth (as the object)
+5	demonstrantur	demonstro, demonstrare, demonstravi, demonstratus = they are (being) pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = they are (being) pointed out / shown
+5	fingimus	fingo, fingere, finxi, fictus = we mold	=>	fingo, fingere, finxi, fictus = we mold / feign
+5	demonstraretur	demonstro, demonstrare, demonstravi, demonstratus = he/she/it would be pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it would be pointed out / shown
+5	demonstraret	demonstro, demonstrare, demonstravi, demonstratus = he/she/it would point out	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it would point out / show
+5	perficienda	perficio, perficere, perfeci, perfectus = (needing) to be completed	=>	perficio, perficere, perfeci, perfectus = (needing) to be completed / accomplished
+4	inuadat	invado, invadere, invasi, invasus = he/she/it may enter	=>	invado, invadere, invasi, invasus = he/she/it may enter / invade
+4	uacate	vaco, vacare, vacavi, vacatus = (you all) be empty!	=>	vaco, vacare, vacavi, vacatus = (you all) be empty! / idle!
+4	uacantes	vaco, vacare, vacavi, vacatus = being empty	=>	vaco, vacare, vacavi, vacatus = being empty / idle
+4	demonstrabat	demonstro, demonstrare, demonstravi, demonstratus = he/she/it was pointing out	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it was pointing out / showing
+4	perficeret	perficio, perficere, perfeci, perfectus = he/she/it would complete	=>	perficio, perficere, perfeci, perfectus = he/she/it would complete / accomplish
+4	perficientur	perficio, perficere, perfeci, perfectus = they will be completed	=>	perficio, perficere, perfeci, perfectus = they will be completed / accomplished
+4	demonstrabatur	demonstro, demonstrare, demonstravi, demonstratus = he/she/it was being pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it was being pointed out / shown
+4	perficiendam	perficio, perficere, perfeci, perfectus = (needing) to be completed	=>	perficio, perficere, perfeci, perfectus = (needing) to be completed / accomplished
+4	committendum	committo, committere, commisi, commissus = (needing) to be brought together	=>	committo, committere, commisi, commissus = (needing) to be brought together / entrusted
+4	demonstrando	demonstro, demonstrare, demonstravi, demonstratus = by pointing out	=>	demonstro, demonstrare, demonstravi, demonstratus = by pointing out / showing
+4	perficerentur	perficio, perficere, perfeci, perfectus = they would be completed	=>	perficio, perficere, perfeci, perfectus = they would be completed / accomplished
+4	mitigetur	mitigo, mitigare, mitigavi, mitigatus = he/she/it may be softened	=>	mitigo, mitigare, mitigavi, mitigatus = he/she/it may be softened / appeased
+4	perficimur	perficio, perficere, perfeci, perfectus = we are (being) completed	=>	perficio, perficere, perfeci, perfectus = we are (being) completed / accomplished
+4	committatur	committo, committere, commisi, commissus = he/she/it may be brought together	=>	committo, committere, commisi, commissus = he/she/it may be brought together / entrusted
+3	instabant	insto, instare, institi = they were pursuing	=>	insto, instare, institi = they were pursuing / pressing hard
+3	instarent	insto, instare, institi = they would pursue	=>	insto, instare, institi = they would pursue / press hard
+3	demonstrasti	demonstro, demonstrare, demonstravi, demonstratus = you pointed out (or: you have pointed out)	=>	demonstro, demonstrare, demonstravi, demonstratus = you pointed out / showed (or: you have pointed out / shown)
+3	uacabit	vaco, vacare, vacavi, vacatus = he/she/it will be empty	=>	vaco, vacare, vacavi, vacatus = he/she/it will be empty / idle
+3	instare	insto, instare, institi = to pursue	=>	insto, instare, institi = to pursue / press hard
+3	inuaserat	invado, invadere, invasi, invasus = he/she/it had entered	=>	invado, invadere, invasi, invasus = he/she/it had entered / invaded
+3	inuadit	invado, invadere, invasi, invasus = he/she/it enters	=>	invado, invadere, invasi, invasus = he/she/it enters / invades
+3	perficiam	perficio, perficere, perfeci, perfectus = I will complete	=>	perficio, perficere, perfeci, perfectus = I will complete / accomplish
+3	fingens	fingo, fingere, finxi, fictus = molding	=>	fingo, fingere, finxi, fictus = molding / feigning
+3	commissurus	committo, committere, commisi, commissus = about to bring together	=>	committo, committere, commisi, commissus = about to bring together / entrust
+3	demonstrabit	demonstro, demonstrare, demonstravi, demonstratus = he/she/it will point out	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it will point out / show
+3	instantes	insto, instare, institi = pursuing	=>	insto, instare, institi = pursuing / pressing hard
+3	uirgis	virga, virgae = to/for the switches	=>	virga, virgae = to/for the switches / sprouts
+3	demonstro	demonstro, demonstrare, demonstravi, demonstratus = I point out	=>	demonstro, demonstrare, demonstravi, demonstratus = I point out / show
+3	perficiendi	perficio, perficere, perfeci, perfectus = of completing	=>	perficio, perficere, perfeci, perfectus = of completing / accomplishing
+3	fictis	fingo, fingere, finxi, fictus = (having been) molded	=>	fingo, fingere, finxi, fictus = (having been) molded / feigned
+3	instabatur	insto, instare, institi = he/she/it was being pursued	=>	insto, instare, institi = he/she/it was being pursued / pressed hard
+3	fingitur	fingo, fingere, finxi, fictus = he/she/it is (being) molded	=>	fingo, fingere, finxi, fictus = he/she/it is (being) molded / feigned
+3	annui	annuo, annuere, annui, annutus = to be designated	=>	annuo, annuere, annui, annutus = to be designated / consented
+3	perficiendos	perficio, perficere, perfeci, perfectus = (needing) to be completed	=>	perficio, perficere, perfeci, perfectus = (needing) to be completed / accomplished
+3	demonstretur	demonstro, demonstrare, demonstravi, demonstratus = he/she/it may be pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it may be pointed out / shown
+3	ficti	fingo, fingere, finxi, fictus = (having been) molded	=>	fingo, fingere, finxi, fictus = (having been) molded / feigned
+3	mitigant	mitigo, mitigare, mitigavi, mitigatus = they soften	=>	mitigo, mitigare, mitigavi, mitigatus = they soften / appease
+3	committendo	committo, committere, commisi, commissus = by bringing together	=>	committo, committere, commisi, commissus = by bringing together / entrusting
+3	inuadunt	invado, invadere, invasi, invasus = they enter	=>	invado, invadere, invasi, invasus = they enter / invade
+3	perficiente	perficio, perficere, perfeci, perfectus = completing	=>	perficio, perficere, perfeci, perfectus = completing / accomplishing
+3	perficientis	perficio, perficere, perfeci, perfectus = completing	=>	perficio, perficere, perfeci, perfectus = completing / accomplishing
+3	dietas	etas, etatis = the lifetime (as the subject)	=>	etas, etatis = the lifetime / age (as the subject)
+3	committimus	committo, committere, commisi, commissus = we bring together	=>	committo, committere, commisi, commissus = we bring together / entrust
+3	committantur	committo, committere, commisi, commissus = they may be brought together	=>	committo, committere, commisi, commissus = they may be brought together / entrusted
+3	fingamus	fingo, fingere, finxi, fictus = we may mold	=>	fingo, fingere, finxi, fictus = we may mold / feign
+2	commiserint	committo, committere, commisi, commissus = they will have brought together	=>	committo, committere, commisi, commissus = they will have brought together / entrusted
+2	inuaserit	invado, invadere, invasi, invasus = he/she/it will have entered	=>	invado, invadere, invasi, invasus = he/she/it will have entered / invaded
+2	commisimus	committo, committere, commisi, commissus = we brought together (or: we have brought together)	=>	committo, committere, commisi, commissus = we brought together / entrusted (or: we have brought together / entrusted)
+2	instaret	insto, instare, institi = he/she/it would pursue	=>	insto, instare, institi = he/she/it would pursue / press hard
+2	inuaserunt	invado, invadere, invasi, invasus = they entered (or: they have entered)	=>	invado, invadere, invasi, invasus = they entered / invaded (or: they have entered / invaded)
+2	perficiebant	perficio, perficere, perfeci, perfectus = they were completing	=>	perficio, perficere, perfeci, perfectus = they were completing / accomplishing
+2	commissuras	committo, committere, commisi, commissus = about to bring together	=>	committo, committere, commisi, commissus = about to bring together / entrust
+2	censu	census, census = by/with/from the census	=>	census, census = by/with/from the census / wealth
+2	mitigare	mitigo, mitigare, mitigavi, mitigatus = to soften	=>	mitigo, mitigare, mitigavi, mitigatus = to soften / appease
+2	uacarent	vaco, vacare, vacavi, vacatus = they would be empty	=>	vaco, vacare, vacavi, vacatus = they would be empty / idle
+2	demonstra	demonstro, demonstrare, demonstravi, demonstratus = (you) point out!	=>	demonstro, demonstrare, demonstravi, demonstratus = (you) point out! / show!
+2	fingis	fingo, fingere, finxi, fictus = you mold	=>	fingo, fingere, finxi, fictus = you mold / feign
+2	annuens	annuo, annuere, annui, annutus = designating	=>	annuo, annuere, annui, annutus = designating / consenting
+2	perfecerunt	perficio, perficere, perfeci, perfectus = they completed (or: they have completed)	=>	perficio, perficere, perfeci, perfectus = they completed / accomplished (or: they have completed / accomplished)
+2	perficiebat	perficio, perficere, perfeci, perfectus = he/she/it was completing	=>	perficio, perficere, perfeci, perfectus = he/she/it was completing / accomplishing
+2	annuere	annuo, annuere, annui, annutus = to designate	=>	annuo, annuere, annui, annutus = to designate / consent
+2	commissuram	committo, committere, commisi, commissus = about to bring together	=>	committo, committere, commisi, commissus = about to bring together / entrust
+2	inanes	inanis, inane = void	=>	inanis, inane = void / vain
+2	uacetis	vaco, vacare, vacavi, vacatus = you all may be empty	=>	vaco, vacare, vacavi, vacatus = you all may be empty / idle
+2	instantem	insto, instare, institi = pursuing	=>	insto, instare, institi = pursuing / pressing hard
+2	inanibus	inanis, inane = void	=>	inanis, inane = void / vain
+2	instet	insto, instare, institi = he/she/it may pursue	=>	insto, instare, institi = he/she/it may pursue / press hard
+2	insta	insto, instare, institi = (you) pursue!	=>	insto, instare, institi = (you) pursue! / press hard!
+2	instabunt	insto, instare, institi = they will pursue	=>	insto, instare, institi = they will pursue / press hard
+2	fingebat	fingo, fingere, finxi, fictus = he/she/it was molding	=>	fingo, fingere, finxi, fictus = he/she/it was molding / feigning
+2	aetatibus	aetas, aetatis = to/for the lifetimes	=>	aetas, aetatis = to/for the lifetimes / ages
+2	inuadere	invado, invadere, invasi, invasus = to enter	=>	invado, invadere, invasi, invasus = to enter / invade
+2	uacandi	vaco, vacare, vacavi, vacatus = of being empty	=>	vaco, vacare, vacavi, vacatus = of being empty / idle
+2	mitigatum	mitigo, mitigare, mitigavi, mitigatus = to soften	=>	mitigo, mitigare, mitigavi, mitigatus = to soften / appease
+2	demonstrantem	demonstro, demonstrare, demonstravi, demonstratus = pointing out	=>	demonstro, demonstrare, demonstravi, demonstratus = pointing out / showing
+2	demonstrante	demonstro, demonstrare, demonstravi, demonstratus = pointing out	=>	demonstro, demonstrare, demonstravi, demonstratus = pointing out / showing
+2	demonstrent	demonstro, demonstrare, demonstravi, demonstratus = they may point out	=>	demonstro, demonstrare, demonstravi, demonstratus = they may point out / show
+2	commissus	committo, committere, commisi, commissus = (having been) brought together	=>	committo, committere, commisi, commissus = (having been) brought together / entrusted
+2	inuadendum	invado, invadere, invasi, invasus = (needing) to be entered	=>	invado, invadere, invasi, invasus = (needing) to be entered / invaded
+2	mitigari	mitigo, mitigare, mitigavi, mitigatus = to be softened	=>	mitigo, mitigare, mitigavi, mitigatus = to be softened / appeased
+2	mitigandum	mitigo, mitigare, mitigavi, mitigatus = (needing) to be softened	=>	mitigo, mitigare, mitigavi, mitigatus = (needing) to be softened / appeased
+2	uacaret	vaco, vacare, vacavi, vacatus = he/she/it would be empty	=>	vaco, vacare, vacavi, vacatus = he/she/it would be empty / idle
+2	fingentes	fingo, fingere, finxi, fictus = molding	=>	fingo, fingere, finxi, fictus = molding / feigning
+2	fingunt	fingo, fingere, finxi, fictus = they mold	=>	fingo, fingere, finxi, fictus = they mold / feign
+2	perfecerit	perficio, perficere, perfeci, perfectus = he/she/it will have completed	=>	perficio, perficere, perfeci, perfectus = he/she/it will have completed / accomplished
+2	demonstrasse	demonstro, demonstrare, demonstravi, demonstratus = to have pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = to have pointed out / shown
+2	ficto	fingo, fingere, finxi, fictus = (having been) molded	=>	fingo, fingere, finxi, fictus = (having been) molded / feigned
+2	uacabunt	vaco, vacare, vacavi, vacatus = they will be empty	=>	vaco, vacare, vacavi, vacatus = they will be empty / idle
+2	demonstrandi	demonstro, demonstrare, demonstravi, demonstratus = of pointing out	=>	demonstro, demonstrare, demonstravi, demonstratus = of pointing out / showing
+2	perficiendas	perficio, perficere, perfeci, perfectus = (needing) to be completed	=>	perficio, perficere, perfeci, perfectus = (needing) to be completed / accomplished
+2	demostrandum	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be pointed out / shown
+1	uacatis	vaco, vacare, vacavi, vacatus = you all are empty	=>	vaco, vacare, vacavi, vacatus = you all are empty / idle
+1	committe	committo, committere, commisi, commissus = (you) bring together!	=>	committo, committere, commisi, commissus = (you) bring together! / entrust!
+1	committitis	committo, committere, commisi, commissus = you all bring together	=>	committo, committere, commisi, commissus = you all bring together / entrust
+1	demonstrarent	demonstro, demonstrare, demonstravi, demonstratus = they would point out	=>	demonstro, demonstrare, demonstravi, demonstratus = they would point out / show
+1	inuasisti	invado, invadere, invasi, invasus = you entered (or: you have entered)	=>	invado, invadere, invasi, invasus = you entered / invaded (or: you have entered / invaded)
+1	perfecisset	perficio, perficere, perfeci, perfectus = he/she/it would have completed	=>	perficio, perficere, perfeci, perfectus = he/she/it would have completed / accomplished
+1	finxerat	fingo, fingere, finxi, fictus = he/she/it had molded	=>	fingo, fingere, finxi, fictus = he/she/it had molded / feigned
+1	inuaderent	invado, invadere, invasi, invasus = they would enter	=>	invado, invadere, invasi, invasus = they would enter / invade
+1	perficias	perficio, perficere, perfeci, perfectus = you may complete	=>	perficio, perficere, perfeci, perfectus = you may complete / accomplish
+1	uacabis	vaco, vacare, vacavi, vacatus = you will be empty	=>	vaco, vacare, vacavi, vacatus = you will be empty / idle
+1	inuadet	invado, invadere, invasi, invasus = he/she/it will enter	=>	invado, invadere, invasi, invasus = he/she/it will enter / invade
+1	annuunt	annuo, annuere, annui, annutus = they designate	=>	annuo, annuere, annui, annutus = they designate / consent
+1	mitigasti	mitigo, mitigare, mitigavi, mitigatus = you softened (or: you have softened)	=>	mitigo, mitigare, mitigavi, mitigatus = you softened / appeased (or: you have softened / appeased)
+1	mitigas	mitigo, mitigare, mitigavi, mitigatus = you soften	=>	mitigo, mitigare, mitigavi, mitigatus = you soften / appease
+1	mitiges	mitigo, mitigare, mitigavi, mitigatus = you may soften	=>	mitigo, mitigare, mitigavi, mitigatus = you may soften / appease
+1	commisti	committo, committere, commisi, commissus = you brought together (or: you have brought together)	=>	committo, committere, commisi, commissus = you brought together / entrusted (or: you have brought together / entrusted)
+1	fictisque	fingo, fingere, finxi, fictus = and (having been) molded	=>	fingo, fingere, finxi, fictus = and (having been) molded / feigned
+1	mitigabit	mitigo, mitigare, mitigavi, mitigatus = he/she/it will soften	=>	mitigo, mitigare, mitigavi, mitigatus = he/she/it will soften / appease
+1	fingo	fingo, fingere, finxi, fictus = I mold	=>	fingo, fingere, finxi, fictus = I mold / feign
+1	inuadas	invado, invadere, invasi, invasus = you may enter	=>	invado, invadere, invasi, invasus = you may enter / invade
+1	perficient	perficio, perficere, perfeci, perfectus = they will complete	=>	perficio, perficere, perfeci, perfectus = they will complete / accomplish
+1	institerit	insto, instare, institi = he/she/it will have pursued	=>	insto, instare, institi = he/she/it will have pursued / pressed hard
+1	commisi	committo, committere, commisi, commissus = I brought together (or: I have brought together)	=>	committo, committere, commisi, commissus = I brought together / entrusted (or: I have brought together / entrusted)
+1	perfecturus	perficio, perficere, perfeci, perfectus = about to complete	=>	perficio, perficere, perfeci, perfectus = about to complete / accomplish
+1	annuisset	annuo, annuere, annui, annutus = he/she/it would have designated	=>	annuo, annuere, annui, annutus = he/she/it would have designated / consented
+1	uacantem	vaco, vacare, vacavi, vacatus = being empty	=>	vaco, vacare, vacavi, vacatus = being empty / idle
+1	annuerunt	annuo, annuere, annui, annutus = they designated (or: they have designated)	=>	annuo, annuere, annui, annutus = they designated / consented (or: they have designated / consented)
+1	perficio	perficio, perficere, perfeci, perfectus = I complete	=>	perficio, perficere, perfeci, perfectus = I complete / accomplish
+1	uacabant	vaco, vacare, vacavi, vacatus = they were empty	=>	vaco, vacare, vacavi, vacatus = they were empty / idle
+1	annuente	annuo, annuere, annui, annutus = designating	=>	annuo, annuere, annui, annutus = designating / consenting
+1	committebant	committo, committere, commisi, commissus = they were bringing together	=>	committo, committere, commisi, commissus = they were bringing together / entrusting
+1	perficite	perficio, perficere, perfeci, perfectus = (you all) complete!	=>	perficio, perficere, perfeci, perfectus = (you all) complete! / accomplish!
+1	perficietis	perficio, perficere, perfeci, perfectus = you all will complete	=>	perficio, perficere, perfeci, perfectus = you all will complete / accomplish
+1	instate	insto, instare, institi = (you all) pursue!	=>	insto, instare, institi = (you all) pursue! / press hard!
+1	uacasset	vaco, vacare, vacavi, vacatus = he/she/it would have been empty	=>	vaco, vacare, vacavi, vacatus = he/she/it would have been empty / idle
+1	perficitis	perficio, perficere, perfeci, perfectus = you all complete	=>	perficio, perficere, perfeci, perfectus = you all complete / accomplish
+1	fingebam	fingo, fingere, finxi, fictus = I was molding	=>	fingo, fingere, finxi, fictus = I was molding / feigning
+1	inanior	inanis, inane = more void / rather void	=>	inanis, inane = more void / rather void / vain / rather vain
+1	fingebantur	fingo, fingere, finxi, fictus = they were being molded	=>	fingo, fingere, finxi, fictus = they were being molded / feigned
+1	finxi	fingo, fingere, finxi, fictus = I molded (or: I have molded)	=>	fingo, fingere, finxi, fictus = I molded / feigned (or: I have molded / feigned)
+1	commiseram	committo, committere, commisi, commissus = I had brought together	=>	committo, committere, commisi, commissus = I had brought together / entrusted
+1	demonstrares	demonstro, demonstrare, demonstravi, demonstratus = you would point out	=>	demonstro, demonstrare, demonstravi, demonstratus = you would point out / show
+1	finxeram	fingo, fingere, finxi, fictus = I had molded	=>	fingo, fingere, finxi, fictus = I had molded / feigned
+1	inuado	invado, invadere, invasi, invasus = I enter	=>	invado, invadere, invasi, invasus = I enter / invade
+1	instabas	insto, instare, institi = you were pursuing	=>	insto, instare, institi = you were pursuing / pressing hard
+1	mitigabam	mitigo, mitigare, mitigavi, mitigatus = I was softening	=>	mitigo, mitigare, mitigavi, mitigatus = I was softening / appeasing
+1	perfecturum	perficio, perficere, perfeci, perfectus = about to complete	=>	perficio, perficere, perfeci, perfectus = about to complete / accomplish
+1	demonstrabis	demonstro, demonstrare, demonstravi, demonstratus = you will point out	=>	demonstro, demonstrare, demonstravi, demonstratus = you will point out / show
+1	institisti	insto, instare, institi = you pursued (or: you have pursued)	=>	insto, instare, institi = you pursued / pressed hard (or: you have pursued / pressed hard)
+1	perficiendus	perficio, perficere, perfeci, perfectus = (needing) to be completed	=>	perficio, perficere, perfeci, perfectus = (needing) to be completed / accomplished
+1	anutos	annuo, annuere, annui, annutus = (having been) designated	=>	annuo, annuere, annui, annutus = (having been) designated / consented
+1	fictos	fingo, fingere, finxi, fictus = (having been) molded	=>	fingo, fingere, finxi, fictus = (having been) molded / feigned
+1	mitigandam	mitigo, mitigare, mitigavi, mitigatus = (needing) to be softened	=>	mitigo, mitigare, mitigavi, mitigatus = (needing) to be softened / appeased
+1	mitigent	mitigo, mitigare, mitigavi, mitigatus = they may soften	=>	mitigo, mitigare, mitigavi, mitigatus = they may soften / appease
+1	perficientem	perficio, perficere, perfeci, perfectus = completing	=>	perficio, perficere, perfeci, perfectus = completing / accomplishing
+1	perficientibus	perficio, perficere, perfeci, perfectus = completing	=>	perficio, perficere, perfeci, perfectus = completing / accomplishing
+1	perficiemur	perficio, perficere, perfeci, perfectus = we will be completed	=>	perficio, perficere, perfeci, perfectus = we will be completed / accomplished
+1	committendam	committo, committere, commisi, commissus = (needing) to be brought together	=>	committo, committere, commisi, commissus = (needing) to be brought together / entrusted
+1	perficiebatur	perficio, perficere, perfeci, perfectus = he/she/it was being completed	=>	perficio, perficere, perfeci, perfectus = he/she/it was being completed / accomplished
+1	commiteretur	committo, committere, commisi, commissus = he/she/it would be brought together	=>	committo, committere, commisi, commissus = he/she/it would be brought together / entrusted
+1	committeretur	committo, committere, commisi, commissus = he/she/it would be brought together	=>	committo, committere, commisi, commissus = he/she/it would be brought together / entrusted
+1	inuadatur	invado, invadere, invasi, invasus = he/she/it may be entered	=>	invado, invadere, invasi, invasus = he/she/it may be entered / invaded
+1	committendi	committo, committere, commisi, commissus = of bringing together	=>	committo, committere, commisi, commissus = of bringing together / entrusting
+1	committamus	committo, committere, commisi, commissus = we may bring together	=>	committo, committere, commisi, commissus = we may bring together / entrust
+1	perficiamus	perficio, perficere, perfeci, perfectus = we may complete	=>	perficio, perficere, perfeci, perfectus = we may complete / accomplish
+1	demonstrantis	demonstro, demonstrare, demonstravi, demonstratus = pointing out	=>	demonstro, demonstrare, demonstravi, demonstratus = pointing out / showing
+1	fingat	fingo, fingere, finxi, fictus = he/she/it may mold	=>	fingo, fingere, finxi, fictus = he/she/it may mold / feign
+1	demonstrantium	demonstro, demonstrare, demonstravi, demonstratus = pointing out	=>	demonstro, demonstrare, demonstravi, demonstratus = pointing out / showing
+1	instant	insto, instare, institi = they pursue	=>	insto, instare, institi = they pursue / press hard
+1	aetatum	aetas, aetatis = of the lifetimes	=>	aetas, aetatis = of the lifetimes / ages
+1	inuadentis	invado, invadere, invasi, invasus = entering	=>	invado, invadere, invasi, invasus = entering / invading
+1	demonstrentur	demonstro, demonstrare, demonstravi, demonstratus = they may be pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = they may be pointed out / shown
+1	instemus	insto, instare, institi = we may pursue	=>	insto, instare, institi = we may pursue / press hard
+1	uacauerant	vaco, vacare, vacavi, vacatus = they had been empty	=>	vaco, vacare, vacavi, vacatus = they had been empty / idle
+1	inanium	inanis, inane = void	=>	inanis, inane = void / vain
+1	uacemus	vaco, vacare, vacavi, vacatus = we may be empty	=>	vaco, vacare, vacavi, vacatus = we may be empty / idle
+1	inuadente	invado, invadere, invasi, invasus = entering	=>	invado, invadere, invasi, invasus = entering / invading
+1	inuadendo	invado, invadere, invasi, invasus = by entering	=>	invado, invadere, invasi, invasus = by entering / invading
+1	committerent	committo, committere, commisi, commissus = they would bring together	=>	committo, committere, commisi, commissus = they would bring together / entrust
+1	mitigantis	mitigo, mitigare, mitigavi, mitigatus = softening	=>	mitigo, mitigare, mitigavi, mitigatus = softening / appeasing
+1	demonstrabantur	demonstro, demonstrare, demonstravi, demonstratus = they were being pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = they were being pointed out / shown
+1	uacabimus	vaco, vacare, vacavi, vacatus = we will be empty	=>	vaco, vacare, vacavi, vacatus = we will be empty / idle
+1	committentes	committo, committere, commisi, commissus = bringing together	=>	committo, committere, commisi, commissus = bringing together / entrusting
+1	uacatur	vaco, vacare, vacavi, vacatus = he/she/it is (being) been empty	=>	vaco, vacare, vacavi, vacatus = he/she/it is (being) been empty / idle
+1	commissos	committo, committere, commisi, commissus = (having been) brought together	=>	committo, committere, commisi, commissus = (having been) brought together / entrusted
+1	demonstrarit	demonstro, demonstrare, demonstravi, demonstratus = he/she/it will have pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it will have pointed out / shown
+1	demonstrantes	demonstro, demonstrare, demonstravi, demonstratus = pointing out	=>	demonstro, demonstrare, demonstravi, demonstratus = pointing out / showing
+1	institit	insto, instare, institi = he/she/it pursued (or: he/she/it has pursued)	=>	insto, instare, institi = he/she/it pursued / pressed hard (or: he/she/it has pursued / pressed hard)
+1	demonstrabant	demonstro, demonstrare, demonstravi, demonstratus = they were pointing out	=>	demonstro, demonstrare, demonstravi, demonstratus = they were pointing out / showing
+1	inuadentem	invado, invadere, invasi, invasus = entering	=>	invado, invadere, invasi, invasus = entering / invading
+1	commisisset	committo, committere, commisi, commissus = he/she/it would have brought together	=>	committo, committere, commisi, commissus = he/she/it would have brought together / entrusted
+1	fingeretur	fingo, fingere, finxi, fictus = he/she/it would be molded	=>	fingo, fingere, finxi, fictus = he/she/it would be molded / feigned
+1	perficiendis	perficio, perficere, perfeci, perfectus = (needing) to be completed	=>	perficio, perficere, perfeci, perfectus = (needing) to be completed / accomplished
+1	demonstraturus	demonstro, demonstrare, demonstravi, demonstratus = about to point out	=>	demonstro, demonstrare, demonstravi, demonstratus = about to point out / show
+1	demonstrandae	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be pointed out / shown
+1	commisisti	committo, committere, commisi, commissus = you brought together (or: you have brought together)	=>	committo, committere, commisi, commissus = you brought together / entrusted (or: you have brought together / entrusted)
+1	fictas	fingo, fingere, finxi, fictus = (having been) molded	=>	fingo, fingere, finxi, fictus = (having been) molded / feigned
+1	mitigantur	mitigo, mitigare, mitigavi, mitigatus = they are (being) softened	=>	mitigo, mitigare, mitigavi, mitigatus = they are (being) softened / appeased
+1	committebantur	committo, committere, commisi, commissus = they were being brought together	=>	committo, committere, commisi, commissus = they were being brought together / entrusted
+1	finxerit	fingo, fingere, finxi, fictus = he/she/it will have molded	=>	fingo, fingere, finxi, fictus = he/she/it will have molded / feigned
+1	perfecisse	perficio, perficere, perfeci, perfectus = to have completed	=>	perficio, perficere, perfeci, perfectus = to have completed / accomplished
+1	committebat	committo, committere, commisi, commissus = he/she/it was bringing together	=>	committo, committere, commisi, commissus = he/she/it was bringing together / entrusting
+1	mitigaretur	mitigo, mitigare, mitigavi, mitigatus = he/she/it would be softened	=>	mitigo, mitigare, mitigavi, mitigatus = he/she/it would be softened / appeased
+1	mitigabitur	mitigo, mitigare, mitigavi, mitigatus = he/she/it will be softened	=>	mitigo, mitigare, mitigavi, mitigatus = he/she/it will be softened / appeased
+1	demonstratae	demonstro, demonstrare, demonstravi, demonstratus = (having been) pointed out	=>	demonstro, demonstrare, demonstravi, demonstratus = (having been) pointed out / shown
+1	perficientia	perficio, perficere, perfeci, perfectus = completing	=>	perficio, perficere, perfeci, perfectus = completing / accomplishing
+1	uacetur	vaco, vacare, vacavi, vacatus = he/she/it may be been empty	=>	vaco, vacare, vacavi, vacatus = he/she/it may be been empty / idle
+1	uacauerunt	vaco, vacare, vacavi, vacatus = they were empty	=>	vaco, vacare, vacavi, vacatus = they were empty / idle
+1	mitigando	mitigo, mitigare, mitigavi, mitigatus = by softening	=>	mitigo, mitigare, mitigavi, mitigatus = by softening / appeasing
+1	uacaturos	vaco, vacare, vacavi, vacatus = about to be empty	=>	vaco, vacare, vacavi, vacatus = about to be empty / idle

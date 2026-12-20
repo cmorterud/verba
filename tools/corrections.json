@@ -7947,6 +7947,204 @@
         "also": "seize"
       },
       "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "virg",
+        "pos": "N",
+        "mean_starts": "switch, rod"
+      },
+      "set": {
+        "also": "sprout"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "animal",
+        "pos": "N",
+        "mean_starts": "animal, living"
+      },
+      "set": {
+        "also": "beast"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "perfici",
+        "pos": "V",
+        "mean_starts": "complete, finish"
+      },
+      "set": {
+        "also": "accomplish"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "committ",
+        "pos": "V",
+        "mean_starts": "bring together"
+      },
+      "set": {
+        "also": "entrust"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "aetas",
+        "pos": "N",
+        "mean_starts": "lifetime, age"
+      },
+      "set": {
+        "also": "age"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "etas",
+        "pos": "N",
+        "mean_starts": "lifetime, age"
+      },
+      "set": {
+        "also": "age"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "retro",
+        "pos": "ADV",
+        "mean_starts": "backwards"
+      },
+      "set": {
+        "also": "behind"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "fing",
+        "pos": "V",
+        "mean_starts": "mold, form"
+      },
+      "set": {
+        "also": "feign"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "inan",
+        "pos": "ADJ",
+        "mean_starts": "void, empty"
+      },
+      "set": {
+        "also": "vain"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "demonstr",
+        "pos": "V",
+        "mean_starts": "point out"
+      },
+      "set": {
+        "also": "show"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "mitig",
+        "pos": "V",
+        "mean_starts": "soften"
+      },
+      "set": {
+        "also": "appease"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "cens",
+        "pos": "N",
+        "mean_starts": "census/registration"
+      },
+      "set": {
+        "also": "wealth"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "graviter",
+        "pos": "ADV",
+        "mean_starts": "violently"
+      },
+      "set": {
+        "also": "grievously"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "annu",
+        "pos": "V",
+        "mean_starts": "designate w/nod"
+      },
+      "set": {
+        "also": "consent"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "inst",
+        "pos": "V",
+        "mean_starts": "pursue, threaten"
+      },
+      "set": {
+        "also": "press hard"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "invad",
+        "pos": "V",
+        "mean_starts": "enter, attempt"
+      },
+      "set": {
+        "also": "invade"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "vac",
+        "pos": "V",
+        "mean_starts": "be empty"
+      },
+      "set": {
+        "also": "be idle"
+      },
+      "why": "Show two common senses (Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "immunditi",
+        "pos": "N",
+        "mean_starts": "dirtiness"
+      },
+      "set": {
+        "also": "filth"
+      },
+      "why": "Show two common senses (Dec 2026)"
     }
   ],
   "add": [
