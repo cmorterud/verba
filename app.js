@@ -167,7 +167,7 @@ function renderEnd() {
 }
 
 function chartHTML(sec, caseCol) {
-  return `<h4>${esc(sec.title)}</h4><div class="scroll"><table><thead><tr><th>Case</th>${sec.cols.map((c) => `<th class="colh"><a class="wbtn" href="${wordHref(c.word)}" data-w="${esc(c.word)}">${esc(c.word)}</a><small>${esc(c.gloss)} · ${esc({ M: "masc.", F: "fem.", N: "neut.", C: "masc./fem." }[c.gender] || "")}</small></th>`).join("")}</tr></thead><tbody>${sec.rows.map((row) => `<tr><th>${esc(row.name)} <small class="g">${esc(row.short)}</small></th>${row.cells.map((c) => `<td>${splitHTML(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<h4>${esc(sec.title)}</h4><div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways if narrow)"><table><thead><tr><th>Case</th>${sec.cols.map((c) => `<th class="colh"><a class="wbtn" href="${wordHref(c.word)}" data-w="${esc(c.word)}">${esc(c.word)}</a><small>${esc(c.gloss)} · ${esc({ M: "masc.", F: "fem.", N: "neut.", C: "masc./fem." }[c.gender] || "")}</small></th>`).join("")}</tr></thead><tbody>${sec.rows.map((row) => `<tr><th>${esc(row.name)} <small class="g">${esc(row.short)}</small></th>${row.cells.map((c) => `<td>${splitHTML(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
 function renderDecl() {
@@ -181,7 +181,7 @@ function renderDecl() {
     [4, "manus, manūs", "Mostly masculine -us nouns, plus a few neuters in -ū."],
     [5, "rēs, reī", "A small group of mostly feminine nouns ending in -ēs."],
   ];
-  const sumTable = sum.map((t) => `<h4>${t.title}</h4><div class="scroll"><table><thead><tr><th>Case</th>${t.heads.map((h) => `<th>${G.ORD[h.d]}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr><th>${esc(r.name)}</th>${r.ends.map((x) => `<td>${x === "(varies)" ? `<span class="g">varies</span>` : `<span class="end">${esc(x)}</span>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("");
+  const sumTable = sum.map((t) => `<h4>${t.title}</h4><div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways if narrow)"><table><thead><tr><th>Case</th>${t.heads.map((h) => `<th>${G.ORD[h.d]}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr><th>${esc(r.name)}</th>${r.ends.map((x) => `<td>${x === "(varies)" ? `<span class="g">varies</span>` : `<span class="end">${esc(x)}</span>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("");
   const extra = {
     1: "",
     2: `<p>Nouns ending in <b>-us</b> have a vocative in <b>-e</b> (<i>domine!</i>), and <i>fīlius</i>-type nouns have one in <b>-ī</b> (<i>fīlī!</i>). Some <b>-er</b> nouns keep the e (<i>puer, puerī</i>); others drop it (<i>ager, agrī</i>).</p>`,
@@ -203,7 +203,7 @@ function renderDecl() {
     const t = en.table(x.e).filter((s) => s.title !== "Comparison");
     const di = G.declInfo(en, x.e);
     return `<h4 style="margin-top:22px"><a class="wbtn" href="${wordHref(x.word)}" data-w="${esc(x.word)}">${esc(en.dictionaryForm(x.e).text)}</a> <span class="g">${esc(x.gloss)} · ${esc(di.name)}</span></h4>` +
-      t.map((s) => `<div class="scroll"><table><thead><tr><th>${esc(s.title)}</th>${s.cols.slice(1).map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.rows.map((row) => `<tr><th>${esc(G.CASE_NAME[row[0]] || row[0])}</th>${row.slice(1).map((c) => `<td>${splitHTML(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("");
+      t.map((s) => `<div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways if narrow)"><table><thead><tr><th>${esc(s.title)}</th>${s.cols.slice(1).map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.rows.map((row) => `<tr><th>${esc(G.CASE_NAME[row[0]] || row[0])}</th>${row.slice(1).map((c) => `<td>${splitHTML(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("");
   }).join("");
   // ---- how to read the labels ----
   const amo = en.analyze("amo").find((r) => r.e && r.e.pos === "V" && r.e.a.which === "1");
@@ -215,7 +215,7 @@ function renderDecl() {
     ["4th", "-īre", "audiō, audīre", "hear", "audit", "audiunt", "audiat"]];
   const conjGuide = `<section class="dsec" id="d-conj"><h3>Conjugations: the four verb groups</h3>
       <p>A <b>conjugation</b> is to verbs what a declension is to nouns: a group of verbs that share one set of endings. There are four. To tell which group a verb is in, look at its <b>infinitive</b>, the second word of its dictionary form (<i>dīcō, <b>dīcere</b>, dīxī, dictus</i>).</p>
-      <div class="scroll"><table class="guide stack"><thead><tr><th>Group</th><th>Infinitive ends in</th><th>Model</th><th>he/she does</th><th>they do</th><th>he/she may do</th></tr></thead><tbody>${CONJ.map(([g, inf, m, gl, a, b, c]) => `<tr><th>${g}</th><td><span class="end">${inf}</span></td><td><i>${m}</i> (${gl})</td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways if narrow)"><table class="guide stack"><thead><tr><th>Group</th><th>Infinitive ends in</th><th>Model</th><th>he/she does</th><th>they do</th><th>he/she may do</th></tr></thead><tbody>${CONJ.map(([g, inf, m, gl, a, b, c]) => `<tr><th>${g}</th><td><span class="end">${inf}</span></td><td><i>${m}</i> (${gl})</td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table></div>
       <p>The 2nd and 3rd look alike in the infinitive (<i>vidēre</i>, <i>dīcere</i>), but the 2nd has a long ē and keeps its e in the present (<i>videt</i>), while the 3rd changes it to i or u (<i>dīcit</i>, <i>dīcunt</i>). The 1st swaps its a for e in the subjunctive (<i>amet</i>); the others use a (<i>videat</i>, <i>dīcat</i>).</p>
       <p class="note">A few common verbs fit no group and are called <b>irregular</b>: <i>sum, esse</i> (be), <i>possum, posse</i> (be able), <i>volō, velle</i> (want), <i>ferō, ferre</i> (carry), <i>eō, īre</i> (go).</p>
     </section>`;
@@ -225,7 +225,7 @@ function renderDecl() {
     const vp = (o) => esc(L.verbPhrase(gl, Object.assign({ voice: "ACTIVE", mood: "IND", person: "3", num: "S", tense: "PRES" }, o), false).replace(/\s+/g, " ").trim());
     const row = (label, help, o) => `<tr><th>${esc(label)}</th><td>${vf(Object.assign({ voice: "ACTIVE", mood: "IND", person: "3", num: "S", tense: "PRES" }, o))}</td><td><q>${vp(o)}</q></td><td class="g">${esc(help)}</td></tr>`;
     const T = L.T;
-    const tbl = (rows) => `<div class="scroll"><table class="guide stack"><thead><tr><th>Label</th><th>Latin</th><th>English</th><th>What it means</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+    const tbl = (rows) => `<div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways if narrow)"><table class="guide stack"><thead><tr><th>Label</th><th>Latin</th><th>English</th><th>What it means</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
     verbGuide = `<section class="dsec" id="d-verbs" style="border-top:0;margin-top:0;padding-top:0"><h3>How to read a verb's labels</h3>
       <p>Every verb form answers four questions, and each label is the answer to one of them. Take <b>amāvit</b>, labeled <i>perfect tense, active voice, indicative mood, 3rd person singular</i>:</p>
       <div class="qgrid">
@@ -248,7 +248,7 @@ function renderDecl() {
     const EX = { NOM: "The girl sings.", GEN: "the girl's book (the book of the girl)", DAT: "I give it to the girl.", ACC: "I see the girl.", ABL: "with the girl, by the girl, from the girl", VOC: "Girl, come here!" };
     nounGuide = `<section class="dsec" id="d-nouns"><h3>How to read a noun's labels</h3>
       <p>A noun's labels answer three questions: <b>what job it does in the sentence</b> (its <b>case</b>), <b>how many</b> (singular or plural) and its <b>gender</b>. Gender is grammatical and fixed for each noun; the case and number show in the ending. Here is <i>puella</i> (girl) in each case:</p>
-      <div class="scroll"><table class="guide stack"><thead><tr><th>Case</th><th>Singular</th><th>Plural</th><th>Its job</th><th>Example in English</th></tr></thead><tbody>${["NOM", "GEN", "DAT", "ACC", "ABL", "VOC"].map((c) => `<tr><th>${esc(L.T[c][0])}</th><td>${nf2(c, "S")}</td><td>${nf2(c, "P")}</td><td class="g">${esc(L.T[c][1])}</td><td>${esc(EX[c])}</td></tr>`).join("")}</tbody></table></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways if narrow)"><table class="guide stack"><thead><tr><th>Case</th><th>Singular</th><th>Plural</th><th>Its job</th><th>Example in English</th></tr></thead><tbody>${["NOM", "GEN", "DAT", "ACC", "ABL", "VOC"].map((c) => `<tr><th>${esc(L.T[c][0])}</th><td>${nf2(c, "S")}</td><td>${nf2(c, "P")}</td><td class="g">${esc(L.T[c][1])}</td><td>${esc(EX[c])}</td></tr>`).join("")}</tbody></table></div>
       <p class="note">Because the ending shows the job, Latin word order is free: <i>puella rosam amat</i> and <i>rosam puella amat</i> both mean "the girl loves the rose."</p>
     </section>`;
   }
@@ -345,7 +345,7 @@ function renderBList() {
   if (q) m = m.filter((x) => x.w.toLowerCase().includes(q));
   const shown = m.slice(0, bShow);
   $("blist").innerHTML = m.length
-    ? `<div class="scroll"><table class="mtab stack"><thead><tr><th>Word</th><th>Times</th><th>Where (first 3)</th><th>Closest dictionary word</th></tr></thead><tbody>${shown.map((x) => `<tr><td><a class="wbtn" href="${wordHref(x.w)}" data-w="${esc(x.w)}">${esc(x.w)}</a></td><td>${nf(x.c)}</td><td>${esc(x.refs.map(ref).join("; "))}</td><td>${x.v ? `${esc(x.v.form)} <span class="g">${esc(L.firstGloss(x.v.mean))}</span>` : x.near ? `<span class="g">maybe ${esc(x.near.form)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` + (m.length > shown.length ? `<button type="button" class="more" data-bmore style="margin-top:10px">Show more (${nf(m.length - shown.length)} left)</button>` : "")
+    ? `<div class="scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways if narrow)"><table class="mtab stack"><thead><tr><th>Word</th><th>Times</th><th>Where (first 3)</th><th>Closest dictionary word</th></tr></thead><tbody>${shown.map((x) => `<tr><td><a class="wbtn" href="${wordHref(x.w)}" data-w="${esc(x.w)}">${esc(x.w)}</a></td><td>${nf(x.c)}</td><td>${esc(x.refs.map(ref).join("; "))}</td><td>${x.v ? `${esc(x.v.form)} <span class="g">${esc(L.firstGloss(x.v.mean))}</span>` : x.near ? `<span class="g">maybe ${esc(x.near.form)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` + (m.length > shown.length ? `<button type="button" class="more" data-bmore style="margin-top:10px">Show more (${nf(m.length - shown.length)} left)</button>` : "")
     : `<p class="note">Nothing matches.</p>`;
 }
 

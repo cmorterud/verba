@@ -27,6 +27,7 @@ on:
       - "tools/site/**"
       - "tests/check-site.js"
       - "tests/browser.js"
+      - "tests/a11y.js"
       - "tests/lib/**"
       - "tests/known-issues.json"
       - ".github/workflows/pages.yml"
@@ -77,11 +78,16 @@ jobs:
       # against the built site served from this machine. About a minute with the install.
       - name: Install a browser
         run: |
-          npm install --no-save --no-package-lock playwright@1.66.1
+          npm install --no-save --no-package-lock playwright@1.66.1 axe-core@4.14.1
           npx playwright install --with-deps chromium
 
       - name: Read the site in a browser
         run: node tests/browser.js _site
+
+      # Accessibility: axe-core (pinned) over every reader and tab in light, dark and phone width;
+      # any WCAG 2.1 A/AA problem it reports fails the run.
+      - name: Check accessibility
+        run: node tests/a11y.js _site
 
       - name: Upload the site
         if: github.event_name != 'pull_request'
