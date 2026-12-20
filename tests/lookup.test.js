@@ -275,7 +275,7 @@ const GENDER_FORMS = [
   ["aliquid", "something"], ["aliquem", "someone"], ["aliqua", "some"], ["quicquam", "anything"],
   ["quisque", "each one"], ["quidque", "each thing"], ["quiddam", "a certain thing"], ["quippiam", "something"],
   ["quidlibet", "whatever you please"], ["quidvis", "whatever it be"], ["quilibet", "whoever you please"],
-  ["seipsum", "himself"], ["seipsos", "themselves"], ["seipsa", "herself"], ["seipsis", "to/for themselves"],
+  ["seipsum", "himself"], ["nemo", "no one"], ["quicumque", "whoever"], ["seipsos", "themselves"], ["seipsa", "herself"], ["seipsis", "to/for themselves"],
 ];
 for (const [form, english] of GENDER_FORMS) {
   test(`lookup: ${form} is first read as "${english}"`, () => {

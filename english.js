@@ -325,6 +325,8 @@
       return { M: "himself", F: "herself", N: "itself" }[a.gender] || "himself/herself/itself";
     }
     // quidlibet, quidvis: "whatever" for the neuter, "whoever" for the masculine and feminine
+    // quicumque (masculine or feminine): "whoever"; neuter: "whatever"
+    else if (/^who\/whatever, no matter who/.test(m)) return n ? "whatever" : "whoever";
     else if (/^whoever(\/whatever)? (you please|it be)/.test(m)) return (n ? "whatever " : "whoever ") + m.match(/(you please|it be)/)[1];
     // quippiam ("some one"), quispiam: "something" for the neuter, "someone" otherwise
     else if (m === "some one" || /^some\/any one\/thing/.test(m) || /^any\/somebody, any, some/.test(m)) words = ["someone", "something", "some people", "some things"];
@@ -421,7 +423,11 @@
       if (a.gender && a.gender !== "X" && pos !== "N" && !(pos === "PRON" && a.gender === "C")) push(a.gender);
       if (pos === "N" && e && e.a.gender) push(e.a.gender === "X" ? null : e.a.gender);
       if (a.case === "X") notes.push("This word does not change its ending (indeclinable).");
-      if (pos === "N") {
+      if (pos === "N" && /^no one, nobody/i.test(meanSrc || "")) {
+        // nemo: a pronoun in all but its listing, so no "the" and no "(as the subject)"
+        const NEMO = { GEN: "of no one", DAT: "to/for no one", ABL: "by/with/from no one" };
+        english = NEMO[a.case] || "no one";
+      } else if (pos === "N") {
         const proper = e ? /^[A-Z]/.test(e.stems[0]) : /^[A-Z]/.test(r.u.orig);
         english = nounPhrase(gloss, a, proper);
       } else if (pos === "ADJ") {
