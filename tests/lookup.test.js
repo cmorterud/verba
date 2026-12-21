@@ -33,6 +33,9 @@ const FORMS = [
   ["sum", "sum, esse, fui, futurus", "I am"],
   // James 1:13 intentator (Greek apeirastos): missing from Whitaker, read as an imperative of intento "point"
   ["intentator", "intentator, intentatoris", "the one who cannot be tempted (as the subject)"],
+  // vero "but, however" (Matthew 16:26), not the dative/ablative of verus "true", nor Whitaker's first meaning "yes"
+  ["vero", "vero", "but"],
+  ["Vero", "vero", "but"],
   // canere "to sing" (2 Chronicles 5:13), not caneo "to be white"; canentes "singing", not the adjective "gray"
   ["canere", "cano, canere, cani, canitus", "to sing"],
   ["canentes", "cano, canere, cani, canitus", "singing"],

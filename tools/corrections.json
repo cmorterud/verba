@@ -1204,6 +1204,18 @@
     },
     {
       "match": {
+        "stem": "vero",
+        "pos": "ADV",
+        "mean_starts": "yes; in truth"
+      },
+      "set": {
+        "mean": "but, however; in truth, truly, indeed; certainly, to be sure; yes;",
+        "rank": 25
+      },
+      "why": "vero = but, however (Matthew 16:26 'animæ vero suæ'); Whitaker led with 'yes', and the dative/ablative of verus 'true' read first on a near tie. The adjective is about 1 in 100 uses (1 Thessalonians 1:9 'Deo vivo et vero'), so it is put outside the 'could be' window and stays under More"
+    },
+    {
+      "match": {
         "stem": "can",
         "pos": "V",
         "mean_starts": "be/become covered in white"
