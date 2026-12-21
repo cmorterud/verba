@@ -8300,6 +8300,39 @@
         "mean": "each, every; one each/at a time; apiece (pl.); individual/separate/single; several;"
       },
       "why": "Vulgate/Church sense first (200 most common hedged words, Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "lacrim",
+        "pos": "V",
+        "kind": "DEP"
+      },
+      "set": {
+        "rank": 1
+      },
+      "why": "lacrimor is deponent in the Vulgate: lacrymatur (Sir 12:16) 'he weeps'. rank 1 makes engine.js give the deponent line the passive forms."
+    },
+    {
+      "match": {
+        "stem": "annunciator",
+        "pos": "N"
+      },
+      "set": {
+        "rank": 8
+      },
+      "why": "annunciator (Act 17:18) is the noun 'announcer', not the rare future imperative of annuncio."
+    },
+    {
+      "match": {
+        "stem": "sec",
+        "pos": "V",
+        "kind": "DEP"
+      },
+      "set": {
+        "mean": "follow; (a medieval spelling of sequor);",
+        "rank": -25
+      },
+      "why": "secor is a medieval spelling of sequor with the same meaning, so sequor's participle secutus was dropped as its duplicate and the popup named 'secor'."
     }
   ],
   "add": [
@@ -8451,6 +8484,210 @@
     {
       "dictline": "Absalom                                                                     N      9 9 M N          X E Q E E Absalom; (son of David);",
       "why": "Absalom (2 Samuel 13-18, 103 uses) is not in Whitaker, so it was read as a form of alum 'comfrey'"
+    },
+    {
+      "unique": [
+        "quendam",
+        "PRON   1 0 ACC S M INDEF            X X X A O",
+        "a certain (man/one), someone;"
+      ],
+      "why": "the usual Vulgate spelling of quemdam"
+    },
+    {
+      "dictline": "superscriptio      superscription                                           N      3 1 F T          E E X D E inscription, superscription, writing upon/over;",
+      "why": "Vulgate word Whitaker lacks (Lc 23:38)"
+    },
+    {
+      "dictline": "usquedum                                                                    CONJ                    E E X D E until, till; as long as;",
+      "why": "Vulgate word Whitaker lacks (usque + dum written as one)"
+    },
+    {
+      "dictline": "abintus                                                                     ADV    POS              E E X D E from within, from inside;",
+      "why": "Vulgate word Whitaker lacks (Mc 7:23)"
+    },
+    {
+      "unique": [
+        "nuptui",
+        "N      4 1 DAT S M T                 X X X D O",
+        "marriage, wedlock; [nuptui tradere/dare => give in marriage];"
+      ],
+      "why": "Vulgate word Whitaker lacks (Mt 24:38 nuptui tradentes)"
+    },
+    {
+      "dictline": "nudiusquarta                                                                ADV    POS              E E X D E four days ago (counting both ends), three days before now; [a nudiusquarta die];",
+      "why": "Vulgate word Whitaker lacks (Act 10:30)"
+    },
+    {
+      "unique": [
+        "necessariora",
+        "ADJ    1 1 NOM P N COMP             X X X D O",
+        "necessary, needful;"
+      ],
+      "why": "necessarius has no comparative in the dictionary (1Cor 12:22)"
+    },
+    {
+      "dictline": "nequissim          nequissim                                                ADJ    1 1 POS          X X X C O most wicked, very wicked, evil, vile; most worthless; (nequam SUPER);",
+      "why": "only the form nequissimus is in the dictionary, not its cases"
+    },
+    {
+      "unique": [
+        "nequius",
+        "ADJ    1 1 NOM S N COMP             X X X C O",
+        "wicked, bad; worthless; (nequam COMP);"
+      ],
+      "why": "only the form nequior is in the dictionary"
+    },
+    {
+      "dictline": "paulominus                                                                  ADV    POS              E E X D E a little less (than), almost; by a little;",
+      "why": "Vulgate word Whitaker lacks (Hbr 2:7)"
+    },
+    {
+      "dictline": "ininterpretabil    ininterpretabil                                          ADJ    3 2 POS          E E X D E hard to explain, that cannot be explained;",
+      "why": "Vulgate word Whitaker lacks (Hbr 5:11)"
+    },
+    {
+      "dictline": "insuspicabil       insuspicabil                                             ADJ    3 2 POS          E E X D E not suspected, unlooked for;",
+      "why": "Vulgate word Whitaker lacks (Sir 11:5)"
+    },
+    {
+      "dictline": "insaturabil        insaturabil                                              ADJ    3 2 POS          E E X D E insatiable, that cannot be filled;",
+      "why": "Vulgate word Whitaker lacks (Pr 13:25)"
+    },
+    {
+      "dictline": "inexterminabil     inexterminabil                                           ADJ    3 2 POS          E E X D E that cannot be destroyed, imperishable, immortal;",
+      "why": "Vulgate word Whitaker lacks (Sap 2:23)"
+    },
+    {
+      "dictline": "ineffugibil        ineffugibil                                              ADJ    3 2 POS          E E X D E that cannot be escaped, inevitable;",
+      "why": "Vulgate word Whitaker lacks (Sap 17:16)"
+    },
+    {
+      "dictline": "sancit             sancit                                                   ADJ    1 1 POS          X X X D O established, enacted, ratified, decreed;",
+      "why": "sancio has only the participle sanctus in the dictionary (Hbr 8:6 sancitum est)"
+    },
+    {
+      "dictline": "rhed               rhed                                                     N      1 1 F T          X X X D X four wheeled wagon, carriage;",
+      "why": "the spelling of raeda in Apc 18:13"
+    },
+    {
+      "unique": [
+        "sartatecta",
+        "N      2 2 ACC P N T                 X X X D O",
+        "repairs (of a building), keeping in repair; (sarta tecta, roofs mended);"
+      ],
+      "why": "Vulgate word Whitaker lacks (sarta tecta written as one)"
+    },
+    {
+      "unique": [
+        "prophetidem",
+        "N      3 1 ACC S F P                 E E X D E",
+        "prophetess;"
+      ],
+      "why": "Vulgate word Whitaker lacks (4Rg 22:14); only the form used, as prophetis is a case of propheta"
+    },
+    {
+      "dictline": "zzz                zzz                cubav              zzz                V      1 1 INTRANS      X X X D O lie (down/asleep); recline, incline; lie/be in bed, rest/sleep;",
+      "why": "the perfect cubavit beside cubuit"
+    },
+    {
+      "dictline": "proculdubio                                                                 ADV    POS              E E X D E without doubt, certainly;",
+      "why": "Vulgate word Whitaker lacks (procul dubio written as one)"
+    },
+    {
+      "dictline": "econtrario                                                                  ADV    POS              E E X D E on the contrary, on the other hand;",
+      "why": "Vulgate word Whitaker lacks (e contrario written as one)"
+    },
+    {
+      "dictline": "quinetiam                                                                   ADV    POS              E E X D E and furthermore, moreover, yes and even;",
+      "why": "Vulgate word Whitaker lacks (quin etiam written as one)"
+    },
+    {
+      "dictline": "setim                                                                       N      9 9 N T          E E X D E acacia (wood), shittim wood; (Hebrew);",
+      "why": "Vulgate word Whitaker lacks (ligna setim, Ex 25-38)"
+    },
+    {
+      "dictline": "theraphim                                                                   N      9 9 N T          E E X D E teraphim, household idols; (Hebrew);",
+      "why": "Vulgate word Whitaker lacks (Jdc 17:5)"
+    },
+    {
+      "unique": [
+        "basim",
+        "N      3 3 ACC S F T                 X X X D O",
+        "pedestal; base, foundation;"
+      ],
+      "why": "the accusative of basis"
+    },
+    {
+      "unique": [
+        "basem",
+        "N      3 3 ACC S F T                 X X X D O",
+        "pedestal; base, foundation;"
+      ],
+      "why": "the accusative of basis"
+    },
+    {
+      "dictline": "annunci            annunci            annunciav          annunciat          V      1 1 TRANS        X X X C O announce, say, make known; report, bring news; proclaim, preach;",
+      "why": "the spelling of annuntio in the Clementine Vulgate"
+    },
+    {
+      "dictline": "emptiti            emptiti                                                  ADJ    1 1 POS          E E X D E purchased, bought;",
+      "why": "the Vulgate spelling of empticius (Gn 17:27)"
+    },
+    {
+      "dictline": "subcineriti        subcineriti                                              ADJ    1 1 POS          E E X D E baked under the ashes;",
+      "why": "the Vulgate spelling of subcinericius (Ex 12:39)"
+    },
+    {
+      "unique": [
+        "natalitius",
+        "ADJ    1 1 NOM S M POS              E E X D E",
+        "of birth, birthday-; [dies natalitius => birthday];"
+      ],
+      "why": "the Vulgate spelling of natalicius (Gn 40:20)"
+    },
+    {
+      "unique": [
+        "nutritios",
+        "N      2 4 ACC P M P                E E X D E",
+        "foster-father, guardian;"
+      ],
+      "why": "the Vulgate spelling of nutricius (4Rg 10:1)"
+    },
+    {
+      "unique": [
+        "sardonycho",
+        "N      2 1 DAT S M T                E E X D E",
+        "sardonyx (stone);"
+      ],
+      "why": "Vulgate word Whitaker lacks (Job 28:16)"
+    },
+    {
+      "dictline": "quantocyus                                                                  ADV    POS              E E X D E as quickly as possible, at once;",
+      "why": "the Vulgate spelling of quantocius (Gn 45:19)"
+    },
+    {
+      "dictline": "myr                myr                                                      N      2 2 N T          E E X D E perfumed ointment, balsam;",
+      "why": "Vulgate word Whitaker lacks (Jdt 10:3)"
+    },
+    {
+      "dictline": "mygale                                                                      N      9 9 F T          E E X D E shrew (mouse);",
+      "why": "Vulgate word Whitaker lacks (Lv 11:30)"
+    },
+    {
+      "dictline": "zzz                zzz                dissili            zzz                V      3 4 X            X X X D X fly/leap/burst apart; break up; be broken up; burst; split;",
+      "why": "the perfect dissiliit beside dissiluit (1Mcc 9:48)"
+    },
+    {
+      "dictline": "Elymas                                                                      N      9 9 M P          E E X D E Elymas (the magician, Act 13:8);",
+      "why": "a name: without it the spelling rule y -> i reads a form of elimo"
+    },
+    {
+      "dictline": "Cyr                Cyr                                                      N      2 1 M P          X X X C O Cyrus (king of Persia);",
+      "why": "a name: without it the spelling rule y -> i reads a form of cio"
+    },
+    {
+      "dictline": "Cyrin              Cyrin                                                    N      2 1 M P          E E X D E Quirinius (governor of Syria);",
+      "why": "a name (Lc 2:2 Cyrino): without it the suffix rules read a form of Cyrus"
     }
   ],
   "yields_why": "From the 200 most frequent Vulgate forms the popup hedged (Dec 2026). Each pair was checked against the part of speech the sentence parses (bible/parse, 34 books) give the form: a word was put back only where that reading is absent or very rare.",
