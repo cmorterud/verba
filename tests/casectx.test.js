@@ -76,3 +76,9 @@ test("casectx: a pronoun the parse calls a modifier is a genitive (James 1:5 \"s
     vestrum 1 nmod PRON`);
   assert.deepStrictEqual(cases(words, w, 3), ["GEN"]);
 });
+
+test("marks: a personal pronoun (vestrum \"of you\") does not 'go with a noun'", () => {
+  const d = M.describe("vestrum", H.en, { nb: ["", ""], want: { c: ["GEN"], n: ["P"] } });
+  assert.ok(!d.agr && !d.need);
+  assert.ok(M.describe("ille", H.en, { nb: ["", ""] }).agr);   // a demonstrative does
+});
