@@ -62001,10 +62001,10 @@
    3026
   ],
   "ocr": "msiiliter",
-  "reading": "msiiliter",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "similiter",
+  "by": "Claude Opus 5.6 (at the project owner's request)",
   "dispute": "2Par 1:17",
-  "note": "checked"
+  "note": "a misprint in the 1914 book itself, corrected at the reader's request; the page prints 'msiiliter'"
  },
  {
   "leaf": 393,
@@ -172237,10 +172237,10 @@
    1947
   ],
   "ocr": "fuor",
-  "reading": "fuor",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "furor",
+  "by": "Claude Opus 5.6 (at the project owner's request)",
   "dispute": "Zach 10:3",
-  "note": "checked"
+  "note": "a misprint in the 1914 book itself, corrected at the reader's request; the page prints 'fuor'"
  },
  {
   "leaf": 920,
@@ -187019,9 +187019,10 @@
    2526
   ],
   "ocr": "apprehesumn",
-  "reading": "apprehesumn",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Mt 21:39"
+  "reading": "apprehensum",
+  "by": "Claude Opus 5.6 (at the project owner's request)",
+  "dispute": "Mt 21:39",
+  "note": "a misprint in the 1914 book itself, corrected at the reader's request; the page prints 'apprehesumn'"
  },
  {
   "leaf": 998,
@@ -240539,10 +240540,10 @@
    1459
   ],
   "ocr": "dereliquentes",
-  "reading": "dereliquentes",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "derelinquentes",
+  "by": "Claude Opus 5.6 (at the project owner's request)",
   "dispute": "2Ptr 2:15",
-  "note": "checked"
+  "note": "a misprint in the 1914 book itself, corrected at the reader's request; the page prints 'dereliquentes'"
  },
  {
   "leaf": 1207,
