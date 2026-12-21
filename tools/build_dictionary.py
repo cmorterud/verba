@@ -118,5 +118,16 @@ rank = {}
 if os.path.exists(corr_path):
     pos_of = {id(e): i for i, e in enumerate(entries)}
     rank = {str(pos_of[id(e)]): pts for e, pts in ranked}
-json.dump({"e":entries,"i":infl,"u":uniq,"pre":pre,"suf":suf,"r":rank}, open(OUT,"w"), separators=(",",":"), ensure_ascii=False)
+# "yields": {entry: [[entries it yields to], [forms it holds for], points]}, read by Engine.prototype.analyze
+yields = {}
+if os.path.exists(corr_path):
+    def find(m):
+        hits = [i for i, e in enumerate(entries) if e[0][0] == m["stem"] and e[1] == m["pos"] and e[4].startswith(m.get("mean_starts", "")) and ("attrs" not in m or " ".join(e[2]) == m["attrs"])]
+        if not hits: print("warning: yields matched nothing:", m)
+        return hits
+    for y in C.get("yields", []):
+        to = sorted({i for m in y.get("to", []) for i in find(m)})
+        for i in find(y["word"]):
+            yields.setdefault(str(i), []).append([[t for t in to if t != i], [f.replace("v", "u").replace("j", "i") for f in y.get("forms", [])], y.get("by", 0)])
+json.dump({"e":entries,"i":infl,"u":uniq,"pre":pre,"suf":suf,"r":rank,"y":yields}, open(OUT,"w"), separators=(",",":"), ensure_ascii=False)
 print(len(entries), "entries,", len(infl), "inflections,", len(uniq), "unique forms ->", OUT)

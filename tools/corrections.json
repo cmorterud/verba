@@ -1,5 +1,5 @@
 {
-  "about": "Corrections applied on top of Whitaker's WORDS data by tools/build_dictionary.py. Each entry matches dictionary lines by first stem and part of speech (and, optionally, the start of the original meaning) and replaces the fields given. freq is Whitaker's letter: A very common, B common, C fairly common, D uncommon, E rare, F very rare. rank adds points to the entry's score in engine.js, to break a tie that frequency alone can't. \"add\": readings the data lacks, as whole lines in Whitaker's formats: a DICTLINE.GEN line (dictline), an INFLECTS.LAT line (inflection) or a UNIQUES.LAT form [form, attributes and flags, meaning] (unique).",
+  "about": "Corrections applied on top of Whitaker's WORDS data by tools/build_dictionary.py. Each entry matches dictionary lines by first stem and part of speech (and, optionally, the start of the original meaning) and replaces the fields given. freq is Whitaker's letter: A very common, B common, C fairly common, D uncommon, E rare, F very rare. rank adds points to the entry's score in engine.js, to break a tie that frequency alone can't. \"add\": readings the data lacks, as whole lines in Whitaker's formats: a DICTLINE.GEN line (dictline), an INFLECTS.LAT line (inflection) or a UNIQUES.LAT form [form, attributes and flags, meaning] (unique). \"yields\": words that step back wherever another word has the same form, so the popup does not offer both (\"populus\": the people, not the poplar tree). Each names the word, the word or words it yields to (\"to\"; a supine or a word with an attached -que/-ne does not count), and optionally the attributes that tell it from a twin entry (\"attrs\"), the only forms this holds for (\"forms\") and how many points it loses (\"by\", default 40, enough to leave the popup's first line; a small number only changes which comes first). With \"forms\" and no \"to\", it always yields there. The word stays under More and in the full entry, and its other forms are not touched.",
   "corrections": [
     {
       "match": {
@@ -8201,6 +8201,105 @@
         "also": "life"
       },
       "why": "Show two common senses (Dec 2026): anima = soul / life (Greek psyche, Hebrew nephesh); Douay reads 'soul' 694, 'life' 141 of 922 uses"
+    },
+    {
+      "match": {
+        "stem": "adversum",
+        "pos": "PREP",
+        "mean_starts": "facing, opposite, against"
+      },
+      "set": {
+        "mean": "against, facing, opposite, towards; contrary to; face to face, in presence of;"
+      },
+      "why": "Vulgate/Church sense first (200 most common hedged words, Dec 2026): adversum me = against me"
+    },
+    {
+      "match": {
+        "stem": "adversus",
+        "pos": "PREP",
+        "mean_starts": "facing, opposite, against"
+      },
+      "set": {
+        "mean": "against, facing, opposite, towards; contrary to; face to face, in presence of;"
+      },
+      "why": "Vulgate/Church sense first (200 most common hedged words, Dec 2026): adversus Dominum = against the Lord"
+    },
+    {
+      "match": {
+        "stem": "magis",
+        "pos": "ADV",
+        "mean_starts": "to greater extent"
+      },
+      "set": {
+        "mean": "more, rather; to greater extent, more nearly; instead; (forms COMP w/DJ);"
+      },
+      "why": "Vulgate/Church sense first (200 most common hedged words, Dec 2026): multo magis = much more"
+    },
+    {
+      "match": {
+        "stem": "porro",
+        "pos": "ADV",
+        "mean_starts": "at distance"
+      },
+      "set": {
+        "mean": "moreover, now, and then; at distance, further on, far off, onward; of old, formerly, hereafter; again;"
+      },
+      "why": "Vulgate/Church sense first (200 most common hedged words, Dec 2026): porro unum est necessarium (Luke 10:42)"
+    },
+    {
+      "match": {
+        "stem": "secund",
+        "pos": "ADJ",
+        "mean_starts": "next, following; second"
+      },
+      "set": {
+        "mean": "second; next, following; substituted; secondary/inferior; subordinate; favorable, fair (wind/current); fortunate, propitious; smooth, w/the grain;"
+      },
+      "why": "Vulgate/Church sense first (200 most common hedged words, Dec 2026): dies secundus = the second day"
+    },
+    {
+      "match": {
+        "stem": "secundum",
+        "pos": "PREP",
+        "mean_starts": "after;"
+      },
+      "set": {
+        "mean": "according to; after; along/next to, following/immediately after, close behind;"
+      },
+      "why": "Vulgate/Church sense first (200 most common hedged words, Dec 2026): secundum opera eorum = according to their works"
+    },
+    {
+      "match": {
+        "stem": "contra",
+        "pos": "ADV",
+        "mean_starts": "facing, face-to-face"
+      },
+      "set": {
+        "mean": "on the contrary, otherwise, differently; facing, face-to-face, in the eyes; towards/up to; across; in opposite direction; against, opposite, opposed/hostile/contrary/in reply to; directly over/level;"
+      },
+      "why": "Vulgate/Church sense first (200 most common hedged words, Dec 2026); the Summa's 'Sed contra est' = on the contrary"
+    },
+    {
+      "match": {
+        "stem": "quoque",
+        "pos": "ADV",
+        "mean_starts": "likewise/besides/also/too"
+      },
+      "set": {
+        "mean": "also, likewise, too, besides; not only; even/actually; (after word emphasized);"
+      },
+      "why": "Vulgate/Church sense first (200 most common hedged words, Dec 2026)"
+    },
+    {
+      "match": {
+        "stem": "singul",
+        "pos": "ADJ",
+        "mean_starts": "apiece (pl.)"
+      },
+      "set": {
+        "mean": "each, every; one each/at a time; apiece (pl.); individual/separate/single; several;"
+      },
+      "why": "Vulgate/Church sense first (200 most common hedged words, Dec 2026)"
     }
   ],
   "add": [
@@ -8348,6 +8447,2928 @@
       "dictline": "esse                                                                        N      9 9 N T          X X X B X being, existence, essence; the act of being, that by which a thing is (Aquinas); [ipsum esse => being itself, existence itself];",
       "rank": -30,
       "why": "esse as a noun, 'being' (esse divinum, ipsum esse, in esse), is Aquinas's key word and Whitaker lacks it, so every esse read as 'to be' or 'to eat'. Ranked well below the infinitive: the sentence's parse (breakdown.js) and tags choose it."
+    },
+    {
+      "dictline": "Absalom                                                                     N      9 9 M N          X E Q E E Absalom; (son of David);",
+      "why": "Absalom (2 Samuel 13-18, 103 uses) is not in Whitaker, so it was read as a form of alum 'comfrey'"
+    }
+  ],
+  "yields_why": "From the 200 most frequent Vulgate forms the popup hedged (Dec 2026). Each pair was checked against the part of speech the sentence parses (bible/parse, 34 books) give the form: a word was put back only where that reading is absent or very rare.",
+  "yields": [
+    {
+      "word": {
+        "stem": "ad",
+        "pos": "ADV",
+        "mean_starts": "about (with numerals);"
+      },
+      "to": [
+        {
+          "stem": "ad",
+          "pos": "PREP",
+          "mean_starts": "to, up to, towards; near, at"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "qui",
+        "pos": "ADV",
+        "mean_starts": "how?; how so; in what way; b"
+      },
+      "to": [
+        {
+          "stem": "qu",
+          "pos": "PRON"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "que",
+        "pos": "V",
+        "mean_starts": "be able;"
+      },
+      "to": [
+        {
+          "stem": "qu",
+          "pos": "PRON"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "super",
+        "pos": "ADV",
+        "mean_starts": "above, on top, over; upwards"
+      },
+      "to": [
+        {
+          "stem": "super",
+          "pos": "PREP",
+          "mean_starts": "over (space), above, upon, i"
+        },
+        {
+          "stem": "super",
+          "pos": "PREP",
+          "mean_starts": "upon/on; over, above, about;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "a",
+        "pos": "INTERJ",
+        "mean_starts": "Ah!; (distress/regret/pity,"
+      },
+      "to": [
+        {
+          "stem": "a",
+          "pos": "PREP",
+          "mean_starts": "by (agent), from (departure,"
+        }
+      ],
+      "forms": [
+        "a"
+      ]
+    },
+    {
+      "word": {
+        "stem": "A",
+        "pos": "N",
+        "mean_starts": "Aulus (Roman praenomen); (ab"
+      },
+      "to": [
+        {
+          "stem": "a",
+          "pos": "PREP",
+          "mean_starts": "by (agent), from (departure,"
+        }
+      ],
+      "forms": [
+        "a"
+      ]
+    },
+    {
+      "word": {
+        "stem": "a",
+        "pos": "PREP",
+        "mean_starts": "ante, abb. a.; [in calendar"
+      },
+      "to": [
+        {
+          "stem": "a",
+          "pos": "PREP",
+          "mean_starts": "by (agent), from (departure,"
+        }
+      ],
+      "forms": [
+        "a"
+      ]
+    },
+    {
+      "word": {
+        "stem": "e",
+        "pos": "V",
+        "mean_starts": "go, walk; march, advance; pa",
+        "attrs": "6 1 X"
+      },
+      "to": [
+        {
+          "stem": "i",
+          "pos": "PRON",
+          "mean_starts": "he/she/it/they (by GENDER/NU"
+        }
+      ],
+      "forms": [
+        "eo",
+        "eam"
+      ]
+    },
+    {
+      "word": {
+        "stem": "e",
+        "pos": "V",
+        "mean_starts": "go, walk; march, advance; pa",
+        "attrs": "6 1 X"
+      },
+      "to": [
+        {
+          "stem": "ita",
+          "pos": "ADV",
+          "mean_starts": "thus, so; therefore;"
+        },
+        {
+          "stem": "jam",
+          "pos": "ADV",
+          "mean_starts": "now, already, by/even now; b"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ai",
+        "pos": "V",
+        "mean_starts": "he says (ait), it is said; t"
+      },
+      "to": [
+        {
+          "stem": "ai",
+          "pos": "V",
+          "mean_starts": "say (defective), assert; say"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "David",
+        "pos": "N",
+        "mean_starts": "David;",
+        "attrs": "3 1 M N"
+      },
+      "to": [
+        {
+          "stem": "David",
+          "pos": "N",
+          "mean_starts": "David;",
+          "attrs": "9 9 M N"
+        }
+      ],
+      "forms": [
+        "david"
+      ]
+    },
+    {
+      "word": {
+        "stem": "Saul",
+        "pos": "N",
+        "mean_starts": "Saul; King of Israel); (orig",
+        "attrs": "3 1 M N"
+      },
+      "to": [
+        {
+          "stem": "Saul",
+          "pos": "N",
+          "mean_starts": "Saul; King of Israel); (orig",
+          "attrs": "9 9 M N"
+        }
+      ],
+      "forms": [
+        "saul"
+      ]
+    },
+    {
+      "word": {
+        "stem": "omne",
+        "pos": "N",
+        "mean_starts": "all things (pl.); everything"
+      },
+      "to": [
+        {
+          "stem": "omn",
+          "pos": "ADJ",
+          "mean_starts": "all, every; the whole of; ea"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "me",
+        "pos": "V",
+        "mean_starts": "go along, pass, travel;"
+      },
+      "to": [
+        {
+          "stem": "me",
+          "pos": "ADJ",
+          "mean_starts": "my (personal possession); mi"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "contra",
+        "pos": "ADV",
+        "mean_starts": "on the contrary, otherwise,"
+      },
+      "to": [
+        {
+          "stem": "contra",
+          "pos": "PREP",
+          "mean_starts": "against, facing, opposite; w"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "sum",
+        "pos": "V",
+        "mean_starts": "take up; begin; suppose, ass"
+      },
+      "to": [
+        {
+          "stem": "s",
+          "pos": "V",
+          "mean_starts": "be; exist; (also used to for"
+        }
+      ],
+      "forms": [
+        "sum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "qu",
+        "pos": "PACK",
+        "mean_starts": "(w/-que) each, each one; eve",
+        "attrs": "1 0 INDEF"
+      },
+      "to": [
+        {
+          "stem": "quoque",
+          "pos": "ADV",
+          "mean_starts": "also, likewise, too, besides"
+        }
+      ],
+      "forms": [
+        "quoque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "domin",
+        "pos": "N",
+        "mean_starts": "mistress of a family, wife;"
+      },
+      "to": [
+        {
+          "stem": "domin",
+          "pos": "N",
+          "mean_starts": "the Lord (God); lord, master"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "coram",
+        "pos": "ADV",
+        "mean_starts": "in one's presence, before on"
+      },
+      "to": [
+        {
+          "stem": "coram",
+          "pos": "PREP",
+          "mean_starts": "in the presence of, before;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "reg",
+        "pos": "V",
+        "mean_starts": "rule, guide; manage, direct;"
+      },
+      "to": [
+        {
+          "stem": "rex",
+          "pos": "N",
+          "mean_starts": "king;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Jud",
+        "pos": "N",
+        "mean_starts": "Judah; Jude; Judas; a son of"
+      },
+      "to": [
+        {
+          "stem": "Juda",
+          "pos": "N",
+          "mean_starts": "Judah; Jude; Judas; a son of"
+        }
+      ],
+      "forms": [
+        "iuda"
+      ]
+    },
+    {
+      "word": {
+        "stem": "Jud",
+        "pos": "N",
+        "mean_starts": "Judas; Jude;"
+      },
+      "to": [
+        {
+          "stem": "Juda",
+          "pos": "N",
+          "mean_starts": "Judah; Jude; Judas; a son of"
+        }
+      ],
+      "forms": [
+        "iuda"
+      ]
+    },
+    {
+      "word": {
+        "stem": "Jud",
+        "pos": "N",
+        "mean_starts": "Judas; Jude;"
+      },
+      "to": [
+        {
+          "stem": "Jud",
+          "pos": "N",
+          "mean_starts": "Judah; Jude; Judas; a son of"
+        }
+      ],
+      "forms": [
+        "iudam"
+      ]
+    },
+    {
+      "word": {
+        "stem": "Jud",
+        "pos": "N",
+        "mean_starts": "Judah; Jude; Judas; a son of"
+      },
+      "to": [
+        {
+          "stem": "Jud",
+          "pos": "N",
+          "mean_starts": "Judas; Jude;"
+        }
+      ],
+      "forms": [
+        "iudas"
+      ]
+    },
+    {
+      "word": {
+        "stem": "juxta",
+        "pos": "ADV",
+        "mean_starts": "nearly; near, close to, near"
+      },
+      "to": [
+        {
+          "stem": "juxta",
+          "pos": "PREP",
+          "mean_starts": "near, (very) close to, next"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "fili",
+        "pos": "N",
+        "mean_starts": "daughter;"
+      },
+      "to": [
+        {
+          "stem": "fili",
+          "pos": "N",
+          "mean_starts": "son;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "fil",
+        "pos": "N",
+        "mean_starts": "thread, string, filament, fi"
+      },
+      "to": [
+        {
+          "stem": "fili",
+          "pos": "N",
+          "mean_starts": "son;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ante",
+        "pos": "ADV",
+        "mean_starts": "before, previously, first, b"
+      },
+      "to": [
+        {
+          "stem": "ante",
+          "pos": "PREP",
+          "mean_starts": "in front/presence of, in vie"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "popul",
+        "pos": "N",
+        "mean_starts": "poplar tree; (long o);"
+      },
+      "to": [
+        {
+          "stem": "popul",
+          "pos": "N",
+          "mean_starts": "people, nation, State; publi"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "popul",
+        "pos": "V",
+        "mean_starts": "ravage, devastate, lay waste",
+        "attrs": "1 1 TRANS"
+      },
+      "to": [
+        {
+          "stem": "popul",
+          "pos": "N",
+          "mean_starts": "people, nation, State; publi"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "secund",
+        "pos": "N",
+        "mean_starts": "good luck/fortune (pl.), suc"
+      },
+      "to": [
+        {
+          "stem": "secund",
+          "pos": "ADJ",
+          "mean_starts": "second; next, following; sub"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "sec",
+        "pos": "V",
+        "mean_starts": "follow; escort/attend/accomp"
+      },
+      "to": [
+        {
+          "stem": "secund",
+          "pos": "ADJ",
+          "mean_starts": "second; next, following; sub"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "du",
+        "pos": "NUM",
+        "mean_starts": "two (pl.);"
+      },
+      "to": [
+        {
+          "stem": "secund",
+          "pos": "ADJ",
+          "mean_starts": "second; next, following; sub"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "secund",
+        "pos": "V",
+        "mean_starts": "make conditions favorable (w"
+      },
+      "to": [
+        {
+          "stem": "secund",
+          "pos": "ADJ",
+          "mean_starts": "second; next, following; sub"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "secund",
+        "pos": "ADJ",
+        "mean_starts": "second; next, following; sub"
+      },
+      "to": [
+        {
+          "stem": "secundum",
+          "pos": "PREP",
+          "mean_starts": "according to; after; along/n"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "secund",
+        "pos": "N",
+        "mean_starts": "good luck/fortune (pl.), suc"
+      },
+      "to": [
+        {
+          "stem": "secundum",
+          "pos": "PREP",
+          "mean_starts": "according to; after; along/n"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "sec",
+        "pos": "V",
+        "mean_starts": "follow; escort/attend/accomp"
+      },
+      "to": [
+        {
+          "stem": "secundum",
+          "pos": "PREP",
+          "mean_starts": "according to; after; along/n"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "du",
+        "pos": "NUM",
+        "mean_starts": "two (pl.);"
+      },
+      "to": [
+        {
+          "stem": "secundum",
+          "pos": "PREP",
+          "mean_starts": "according to; after; along/n"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "vene",
+        "pos": "V",
+        "mean_starts": "go for sale, be sold (as sla"
+      },
+      "to": [
+        {
+          "stem": "veni",
+          "pos": "V",
+          "mean_starts": "come;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ven",
+        "pos": "N",
+        "mean_starts": "sale, purchase; (only sg. AC",
+        "attrs": "2 2 N T"
+      },
+      "to": [
+        {
+          "stem": "veni",
+          "pos": "V",
+          "mean_starts": "come;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "vis",
+        "pos": "N",
+        "mean_starts": "strength (bodily) (pl.), for"
+      },
+      "to": [
+        {
+          "stem": "vir",
+          "pos": "N",
+          "mean_starts": "man; husband; hero; person o"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ibis",
+        "pos": "N",
+        "mean_starts": "ibis; (sacred Egyptian bird)",
+        "attrs": "3 3 F T"
+      },
+      "to": [
+        {
+          "stem": "ibi",
+          "pos": "ADV",
+          "mean_starts": "there, in that place; thereu"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "dom",
+        "pos": "V",
+        "mean_starts": "subdue, master, tame; conque"
+      },
+      "to": [
+        {
+          "stem": "dom",
+          "pos": "N",
+          "mean_starts": "house, building; home, house",
+          "attrs": "2 1 F W"
+        },
+        {
+          "stem": "dom",
+          "pos": "N",
+          "mean_starts": "house, building; home, house",
+          "attrs": "4 1 F W"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "fi",
+        "pos": "V",
+        "mean_starts": "happen, come about; result ("
+      },
+      "to": [
+        {
+          "stem": "faci",
+          "pos": "V",
+          "mean_starts": "make/build/construct/create/"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "fact",
+        "pos": "N",
+        "mean_starts": "fact, deed, act; achievement"
+      },
+      "to": [
+        {
+          "stem": "faci",
+          "pos": "V",
+          "mean_starts": "make/build/construct/create/"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "conspici",
+        "pos": "V",
+        "mean_starts": "observe/see/witness; notice;"
+      },
+      "to": [
+        {
+          "stem": "conspect",
+          "pos": "N",
+          "mean_starts": "view, (range of) sight; aspe"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "princeps",
+        "pos": "ADJ",
+        "mean_starts": "first, foremost, leading, ch"
+      },
+      "to": [
+        {
+          "stem": "princeps",
+          "pos": "N",
+          "mean_starts": "leader/chief, first/leading"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ded",
+        "pos": "V",
+        "mean_starts": "give up/in, surrender; aband"
+      },
+      "to": [
+        {
+          "stem": "d",
+          "pos": "V",
+          "mean_starts": "give; dedicate; sell; pay; g"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "qua",
+        "pos": "ADV",
+        "mean_starts": "where; by which route;"
+      },
+      "to": [
+        {
+          "stem": "qu",
+          "pos": "PRON"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "illud",
+        "pos": "V",
+        "mean_starts": "mock, ridicule, speak mockin"
+      },
+      "to": [
+        {
+          "stem": "ill",
+          "pos": "PRON",
+          "mean_starts": "that; those (pl.); also DEMO"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "cord",
+        "pos": "ADJ",
+        "mean_starts": "late-born/produced out of/la"
+      },
+      "to": [
+        {
+          "stem": "cor",
+          "pos": "N",
+          "mean_starts": "heart; mind/soul/spirit; int"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "loc",
+        "pos": "V",
+        "mean_starts": "place, put, station; arrange",
+        "attrs": "1 1 X"
+      },
+      "to": [
+        {
+          "stem": "loc",
+          "pos": "N",
+          "mean_starts": "place; seat, rank, position;",
+          "attrs": "2 1 M T"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "loc",
+        "pos": "N",
+        "mean_starts": "place; seat, rank, position;",
+        "attrs": "2 2 N T"
+      },
+      "to": [
+        {
+          "stem": "loc",
+          "pos": "N",
+          "mean_starts": "place; seat, rank, position;",
+          "attrs": "2 1 M T"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "loc",
+        "pos": "N",
+        "mean_starts": "place, territory/locality/ne",
+        "attrs": "2 2 N W"
+      },
+      "to": [
+        {
+          "stem": "loc",
+          "pos": "N",
+          "mean_starts": "place; seat, rank, position;",
+          "attrs": "2 1 M T"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "voc",
+        "pos": "V",
+        "mean_starts": "call, summon; name; call upo"
+      },
+      "to": [
+        {
+          "stem": "vox",
+          "pos": "N",
+          "mean_starts": "voice, tone, expression;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mal",
+        "pos": "N",
+        "mean_starts": "apple; fruit; lemon; quince;"
+      },
+      "to": [
+        {
+          "stem": "mal",
+          "pos": "N",
+          "mean_starts": "evil, mischief; disaster, mi"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mal",
+        "pos": "N",
+        "mean_starts": "cheeks, jaws;"
+      },
+      "to": [
+        {
+          "stem": "mal",
+          "pos": "ADJ",
+          "mean_starts": "bad, evil, wicked; ugly; unl"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mal",
+        "pos": "ADJ",
+        "mean_starts": "bad, evil, wicked; ugly; unl"
+      },
+      "to": [
+        {
+          "stem": "mal",
+          "pos": "N",
+          "mean_starts": "evil, mischief; disaster, mi"
+        }
+      ],
+      "forms": [
+        "malum"
+      ],
+      "by": 20
+    },
+    {
+      "word": {
+        "stem": "cunct",
+        "pos": "N",
+        "mean_starts": "all (pl.) (F); all with a st"
+      },
+      "to": [
+        {
+          "stem": "cunct",
+          "pos": "ADJ",
+          "mean_starts": "every, all, entire; altogeth"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "cunct",
+        "pos": "N",
+        "mean_starts": "all (pl.) (M); all with a st"
+      },
+      "to": [
+        {
+          "stem": "cunct",
+          "pos": "ADJ",
+          "mean_starts": "every, all, entire; altogeth"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "cunct",
+        "pos": "N",
+        "mean_starts": "all (pl.) (N); all with a st"
+      },
+      "to": [
+        {
+          "stem": "cunct",
+          "pos": "ADJ",
+          "mean_starts": "every, all, entire; altogeth"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "porr",
+        "pos": "N",
+        "mean_starts": "leek;",
+        "attrs": "2 1 M T"
+      },
+      "to": [
+        {
+          "stem": "porro",
+          "pos": "ADV",
+          "mean_starts": "moreover, now, and then; at"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "judex",
+        "pos": "N",
+        "mean_starts": "judge; juror;"
+      },
+      "to": [
+        {
+          "stem": "judici",
+          "pos": "N",
+          "mean_starts": "judgment, decision, sentence"
+        }
+      ],
+      "forms": [
+        "iudicium",
+        "iudicum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "nit",
+        "pos": "V",
+        "mean_starts": "strive, labor; press/lean up",
+        "attrs": "3 1 DEP"
+      },
+      "to": [
+        {
+          "stem": "nisi",
+          "pos": "CONJ",
+          "mean_starts": "unless, except; if not;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "oper",
+        "pos": "N",
+        "mean_starts": "work, care; aid; service, ef"
+      },
+      "to": [
+        {
+          "stem": "opus",
+          "pos": "N",
+          "mean_starts": "work, deed, labor; work of a"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ann",
+        "pos": "V",
+        "mean_starts": "swim to/towards, approach by"
+      },
+      "to": [
+        {
+          "stem": "ann",
+          "pos": "N",
+          "mean_starts": "year (astronomical/civil); a"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "cael",
+        "pos": "N",
+        "mean_starts": "heaven, sky, heavens; space;",
+        "attrs": "2 1 M T"
+      },
+      "to": [
+        {
+          "stem": "cael",
+          "pos": "N",
+          "mean_starts": "heaven, sky, heavens; space;",
+          "attrs": "2 2 N T"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "cael",
+        "pos": "N",
+        "mean_starts": "chisel; engraving tool; buri"
+      },
+      "to": [
+        {
+          "stem": "cael",
+          "pos": "N",
+          "mean_starts": "heaven, sky, heavens; space;",
+          "attrs": "2 2 N T"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "cael",
+        "pos": "V",
+        "mean_starts": "carve, make raised work/reli"
+      },
+      "to": [
+        {
+          "stem": "cael",
+          "pos": "N",
+          "mean_starts": "heaven, sky, heavens; space;",
+          "attrs": "2 2 N T"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "sin",
+        "pos": "V",
+        "mean_starts": "allow, permit;"
+      },
+      "to": [
+        {
+          "stem": "sine",
+          "pos": "PREP",
+          "mean_starts": "without; (sometimes after ob"
+        },
+        {
+          "stem": "sin",
+          "pos": "CONJ",
+          "mean_starts": "but if; if on the contrary;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "cuj",
+        "pos": "ADJ",
+        "mean_starts": "of whom?, whose?; (interroga"
+      },
+      "to": [
+        {
+          "stem": "qu",
+          "pos": "PRON"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "aeternum",
+        "pos": "ADV",
+        "mean_starts": "eternally, for ever, always;"
+      },
+      "to": [
+        {
+          "stem": "aetern",
+          "pos": "ADJ",
+          "mean_starts": "eternal/everlasting/imperish"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "advers",
+        "pos": "ADJ",
+        "mean_starts": "opposite, directly facing, r"
+      },
+      "to": [
+        {
+          "stem": "adversus",
+          "pos": "PREP",
+          "mean_starts": "against, facing, opposite, t"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "advert",
+        "pos": "V",
+        "mean_starts": "turn/face to/towards; direct"
+      },
+      "to": [
+        {
+          "stem": "adversus",
+          "pos": "PREP",
+          "mean_starts": "against, facing, opposite, t"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "advers",
+        "pos": "N",
+        "mean_starts": "person/foe opposite/directly"
+      },
+      "to": [
+        {
+          "stem": "adversus",
+          "pos": "PREP",
+          "mean_starts": "against, facing, opposite, t"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "adversus",
+        "pos": "ADV",
+        "mean_starts": "opposite, against, in opposi"
+      },
+      "to": [
+        {
+          "stem": "adversus",
+          "pos": "PREP",
+          "mean_starts": "against, facing, opposite, t"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "advers",
+        "pos": "N",
+        "mean_starts": "direction/point opposite/fac"
+      },
+      "to": [
+        {
+          "stem": "adversum",
+          "pos": "PREP",
+          "mean_starts": "against, facing, opposite, t"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "advers",
+        "pos": "ADJ",
+        "mean_starts": "opposite, directly facing, r"
+      },
+      "to": [
+        {
+          "stem": "adversum",
+          "pos": "PREP",
+          "mean_starts": "against, facing, opposite, t"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "advert",
+        "pos": "V",
+        "mean_starts": "turn/face to/towards; direct"
+      },
+      "to": [
+        {
+          "stem": "adversum",
+          "pos": "PREP",
+          "mean_starts": "against, facing, opposite, t"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mori",
+        "pos": "V",
+        "mean_starts": "die, expire, pass/die/wither"
+      },
+      "to": [
+        {
+          "stem": "mortu",
+          "pos": "ADJ",
+          "mean_starts": "dead, deceased; limp;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mortu",
+        "pos": "N",
+        "mean_starts": "corpse, the dead one; the de"
+      },
+      "to": [
+        {
+          "stem": "mortu",
+          "pos": "ADJ",
+          "mean_starts": "dead, deceased; limp;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "dic",
+        "pos": "V",
+        "mean_starts": "dedicate/consecrate; deify;"
+      },
+      "to": [
+        {
+          "stem": "dic",
+          "pos": "V",
+          "mean_starts": "say, declare, state; allege,"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "servi",
+        "pos": "V",
+        "mean_starts": "serve; be a slave to; with D"
+      },
+      "to": [
+        {
+          "stem": "serv",
+          "pos": "N",
+          "mean_starts": "servant, slave;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "man",
+        "pos": "V",
+        "mean_starts": "remain, stay, abide; wait fo"
+      },
+      "to": [
+        {
+          "stem": "mane",
+          "pos": "ADV",
+          "mean_starts": "in the morning; early in the"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "leg",
+        "pos": "V",
+        "mean_starts": "bequeath, will; entrust, sen"
+      },
+      "to": [
+        {
+          "stem": "lex",
+          "pos": "N",
+          "mean_starts": "law; motion, bill, statute;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "leg",
+        "pos": "V",
+        "mean_starts": "read; gather, collect (crema"
+      },
+      "to": [
+        {
+          "stem": "lex",
+          "pos": "N",
+          "mean_starts": "law; motion, bill, statute;"
+        }
+      ],
+      "forms": [
+        "lege",
+        "legis",
+        "leges"
+      ]
+    },
+    {
+      "word": {
+        "stem": "fort",
+        "pos": "ADJ",
+        "mean_starts": "strong, powerful, mighty, vi"
+      },
+      "to": [
+        {
+          "stem": "forte",
+          "pos": "ADV",
+          "mean_starts": "perhaps, perchance; by chanc"
+        }
+      ],
+      "forms": [
+        "forte"
+      ]
+    },
+    {
+      "word": {
+        "stem": "fors",
+        "pos": "N",
+        "mean_starts": "chance; luck, fortune; accid"
+      },
+      "to": [
+        {
+          "stem": "forte",
+          "pos": "ADV",
+          "mean_starts": "perhaps, perchance; by chanc"
+        }
+      ],
+      "forms": [
+        "forte"
+      ]
+    },
+    {
+      "word": {
+        "stem": "fors",
+        "pos": "N",
+        "mean_starts": "chance; luck, fortune; accid"
+      },
+      "to": [
+        {
+          "stem": "fort",
+          "pos": "ADJ",
+          "mean_starts": "strong, powerful, mighty, vi"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mult",
+        "pos": "N",
+        "mean_starts": "fine; penalty; penalty invol"
+      },
+      "to": [
+        {
+          "stem": "mult",
+          "pos": "ADJ",
+          "mean_starts": "much, many, great, many a; l"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mult",
+        "pos": "V",
+        "mean_starts": "punish, fine; extract as for"
+      },
+      "to": [
+        {
+          "stem": "mult",
+          "pos": "ADJ",
+          "mean_starts": "much, many, great, many a; l"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "vel",
+        "pos": "ADV",
+        "mean_starts": "even, actually; or even, in"
+      },
+      "to": [
+        {
+          "stem": "vel",
+          "pos": "CONJ",
+          "mean_starts": "or; [vel ... vel => either ."
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "una",
+        "pos": "ADV",
+        "mean_starts": "together, together with; at"
+      },
+      "to": [
+        {
+          "stem": "un",
+          "pos": "NUM",
+          "mean_starts": "one;"
+        }
+      ],
+      "forms": [
+        "una"
+      ]
+    },
+    {
+      "word": {
+        "stem": "noster",
+        "pos": "N",
+        "mean_starts": "our men (pl.);"
+      },
+      "to": [
+        {
+          "stem": "noster",
+          "pos": "ADJ",
+          "mean_starts": "our;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "vas",
+        "pos": "N",
+        "mean_starts": "one who guarantees court app"
+      },
+      "to": [
+        {
+          "stem": "vad",
+          "pos": "V",
+          "mean_starts": "go, advance, rush, hurry; wa"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "qu",
+        "pos": "PACK",
+        "mean_starts": "(w/-dam) a certain (one), a"
+      },
+      "to": [
+        {
+          "stem": "qu",
+          "pos": "PACK",
+          "mean_starts": "(w/-dam) certain; as INDEF a",
+          "attrs": "1 0 ADJECT"
+        }
+      ],
+      "forms": [
+        "quidam"
+      ]
+    },
+    {
+      "word": {
+        "stem": "egress",
+        "pos": "N",
+        "mean_starts": "landing place; egress; depar"
+      },
+      "to": [
+        {
+          "stem": "egredi",
+          "pos": "V",
+          "mean_starts": "go/march/come out; set sail;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "castr",
+        "pos": "V",
+        "mean_starts": "castrate, emasculate/unman;"
+      },
+      "to": [
+        {
+          "stem": "castr",
+          "pos": "N",
+          "mean_starts": "camp (pl.), military camp/fi"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "exerc",
+        "pos": "V",
+        "mean_starts": "exercise, train, drill, prac"
+      },
+      "to": [
+        {
+          "stem": "exercit",
+          "pos": "N",
+          "mean_starts": "army, host; infantry; swarm,"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "sapiens",
+        "pos": "ADJ",
+        "mean_starts": "wise, judicious, understandi"
+      },
+      "to": [
+        {
+          "stem": "sapienti",
+          "pos": "N",
+          "mean_starts": "wisdom (goal of philosopher,"
+        }
+      ],
+      "forms": [
+        "sapientia"
+      ]
+    },
+    {
+      "word": {
+        "stem": "sapi",
+        "pos": "V",
+        "mean_starts": "taste of; understand; have s"
+      },
+      "to": [
+        {
+          "stem": "sapienti",
+          "pos": "N",
+          "mean_starts": "wisdom (goal of philosopher,"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "sapi",
+        "pos": "V",
+        "mean_starts": "taste of; understand; have s"
+      },
+      "to": [
+        {
+          "stem": "sapiens",
+          "pos": "ADJ",
+          "mean_starts": "wise, judicious, understandi"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ego",
+        "pos": "PRON",
+        "mean_starts": "I, me (PERS); myself (REFLEX"
+      },
+      "forms": [
+        "mi"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pedes",
+        "pos": "N",
+        "mean_starts": "foot soldier, infantryman; p"
+      },
+      "to": [
+        {
+          "stem": "pes",
+          "pos": "N",
+          "mean_starts": "foot; [pedem referre => to r"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mag",
+        "pos": "N",
+        "mean_starts": "wise/learned man; magician ("
+      },
+      "to": [
+        {
+          "stem": "magis",
+          "pos": "ADV",
+          "mean_starts": "more, rather; to greater ext"
+        }
+      ],
+      "forms": [
+        "magis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "mag",
+        "pos": "ADJ",
+        "mean_starts": "magic, magical;"
+      },
+      "to": [
+        {
+          "stem": "magis",
+          "pos": "ADV",
+          "mean_starts": "more, rather; to greater ext"
+        }
+      ],
+      "forms": [
+        "magis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "peccat",
+        "pos": "N",
+        "mean_starts": "sin; moral offense; error, m",
+        "attrs": "4 1 M T"
+      },
+      "to": [
+        {
+          "stem": "peccat",
+          "pos": "N",
+          "mean_starts": "sin; moral offense; error, m",
+          "attrs": "2 2 N T"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "pecc",
+        "pos": "V",
+        "mean_starts": "sin; do wrong, commit moral"
+      },
+      "to": [
+        {
+          "stem": "peccat",
+          "pos": "N",
+          "mean_starts": "sin; moral offense; error, m",
+          "attrs": "2 2 N T"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "tant",
+        "pos": "ADJ",
+        "mean_starts": "of such size; so great, so m"
+      },
+      "to": [
+        {
+          "stem": "tantum",
+          "pos": "ADV",
+          "mean_starts": "only, merely; so much, so fa"
+        }
+      ],
+      "forms": [
+        "tantum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "sanci",
+        "pos": "V",
+        "mean_starts": "confirm, ratify; sanction; f"
+      },
+      "to": [
+        {
+          "stem": "sanct",
+          "pos": "ADJ",
+          "mean_starts": "holy, sacred, consecrated; s"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "sanct",
+        "pos": "N",
+        "mean_starts": "saint;"
+      },
+      "to": [
+        {
+          "stem": "sanct",
+          "pos": "ADJ",
+          "mean_starts": "holy, sacred, consecrated; s"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "tribu",
+        "pos": "V",
+        "mean_starts": "give, grant, bestow; divide,"
+      },
+      "to": [
+        {
+          "stem": "trib",
+          "pos": "N",
+          "mean_starts": "tribe, hereditary division ("
+        }
+      ],
+      "forms": [
+        "tribu"
+      ]
+    },
+    {
+      "word": {
+        "stem": "circue",
+        "pos": "V",
+        "mean_starts": "go/measure round; encircle,"
+      },
+      "to": [
+        {
+          "stem": "circuit",
+          "pos": "N",
+          "mean_starts": "going round; patrol/circuit;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mas",
+        "pos": "N",
+        "mean_starts": "male (human/animal/plant); m"
+      },
+      "to": [
+        {
+          "stem": "mare",
+          "pos": "N",
+          "mean_starts": "sea; sea water;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mas",
+        "pos": "ADJ",
+        "mean_starts": "male; masculine, of the male"
+      },
+      "to": [
+        {
+          "stem": "mare",
+          "pos": "N",
+          "mean_starts": "sea; sea water;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ingress",
+        "pos": "N",
+        "mean_starts": "entry; going in/embarking on"
+      },
+      "to": [
+        {
+          "stem": "ingredi",
+          "pos": "V",
+          "mean_starts": "enter, go in; walk; advance,"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "auris",
+        "pos": "N",
+        "mean_starts": "ear; hearing; a discriminati"
+      },
+      "to": [
+        {
+          "stem": "aur",
+          "pos": "N",
+          "mean_starts": "gold (metal/color), gold mon"
+        }
+      ],
+      "forms": [
+        "aurum",
+        "auri",
+        "auro"
+      ]
+    },
+    {
+      "word": {
+        "stem": "arc",
+        "pos": "V",
+        "mean_starts": "keep away, protect;"
+      },
+      "to": [
+        {
+          "stem": "arc",
+          "pos": "N",
+          "mean_starts": "ark; box, chest; strong-box,"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mand",
+        "pos": "V",
+        "mean_starts": "command, order; entrust; ent"
+      },
+      "to": [
+        {
+          "stem": "mandat",
+          "pos": "N",
+          "mean_starts": "commandment, command, order;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "cub",
+        "pos": "V",
+        "mean_starts": "lie (down/asleep); recline,"
+      },
+      "to": [
+        {
+          "stem": "cubit",
+          "pos": "N",
+          "mean_starts": "cubit (length - 17.4 inches)",
+          "attrs": "2 1 M T"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ampl",
+        "pos": "ADJ",
+        "mean_starts": "great, large, spacious, wide"
+      },
+      "to": [
+        {
+          "stem": "amplius",
+          "pos": "ADV",
+          "mean_starts": "more, further, besides; any"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "amplius",
+        "pos": "N",
+        "mean_starts": "greater amount/number/distan"
+      },
+      "to": [
+        {
+          "stem": "amplius",
+          "pos": "ADV",
+          "mean_starts": "more, further, besides; any"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "amplius",
+        "pos": "ADJ",
+        "mean_starts": "greater (w/indef. subject, e"
+      },
+      "to": [
+        {
+          "stem": "amplius",
+          "pos": "ADV",
+          "mean_starts": "more, further, besides; any"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ample",
+        "pos": "ADV",
+        "mean_starts": "in liberal manner/compliment"
+      },
+      "to": [
+        {
+          "stem": "amplius",
+          "pos": "ADV",
+          "mean_starts": "more, further, besides; any"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "foed",
+        "pos": "V",
+        "mean_starts": "defile; pollute; soil, stain"
+      },
+      "to": [
+        {
+          "stem": "foedus",
+          "pos": "N",
+          "mean_starts": "treaty, league, formal agree"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "foed",
+        "pos": "ADJ",
+        "mean_starts": "foul; filthy, unclean; disgu"
+      },
+      "to": [
+        {
+          "stem": "foedus",
+          "pos": "N",
+          "mean_starts": "treaty, league, formal agree"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "un",
+        "pos": "NUM",
+        "mean_starts": "one;"
+      },
+      "to": [
+        {
+          "stem": "singul",
+          "pos": "ADJ",
+          "mean_starts": "each, every; one each/at a t"
+        },
+        {
+          "stem": "prim",
+          "pos": "ADJ",
+          "mean_starts": "first, foremost/best, chief,"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mille",
+        "pos": "N",
+        "mean_starts": "thousand; thousands (men/thi",
+        "attrs": "3 4 N T"
+      },
+      "to": [
+        {
+          "stem": "mille",
+          "pos": "NUM",
+          "mean_starts": "thousand; a thousand; [mille"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "pari",
+        "pos": "V",
+        "mean_starts": "bear; give birth to; beget,",
+        "attrs": "3 1 X"
+      },
+      "to": [
+        {
+          "stem": "pars",
+          "pos": "N",
+          "mean_starts": "part, region; share; directi"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "script",
+        "pos": "N",
+        "mean_starts": "something written; written c"
+      },
+      "to": [
+        {
+          "stem": "scrib",
+          "pos": "V",
+          "mean_starts": "write; compose;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mod",
+        "pos": "N",
+        "mean_starts": "manner, mode, way, method; r"
+      },
+      "to": [
+        {
+          "stem": "modo",
+          "pos": "ADV",
+          "mean_starts": "only, merely; just now/recen"
+        }
+      ],
+      "forms": [
+        "modo"
+      ],
+      "by": 10
+    },
+    {
+      "word": {
+        "stem": "meti",
+        "pos": "V",
+        "mean_starts": "measure, estimate; distribut"
+      },
+      "to": [
+        {
+          "stem": "mensis",
+          "pos": "N",
+          "mean_starts": "month;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "pri",
+        "pos": "ADJ",
+        "mean_starts": "ahead, in front, leading; pr"
+      },
+      "to": [
+        {
+          "stem": "prius",
+          "pos": "ADV",
+          "mean_starts": "earlier, before, previously,"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "prius",
+        "pos": "N",
+        "mean_starts": "earlier times/events/actions"
+      },
+      "to": [
+        {
+          "stem": "prius",
+          "pos": "ADV",
+          "mean_starts": "earlier, before, previously,"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "pac",
+        "pos": "V",
+        "mean_starts": "pacify, subdue;"
+      },
+      "to": [
+        {
+          "stem": "pax",
+          "pos": "N",
+          "mean_starts": "peace; harmony;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Judae",
+        "pos": "ADJ",
+        "mean_starts": "of/relating to the Jews, Jew"
+      },
+      "to": [
+        {
+          "stem": "Judae",
+          "pos": "N",
+          "mean_starts": "Jew, Jewish person; the Jews"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ov",
+        "pos": "V",
+        "mean_starts": "rejoice;"
+      },
+      "to": [
+        {
+          "stem": "ovis",
+          "pos": "N",
+          "mean_starts": "sheep;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "caed",
+        "pos": "V",
+        "mean_starts": "chop, hew, cut out/down/to p",
+        "attrs": "3 1 TRANS"
+      },
+      "to": [
+        {
+          "stem": "cad",
+          "pos": "V",
+          "mean_starts": "fall, sink, drop, plummet, t"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "fides",
+        "pos": "N",
+        "mean_starts": "chord, instrument string; co"
+      },
+      "to": [
+        {
+          "stem": "fid",
+          "pos": "N",
+          "mean_starts": "faith (in God), belief, trus"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "fid",
+        "pos": "ADJ",
+        "mean_starts": "faithful, loyal; trusting, c"
+      },
+      "to": [
+        {
+          "stem": "fid",
+          "pos": "N",
+          "mean_starts": "faith (in God), belief, trus"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "anim",
+        "pos": "V",
+        "mean_starts": "animate, give/bring life; re"
+      },
+      "to": [
+        {
+          "stem": "anim",
+          "pos": "N",
+          "mean_starts": "soul, spirit, vital principl"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "alius",
+        "pos": "CONJ",
+        "mean_starts": "the_one ... the_other  (aliu"
+      },
+      "to": [
+        {
+          "stem": "ali",
+          "pos": "ADJ",
+          "mean_starts": "other, another; different, c"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ali",
+        "pos": "N",
+        "mean_starts": "garlic, garlic plant;"
+      },
+      "to": [
+        {
+          "stem": "ali",
+          "pos": "ADJ",
+          "mean_starts": "other, another; different, c"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "alia",
+        "pos": "ADV",
+        "mean_starts": "by another/different way/rou"
+      },
+      "to": [
+        {
+          "stem": "ali",
+          "pos": "ADJ",
+          "mean_starts": "other, another; different, c"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "alii",
+        "pos": "CONJ",
+        "mean_starts": "some ... others (alii ... al"
+      },
+      "to": [
+        {
+          "stem": "ali",
+          "pos": "ADJ",
+          "mean_starts": "other, another; different, c"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "libr",
+        "pos": "V",
+        "mean_starts": "balance,swing; hurl;"
+      },
+      "to": [
+        {
+          "stem": "liber",
+          "pos": "N",
+          "mean_starts": "book, volume; inner bark of"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "deser",
+        "pos": "V",
+        "mean_starts": "leave/depart/quit/desert; fo"
+      },
+      "to": [
+        {
+          "stem": "desert",
+          "pos": "N",
+          "mean_starts": "desert; wilderness (pl.); un"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "praecipi",
+        "pos": "V",
+        "mean_starts": "command, instruct, order; ta"
+      },
+      "to": [
+        {
+          "stem": "praecept",
+          "pos": "N",
+          "mean_starts": "precept, commandment; teachi"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "inimic",
+        "pos": "ADJ",
+        "mean_starts": "unfriendly, hostile, harmful"
+      },
+      "to": [
+        {
+          "stem": "inimic",
+          "pos": "N",
+          "mean_starts": "enemy (personal), foe;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "port",
+        "pos": "V",
+        "mean_starts": "carry, bring;"
+      },
+      "to": [
+        {
+          "stem": "port",
+          "pos": "N",
+          "mean_starts": "gate, entrance; city gates;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "aliquid",
+        "pos": "ADV",
+        "mean_starts": "to some degree/extent; somew"
+      },
+      "to": [
+        {
+          "stem": "aliqu",
+          "pos": "PRON",
+          "mean_starts": "anyone/anybody/anything; som",
+          "attrs": "1 0 INDEF"
+        },
+        {
+          "stem": "aliqu",
+          "pos": "PRON",
+          "mean_starts": "some; any; a few; a particul",
+          "attrs": "1 0 ADJECT"
+        },
+        {
+          "stem": "aliqu",
+          "pos": "PRON",
+          "mean_starts": "some; any; a few; a particul",
+          "attrs": "1 1 ADJECT"
+        },
+        {
+          "stem": "aliqu",
+          "pos": "PRON",
+          "mean_starts": "anyone/anybody/anything; som",
+          "attrs": "1 2 INDEF"
+        },
+        {
+          "stem": "aliqu",
+          "pos": "PRON",
+          "mean_starts": "anyone/anybody/anything; som",
+          "attrs": "1 3 INDEF"
+        },
+        {
+          "stem": "aliqu",
+          "pos": "PRON",
+          "mean_starts": "some; any; a few; a particul",
+          "attrs": "1 3 ADJECT"
+        },
+        {
+          "stem": "aliqu",
+          "pos": "PRON",
+          "mean_starts": "anyone/anybody/anything; som",
+          "attrs": "1 6 INDEF"
+        },
+        {
+          "stem": "aliqu",
+          "pos": "PRON",
+          "mean_starts": "some; any; a few; a particul",
+          "attrs": "1 6 ADJECT"
+        },
+        {
+          "stem": "aliqu",
+          "pos": "PRON",
+          "mean_starts": "anyone/anybody/anything; som",
+          "attrs": "1 7 INDEF"
+        },
+        {
+          "stem": "aliqu",
+          "pos": "PRON",
+          "mean_starts": "some; any; a few; a particul",
+          "attrs": "1 7 ADJECT"
+        },
+        {
+          "stem": "aliqu",
+          "pos": "PRON",
+          "mean_starts": "anyone/anybody/anything; som",
+          "attrs": "1 8 INDEF"
+        },
+        {
+          "stem": "aliqu",
+          "pos": "PRON",
+          "mean_starts": "some; any; a few; a particul",
+          "attrs": "1 8 ADJECT"
+        },
+        {
+          "stem": "aliqu",
+          "pos": "PRON",
+          "mean_starts": "anyone/anybody/anything; som",
+          "attrs": "1 9 INDEF"
+        },
+        {
+          "stem": "aliqu",
+          "pos": "PRON",
+          "mean_starts": "some; any; a few; a particul",
+          "attrs": "1 9 ADJECT"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "turb",
+        "pos": "V",
+        "mean_starts": "disturb, agitate, throw into"
+      },
+      "to": [
+        {
+          "stem": "turb",
+          "pos": "N",
+          "mean_starts": "crowd, mob, multitude; commo"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "salut",
+        "pos": "V",
+        "mean_starts": "greet; wish well; visit; hai"
+      },
+      "to": [
+        {
+          "stem": "salus",
+          "pos": "N",
+          "mean_starts": "salvation, safety; health; p"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "car",
+        "pos": "ADJ",
+        "mean_starts": "dear, beloved; costly, preci"
+      },
+      "to": [
+        {
+          "stem": "caro",
+          "pos": "N",
+          "mean_starts": "flesh; the body; human natur"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "paul",
+        "pos": "ADJ",
+        "mean_starts": "little; small; (only a) smal"
+      },
+      "to": [
+        {
+          "stem": "Paul",
+          "pos": "N",
+          "mean_starts": "Paul;"
+        }
+      ],
+      "forms": [
+        "paulus",
+        "paule",
+        "pauli"
+      ]
+    },
+    {
+      "word": {
+        "stem": "just",
+        "pos": "N",
+        "mean_starts": "justice; what is fair/equita"
+      },
+      "to": [
+        {
+          "stem": "just",
+          "pos": "ADJ",
+          "mean_starts": "just, righteous, upright; fa"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "benedict",
+        "pos": "N",
+        "mean_starts": "blessed/blest one; an approv"
+      },
+      "to": [
+        {
+          "stem": "benedic",
+          "pos": "V",
+          "mean_starts": "bless; praise; speak well of"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "regn",
+        "pos": "V",
+        "mean_starts": "reign, rule; be king; play t"
+      },
+      "to": [
+        {
+          "stem": "regn",
+          "pos": "N",
+          "mean_starts": "kingdom; royal power, reign;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "bov",
+        "pos": "V",
+        "mean_starts": "cry aloud, roar, bellow; cal",
+        "attrs": "1 1 X"
+      },
+      "to": [
+        {
+          "stem": "bos",
+          "pos": "N",
+          "mean_starts": "ox; bull; cow; ox-ray; cattl"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "bov",
+        "pos": "V",
+        "mean_starts": "cry aloud, roar, bellow; cal",
+        "attrs": "3 1 X"
+      },
+      "to": [
+        {
+          "stem": "bos",
+          "pos": "N",
+          "mean_starts": "ox; bull; cow; ox-ray; cattl"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mal",
+        "pos": "N",
+        "mean_starts": "cheeks, jaws;"
+      },
+      "to": [
+        {
+          "stem": "mal",
+          "pos": "N",
+          "mean_starts": "evil, mischief; disaster, mi"
+        }
+      ],
+      "forms": [
+        "malum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "mal",
+        "pos": "N",
+        "mean_starts": "mast; beam; tall pole, uprig"
+      },
+      "to": [
+        {
+          "stem": "mal",
+          "pos": "N",
+          "mean_starts": "evil, mischief; disaster, mi"
+        }
+      ],
+      "forms": [
+        "malum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "mal",
+        "pos": "N",
+        "mean_starts": "apple tree;"
+      },
+      "to": [
+        {
+          "stem": "mal",
+          "pos": "N",
+          "mean_starts": "evil, mischief; disaster, mi"
+        }
+      ],
+      "forms": [
+        "malum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "dom",
+        "pos": "N",
+        "mean_starts": "house, building; home, house",
+        "attrs": "4 1 F W"
+      },
+      "to": [
+        {
+          "stem": "dom",
+          "pos": "N",
+          "mean_starts": "house, building; home, house",
+          "attrs": "2 1 F W"
+        }
+      ],
+      "forms": [
+        "domos"
+      ]
+    },
+    {
+      "word": {
+        "stem": "amic",
+        "pos": "ADJ",
+        "mean_starts": "friendly, dear, fond of; sup"
+      },
+      "to": [
+        {
+          "stem": "amic",
+          "pos": "N",
+          "mean_starts": "friend, ally, disciple; love"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "advers",
+        "pos": "N",
+        "mean_starts": "person/foe opposite/directly"
+      },
+      "to": [
+        {
+          "stem": "adversum",
+          "pos": "PREP",
+          "mean_starts": "against, facing, opposite, t"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "adversum",
+        "pos": "ADV",
+        "mean_starts": "opposite, against, in opposi"
+      },
+      "to": [
+        {
+          "stem": "adversum",
+          "pos": "PREP",
+          "mean_starts": "against, facing, opposite, t"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "sec",
+        "pos": "N",
+        "mean_starts": "suet; tallow; hard animal fa"
+      },
+      "forms": [
+        "secum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "discipul",
+        "pos": "N",
+        "mean_starts": "female pupil;"
+      },
+      "to": [
+        {
+          "stem": "discipul",
+          "pos": "N",
+          "mean_starts": "disciple, follower; student,"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "nomin",
+        "pos": "V",
+        "mean_starts": "name, call;"
+      },
+      "to": [
+        {
+          "stem": "nomen",
+          "pos": "N",
+          "mean_starts": "name, family name; noun; acc"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "sign",
+        "pos": "V",
+        "mean_starts": "mark, stamp, designate, sign"
+      },
+      "to": [
+        {
+          "stem": "sign",
+          "pos": "N",
+          "mean_starts": "sign, proof; battle standard"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "capi",
+        "pos": "V",
+        "mean_starts": "take hold, seize; grasp; tak",
+        "attrs": "3 1 TRANS"
+      },
+      "to": [
+        {
+          "stem": "caput",
+          "pos": "N",
+          "mean_starts": "head; person; life; leader;"
+        }
+      ],
+      "forms": [
+        "capite"
+      ]
+    },
+    {
+      "word": {
+        "stem": "ver",
+        "pos": "N",
+        "mean_starts": "spring; spring-time of life,"
+      },
+      "to": [
+        {
+          "stem": "vere",
+          "pos": "ADV",
+          "mean_starts": "really, truly, actually, ind"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mus",
+        "pos": "N",
+        "mean_starts": "mouse;"
+      },
+      "to": [
+        {
+          "stem": "mur",
+          "pos": "N",
+          "mean_starts": "wall, city wall;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ariet",
+        "pos": "V",
+        "mean_starts": "butt like a ram, batter/buff"
+      },
+      "to": [
+        {
+          "stem": "aries",
+          "pos": "N",
+          "mean_starts": "ram (sheep); battering ram;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "sol",
+        "pos": "N",
+        "mean_starts": "bottom, ground, floor; soil,"
+      },
+      "to": [
+        {
+          "stem": "sol",
+          "pos": "ADJ",
+          "mean_starts": "only, single; lonely; alone,"
+        }
+      ],
+      "forms": [
+        "solum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "sol",
+        "pos": "N",
+        "mean_starts": "sun;"
+      },
+      "to": [
+        {
+          "stem": "sol",
+          "pos": "ADJ",
+          "mean_starts": "only, single; lonely; alone,"
+        }
+      ],
+      "forms": [
+        "solum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "nub",
+        "pos": "V",
+        "mean_starts": "marry, be married to;"
+      },
+      "to": [
+        {
+          "stem": "nubes",
+          "pos": "N",
+          "mean_starts": "cloud/mist/haze/dust/smoke;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "duc",
+        "pos": "V",
+        "mean_starts": "lead, command; think, consid",
+        "attrs": "3 1 X"
+      },
+      "to": [
+        {
+          "stem": "dux",
+          "pos": "N",
+          "mean_starts": "leader, guide; commander, ge"
+        }
+      ],
+      "forms": [
+        "duces"
+      ]
+    },
+    {
+      "word": {
+        "stem": "anim",
+        "pos": "V",
+        "mean_starts": "animate, give/bring life; re"
+      },
+      "to": [
+        {
+          "stem": "anim",
+          "pos": "N",
+          "mean_starts": "mind; intellect; soul; feeli"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "prophet",
+        "pos": "V",
+        "mean_starts": "prophesy, foretell, predict;"
+      },
+      "to": [
+        {
+          "stem": "prophet",
+          "pos": "N",
+          "mean_starts": "prophet; spokesman/interpret",
+          "attrs": "1 1 M P"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "illici",
+        "pos": "V",
+        "mean_starts": "allure, entice;"
+      },
+      "to": [
+        {
+          "stem": "illic",
+          "pos": "ADV",
+          "mean_starts": "in that place, there, over t"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "fur",
+        "pos": "V",
+        "mean_starts": "steal; plunder;"
+      },
+      "to": [
+        {
+          "stem": "furor",
+          "pos": "N",
+          "mean_starts": "madness, rage, fury, frenzy;"
+        }
+      ],
+      "forms": [
+        "furor"
+      ]
+    },
+    {
+      "word": {
+        "stem": "fur",
+        "pos": "V",
+        "mean_starts": "rave, rage; be mad/furious;"
+      },
+      "to": [
+        {
+          "stem": "furor",
+          "pos": "N",
+          "mean_starts": "madness, rage, fury, frenzy;"
+        }
+      ],
+      "forms": [
+        "furor"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cit",
+        "pos": "ADJ",
+        "mean_starts": "quick, swift, rapid; moving/"
+      },
+      "to": [
+        {
+          "stem": "cito",
+          "pos": "ADV",
+          "mean_starts": "quickly/fast/speedily, with"
+        }
+      ],
+      "forms": [
+        "cito"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cit",
+        "pos": "V",
+        "mean_starts": "urge on, encourage; promote,"
+      },
+      "to": [
+        {
+          "stem": "cito",
+          "pos": "ADV",
+          "mean_starts": "quickly/fast/speedily, with"
+        }
+      ],
+      "forms": [
+        "cito"
+      ]
+    },
+    {
+      "word": {
+        "stem": "ci",
+        "pos": "V",
+        "mean_starts": "move, set in motion; excite/",
+        "attrs": "6 1 TRANS"
+      },
+      "to": [
+        {
+          "stem": "cito",
+          "pos": "ADV",
+          "mean_starts": "quickly/fast/speedily, with"
+        }
+      ],
+      "forms": [
+        "cito"
+      ]
+    },
+    {
+      "word": {
+        "stem": "ci",
+        "pos": "V",
+        "mean_starts": "move, set in motion; excite/",
+        "attrs": "2 1 TRANS"
+      },
+      "to": [
+        {
+          "stem": "cito",
+          "pos": "ADV",
+          "mean_starts": "quickly/fast/speedily, with"
+        }
+      ],
+      "forms": [
+        "cito"
+      ]
+    },
+    {
+      "word": {
+        "stem": "Judae",
+        "pos": "N",
+        "mean_starts": "Judea; Israel; Canaan; Pales"
+      },
+      "to": [
+        {
+          "stem": "Judae",
+          "pos": "N",
+          "mean_starts": "Jew, Jewish person; the Jews"
+        }
+      ],
+      "forms": [
+        "iudaeis"
+      ]
     }
   ]
 }

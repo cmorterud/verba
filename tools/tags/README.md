@@ -106,6 +106,10 @@ tagger is wrong the same way every time (measured against the Index Thomisticus,
 *aliquid* is the pronoun, *quasi* the adverb, *cum* a preposition only before an ablative, *modo* the
 ablative of *modus* after *hoc, alio, uno*, *quod* the conjunction after verbs of saying and knowing, *agens*
 a noun unless an accusative follows, *esse* the noun "being" after a preposition, *ipsum/suum/divinum* and
-*et/sed*. Re-run it after remaking tags; it is idempotent. Contra Gentiles, first reading right: 89.4% →
+*et/sed*, *contra* the adverb in *Sed contra est*, *secundum* "the second" after *ad*. Re-run it after remaking tags; it is idempotent. Contra Gentiles, first reading right: 89.4% →
 89.7% of the words judged (the noun *esse*, which the dictionary lacked, adds 1,000 judged words, half of
 them now right).
+
+A tags file holds only the words whose first reading the tag changes, so a change to the dictionary's
+first reading (`"rank"`, `"yields"` in `tools/corrections.json`) also moves every untagged use in these
+texts. After one, check the untagged uses of the words it moved, and run the fix-ups again.
