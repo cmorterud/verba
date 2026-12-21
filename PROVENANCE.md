@@ -241,6 +241,15 @@ reading (the relative *quae* as a neuter plural, *aliqua* as a neuter plural).
 
 **Done so far:** Contra Gentiles Book I (four rounds, tagger plus model review; 93.8% agreement with the treebank) and Books II–IV (tagger only, no model review: 88.7%, 87.9% and 89.1% agreement, against about 73–76% from the dictionary alone), and the whole Summa Theologiae (`summa/tags/<part>-<question>.json`, tagger only, about 27% of its 1.8 million words tagged, not measured: the Index Thomisticus does not cover it). See `tools/tags/README.md`.
 
+**In the Bible** there are no tags. For the books with a machine parse (`bible/parse/`, 34 so far; see
+"Machine parses" below), the popup works the reading out from the parse when a word is tapped
+(`casectx.js`, `rescore`): readings of the wrong part of speech or case step back, so *Deo vivo et
+vero* shows "true" and *Reges eos* "you will rule". Measured on the New Testament against the
+hand-made PROIEL treebank (used to measure only, never shipped; `tools/parsecheck/readings.js`), the
+first reading is right in word and form for 93.9% of words (81.1% from the dictionary alone), and
+the popup offers "X or Y" for 4.4% of words instead of 13.0%. Other Bible books still use the
+dictionary's order.
+
 ## Mirroring scans to Cloudflare R2 (optional)
 
 If a library ever removes a scan, a mirror keeps the evidence. To turn it on, create an

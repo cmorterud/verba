@@ -82,3 +82,27 @@ test("marks: a personal pronoun (vestrum \"of you\") does not 'go with a noun'",
   assert.ok(!d.agr && !d.need);
   assert.ok(M.describe("ille", H.en, { nb: ["", ""] }).agr);   // a demonstrative does
 });
+
+// The popup's choice of reading (rescore): what the parse says the word is moves its reading to the front.
+const EN2 = require("../english.js"), LK = require("../lookup.js");
+const parses = L.loadParses(null);
+function heading(key, word) {
+  const { words } = L.verseWords(key), i = words.indexOf(word);
+  const p = parses[key].find((x) => i >= x.w[0] && i <= x.w[1]), k = i - p.w[0];
+  const ws = words.slice(p.w[0], p.w[1] + 1), rs = ws.map(L.allReadings);
+  const wants = CC.resolveParse(p.t, ws, rs);
+  LK.setEngine(H.en);
+  const g = LK.groupResults(CC.rescore(H.en.analyze(word), p.t[k][2], CC.prepWant(p.t, ws, rs, wants, k) || wants[k]));
+  return g.filter((x) => x.best >= g[0].best - 22).map((x) => EN2.describe(x.items.slice().sort((a, b) => b.score - a.score)[0], H.en).english);
+}
+for (const [key, word, english] of [
+  ["1thes 1:9", "vero", "true"],                                // Deo vivo et vero
+  ["ps 2:9", "Reges", "you will rule"],                         // Reges eos in virga ferrea
+  ["jo 1:14", "in", "in"], ["rom 8:28", "in", "into"],          // in nobis; cooperantur in bonum
+  ["1thes 1:9", "Ipsi", "themselves"],
+])
+  test(`casectx: ${word} in ${key} is "${english}"`, () => assert.deepStrictEqual(heading(key, word), [english]));
+test("casectx: a word the parse can't place keeps the dictionary's order", () => {
+  const res = H.en.analyze("vero");
+  assert.strictEqual(CC.rescore(res, "X", null), res);
+});
