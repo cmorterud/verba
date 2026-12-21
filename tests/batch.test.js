@@ -205,6 +205,51 @@ test("senses items: entries with 2+ meanings, a stable choice of verses, the wor
   assert.strictEqual(L.buildRequests(JOBS.senses, JOBS.senses.load(f), 1).length, 1);
 });
 
+test("greek items: verses numbered differently are paired by length and order", () => {
+  const G = require(path.join(ROOT, "tools/batch/items/greek.js"));
+  const len = [40, 90, 25, 70, 120, 33, 64, 101], v = (k, n, c) => ({ k: "1:" + k, t: c.repeat(n) });
+  // the Latin joins the Greek's verses 2 and 3, so every later number is one behind
+  const gr = len.map((n, i) => v(i + 1, n, String(i + 1))), la = [40, 115, 70, 120, 33, 64, 101].map((n, i) => v(i + 1, n, "x"));
+  assert.deepStrictEqual(G.align(la, gr).map((t) => [...new Set(t.replace(/ /g, ""))].join("")), ["1", "23", "4", "5", "6", "7", "8"]);
+  assert.deepStrictEqual(G.parseCsv('\uFEFFchapter,verse,text\n1,2,"¶Πᾶσαν χαρὰν, ἀδελφοί"\n'), [{ k: "1:2", t: "Πᾶσαν χαρὰν, ἀδελφοί" }]);
+  assert.deepStrictEqual(G.romansOrder([{ k: "14:23" }, { k: "14:24" }, { k: "15:1" }]).map((x) => x.k), ["14:23", "15:1", "16:25"]);
+});
+
+test("greek items: every form gets a verse, unknown words are items, names and function words are not", () => {
+  const G = require(path.join(ROOT, "tools/batch/items/greek.js"));
+  const rd = { a1: 1, a2: 1, a3: 1, et: 2 };
+  const read = (w) => (rd[w] === 1 ? { id: "7", h: "a", pos: "V", mean: "one; two", english: "shown " + w } : rd[w] === 2 ? { id: "8", h: "et", pos: "CONJ", mean: "and" } : null);
+  const verses = [{ ref: "Mt 1:1", words: ["a1", "et", "Abias"], gr: "α", en: "e" }, { ref: "Mt 1:2", words: ["a2", "a3", "apprehesumn"], gr: "β", en: null }, { ref: "Mt 1:3", words: ["a1"], gr: null }];
+  const items = G.build(verses, read, (w) => w.toLowerCase(), { verses: 2 });
+  assert.deepStrictEqual(items.map((x) => x.id).sort(), ["7/1", "7/2", "?apprehesumn/1"]);
+  assert.deepStrictEqual(items.filter((x) => x.entry === "7").flatMap((x) => x.verses.map((v) => v.form)).sort(), ["a1", "a2", "a3"]);
+  assert.ok(items[0].verses[0].la.includes("[["));
+  assert.deepStrictEqual(G.sample(items, 2), G.sample(items, 2));
+  const real = G.reader(path.join(ROOT, "data.json"));
+  assert.match(real("vult").english, /willing/, "a form listed whole is an entry too");
+  assert.strictEqual(real("intentator").h, "intentator, intentatoris");
+});
+
+test("greek job: findings are written, not left over; the audit still reads some confident items", () => {
+  const it = (id, h) => ({ id, entry: id, h, pos: h ? "V" : null, senses: h ? ["point", "threaten"] : [], uses: 1, baseline: h ? 1 : null, verses: [{ ref: "Jac 1:13", form: "intentator", shows: "x", la: "[[intentator]]", gr: "ἀπείραστος", en: "e" }] });
+  const g = JOBS.greek, item = it("1/1", "intento"), ans = { pick: 1, wrong: [1], suggest: "intentator: one who cannot be tempted", sure: true, why: "ἀπείραστος" };
+  assert.ok(g.prompt(item).includes("Greek: ἀπείραστος"));
+  assert.ok(g.prompt(it("2/1", null)).startsWith("entry: no entry"));
+  assert.strictEqual(typeof g.validate({ ...ans, wrong: [2] }, item), "string");
+  assert.strictEqual(typeof g.validate({ ...ans, pick: 3 }, item), "string");
+  const items = [item].concat(Array.from({ length: 100 }, (_, i) => it("n" + i, "ok")));
+  const p1 = Object.fromEntries(items.map((x, i) => [L.customId(i), { status: "ok", ...ans, wrong: i ? [] : [1] }]));
+  const sel = L.selectSecond(items, p1, {}, g);
+  assert.strictEqual(sel.reasons[L.customId(0)], "disagrees-with-baseline");
+  assert.ok(sel.auditIds.length > 0 && sel.auditIds.length < 20);
+  const none = { status: "ok", ...ans, pick: 0 };
+  const r = L.finalize([item], { i000000: none }, { i000000: none }, { i000000: "disagrees-with-baseline" }, g);
+  assert.strictEqual(r.final.length, 1); assert.strictEqual(r.forCody.length, 0);
+  const out = path.join(tmp(), "g.json");
+  g.write(r.final, { out });
+  assert.match(fs.readFileSync(out.replace(".json", ".txt"), "utf8"), /# Read as the wrong word: 1\nintentator \(Jac 1:13\)/);
+});
+
 test("parse items: the test sentences are set aside, never in the training items; same every time", () => {
   const Pi = require(path.join(ROOT, "tools/batch/items/parse.js"));
   const o = { books: ["1-1", "1-2"], scg: 15, summa: 0, test: 4 };

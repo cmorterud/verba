@@ -105,6 +105,7 @@ Batches are asynchronous, so even five requests usually take a few minutes; the 
 | `examples` | `node tools/examples.js candidates out.json` | `tools/examples-review.json`: `{haiku, sonnet, final}` per headword |
 | `senses` | `node tools/batch/items/senses.js` (below) | `tools/douay/review.json`: the sense number chosen and a proposed reordering. It does not edit `tools/corrections.json`: read it, then apply as in `tools/douay/REPORT.md` |
 | `parse` | `node tools/batch/items/parse.js` (below) | `sources/parse/aquinas.json`: a dependency parse per sentence |
+| `greek` | `node tools/batch/items/greek.js` (below) | `tools/greek-review.json` and `.txt`: words read as the wrong word, missing entries and wrong first meanings. Proposals only |
 
 Existing entries in a review file are kept; the same item id is overwritten.
 
@@ -123,6 +124,45 @@ least `--min-uses` times and it has two or more meanings: **2,897 entries** at 8
 time), with the word in `[[brackets]]` and the Douay English. `--cands` keeps only entries where
 `analyze.py` found the first meaning scoring low (412 entries). The estimate for all 2,897 at pass 1 is about
 $0.41 (worst case $3), and pass 2 reads the unsure and disagreeing ones.
+
+### `greek`: the New Testament's words against the Greek
+
+Checks that each word is read as the right word with the right meaning first, by the Greek it translates. It is
+meant to find mistakes like James 1:13 *intentator* (Greek ἀπείραστος), which had no entry and was read as a
+command of *intento*, "point (at)".
+
+```sh
+# once: the Greek (Robinson-Pierpont Byzantine text, public domain) and the Douay-Rheims work files
+git clone --depth 1 https://github.com/byztxt/byzantine-majority-text /tmp/byz
+sh tools/douay/build.sh /tmp/douay-work
+
+# 1. the known mistake: James 1:13 read with the dictionary from before the fix. Haiku should flag intentator.
+git show fc24157c:data.json > /tmp/old-data.json
+node tools/batch/items/greek.js /tmp/byz /tmp/douay-work /tmp/g-old.json --refs "Jac 1:13" --data /tmp/old-data.json
+node tools/batch/batch.js plan greek /tmp/g-old.json --run /tmp/gr-old
+node tools/batch/batch.js sample /tmp/gr-old --n 20 --yes
+cat /tmp/gr-old/sample-pass1/report.txt
+
+# 2. the trial: 300 random items, read by both models, so Haiku's misses can be counted
+node tools/batch/items/greek.js /tmp/byz /tmp/douay-work /tmp/g300.json --sample 300
+node tools/batch/batch.js plan greek /tmp/g300.json --run /tmp/gr300
+node tools/batch/batch.js submit /tmp/gr300 --pass 1 --yes
+node tools/batch/batch.js collect /tmp/gr300 --pass 1 --wait
+node tools/batch/batch.js select /tmp/gr300 --all
+node tools/batch/batch.js submit /tmp/gr300 --pass 2 --yes
+node tools/batch/batch.js collect /tmp/gr300 --pass 2 --wait
+node tools/batch/batch.js finish /tmp/gr300 --out /tmp/gr300/review.json     # read /tmp/gr300/review.txt
+```
+
+- **Items.** An entry's forms are split into groups of five with one verse each, so every form in the New
+  Testament is looked at once: 4,401 entries, 5,625 items. 45 of them are words with no reading at all, many of
+  them scan errors (Mt 21:39 *apprehesumn*). Prepositions, conjunctions, pronouns and numerals are left out.
+- **Verses are paired by length and order**, not by number alone, because the Vulgate divides some chapters
+  differently (Mt 17, Mc 9, Jo 6). A few pairs still take in a neighboring verse, and the prompt says so.
+- **The word is read alone**, without the popup's help from the sentence, so the prompt says to ignore a wrong
+  case or person and report only a wrong word or meaning.
+- **Cost estimate:** the whole New Testament is about $0.85 for Haiku; Sonnet is about half a cent for each item it
+  rereads (about $30 if it read all of them).
 
 ### `parse`: Aquinas sentences, parsed to learn from
 

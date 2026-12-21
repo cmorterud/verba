@@ -133,9 +133,9 @@ function selectSecond(items, pass1, { audit = 0.05, seed = "verba", all = false,
     if (all) why = "all";
     else if (!a || a.status !== "ok") why = "pass1-failed";
     else if (!a.sure) why = "unsure";
-    else if (job && job.differs) { if (job.differs(a, it, rest)) why = "disagrees-with-baseline"; }
-    else if (a.pick === 0) why = "none";
-    else if (it.baseline != null && a.pick !== it.baseline) why = "disagrees-with-baseline";
+    else if (job && job.differs && job.differs(a, it, rest)) why = "disagrees-with-baseline";
+    else if (!(job && job.differs) && a.pick === 0) why = "none";
+    else if (!(job && job.differs) && it.baseline != null && a.pick !== it.baseline) why = "disagrees-with-baseline";
     else if (hash01(seed + "|" + it.id) < audit) { why = "audit"; auditIds.push(it.id); }
     if (why) { ids.push(i); reasons[customId(i)] = why; }
   });
