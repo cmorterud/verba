@@ -869,8 +869,22 @@ function exampleHTML(head) {
   const i = t.indexOf(w);
   return `<div class="pg pex"><b>Example:</b> <span lang="la">${i < 0 ? t : t.slice(0, i) + "<b>" + w + "</b>" + t.slice(i + w.length)}</span> <span class="pn">(${esc(x.r)})</span></div>`;
 }
-// Where two different dictionary words tie or nearly tie (vestrum: "your" from vester, "of you" from vos),
-// no one reading is picked as the right one: one line lists them all, each with its headword.
+const CASE_W = { NOM: "nominative", GEN: "genitive", DAT: "dative", ACC: "accusative", ABL: "ablative", VOC: "vocative", LOC: "locative" };
+const GEND_W = { M: "masculine", F: "feminine", N: "neuter", C: "masculine or feminine" };
+// the forms a dictionary word's readings give this spelling: "neuter nominative/accusative singular; masculine accusative singular"
+function formsOf(items) {
+  const by = new Map();
+  for (const it of items) {
+    const a = it.x ? it.x.a : it.direct;
+    if (!a || !a.case || a.case === "X") continue;
+    const k = (GEND_W[a.gender] || "") + "|" + (a.num === "S" ? "singular" : a.num === "P" ? "plural" : "");
+    if (!by.has(k)) by.set(k, []);
+    if (!by.get(k).includes(a.case)) by.get(k).push(a.case);
+  }
+  return [...by].map(([k, cs]) => { const [g, n] = k.split("|"); return [g, cs.map((c) => CASE_W[c] || c).join("/"), n].filter(Boolean).join(" "); }).slice(0, 3).join("; ");
+}
+// Where two different dictionary words tie or nearly tie (vestrum: "your", "of you"), no one reading is
+// picked as the right one: one line lists the meanings, each with the forms it would be.
 function couldBeHTML(groups) {
   const close = groups.filter((g) => g.best >= groups[0].best - 22);
   if (close.length < 2) return "";
@@ -878,11 +892,12 @@ function couldBeHTML(groups) {
   for (const g of close) {
     const it = g.items.slice().sort((a, b) => b.score - a.score)[0];
     const e = L.describe(it, en).english;
-    const hw = (g.fam ? en.dictionaryForm(g.fam) : headword(it)).text.split(/[ ,/]/)[0];
-    const k = e + "|" + hw;
-    if (e && !seen.has(k)) { seen.add(k); out.push(`“${esc(e)}” <span class="pg">(${esc(hw)})</span>`); }
+    if (!e || seen.has(e)) continue;
+    seen.add(e);
+    const f = formsOf(g.items);
+    out.push(`“${esc(e)}”${f ? ` <span class="pg">(${esc(f)})</span>` : ""}`);
   }
-  return out.length < 2 ? "" : `<p class="pg pcould"><b>Could be:</b> ${out.slice(0, 4).join(" · ")}</p>`;
+  return out.length < 2 ? "" : `<p class="pg pcould"><b>Could be:</b> ${out.slice(0, 4).join(" <span class=\"pg\">or</span> ")}</p>`;
 }
 function popHTML(word, tag, nb, canBreak) {
   let res = en.analyze(word);
