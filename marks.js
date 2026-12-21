@@ -64,7 +64,9 @@
     else if (pos === "PRON") d = "pron";
     else if (pos === "VPAR") d = "ptc";
     else if (pos === "NUM") d = "num";
-    return { c: a.case, n: a.num === "S" ? "sg" : a.num === "P" ? "pl" : "", g: genders, d, p: pos };
+    // ego, tu, nos, vos, se: personal pronouns name people, they do not take a noun's gender
+    const pers = pos === "PRON" && e.a && /^(PERS|REFLEX)$/.test(e.a.kind);
+    return { c: a.case, n: a.num === "S" ? "sg" : a.num === "P" ? "pl" : "", g: genders, d, p: pos, pers: !!pers };
   }
 
   // The sentence's answer (casectx.js) for this word, { c: ["DAT"], n: ["S"] }: drop the readings it rules out,
@@ -206,7 +208,7 @@
     }
     const out = {};
     if (gs.size && gs.size < 3) out.g = ["m", "f", "n"].filter((x) => gs.has(x)).join("/");
-    if (rs.length && rs.every((r) => r.p && r.p !== "N")) {
+    if (rs.length && rs.every((r) => r.p && r.p !== "N" && !r.pers)) {
       out.agr = true;
       if (!rs.some((r) => !r.g)) out.need = [...pairs].sort().map((x) => x.split(" "));
     }
