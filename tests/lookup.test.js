@@ -31,6 +31,10 @@ function first(word) {
 const FORMS = [
   // esse first: its forms collide with nouns (sitis "thirst") and other verbs (estis "you eat")
   ["sum", "sum, esse, fui, futurus", "I am"],
+  // canere "to sing" (2 Chronicles 5:13), not caneo "to be white"; canentes "singing", not the adjective "gray"
+  ["canere", "cano, canere, cani, canitus", "to sing"],
+  ["canentes", "cano, canere, cani, canitus", "singing"],
+  ["canebant", "cano, canere, cani, canitus", "they were singing"],
   ["es", "sum, esse, fui, futurus", "you are"],
   ["estis", "sum, esse, fui, futurus", "you all are"],
   ["sitis", "sum, esse, fui, futurus", "you all may be", "subjunctive"],

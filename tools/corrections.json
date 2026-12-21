@@ -1204,6 +1204,39 @@
     },
     {
       "match": {
+        "stem": "can",
+        "pos": "V",
+        "mean_starts": "be/become covered in white"
+      },
+      "set": {
+        "rank": -35
+      },
+      "why": "canere, canentes = sing (2 Chronicles 5:13, 29:28); caneo (be white/hoary) tied cano on frequency and read first. Only caneo is lowered: a bonus on cano would also lift cantus and canes"
+    },
+    {
+      "match": {
+        "stem": "canens",
+        "pos": "ADJ",
+        "mean_starts": "gray, grayish"
+      },
+      "set": {
+        "rank": -15
+      },
+      "why": "canentes, canentium = singing (participle of cano), not the rare adjective canens 'gray'"
+    },
+    {
+      "match": {
+        "stem": "vic",
+        "pos": "N",
+        "mean_starts": "village; hamlet"
+      },
+      "set": {
+        "rank": 8
+      },
+      "why": "vicis in 'in synagogis, et in vicis' (Matthew 6:2) = streets/villages; vicis 'turn' (nominative singular bonus) read alone with 'the turn'. Within the 'could be' window the popup lists both"
+    },
+    {
+      "match": {
         "stem": "mandat",
         "pos": "N",
         "mean_starts": "order, command, commissio"
