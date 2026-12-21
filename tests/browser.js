@@ -240,6 +240,17 @@ async function main() {
     await pg.click('#vRead [data-mkmode=""]');
   }, { width: 390, height: 844 });
 
+  await check("reader: the popup picks a word's meaning from its sentence (Deo vivo et vero: \"true\", not \"but\")", async (pg) => {
+    const parse = pg.waitForResponse((r) => r.url().endsWith("/bible/parse/1thes.json"));
+    await pg.goto(BASE + "bible/1thes/1/");
+    await pg.waitForSelector("#rText .w");
+    await ready(pg);
+    await (await parse).finished();
+    await pg.waitForFunction(() => { const p = document.querySelector("#rText .w"); return p && sentencePick(p); });
+    const text = await popupOf(pg, word(pg, "#rText", "vero"));
+    assert(/“true”/.test(text) && !/“but/.test(text.split("More")[0]), `vero: the popup says ${JSON.stringify(text.slice(0, 300))}`);
+  });
+
   await check("breakdown: a sentence breaks down from the popup, with no gaps, and grammar terms open", async (pg) => {
     await pg.goto(BASE + "bible/jo/1/");
     await pg.waitForSelector("#rText .w");

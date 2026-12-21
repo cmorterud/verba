@@ -674,21 +674,35 @@ VerbaMarks.setContext((el) => ({ nb: neighbors(el), tag: el.closest("#gText, #sT
 // else from the rules' subjects and objects. Worked out once per paragraph, with the marks.
 const wantCache = new WeakMap();
 function sentenceWant(el) {
+  const at = wordPlace(el), c = at && sentenceCtx(el, at);
+  return (c && c.w[at.i]) || null;
+}
+// What the parse says the word is here, for the popup's choice of reading (casectx.js rescore): { pos, want }
+function sentencePick(el) {
+  const at = wordPlace(el), c = at && sentenceCtx(el, at);
+  return (c && c.t[at.i]) || null;
+}
+function sentenceCtx(el, at) {
   if (!window.VerbaCaseCtx || !en) return null;
   const para = el.closest("[data-k]:not(.w)");
   if (!para) return null;
-  const at = wordPlace(el);
-  const pf = at && parseFiles.get(at.text + "/" + at.book), pieces = pf && pf[at.k];
+  const pf = parseFiles.get(at.text + "/" + at.book), pieces = pf && pf[at.k];
   let c = wantCache.get(para);
   if (!c || c.parsed !== !!pieces) {
-    c = { parsed: !!pieces, w: [] };
+    c = { parsed: !!pieces, w: [], t: [] };
     try {
       const { words, punct } = paraWords(para);
       const rs = words.map((w) => VerbaBreakdown.readings(en, L, en.analyze(w)));
       const covered = new Array(words.length).fill(false);
       for (const p of pieces || []) {
         if (p.t.length !== p.w[1] - p.w[0] + 1 || p.w[1] >= words.length) continue;
-        VerbaCaseCtx.resolveParse(p.t, words.slice(p.w[0], p.w[1] + 1), rs.slice(p.w[0], p.w[1] + 1)).forEach((x, k) => { c.w[p.w[0] + k] = x; covered[p.w[0] + k] = true; });
+        const ws = words.slice(p.w[0], p.w[1] + 1), rds = rs.slice(p.w[0], p.w[1] + 1);
+        const wants = VerbaCaseCtx.resolveParse(p.t, ws, rds);
+        wants.forEach((x, k) => {
+          c.w[p.w[0] + k] = x;
+          c.t[p.w[0] + k] = { pos: p.t[k][2], want: VerbaCaseCtx.prepWant(p.t, ws, rds, wants, k) || x };
+          covered[p.w[0] + k] = true;
+        });
       }
       // sentences the parse leaves out: the rules (not on the verses of a parse, where they would second-guess it)
       for (let i = 0; i < words.length;) {
@@ -696,10 +710,10 @@ function sentenceWant(el) {
         if (!covered.slice(lo, hi + 1).some(Boolean)) VerbaCaseCtx.resolveAuto(VerbaBreakdown.auto(words, rs, punct, lo, hi), words, rs, c.w);
         i = hi + 1;
       }
-    } catch (e) { c.w = []; }
+    } catch (e) { c.w = []; c.t = []; }
     wantCache.set(para, c);
   }
-  return (at && c.w[at.i]) || null;
+  return c;
 }
 function tagAt(at) {
   const t = at && tagFiles.get(at.text + "/" + at.book);
@@ -904,10 +918,13 @@ function couldBeHTML(opts) {
   return `<p class="pbig">${opts.map((o) => `“${esc(o.e)}”`).join(' <span class="pg">or</span> ')}</p>` +
     opts.map((o) => `<p class="pkind">“${esc(o.e)}”${o.f ? ` <span class="pg">is ${termLinks(esc(o.f))}</span>` : ""}</p>`).join("");
 }
-function popHTML(word, tag, nb, canBreak) {
+// tag: the word's context tag (tags.js); pick: what the sentence's parse says it is (sentencePick), where there is no tag
+function popHTML(word, tag, nb, canBreak, pick) {
   let res = en.analyze(word);
-  const tagged = tag ? VerbaTags.apply(en, res, tag) : res;
-  const moved = tagged !== res;
+  const top0 = res[0];
+  let tagged = tag ? VerbaTags.apply(en, res, tag) : res;
+  if (!tag && pick) { const r = VerbaCaseCtx.rescore(res, pick.pos, pick.want); if (r !== res) tagged = r; }
+  const moved = tagged !== res && !(pick && !tag && VerbaTags.sig(en, tagged[0]) === VerbaTags.sig(en, top0));
   res = tagged;
   const n = norm(word);
   let h = `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3 lang="la">${esc(word)}</h3>`;
@@ -1096,7 +1113,7 @@ function openPop(span) {
   span.classList.add("sel");
   if (view === "conf") { const v = span.closest(".v"); if (v && v.id) { cSec = v.id.slice(1); saveConf(); } }
   const pop = $("pop");
-  pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), neighbors(span), !!wordPlace(span)) + scanSection(span)
+  pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), neighbors(span), !!wordPlace(span), sentencePick(span)) + scanSection(span)
     : `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3 lang="la">${esc(span.textContent)}</h3><p class="pg">Loading the dictionary…</p>`;
   pop.hidden = false;
   pop.setAttribute("aria-label", "Word lookup: " + span.textContent);
