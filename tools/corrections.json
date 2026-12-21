@@ -1204,6 +1204,28 @@
     },
     {
       "match": {
+        "stem": "can",
+        "pos": "V",
+        "mean_starts": "be/become covered in white"
+      },
+      "set": {
+        "rank": -35
+      },
+      "why": "canere, canentes = sing (2 Chronicles 5:13, 29:28); caneo (be white/hoary) tied cano on frequency and read first. Only caneo is lowered: a bonus on cano would also lift cantus and canes"
+    },
+    {
+      "match": {
+        "stem": "canens",
+        "pos": "ADJ",
+        "mean_starts": "gray, grayish"
+      },
+      "set": {
+        "rank": -15
+      },
+      "why": "canentes, canentium = singing (participle of cano), not the rare adjective canens 'gray'"
+    },
+    {
+      "match": {
         "stem": "mandat",
         "pos": "N",
         "mean_starts": "order, command, commissio"
