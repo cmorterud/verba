@@ -67,3 +67,12 @@ test("marks: existimate / laudate are commands (verbs), not vocative participles
   // the sentence may still call a participle form a vocative
   assert.deepStrictEqual(M.describe("dilecte", H.en).cases.includes("VOC"), true);
 });
+
+test("casectx: a pronoun the parse calls a modifier is a genitive (James 1:5 \"si quis vestrum\", not vester's nominative)", () => {
+  const { words, w } = want(`
+    Si 2 mark SCONJ
+    quis 2 nsubj PRON
+    indiget -1 root VERB
+    vestrum 1 nmod PRON`);
+  assert.deepStrictEqual(cases(words, w, 3), ["GEN"]);
+});

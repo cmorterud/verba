@@ -869,6 +869,21 @@ function exampleHTML(head) {
   const i = t.indexOf(w);
   return `<div class="pg pex"><b>Example:</b> <span lang="la">${i < 0 ? t : t.slice(0, i) + "<b>" + w + "</b>" + t.slice(i + w.length)}</span> <span class="pn">(${esc(x.r)})</span></div>`;
 }
+// Where two different dictionary words tie or nearly tie (vestrum: "your" from vester, "of you" from vos),
+// no one reading is picked as the right one: one line lists them all, each with its headword.
+function couldBeHTML(groups) {
+  const close = groups.filter((g) => g.best >= groups[0].best - 22);
+  if (close.length < 2) return "";
+  const seen = new Set(), out = [];
+  for (const g of close) {
+    const it = g.items.slice().sort((a, b) => b.score - a.score)[0];
+    const e = L.describe(it, en).english;
+    const hw = (g.fam ? en.dictionaryForm(g.fam) : headword(it)).text.split(/[ ,/]/)[0];
+    const k = e + "|" + hw;
+    if (e && !seen.has(k)) { seen.add(k); out.push(`“${esc(e)}” <span class="pg">(${esc(hw)})</span>`); }
+  }
+  return out.length < 2 ? "" : `<p class="pg pcould"><b>Could be:</b> ${out.slice(0, 4).join(" · ")}</p>`;
+}
 function popHTML(word, tag, nb, canBreak) {
   let res = en.analyze(word);
   const tagged = tag ? VerbaTags.apply(en, res, tag) : res;
@@ -885,7 +900,7 @@ function popHTML(word, tag, nb, canBreak) {
     const top = groups[0].best;
     const show = shownGroups(groups).slice(0, 3);
     const cmp = nb && VerbaLookup.compound(res, nb);
-    h += (cmp ? compoundTopHTML(word, cmp) : popTopHTML(word, groups[0])) + `<details class="pmore"><summary>More</summary>`;
+    h += (cmp ? compoundTopHTML(word, cmp) : popTopHTML(word, groups[0])) + (cmp ? "" : couldBeHTML(groups)) + `<details class="pmore"><summary>More</summary>`;
     h += show.map((g) => {
       const r = g.items[0];
       const hw = g.fam ? en.dictionaryForm(g.fam) : headword(r);

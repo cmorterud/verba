@@ -108,7 +108,9 @@ function resolveParse(tokens, words, readings) {
     } else if (r === "obl" || r === "obl:arg" || r === "obl:tmod" || r === "advmod") {
       keep(i, inCases(pc || ["GEN", "DAT", "ACC", "ABL"]));
     } else if (r === "nmod") {
-      if (pc) keep(i, inCases(pc));
+      // a pronoun the parse calls a modifier ("quis vestrum", "any of you") is the genitive of vos, not an adjective agreeing with its head
+      if (p === "PRON" && !pc && h >= 0 && st[i].some((x) => x.c === "GEN") && R(i).some((x) => x.pos === "PRON" && x.case === "GEN")) keep(i, inCases(["GEN"]));
+      else if (pc) keep(i, inCases(pc));
       else if (h >= 0 && st[h]) keep(i, inCases(["GEN", ...st[h].map((x) => x.c)]));
       else keep(i, inCases(["GEN"]));
     } else if (b === "amod" || b === "det" || b === "nummod" || b === "acl" || b === "appos" || b === "conj" || b === "flat") {
