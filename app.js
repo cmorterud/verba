@@ -885,19 +885,23 @@ function formsOf(items) {
 }
 // Where two different dictionary words tie or nearly tie (vestrum: "your", "of you"), no one reading is
 // picked as the right one: one line lists the meanings, each with the forms it would be.
-function couldBeHTML(groups) {
+function couldBe(groups) {
   const close = groups.filter((g) => g.best >= groups[0].best - 22);
-  if (close.length < 2) return "";
+  if (close.length < 2) return null;
   const seen = new Set(), out = [];
   for (const g of close) {
     const it = g.items.slice().sort((a, b) => b.score - a.score)[0];
-    const e = L.describe(it, en).english;
+    const d = L.describe(it, en), e = d.english;
     if (!e || seen.has(e)) continue;
     seen.add(e);
-    const f = formsOf(g.items);
-    out.push(`“${esc(e)}”${f ? ` <span class="pg">(${esc(f)})</span>` : ""}`);
+    out.push({ e, f: formsOf(g.items) || shortGram(d) });
   }
-  return out.length < 2 ? "" : `<p class="pg pcould"><b>Could be:</b> ${out.slice(0, 4).join(" <span class=\"pg\">or</span> ")}</p>`;
+  return out.length < 2 ? null : out.slice(0, 4);
+}
+// no reading is picked as the right one: the meanings are the heading, each with the forms it would be
+function couldBeHTML(opts) {
+  return `<p class="pbig">${opts.map((o) => `“${esc(o.e)}”`).join(' <span class="pg">or</span> ')}</p>` +
+    opts.map((o) => `<p class="pkind">“${esc(o.e)}”${o.f ? ` <span class="pg">is ${esc(o.f)}</span>` : ""}</p>`).join("");
 }
 function popHTML(word, tag, nb, canBreak) {
   let res = en.analyze(word);
@@ -915,7 +919,8 @@ function popHTML(word, tag, nb, canBreak) {
     const top = groups[0].best;
     const show = shownGroups(groups).slice(0, 3);
     const cmp = nb && VerbaLookup.compound(res, nb);
-    h += (cmp ? compoundTopHTML(word, cmp) : popTopHTML(word, groups[0])) + (cmp ? "" : couldBeHTML(groups)) + `<details class="pmore"><summary>More</summary>`;
+    const opts = cmp ? null : couldBe(groups);
+    h += (cmp ? compoundTopHTML(word, cmp) : opts ? couldBeHTML(opts) : popTopHTML(word, groups[0])) + `<details class="pmore"><summary>More</summary>`;
     h += show.map((g) => {
       const r = g.items[0];
       const hw = g.fam ? en.dictionaryForm(g.fam) : headword(r);
@@ -925,14 +930,14 @@ function popHTML(word, tag, nb, canBreak) {
       // "from dico, dicere..." when the word clicked is another form of the headword, so the
       // headword's meanings and the clicked form's translation below aren't read as one thing
       const from = norm(hw.text.split(/[ ,/]/)[0]) !== n ? `<span class="pg">from</span> ` : "";
-      if (g === groups[0]) {
+      if (g === groups[0] && !opts) {
         // the top lines already show this word's best reading: add only what they leave out
         const all = g.items.slice().sort((a, b) => b.score - a.score);
         const fullMean = g.fam ? g.fam.senses.map((x) => x.mean).join("; ") : mean;
         const sm = L.summary(all[0]);
         const others = all.slice(1, 3);
-        return `<div class="pe">${sm ? `<div class="pc ps">${esc(sm)}</div>` : ""}<div class="pg"><b>All meanings:</b> ${esc(fullMean.length > 300 ? fullMean.slice(0, 300) + "…" : fullMean)}</div>` + exampleHTML(hw.text) +
-          others.map((it) => { const d = L.describe(it, en); return `<div class="pt">or <b>${esc(word)}</b> = “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>`; }).join("") +
+        return `<div class="pe">${sm && !opts ? `<div class="pc ps">${esc(sm)}</div>` : ""}<div class="pg"><b>All meanings:</b> ${esc(fullMean.length > 300 ? fullMean.slice(0, 300) + "…" : fullMean)}</div>` + exampleHTML(hw.text) +
+          (opts ? [] : others).map((it) => { const d = L.describe(it, en); return `<div class="pt">or <b>${esc(word)}</b> = “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>`; }).join("") +
           (all[0].trick || all[0].enclitic ? `<p class="pn">${esc(L.describe(all[0], en).notes[0] || "")}</p>` : "") +
           (all.length > others.length + 1 ? `<p class="pn">+ ${all.length - others.length - 1} more possible ${all.length - others.length - 1 === 1 ? "form" : "forms"} (see full entry)</p>` : "") +
           (moved ? `<p class="pn">First reading chosen for this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
