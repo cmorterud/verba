@@ -256873,5 +256873,18 @@
   "reading": "",
   "by": "Claude Haiku 5.5 (joined the two halves the OCR read across the line end; joined form is in the dictionary)",
   "dispute": "Rom 4:19"
+ },
+ {
+  "leaf": 1198,
+  "bbox": [
+   260,
+   1912,
+   451,
+   1941
+  ],
+  "ocr": "COoronam",
+  "reading": "coronam",
+  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "dispute": "Jac 1:12"
  }
 ]
