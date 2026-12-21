@@ -52,6 +52,7 @@
 
   function Engine(data) {
     this.rank = data.r || {};
+    this.yields = data.y || {};
     this.entries = data.e.map((e, id) => ({
       id,
       stems: e[0],
@@ -523,8 +524,30 @@
     res = res.concat(gerunds(res));
     for (const r of res) r.score = this.score(r);
     if (/e$/.test(w)) adverbInE(res);
+    this.stepBack(w, res);
     res.sort((a, b) => b.score - a.score);
     return res;
+  };
+  // Readings a reader does not need offered next to the likely one:
+  // - a word tools/corrections.json says yields to another of the same form (populus: "the people",
+  //   not "the poplar tree"). Only this form is lowered; the word's other forms keep their score.
+  // - a word plus -que, -ne... where the form is a common word of its own (domine "O Lord!", not
+  //   "of the house?"; atque "and", not "and but").
+  Engine.prototype.stepBack = function (w, res) {
+    const plain = res.filter((r) => !r.enclitic && !r.trick && !(r.x && r.x.pos === "SUPINE"));
+    const has = new Set(plain.filter((r) => r.e).map((r) => r.e.id));
+    const start = new Map(res.map((r) => [r, r.score]));
+    const best = (ids) => Math.max(...plain.filter((r) => r.e && ids.includes(r.e.id)).map((r) => start.get(r)));
+    const own = plain.some((r) => r.score >= 62);
+    for (const r of res) {
+      if (r.enclitic) { if (own && ["que", "ne", "ue", "cumque"].includes(r.enclitic.text)) r.score -= 20; continue; }
+      if (!r.e) continue;
+      for (const [to, forms, by] of this.yields[r.e.id] || []) {
+        if (forms.length && !forms.includes(w)) continue;
+        if (to.length && !to.some((id) => has.has(id))) continue;
+        r.score = by ? r.score - by : to.length ? Math.min(r.score, best(to) - 30) : r.score - 40;
+      }
+    }
   };
   // The gerund (movendo "by moving", essendi "of being") is spelled like the neuter singular of the
   // gerundive, which is all Whitaker lists; each such reading gets a gerund twin (x.a.gerund).
@@ -568,7 +591,15 @@
     if (r.e && this.rank[r.e.id] && !r.enclitic) s += this.rank[r.e.id];
     // A noun's own dictionary form (nominative singular) is almost always what the reader means:
     // patientia = "patience", not the neuter plural of the participle patiens.
-    if (r.x && r.x.pos === "N" && r.x.a.case === "NOM" && r.x.a.num === "S" && !r.enclitic) s += 15;
+    if (r.x && r.x.pos === "N" && r.x.a.case === "NOM" && r.x.a.num === "S" && !r.enclitic && r.x.age === "X") s += 15; // not an archaic one (inimicos = inimicus)
+    // Iudaei: a people is named in the plural ("the Jews") more than one of them in the genitive
+    if (r.x && r.x.pos === "N" && r.e && r.e.a.kind === "G" && r.x.a.num === "P") s += 1;
+    // qua: the relative ("by which") before the indefinite of si qua ("any")
+    if (r.x && r.x.pos === "PRON" && r.x.end === "a" && r.x.a.num === "S" && r.e && r.e.stems[0] === "qu" && r.e.pos === "PRON" && !r.pack && r.e.a.kind !== "REL") s -= 6;
+    // a plural is hardly ever a locative (Iudaeis "to the Jews", not "at/in")
+    if (r.x && r.x.a.case === "LOC" && r.x.a.num === "P") s -= 5;
+    // the supine is rare, and always spelled like the far commoner participle or a noun (factum, conspectu)
+    if (r.x && r.x.pos === "SUPINE") s -= 25;
     // a lone -ndo/-ndi is more often the gerund; -ndum more often the gerundive (dicendum est)
     // (the ablative, "by ___ing", before the rarer dative)
     if (r.x && r.x.pos === "VPAR") s -= !r.x.a.gerund ? 3 : { ABL: 0.5, GEN: 1, DAT: 1.5 }[r.x.a.case] || 4;
