@@ -894,14 +894,15 @@ function couldBe(groups) {
     const d = L.describe(it, en), e = d.english;
     if (!e || seen.has(e)) continue;
     seen.add(e);
-    out.push({ e, f: formsOf(g.items) || shortGram(d) });
+    const ptc = it.x && it.x.pos === "VPAR" ? "a participle (a verb used as an adjective): " : "";
+    out.push({ e, f: ptc + (formsOf(g.items) || shortGram(d)) });
   }
   return out.length < 2 ? null : out.slice(0, 4);
 }
 // no reading is picked as the right one: the meanings are the heading, each with the forms it would be
 function couldBeHTML(opts) {
   return `<p class="pbig">${opts.map((o) => `“${esc(o.e)}”`).join(' <span class="pg">or</span> ')}</p>` +
-    opts.map((o) => `<p class="pkind">“${esc(o.e)}”${o.f ? ` <span class="pg">is ${esc(o.f)}</span>` : ""}</p>`).join("");
+    opts.map((o) => `<p class="pkind">“${esc(o.e)}”${o.f ? ` <span class="pg">is ${termLinks(esc(o.f))}</span>` : ""}</p>`).join("");
 }
 function popHTML(word, tag, nb, canBreak) {
   let res = en.analyze(word);
