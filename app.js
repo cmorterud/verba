@@ -871,6 +871,7 @@ function exampleHTML(head) {
 }
 // Where two different dictionary words tie or nearly tie (vestrum: "your" from vester, "of you" from vos),
 // no one reading is picked as the right one: one line lists them all, each with its headword.
+const POS_NAME = { N: "noun", ADJ: "adjective", PRON: "pronoun", NUM: "number", V: "verb", VPAR: "participle", SUPINE: "supine", ADV: "adverb", PREP: "preposition", CONJ: "conjunction", INTERJ: "interjection" };
 function couldBeHTML(groups) {
   const close = groups.filter((g) => g.best >= groups[0].best - 22);
   if (close.length < 2) return "";
@@ -880,9 +881,10 @@ function couldBeHTML(groups) {
     const e = L.describe(it, en).english;
     const hw = (g.fam ? en.dictionaryForm(g.fam) : headword(it)).text.split(/[ ,/]/)[0];
     const k = e + "|" + hw;
-    if (e && !seen.has(k)) { seen.add(k); out.push(`“${esc(e)}” <span class="pg">(${esc(hw)})</span>`); }
+    const pos = POS_NAME[it.x ? it.x.pos : it.u ? it.u.pos : it.e.pos] || "word";
+    if (e && !seen.has(k)) { seen.add(k); out.push(`“${esc(e)}” <span class="pg">(${pos} <i>${esc(hw)}</i>)</span>`); }
   }
-  return out.length < 2 ? "" : `<p class="pg pcould"><b>Could be:</b> ${out.slice(0, 4).join(" · ")}</p>`;
+  return out.length < 2 ? "" : `<p class="pg pcould"><b>Could be:</b> ${out.slice(0, 4).join(" <span class=\"pg\">or</span> ")}</p>`;
 }
 function popHTML(word, tag, nb, canBreak) {
   let res = en.analyze(word);
