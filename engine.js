@@ -384,7 +384,7 @@
   };
 
   // Spelling rules ported from Whitaker's WORDS (TRICKS, syncope, prefix assimilation)
-  const ANY_TRICKS = [["ae", "e"], ["bul", "bol"], ["bol", "bul"], ["cl", "cul"], ["cu", "quu"], ["f", "ph"], ["ph", "f"], ["h", ""], ["oe", "e"], ["uul", "uol"], ["uol", "uul"], ["md", "nd"], ["mpt", "mt"], ["mps", "ms"]];
+  const ANY_TRICKS = [["ae", "e"], ["bul", "bol"], ["bol", "bul"], ["cl", "cul"], ["cu", "quu"], ["quu", "cu"], ["f", "ph"], ["ph", "f"], ["h", ""], ["oe", "e"], ["uul", "uol"], ["uol", "uul"], ["md", "nd"], ["mpt", "mt"], ["mps", "ms"]];
   const START_TRICKS = [
     ["adgn", "agn"], ["agn", "adgn"], ["adsc", "asc"], ["asc", "adsc"], ["adsp", "asp"], ["asp", "adsp"], ["arqu", "arcu"], ["ae", "e"], ["al", "hal"], ["am", "ham"], ["ar", "har"], ["aur", "or"],
     ["dampn", "damn"], ["dir", "disr"], ["dir", "der"], ["del", "dil"], ["ecf", "eff"], ["ecs", "exs"], ["es", "ess"], ["ess", "es"], ["ex", "exs"], ["eid", "id"], ["el", "hel"], ["e", "ae"],
@@ -458,7 +458,7 @@
       if (w[i] === w[i + 1]) dbl.push(w.slice(0, i) + w.slice(i + 1)); // nummularius <- numularius
       else if ("aeiou".includes(w[i - 1]) && "aeiour".includes(w[i + 1])) dbl.push(w.slice(0, i + 1) + w[i] + w.slice(i + 1)); // reperit -> repperit
     }
-    r = tryList(ANY_TRICKS.flatMap(([a, b]) => subsAll(w, a, b)).concat(dbl), "spelling");
+    r = tryList(ANY_TRICKS.flatMap(([a, b]) => subsAll(w, a, b)).concat(dbl, w.endsWith("y") ? [] : subsAll(w, "y", "i")), "spelling"); // y for i: lacryma, hyems (no Latin word ends in y)
     if (r.length) return r;
     r = tryList(START_TRICKS.filter(([a]) => w.startsWith(a)).map(([a, b]) => b + w.slice(a.length)), "spelling");
     if (r.length) return r;

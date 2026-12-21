@@ -68,4 +68,9 @@ test("texts: well-known verses read as printed", () => {
   const plain = (t) => T.words(t).join(" ");
   assert.strictEqual(plain(verse("jo", 1, 1)), "In principio erat verbum et verbum erat apud Deum et Deus erat Verbum");
   assert.strictEqual(plain(verse("gn", 1, 1)), "In principio creavit Deus cælum et terram");
+  // words the OCR had cut at a line end, or run together, or taken from the margin
+  assert.match(plain(verse("mt", 16, 21)), / ire Ierosolymam et /);
+  assert.match(plain(verse("act", 19, 24)), /^Demetrius enim quidam /);
+  assert.match(plain(verse("jo", 4, 45)), / vidissent quæ fecerat /);
+  assert.match(plain(verse("jr", 24, 8)), / reliquos de Ierusalem /);
 });
