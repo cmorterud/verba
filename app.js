@@ -869,24 +869,26 @@ function exampleHTML(head) {
   const i = t.indexOf(w);
   return `<div class="pg pex"><b>Example:</b> <span lang="la">${i < 0 ? t : t.slice(0, i) + "<b>" + w + "</b>" + t.slice(i + w.length)}</span> <span class="pn">(${esc(x.r)})</span></div>`;
 }
-function popHTML(word, tag, nb, canBreak, want) {
+// Where two different dictionary words tie or nearly tie (vestrum: "your" from vester, "of you" from vos),
+// no one reading is picked as the right one: one line lists them all, each with its headword.
+function couldBeHTML(groups) {
+  const close = groups.filter((g) => g.best >= groups[0].best - 22);
+  if (close.length < 2) return "";
+  const seen = new Set(), out = [];
+  for (const g of close) {
+    const it = g.items.slice().sort((a, b) => b.score - a.score)[0];
+    const e = L.describe(it, en).english;
+    const hw = (g.fam ? en.dictionaryForm(g.fam) : headword(it)).text.split(/[ ,/]/)[0];
+    const k = e + "|" + hw;
+    if (e && !seen.has(k)) { seen.add(k); out.push(`“${esc(e)}” <span class="pg">(${esc(hw)})</span>`); }
+  }
+  return out.length < 2 ? "" : `<p class="pg pcould"><b>Could be:</b> ${out.slice(0, 4).join(" · ")}</p>`;
+}
+function popHTML(word, tag, nb, canBreak) {
   let res = en.analyze(word);
   const tagged = tag ? VerbaTags.apply(en, res, tag) : res;
-  let moved = tagged !== res;
+  const moved = tagged !== res;
   res = tagged;
-  // no context tag (the Bible has none): the sentence's parse may still say which case this word is in
-  // (casectx.js), so readings that fit it go first, as a tag's reading would
-  let fromParse = false;
-  if (!moved && want && want.c && res.length > 1) {
-    const fits = (r) => { const a = r.x ? r.x.a : r.direct; return a && want.c.includes(a.case) && (!want.n || !a.num || a.num === "X" || want.n.includes(a.num)); };
-    const fit = res.filter(fits);
-    if (fit.length && fit.length < res.length) {
-      const top = Math.max(...res.map((r) => r.score));
-      for (const r of fit) r.score = top + 1;
-      res = fit.concat(res.filter((r) => !fit.includes(r)));
-      moved = fromParse = true;
-    }
-  }
   const n = norm(word);
   let h = `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3 lang="la">${esc(word)}</h3>`;
   if (!res.length) {
@@ -898,7 +900,7 @@ function popHTML(word, tag, nb, canBreak, want) {
     const top = groups[0].best;
     const show = shownGroups(groups).slice(0, 3);
     const cmp = nb && VerbaLookup.compound(res, nb);
-    h += (cmp ? compoundTopHTML(word, cmp) : popTopHTML(word, groups[0])) + `<details class="pmore"><summary>More</summary>`;
+    h += (cmp ? compoundTopHTML(word, cmp) : popTopHTML(word, groups[0])) + (cmp ? "" : couldBeHTML(groups)) + `<details class="pmore"><summary>More</summary>`;
     h += show.map((g) => {
       const r = g.items[0];
       const hw = g.fam ? en.dictionaryForm(g.fam) : headword(r);
@@ -918,13 +920,13 @@ function popHTML(word, tag, nb, canBreak, want) {
           others.map((it) => { const d = L.describe(it, en); return `<div class="pt">or <b>${esc(word)}</b> = “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>`; }).join("") +
           (all[0].trick || all[0].enclitic ? `<p class="pn">${esc(L.describe(all[0], en).notes[0] || "")}</p>` : "") +
           (all.length > others.length + 1 ? `<p class="pn">+ ${all.length - others.length - 1} more possible ${all.length - others.length - 1 === 1 ? "form" : "forms"} (see full entry)</p>` : "") +
-          (moved ? `<p class="pn">First reading chosen for this sentence${fromParse ? " from its grammar" : ""} (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
+          (moved ? `<p class="pn">First reading chosen for this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
       }
       return `<div class="pe"><div>${from}<b>${esc(hw.text)}</b>${hw.note ? ` <span class="pg">· ${esc(hw.note)}</span>` : ""}</div><div class="pg">${esc(mean.length > 140 ? mean.slice(0, 140) + "…" : mean)}</div>` +
         items.map((it) => { const d = L.describe(it, en); const sm = many ? "" : L.summary(it); return `<div class="pt"><b>${esc(word)}</b> = “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>${sm ? `<div class="pc ps">${esc(sm)}</div>` : ""}`; }).join("") +
         (g.items[0].trick || g.items[0].enclitic ? `<p class="pn">${esc(L.describe(g.items[0], en).notes[0] || "")}</p>` : "") +
         (g.items.length > items.length ? `<p class="pn">+ ${g.items.length - items.length} more possible ${g.items.length - items.length === 1 ? "form" : "forms"} (see full entry)</p>` : "") +
-        (moved && g === groups[0] ? `<p class="pn">First reading chosen for this sentence${fromParse ? " from its grammar" : ""} (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
+        (moved && g === groups[0] ? `<p class="pn">First reading chosen for this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
     }).join("");
     if (groups.length > show.length) h += `<p class="pn">${groups.length - show.length} other possible ${groups.length - show.length === 1 ? "word" : "words"}</p>`;
     h += `</details>`;
@@ -1073,7 +1075,7 @@ function openPop(span) {
   span.classList.add("sel");
   if (view === "conf") { const v = span.closest(".v"); if (v && v.id) { cSec = v.id.slice(1); saveConf(); } }
   const pop = $("pop");
-  pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), neighbors(span), !!wordPlace(span), sentenceWant(span)) + scanSection(span)
+  pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), neighbors(span), !!wordPlace(span)) + scanSection(span)
     : `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3 lang="la">${esc(span.textContent)}</h3><p class="pg">Loading the dictionary…</p>`;
   pop.hidden = false;
   pop.setAttribute("aria-label", "Word lookup: " + span.textContent);
