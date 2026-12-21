@@ -1226,6 +1226,17 @@
     },
     {
       "match": {
+        "stem": "vic",
+        "pos": "N",
+        "mean_starts": "village; hamlet"
+      },
+      "set": {
+        "rank": 8
+      },
+      "why": "vicis in 'in synagogis, et in vicis' (Matthew 6:2) = streets/villages; vicis 'turn' (nominative singular bonus) read alone with 'the turn'. Within the 'could be' window the popup lists both"
+    },
+    {
+      "match": {
         "stem": "mandat",
         "pos": "N",
         "mean_starts": "order, command, commissio"
