@@ -31,6 +31,8 @@ function first(word) {
 const FORMS = [
   // esse first: its forms collide with nouns (sitis "thirst") and other verbs (estis "you eat")
   ["sum", "sum, esse, fui, futurus", "I am"],
+  // James 1:13 intentator (Greek apeirastos): missing from Whitaker, read as an imperative of intento "point"
+  ["intentator", "intentator, intentatoris", "the one who cannot be tempted (as the subject)"],
   // canere "to sing" (2 Chronicles 5:13), not caneo "to be white"; canentes "singing", not the adjective "gray"
   ["canere", "cano, canere, cani, canitus", "to sing"],
   ["canentes", "cano, canere, cani, canitus", "singing"],
