@@ -8193,6 +8193,10 @@
   ],
   "add": [
     {
+      "dictline": "intentator         intentator                                               N      3 1 M P   E E X E S one who cannot be tempted; (Vulg. Jas 1:13 'Deus intentator malorum est' = God is not tempted by evil, Greek apeirastos; DR: not a tempter of evils);",
+      "why": "James 1:13 intentator (Greek apeirastos): Whitaker has no entry, so the form read as an imperative of intento 'point (at)'"
+    },
+    {
       "dictline": "qu                 zzz                                                      PRON   1 8 REL          X X X A O who; that; which, what; of which kind/degree; person/thing/time/point that;",
       "why": "Whitaker gives the neuter plural quae only to the indefinite/adjectival qui, so 'quae' (which things) read 'anyone'"
     },
