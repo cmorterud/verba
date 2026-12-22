@@ -257,7 +257,9 @@ def join_split_headings(page):
     """A question heading set large that reorder_columns.py split at the gutter
     ("QUAESTIO" left, "TRIGESIMA" right; the ornament before it read as letters): the
     left half becomes the heading, with the whole text in line["heading_text"], and the
-    right half a heading line. {line index: class}."""
+    right half a heading line. For an article's ("ARTICULUS" left, "SECUNDUS" right) the
+    right half is the heading, since the left one is read before the right column above
+    it. {line index: class}."""
     lines = page.get("lines", [])
     scale = page_scale(page)
     tall = [i for i, l in enumerate(lines) if l["words"] and max(w[4] - w[2] for w in l["words"]) * scale >= 55
@@ -277,7 +279,21 @@ def join_split_headings(page):
                 lines[i]["heading_text"] = "QUAESTIO " + line_text(lines[j])
                 out[i], out[j] = "quaestio", "heading"
                 break
+    for i, l in enumerate(lines):
+        t = line_text(l)
+        if l.get("block") != "left" or not is_article_heading(t) or heading_number(t, "ARTICULUS", "M")[1] is not None:
+            continue
+        for j, r in enumerate(lines):
+            if r.get("block") == "right" and abs(r["bbox"][1] - l["bbox"][1]) <= 20 and \
+                    ordinal_value(line_text(r), ORDINAL_M) is not None:
+                r["heading_text"] = "ARTICULUS " + line_text(r)
+                out[i], out[j] = "speck", "articulus"
+                break
     return out
+
+
+# the Supplement's article headings, with the title run in ("ART. III. UTRUM ...", "ARTT. II. UrRUM ...")
+RUN_IN_HEADING = re.compile(r"^[\W\d]{0,4}A\W?R\W?T.{0,12}U[TRr]{1,3}UM\b")
 
 
 def classify_page(page):
@@ -311,12 +327,14 @@ def classify_page(page):
             continue
         if l["bbox"][2] - l["bbox"][0] > 700 and len(l["words"]) >= 5 and caps_ratio(line_text(l)) < 0.5:
             body_top = l["bbox"][1] if body_top is None else min(body_top, l["bbox"][1])
-    # a question's heading high on the page: its title and article count below it are
-    # in the top band too, but not the running head
+    # a question's or an article's heading high on the page: its title (and article count)
+    # below it is in the top band too, but not the running head
     heading_y = None
     for i, l in enumerate(lines):
         text = joined.get(i) and l.get("heading_text") or line_text(l)
-        if QUAESTIO.match(text) and heading_number(text, "QUAESTIO", "F")[1] is not None or joined.get(i) == "quaestio":
+        if QUAESTIO.match(text) and heading_number(text, "QUAESTIO", "F")[1] is not None or \
+                ARTICULUS.match(text) and heading_number(text, "ARTICULUS", "M")[1] is not None or \
+                joined.get(i) in ("quaestio", "articulus"):
             heading_y = l["bbox"][3] if heading_y is None else min(heading_y, l["bbox"][3])
     for i, l in enumerate(lines):
         b = l.get("block") or "none"
@@ -328,7 +346,10 @@ def classify_page(page):
         if b.startswith("margin"):
             out.append((i, "margin"))
             continue
-        if i in specks:
+        if l.get("by_hand") and (caps_ratio(text) <= 0.7 or "PROCEDITUR" in text):
+            out.append((i, "thomas"))  # Thomas's text, read by eye (summa-fixes.json)
+            continue
+        if i in specks or l.get("refs"):  # the references under an article's title
             out.append((i, "speck"))
             continue
         # a heading with its number, or a bare "QUAESTIO" set large (its number on the next
@@ -342,7 +363,7 @@ def classify_page(page):
             out.append((i, "head"))
             continue
         if y0 < 0.12 * height and (body_top is None or y1 <= body_top + 10) and not numbered and \
-                (heading_y is None or y0 < heading_y) and (
+                not RUN_IN_HEADING.match(text) and (heading_y is None or y0 < heading_y - 10) and (
                 re.search(r"QUAEST|ARTIC|^\d+$|\d+$|^\d+", text) or caps_ratio(text) > 0.6 or len(text) <= 4):
             out.append((i, "head"))
             continue
