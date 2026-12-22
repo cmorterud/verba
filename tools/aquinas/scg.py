@@ -801,6 +801,8 @@ def apply_opening(out, words, fix, rep):
         return
     if fix.get("title"):
         out["title"] = fix["title"]
+    if fix.get("motto"):
+        out["motto"] = fix["motto"]
     for _ in range(fix.get("drop_paras", 0)):
         if len(out["paras"]) > 1:
             out["paras"].pop(0)
