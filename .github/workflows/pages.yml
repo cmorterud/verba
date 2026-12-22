@@ -7,8 +7,9 @@
 # Needs, once: Settings > Pages > Build and deployment > Source: "GitHub Actions".
 # On pull requests the site is only built and checked (tests/check-site.js): every page is there,
 # whole, in the sitemap, and every link inside the site leads somewhere; then tests/browser.js opens
-# it in Chromium and reads it as a reader would (popups, case colors, breakdowns, word list, phone
-# screens). A failed check stops the deploy; on push to main the unit tests run first and gate it too.
+# it in Chromium, Firefox and WebKit (Safari's engine) and reads it as a reader would (popups, case
+# colors, breakdowns, word list, phone screens). A failed check in any of them
+# stops the deploy; on push to main the unit tests run first and gate it too.
 name: Deploy the site
 
 on:
@@ -95,8 +96,51 @@ jobs:
         with:
           path: _site
 
+  # The same checks in the other browsers people read with, beside the build so the deploy doesn't
+  # take longer. Each builds the site itself, which is quicker than passing half a gigabyte along.
+  browsers:
+    name: ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            assets
+            bible
+            confessions
+            summa
+            scg
+            tools
+            tests
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the site
+        run: node tools/site/build.js _site
+
+      - name: Install the browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.66.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Read the site in ${{ matrix.browser }}
+        run: node tests/browser.js _site --browser=${{ matrix.browser }}
+
+      # also after a failure above, so one run shows everything that is wrong in this browser
+      - name: Check keyboard, zoom and touch
+        if: ${{ !cancelled() }}
+        run: node tests/a11y.js _site --browser=${{ matrix.browser }}
+
   deploy:
-    needs: build
+    needs: [build, browsers]
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions:

@@ -1,5 +1,5 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-// The built site in a real browser (Chromium, through Playwright): what a reader does, done the
+// The built site in a real browser (Chromium, Firefox or WebKit, Safari's engine, through Playwright): what a reader does, done the
 // way a reader does it. Each reader opens and draws its text; tapping a word opens a popup that
 // reads as English and fits on the screen; the case colors, the hints and the sentence breakdown
 // switch on and mark the words; the dictionary, the word list and the grammar tab work; a phone
@@ -10,17 +10,13 @@
 // (the fonts, the visit counter and the scan images are blocked), so the run is the same each time.
 // .github/workflows/pages.yml runs it on pull requests after tests/check-site.js. About a minute.
 //
-// usage: node tools/site/build.js _site && node tests/browser.js [_site]
-//   needs Playwright and its Chromium: npm install --no-save playwright && npx playwright install chromium
+// usage: node tools/site/build.js _site && node tests/browser.js [_site] [--browser=firefox|webkit]
+//   needs Playwright and the browser: npm install --no-save playwright && npx playwright install chromium firefox webkit
 "use strict";
 const fs = require("fs"), path = require("path"), http = require("http");
 
-const DIR = path.resolve(process.argv[2] || path.join(__dirname, "..", "_site"));
-let chromium;
-try { ({ chromium } = require("playwright")); } catch (e) {
-  console.error("Playwright is not installed: npm install --no-save playwright && npx playwright install chromium");
-  process.exit(2);
-}
+const { NAME, launch, PHONE, siteDir } = require("./lib/browsers");
+const DIR = path.resolve(siteDir(path.join(__dirname, "..", "_site")));
 if (!fs.existsSync(path.join(DIR, "index.html"))) { console.error(`no built site in ${DIR} (node tools/site/build.js ${DIR})`); process.exit(2); }
 
 // ---------- a static server for the build folder, as GitHub Pages serves it ----------
@@ -49,12 +45,16 @@ let browser, BASE;
 // what a popup or panel must never show
 const BROKEN = /\bundefined\b|\bNaN\b|\[object|“”|\bnull\b/;
 
-async function page(width = 1280, height = 900) {
-  const ctx = await browser.newContext({ viewport: { width, height } });
+// a browser's complaint about something this run itself blocked (an address on the internet)
+const blocked = (m) => { const u = m.location().url || ""; return /net::ERR_FAILED/.test(m.text()) || (/^https?:/.test(u) && !u.startsWith(BASE)); };
+
+async function page(phone) {
+  const ctx = await browser.newContext(phone ? PHONE : { viewport: { width: 1280, height: 900 } });
   const pg = await ctx.newPage();
+  pg.phone = !!phone;
   pg.problems = [];
   pg.on("pageerror", (e) => pg.problems.push(`script error: ${e.message}`));
-  pg.on("console", (m) => { if (m.type() === "error" && !/net::ERR_FAILED/.test(m.text())) pg.problems.push(`console error: ${m.text()}`); });
+  pg.on("console", (m) => { if (m.type() === "error" && !blocked(m)) pg.problems.push(`console error: ${m.text()}`); });
   pg.on("response", (r) => { if (r.url().startsWith(BASE) && r.status() >= 400) pg.problems.push(`${r.status()} for ${r.url().slice(BASE.length)}`); });
   // nothing from the internet: fonts, the visit counter, scan images
   await pg.route((u) => !u.href.startsWith(BASE), (r) => r.abort());
@@ -67,7 +67,7 @@ async function ready(pg) {
   await pg.waitForFunction(() => typeof popHTML === "function" && (() => { try { return /pbig/.test(popHTML("est", null, null, false)); } catch (e) { return false; } })(), null, { timeout: 60000 });
 }
 async function check(name, fn, opts = {}) {
-  const pg = await page(opts.width, opts.height);
+  const pg = await page(opts.phone);
   const t = Date.now();
   try {
     await fn(pg);
@@ -83,7 +83,7 @@ const assert = (ok, msg) => { if (!ok) throw new Error(msg); };
 const word = (pg, sel, text) => pg.locator(`${sel} .w`, { hasText: new RegExp(`^${text}$`) }).first();
 
 async function popupOf(pg, el) {
-  await el.click();
+  await (pg.phone ? el.tap() : el.click());
   await pg.waitForSelector("#pop:not([hidden]) .pbig, #pop:not([hidden]) .pg", { timeout: 15000 });
   return pg.innerText("#pop");
 }
@@ -131,7 +131,7 @@ const READERS = [
 async function main() {
   const server = await serve();
   BASE = `http://127.0.0.1:${server.address().port}/`;
-  browser = await chromium.launch();
+  browser = await launch();
   const t0 = Date.now();
 
   for (const [addr, sel, w, means, title] of READERS) {
@@ -238,7 +238,7 @@ async function main() {
     await pg.waitForTimeout(300);
     await noSideScroll(pg, "Psalm 22 with hints");
     await pg.click('#vRead [data-mkmode=""]');
-  }, { width: 390, height: 844 });
+  }, { phone: true });
 
   await check("reader: the popup picks a word's meaning from its sentence (Deo vivo et vero: \"true\", not \"but\")", async (pg) => {
     const parse = pg.waitForResponse((r) => r.url().endsWith("/bible/parse/1thes.json"));
@@ -346,7 +346,7 @@ async function main() {
         await popupOnScreen(pg);
         await noSideScroll(pg, `${addr} with the popup open`);
       }
-    }, { width: 390, height: 844 });
+    }, { phone: true });
   }
 
   await check("404: an unknown address gets the site's not-found page", async (pg) => {
@@ -357,11 +357,12 @@ async function main() {
     pg.problems = pg.problems.filter((p) => !/^404 for no\/such\/page|status of 404/.test(p));
   });
 
+  const version = browser.version();
   await browser.close();
   server.close();
   for (const [ok, name, ms, err] of results) console.log(`${ok ? "ok  " : "FAIL"} ${name} (${(ms / 1000).toFixed(1)} s)${err ? "\n    " + err : ""}`);
   const failed = results.filter((r) => !r[0]).length;
-  console.log(`\n${results.length - failed} of ${results.length} browser checks passed in ${Math.round((Date.now() - t0) / 1000)} s`);
+  console.log(`\n${results.length - failed} of ${results.length} checks passed in ${NAME} ${version} in ${Math.round((Date.now() - t0) / 1000)} s`);
   process.exit(failed ? 1 : 0);
 }
 main().catch((e) => { console.error(e); process.exit(1); });
