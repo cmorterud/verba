@@ -307,7 +307,7 @@ const FUNCTION_WORDS = [
   ["iste", "this"], ["isti", "these"], ["istis", "to/for these"], ["hi", "these"], ["hic", "this"], ["illae", "those"], ["ille", "that"],
   ["quidam", "some / a certain"], ["quaedam", "a certain / some"], ["quosdam", "some"], ["cuiusdam", "of a certain"], ["quiddam", "a certain thing"],
   ["qui", "who"], ["quae", "which / who"], ["quam", "which / whom"], ["quem", "whom / which"], ["cuius", "whose / of which"], ["quod", "which, what"],
-  ["sive", "or / whether"], ["seu", "or"], ["prae", "because of / above"], ["o", "O"], ["Heli", "Heli"], ["Eli", "My God"],
+  ["sive", "or / whether"], ["seu", "or"], ["prae", "because of / above"], ["o", "O"], ["quæsumus", "we beg"], ["querulosi", "complaining"], ["Heli", "Heli"], ["Eli", "My God"],
   ["quodlibet", "any"], ["cuilibet", "to/for any"], ["quaecumque", "whatever"], ["quemcumque", "whoever"], ["aliquis", "someone / anyone"],
 ];
 for (const [form, english] of FUNCTION_WORDS)

@@ -259504,5 +259504,46 @@
   "by": "Claude Opus 5.6 (read from the page image)",
   "note": "two words set close together",
   "dispute": "Pr 14:2"
+ },
+ {
+  "leaf": 531,
+  "bbox": [
+   873,
+   2926,
+   969,
+   2967
+  ],
+  "ocr": "meéi:",
+  "reading": "mei:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Ps 40:5"
+ },
+ {
+  "leaf": 810,
+  "bbox": [
+   1974,
+   3353,
+   2196,
+   3388
+  ],
+  "ocr": "testamen-",
+  "reading": "testamentum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its second half on the next page",
+  "dispute": "Bar 2:35"
+ },
+ {
+  "leaf": 811,
+  "bbox": [
+   113,
+   212,
+   202,
+   247
+  ],
+  "ocr": "tum",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a page end",
+  "dispute": "Bar 2:35"
  }
 ]
