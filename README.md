@@ -232,7 +232,13 @@ What they catch:
 
 ## Link previews
 
-`assets/og.png` (1200x630) is the image shown when the site is shared, set by the `og:` tags in `index.html`. To use it for the GitHub repo too, upload it under Settings > General > Social preview.
+`assets/og.png` (1200x630) is the picture shown when the site is shared, set by the `og:` tags in `index.html`. `.github/social-preview.png` (1280x640) is the one for the GitHub repo. Both are taken from the built site, so make them again when the reader or the popup changes its look:
+
+```sh
+node tools/site/build.js /tmp/site && node tools/preview/make.js /tmp/site
+```
+
+Then raise the `?v=` number on `og:image` in `index.html`, so apps that kept the old picture fetch the new one. GitHub's has to be uploaded by hand, under Settings > General > Social preview.
 
 ---
 
