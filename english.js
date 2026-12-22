@@ -494,7 +494,7 @@
         english = nounPhrase(gloss, a, proper);
       } else if (pos === "ADJ") {
         const adj = gloss;
-        const IC = { good: ["better", "best"], bad: ["worse", "worst"], great: ["greater", "greatest"], big: ["bigger", "biggest"], large: ["larger", "largest"], small: ["smaller", "smallest"], little: ["less", "least"], many: ["more", "most"], much: ["more", "most"] };
+        const IC = { good: ["better", "best"], bad: ["worse", "worst"], great: ["greater", "greatest"], big: ["bigger", "biggest"], large: ["larger", "largest"], small: ["smaller", "smallest"], little: ["less", "least"], early: ["earlier", "earliest"], previous: ["earlier", "first"], many: ["more", "most"], much: ["more", "most"] };
         const ic = IC[adj.toLowerCase()];
         english = a.comp === "COMP" ? (ic ? ic[0] : "more " + adj) + " / rather " + adj : a.comp === "SUPER" ? (ic ? ic[1] : "most " + adj) + " / very " + adj : adj;
         const caseLbl = (term(a.case) || {}).label;
@@ -525,7 +525,7 @@
       if (e.pos === "ADV") {
         push(r.direct.comp === "X" ? "POS" : r.direct.comp);
         const g = gloss;
-        const IC = { well: ["better", "best"], badly: ["worse", "worst"], much: ["more", "most"], little: ["less", "least"], "too little": ["less", "least, not at all"] };
+        const IC = { well: ["better", "best"], soon: ["sooner", "soonest"], early: ["earlier", "earliest"], badly: ["worse", "worst"], much: ["more", "most"], little: ["less", "least"], "too little": ["less", "least, not at all"] };
         const ic = IC[g.toLowerCase()];
         // an adverb listed on its own as a comparative or superlative already means it (maxime "especially")
         const own = e.a.comp === "COMP" || e.a.comp === "SUPER";

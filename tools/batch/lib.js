@@ -141,9 +141,9 @@ function selectSecond(items, pass1, { audit = 0.05, seed = "verba", all = false,
     if (all) why = "all";
     else if (!a || a.status !== "ok") why = "pass1-failed";
     else if (!a.sure) why = "unsure";
-    else if (job && job.differs) { if (job.differs(a, it, rest)) why = "disagrees-with-baseline"; }
-    else if (a.pick === 0) why = "none";
-    else if (it.baseline != null && a.pick !== it.baseline) why = "disagrees-with-baseline";
+    else if (job && job.differs && job.differs(a, it, rest)) why = "disagrees-with-baseline";
+    else if (!(job && job.differs) && a.pick === 0) why = "none";
+    else if (!(job && job.differs) && it.baseline != null && a.pick !== it.baseline) why = "disagrees-with-baseline";
     else if (hash01(seed + "|" + it.id) < audit) { why = "audit"; auditIds.push(it.id); }
     if (why) { ids.push(i); reasons[customId(i)] = why; }
   });
@@ -183,6 +183,8 @@ function finalize(items, pass1, pass2, reasons, job) {
       audited++;
       if (ok2 && a2.sure && ok1 && !same(a1, a2)) auditMisses++;
     }
+    // in a run with no second read, an item whose only read failed has nothing to write
+    if (!why && !ok1) { forCody.push({ item: it, reason: "first read failed", a1: null, a2: null }); return; }
     if (!why) { final.push({ item: it, pick: a1.pick, ans: a1, by: "haiku", a1, a2: null }); return; }
     if (ok2 && a2.sure && !none(a2)) { final.push({ item: it, pick: a2.pick, ans: a2, by: "sonnet", a1: ok1 ? a1 : null, a2 }); return; }
     forCody.push({ item: it, reason: ok2 ? (a2.sure ? "second read says none fits" : "second read unsure") : "second read failed", a1: ok1 ? a1 : null, a2: ok2 ? a2 : null });

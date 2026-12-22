@@ -9398,6 +9398,204 @@
         "also": "any"
       },
       "why": "Function-word count (Dec 2026): 'any' in 111, 'some' in 63 of 198 verses"
+    },
+    {
+      "match": {
+        "stem": "Philipp",
+        "pos": "N",
+        "mean_starts": "Philip (name"
+      },
+      "set": {
+        "mean": "Philip (the apostle, the deacon, Herod's brother); (also name of several Macedonian kings);"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): the New Testament's Philips are not the kings"
+    },
+    {
+      "match": {
+        "stem": "profect",
+        "pos": "N",
+        "mean_starts": "progress"
+      },
+      "set": {
+        "mean": "progress, advancement; success;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): Phlp 1:12, 1:25 ad profectum = eis prokopen"
+    },
+    {
+      "match": {
+        "stem": "gentil",
+        "pos": "ADJ",
+        "mean_starts": "of same gens"
+      },
+      "set": {
+        "mean": "gentile, pagan, heathen; of same gens (Roman); of the same house or family/tribe or race; native;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): Act 16:1, 17:12; all 21 Vulgate uses mean Gentile"
+    },
+    {
+      "match": {
+        "stem": "pri",
+        "pos": "ADJ",
+        "mean_starts": "ahead, in front"
+      },
+      "set": {
+        "mean": "previous, earlier, former, prior; ahead, in front, leading; first; basic;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): prior = protos, proteros"
+    },
+    {
+      "match": {
+        "stem": "permitt",
+        "pos": "V",
+        "mean_starts": "let through"
+      },
+      "set": {
+        "mean": "permit, allow; let go through, let through; relinquish; entrust; hurl;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): = epitrepo in every verse read"
+    },
+    {
+      "match": {
+        "stem": "arbitr",
+        "pos": "V",
+        "mean_starts": "observe, witness"
+      },
+      "set": {
+        "mean": "think, believe, consider; judge, decide, sentence; observe, witness; testify;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): = hegeomai, dokeo"
+    },
+    {
+      "match": {
+        "stem": "stol",
+        "pos": "N",
+        "mean_starts": "stola, Roman"
+      },
+      "set": {
+        "mean": "robe, long garment; dress, clothing; stola (Roman matron's outer garment);"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): = stole, worn by men and the saints"
+    },
+    {
+      "match": {
+        "stem": "fructific",
+        "pos": "V",
+        "mean_starts": "sprout"
+      },
+      "set": {
+        "mean": "bear (new) fruit; increase; sprout, produce new growth (plants);"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): = karpophoreo"
+    },
+    {
+      "match": {
+        "stem": "aest",
+        "pos": "N",
+        "mean_starts": "agitation"
+      },
+      "set": {
+        "mean": "heat, burning heat; raging, boiling; agitation, passion, seething; sea tide/spray/swell;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): = kauson, kauma"
+    },
+    {
+      "match": {
+        "stem": "pervers",
+        "pos": "ADJ",
+        "mean_starts": "askew"
+      },
+      "set": {
+        "mean": "perverse, evil, bad; askew, awry;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): = diestrammenos of people"
+    },
+    {
+      "match": {
+        "stem": "diffam",
+        "pos": "V",
+        "mean_starts": "defame"
+      },
+      "set": {
+        "mean": "spread news of, publish abroad/widely, publish/divulge; accuse; defame, slander;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): = diapheamizo, execheo; Lc 16:1 'accused'"
+    },
+    {
+      "match": {
+        "stem": "matutin",
+        "pos": "ADJ",
+        "mean_starts": "early"
+      },
+      "set": {
+        "mean": "of the (early) morning; early;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): = proinos of the morning star"
+    },
+    {
+      "match": {
+        "stem": "residu",
+        "pos": "ADJ",
+        "mean_starts": "remaining (to"
+      },
+      "set": {
+        "mean": "remaining, left over; surviving; lingering, persisting; surplus;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): = perileipomenoi; 47 Vulgate uses mean 'left'"
+    },
+    {
+      "match": {
+        "stem": "circume",
+        "pos": "V",
+        "mean_starts": "encircle"
+      },
+      "set": {
+        "mean": "go around/about; surround, encircle; circulate/wander through; border, skirt; go/measure round;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): = perierchomai; most Vulgate uses are 'went about, compassed'"
+    },
+    {
+      "match": {
+        "stem": "mact",
+        "pos": "V",
+        "mean_starts": "magnify"
+      },
+      "set": {
+        "mean": "slaughter, kill, sacrifice; destroy; magnify, honor;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): = thyo; all 22 Vulgate uses are of killing"
+    },
+    {
+      "match": {
+        "stem": "circumsed",
+        "pos": "V",
+        "mean_starts": "besiege"
+      },
+      "set": {
+        "mean": "sit round; besiege/invest/blockade; surround, mob (person), beset; live/settle round;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): Lc 22:55 = synkathisanton"
+    },
+    {
+      "match": {
+        "stem": "redargu",
+        "pos": "V",
+        "mean_starts": "refute"
+      },
+      "set": {
+        "mean": "reprove, rebuke, convict; refute; prove untrue;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): Eph 5:11, Jac 2:9 = elencho"
+    },
+    {
+      "match": {
+        "stem": "trabs",
+        "pos": "N",
+        "mean_starts": ""
+      },
+      "set": {
+        "mean": "beam, timber, rafter; tree trunk; ship; table;"
+      },
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): = dokos"
     }
   ],
   "add": [
@@ -9934,6 +10132,58 @@
     {
       "dictline": "querulos           querulos           xxx                querulosissi       ADJ    1 1 X            X X X D O complaining, full of complaints;",
       "why": "Jud 1:16 murmuratores querulosi, 'murmurers, full of complaints'"
+    },
+    {
+      "dictline": "tentator           tentator                                                 N      3 1 M P          E E X D E tempter; one who tries or tests;",
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): Mt 4:3 tentator = ho peirazon, read as a command of tento"
+    },
+    {
+      "dictline": "subnavig           subnavig           subnavigav         subnavigat         V      1 1 X            E W X E E sail under the lee of, sail close under;",
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): Act 27:4 subnavigavimus = hypepleusamen"
+    },
+    {
+      "dictline": "dure               durius             durissime                             ADV    X                X X X C O harshly, severely, sharply, roughly;",
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): Tit 1:13 dure = apotomos; Gn 42:30 'spoke roughly'"
+    },
+    {
+      "dictline": "mature             maturius           maturissime                           ADV    X                X X X C O soon, early, quickly; in good time;",
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): Act 25:4 maturius = en tachei, 'shortly'"
+    },
+    {
+      "dictline": "annunciatio        annunciation                                             N      3 1 F T          D E X E S announcement, declaration; message; prophecy; preaching;",
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): 1Jo 1:5 annunciatio = angelia; the spelling read as the augurs' nunciatio"
+    },
+    {
+      "dictline": "suadibil           suadibil                                                 ADJ    3 2 POS          E E X E E easily persuaded, open to reason, compliant;",
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): Jac 3:17 suadibilis = eupeithes"
+    },
+    {
+      "unique": [
+        "nequiorem",
+        "ADJ    1 1 ACC S C COMP      X X X C O",
+        "wicked, bad; worthless; (nequam COMP);"
+      ],
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): Mt 12:45 nequiores = ponerotera, read as a noun made from nequeo"
+    },
+    {
+      "unique": [
+        "nequiores",
+        "ADJ    1 1 ACC P C COMP      X X X C O",
+        "wicked, bad; worthless; (nequam COMP);"
+      ],
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): Mt 12:45 nequiores = ponerotera, read as a noun made from nequeo"
+    },
+    {
+      "unique": [
+        "genesar",
+        "N      9 9 NOM S N P        E E Q D E",
+        "Gennesaret (district on the Sea of Galilee);"
+      ],
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): Mt 14:34 Genesar = Gennesaret"
+    },
+    {
+      "dictline": "gentiliter                                                                  ADV    X                E E X D E in the manner of the Gentiles, like a pagan;",
+      "why": "Checked against the Greek NT (tools/batch greek trial, Dec 2026): Gal 2:14 gentiliter = ethnikos"
     }
   ],
   "names_why": "Bible names whose forms the popup read as an unrelated common word (Abner: \"I may be swum\"), found by matching capitalized Vulgate words with the names in the Douay-Rheims verse (tools/audit/names.js, Dec 2026). Keyed by Whitaker's declension, variant, gender and kind (P person, L place, G people); 9 9 is a name with one form. Name=English where the English differs, Nom/stem for the third declension. A name already in the dictionary is only marked. engine.js puts a marked name first when the word is written with a capital, last when it is not. Dec 2026, second batch: the names the dictionary did not know at all, used twice or more in the Vulgate (Aaron, Ioseph, Ieremias), each with the English its verses most often have in the Douay-Rheims. A name that is mostly one form but also takes endings (Samuel, Samuelem) is under both 9 9 and 3 1, and yields to the first.",
@@ -9948,7 +10198,7 @@
     "2 2 N L": "Rhegium Iconium Ierosolymum=Jerusalem Sodomum=Sodom Ecbatanum=Ecbatana Magdalum=Magdal",
     "3 1 F L": "Sidon/Sidon Persis/Persid=Persia Ptolemais/Ptolemaid Ascalon/Ascalon Tanis/Tan Troas/Troad Tiberias/Tiberiad",
     "3 1 M P": "Simon/Simon Simeon/Simeon Clemens/Clement=Clement Antipater/Antipatr Orion/Orion Holofernes/Holofern Nicanor/Nicanor Tryphon/Tryphon Iason/Iason=Jason Artaxerxes/Artaxerx Bacchides/Bacchid Eupator/Eupator Sosipater/Sosipatr Gallio/Gallion Samuel/Samuel Gedeon/Gedeon Rachel/Rachel Ismahel/Ismahel Raguel/Raguel Hazael/Hazael Ismael/Ismael Iair/Iair=Jair Ephron/Ephron Asael/Asael Isaar/Isaar Misael/Misael Bathuel/Bathuel Gedor/Gedor Cedron/Cedron Putiphar/Putiphar Lamuel/Lamuel",
-    "9 9 X N": "Abner Edom Semei Aser Amalec Merari Hiram Sellum Nabat Saba Lachis Accaron Amos Phares Thersa Asor Ner Osee Aroer Soba Seth Agar Baana Siba Beor Mello Bani Heth Hemor Sela Gera Saph=Saphat Cedes Vasthi Chamos Nobe Seba Dison Nebo Abdon Baria Chus Thema Mara Nabo Hosa Etam Doeg Rapha Amasai Aduram Eser Suar Bocci Achor Cana Bonni Abisue Siloe Onam Obdia Ulam Ater Sophar Aner Sepho Husam Etham Phalti Arad Sechem Semida Hered Eder Phara Acces Gadi Sebia Amathi Habor Haram Asom Abdi Accos Rehum Adonicam Hasum Neri Doram=Dora Asson=Assos Bernice Irad Chale Messa Bara Abida Maheleth Gatham Medad Huri Gaddi Rebe Sedada Rebla Merom Telem Harma Asena Bera Ceni Abela Hira Ribai Zio Mesa Hala Adoram Sephi Saled Mered Harsa Nasia Obedia Eddo Herem Sellai Luith Ararat Cetthim Chalanne Adamam=Adama Lesa Sephar Tabee Acan Hiras Arodi Echi Ared Atad Soar Aggi=Aggites Evi Arada Elidad Esem Adullam Ether Archi Casis Avim Ophera Amosa Asem Beer Sarid Abes Amma Assedim Horem Acron Bane Cartha Hares Merome Harad Emor Seror Aphia Metri Haret Bete Sobi Elica Orori Sarar Macces Husi Pharue Arsa Avah Messulam Ardon Canath Molid Aggith Anani Sereth Phesse Reia Sebe Haggia Cusi Anem Chanana Aher Leci Aniam Elada Thale Selles Huram Marma Heder Asana Assem Sage Phallet Baalia Noga Saphai Soam Sephim Dudia Marai Balanam Setrai Adli Adali Asaæ=Asaa Ather Besee Ami Calita Remeia Accus Bavai Arem Addon Habia Ania Chanani Nebai Amassai Rheum Madia Hanni Celai Adalia Aridai Maeleth Cisson Amana Calano Aiath Sargon Ophi Baalis Salom Baali Adama Chalane Adarsa Calphi Ador Tripolis Melea Menna Rhode Damaris Josue Jemini Jare Jesue Jethur Jora Core Sue=Sue Sina=Sina Cedar Asa Arsaces Tigris Dorcas Candace Manasses Levi Abram Emath Nun Aram Cades Amnon Cis Ariel Addo Dor Enos Salem Cison Ur Addar Ava Beri Cos Lud Gen Reg Abia Micha Achia Adonia Silo Ahio Bale=Bala Macer Manue Levites=Levite Heli Eliab Philisthiim=Philistines Ionathan=Jonathan Abraham Ioseph=Joseph Galaad Ammon Eleazar Sichem Nephthali=Nephtali Galgal Lot Loth=Lot Ioppe=Joppe Ioppen=Joppe Cariath Cariatharbe=Cariath Iehus=Jehu Memphis Mempheos=Memphis Taneos=Tanis Heliopoleos=Heliopolis Derben=Derbe Derbe Thecue=Thecua Decapolis Decapoli=Decapolis Decapoleos=Decapolis Cerethi Phatures Phathures=Phatures Iona=Jona Edrai Sadoc Zares Noe Noë=Noe Ælam=Elam Elam Cadesbarne Sesac Sesach=Sesac Aza Assur=Assyria Aaron Sion Beniamin=Benjamin Moab Ioab=Joab Isaac Achab Esau Gad Hebron Dan Bethel Iob=Job Basan Iehu=Jehu Abimelech Madian Zabulon Asaph Ioakim=Joakim Nathan Aman Caleb Issachar Seir Hesebon Achaz Geth Iohanan=Johanan Sehon Laban Abiathar Iudith=Judith Balac Ramoth Samson Iezrahel=Jezrahel Saphan Zorobabel Booz Benadad Arnon Baalim Ioachaz=Joachaz Thamar Og Iezabel=Jezabel Gerson Ithamar Masphath Nabal Adarezer Naboth Nadab Nathanael Achitophel Nachor Cariathiarim Ioel=Joel Obededom Sennacherib Cain Eliezer Aminadab Obed Michol Abigail Idithun Susan Bel Oziel Ierimoth=Jerimoth Anathoth Achitob Achimelech Amon Eliasib Baltassar Heman Naaman Hur Michael Siceleg Ierobaal=Jerobaal Miphiboseth Ionadab=Jonadab Iehiel=Jehiel Achior Sidrach Misach Eliphaz Astaroth Hermon Dagon Salathiel Iosedec=Josedec Raphaim Belial Eglon Gazer Barac Isboseth Rechab Gog Iapheth=Japheth Arphaxad Pharan Sur Sobal Abiu Moloch Rohob Iether=Jether Bethsan Ruth Abinadab Eliacim Iahiel=Jahiel Lamech Haran Cenez Her Dibon Iazer=Jazer Dabir Bethoron Beelzebub Rasin Ioachin=Joachin Segor Melchisedech Theman Elisabeth=Elizabeth Ammiud Dathan Abiron Agag Ennom Thabor Eliu Topheth Eliel Sanaballat Ophir Iobab=Jobab Nahasson Salphaad Soccoth Rabbath Bosor Rahab Gaal Ierameel=Jerameel Hanon Ethan Ioathan=Joathan Gersom Phassur Emmer Ornan Raphael Modin Malaleel Iared=Jared Mosoch Phaleg Aran Phanuel Sebeon Rahuel Iachin=Jachin Helon Saphat Enac Hor Aialon Aphec Gessur Zabad Accub Cedmihel Chobar Cainan Thubal Sennaar Seboim Cariathaim Basemath Lotan Beseleel Gamaliel Phogor Beroth Iabin=Jabin Esron Maon Abiezer Aod Oreb Goliath Sepharvaim Elnathan Zachur Gomer Dadan Iectan=Jectan Arioch Charan Achobor Onan Elisaphan Ahiezer Eliasaph Ar Sephor Beelphegor Sepher Thahath Asiongaber Garizim Hebal Achan Othoniel Esthaol Iahel=Jahel Zeb Elimelech Naioth=Najoth Arphad Melchom Asel Ioiarib=Joiarib Dedan Abdemelech Magog Sarug Chodorlahomor Nabaioth=Nabajoth Nahath Disan Elim Raphidim Sedeur Salamiel Phadassur Abidan Phegiel Ochran Duel Haseroth Ammiel Argob Manaim Asan Gebbethon Haber Zebul Salmon Bahurim Thou Ahilud Abisag Gihon Somer Mathan Salmanasar Cethim Abihail Macelloth Azmoth Telmon Iozabed=Jozabed Miamin Ioacim=Joacim Baldad Iavan=Javan Mesraim Nemrod Reu Iecsan=Jecsan Iaboc=Jaboc Dothain Bechor Iasiel=Jasiel Abiasaph Phihahiroth Ooliab Elisur Abarim Cenereth Sanir Asedoth Semeron Cabseel Carioth Samir Gethremmon Mahalon Athach Haggith Epher Amelech Gozan Baladan Asir Salomith Iahath=Jahath Ezer Iarib=Jarib Uriel Mahath Iadihel=Jadihel Lod Meribbaal Ahaz Semiramoth Ahimelech Harim Subael Ophel Sassabasar Azgad Pheshur Melluch Hananeel Hasub Eliachim Naasson Oronaim Hanameel Gabriel Ascenez Ebal Phicol Buz Camuel Opher Ihelon Omar Aseneth Ahod Hamul Nepheg Beelsephon Achisamech Oboth Zared Ieboc=Jeboc Havoth Baalgad Iaser=Jaser Hasersual Bethdagon Endor Dabereth Naalol Gaulon Adonibezec Haroseth Azor Selmon Chelion Suph Abiel Merob Gallim Besor Sobab Lodabar Azmaveth Gareb Ailath Segub Phul Theglathphalasar Adramelech Reseph Sarasar Amital Ragau Eman Sesan Bethsur Adiel Thelgathphalnasar Ioah=Joah Iephlat=Jephlat Abiud Elphaal Eliphalet Galal Iaziel=Jaziel Ierimuth=Jerimuth Azareel Leedan Iahaziel=Jahaziel Ledan Selemith Zabdiel Oded Adin Hadid Henadad Merimuth Genthon Azur Esdrelon Mamuchan Neregel Sereser=Serezer Carnaim Phison Gehon Maviael Mathusael Tubalcain Riphath Dodanim Ludim Anamim Laabim Phetrusim Hul=Hull Gether Elmodad Saleph Asarmoth Abimael Amraphel Thadal Asasonthamar Eschol=Escol Seor Madan Iesboc=Jesboc Assurim Adbeel Amalech Eseban Balaan Zavan Badad Avith Rohoboth Balanan Phau Meetabel Matred Mezaab Ietheth=Jetheth Phinon Mabsar Magdiel Iamuel=Jamuel Husim Iochabed=Jochabed Hobab Eldad Zechur Nahaliel Bamoth Betharan Maceloth Moseroth Beneiaacan=Benejaacan Gadgad Phunon Iieabarim=Ijeabarim Helmondeblathaim Bethsimoth Phaltiel Ahiud Cademoth Sarthan Sabarim Adonisedec Madon Achsaph Ceneroth Anab Thenac Bethiesimoth Geennom Baloth Eltholad Saraim Machmethath Bethmarchaboth Baalath Seon Cesion Sihor Hamon Bethanath Balaath Masal Salebim Chusan Rasathaim Samgar Anath Tob Thohu Ichabod Salim Badan Sual Magron Abital Gethaim Iebahar=Jebahar Eliphaleth Istob Sobach Rogelim Gob Heled Eliphelet Selec Genubath Abessalom Ahion Gineth Tharthan Nesroch Asarhaddon Thanehumeth Evilmerodach Manahath Iethran=Jethran Achar Abisur Apphaim Ophlal Gezez Saaph Elipheleth Esthon Hir Enoch Beelmeon Almath Balan Zethan Iacim=Jacim Esbaal Phithon Melech Alamath Bocru=Bochru Asahel Sachar Iedihel=Jedihel Baalpharasim Eliphalu Ozaziu Hemath Sophach Leheth Subuel Ieriau=Jeriau Salemoth Oziau Bocciau Romemthiezer Othir Mahazioth Gothoniel Iosabeth=Josabeth Mosollamoth Eliakim Phadon Gaher Munim Bacbuc Harhur Sophereth=Sopheret Geddel Hatil Phochereth Marimuth Mesezebel Hanun Hareph Sabaim Ioarib=Joarib Amoc Bagathan Barachel Sirach Nemrim Merodach Iuchal=Juchal Rebmag Balthasar Hethalon Auran Malasar Maozim Seron Mageth Carnion Achim Eliud Nephthalim Corozain Genesareth=Genezareth Ephraim Samuel Nabuchodonosor Ieroboam=Jeroboam Iosaphat=Josaphat Ruben Iericho=Jericho Ioram=Joram Gabaa Bethlehem Roboam Balaam Caath Gedeon Gabaon Rachel Sinai Bersabee Ismahel Phinees Hai Baasa Iabes=Jabes Raguel Abisai Mosollam Machir Gomorrha Maspha Achis Heber Ahicam Hazael Sem Amri Henoch Tharsis Iephte=Jephte Ismael Rama Cham Iephone=Jephone Ioatham=Joatham Noemi Capharnaum Ramatha Nabuzardan Hesron Iair=Jair Sarai Ela Abdenago Abel Ephron Asael Remmon Hanan Amram Moholi Ziph Thare Zechri Salmana Bethsabee Berzellai Hanani Giezi Athalia Mambre Mageddo Zebee Phacee Machmas Charmi Samma Gessen Zambri Saraa Ieroham=Jeroham Semeia Elioenai Isaar Enan Iesse=Jesse Zare Misael Musi Maresa Ethai Reblatha Ozi Maasia Iozabad=Jozabad Bathuel Oolibama Thamna Iethro=Jethro Lebna Socho Gelboe Bochri Manahem Rages Elon Hepher Iezrael=Jezrael Gedor Zamri Samri=Zamri Gessuri Bethaven Dalila Achinoam Odollam Nechao Hanania Taphnis Socoth Iamin=Jamin Thola Maraioth Eden Hevila Aia Horma Iasa=Jasa Azeca Engaddi Ophni Ephra Lais Phelethi Areuna Ioahe=Joahe Saraia Elasa Pharos Bebai Phallu Phua Ataroth Saron Gabaath Cedron Phahath Epha Lobni Surisaddai Ammisaddai Ahira Tholmai Medaba Noa Recem Eleale Sabama Machati Rabba Melchisua Samaa Namsi Ram Iesi=Jesi Ziza Ono Melchia Athersatha Bennui Amadathi Guni Iasub=Jasub Suthala Iemna=Jemna Thanach=Thanac Thanac Thogorma Regma Masma Iesua=Jesua Iessui=Jessui Maala Hegla Zabdi Iaphia=Japhia Baala Molada Zanoe Naama Abinoem Ezri Respha Chamaam Banaia Taphnes Iemla=Jemla Chanaana Azuba Helles Hasebia Saphatia Besai Necoda Beelteem Samsai Thathanai Stharbuzanai Zacharia Serebia Vagao Sared Melchiel Asbel Ieser=Jeser Namuel Mephaath Gossem Esriel Ezriel=Esriel Iecmaan=Jecmaan Duma Naphis Meza Semla Putiphare Beria Gersam Ietebatha=Jetebatha Asemona Gosen Sama Ruma Ieblaam=Jeblaam Thamnatha Hachila Esthamo Samua Sobochai Semma Eliada Thebni Phaceia Salma Sammai Dalaia Naara Iara=Jara Zabadia Ioha=Joha Charcamis Beguai Zethua Zachai Phasea Ahava Mathanai Nahum Geba Becbecia Azzi Golgotha Ioanna=Joanna Sabatha Suni Iezer=Jezer Helec Noeman Iacan=Jacan Ahiman Engannim Bezec Madai Decla Save Arbee Eldaa Mabsam Cedma Beeri Denaba Masreca Alva Ramesses Ramesse Sammua Sisai Matthana=Mathana Cozbi Iegbaa=Jegbaa Bethnemra Daphca Rethma Ressa Methca Hesmona Hebrona Sephama Salomi Selcha Masphe Salecha Apheca Iassa=Jassa Arbe Araba Boen Nephtoa Sesai Medemena Aen Gilo Gabee Arama Lesem Thamnathsare Bethbera Thebes Orpha Sunam Egla Elisua Semmaa Bethmaacha Husati=Husathi Harodi Maharai Eliaba Adoniram Abda Sarephta Iechelia=Jechelia Ierusa=Jerusa Tharaca Maachathi Mathusale Simmaa Iada=Jada Ethei Sisamoi Netophathi Halaa Maonathi Naham Semri Zamma Hotham Helem Tharaa Ioada=Joada Banaa Iedaia=Jedaia Iesbaam=Jesbaam Hachamoni Naarai Ozia Eliatha Geddelthi Mellothi Gersonni Iehieli=Jehieli Zarahi Holdai Netupha Cephira Senaa Hatita Sobai Hasupha Siaa=Sia Lebana Raaia Hacupha Mahida Bercos Hatipha Thelharsa Edna Mathatha Cholhoza Phalaia Sabania Phathahia Isaia Ieddoa=Jeddoa Harbona Bagatha Thares Laisa Rabsares Ulai Bethzacharam Iambri=Jambri Madaba Bethbessen Bethphage Gethsemani Salome Melchi Tabitha Putiphar Ozni Semran Ialel=Jalel Asriel Becher Thehen Heran Ahiram Supham Hupham Iesiel=Jesiel Sellem Ioadan=Joadan Gaderoth Zoom Lamuel Bar Sosthenes Ioas=Joas Achimaas Naas Gaas Ednas Thamnas Iebus=Jebus Hus Hattus Iaus=Jaus Enacim=Enacims Emim=Emims Capthorim Zamran=Zamram Mathat=Matthat Meraioth=Maraioth Abelmehula=Abelmahula Hagaba=Hegaba Zebedia=Zebodia Begoai=Begoia Maserephoth Euphraten=Euphrates Ptolemaidam=Ptolemais Ptolemaida=Ptolemais Iscariotem=Iscariot",
+    "9 9 X N": "Abner Edom Semei Aser Amalec Merari Hiram Sellum Nabat Saba Lachis Accaron Amos Phares Thersa Asor Ner Osee Aroer Soba Seth Agar Baana Siba Beor Mello Bani Heth Hemor Sela Gera Saph=Saphat Cedes Vasthi Chamos Nobe Seba Dison Nebo Abdon Baria Chus Thema Mara Nabo Hosa Etam Doeg Rapha Amasai Aduram Eser Suar Bocci Achor Cana Bonni Abisue Siloe Onam Obdia Ulam Ater Sophar Aner Sepho Husam Etham Phalti Arad Sechem Semida Hered Eder Phara Acces Gadi Sebia Amathi Habor Haram Asom Abdi Accos Rehum Adonicam Hasum Neri Doram=Dora Asson=Assos Bernice Irad Chale Messa Bara Abida Maheleth Gatham Medad Huri Gaddi Rebe Sedada Rebla Merom Telem Harma Asena Bera Ceni Abela Hira Ribai Zio Mesa Hala Adoram Sephi Saled Mered Harsa Nasia Obedia Eddo Herem Sellai Luith Ararat Cetthim Chalanne Adamam=Adama Lesa Sephar Tabee Acan Hiras Arodi Echi Ared Atad Soar Aggi=Aggites Evi Arada Elidad Esem Adullam Ether Archi Casis Avim Ophera Amosa Asem Beer Sarid Abes Amma Assedim Horem Acron Bane Cartha Hares Merome Harad Emor Seror Aphia Metri Haret Bete Sobi Elica Orori Sarar Macces Husi Pharue Arsa Avah Messulam Ardon Canath Molid Aggith Anani Sereth Phesse Reia Sebe Haggia Cusi Anem Chanana Aher Leci Aniam Elada Thale Selles Huram Marma Heder Asana Assem Sage Phallet Baalia Noga Saphai Soam Sephim Dudia Marai Balanam Setrai Adli Adali Asaæ=Asaa Ather Besee Ami Calita Remeia Accus Bavai Arem Addon Habia Ania Chanani Nebai Amassai Rheum Madia Hanni Celai Adalia Aridai Maeleth Cisson Amana Calano Aiath Sargon Ophi Baalis Salom Baali Adama Chalane Adarsa Calphi Ador Tripolis Melea Menna Rhode Damaris Josue Jemini Jare Jesue Jethur Jora Core Sue=Sue Sina=Sina Cedar Asa Arsaces Tigris Dorcas Candace Manasses Levi Abram Emath Nun Aram Cades Amnon Cis Ariel Addo Dor Enos Salem Cison Ur Addar Ava Beri Cos Lud Gen Reg Abia Micha Achia Adonia Silo Ahio Bale=Bala Macer Manue Levites=Levite Heli Eliab Philisthiim=Philistines Ionathan=Jonathan Abraham Ioseph=Joseph Galaad Ammon Eleazar Sichem Nephthali=Nephtali Galgal Lot Loth=Lot Ioppe=Joppe Ioppen=Joppe Cariath Cariatharbe=Cariath Iehus=Jehu Memphis Mempheos=Memphis Taneos=Tanis Heliopoleos=Heliopolis Derben=Derbe Derbe Thecue=Thecua Decapolis Decapoli=Decapolis Decapoleos=Decapolis Cerethi Phatures Phathures=Phatures Iona=Jona Edrai Sadoc Zares Noe Noë=Noe Ælam=Elam Elam Cadesbarne Sesac Sesach=Sesac Aza Assur=Assyria Aaron Sion Beniamin=Benjamin Moab Ioab=Joab Isaac Achab Esau Gad Hebron Dan Bethel Iob=Job Basan Iehu=Jehu Abimelech Madian Zabulon Asaph Ioakim=Joakim Nathan Aman Caleb Issachar Seir Hesebon Achaz Geth Iohanan=Johanan Sehon Laban Abiathar Iudith=Judith Balac Ramoth Samson Iezrahel=Jezrahel Saphan Zorobabel Booz Benadad Arnon Baalim Ioachaz=Joachaz Thamar Og Iezabel=Jezabel Gerson Ithamar Masphath Nabal Adarezer Naboth Nadab Nathanael Achitophel Nachor Cariathiarim Ioel=Joel Obededom Sennacherib Cain Eliezer Aminadab Obed Michol Abigail Idithun Susan Bel Oziel Ierimoth=Jerimoth Anathoth Achitob Achimelech Amon Eliasib Baltassar Heman Naaman Hur Michael Siceleg Ierobaal=Jerobaal Miphiboseth Ionadab=Jonadab Iehiel=Jehiel Achior Sidrach Misach Eliphaz Astaroth Hermon Dagon Salathiel Iosedec=Josedec Raphaim Belial Eglon Gazer Barac Isboseth Rechab Gog Iapheth=Japheth Arphaxad Pharan Sur Sobal Abiu Moloch Rohob Iether=Jether Bethsan Ruth Abinadab Eliacim Iahiel=Jahiel Lamech Haran Cenez Her Dibon Iazer=Jazer Dabir Bethoron Beelzebub Rasin Ioachin=Joachin Segor Melchisedech Theman Elisabeth=Elizabeth Ammiud Dathan Abiron Agag Ennom Thabor Eliu Topheth Eliel Sanaballat Ophir Iobab=Jobab Nahasson Salphaad Soccoth Rabbath Bosor Rahab Gaal Ierameel=Jerameel Hanon Ethan Ioathan=Joathan Gersom Phassur Emmer Ornan Raphael Modin Malaleel Iared=Jared Mosoch Phaleg Aran Phanuel Sebeon Rahuel Iachin=Jachin Helon Saphat Enac Hor Aialon Aphec Gessur Zabad Accub Cedmihel Chobar Cainan Thubal Sennaar Seboim Cariathaim Basemath Lotan Beseleel Gamaliel Phogor Beroth Iabin=Jabin Esron Maon Abiezer Aod Oreb Goliath Sepharvaim Elnathan Zachur Gomer Dadan Iectan=Jectan Arioch Charan Achobor Onan Elisaphan Ahiezer Eliasaph Ar Sephor Beelphegor Sepher Thahath Asiongaber Garizim Hebal Achan Othoniel Esthaol Iahel=Jahel Zeb Elimelech Naioth=Najoth Arphad Melchom Asel Ioiarib=Joiarib Dedan Abdemelech Magog Sarug Chodorlahomor Nabaioth=Nabajoth Nahath Disan Elim Raphidim Sedeur Salamiel Phadassur Abidan Phegiel Ochran Duel Haseroth Ammiel Argob Manaim Asan Gebbethon Haber Zebul Salmon Bahurim Thou Ahilud Abisag Gihon Somer Mathan Salmanasar Cethim Abihail Macelloth Azmoth Telmon Iozabed=Jozabed Miamin Ioacim=Joacim Baldad Iavan=Javan Mesraim Nemrod Reu Iecsan=Jecsan Iaboc=Jaboc Dothain Bechor Iasiel=Jasiel Abiasaph Phihahiroth Ooliab Elisur Abarim Cenereth Sanir Asedoth Semeron Cabseel Carioth Samir Gethremmon Mahalon Athach Haggith Epher Amelech Gozan Baladan Asir Salomith Iahath=Jahath Ezer Iarib=Jarib Uriel Mahath Iadihel=Jadihel Lod Meribbaal Ahaz Semiramoth Ahimelech Harim Subael Ophel Sassabasar Azgad Pheshur Melluch Hananeel Hasub Eliachim Naasson Oronaim Hanameel Gabriel Ascenez Ebal Phicol Buz Camuel Opher Ihelon Omar Aseneth Ahod Hamul Nepheg Beelsephon Achisamech Oboth Zared Ieboc=Jeboc Havoth Baalgad Iaser=Jaser Hasersual Bethdagon Endor Dabereth Naalol Gaulon Adonibezec Haroseth Azor Selmon Chelion Suph Abiel Merob Gallim Besor Sobab Lodabar Azmaveth Gareb Ailath Segub Phul Theglathphalasar Adramelech Reseph Sarasar Amital Ragau Eman Sesan Bethsur Adiel Thelgathphalnasar Ioah=Joah Iephlat=Jephlat Abiud Elphaal Eliphalet Galal Iaziel=Jaziel Ierimuth=Jerimuth Azareel Leedan Iahaziel=Jahaziel Ledan Selemith Zabdiel Oded Adin Hadid Henadad Merimuth Genthon Azur Esdrelon Mamuchan Neregel Sereser=Serezer Carnaim Phison Gehon Maviael Mathusael Tubalcain Riphath Dodanim Ludim Anamim Laabim Phetrusim Hul=Hull Gether Elmodad Saleph Asarmoth Abimael Amraphel Thadal Asasonthamar Eschol=Escol Seor Madan Iesboc=Jesboc Assurim Adbeel Amalech Eseban Balaan Zavan Badad Avith Rohoboth Balanan Phau Meetabel Matred Mezaab Ietheth=Jetheth Phinon Mabsar Magdiel Iamuel=Jamuel Husim Iochabed=Jochabed Hobab Eldad Zechur Nahaliel Bamoth Betharan Maceloth Moseroth Beneiaacan=Benejaacan Gadgad Phunon Iieabarim=Ijeabarim Helmondeblathaim Bethsimoth Phaltiel Ahiud Cademoth Sarthan Sabarim Adonisedec Madon Achsaph Ceneroth Anab Thenac Bethiesimoth Geennom Baloth Eltholad Saraim Machmethath Bethmarchaboth Baalath Seon Cesion Sihor Hamon Bethanath Balaath Masal Salebim Chusan Rasathaim Samgar Anath Tob Thohu Ichabod Salim Badan Sual Magron Abital Gethaim Iebahar=Jebahar Eliphaleth Istob Sobach Rogelim Gob Heled Eliphelet Selec Genubath Abessalom Ahion Gineth Tharthan Nesroch Asarhaddon Thanehumeth Evilmerodach Manahath Iethran=Jethran Achar Abisur Apphaim Ophlal Gezez Saaph Elipheleth Esthon Hir Enoch Beelmeon Almath Balan Zethan Iacim=Jacim Esbaal Phithon Melech Alamath Bocru=Bochru Asahel Sachar Iedihel=Jedihel Baalpharasim Eliphalu Ozaziu Hemath Sophach Leheth Subuel Ieriau=Jeriau Salemoth Oziau Bocciau Romemthiezer Othir Mahazioth Gothoniel Iosabeth=Josabeth Mosollamoth Eliakim Phadon Gaher Munim Bacbuc Harhur Sophereth=Sopheret Geddel Hatil Phochereth Marimuth Mesezebel Hanun Hareph Sabaim Ioarib=Joarib Amoc Bagathan Barachel Sirach Nemrim Merodach Iuchal=Juchal Rebmag Balthasar Hethalon Auran Malasar Maozim Seron Mageth Carnion Achim Eliud Nephthalim Corozain Genesareth=Genezareth Ephraim Samuel Nabuchodonosor Ieroboam=Jeroboam Iosaphat=Josaphat Ruben Iericho=Jericho Ioram=Joram Gabaa Bethlehem Roboam Balaam Caath Gedeon Gabaon Rachel Sinai Bersabee Ismahel Phinees Hai Baasa Iabes=Jabes Raguel Abisai Mosollam Machir Gomorrha Maspha Achis Heber Ahicam Hazael Sem Amri Henoch Tharsis Iephte=Jephte Ismael Rama Cham Iephone=Jephone Ioatham=Joatham Noemi Capharnaum Ramatha Nabuzardan Hesron Iair=Jair Sarai Ela Abdenago Abel Ephron Asael Remmon Hanan Amram Moholi Ziph Thare Zechri Salmana Bethsabee Berzellai Hanani Giezi Athalia Mambre Mageddo Zebee Phacee Machmas Charmi Samma Gessen Zambri Saraa Ieroham=Jeroham Semeia Elioenai Isaar Enan Iesse=Jesse Zare Misael Musi Maresa Ethai Reblatha Ozi Maasia Iozabad=Jozabad Bathuel Oolibama Thamna Iethro=Jethro Lebna Socho Gelboe Bochri Manahem Rages Elon Hepher Iezrael=Jezrael Gedor Zamri Samri=Zamri Gessuri Bethaven Dalila Achinoam Odollam Nechao Hanania Taphnis Socoth Iamin=Jamin Thola Maraioth Eden Hevila Aia Horma Iasa=Jasa Azeca Engaddi Ophni Ephra Lais Phelethi Areuna Ioahe=Joahe Saraia Elasa Pharos Bebai Phallu Phua Ataroth Saron Gabaath Cedron Phahath Epha Lobni Surisaddai Ammisaddai Ahira Tholmai Medaba Noa Recem Eleale Sabama Machati Rabba Melchisua Samaa Namsi Ram Iesi=Jesi Ziza Ono Melchia Athersatha Bennui Amadathi Guni Iasub=Jasub Suthala Iemna=Jemna Thanach=Thanac Thanac Thogorma Regma Masma Iesua=Jesua Iessui=Jessui Maala Hegla Zabdi Iaphia=Japhia Baala Molada Zanoe Naama Abinoem Ezri Respha Chamaam Banaia Taphnes Iemla=Jemla Chanaana Azuba Helles Hasebia Saphatia Besai Necoda Beelteem Samsai Thathanai Stharbuzanai Zacharia Serebia Vagao Sared Melchiel Asbel Ieser=Jeser Namuel Mephaath Gossem Esriel Ezriel=Esriel Iecmaan=Jecmaan Duma Naphis Meza Semla Putiphare Beria Gersam Ietebatha=Jetebatha Asemona Gosen Sama Ruma Ieblaam=Jeblaam Thamnatha Hachila Esthamo Samua Sobochai Semma Eliada Thebni Phaceia Salma Sammai Dalaia Naara Iara=Jara Zabadia Ioha=Joha Charcamis Beguai Zethua Zachai Phasea Ahava Mathanai Nahum Geba Becbecia Azzi Golgotha Ioanna=Joanna Sabatha Suni Iezer=Jezer Helec Noeman Iacan=Jacan Ahiman Engannim Bezec Madai Decla Save Arbee Eldaa Mabsam Cedma Beeri Denaba Masreca Alva Ramesses Ramesse Sammua Sisai Matthana=Mathana Cozbi Iegbaa=Jegbaa Bethnemra Daphca Rethma Ressa Methca Hesmona Hebrona Sephama Salomi Selcha Masphe Salecha Apheca Iassa=Jassa Arbe Araba Boen Nephtoa Sesai Medemena Aen Gilo Gabee Arama Lesem Thamnathsare Bethbera Thebes Orpha Sunam Egla Elisua Semmaa Bethmaacha Husati=Husathi Harodi Maharai Eliaba Adoniram Abda Sarephta Iechelia=Jechelia Ierusa=Jerusa Tharaca Maachathi Mathusale Simmaa Iada=Jada Ethei Sisamoi Netophathi Halaa Maonathi Naham Semri Zamma Hotham Helem Tharaa Ioada=Joada Banaa Iedaia=Jedaia Iesbaam=Jesbaam Hachamoni Naarai Ozia Eliatha Geddelthi Mellothi Gersonni Iehieli=Jehieli Zarahi Holdai Netupha Cephira Senaa Hatita Sobai Hasupha Siaa=Sia Lebana Raaia Hacupha Mahida Bercos Hatipha Thelharsa Edna Mathatha Cholhoza Phalaia Sabania Phathahia Isaia Ieddoa=Jeddoa Harbona Bagatha Thares Laisa Rabsares Ulai Bethzacharam Iambri=Jambri Madaba Bethbessen Bethphage Gethsemani Salome Melchi Tabitha Putiphar Ozni Semran Ialel=Jalel Asriel Becher Thehen Heran Ahiram Supham Hupham Iesiel=Jesiel Sellem Ioadan=Joadan Gaderoth Zoom Lamuel Bar Sosthenes Ioas=Joas Achimaas Naas Gaas Ednas Thamnas Iebus=Jebus Hus Hattus Iaus=Jaus Enacim=Enacims Emim=Emims Capthorim Zamran=Zamram Mathat=Matthat Meraioth=Maraioth Abelmehula=Abelmahula Hagaba=Hegaba Zebedia=Zebodia Begoai=Begoia Maserephoth Euphraten=Euphrates Ptolemaidam=Ptolemais Ptolemaida=Ptolemais Iscariotem=Iscariot Ianne=Janne",
     "2 1 M G": "Medus=Mede Philisthinus=Philistine Palæsthinus=Philistine Palæstinus=Philistine Philisthæus=Philistine Pharisæus=Pharisee Sichimus=Sichemite Amorrhæus=Amorrhite Hevæus=Hevite Hethæus=Hethite Iebusæus=Jebusite Pherezæus=Pherezite Nathinæus=Nathinite Sidonius=Sidonian Sadducæus=Sadducee Gethæus=Gethite Cinæus=Cinite Gerasenus=Gerasen Gergesæus=Gergesite Tyrius=Tyrian Iethræus=Jethrite Lydius=Lydian Lydus=Lydian Cenezæus=Cenezite Agareus=Agarite Idumæus=Edomite Themanus=Themanite Aracæus=Aracite Sinæus=Sinite Samaræus=Samarite Assidæus=Assidean Horrhæus=Horrhite Hamathæus=Hamathite Sabæus=Sabean",
     "3 1 M L": "Iordanis/Iordan=Jordan",
     "1 7 M P": "Rabsaces Iscariotes=Iscariot",
@@ -11943,7 +12193,7 @@
       "word": {
         "stem": "pri",
         "pos": "ADJ",
-        "mean_starts": "ahead, in front, leading; pr"
+        "mean_starts": "previous, earlier, former, p"
       },
       "to": [
         {
@@ -15434,6 +15684,273 @@
           "pos": "N",
           "attrs": "1 1 F L"
         }
+      ]
+    },
+    {
+      "word": {
+        "stem": "pal",
+        "pos": "N",
+        "mean_starts": "spade"
+      },
+      "to": [
+        {
+          "stem": "palam",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "palam"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pat",
+        "pos": "V",
+        "mean_starts": "stand open"
+      },
+      "to": [
+        {
+          "stem": "pati",
+          "pos": "V",
+          "mean_starts": "suffer"
+        }
+      ],
+      "forms": [
+        "pateremini",
+        "pateretur",
+        "paterentur",
+        "paterer",
+        "pateremur",
+        "patereris"
+      ]
+    },
+    {
+      "word": {
+        "stem": "decid",
+        "pos": "V",
+        "mean_starts": "detach"
+      },
+      "to": [
+        {
+          "stem": "decid",
+          "pos": "V",
+          "mean_starts": "fall/drop"
+        }
+      ],
+      "forms": [
+        "decidam",
+        "decidant",
+        "decidat",
+        "decidatis",
+        "decidebam",
+        "decidendo",
+        "decidens",
+        "decident",
+        "decidentes",
+        "decidenti",
+        "decidentia",
+        "deciderant",
+        "decidere",
+        "deciderent",
+        "decideret",
+        "deciderunt",
+        "decidet",
+        "decidissemus",
+        "decidisset",
+        "decidit",
+        "decidunt"
+      ]
+    },
+    {
+      "word": {
+        "stem": "decidens",
+        "pos": "ADJ",
+        "mean_starts": ""
+      },
+      "to": [
+        {
+          "stem": "decid",
+          "pos": "V",
+          "mean_starts": "fall/drop"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "gen",
+        "pos": "N",
+        "mean_starts": "knee"
+      },
+      "to": [
+        {
+          "stem": "genus",
+          "pos": "N",
+          "mean_starts": "kind"
+        }
+      ],
+      "forms": [
+        "genus"
+      ]
+    },
+    {
+      "word": {
+        "stem": "neque",
+        "pos": "V",
+        "mean_starts": "be unable"
+      },
+      "to": [
+        {
+          "stem": "nequis",
+          "pos": "ADV",
+          "mean_starts": "lest"
+        }
+      ],
+      "forms": [
+        "nequis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pav",
+        "pos": "V",
+        "mean_starts": "be frightened"
+      },
+      "to": [
+        {
+          "stem": "pasc",
+          "pos": "V",
+          "mean_starts": "feed"
+        }
+      ],
+      "forms": [
+        "pavi",
+        "pavit",
+        "pavimus",
+        "pavisti",
+        "pavistis",
+        "paverunt"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pavi",
+        "pos": "V",
+        "mean_starts": ""
+      },
+      "to": [
+        {
+          "stem": "pasc",
+          "pos": "V",
+          "mean_starts": "feed"
+        }
+      ],
+      "forms": [
+        "pavi",
+        "pavit",
+        "pavimus",
+        "pavisti",
+        "pavistis",
+        "paverunt"
+      ]
+    },
+    {
+      "word": {
+        "stem": "dur",
+        "pos": "ADJ",
+        "mean_starts": "hard, stern"
+      },
+      "to": [
+        {
+          "stem": "dure",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "dure"
+      ]
+    },
+    {
+      "word": {
+        "stem": "matur",
+        "pos": "ADJ",
+        "mean_starts": "early"
+      },
+      "to": [
+        {
+          "stem": "mature",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "maturius"
+      ]
+    },
+    {
+      "word": {
+        "stem": "proficisc",
+        "pos": "V",
+        "mean_starts": ""
+      },
+      "to": [
+        {
+          "stem": "profect",
+          "pos": "N",
+          "mean_starts": "progress"
+        }
+      ],
+      "forms": [
+        "profectum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "profici",
+        "pos": "V",
+        "mean_starts": ""
+      },
+      "to": [
+        {
+          "stem": "profect",
+          "pos": "N",
+          "mean_starts": "progress"
+        }
+      ],
+      "forms": [
+        "profectum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "Philipp",
+        "pos": "N",
+        "mean_starts": "Philip"
+      },
+      "to": [
+        {
+          "stem": "Philipp",
+          "pos": "N",
+          "mean_starts": "Philippi"
+        }
+      ],
+      "forms": [
+        "philippis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pav",
+        "pos": "N",
+        "mean_starts": "peacock"
+      },
+      "to": [
+        {
+          "stem": "pasc",
+          "pos": "V",
+          "mean_starts": "feed"
+        }
+      ],
+      "forms": [
+        "pavi"
       ]
     }
   ]

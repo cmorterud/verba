@@ -259545,5 +259545,33 @@
   "by": "Claude Opus 5.6 (read from the page image)",
   "note": "the second half of the word before, across a page end",
   "dispute": "Bar 2:35"
+ },
+ {
+  "leaf": 980,
+  "bbox": [
+   1091,
+   1897,
+   1149,
+   1933
+  ],
+  "ocr": "eet",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the small raised e before it is a note mark",
+  "dispute": "Mt 4:25"
+ },
+ {
+  "leaf": 1106,
+  "bbox": [
+   1744,
+   3348,
+   1909,
+   3425
+  ],
+  "ocr": "ingulis",
+  "reading": "singulis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the letter-swap rule had made it insulis",
+  "dispute": "Act 15:21"
  }
 ]

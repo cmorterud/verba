@@ -97,5 +97,6 @@ const senses = {
 
 const parse = require("./parse.js");
 const vulgate = require("./vulgate.js");
+const greek = require("./greek.js");
 
-module.exports = { tags, examples, senses, parse, vulgate, defaultOut: { tags: "sources/tags/review.json", examples: "tools/examples-review.json", senses: "tools/douay/review.json", parse: "sources/parse/aquinas.json", vulgate: "sources/parse/vulgate.json" } };
+module.exports = { tags, examples, senses, parse, vulgate, greek, defaultOut: { tags: "sources/tags/review.json", examples: "tools/examples-review.json", senses: "tools/douay/review.json", parse: "sources/parse/aquinas.json", vulgate: "sources/parse/vulgate.json", greek: "tools/greek-review.json" } };
