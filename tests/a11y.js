@@ -21,7 +21,7 @@ try { axeSource = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"
 }
 if (!fs.existsSync(path.join(DIR, "index.html"))) { console.error(`no built site in ${DIR} (node tools/site/build.js ${DIR})`); process.exit(2); }
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".avif": "image/avif", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json" };
 function serve() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {

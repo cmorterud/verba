@@ -3,14 +3,17 @@
 """Make web copies of the scan pages, for the reader to show where a word was read.
 
 Browsers can't show the Archive's JPEG 2000 pages (and the mirror's byte-exact copies
-are zstd-packed), so each text page the manifest names also gets a grayscale WebP at the
-scan's full size, the size the OCR word positions are measured in. The reader loads a
+are zstd-packed), so each text page the manifest names also gets a grayscale WebP or AVIF
+copy at the scan's full size, the size the OCR word positions are measured in. The reader loads a
 page once and shows a crop of it around the word. These copies are for reading only; the
 evidence is still the original page, whose sha256 is in the manifest.
 
-  python3 tools/mirror/web_pages.py <manifest.json> <scan-dir> <out-dir> [quality]
+  python3 tools/mirror/web_pages.py <manifest.json> <scan-dir> <out-dir> [webp|avif] [quality]
 
-Writes <out-dir>/<leaf>.webp for every page (title page included) and
+AVIF at quality 25 takes about a third of the space of WebP at quality 55 and looks as
+sharp around a word (measured on Leonine pages, 2026-12).
+
+Writes <out-dir>/<leaf>.webp (or .avif) for every page (title page included) and
 <out-dir>/web-pages.json listing each page's source file, its sha256 and the copy's size.
 Upload <out-dir> to <bucket>/web/<source>/ (see mirror.yml).
 """
@@ -24,14 +27,25 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from common import load_manifest, save_json  # noqa: E402
 
 
-def web_copy(src, dest, quality):
+# per format: Pillow's name for it, the default quality, and the encoder's other settings
+FORMATS = {
+    "webp": ("WEBP", 55, {"method": 4}),
+    "avif": ("AVIF", 25, {"speed": 6}),
+}
+
+
+def web_copy(src, dest, fmt, quality):
     with Image.open(src) as im:
         im = ImageOps.exif_transpose(im).convert("L")
-        im.save(dest, "WEBP", quality=quality, method=4)
+        name, _, options = FORMATS[fmt]
+        im.save(dest, name, quality=quality, **options)
         return im.size
 
 
-def main(manifest_path, scan_dir, out_dir, quality=55):
+def main(manifest_path, scan_dir, out_dir, fmt="webp", quality=None):
+    if fmt not in FORMATS:
+        sys.exit(f"unknown format {fmt}: use one of {', '.join(FORMATS)}")
+    quality = int(quality or FORMATS[fmt][1])
     manifest = load_manifest(manifest_path)
     os.makedirs(out_dir, exist_ok=True)
     pages = []
@@ -40,14 +54,14 @@ def main(manifest_path, scan_dir, out_dir, quality=55):
         if not page.get("file") or page.get("leaf") is None:
             continue
         src = os.path.join(scan_dir, page["file"])
-        dest = os.path.join(out_dir, f"{page['leaf']}.webp")
-        size = web_copy(src, dest, int(quality))
+        dest = os.path.join(out_dir, f"{page['leaf']}.{fmt}")
+        size = web_copy(src, dest, fmt, quality)
         nbytes = os.path.getsize(dest)
         total += nbytes
         pages.append({"leaf": page["leaf"], "file": page["file"], "sha256": page.get("sha256"),
                       "size": list(size), "web_bytes": nbytes})
     save_json(os.path.join(out_dir, "web-pages.json"), {
-        "source": manifest["id"], "format": "webp", "quality": int(quality), "grayscale": True,
+        "source": manifest["id"], "format": fmt, "quality": quality, "grayscale": True,
         "pages": pages})
     print(f"{len(pages)} pages, {total / 1e6:.1f} MB ({total / max(1, len(pages)) / 1e3:.0f} kB a page)")
 

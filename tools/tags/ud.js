@@ -30,7 +30,12 @@ function readConllu(file) {
     const n = Number(c[0]);
     if (range && n >= range.a && n <= range.b) { range.tok.parts.push(w); continue; }
     range = null;
-    if (w.upos === "PUNCT" || !norm(w.form)) continue;
+    if (w.upos === "PUNCT" || !norm(w.form)) {
+      // what follows a word, as the site's texts have it (tools/breakdown/harness.js): "." a stop, "," a comma
+      const last = s.toks[s.toks.length - 1];
+      if (last && last.p !== ".") last.p = /[.;:?!]/.test(w.form) ? "." : /,/.test(w.form) ? "," : last.p;
+      continue;
+    }
     s.toks.push({ form: w.form, parts: [w] });
   }
   if (s) out.push(s);

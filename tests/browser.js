@@ -21,7 +21,7 @@ if (!fs.existsSync(path.join(DIR, "index.html"))) { console.error(`no built site
 
 // ---------- a static server for the build folder, as GitHub Pages serves it ----------
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".json": "application/json", ".xml": "application/xml",
-  ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".txt": "text/plain" };
+  ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".avif": "image/avif", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".txt": "text/plain" };
 function serve() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
@@ -249,6 +249,22 @@ async function main() {
     await pg.waitForFunction(() => { const p = document.querySelector("#rText .w"); return p && sentencePick(p); });
     const text = await popupOf(pg, word(pg, "#rText", "vero"));
     assert(/“true”/.test(text) && !/“but/.test(text.split("More")[0]), `vero: the popup says ${JSON.stringify(text.slice(0, 300))}`);
+  });
+
+  await check("reader: the Confessions and an Old Testament book with no parse pick a meaning by their tags (aliud genus: \"the kind\", not \"of the knee\")", async (pg) => {
+    for (const [url, file, box, form, want] of [
+      ["confessions/5/", "confessions/tags/5.json", "#cText", "genus", "the kind"],
+      ["bible/jdc/2/", "bible/tags/jdc.json", "#rText", "dii", "the gods"],
+    ]) {
+      const tags = pg.waitForResponse((r) => r.url().endsWith("/" + file));
+      await pg.goto(BASE + url);
+      await pg.waitForSelector(box + " .w");
+      await ready(pg);
+      await (await tags).finished();
+      await pg.waitForFunction(([b, f]) => { const w = [...document.querySelectorAll(b + " .w")].find((x) => x.textContent === f); return w && tagAt(wordPlace(w)); }, [box, form]);
+      const text = await popupOf(pg, word(pg, box, form));
+      assert(text.split("“")[1].startsWith(want), `${form}: the popup says ${JSON.stringify(text.slice(0, 300))}`);
+    }
   });
 
   await check("reader: the popup says what a word is doing in its sentence, and marks the words it names", async (pg) => {
