@@ -175,6 +175,8 @@ A rebuild also moves everything that finds a word by its number in the paragraph
 
 The automatic fixes of OCR slips are kept in `sources/<id>/auto-fixes.json`, so a change to the dictionary can't change a text. `build_words.js --new-fixes` works them out again.
 
+Full stops the OCR read from specks in the two Summas (`sed statim. potest`) are listed in `sources/<id>/points.json`, each settled against the page image and, where there is one, a second scan. `python3 tools/aquinas/points.py summa` looks for more.
+
 </details>
 
 <details>

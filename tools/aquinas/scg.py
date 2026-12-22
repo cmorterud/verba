@@ -763,6 +763,7 @@ def load_reviewed():
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             summa.SWAPS.update(json.load(f))
+    summa.load_points(SRC)
 
 
 def cmd_check():
