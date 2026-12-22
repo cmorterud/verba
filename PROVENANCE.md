@@ -241,13 +241,13 @@ reading (the relative *quae* as a neuter plural, *aliqua* as a neuter plural).
 
 **Done so far:** Contra Gentiles Book I (four rounds, tagger plus model review; 93.8% agreement with the treebank) and Books II–IV (tagger only, no model review: 88.7%, 87.9% and 89.1% agreement, against about 73–76% from the dictionary alone), and the whole Summa Theologiae (`summa/tags/<part>-<question>.json`, tagger only, about 27% of its 1.8 million words tagged, not measured: the Index Thomisticus does not cover it). See `tools/tags/README.md`.
 
-**In the Bible** there are no tags. For the books with a machine parse (`bible/parse/`, 34 so far; see
+**In the Bible** there are no tags. For the books with a machine parse (`bible/parse/`, 39 so far; see
 "Machine parses" below), the popup works the reading out from the parse when a word is tapped
 (`casectx.js`, `rescore`): readings of the wrong part of speech or case step back, so *Deo vivo et
 vero* shows "true" and *Reges eos* "you will rule". Measured on the New Testament against the
 hand-made PROIEL treebank (used to measure only, never shipped; `tools/parsecheck/readings.js`), the
-first reading is right in word and form for 93.9% of words (81.1% from the dictionary alone), and
-the popup offers "X or Y" for 4.4% of words instead of 13.0%. Other Bible books still use the
+first reading is right in word and form for 94.0% of words (81.3% from the dictionary alone), and
+the popup offers "X or Y" for 4.1% of words instead of 12.7%. Other Bible books still use the
 dictionary's order.
 
 ## Mirroring scans to Cloudflare R2 (optional)
@@ -373,7 +373,7 @@ second halves of split words, whose first halves were flagged.
 "Break down this sentence" in a word's popup takes a sentence apart into its clauses (breakdown.js).
 
 - **Written breakdowns** (`bible/breakdown/`, `scg/breakdown/`, listed in each folder's `index.json`): John 1:1–18 was written by an AI model (Claude Haiku) in the format described at the top of breakdown.js, then read through and corrected; the first three sentences of Contra Gentiles I, 1 were written by Claude. Each comes with a translation and teaching notes. `tests/breakdown.test.js` checks that each still fits its sentence.
-- **Machine parses** (`bible/parse/<book>.json`, made by `tools/breakdown/export_parse.js` from the merged Vulgate parse files of `tools/batch`): for the Vulgate books parsed so far (New Testament first), the breakdown is built from a dependency parse made by an AI model (Claude Sonnet 5.5, with Claude Opus 5.5 re-reading a few that failed), not checked by a person. Measured against the hand-made PROIEL parse of the Vulgate Gospels and Acts (used for measuring only), verbs agree about 95%, objects 92% and subjects 86%. The panel says so, and says when the model marked a verse unsure. A written breakdown wins over a parse, and a parse over the rules below. **Checks with no AI** (`parsecheck.js`, `tools/parsecheck/`): the panel marks with ✓ each subject and object that Verba's own grammar rules (the rule-based breakdown below, from the dictionary) also found; measured against PROIEL, those are right about 97% of the time, against about 89% for words only the model found. It also runs grammar rules on the parse itself (a subject must be able to be nominative, an adjective must agree with its noun, a preposition must take its noun's case...) against every dictionary reading of each word, and warns where the parse breaks one; about 8 in 10 such warnings were real errors, but they catch under 1% of all errors, so a parse with no warning is not thereby confirmed.
+- **Machine parses** (`bible/parse/<book>.json`, made by `tools/breakdown/export_parse.js` from the merged Vulgate parse files of `tools/batch`): for the Vulgate books parsed so far (the New Testament, Job, the Psalms, the wisdom books, and Genesis to Deuteronomy), the breakdown is built from a dependency parse made by an AI model (Claude Sonnet 5.5, and Claude Sonnet 5.6 for Genesis to Deuteronomy, with Claude Opus 5.5 re-reading the few that failed), not checked by a person. Measured against the hand-made PROIEL parse of the Vulgate Gospels and Acts (used for measuring only), verbs agree about 95%, objects 92% and subjects 86%. The panel says so, and says when the model marked a verse unsure. A written breakdown wins over a parse, and a parse over the rules below. **Checks with no AI** (`parsecheck.js`, `tools/parsecheck/`): the panel marks with ✓ each subject and object that Verba's own grammar rules (the rule-based breakdown below, from the dictionary) also found; measured against PROIEL, those are right about 97% of the time, against about 89% for words only the model found. It also runs grammar rules on the parse itself (a subject must be able to be nominative, an adjective must agree with its noun, a preposition must take its noun's case...) against every dictionary reading of each word, and warns where the parse breaks one; about 8 in 10 such warnings were real errors, but they catch under 1% of all errors, so a parse with no warning is not thereby confirmed.
 - **Everywhere else**, Verba works the breakdown out itself, with no AI, from its dictionary (each word's readings, with the context tags where a text has them) and the sentence's punctuation. These are rules, not understanding: on John 1:1–18 they find 84% of the verbs, 78% of the subjects and 83% of the objects that the written breakdowns mark, and get the number of clauses right in 78% of sentences. They give no translation.
 
 ## The English beside the Bible
@@ -386,4 +386,4 @@ The "English" button under a section shows E. B. Pusey's translation of 1838 (`c
 
 ## What a word is doing in its sentence
 
-The line in the popup such as "the object of existimate" (`job.js`) is worded by rule from the same AI-made parses that pick the word's reading (`bible/parse/`, 34 books). No person has checked them. The line is left out where the word's form can't do that job. Books without a parse show no line.
+The line in the popup such as "the object of existimate" (`job.js`) is worded by rule from the same AI-made parses that pick the word's reading (`bible/parse/`, 39 books). No person has checked them. The line is left out where the word's form can't do that job. Books without a parse show no line.
