@@ -671,7 +671,7 @@ def build_book(cfg):
                 bk.ch["paras"].append([])
             sec = bk.ch["paras"][-1]
             if bk.hold is not None:
-                join_held(bk.hold, toks)
+                join_held(bk.hold, toks, counts)
                 bk.hold = None
             if toks and len(toks[-1]["t"]) > 2 and toks[-1]["t"].endswith("-") and LETTERS.search(toks[-1]["t"]):
                 bk.hold = toks[-1]

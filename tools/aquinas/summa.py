@@ -350,15 +350,16 @@ def printed_words(_cache=[]):
     return _cache[0]
 
 
-def join_held(held, toks):
+def join_held(held, toks, counts=None):
     """Put the first word of a line onto the word broken at the end of the line before. Specks
     the OCR read ahead of that word ("Dama-", ")", "scenum"; "na-", "N", "turalium" with a
     piece of the article's ornamented initial) are passed over, but only where the two halves
     make a word that the volumes print elsewhere: the next word may as well be from a note or
-    the other column ("ratio-", ")", "est")."""
+    the other column ("ratio-", ")", "est"). counts: how often the volumes print each word
+    (default: the Summa's)."""
     k = next((i for i, t in enumerate(toks) if LETTERS.search(t["t"]) and not re.fullmatch(r"\W*[A-Z]\W*", t["t"])), 0)
     if k and (all(t["t"] == "-" for t in toks[:k])
-              or printed_words()["".join(LETTERS.findall(held["t"] + toks[k]["t"])).lower()] >= 3):
+              or (counts or printed_words())["".join(LETTERS.findall(held["t"] + toks[k]["t"])).lower()] >= 3):
         del toks[:k]
     nxt = toks.pop(0)
     held["t"] = held["t"][:-1] + nxt["t"]
