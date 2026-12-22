@@ -110,7 +110,7 @@ jobs:
           path: /tmp/mirror
 
       # Browsers can't show JPEG 2000, so the reader's "where this word was read" view
-      # uses grayscale WebP copies of the pages, served from <bucket>/web/<source>/.
+      # uses grayscale AVIF copies of the pages, served from <bucket>/web/<source>/.
       - name: Make web copies of the pages for the reader
         run: python3 tools/mirror/web_pages.py "$MANIFEST" scans/$SOURCE /tmp/web
 
@@ -157,13 +157,13 @@ jobs:
           [ -d /tmp/art ] && aws s3 sync /tmp/art "s3://$R2_BUCKET/$SOURCE" --size-only --endpoint-url "$endpoint"
           # web copies: read by the site, so they carry a cache lifetime for Cloudflare's cache
           aws s3 sync /tmp/web "s3://$R2_BUCKET/web/$SOURCE" --endpoint-url "$endpoint" \
-            --exclude "*" --include "*.webp" \
-            --cache-control "public, max-age=2592000" --content-type image/webp
+            --exclude "*" --include "*.avif" \
+            --cache-control "public, max-age=2592000" --content-type image/avif
           aws s3 cp /tmp/web/web-pages.json "s3://$R2_BUCKET/web/$SOURCE/web-pages.json" --endpoint-url "$endpoint"
           # the reader loads these from the bucket's public address: check one is served
-          first=$(ls /tmp/web/*.webp | head -1); first=${first##*/}
+          first=$(ls /tmp/web/*.avif | head -1); first=${first##*/}
           url="https://scans.verbalatin.org/web/$SOURCE/$first"
-          if curl -sfI "$url" | tee /dev/stderr | grep -qi "content-type: image/webp"; then echo "Served: $url"
-          else echo "::warning::$url is not served as a WebP image yet"; fi
+          if curl -sfI "$url" | tee /dev/stderr | grep -qi "content-type: image/avif"; then echo "Served: $url"
+          else echo "::warning::$url is not served as an AVIF image yet"; fi
           echo "In the bucket now:"
           aws s3 ls "s3://$R2_BUCKET/$SOURCE/" --endpoint-url "$endpoint" --summarize | tail -3

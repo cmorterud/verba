@@ -52,15 +52,13 @@ skip pages the mirror has, and `shown` for only the pages the site's word popup 
 
 ## Web copies for the reader
 
-The word popup loads grayscale WebP copies of the pages from `<bucket>/web/<source>/`
+The word popup loads grayscale AVIF copies of the pages from `<bucket>/web/<source>/`
 (`web_pages.py`). `mirror.yml` makes them for a whole manifest in one job, which is fine
 for one small book. For large sources run `.github/workflows/web-pages.yml` on main: it
 splits the pages into parallel shards, makes only the pages a text's popup uses when given
 `text` (from `<text>/scan/index.json`, planned by `web_plan.py`), and skips pages already
 in the bucket, so a rerun fills only the gaps.
 
-`web-pages.yml` can also make AVIF copies (`format`), about a third of the size. They go
-beside the WebP ones, so a text can move over without a gap: make its AVIF copies, check
-them, then change `.webp` to `.avif` in the scan's `image` where its `scan/index.json` is
-generated. The mirrored originals are never recompressed: only these display copies are.
-
+The copies are AVIF at quality 25, about a third of the size of the WebP copies the site
+used until December 2026 (`format` can still make WebP). The mirrored originals are never
+recompressed: only these display copies are.

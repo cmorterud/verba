@@ -1404,7 +1404,7 @@ def cmd_build():
             # leaves are volume x 10000 + the leaf in that volume's item
             "volumes": vols, "leaf_base": 10000,
             "page_url": "https://archive.org/details/{item}/page/n{n}/mode/1up",
-            "image": f"{SCAN_ID}/{{leaf}}.webp", "pages": pages}]}, indent=None)
+            "image": f"{SCAN_ID}/{{leaf}}.avif", "pages": pages}]}, indent=None)
     write_report(book)
     print(f"{sum(1 for _ in seen)} questions written to {SITE}")
     print(f"joins across a line end: {len(JOINED)} made, {len(JOIN_MISSED)} with no second half where the correction said", file=sys.stderr)
