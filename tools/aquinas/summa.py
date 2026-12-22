@@ -25,6 +25,7 @@ Steps:
      objections ("PRAETEREA"), "SED CONTRA", "RESPONDEO DICENDUM" and the replies
      ("AD PRIMUM ERGO DICENDUM", ...), from the words that open an indented line.
 """
+import functools
 import json
 import os
 import re
@@ -42,7 +43,7 @@ from summa_layout import (caps_ratio, classify_page, column_bounds, guess_gutter
 OCR = os.path.join(ROOT, "ocr", "aquinas-st")
 CONFIG = os.path.join(ROOT, "sources", "aquinas-st", "summa.json")
 
-NOTE_START = re.compile(r"^[^\sA-Za-z]{0,2}[A-Za-z0-9]{1,2}\)")  # "a)", "B)", "0)", "x)"
+NOTE_START = re.compile(r"^[^\sA-Za-z]{0,2}[A-Za-zà-ý0-9]{1,2}\)")  # "a)", "B)", "0)", "x)", "à)"
 MISSED_CAIETAN = 10   # lines of the other type in a row that mean a missed heading
 MISSED_ARTICULUS = 12
 
@@ -281,19 +282,21 @@ def thomas_lines(lines, seg, kinds):
     # line after it in that column does too (or is in the notes' type)
     readings = set()
     by_block = defaultdict(list)
+    opens = []  # whether the line opens a section: such a line is Thomas's, and no note stands above it
     for j, (i, _) in enumerate(seg):
         by_block[lines[i].get("block")].append(j)
+        opens.append(section_start([tok(w, None) for w in lines[i]["words"]]) is not None)
     for js in by_block.values():
         app = [is_apparatus(line_text(lines[seg[j][0]])) for j in js]
         for k in range(len(js)):
-            if app[k] and (k + 1 >= len(js) or any(app[k + 1:k + 4]) or kinds[js[k + 1]] == "notes"):
+            if app[k] and not any(opens[j] for j in js[k:]) and (k + 1 >= len(js) or any(app[k + 1:k + 4]) or kinds[js[k + 1]] == "notes"):
                 readings.update(js[k:])
                 break
     if readings:
         rest = [j for j in range(len(seg)) if j not in readings]
         out = dict(thomas_lines(lines, [seg[j] for j in rest], [kinds[j] for j in rest])) if rest else {}
         return [(i, "notes" if j in readings else out[i]) for j, (i, _) in enumerate(seg)]
-    last_t = max((k for k, c in enumerate(kinds) if c == "thomas"), default=-1)
+    last_t = max((k for k, c in enumerate(kinds) if c == "thomas" or opens[k]), default=-1)
     notes_from = None
     if any(c == "notes" for c in kinds[last_t + 1:]):
         for k in range(last_t + 1, len(seg)):
@@ -450,6 +453,8 @@ ORDINALS = ["PRIMUM", "SECUNDUM", "TERTIUM", "QUARTUM", "QUINTUM", "SEXTUM", "SE
             "OCTAVUM", "NONUM", "DECIMUM", "UNDECIMUM", "DUODECIMUM", "DECIMUMTERTIUM",
             "DECIMUMQUARTUM", "DECIMUMQUINTUM", "DECIMUMSEXTUM", "DECIMUMSEPTIMUM",
             "DECIMUMOCTAVUM", "DECIMUMNONUM", "VIGESIMUM"]
+# the thirteenth to the nineteenth as the book also prints them
+DECIMUM_LAST = [w + "DECIMUM" for w in ("TERTIUM", "QUARTUM", "QUINTUM", "SEXTUM", "SEPTIMUM", "OCTAVUM", "NONUM")]
 from summa_layout import _lev, heading_number, ordinal_value, ORDINAL_F, ORDINAL_M  # noqa: E402
 
 
@@ -494,12 +499,182 @@ def section_start(tokens):
                 return what
     # "AD PRIMUM ERGO DICENDUM", "AD SECUNDUM DICENDUM"
     a = re.sub(r"[^A-Za-z]", "", first).upper()
-    if 1 <= len(a) <= 2 and _lev(a, "AD") <= 1 and len(words) > 2:
+    if (1 <= len(a) <= 2 or a == "AAD") and _lev(a, "AD") <= 1 and len(words) > 2:
         n = ordinal(words[1])
         dic = any(_lev(re.sub(r"[^A-Za-z]", "", w).upper(), "DICENDUM") <= 2 for w in words[2:4])
-        if n and dic:
+        # or in capitals and answered otherwise: "AD SECUNDUM patet solutio", "AD PRIMUM ERGO ET ..."
+        if n and (dic or a == "AD" and first.isupper() and words[1].strip(".,").isupper()):
             return ("ad", n)
+    # the same without its "AD"
+    if ordinal(first) and any(_lev(re.sub(r"[^A-Za-z]", "", w).upper(), "DICENDUM") <= 1 for w in words[1:3]) \
+            or caps_word(first) and ordinal(first) and words[1:2] and words[1].startswith("concedimus"):
+        return ("ad", ordinal(first))
     return None
+
+
+def as_words(toks):
+    """The words of tokens for section_start, as corrections.json reads them, those run together
+    apart ("AD.SECUNDUM", "ADSECUNDUM") and in capitals."""
+    out = []
+    for t in toks:
+        rev = REVIEWED.get(f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}")
+        text = (rev["reading"] if rev and rev["ocr"] in t["t"] else t["t"]).upper()
+        text = re.sub(r"^(\W*AD)(?=[A-Z]{5})", r"\1 ", text)
+        out += [{"t": w} for w in re.split(r"[\s.]+", text) if w]
+    return out
+
+
+def hidden_opening(toks, col_left, section):
+    """An opening of a section that section_start misses at the head of a line: (how many tokens stand
+    before it, the section). Those may only be marks without a word, or what the OCR read left of the
+    column. The opening is in capitals; or it says "Respondeo dicendum" or "Ad quartum dicendum", in
+    any letters; or it is "Praeterea," or "Sed contra est" in small letters on an indented line, among the arguments.
+    section: the key of the section before."""
+    if section.startswith(("o", "sc")):
+        # only "DICENDUM quod" can be read of the reply's opening: "eenoNiEA DICENDUM quod"
+        words = [t["t"] for t in toks[:4]]
+        at = next((k for k in (1, 2) if k < len(words) and words[k][0] == "D" and letters(words[k]).upper() == "DICENDUM"), None)
+        if at and at + 1 < len(words) and letters(words[at + 1]).lower() == "quod" \
+                and section_start(toks) is None and not any(ordinal(w) for w in words[:at]):
+            return 0, ("r",)
+    for cut in range(min(5, len(toks))):
+        if any(LETTERS.search(t["t"]) and (col_left is None or (t["bbox"][0] + t["bbox"][2]) / 2 > col_left + 10)
+               for t in toks[:cut]):
+            return None
+        rest = toks[cut:cut + 6]
+        if not LETTERS.search(rest[0]["t"]):
+            continue
+        capitals = LETTERS.findall(next((t["t"] for t in rest if len(letters(t["t"])) > 2), ""))
+        words = as_words(rest)
+        text = " ".join(t["t"] for t in rest)
+        if capitals and sum(c.isupper() for c in capitals) >= 0.8 * len(capitals) \
+                or re.match(r"(RESPONDEO|AD \w+( ERGO)?) DICENDUM\b", " ".join(w["t"] for w in words)) and re.match(r"\W*[RA]", text) \
+                or re.match(r"Praeterea,|Sed contra est\b", text) and section.startswith(("o", "sc")) \
+                and col_left is not None and rest[0]["bbox"][0] > col_left + 30:
+            start = section_start(words)
+            if start == ("o", 1) and not re.search(r"\bSIC\b|PRO|CED|DITUR", text.upper()):
+                start = section_start(words[:3])  # "AD TERTIUM concedimus, quia procedit ..."
+            if start:
+                return cut, start
+    return None
+
+
+# the words that open each kind of section, always the same in the book
+FORMULAS = {"o": [["Praeterea"]], "sc": [["Sed", "contra", "est"], ["Sed", "contra"], ["Praeterea"]],
+            "r": [["Respondeo", "dicendum"]]}
+
+
+def formulas(key):
+    """The openings a section can have, by its key: "o1" -> "Ad primum sic proceditur"."""
+    kind, n = re.match(r"([a-z]+)(\d*)", key).groups()
+    if key == "o1":
+        return [["Ad", o.lower(), "sic", "proceditur"] for o in ORDINALS + DECIMUM_LAST]
+    if kind == "ad":
+        same = [ORDINALS[int(n) - 1]] if n and int(n) <= len(ORDINALS) else ORDINALS
+        if n and 13 <= int(n) <= 19:
+            same = same + [DECIMUM_LAST[int(n) - 13]]
+        return [["Ad", o.lower(), *ergo, "dicendum"] for o in same for ergo in ([], ["ergo"])]
+    return FORMULAS[kind]
+
+
+@functools.lru_cache(maxsize=None)
+def far(a, b):
+    return _lev(a, b)
+
+
+def fit_words(have, want):
+    """For the first n tokens, for each n: the least number of letters to change to read the words
+    `want` in them, and which words fall in each token. have: the tokens' letters, in capitals."""
+    best = {(0, 0): (0, [])}
+    for i, h in enumerate(have):
+        for j in range(len(want) + 1):
+            best[i + 1, j] = min(((best[i, k][0] + far(h, "".join(want[k:j]).upper()), best[i, k][1] + [want[k:j]])
+                                  for k in range(j + 1) if (i, k) in best), key=lambda f: f[0], default=(99, []))
+    return [best[n, len(want)] for n in range(1, len(have) + 1)]
+
+
+# an opening the OCR has right already
+SETTLED = re.compile(r"Praeterea, \w|Sed contra,? [a-z]|Respondeo dicendum [a-z]|Ad (?:%s) (?:sic proceditur\. |(?:ergo )?dicendum [a-z])"
+                     % "|".join(o.lower() for o in ORDINALS + DECIMUM_LAST))
+
+
+def settle_opening(key, toks, article):
+    """Set the words that open a section as the book has them ("D/AP SECUNDUM sic proceditur",
+    "Sed. coNrRA Est", "Ab guartum bicendum"), where the OCR's letters are near enough. article: the
+    article's number, for an "AD n-UM SIC PROCEDITUR" whose number the OCR lost. Returns the tokens;
+    those with nothing of the opening in them (specks) are left out."""
+    if SETTLED.match(" ".join(t["t"] for t in toks[:5])) and not any(
+            REVIEWED.get(f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}", {}).get("reading") == "" for t in toks[:3]):
+        return toks
+    head = []
+    for i, t in enumerate(toks[:9]):
+        rev = REVIEWED.get(f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}")
+        if rev and rev["reading"] == "":
+            continue
+        head.append((i, t, rev["reading"] if rev else t["t"]))
+    best = None
+    for want in formulas(key):
+        have = [letters(x).upper() for _, _, x in head[:len(want) + 3]]
+        size = len("".join(want))
+        for n, (cost, split) in enumerate(fit_words(have, want), 1):
+            if not have[n - 1]:
+                continue
+            if key == "o1" and split:
+                # the number itself has to be read, unless it is the article's own
+                number = want[1].upper()
+                lost = min(far(h, number) for h in have[:n]) > len(number) // 3 and number not in "".join(have[:n])
+                if lost:
+                    if article != ordinal(want[1]) or want[1].upper() in DECIMUM_LAST:
+                        continue
+                    cost = max(1, cost - len(want[1]))
+            if split and cost <= max(1, size // 5) + (key == "o1") and split[-1] and (best is None or (cost, -size) < best[:2]):
+                best = (cost, -size, n, split, want[0])
+    if best is None and key.startswith("r"):
+        # the reply's first word is past reading, but "DICENDUM" stands after it
+        n = next((n for n in (2, 3) if n <= len(head) and letters(head[n - 1][2]).upper() == "DICENDUM"), None)
+        if n:
+            best = (0, 0, n, [["Respondeo"]] + [[]] * (n - 2) + [["dicendum"]], "Respondeo")
+    if best is None:
+        return toks
+    _, _, n, split, opening = best
+    gone, first = set(), True
+    for (i, t, read), words in zip(head[:n], split):
+        if not words:
+            gone.add(i)
+            continue
+        if (REVIEWED.get(f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}") or {}).get("join_next"):
+            return toks
+        last = i == head[n - 1][0]
+        if first and words[0] != opening:
+            words = [opening] + words  # not read: "PRIMUM SIC PROCEDITUR", "DICENDUM quod"
+        text = " ".join(words)
+        if first:
+            text = text[0].upper() + text[1:]
+            first = False
+        end = re.search(r"\W*$", read).group(0)
+        if text.endswith("raeterea"):
+            text += ","
+        elif text.endswith("proceditur"):
+            text += "."
+        elif "," in end or not last and text.endswith("contra") and "," in read:
+            text += ","
+        if text != t["t"]:
+            t["rule"] = "case" if letters(read).lower() == letters(text).lower() else "letter-swap"
+            t["t"] = text
+        t["settled"] = True
+    out = [t for i, t in enumerate(toks) if i not in gone and (i > head[n - 1][0] or t.get("settled"))]
+    return out
+
+
+def opening_points(text):
+    """The text of a section without the points the OCR read inside its opening words ("dicendum.quod",
+    "Praeterea,. cuius"). The words stay as many as they were."""
+    text = re.sub(r"^Ad \w+ (?:ergo )?et (?:AD )?[A-Z]+ DICENDUM\b", lambda m: "A" + m.group(0)[1:].lower(), text)
+    text = re.sub(r"^(Praeterea),[.,;:]+ ?(?=\w)", r"\1, ", text)
+    text = re.sub(r"^(Ad \w+ sic proceditur)[.,;:]{2,} ?(?=\w)", r"\1. ", text)
+    text = re.sub(r"^(Ad \w+ sic proceditur\.)v", r"\1 V", text)
+    text = re.sub(r"^(Ad),? (\w+),? (ergo |igitur )?(dicendum)", lambda m: " ".join(filter(None, m.groups())).replace("  ", " "), text)
+    return re.sub(r"^((?:Ad \w+ (?:ergo |igitur )?|Respondeo )dicendum)(?:[.:;!]+ ?|,(?=quod))(?=\w)", r"\1 ", text)
 
 
 def proper_case_opening(tokens, n=6):
@@ -834,6 +1009,13 @@ def build_book(cfg):
                     if not toks:
                         continue
             start = section_start(toks) if (col_left is None or x0 - col_left > 20 or ornament) else None
+            if start is None:
+                # specks, a number or a margin note read ahead of the small capitals hide that the
+                # line is indented
+                hidden = hidden_opening(toks, col_left, book.a["secs"][-1][0] if book.a and book.a["secs"] else "")
+                if hidden:
+                    dropped.extend(toks[:hidden[0]])
+                    toks, start = toks[hidden[0]:], hidden[1]
             if book.a is not None:
                 art_lines += 1
                 if start and start == ("o", 1) and book.a["secs"]:
@@ -896,7 +1078,10 @@ def build_book(cfg):
             # join a word hyphenated at the end of the last line
             if book.hold is not None and toks:
                 h, _ = book.hold
-                join_held(h, toks)
+                if start:  # a new section: the "-" was a speck, and the word was whole
+                    h["t"] = h["t"][:-1]
+                else:
+                    join_held(h, toks)
                 book.hold = None
             if toks and (len(toks[-1]["t"]) > 2 or toks[-1]["t"] == "e-") and toks[-1]["t"].endswith("-") and LETTERS.search(toks[-1]["t"]):
                 book.hold = (toks[-1], book.sec)
@@ -991,7 +1176,7 @@ def tokens_text(tokens):
             continue
         key = f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}"
         # (the opening word of an introduction is settled already, by open_intro)
-        rev, key2 = None if t.get("opening") else REVIEWED.get(key), None
+        rev, key2 = None if t.get("opening") or t.get("settled") else REVIEWED.get(key), None
         if pending is not None and not WORD.search(text):
             continue  # the hyphen mark at the line end, between the two halves
         if pending is not None:
@@ -1029,7 +1214,7 @@ def tokens_text(tokens):
             span = LETTER_SPAN.search(text)
             text = text[:span.start()] + rev["reading"] + text[span.end():]
             t["rule"], t["by"] = "review", rev["by"]
-        fix = SWAPS.get(key)
+        fix = None if t.get("settled") else SWAPS.get(key)
         # (also on a word joined across a line end: "so- Ium" -> "soIum" -> "solum")
         if fix and fix["ocr"] in text and t.get("rule") in (None, "joined"):
             text = text.replace(fix["ocr"], fix["t"], 1)
@@ -1183,7 +1368,8 @@ def cmd_build():
                 if a.get("first_line_missing"):
                     art["note"] = "first line not read"
                 for key, toks in a["secs"]:
-                    text, places = tokens_text(toks)
+                    text, places = tokens_text(settle_opening(key, toks, a["n"]))
+                    text = opening_points(text)
                     k = f"a{a['n']}.{key}"
                     if k in words:  # a section the structure step saw twice: keep both
                         n = 2
