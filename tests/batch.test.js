@@ -248,6 +248,12 @@ test("greek job: findings are written, not left over; the audit still reads some
   const out = path.join(tmp(), "g.json");
   g.write(r.final, { out });
   assert.match(fs.readFileSync(out.replace(".json", ".txt"), "utf8"), /# Read as the wrong word: 1\nintentator \(Jac 1:13\)/);
+  // one read only (Sonnet first, no select): a failed item is left over, an unsure one is listed apart
+  const one = L.finalize([item, it("2/1", "ok")], { i000000: { status: "failed", why: "refused" }, i000001: { status: "ok", ...ans, sure: false } }, {}, {}, g);
+  assert.strictEqual(one.forCody.length, 1); assert.strictEqual(one.final.length, 1);
+  const out1 = path.join(tmp(), "g1.json");
+  g.write(one.final, { out: out1 });
+  assert.match(fs.readFileSync(out1.replace(".json", ".txt"), "utf8"), /# Read as the wrong word: 0[\s\S]*# Not sure: 1\nok/);
 });
 
 test("parse items: the test sentences are set aside, never in the training items; same every time", () => {

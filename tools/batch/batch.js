@@ -2,7 +2,7 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // Model review through the Message Batches API, in two passes. See README.md.
 //
-//   node tools/batch/batch.js plan    <tags|examples|senses|parse|vulgate|greek> <items> --run DIR [--limit N] [--model haiku|sonnet|opus]   (--model: who reads in pass 1; default haiku)
+//   node tools/batch/batch.js plan    <tags|examples|senses|parse|vulgate|greek> <items> --run DIR [--limit N] [--model haiku|sonnet|sonnet-5.6|opus]   (--model: who reads in pass 1; default haiku)
 //   node tools/batch/batch.js submit  DIR --pass 1|2 [--yes] [--max-cost USD]
 //   node tools/batch/batch.js collect DIR --pass 1|2 [--wait]
 //   node tools/batch/batch.js sample  DIR [--n 5] [--random] [--seed S] [--pass 1|2] [--yes]   (a few real requests, to inspect)
@@ -21,6 +21,7 @@ const cmd = argv[0], pos = [], opt = {};
 for (let i = 1; i < argv.length; i++) {
   if (argv[i].startsWith("--")) { const k = argv[i].slice(2); const v = argv[i + 1]; if (v === undefined || v.startsWith("--")) opt[k] = true; else { opt[k] = v; i++; } } else pos.push(argv[i]);
 }
+if (opt.model) opt.model = L.modelArg(opt.model);   // --model opus is Opus 5.6
 const J = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const W = (f, o) => fs.writeFileSync(f, JSON.stringify(o, null, 1) + "\n");
 const P = (dir, name) => path.join(dir, name);

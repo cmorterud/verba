@@ -4,7 +4,7 @@
 // batch.js run directory (so `plan`, `submit`, `collect`, `retry` and the rest behave as in README.md), and this
 // tool does each step for all chunks, remembers where every chunk is, and refuses to spend past a cap.
 //
-//   node tools/batch/overnight.js plan    <job> ITEMS --run DIR [--chunk 5000] [--model haiku|sonnet|opus]   cuts ITEMS into chunks, prints the estimate; sends nothing
+//   node tools/batch/overnight.js plan    <job> ITEMS --run DIR [--chunk 5000] [--model haiku|sonnet|sonnet-5.6|opus]   cuts ITEMS into chunks, prints the estimate; sends nothing
 //                                                                                   --model sonnet: Sonnet reads everything in pass 1 (no Haiku); the second read is then optional
 //   node tools/batch/overnight.js check                                             is the sign-in (or key) good right now? one tiny read-only call
 //   node tools/batch/overnight.js submit  DIR --pass 1|2 --max-cost USD [--chunks 1-4] [--yes]   submits every chunk not yet submitted (or only those numbered); prints the estimate first
@@ -34,6 +34,7 @@ const cmd = argv[0], pos = [], opt = {};
 for (let i = 1; i < argv.length; i++) {
   if (argv[i].startsWith("--")) { const k = argv[i].slice(2), v = argv[i + 1]; if (v === undefined || v.startsWith("--")) opt[k] = true; else { opt[k] = v; i++; } } else pos.push(argv[i]);
 }
+if (opt.model) opt.model = L.modelArg(opt.model);   // --model opus is Opus 5.6
 const J = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const W = (f, o) => fs.writeFileSync(f, JSON.stringify(o, null, 1) + "\n");
 const P = (...a) => path.join(...a);

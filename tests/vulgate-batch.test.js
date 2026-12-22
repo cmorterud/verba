@@ -199,16 +199,32 @@ test("--model opus: pass 1 is Opus at twice Sonnet's batch price; the scorer nam
   const dir = tmp(), f = path.join(dir, "i.json"); fs.writeFileSync(f, JSON.stringify(built.trial));
   const price = (model) => { const r = run(BATCH, ["plan", "vulgate", f, "--run", path.join(dir, model), "--model", model]); return Number(r.stdout.match(/estimated cost at batch rates: \$([0-9.]+)/)[1]); };
   const s = price("sonnet"), o = price("opus");
-  assert.ok(Math.abs(o / s - 2) < 0.02, `${o} vs ${s}`);
+  assert.ok(o / s > 2 && o / s < 2.6, `${o} vs ${s}`);   // twice the price, and 5.6 writes more
   const req = L.readJsonl(path.join(dir, "opus", "pass1-requests.jsonl"))[0];
-  assert.strictEqual(req.params.model, "claude-opus-5-5");
-  assert.strictEqual(J(path.join(dir, "opus", "run.json")).firstModel, "opus");
+  assert.strictEqual(req.params.model, "claude-opus-5-6");
+  assert.strictEqual(J(path.join(dir, "opus", "run.json")).firstModel, "opus-5.6");
   assert.strictEqual(run(BATCH, ["plan", "vulgate", f, "--run", path.join(dir, "x"), "--model", "gpt"]).status, 1);
   // mock run end to end, then the scorer
   const cdir = path.join(dir, "opus");
   assert.strictEqual(run(BATCH, ["submit", cdir, "--pass", "1", "--mock"]).status, 0);
   assert.strictEqual(run(BATCH, ["collect", cdir, "--pass", "1", "--mock"]).status, 0);
-  assert.match(S.score(cdir), /Opus read \d+/);
+  assert.match(S.score(cdir), /Opus 5\.6 read \d+/);
+});
+
+test("--model sonnet-5.6: both passes are Sonnet 5.6, estimated above 5.5 (longer answers), `sonnet` stays 5.5, a schema stop is a failure", () => {
+  const dir = tmp(), f = path.join(dir, "i.json"); fs.writeFileSync(f, JSON.stringify(built.trial));
+  const plan = (model) => { const r = run(BATCH, ["plan", "vulgate", f, "--run", path.join(dir, model), "--model", model]); return r.stdout.match(/estimated cost at batch rates: \$([0-9.]+)/)[1]; };
+  const p56 = Number(plan("sonnet-5.6")), p55 = Number(plan("sonnet"));
+  assert.ok(p56 > p55 * 1.15 && p56 < p55 * 1.3, `${p56} vs ${p55}`);
+  const cdir = path.join(dir, "sonnet-5.6"), req = (d) => L.readJsonl(path.join(d, "pass1-requests.jsonl"))[0].params;
+  assert.strictEqual(req(cdir).model, "claude-sonnet-5-6");
+  assert.strictEqual(req(cdir).output_config.effort, "medium");
+  assert.strictEqual(req(path.join(dir, "sonnet")).model, "claude-sonnet-5-5");
+  assert.deepStrictEqual(J(path.join(cdir, "run.json")).models, { 1: "claude-sonnet-5-6", 2: "claude-sonnet-5-6" });
+  assert.strictEqual(run(BATCH, ["submit", cdir, "--pass", "1", "--mock"]).status, 0);
+  assert.strictEqual(run(BATCH, ["collect", cdir, "--pass", "1", "--mock"]).status, 0);
+  assert.match(S.score(cdir), /Sonnet 5\.6 read \d+/);
+  assert.strictEqual(L.parseAnswer({ stop_reason: "schema_enforcement_failed", content: [{ type: "text", text: "{}" }] }, 1).status, "failed");
 });
 
 test("retry --model opus: only the failed items go to Opus, the answer keeps who read it, the merge says so", () => {
@@ -223,15 +239,15 @@ test("retry --model opus: only the failed items go to Opus, the answer keeps who
   let r = ovn(["retry", ovr, "--model", "opus", "--yes", "--wait", "--mock"]);
   assert.strictEqual(r.status, 0, r.stderr + r.stdout);
   assert.match(r.stdout, /2 of \d+ items have no usable pass-1 answer/);
-  assert.match(r.stdout, /Pass 1 \(claude-opus-5-5\): 2 requests/);
-  assert.match(r.stdout, /now have an answer; \d+ still have none; read by claude-opus-5-5/);
+  assert.match(r.stdout, /Pass 1 \(claude-opus-5-6\): 2 requests/);
+  assert.match(r.stdout, /now have an answer; \d+ still have none; read by claude-opus-5-6/);
   const run = J(path.join(ovr, "chunk-01", "run.json"));
-  assert.strictEqual(run.batches.retry1.model, "opus");
-  assert.strictEqual(J(f1).i000003.readBy, "claude-opus-5-5");
+  assert.strictEqual(run.batches.retry1.model, "opus-5.6");
+  assert.strictEqual(J(f1).i000003.readBy, "claude-opus-5-6");
   assert.strictEqual(J(f1).i000000.readBy, undefined);
   const out = path.join(dir, "m.json");
   assert.strictEqual(ovn(["merge", ovr, "--out", out]).status, 0);
   const by = Object.values(J(out).verses).flat().map((p) => p.by);
-  assert.strictEqual(by.filter((x) => x === "opus-5.5").length, 2);
-  assert.ok(by.every((x) => x === "opus-5.5" || x === "sonnet-5.5"));
+  assert.strictEqual(by.filter((x) => x === "opus-5.6").length, 2);
+  assert.ok(by.every((x) => x === "opus-5.6" || x === "sonnet-5.5"));
 });

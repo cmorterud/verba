@@ -29,6 +29,8 @@ const read = (a) => (a ? { pick: a.pick, wrong: a.wrong, suggest: a.suggest, sur
 module.exports = {
   system,
   schema: SCHEMA,
+  // a guess until `sample` gives real tokens; Sonnet 5.6 writes about 30% more than 5.5 (jobs/vulgate.js)
+  outFor: (r) => (/haiku/.test(r.params.model) ? 400 : /-5-6/.test(r.params.model) ? 1170 : 900),
   load: (file) => JSON.parse(fs.readFileSync(file, "utf8")),
   prompt: (it) => (it.h ? `entry: ${it.h} (${it.pos})\nmeanings:\n${it.senses.map((s, j) => `  ${j + 1}) ${s}`).join("\n")}` : "entry: no entry") + "\nverses:\n" +
     it.verses.map((v, j) => `  ${j + 1}) ${v.ref}: ${v.la}\n      Greek: ${v.gr}\n      Douay-Rheims: ${v.en || "(not available)"}\n      dictionary shows: ${v.shows || "(nothing)"}`).join("\n"),
@@ -46,7 +48,7 @@ module.exports = {
     const cur = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, "utf8")) : {};
     for (const f of final) {
       const it = f.item, a = f.ans;
-      cur[it.id] = { h: it.h, pos: it.pos, uses: it.uses, first: it.senses[0] || null, pick: a.pick, sense: a.pick ? it.senses[a.pick - 1] : null, wrong: a.wrong.map((n) => ({ ref: it.verses[n - 1].ref, form: it.verses[n - 1].form })), suggest: a.suggest, why: a.why, forms: it.verses.map((v) => `${v.form} (${v.ref})`), haiku: read(f.a1), sonnet: read(f.a2) };
+      cur[it.id] = { h: it.h, pos: it.pos, uses: it.uses, first: it.senses[0] || null, pick: a.pick, sense: a.pick ? it.senses[a.pick - 1] : null, wrong: a.wrong.map((n) => ({ ref: it.verses[n - 1].ref, form: it.verses[n - 1].form })), suggest: a.suggest, why: a.why, forms: it.verses.map((v) => `${v.form} (${v.ref})`), sure: a.sure, first_read: read(f.a1), second_read: read(f.a2) };
     }
     fs.writeFileSync(out, JSON.stringify(cur, null, 1) + "\n");
     fs.writeFileSync(out.replace(/\.json$/, "") + ".txt", report(cur));
@@ -55,13 +57,14 @@ module.exports = {
 };
 
 function report(d) {
-  const all = Object.values(d).sort((a, b) => b.uses - a.uses), part = (title, xs, line) => `# ${title}: ${xs.length}\n${xs.map(line).join("\n")}\n`;
+  const every = Object.values(d).sort((a, b) => b.uses - a.uses), all = every.filter((x) => x.sure !== false), part = (title, xs, line) => `# ${title}: ${xs.length}\n${xs.map(line).join("\n")}\n`;
   const at = (x) => x.wrong.map((w) => `${w.form} (${w.ref})`).join(", ");
   return [
     part("No entry", all.filter((x) => !x.h), (x) => `${x.forms[0]}: ${x.suggest} | ${x.why}`),
     part("Read as the wrong word", all.filter((x) => x.h && x.wrong.length), (x) => `${at(x)}: read as ${x.h} "${x.first}"; ${x.suggest} | ${x.why}`),
     part("None of the meanings fits", all.filter((x) => x.h && !x.wrong.length && x.pick === 0), (x) => `${x.h} "${x.first}", ${x.forms.join(", ")}: ${x.suggest} | ${x.why}`),
     part("Another meaning should come first", all.filter((x) => x.h && !x.wrong.length && x.pick > 1), (x) => `${x.h}, ${x.uses} uses, ${x.forms.length} forms here: "${x.sense}" before "${x.first}" | ${x.why}`),
+    part("Not sure", every.filter((x) => x.sure === false), (x) => `${x.h || "no entry"} "${x.first || ""}", ${x.forms.join(", ")}: ${x.suggest || (x.pick > 1 ? `"${x.sense}" first` : "")} | ${x.why}`),
     `# Fine as it is: ${all.filter((x) => x.h && !flagged(x)).length}\n`,
   ].join("\n");
 }

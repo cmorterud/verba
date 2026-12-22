@@ -136,21 +136,18 @@ command of *intento*, "point (at)".
 git clone --depth 1 https://github.com/byztxt/byzantine-majority-text /tmp/byz
 sh tools/douay/build.sh /tmp/douay-work
 
-# 1. the known mistake: James 1:13 read with the dictionary from before the fix. Haiku should flag intentator.
+# 1. the known mistake: James 1:13 read with the dictionary from before the fix. It should flag intentator.
 git show fc24157c:data.json > /tmp/old-data.json
 node tools/batch/items/greek.js /tmp/byz /tmp/douay-work /tmp/g-old.json --refs "Jac 1:13" --data /tmp/old-data.json
-node tools/batch/batch.js plan greek /tmp/g-old.json --run /tmp/gr-old
+node tools/batch/batch.js plan greek /tmp/g-old.json --run /tmp/gr-old --model sonnet-5.6
 node tools/batch/batch.js sample /tmp/gr-old --n 20 --yes
 cat /tmp/gr-old/sample-pass1/report.txt
 
-# 2. the trial: 300 random items, read by both models, so Haiku's misses can be counted
+# 2. the trial: 300 random items, one read each by Sonnet 5.6
 node tools/batch/items/greek.js /tmp/byz /tmp/douay-work /tmp/g300.json --sample 300
-node tools/batch/batch.js plan greek /tmp/g300.json --run /tmp/gr300
+node tools/batch/batch.js plan greek /tmp/g300.json --run /tmp/gr300 --model sonnet-5.6
 node tools/batch/batch.js submit /tmp/gr300 --pass 1 --yes
 node tools/batch/batch.js collect /tmp/gr300 --pass 1 --wait
-node tools/batch/batch.js select /tmp/gr300 --all
-node tools/batch/batch.js submit /tmp/gr300 --pass 2 --yes
-node tools/batch/batch.js collect /tmp/gr300 --pass 2 --wait
 node tools/batch/batch.js finish /tmp/gr300 --out /tmp/gr300/review.json     # read /tmp/gr300/review.txt
 ```
 
@@ -161,8 +158,10 @@ node tools/batch/batch.js finish /tmp/gr300 --out /tmp/gr300/review.json     # r
   differently (Mt 17, Mc 9, Jo 6). A few pairs still take in a neighboring verse, and the prompt says so.
 - **Words are read as the popup reads them**, with the verse's parse (`bible/parse`) helping to choose. The prompt
   says to ignore a wrong case or person and report only a wrong word or meaning.
-- **Cost estimate:** the whole New Testament is about $0.85 for Haiku; Sonnet is about half a cent for each item it
-  rereads (about $30 if it read all of them).
+- **One read.** With `--model sonnet-5.6` there is no second read: skip `select` and pass 2. Answers it was not sure
+  of are listed apart in the `.txt`. Without `--model`, Haiku reads first and Sonnet 5.5 rereads what it flags.
+- **Cost:** `plan` prints an estimate from a guess of the answer length. `collect` prints what was billed, and the
+  trial's bill divided by 300 is the price of an item in a full run.
 
 ### `parse`: Aquinas sentences, parsed to learn from
 
@@ -342,10 +341,36 @@ test sentences scored against the Index Thomisticus Sonnet beat Haiku on subject
 O 96.0 vs 90.9, old prompt). Add `--model sonnet` to `plan` (batch.js or overnight.js) and pass 1 uses Sonnet with the
 same settings as a Sonnet second read; the choice is recorded in `run.json` (`firstModel`) and in `overnight.json`, so
 every later step (`submit`, `collect`, `select`, `second`, `merge`, `vulgate_score.js`) follows it without the flag.
-`--model opus` does the same with Opus 5.5 (batch price $2 in / $10 out per million tokens, twice Sonnet's, so about twice the cost per verse; its output size is estimated like Sonnet's until a sample shows the real tokens). It is meant for a small comparison on the trial, not for the whole Bible. Without `--model` pass 1 is Haiku, as before. A second read is then **optional**: skip it, or run `second --max-read N`
+`--model opus` does the same with Opus 5.6 (5.5 before 2026-12-22, same price; batch price $2 in / $10 out per million tokens, twice Sonnet's, so about twice the cost per verse; its output size is estimated like Sonnet's until a sample shows the real tokens). It is meant for a small comparison on the trial, not for the whole Bible. Without `--model` pass 1 is Haiku, as before. A second read is then **optional**: skip it, or run `second --max-read N`
 for a capped, independent second Sonnet read of the verses where pass 1 failed, was unsure or disagrees with the rule
 parser, plus a small audit sample. `--readings` stays optional too: it helped Sonnet's subjects but hurt Haiku in the
 Index Thomisticus check.
+
+`--model sonnet-5.6` reads with Sonnet 5.6 (same batch price as 5.5, $1 in / $5 out per million tokens, same medium
+effort; checked 2026-12-22). `sonnet` still means 5.5, so runs already made keep their model. It writes about
+30% more per verse, so a verse costs about a fifth more: the 78-verse trial billed $0.493 where 5.5's numbers print
+$0.406. The printed estimate for 5.6 includes this. On John 1:1-18 it scored V 97.3, S 87.9, O 96.0 (5.5: 96.5, 89.6,
+91.7), with no failed answers and 26% unsure.
+
+#### The rest of the Old Testament (39 books, Sonnet 5.6)
+
+The New Testament, Job, the Psalms and the wisdom books are done (`bible/parse/index.json`). What is left, estimated:
+Genesis to Deuteronomy 5,853 items, **$38**; the histories and prophets 15,206 items, **$111**. Trial first (John 1:1-18
+against the hand-written breakdowns, plus 30 Gospel and 30 Pentateuch verses, about $0.50), then the Pentateuch:
+
+```sh
+node tools/batch/items/vulgate.js /tmp/v56 --books jo,gn,ex,lv,nm,dt --trial 258
+node tools/batch/overnight.js plan vulgate /tmp/v56/trial.json --run /tmp/v56t --chunk 500 --model sonnet-5.6
+node tools/batch/overnight.js submit /tmp/v56t --pass 1 --max-cost 1 --yes
+node tools/batch/overnight.js collect /tmp/v56t --pass 1 --wait
+node tools/batch/vulgate_score.js /tmp/v56t/chunk-01
+node tools/batch/items/vulgate.js /tmp/vpent --books gn,ex,lv,nm,dt
+node tools/batch/overnight.js plan vulgate /tmp/vpent/items.json --run /tmp/vpentp --chunk 5000 --model sonnet-5.6
+node tools/batch/overnight.js submit /tmp/vpentp --pass 1 --max-cost 57 --yes
+node tools/batch/overnight.js collect /tmp/vpentp --pass 1 --wait
+node tools/batch/overnight.js retry /tmp/vpentp --model opus --yes --wait          # Opus 5.6 reads only the failed items
+node tools/batch/overnight.js merge /tmp/vpentp --out /tmp/vulgate-pentateuch-parse.json
+```
 
 #### Trial: 500 verses, Sonnet only, about $3
 
