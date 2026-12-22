@@ -196,7 +196,9 @@ python3 tools/ocr/crosscheck.py sources/confessions-1837/manifest.json ocr/confe
 
 ## Tests
 
-Checks run on every pull request (`tests.yml` and `pages.yml`). The unit tests need nothing installed; the browser checks need Playwright.
+The same checks run on every pull request and again before every deploy: the unit tests (`tests.yml`, which `pages.yml` also calls) and the built site in three browsers (`pages.yml`). The unit tests need nothing installed; the browser checks need Playwright.
+
+The checks that can be required on `main` are `test`, `generated`, `build`, `firefox` and `webkit`: they run on every pull request. Those of `rebuild.yml` (`bible`, `confessions`, `summa`, `scg`) can't be, because they run only when a text or its tools change.
 
 ```sh
 node --test "tests/*.test.js"                                    # about 40 seconds
