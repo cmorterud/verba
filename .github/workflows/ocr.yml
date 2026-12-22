@@ -22,7 +22,8 @@
 #
 # Other kinds of run (inputs below): "missing" reads only pages with no OCR yet;
 # "mirror_only" copies pages to the R2 scan mirror without reading them (with "missing":
-# only pages the mirror lacks); "collect_run" collects an earlier run's jobs again
+# only pages the mirror lacks); "shown" limits a run to the pages the site's word popup
+# shows; "collect_run" collects an earlier run's jobs again
 # (e.g. after its collect job failed, or to redo the word check with newer tools).
 name: OCR from scans
 
@@ -41,6 +42,10 @@ on:
         default: false
       mirror_only:
         description: "Only copy the pages to the R2 scan mirror; no OCR"
+        type: boolean
+        default: false
+      shown:
+        description: "Only pages the site's word popup shows (<text>/scan/index.json)"
         type: boolean
         default: false
       collect_run:
@@ -110,6 +115,7 @@ jobs:
           opts=()
           [ -n "$MAX_SHARDS" ] && opts+=(--max-shards "$MAX_SHARDS")
           [ "${{ inputs.missing }}" = true ] && opts+=(--missing)
+          [ "${{ inputs.shown }}" = true ] && opts+=(--shown)
           [ "$MIRROR_ONLY" = true ] && opts+=(--mirror-only --mirrored /tmp/mirrored)
           python3 tools/ocr/plan_run.py /tmp/plan "${opts[@]}" ${{ steps.which.outputs.list }} | tee -a "$GITHUB_OUTPUT"
 

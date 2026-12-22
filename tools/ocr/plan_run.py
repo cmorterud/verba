@@ -19,6 +19,8 @@ Options:
   --mirror-only    the run only copies pages to the scan mirror (no OCR): no settings
                    are picked; with --missing, only pages that <mirrored-dir>/<id>.json
                    (the bucket's mirror.json, if downloaded) doesn't list are planned
+  --shown          plan only the pages the site shows: those any text's scan/index.json
+                   lists for the source (the popup's scan crops)
   --mirrored DIR   where the bucket's mirror indexes were downloaded (for --mirror-only)
 
 Writes, under <plan-dir>/<id>/: manifest.json, shards.json, sample.json (if tuning is
@@ -30,6 +32,7 @@ usage: python3 tools/ocr/plan_run.py <plan-dir> [options] <source>...
 """
 import argparse
 import contextlib
+import glob
 import json
 import os
 import shutil
@@ -67,7 +70,20 @@ def done_leaves(source, mirror_only, mirrored):
     return {int(n[:-5]) for n in pinned | on_disk if n[:-5].isdigit() and n.endswith(".json")}
 
 
-def plan_source(source, plan_dir, max_shards=None, missing=False, mirror_only=False, mirrored=None):
+def shown_leaves(source):
+    """Leaves of this source that a text's popup shows, from every <text>/scan/index.json."""
+    shown = set()
+    for path in glob.glob(os.path.join("*", "scan", "index.json")):
+        for scan in load_manifest(path)["scans"]:
+            if scan["id"] == source:
+                shown |= {int(leaf) for leaf in scan["pages"]}
+    if not shown:
+        sys.exit(f"{source}: no text's scan/index.json shows any of its pages")
+    return shown
+
+
+def plan_source(source, plan_dir, max_shards=None, missing=False, mirror_only=False, mirrored=None,
+                shown=False):
     src_path = manifest_path(source)
     out = os.path.join(plan_dir, source)
     os.makedirs(out, exist_ok=True)
@@ -90,6 +106,10 @@ def plan_source(source, plan_dir, max_shards=None, missing=False, mirror_only=Fa
         manifest = load_manifest(path)
 
     leaves = [p["leaf"] for p in manifest["pages"]]
+    if shown:
+        want = shown_leaves(source)
+        leaves = [leaf for leaf in leaves if leaf in want]
+        print(f"{source}: the site shows {len(leaves)} pages", file=sys.stderr)
     if missing:
         done = done_leaves(source, mirror_only, mirrored)
         leaves = [leaf for leaf in leaves if leaf not in done]
@@ -118,11 +138,13 @@ def main(argv):
     ap.add_argument("--missing", action="store_true")
     ap.add_argument("--mirror-only", action="store_true")
     ap.add_argument("--mirrored")
+    ap.add_argument("--shown", action="store_true")
     a = ap.parse_args(argv)
     plan_dir, sources = a.plan_dir, a.sources
     include = []
     for source in sources:
-        include += plan_source(source, plan_dir, a.max_shards, a.missing, a.mirror_only, a.mirrored)
+        include += plan_source(source, plan_dir, a.max_shards, a.missing, a.mirror_only, a.mirrored,
+                               a.shown)
     tune = any(os.path.exists(os.path.join(plan_dir, s, "sample.json")) for s in sources)
     print(f"matrix={json.dumps({'include': include})}")
     print(f"tune={'true' if tune else 'false'}")
