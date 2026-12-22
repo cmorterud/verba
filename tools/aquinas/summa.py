@@ -282,7 +282,8 @@ def resolve_segment(leaf, lines, seg, state, small, report):
 APPARATUS_WORDS = re.compile(r"\b(om|Om|Omittit|omittit|codices|codd|ceteri|legunt|addit|addunt|ponit|ponunt|"
                              r"Pro|post|ante|ed\.\s?[ab])\b")
 SIGLA = re.compile(r"(?<![\w])(?![IL]+\b)[pPs]?[A-HIKLP]{1,8}[abcps]{0,3}(?![\w])")
-SIGNATURE = re.compile(r"S\W?[uU]\W?M\W?M\W?A\W?E\W+T\W?[hHnu]?\W?E\W?O", re.I)  # "SuMMAE TuEor. D. TuomAE T. III."
+SIGNATURE = re.compile(r"S\W?[uU]\W?M\W?M\W?A\W?E\W+T\W?[hHnu]?\W?E\W?O"  # "SuMMAE TuEor. D. TuomAE T. III."
+                       r"|S\W?U\W?(?:[MWX]\W?){2,4}A?\W?E\W+T\S{2,6}\W+D\b", re.I)  # "SuwMMAE TuEor. D. Tuouax T. VII."
 
 
 def is_apparatus(text):
@@ -843,7 +844,7 @@ def beside_initial(toks, initial, held, rep, dropped):
     reviewed = lambda t: len(re.sub(r"\W", "", REVIEWED.get("%s:%s:%s" % (leaf, *t["bbox"][:2]), {}).get("reading") or "")) >= 3
     head = bare(held["t"]) if held else ""
     keep = []
-    for t in toks:
+    for i, t in enumerate(toks):
         if reviewed(t):
             fix = REVIEWED["%s:%s:%s" % (leaf, *t["bbox"][:2])]
             if held and not keep and fix["ocr"] in t["t"]:  # a second half: read before it is joined
@@ -851,6 +852,9 @@ def beside_initial(toks, initial, held, rep, dropped):
             keep.append(t)
             continue
         x0, _, x1, _ = t["bbox"]
+        if not keep and re.fullmatch(r"[()«»|\[\]{}<>_=~^\"'.,;:]+", t["t"]) and x0 < edge + 0.02 * unit:
+            dropped.append(t)  # an edge of the ornament, set apart: ")", "omnes"
+            continue
         word = bare(t["t"])
         sign = not re.search(r"[a-z]", t["t"]) or len(word) < 2  # capitals and signs, not a word
         if x1 <= edge + (0.035 if sign else 0.01) * unit and (x0 + x1) / 2 < edge - (0.01 if sign else 0.025) * unit and \
@@ -858,12 +862,27 @@ def beside_initial(toks, initial, held, rep, dropped):
             dropped.append(t)
             rep["ornament_dropped"].append((leaf, t["t"]))
             continue
-        if not keep and x0 < edge - 0.015 * unit:
+        if not keep and x0 < edge - 0.008 * unit and re.match(r"[()«»|\[\]{}<>_=~*^\"'$£§&%]+\w{2}", t["t"]):
+            t["t"] = re.sub(r"^\W+", "", t["t"])  # an edge of the ornament: ")omnes"
+        if not keep and x0 < edge + 0.02 * unit:
+            after = bare(toks[i + 1]["t"]) if i + 1 < len(toks) else ""
+            if head and len(word) <= 2 and len(after) > 1 and len(head + after) >= 5 and \
+                    seen[head + after] >= 3 and seen[head + after] > 20 * seen[head + word]:
+                dropped.append(t)  # it stands between the halves of a word: "si- N cut"
+                rep["ornament_dropped"].append((leaf, t["t"]))
+                continue
             start = re.sub(r"^\W+", "", t["t"])
             whole = seen[head + word]
-            for n in range(1, 4):
+            if head and whole >= 5 and re.match(r"[A-Z][a-z]+\W*$", start):
+                t["t"] = start = start.lower()  # "vide- Ntur": its first letter, in the ornament's shade
+            # a letter at the text's own edge is the ornament's only if it is a capital in the
+            # middle of a sentence's words ("Nadultos")
+            glued = x0 < edge - 0.015 * unit or re.match(r"[A-Z][A-Z]?[a-z]", start)
+            for n in range(1, 4 if x0 < edge - 0.015 * unit else 2):
                 rest = bare(start[n:])
-                if len(head + rest) >= 4 and rest and whole < 5 and seen[head + rest] >= 5 and seen[head + rest] > 20 * whole:
+                often = 5 if whole or len(head + rest) < 7 else 2
+                if glued and len(head + rest) >= 4 and rest and whole < 5 and seen[head + rest] >= often and \
+                        seen[head + rest] > 20 * whole:
                     rep["ornament_dropped"].append((leaf, t["t"]))
                     t["t"] = start[n:]
                     break
@@ -997,10 +1016,12 @@ def build_book(cfg):
             col_left = bounds.get(blk, (None,))[0] if blk in bounds else None
             x0 = line["bbox"][0]
             top = sorted(w[2] for w in line["words"])[len(line["words"]) // 2]
-            if col_left is not None and not small and re.search(r"SIC PROCEDITUR", text.upper()):
-                # beside the ornament (four lines high) the text starts a fifth of the column in
+            if col_left is not None and re.search(r"SIC PROCEDITUR", text.upper()):
+                # beside the ornament (four lines high) the text starts a fifth of the column in;
+                # beside the Supplement's plain A (two lines high), a sixteenth
                 unit = bounds[blk][1] - col_left
-                initial = (leaf, blk, col_left + 0.197 * unit, top + 0.172 * unit, unit)
+                across, down = (0.06, 0.055) if small else (0.197, 0.172)
+                initial = (leaf, blk, col_left + across * unit, top + down * unit, unit)
             elif initial and (leaf, blk) == initial[:2] and top < initial[3]:
                 toks = beside_initial(toks, initial, book.hold and book.hold[0], rep, dropped)
                 if not toks:
