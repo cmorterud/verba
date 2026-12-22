@@ -6,6 +6,10 @@
   python3 -I tools/english/summa_references.py [DIR]    writes summa-references-left.json: the references that no dated scan
                                                         has as the text does, each with what the scans have there
 
+The OCR can't read every reference. Those were looked up on the page images, and are in summa-references-read.json:
+[place, the reference with the words before it, [scan, leaf], how it is printed, a note]. A reference on that list isn't
+listed as left, as long as the text still has it with the same words before it.
+
 compare_summa.py leaves numbers and roman numerals out of its count, since the scans' OCR misreads so many of them.
 Here they count. The site prints "Isa. 11:2" and "Q. 14, A. 3" where the volumes have "Isa. xi. 2" and "Q. XIV., A. 3", so
 numbers are compared by value. A numeral that the OCR has garbled ("xl" as "xh") counts as the same if it can be read so.
@@ -16,6 +20,7 @@ from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from compare_summa import CITED, align, key, looks, notes_out, places, scan_tokens, spelt, word
+from build_summa import LEFT_OUT
 from summa_source import TEXTS, VOLUMES, corrections, proof, put_all_right, transcription
 
 VALUE = dict(i=1, v=5, x=10, l=50, c=100, d=500, m=1000)
@@ -103,6 +108,7 @@ def volume(job):
             t = put_all_right(notes_out(t), fixes, at)
             if at in seen: continue    # two sections of one name: their words can't be told apart here
             seen.add(at)
+            if (vol[0], q, n, k) in LEFT_OUT: t = t[:t.index(LEFT_OUT[vol[0], q, n, k])] if LEFT_OUT[vol[0], q, n, k] in t else ""
             for x, y in references(t):
                 before = [i for i in inside[q, n, k] if pl[i][4] <= x]
                 after = [i for i in inside[q, n, k] if pl[i][3] >= y]
@@ -131,12 +137,14 @@ def volume(job):
 
 def main():
     d = sys.argv[1] if len(sys.argv) > 1 else "/tmp/summa-scans"
-    left, total = [], 0
+    left, total, read = [], 0, 0
+    with open(os.path.join(HERE, "summa-references-read.json"), encoding="utf8") as f: seen = {(r[0], r[1]) for r in json.load(f)}
     for v, n, out in Pool().imap(volume, [(d, v) for v in VOLUMES if v[0] in TEXTS]):
         print(f"{v[0]} {v[1]}-{v[2]}: {n - len(out):,} of {n:,} references", flush=True)
-        left += out; total += n
+        read += sum((r[0], r[1]) in seen for r in out)
+        left += [r for r in out if (r[0], r[1]) not in seen]; total += n
     with open(os.path.join(HERE, "summa-references-left.json"), "w", encoding="utf8") as f: f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in left) + "\n]\n")
-    print(f"{total - len(left):,} of {total:,} references stand in a scan as in the text; {len(left)} are listed")
+    print(f"{total - read - len(left):,} of {total:,} references stand in a scan's text as in ours; {read} were read on the page images; {len(left)} are left")
 
 
 if __name__ == "__main__": main()

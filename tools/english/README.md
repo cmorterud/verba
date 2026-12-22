@@ -86,7 +86,7 @@ The transcription's modern spellings ("show" for "shew") are kept. Pusey's notes
 
 # The English beside the Summa
 
-`summa/en/<part>-<question>.json` holds the translation by the Fathers of the English Dominican Province, in the wording of its printings of 1913 to 1929: one piece of English for 22,928 of the 22,960 paragraphs of the Latin in Parts I, I-II, II-II and III. **The Supplement has no English**: no transcription of it was found, only scans. The reader shows the English only when asked.
+`summa/en/<part>-<question>.json` holds the translation by the Fathers of the English Dominican Province, in the wording of its printings of 1913 to 1929: one piece of English for 22,930 of the 22,960 paragraphs of the Latin in Parts I, I-II, II-II and III. **The Supplement has no English**: no transcription of it was found, only scans. The reader shows the English only when asked.
 
 ```sh
 python3 -I tools/english/build_summa.py              # summa/en/, from the source below
@@ -148,8 +148,8 @@ Every change to the transcription's words is written down:
 
 - **[`summa-corrections.json`](summa-corrections.json)**: 4,458 corrections in 3,436 paragraphs, each with the words before and after. They are the places where the scans of the dated printing agree on other words than the transcription: at least three scans of a volume that has five, or two where there are fewer. About a fifth are "It seems" for "It would seem". Where a whole passage was reworded, it is replaced as one piece.
 - **[`summa-by-hand.json`](summa-by-hand.json)**: 436 more, read from the scans' text one at a time: every other place where the text had words that no dated scan has.
-- **[`summa-references.json`](summa-references.json)**: 5,267 more in 4,169 paragraphs, nearly all in the references. The later printing had changed many of them: other numbers, "Ethic. v, 5" where the old printings have "loc. cit.", or a book named where they name none. Each now says what the dated scans say. The way numbers are written is the transcription's: "Matth. 5:3" for "Matth. v. 3", "Q. 14, A. 3" for "Q. XIV., A. 3".
-- **Added** (`ADDED` in [`build_summa.py`](build_summa.py)): the third objection of I, 76, 3 and the prologue of II-II, which the printings have and the transcription lacks.
+- **[`summa-references.json`](summa-references.json)**: 5,318 more in 4,202 paragraphs, nearly all in the references. The later printing had changed many of them: other numbers, "Ethic. v, 5" where the old printings have "loc. cit.", or a book named where they name none. Each now says what the dated scans say. The way numbers are written is the transcription's: "Matth. 5:3" for "Matth. v. 3", "Q. 14, A. 3" for "Q. XIV., A. 3".
+- **Added** (`ADDED` in [`build_summa.py`](build_summa.py)): the third objection of I, 76, 3, the second "On the contrary" of I, 89, 3, the "On the contrary" of I-II, 88, 4 and the prologue of II-II, which the printings have and the transcription lacks.
 - **Left out** (`LEFT_OUT`): the reply to the third objection in III, 22, 2 and in II-II, 184, 5, which the printings of 1913 and 1922 don't have.
 - Footnotes and marks of italics are left out. A few words in square brackets, such as "[not]", are the transcriber's or the translators' own additions.
 
@@ -157,13 +157,15 @@ Every change to the transcription's words is written down:
 
 After the corrections the text was checked twice against the dated scans of each volume.
 
-**The references.** [`summa_references.py`](summa_references.py) looks up every reference by its names and by the value of its numbers. Of the 21,507 references, 21,245 stand in a dated scan as they do in the text. The other 262 are in **[`summa-references-left.json`](summa-references-left.json)**, each with what the scans have there. They are:
+**The references.** [`summa_references.py`](summa_references.py) looks up every reference by its names and by the value of its numbers. Of the 21,521 references, 21,285 stand in a dated scan's text as they do in ours. The OCR couldn't be read for the rest, so each was looked up on the page image of a dated scan. **[`summa-references-read.json`](summa-references-read.json)** lists those 236, each with its scan and leaf:
 
-- mostly places where the scans' OCR is too poor to read the reference;
-- references that the old printings give in a footnote;
-- **misprints of the old printings, where the text keeps the right number.** John 17:3 (II-II, 1, 8), Matth. 12:32 (14, 3), Ps. 35:4 (15, 1), Ps. 30:2 (18, 2), Judith 9:17 (21, 2), Ezech. 44:25 (26, 10), Ps. 147:3 (29, 2), Ps. 34:13 (32, 3), Deut. 23:18 (32, 7), Job 33:15-17 (33, 7), Matth. 15:12 and 15:14 (43, 6 and 7), Matt. 22:15 (97, 1), John 3:14 (III, 18, 2) and 1 Cor. 11:25 (III, 78, 3). So too Augustine's Ep. lxxxii (II-II, 43, 6) and Q. 8 (III, 18, 3).
+- 205 are printed as in the text;
+- 10 are printed in a footnote, and stand in the text at the footnote's mark;
+- 21 are **misprints of the old printings, where the text has the right number**, such as "Judith vi. 17" for 9:17 or "1 Cor. xxi. 25" for 11:25. The list says what is printed and how the right number was checked: against the Vulgate and the Douay-Rheims on this site, or another place of the same translation.
 
-**All other words.** `compare_summa.py --unproved` lists every word that no dated scan has in that place: **[`summa-not-in-scans.json`](summa-not-in-scans.json)**, 967 places out of about 2 million words. They were compared with the scans' text around them. No rewording was found among them. They are of these kinds:
+No reference is left without a place in a dated printing (`summa-references-left.json` is empty). A page is seen at `https://iiif.archive.org/iiif/<scan>$<leaf>/full/1200,/0/default.jpg`.
+
+**All other words.** `compare_summa.py --unproved` lists every word that no dated scan has in that place: **[`summa-not-in-scans.json`](summa-not-in-scans.json)**, 952 places out of about 2 million words. They were compared with the scans' text around them. No rewording was found among them. They are of these kinds:
 
 - **the OCR's misreadings**, such as "iiatural" for "natural". About a quarter are in I, 1-26, which has only one dated scan;
 - **Greek words**, which the old printings have in Greek letters that the OCR can't read;
@@ -171,10 +173,12 @@ After the corrections the text was checked twice against the dated scans of each
 
 Two words in square brackets, "[no]" (I-II, 113, 8) and "[not]" (II-II, 129, 6), are the transcriber's repairs of what looks like a misprint.
 
-Two limits of this check. It finds words that were put in or changed, not words that were left out, and not a change of order. And it counts a word as proved if one dated scan has it, so where the printings of 1913 to 1929 differ among themselves the text may follow any of them. American spelling and quotation marks (the old printings have italics) are the transcription's throughout.
+Words that the text leaves out were looked for too: places where the scans of a volume have three or more words between two words that stand side by side in ours. About 35 passages were put back that way from the page images, among them a sentence of II-II, 164, 1. That search passed over places next to a footnote or the head of a page, so a gap there may remain.
+
+One limit of these checks: a word counts as proved if one dated scan has it, so where the printings of 1913 to 1929 differ among themselves the text may follow any of them. American spelling and quotation marks (the old printings have italics) are the transcription's throughout.
 
 ## How it is lined up with the Latin
 
 - Both texts divide each article into objections, "On the contrary", the answer and the replies. The build pairs them by those names.
 - In some 200 articles the Latin on the site runs two of these together, or one text numbers them otherwise. There `fit()` pairs them in order by number, kind and length, and every reply is checked by the number it gives itself ("Ad secundum", "Reply Obj. 2"). The paragraphs that differ most in length were then read side by side.
-- 32 paragraphs have no English of their own. They are listed in `summa/en/index.json`. In most of them the English has the words in the paragraph above or below.
+- 30 paragraphs have no English of their own. They are listed in `summa/en/index.json`. In most of them the English has the words in the paragraph above or below.

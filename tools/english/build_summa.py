@@ -20,10 +20,14 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from summa_source import TEXTS, corrections, put_all_right, transcription
 
-# Two passages that the old printings have and the transcription lacks, read from the scans' text beside the page.
+# Four passages that the old printings have and the transcription lacks, read from the scans' text beside the page.
 ADDED = {
     # https://archive.org/details/summatheologicao0004thom (Burns Oates & Washbourne, 1922), Question 76, third article
     ("ia", 76, 3): ("o3", "Obj. 3: Further, the Philosopher says (De Gener. Animal. ii, 3) that the embryo is an animal before it is a man. But this would be impossible if the essence of the sensitive soul were the same as that of the intellectual soul; for an animal is such by its sensitive soul, while a man is a man by the intellectual soul. Therefore in man the essence of the sensitive soul is not the same as the essence of the intellectual soul."),
+    # https://archive.org/details/summatheologicao0004thom (1922), Question 89, third article: the second "On the contrary"
+    ("ia", 89, 3): ("sc2", "Further, if the soul as soon as separated gained knowledge of all natural things, the efforts of men to know would be vain and profitless. But this would be unreasonable. Therefore the separated soul does not know all natural things."),
+    # https://archive.org/details/summatheologicao0007thom (1927), Question 88, fourth article
+    ("iaiiae", 88, 4): ("sc", "On the contrary, Things that differ infinitely are not changed into one another. Now venial and mortal sin differ infinitely, as is evident from what has been said above (Q. 72, A. 5, ad 1; Q. 87, A. 5, ad 1). Therefore a venial sin cannot become mortal."),
     # pages 1 and 2 of https://archive.org/details/summatheologi09thom (R. & T. Washbourne, 1917), which misprints "virture"
     ("iiaiiae", 0, 0): ("i", "After the general treatise of virtues and vices, and other matters connected with the matter of morals, we must now consider each of these things in particular: for there is little use in speaking about moral matters in general, since actions are about particular things. Now moral matters can be considered in particular from two points of view: first, from the point of view of the moral matter itself, for instance by considering a particular virtue or a particular vice; secondly, from the point of view of the various states of man, for instance by considering subjects and superiors, active life and contemplative life, or any other differences among men. Accordingly, we shall treat first in a special way of those matters which regard all the states of man, secondly in a special way, of those matters which regard particular states.\nAs to the first, we must observe that if we were to treat of each virtue, gift, vice and precept separately, we should have to say the same thing over and over again. For if one wished to treat adequately of this precept: Thou shalt not commit adultery, he would have to inquire about adultery which is a sin, the knowledge about which depends on his knowledge of the opposite virtue. The shorter and quicker method, therefore, will be if we include the consideration of each virtue, together with its corresponding gift, opposite vice, and affirmative and negative precepts, in the same treatise. Moreover this method will be suitable to the vices according to their proper species. For it has been shown above (I-II, QQ. 18, 72, 73) that vices and sins differ in species according to the matter or object, and not according to other differences of sins, for instance, in respect of being sins of thought, word and deed, or committed through weakness, ignorance or malice, and other like differences. Now the matter about which a virtue does right, and the opposite vice deviates from the right, is the same.\nAccordingly we may reduce the whole of moral matters to the consideration of the virtues, which virtues themselves may be reduced to seven in number, three of which are theological, and of these we must treat first: while the other four are the cardinal virtues, of which we shall treat afterwards. Of the intellectual virtues there is one, prudence, which is included and reckoned among the cardinal virtues: whereas art does not pertain to moral science which is concerned with things to be done, for art is right reason about things to be made, as stated above (I-II, Q. 57, AA. 3, 4). The other three intellectual virtues, namely, wisdom, understanding and knowledge agree, even in name, with some of the gifts of the Holy Ghost. Wherefore we shall consider them while considering the gifts corresponding to those virtues. The other moral virtues are all in some way reducible to the cardinal virtues, as was explained above (I-II, Q. 61, A. 3). Hence in treating about each cardinal virtue we shall treat also of all the virtues which, in any way whatever, belong to that virtue, as also of the opposite vices. In this way no matter pertaining to morals will be overlooked."),
 }
@@ -65,9 +69,12 @@ def numbered(secs):
 
 
 def with_added(secs, at):
-    """the article's sections with an objection of ADDED in its place, and those after it one number on"""
+    """the article's sections with the passage of ADDED in its place: an objection moves those after it one number on"""
     if at not in ADDED: return secs
     new, t = ADDED[at]
+    if new[0] != "o":
+        i = [k for k, _ in secs].index("r")
+        return secs[:i] + [[new, t]] + secs[i:]
     i = [k for k, _ in secs].index(new)
     after = [[f"o{int(k[1:]) + 1}", re.sub(r"^Obj\. \d+", f"Obj. {int(k[1:]) + 1}", x)] if k[0] == "o" else [k, x] for k, x in secs[i:]]
     return secs[:i] + [[new, t]] + after

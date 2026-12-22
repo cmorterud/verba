@@ -110,3 +110,13 @@ test("english: paragraphs of the Summa beside the Latin they translate, in the o
   assert.match(at("iiaiiae-187", "a1.r"), /The opinion of these persons is confuted/);   // reworded in 1934
   assert.match(at("iiia-1", "a1.sc"), /^On the contrary, It would seem most fitting/);
 });
+
+test("the Summa's references: none is left without a place in a dated printing", () => {
+  assert.deepEqual(read("tools/english/summa-references-left.json"), []);
+  for (const [at, ref, [scan, leaf], how, printed, note] of read("tools/english/summa-references-read.json")) {
+    assert.ok(scan && leaf > 0, `${at}: the scan and the leaf`);
+    assert.ok(["printed", "footnote", "misprint"].includes(how), at);
+    if (how !== "printed") assert.ok(printed, `${at} ${ref}: how it is printed`);
+    if (how === "misprint") assert.ok(note, `${at} ${ref}: how the right number was checked`);
+  }
+});
