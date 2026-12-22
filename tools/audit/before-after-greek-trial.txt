@@ -1,0 +1,226 @@
+225 of 90895 distinct words changed (2024 uses)
+538	genus	genu, genus = of the knee	=>	genus, generis = the kind (as the subject)
+237	prior	prior, prius = more ahead / rather ahead	=>	prior, prius = earlier / rather previous
+61	priora	prior, prius = more ahead / rather ahead	=>	prior, prius = earlier / rather previous
+50	priores	prior, prius = more ahead / rather ahead	=>	prior, prius = earlier / rather previous
+46	pateretur	pateo, patere, patui = he/she/it would be stood open	=>	patior, pati, passus sum = he/she/it would suffer
+45	peruersa	perversus, perversa, perversum = askew	=>	perversus, perversa, perversum = perverse
+39	prioris	prior, prius = more ahead / rather ahead	=>	prior, prius = earlier / rather previous
+39	profectum	proficiscor, proficisci, profectus sum = having departed	=>	profectus, profectus = the progress (as the object)
+38	matutina	matutinus, matutina, matutinum = early	=>	matutinus, matutina, matutinum = of the morning
+36	permisit	permitto, permittere, permisi, permissus = he/she/it let through (or: he/she/it has let through)	=>	permitto, permittere, permisi, permissus = he/she/it permitted (or: he/she/it has permitted)
+35	priori	prior, prius = more ahead / rather ahead	=>	prior, prius = earlier / rather previous
+32	prioribus	prior, prius = more ahead / rather ahead	=>	prior, prius = earlier / rather previous
+32	priorem	prior, prius = more ahead / rather ahead	=>	prior, prius = earlier / rather previous
+31	permittit	permitto, permittere, permisi, permissus = he/she/it lets through	=>	permitto, permittere, permisi, permissus = he/she/it permits
+27	priorum	prior, prius = more ahead / rather ahead	=>	prior, prius = earlier / rather previous
+26	aestus	aestus, aestus = the agitation (as the subject)	=>	aestus, aestus = the heat (as the subject)
+23	arbitror	arbitror, arbitrari, arbitratus sum = I observe	=>	arbitror, arbitrari, arbitratus sum = I think
+18	peruersitas	perversitas = the askewness (as the subject)	=>	perversitas = the perverseness (as the subject)
+16	stola	stola, stolae = the stola (as the subject)	=>	stola, stolae = the robe (as the subject)
+15	arbitratus	arbitror, arbitrari, arbitratus sum = having observed	=>	arbitror, arbitrari, arbitratus sum = having thought
+14	peruersae	perversus, perversa, perversum = askew	=>	perversus, perversa, perversum = perverse
+14	peruersum	perversus, perversa, perversum = askew	=>	perversus, perversa, perversum = perverse
+14	decidit	decido, decidere, decidi, decisus = he/she/it detached (or: he/she/it has detached)	=>	decido, decidere, decidi = he/she/it fell down (or: he/she/it has fallen down)
+14	permissum	permitto, permittere, permisi, permissus = (having been) let through	=>	permitto, permittere, permisi, permissus = (having been) permitted
+13	stolam	stola, stolae = the stola (as the object)	=>	stola, stolae = the robe (as the object)
+13	peruerse	perversus, perversa, perversum = askew	=>	perversus, perversa, perversum = perverse
+13	permittitur	permitto, permittere, permisi, permissus = he/she/it is (being) let through	=>	permitto, permittere, permisi, permissus = he/she/it is (being) permitted
+12	arbitrantur	arbitror, arbitrari, arbitratus sum = they observe	=>	arbitror, arbitrari, arbitratus sum = they think
+11	aestu	aestus, aestus = by/with/from the agitation	=>	aestus, aestus = by/with/from the heat
+11	pauit	paveo, pavere, pavi = he/she/it was frightened or terrified at	=>	pasco, pascere, pavi, pastus = he/she/it fed (or: he/she/it has fed)
+11	trabem	trabs, trabis = the tree trunk (as the object)	=>	trabs, trabis = the beam (as the object)
+10	decidat	decido, decidere, decidi, decisus = he/she/it may detach	=>	decido, decidere, decidi = he/she/it may fall down
+10	peruersi	perversus, perversa, perversum = askew	=>	perversus, perversa, perversum = perverse
+10	nequis	nequeo, nequire, nequivi, nequitus = you are unable	=>	nequis = lest any one
+10	permittere	permitto, permittere, permisi, permissus = to let through	=>	permitto, permittere, permisi, permissus = to permit
+9	priore	prior, prius = more ahead / rather ahead	=>	prior, prius = earlier / rather previous
+9	peruersam	perversus, perversa, perversum = askew	=>	perversus, perversa, perversum = perverse
+9	permittebatur	permitto, permittere, permisi, permissus = he/she/it was being let through	=>	permitto, permittere, permisi, permissus = he/she/it was being permitted
+8	permitto	permitto, permittere, permisi, permissus = I let through	=>	permitto, permittere, permisi, permissus = I permit
+8	matutinam	matutinus, matutina, matutinum = early	=>	matutinus, matutina, matutinum = of the morning
+8	permitteret	permitto, permittere, permisi, permissus = he/she/it would let through	=>	permitto, permittere, permisi, permissus = he/she/it would permit
+8	arbitrantes	arbitror, arbitrari, arbitratus sum = observing	=>	arbitror, arbitrari, arbitratus sum = thinking
+8	peruersitate	perversitat = at/in askewness	=>	perversitat = at/in perverseness
+8	peruersitatem	perversitat = the askewness (as the object)	=>	perversitat = the perverseness (as the object)
+7	permiserit	permitto, permittere, permisi, permissus = he/she/it will have let through	=>	permitto, permittere, permisi, permissus = he/she/it will have permitted
+7	arbitramur	arbitror, arbitrari, arbitratus sum = we observe	=>	arbitror, arbitrari, arbitratus sum = we think
+7	arbitrabar	arbitror, arbitrari, arbitratus sum = I was observing	=>	arbitror, arbitrari, arbitratus sum = I was thinking
+6	stolas	stola, stolae = the stolas (as the object)	=>	stola, stolae = the robes (as the object)
+6	stolis	stola, stolae = to/for the stolas	=>	stola, stolae = to/for the robes
+6	mactauit	macto, mactare, mactavi, mactatus = he/she/it magnified (or: he/she/it has magnified)	=>	macto, mactare, mactavi, mactatus = he/she/it slaughtered (or: he/she/it has slaughtered)
+6	peruerso	perversus, perversa, perversum = askew	=>	perversus, perversa, perversum = perverse
+6	arbitrabantur	arbitror, arbitrari, arbitratus sum = they were observing	=>	arbitror, arbitrari, arbitratus sum = they were thinking
+6	permittebat	permitto, permittere, permisi, permissus = he/she/it was letting through	=>	permitto, permittere, permisi, permissus = he/she/it was permitting
+6	permitte	permitto, permittere, permisi, permissus = (you) let through!	=>	permitto, permittere, permisi, permissus = (you) permit!
+6	arbitretur	arbitror, arbitrari, arbitratus sum = he/she/it may observe	=>	arbitror, arbitrari, arbitratus sum = he/she/it may think
+6	permittat	permitto, permittere, permisi, permissus = he/she/it may let through	=>	permitto, permittere, permisi, permissus = he/she/it may permit
+6	permittente	permitto, permittere, permisi, permissus = letting through	=>	permitto, permittere, permisi, permissus = permitting
+5	dure	durus, dura, durum = hard	=>	dure, durius, durissime = harshly
+5	matutinum	matutinus, matutina, matutinum = early	=>	matutinus, matutina, matutinum = of the morning
+5	matutino	matutinus, matutina, matutinum = early	=>	matutinus, matutina, matutinum = of the morning
+5	paterentur	pateo, patere, patui = they would be stood open	=>	patior, pati, passus sum = they would suffer
+5	arbitrabatur	arbitror, arbitrari, arbitratus sum = he/she/it was observing	=>	arbitror, arbitrari, arbitratus sum = he/she/it was thinking
+5	tentator	tento, tentare, tentavi, tentatus = (you) be tempted! (in future / as a rule)	=>	tentator, tentatoris = the tempter (as the subject)
+5	fructificant	fructifico, fructificare, fructificavi, fructificatus = they sprout	=>	fructifico, fructificare, fructificavi, fructificatus = they bear fruit
+5	arbitrentur	arbitror, arbitrari, arbitratus sum = they may observe	=>	arbitror, arbitrari, arbitratus sum = they may think
+5	permitti	permitto, permittere, permisi, permissus = to be let through	=>	permitto, permittere, permisi, permissus = to be permitted
+5	permittuntur	permitto, permittere, permisi, permissus = they are (being) let through	=>	permitto, permittere, permisi, permissus = they are (being) permitted
+5	redarguere	redarguo, redarguere, redargui = to refute	=>	redarguo, redarguere, redargui = to reprove
+4	trabes	trabs, trabis = the tree trunks (as the subject)	=>	trabs, trabis = the beams (as the subject)
+4	peruersorum	perversus, perversa, perversum = askew	=>	perversus, perversa, perversum = perverse
+4	fructificat	fructifico, fructificare, fructificavi, fructificatus = he/she/it sprouts	=>	fructifico, fructificare, fructificavi, fructificatus = he/she/it bears fruit
+4	aestum	aestus, aestus = the agitation (as the object)	=>	aestus, aestus = the heat (as the object)
+4	arbitrans	arbitror, arbitrari, arbitratus sum = observing	=>	arbitror, arbitrari, arbitratus sum = thinking
+3	matutini	matutinus, matutina, matutinum = early	=>	matutinus, matutina, matutinum = of the morning
+3	mactatur	macto, mactare, mactavi, mactatus = he/she/it is (being) magnified	=>	macto, mactare, mactavi, mactatus = he/she/it is (being) slaughtered
+3	mactauerunt	macto, mactare, mactavi, mactatus = they magnified (or: they have magnified)	=>	macto, mactare, mactavi, mactatus = they slaughtered (or: they have slaughtered)
+3	permittas	permitto, permittere, permisi, permissus = you may let through	=>	permitto, permittere, permisi, permissus = you may permit
+3	decidant	decido, decidere, decidi, decisus = they may detach	=>	decido, decidere, decidi = they may fall down
+3	peruersus	perversus, perversa, perversum = askew	=>	perversus, perversa, perversum = perverse
+3	circumeunt	circumeo, circumire, circumivi, circumitus = they encircle	=>	circumeo, circumire, circumivi, circumitus = they go around
+3	diffamauerunt	diffamo, diffamare, diffamavi, diffamatus = they defamed (or: they have defamed)	=>	diffamo, diffamare, diffamavi, diffamatus = they spread news of (or: they have spread news of)
+3	arbitrari	arbitror, arbitrari, arbitratus sum = to observe	=>	arbitror, arbitrari, arbitratus sum = to think
+3	arbitrati	arbitror, arbitrari, arbitratus sum = having observed	=>	arbitror, arbitrari, arbitratus sum = having thought
+3	diffamare	diffamo, diffamare, diffamavi, diffamatus = to defame	=>	diffamo, diffamare, diffamavi, diffamatus = to spread news of
+3	diffamatus	diffamo, diffamare, diffamavi, diffamatus = (having been) defamed	=>	diffamo, diffamare, diffamavi, diffamatus = (having been) spread news of
+3	redargui	redarguo, redarguere, redargui = to be refuted	=>	redarguo, redarguere, redargui = to be reproved
+3	suadibilis	suadibilis = urging	=>	suadibilis, suadibile = easily persuaded
+3	circumiret	circumeo, circumire, circumivi, circumitus = he/she/it would encircle	=>	circumeo, circumire, circumivi, circumitus = he/she/it would go around
+3	deciderent	decido, decidere, decidi, decisus = they would detach	=>	decido, decidere, decidi = they would fall down
+3	decidunt	decido, decidere, decidi, decisus = they detach	=>	decido, decidere, decidi = they fall down
+3	permissus	permitto, permittere, permisi, permissus = (having been) let through	=>	permitto, permittere, permisi, permissus = (having been) permitted
+3	decidere	decido, decidere, decidi, decisus = to detach	=>	decido, decidere, decidi = to fall down
+3	redarguit	redarguo, redarguere, redargui = he/she/it refuted (or: he/she/it has refuted)	=>	redarguo, redarguere, redargui = he/she/it reproved (or: he/she/it has reproved)
+2	mactaueris	macto, mactare, mactavi, mactatus = you will have magnified	=>	macto, mactare, mactavi, mactatus = you will have slaughtered
+2	matutinae	matutinus, matutina, matutinum = early	=>	matutinus, matutina, matutinum = of the morning
+2	pauimus	paveo, pavere, pavi = we were frightened or terrified at	=>	pasco, pascere, pavi, pastus = we fed (or: we have fed)
+2	decidet	decido, decidere, decidi, decisus = he/she/it will detach	=>	decido, decidere, decidi = he/she/it will fall down
+2	peruersis	perversus, perversa, perversum = askew	=>	perversus, perversa, perversum = perverse
+2	decidam	decido, decidere, decidi, decisus = I will detach	=>	decido, decidere, decidi = I will fall down
+2	decident	decido, decidere, decidi, decisus = they will detach	=>	decido, decidere, decidi = they will fall down
+2	matutinis	matutinus, matutina, matutinum = early	=>	matutinus, matutina, matutinum = of the morning
+2	decidentes	decidens, decidentis = fading	=>	decido, decidere, decidi = falling down
+2	decidens	decidens, decidentis = fading	=>	decido, decidere, decidi = falling down
+2	genesar	genesar = the birth (as the subject)	=>	genesar = the Gennesaret (as the subject)
+2	maturius	maturus, matura, maturum = more early / rather early	=>	mature, maturius, maturissime = sooner
+2	trabs	trabs, trabis = the tree trunk (as the subject)	=>	trabs, trabis = the beam (as the subject)
+2	nequiores	nequior = the being unables (as the subject)	=>	nequiores = more wicked / rather wicked
+2	permiserunt	permitto, permittere, permisi, permissus = they let through (or: they have let through)	=>	permitto, permittere, permisi, permissus = they permitted (or: they have permitted)
+2	fructificarent	fructifico, fructificare, fructificavi, fructificatus = they would sprout	=>	fructifico, fructificare, fructificavi, fructificatus = they would bear fruit
+2	gentiliter	gentiliter = of same gensly	=>	gentiliter = in the manner of the Gentiles
+2	annunciatio	nunciatio, nunciationis = the announcement of augur signs observed (as the subject)	=>	annunciatio, annunciationis = the announcement (as the subject)
+2	arbitrarentur	arbitror, arbitrari, arbitratus sum = they would observe	=>	arbitror, arbitrari, arbitratus sum = they would think
+2	permisisse	permitto, permittere, permisi, permissus = to have let through	=>	permitto, permittere, permisi, permissus = to have permitted
+2	pateremur	pateo, patere, patui = we would be stood open	=>	patior, pati, passus sum = we would suffer
+2	aestibus	aestus, aestus = to/for the agitations	=>	aestus, aestus = to/for the heats
+2	redarguentem	redarguo, redarguere, redargui = refuting	=>	redarguo, redarguere, redargui = reproving
+2	permittimur	permitto, permittere, permisi, permissus = we are (being) let through	=>	permitto, permittere, permisi, permissus = we are (being) permitted
+2	arbitratur	arbitror, arbitrari, arbitratus sum = he/she/it observes	=>	arbitror, arbitrari, arbitratus sum = he/she/it thinks
+2	arbitrandum	arbitror, arbitrari, arbitratus sum = (needing) to be observed	=>	arbitror, arbitrari, arbitratus sum = (needing) to be thought
+2	decideret	decido, decidere, decidi, decisus = he/she/it would detach	=>	decido, decidere, decidi = he/she/it would fall down
+2	permittendum	permitto, permittere, permisi, permissus = (needing) to be let through	=>	permitto, permittere, permisi, permissus = (needing) to be permitted
+2	tentatorem	tentator = the tempter (as the object)	=>	tentator, tentatoris = the tempter (as the object)
+2	trabe	trabs, trabis = by/with/from the tree trunk	=>	trabs, trabis = by/with/from the beam
+2	permittens	permitto, permittere, permisi, permissus = letting through	=>	permitto, permittere, permisi, permissus = permitting
+2	permitteretur	permitto, permittere, permisi, permissus = he/she/it would be let through	=>	permitto, permittere, permisi, permissus = he/she/it would be permitted
+2	permittimus	permitto, permittere, permisi, permissus = we let through	=>	permitto, permittere, permisi, permissus = we permit
+2	matutinas	matutinus, matutina, matutinum = early	=>	matutinus, matutina, matutinum = of the morning
+2	tentatori	tentator = to/for the tempter	=>	tentator, tentatoris = to/for the tempter
+2	permittunt	permitto, permittere, permisi, permissus = they let through	=>	permitto, permittere, permisi, permissus = they permit
+2	permissa	permitto, permittere, permisi, permissus = (having been) let through	=>	permitto, permittere, permisi, permissus = (having been) permitted
+1	circumit	circumeo, circumire, circumivi, circumitus = he/she/it encircles	=>	circumeo, circumire, circumivi, circumitus = he/she/it goes around
+1	mactatis	macto, mactare, mactavi, mactatus = you all magnify	=>	macto, mactare, mactavi, mactatus = you all slaughter
+1	mactauerimus	macto, mactare, mactavi, mactatus = we will have magnified	=>	macto, mactare, mactavi, mactatus = we will have slaughtered
+1	mactabis	macto, mactare, mactavi, mactatus = you will magnify	=>	macto, mactare, mactavi, mactatus = you will slaughter
+1	mactari	macto, mactare, mactavi, mactatus = to be magnified	=>	macto, mactare, mactavi, mactatus = to be slaughtered
+1	mactabitur	macto, mactare, mactavi, mactatus = he/she/it will be magnified	=>	macto, mactare, mactavi, mactatus = he/she/it will be slaughtered
+1	mactauerit	macto, mactare, mactavi, mactatus = he/she/it will have magnified	=>	macto, mactare, mactavi, mactatus = he/she/it will have slaughtered
+1	decidentia	decidens, decidentis = fading	=>	decido, decidere, decidi = falling down
+1	circumirent	circumeo, circumire, circumivi, circumitus = they would encircle	=>	circumeo, circumire, circumivi, circumitus = they would go around
+1	permittes	permitto, permittere, permisi, permissus = you will let through	=>	permitto, permittere, permisi, permissus = you will permit
+1	diffamauit	diffamo, diffamare, diffamavi, diffamatus = he/she/it defamed (or: he/she/it has defamed)	=>	diffamo, diffamare, diffamavi, diffamatus = he/she/it spread news of (or: he/she/it has spread news of)
+1	circumeant	circumeo, circumire, circumivi, circumitus = they may encircle	=>	circumeo, circumire, circumivi, circumitus = they may go around
+1	circumeam	circumeo, circumire, circumivi, circumitus = I may encircle	=>	circumeo, circumire, circumivi, circumitus = I may go around
+1	permittatis	permitto, permittere, permisi, permissus = you all may let through	=>	permitto, permittere, permisi, permissus = you all may permit
+1	permittite	permitto, permittere, permisi, permissus = (you all) let through!	=>	permitto, permittere, permisi, permissus = (you all) permit!
+1	circumeuntesque	circumeo, circumire, circumivi, circumitus = and encircling	=>	circumeo, circumire, circumivi, circumitus = and going around
+1	mactauitque	macto, mactare, mactavi, mactatus = and he/she/it magnified (or: he/she/it has magnified)	=>	macto, mactare, mactavi, mactatus = and he/she/it slaughtered (or: he/she/it has slaughtered)
+1	circumeuntes	circumeo, circumire, circumivi, circumitus = encircling	=>	circumeo, circumire, circumivi, circumitus = going around
+1	pauisti	paveo, pavere, pavi = you were frightened or terrified at	=>	pasco, pascere, pavi, pastus = you fed (or: you have fed)
+1	arbitraris	arbitror, arbitrari, arbitratus sum = you observe	=>	arbitror, arbitrari, arbitratus sum = you think
+1	pauerunt	paveo, pavere, pavi = they were frightened or terrified at	=>	pasco, pascere, pavi, pastus = they fed (or: they have fed)
+1	redargutiones	redargution = the refutings (as the subject)	=>	redargution = the reprovings (as the subject)
+1	diffamat	diffamo, diffamare, diffamavi, diffamatus = he/she/it defames	=>	diffamo, diffamare, diffamavi, diffamatus = he/she/it spreads news of
+1	decidisset	decido, decidere, decidi, decisus = he/she/it would have detached	=>	decido, decidere, decidi = he/she/it would have fallen down
+1	permisissent	permitto, permittere, permisi, permissus = they would have let through	=>	permitto, permittere, permisi, permissus = they would have permitted
+1	fructificans	fructifico, fructificare, fructificavi, fructificatus = sprouting	=>	fructifico, fructificare, fructificavi, fructificatus = bearing fruit
+1	fructificaui	fructifico, fructificare, fructificavi, fructificatus = I sprouted (or: I have sprouted)	=>	fructifico, fructificare, fructificavi, fructificatus = I bore fruit (or: I have borne fruit)
+1	fructificate	fructifico, fructificare, fructificavi, fructificatus = (you all) sprout!	=>	fructifico, fructificare, fructificavi, fructificatus = (you all) bear fruit!
+1	arbitrabitur	arbitror, arbitrari, arbitratus sum = he/she/it will observe	=>	arbitror, arbitrari, arbitratus sum = he/she/it will think
+1	decidenti	decidens, decidentis = fading	=>	decido, decidere, decidi = falling down
+1	mactat	macto, mactare, mactavi, mactatus = he/she/it magnifies	=>	macto, mactare, mactavi, mactatus = he/she/it slaughters
+1	fructificauit	fructifico, fructificare, fructificavi, fructificatus = he/she/it sprouted (or: he/she/it has sprouted)	=>	fructifico, fructificare, fructificavi, fructificatus = he/she/it bore fruit (or: he/she/it has borne fruit)
+1	mactabunt	macto, mactare, mactavi, mactatus = they will magnify	=>	macto, mactare, mactavi, mactatus = they will slaughter
+1	matutinus	matutinus, matutina, matutinum = early	=>	matutinus, matutina, matutinum = of the morning
+1	paui	paveo, pavere, pavi = I was frightened or terrified at	=>	pasco, pascere, pavi, pastus = I fed (or: I have fed)
+1	circumsedebant	circumsedeo, circumsedere, circumsedi, circumsessus = they were besieging	=>	circumsedeo, circumsedere, circumsedi, circumsessus = they were sitting round
+1	deciderant	decido, decidere, decidi, decisus = they had detached	=>	decido, decidere, decidi = they had fallen down
+1	nequiorem	nequior = the being unable (as the object)	=>	nequiorem = more wicked / rather wicked
+1	ianne	Jan = January?	=>	Ianne = Janne
+1	circumsedentibus	circumsedeo, circumsedere, circumsedi, circumsessus = besieging	=>	circumsedeo, circumsedere, circumsedi, circumsessus = sitting round
+1	mactet	macto, mactare, mactavi, mactatus = he/she/it may magnify	=>	macto, mactare, mactavi, mactatus = he/she/it may slaughter
+1	arbitramini	arbitror, arbitrari, arbitratus sum = you all observe	=>	arbitror, arbitrari, arbitratus sum = you all think
+1	circumeuntibus	circumeo, circumire, circumivi, circumitus = encircling	=>	circumeo, circumire, circumivi, circumitus = going around
+1	redargutionem	redargution = the refuting (as the object)	=>	redargution = the reproving (as the object)
+1	permisisset	permitto, permittere, permisi, permissus = he/she/it would have let through	=>	permitto, permittere, permisi, permissus = he/she/it would have permitted
+1	permissu	permitto, permittere, permisi, permissus = to let	=>	permitto, permittere, permisi, permissus = to permit
+1	decidissemus	decido, decidere, decidi, decisus = we would have detached	=>	decido, decidere, decidi = we would have fallen down
+1	subnauigauimus	navigo, navigare, navigavi, navigatus = we sailed (or: we have sailed)	=>	subnavigo, subnavigare, subnavigavi, subnavigatus = we sailed under the lee of (or: we have sailed under the lee of)
+1	fructificemus	fructifico, fructificare, fructificavi, fructificatus = we may sprout	=>	fructifico, fructificare, fructificavi, fructificatus = we may bear fruit
+1	pateremini	pateo, patere, patui = you all would be stood open	=>	patior, pati, passus sum = you all would suffer
+1	redarguite	redarguo, redarguere, redargui = (you all) refute!	=>	redarguo, redarguere, redargui = (you all) reprove!
+1	fructificantes	fructifico, fructificare, fructificavi, fructificatus = sprouting	=>	fructifico, fructificare, fructificavi, fructificatus = bearing fruit
+1	decidatis	decido, decidere, decidi, decisus = you all may detach	=>	decido, decidere, decidi = you all may fall down
+1	arbitremini	arbitror, arbitrari, arbitratus sum = you all may observe	=>	arbitror, arbitrari, arbitratus sum = you all may think
+1	permittis	permitto, permittere, permisi, permissus = you let through	=>	permitto, permittere, permisi, permissus = you permit
+1	stolae	stola, stolae = of the stola	=>	stola, stolae = of the robe
+1	circumire	circumeo, circumire, circumivi, circumitus = to encircle	=>	circumeo, circumire, circumivi, circumitus = to go around
+1	decidebam	decido, decidere, decidi, decisus = I was detaching	=>	decido, decidere, decidi = I was falling down
+1	peruersissima	perversus, perversa, perversum = most askew / very askew	=>	perversus, perversa, perversum = most perverse / very perverse
+1	redarguis	redarguo, redarguere, redargui = you refute	=>	redarguo, redarguere, redargui = you reprove
+1	mactans	macto, mactare, mactavi, mactatus = magnifying	=>	macto, mactare, mactavi, mactatus = slaughtering
+1	arbitrabamur	arbitror, arbitrari, arbitratus sum = we were observing	=>	arbitror, arbitrari, arbitratus sum = we were thinking
+1	arbitrantibus	arbitror, arbitrari, arbitratus sum = observing	=>	arbitror, arbitrari, arbitratus sum = thinking
+1	fructificauerunt	fructifico, fructificare, fructificavi, fructificatus = they sprouted (or: they have sprouted)	=>	fructifico, fructificare, fructificavi, fructificatus = they bore fruit (or: they have borne fruit)
+1	permittendi	permitto, permittere, permisi, permissus = of letting through	=>	permitto, permittere, permisi, permissus = of permitting
+1	matutinace	matutinac = early	=>	matutinac = of the morning
+1	trabi	trabs, trabis = to/for the tree trunk	=>	trabs, trabis = to/for the beam
+1	peruersos	perversus, perversa, perversum = askew	=>	perversus, perversa, perversum = perverse
+1	fructificationis	fructification = of the sprouting	=>	fructification = of the bearing fruit
+1	fructificandum	fructifico, fructificare, fructificavi, fructificatus = (needing) to be sprouted	=>	fructifico, fructificare, fructificavi, fructificatus = (needing) to be borne fruit
+1	fructificet	fructifico, fructificare, fructificavi, fructificatus = he/she/it may sprout	=>	fructifico, fructificare, fructificavi, fructificatus = he/she/it may bear fruit
+1	permittenda	permitto, permittere, permisi, permissus = (needing) to be let through	=>	permitto, permittere, permisi, permissus = (needing) to be permitted
+1	peruersitates	perversitat = the askewnesses (as the subject)	=>	perversitat = the perversenesses (as the subject)
+1	permitterent	permitto, permittere, permisi, permissus = they would let through	=>	permitto, permittere, permisi, permissus = they would permit
+1	redargutione	redargution = at/in refuting	=>	redargution = at/in reproving
+1	peruersas	perversus, perversa, perversum = askew	=>	perversus, perversa, perversum = perverse
+1	diffamauerit	diffamo, diffamare, diffamavi, diffamatus = he/she/it will have defamed	=>	diffamo, diffamare, diffamavi, diffamatus = he/she/it will have spread news of
+1	tentatoris	tentator = of the tempter	=>	tentator, tentatoris = of the tempter
+1	maturior	maturus, matura, maturum = more early / rather early	=>	maturus, matura, maturum = earlier / rather early
+1	permittendae	permitto, permittere, permisi, permissus = (needing) to be let through	=>	permitto, permittere, permisi, permissus = (needing) to be permitted
+1	permittendo	permitto, permittere, permisi, permissus = by letting through	=>	permitto, permittere, permisi, permissus = by permitting
+1	redarguens	redarguo, redarguere, redargui = refuting	=>	redarguo, redarguere, redargui = reproving
+1	redarguunt	redarguo, redarguere, redargui = they refute	=>	redarguo, redarguere, redargui = they reprove
+1	permissam	permitto, permittere, permisi, permissus = (having been) let through	=>	permitto, permittere, permisi, permissus = (having been) permitted
+1	arbitreris	arbitror, arbitrari, arbitratus sum = you may observe	=>	arbitror, arbitrari, arbitratus sum = you may think
+1	circumeundo	circumeo, circumire, circumivi, circumitus = by encircling	=>	circumeo, circumire, circumivi, circumitus = by going around
+1	circumierat	circumeo, circumire, circumivi, circumitus = he/she/it had encircled	=>	circumeo, circumire, circumivi, circumitus = he/she/it had gone around
+1	permittetur	permitto, permittere, permisi, permissus = he/she/it will be let through	=>	permitto, permittere, permisi, permissus = he/she/it will be permitted
+1	permissi	permitto, permittere, permisi, permissus = (having been) let through	=>	permitto, permittere, permisi, permissus = (having been) permitted
+1	aesti	aestus, aestus = of the agitation	=>	aestus, aestus = of the heat
+1	permittatur	permitto, permittere, permisi, permissus = he/she/it may be let through	=>	permitto, permittere, permisi, permissus = he/she/it may be permitted
+1	redarguuntur	redarguo, redarguere, redargui = they are (being) refuted	=>	redarguo, redarguere, redargui = they are (being) reproved
+1	deciderunt	decido, decidere, decidi, decisus = they detached (or: they have detached)	=>	decido, decidere, decidi = they fell down (or: they have fallen down)
+1	decidendo	decido, decidere, decidi, decisus = by detaching	=>	decido, decidere, decidi = by falling down
+1	fructificatio	fructificatio = the sprouting (as the subject)	=>	fructificatio = the bearing fruit (as the subject)

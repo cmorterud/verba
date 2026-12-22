@@ -33,6 +33,22 @@ const FORMS = [
   ["sum", "sum, esse, fui, futurus", "I am"],
   // James 1:13 intentator (Greek apeirastos): missing from Whitaker, read as an imperative of intento "point"
   ["intentator", "intentator, intentatoris", "the one who cannot be tempted (as the subject)"],
+  // what the Greek New Testament showed to be wrong (tools/batch, the greek job)
+  ["tentator", "tentator, tentatoris", "the tempter (as the subject)"],
+  ["palam", "palam", ""],
+  ["pateretur", "patior, pati, passus sum", "he/she/it would suffer"],
+  ["decidit", "decido, decidere, decidi", ""],
+  ["genus", "genus, generis", "the kind (as the subject)"],
+  ["nequis", "nequis", ""],
+  ["pavit", "pasco, pascere, pavi, pastus", ""],
+  ["dure", "dure, durius, durissime", "harshly"],
+  ["maturius", "mature, maturius, maturissime", "sooner"],
+  ["prius", "prius", "earlier"],
+  ["prior", "prior, prius", "earlier / rather previous"],
+  ["nequiores", "nequiores", ""],
+  ["gentiliter", "gentiliter", "in the manner of the Gentiles"],
+  ["Ianne", "Ianne", "Janne"],
+  ["arbitror", "arbitror, arbitrari, arbitratus sum", "I think"],
   // vero "but, however" (Matthew 16:26), not the dative/ablative of verus "true", nor Whitaker's first meaning "yes"
   ["vero", "vero", "but"],
   ["Vero", "vero", "but"],
