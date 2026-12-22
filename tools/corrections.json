@@ -3864,9 +3864,9 @@
         "mean_starts": "of/belonging to hyacinth; hyacinth-color"
       },
       "set": {
-        "mean": "hyacinth-colored/violet/blue/sapphire/purple; of/belonging to hyacinth;"
+        "mean": "violet, blue, hyacinth-colored; hyacinth-colored/violet/blue/sapphire/purple; of/belonging to hyacinth;"
       },
-      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (6 uses) read 'hyacinth-colored/violet/blue/sapphire/purple'; the popup showed 'of to hyacinth'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (6 uses) read 'hyacinth-colored/violet/blue/sapphire/purple'; the popup showed 'of to hyacinth'. Moved to the front, no new text. Haiku first read, Sonnet second read.; Douay violet; the cloth of the tabernacle"
     },
     {
       "match": {
@@ -8491,6 +8491,834 @@
         "mean": "basilisk (serpent); petty king, prince;"
       },
       "why": "the serpent in Pr 23:32, Is 11:8, Is 14:29, Jr 8:17; the petty king in Jos 13:3"
+    },
+    {
+      "match": {
+        "stem": "magn",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "great, large; big, vast, huge; much; powerful; tall/long/broad; extensive/spacious; great (achievement); mighty; distinguished; skilled; bold/confident; proud; full/complete/utter/pure; intense; loud; at high price; notable/famous; old;"
+      },
+      "why": "Vulgate: 'great' in 652 of 785 verses (Douay)"
+    },
+    {
+      "match": {
+        "stem": "quippe",
+        "pos": "ADV"
+      },
+      "set": {
+        "mean": "for, indeed; of course; as you see; obviously; naturally; by all means;"
+      },
+      "why": "Douay 'for' in 70 of 73 verses; L&S: for, for in fact, because"
+    },
+    {
+      "match": {
+        "stem": "ger",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "do, carry on; bear, carry, wear; manage, govern; (se gerere = to conduct oneself);",
+        "also": "bear"
+      },
+      "why": "Douay do/deeds in 50 verses, bear/carry in 34"
+    },
+    {
+      "match": {
+        "stem": "extrem",
+        "pos": "N",
+        "mean_starts": "limit, outsi"
+      },
+      "set": {
+        "mean": "end, edge, tip; limit, outside;"
+      },
+      "why": "Douay 'end' 46, 'tip' 9 of 76"
+    },
+    {
+      "match": {
+        "stem": "contritio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "destruction, ruin; contrition; affliction, grief; grief, dismay, despondency; grinding (L+S);",
+        "also": "contrition"
+      },
+      "why": "Douay destruction 35 of 45; in Aquinas the sorrow for sin (300 uses)"
+    },
+    {
+      "match": {
+        "stem": "intend",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "attend to, look closely; intend, aim at; hold out; stretch, strain, exert;",
+        "also": "intend"
+      },
+      "why": "Douay attend 18, look 9 of 47; in Aquinas 'intend' (850 uses)"
+    },
+    {
+      "match": {
+        "stem": "suburban",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "suburb, land around a city; people (pl.) dwelling near the city;"
+      },
+      "why": "Vulgate: suburbana, the lands of the Levites' cities (42 of 42)"
+    },
+    {
+      "match": {
+        "stem": "gratis",
+        "pos": "ADV"
+      },
+      "set": {
+        "mean": "freely, for nothing; without cause; gratis, without payment, for nothing; for no reward but thanks;",
+        "also": "without cause"
+      },
+      "why": "Douay freely 25, without cause 11 of 28"
+    },
+    {
+      "match": {
+        "stem": "extermin",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "destroy, lay waste; banish, expel; dismiss;"
+      },
+      "why": "Douay destroy 28 of 40; L&S late Latin: abolish, extirpate, destroy"
+    },
+    {
+      "match": {
+        "stem": "penitus",
+        "pos": "ADV"
+      },
+      "set": {
+        "mean": "utterly, altogether, at all; inside; deep within; thoroughly;"
+      },
+      "why": "Douay utterly/altogether/at all 19 of 22"
+    },
+    {
+      "match": {
+        "stem": "contin",
+        "pos": "V",
+        "mean_starts": "secure, main"
+      },
+      "set": {
+        "mean": "contain, hold, keep in; secure, maintain, sustain; fasten/hold in position; retain, keep safe, preserve; hinder, contain/shut in/confine; stay; restrain/hold back; comprise/form basis; keep/hold/hang together/fast; surround, enclose, contain, limit; concentrate;"
+      },
+      "why": "Douay contain/hold; Aquinas 'contain' (736 uses)"
+    },
+    {
+      "match": {
+        "stem": "continens",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "continent, temperate, self-restrained; bordering, adjacent, contiguous, next; immediately, without delay (w/in/ex); temperate, moderate, not indulging in excess; restrained, exhibiting restraint; close (in time); linked; continuous, unbroken, uninterrupted; homogeneous;"
+      },
+      "why": "continens as an adjective in Sir 26:20 and Aquinas; 'containing' is the verb"
+    },
+    {
+      "match": {
+        "stem": "plant",
+        "pos": "N",
+        "mean_starts": "cutting, hee"
+      },
+      "set": {
+        "mean": "plant, young shoot; cutting, heel, young shoot detached for propagation; seedling, young plant;",
+        "also": "sole of the foot"
+      },
+      "why": "'plant' in Aquinas (200 uses); in the Vulgate always the sole of the foot (13)"
+    },
+    {
+      "match": {
+        "stem": "reclud",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "shut up, shut in; open; open up, lay open, disclose, reveal;"
+      },
+      "why": "shut up in 13 of 13 verses (Lv 13); L&S: to shut off, up (late)"
+    },
+    {
+      "match": {
+        "stem": "obru",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "overwhelm, cover over; cover up, hide, bury; overwhelm, ruin; crush;"
+      },
+      "why": "Douay stone (with lapidibus), drown, bury"
+    },
+    {
+      "match": {
+        "stem": "luminare",
+        "pos": "N",
+        "mean_starts": "window-shutt"
+      },
+      "set": {
+        "mean": "light, lamp; luminary, heavenly body; window-shutter, window;"
+      },
+      "why": "lights in 11 of 11 verses (Gn 1:14); L&S"
+    },
+    {
+      "match": {
+        "stem": "sag",
+        "pos": "N",
+        "mean_starts": "cloak;"
+      },
+      "set": {
+        "mean": "curtain, covering; cloak;"
+      },
+      "why": "curtain of the tabernacle in 15 of 16; L&S: a curtain, tent-cover, Vulg."
+    },
+    {
+      "match": {
+        "stem": "exig",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "require, exact, demand; drive out, expel; finish; examine, weigh;"
+      },
+      "why": "Douay exact; Aquinas require (300 uses)"
+    },
+    {
+      "match": {
+        "stem": "labr",
+        "pos": "N",
+        "mean_starts": "bowl; large "
+      },
+      "set": {
+        "mean": "basin, washing vessel; bowl; large basin/vat; tub/bathing place; teasel (prickly plant/genus Dipsacus);"
+      },
+      "why": "the laver of the tabernacle in 9 of 9"
+    },
+    {
+      "match": {
+        "stem": "aversio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "turning away, revolt, rebellion; loathing, abhorrence; distraction (of attention/from the point); (for) lump sum;"
+      },
+      "why": "Douay rebellion, revolting; Aquinas aversio a Deo (114 uses); L&S: a turning away"
+    },
+    {
+      "match": {
+        "stem": "reticul",
+        "pos": "N",
+        "mean_starts": "small (fish) net; small mesh bag; hair net;  type of undergarment; network; te"
+      },
+      "set": {
+        "mean": "caul, membrane over the liver; small (fish) net; small mesh bag; hair net; type of undergarment; network; tennis-racket;"
+      },
+      "why": "caul of the liver in 11 of 11 verses"
+    },
+    {
+      "match": {
+        "stem": "reticul",
+        "pos": "N",
+        "mean_starts": "small (fish) net; small mesh bag; hair net;  type of undergarment; network;"
+      },
+      "set": {
+        "mean": "caul, membrane over the liver; small (fish) net; small mesh bag; hair net; type of undergarment; network;"
+      },
+      "why": "caul of the liver in 11 of 11 verses"
+    },
+    {
+      "match": {
+        "stem": "occumb",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "set, go down (of the sun); fall; meet with (death); meet one's death;"
+      },
+      "why": "Douay set/go down in 5 of 6; L&S"
+    },
+    {
+      "match": {
+        "stem": "support",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "bear with, support; carry up, transport;"
+      },
+      "why": "6 of 6 verses"
+    },
+    {
+      "match": {
+        "stem": "compung",
+        "pos": "V",
+        "mean_starts": "prick, punct"
+      },
+      "set": {
+        "mean": "prick with remorse, make sorry; prick, puncture (thoroughly); goad, stimulate; mark with points, tattoo;"
+      },
+      "why": "Douay be sorry, repent, compunction; L&S: to feel remorse"
+    },
+    {
+      "match": {
+        "stem": "praecid",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "cut off, cut; cut off in front; cut back, cut short;"
+      },
+      "why": "5 of 5 verses"
+    },
+    {
+      "match": {
+        "stem": "romphe",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "sword; long spear/javelin; (Thracian origin);"
+      },
+      "why": "5 of 5 verses"
+    },
+    {
+      "match": {
+        "stem": "verend",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "private parts, nakedness; external sexual organs, private parts (pl.); [partes ~ae => private parts];"
+      },
+      "why": "Douay nakedness, secrets (4 of 4)"
+    },
+    {
+      "match": {
+        "stem": "praecin",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "sing, lead the singing; predict;"
+      },
+      "why": "4 of 4 verses; L&S: to sing or play before"
+    },
+    {
+      "match": {
+        "stem": "cyath",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "cup; 1/12 sextarius/pint; shot (liquid measure); 10 drachmae (dry measure);"
+      },
+      "why": "4 of 4 verses; L&S: a small ladle"
+    },
+    {
+      "match": {
+        "stem": "disser",
+        "pos": "V",
+        "mean_starts": "arrange, dis"
+      },
+      "set": {
+        "mean": "discuss, reason; explain; arrange, dispose, set in order; examine; explain, set out in words;"
+      },
+      "why": "Douay reason, dispute, explain (4 of 4); L&S"
+    },
+    {
+      "match": {
+        "stem": "trull",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "trowel; ladle; ladle, pan or basin; (instrument) eyepiece (Cal);"
+      },
+      "why": "mason's trowel 3 of 4 (Am 7:7-8), a vessel 1; L&S has both"
+    },
+    {
+      "match": {
+        "stem": "vitr",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "glass; woad, a blue dye used by the Britons;"
+      },
+      "why": "4 of 4 verses; L&S"
+    },
+    {
+      "match": {
+        "stem": "frame",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "sword; spear used by the Germani;"
+      },
+      "why": "4 verses (Psalms); L&S late Latin: a sword, Vulg."
+    },
+    {
+      "match": {
+        "stem": "vindex",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "avenger, punisher; defender, protector;"
+      },
+      "why": "4 of 4 verses; L&S"
+    },
+    {
+      "match": {
+        "stem": "ignobilitas",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "dishonor, shame; obscurity, want of fame; low birth;"
+      },
+      "why": "4 of 4 verses"
+    },
+    {
+      "match": {
+        "stem": "ostent",
+        "pos": "N",
+        "mean_starts": "prodigy, mar"
+      },
+      "set": {
+        "mean": "wonder, sign; prodigy, marvel; occurrence foreshadowing future events, portent;"
+      },
+      "why": "Ex 4:21, 7:3, 11:10"
+    },
+    {
+      "match": {
+        "stem": "crustul",
+        "pos": "N",
+        "mean_starts": "little rind/"
+      },
+      "set": {
+        "mean": "small cake, wafer; little rind/shell/crust;"
+      },
+      "why": "3 of 3 verses"
+    },
+    {
+      "match": {
+        "stem": "privat",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "private, personal; ordinary;",
+        "also": "deprived"
+      },
+      "why": "as the participle of privo: deprived (3 of 3 Vulgate verses; common in Aquinas)"
+    },
+    {
+      "match": {
+        "stem": "vecors",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "foolish, senseless; mad; frenzied;"
+      },
+      "why": "3 of 3 verses; L&S: destitute of reason, senseless, foolish"
+    },
+    {
+      "match": {
+        "stem": "eruc",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "caterpillar; rocket (rocquette), cruciformous herb (Eruca sativa); (salad/aphrodisiac);"
+      },
+      "why": "palmerworm in 3 of 3 verses; L&S: a caterpillar, cankerworm"
+    },
+    {
+      "match": {
+        "stem": "hamul",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "basin, small bucket; small hook;"
+      },
+      "why": "2 of 2 verses; L&S: a small water-bucket"
+    },
+    {
+      "match": {
+        "stem": "scrut",
+        "pos": "N",
+        "mean_starts": "trash (pl.),"
+      },
+      "set": {
+        "mean": "small wares, odds and ends; trash (pl.), old/broken stuff; job lot; trumpery;"
+      },
+      "why": "Neh 3:30, 3Rg 10:15"
+    },
+    {
+      "match": {
+        "stem": "clusor",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "smith, metalworker; one who encloses/encompasses;"
+      },
+      "why": "4Rg 24:14, 16"
+    },
+    {
+      "match": {
+        "stem": "insuls",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "unsalted, tasteless; boring, stupid;"
+      },
+      "why": "Job 6:6, Mc 9:49; L&S: unsalted, insipid"
+    },
+    {
+      "match": {
+        "stem": "susceptio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "receiving, taking up; protection; undertaking; taking upon oneself;",
+        "also": "protection"
+      },
+      "why": "Aquinas 117 uses (receiving a sacrament); Douay protection (Ps 21, 107)"
+    },
+    {
+      "match": {
+        "stem": "rusticatio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "farming, husbandry; living in the country;"
+      },
+      "why": "2 of 2 verses; L&S: agriculture, husbandry, Vulg."
+    },
+    {
+      "match": {
+        "stem": "commissio",
+        "pos": "N",
+        "mean_starts": "commencement"
+      },
+      "set": {
+        "mean": "commission, committing (of a wrong); commencement/holding (of games/other contests); event; speech opening games;"
+      },
+      "why": "Aquinas 25 uses (sins of commission); L&S: a perpetration. Sir 18:32 and 19:15 are obscure"
+    },
+    {
+      "match": {
+        "stem": "choler",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "bile, choler; European/summer cholera (cholera nostras); an attack of cholera;"
+      },
+      "why": "Sir 31:23, 37:33; one of the humors in Aquinas"
+    },
+    {
+      "match": {
+        "stem": "argentari",
+        "pos": "N",
+        "mean_starts": "banker, fina"
+      },
+      "set": {
+        "mean": "silversmith; banker, financial agent; money changer;"
+      },
+      "why": "Act 19:24, Is 40:19; L&S: a silversmith, Vulg."
+    },
+    {
+      "match": {
+        "stem": "fractio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "breaking, fracture; fraction (math.);"
+      },
+      "why": "the breaking of bread, Lc 24:35, Act 2:42; L&S"
+    },
+    {
+      "match": {
+        "stem": "protel",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "prolong, put off; drive/cause to retreat before one; drive forth, hound out, rout; beat back/off;"
+      },
+      "why": "Dt 5:33; L&S: to prolong, Vulg."
+    },
+    {
+      "match": {
+        "stem": "repetitio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "repetition;",
+        "also": "claim"
+      },
+      "why": "Jdc 11:26 'claim'; L&S: a demanding back"
+    },
+    {
+      "match": {
+        "stem": "phalang",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "band of troops, battle line; roller to move ships/military engines; carrying pole; cut length of wood/rod;"
+      },
+      "why": "1Rg 17:8 phalangas, the accusative of phalanx"
+    },
+    {
+      "match": {
+        "stem": "exanim",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "make faint, exhaust; kill, deprive of life; scare, alarm greatly; tire, exhaust; be out of breath;"
+      },
+      "why": "Est 15:18 almost in a swoon; L&S: to put out of breath, weaken"
+    },
+    {
+      "match": {
+        "stem": "obloqu",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "speak against, blame; interpose remarks, interrupt;"
+      },
+      "why": "Ps 43:17; L&S: to blame, condemn, Vulg."
+    },
+    {
+      "match": {
+        "stem": "quassatio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "affliction, disturbance, shaking; violent shaking;"
+      },
+      "why": "Ps 105:30; L&S: a disturbance, affliction, Vulg."
+    },
+    {
+      "match": {
+        "stem": "distentio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "stretching out, extension; distraction; spasm; distortion;",
+        "also": "distraction"
+      },
+      "why": "Augustine's 'time is a distentio' (6 uses); Ecl 8:16 distraction; L&S"
+    },
+    {
+      "match": {
+        "stem": "spuri",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "illegitimate, bastard; spurious, false; of illegitimate/irregular/out of wedlock birth;"
+      },
+      "why": "Sap 4:3 spuria vitulamina, bastard slips"
+    },
+    {
+      "match": {
+        "stem": "vortex",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "whirlpool, eddy; knot (in wood); whirlpool, eddy, vortex; crown of the head; peak, top, summit; the pole;",
+        "also": "knot"
+      },
+      "why": "Sap 13:13 vorticibus plenum, full of knots"
+    },
+    {
+      "match": {
+        "stem": "rogatio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "request, petition; proposed measure;"
+      },
+      "why": "Sir 4:4; L&S: a request, Vulg."
+    },
+    {
+      "match": {
+        "stem": "appositio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "adding, placing beside; serving (of food); comparison, action of comparing;"
+      },
+      "why": "Aquinas 17 uses (adding); Sir 30:18 dishes set out; L&S: a setting before"
+    },
+    {
+      "match": {
+        "stem": "commol",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "grind, crush; pound, grind down/thoroughly;"
+      },
+      "why": "Is 3:15"
+    },
+    {
+      "match": {
+        "stem": "probator",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "tester, trier, examiner; one who approves;"
+      },
+      "why": "Jr 6:27; L&S: a trier, examiner, Vulg."
+    },
+    {
+      "match": {
+        "stem": "continenti",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "continence, self-control; restraint/self-control/abstinence/holding back/repression (passion/appetite); contents of a work; contiguity; proximity;"
+      },
+      "why": "the virtue in Aquinas (ST II-II 155); L&S"
+    },
+    {
+      "match": {
+        "stem": "ordinator",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "arranger, one who sets in order; producer;"
+      },
+      "why": "Jr 48:12; L&S: an orderer, regulator, arranger"
+    },
+    {
+      "match": {
+        "stem": "unio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "union, unity; large single pearl;"
+      },
+      "why": "union in Aquinas (618 uses) and Ez 37:17; L&S: a unity, union"
+    },
+    {
+      "match": {
+        "stem": "permist",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "mixed, mingled; confused; disordered; (=permixtus, = alt. vpar of permisceo);"
+      },
+      "why": "2Mcc 8:9; the participle of permisceo"
+    },
+    {
+      "match": {
+        "stem": "experiens",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "experienced; active, enterprising (w/GEN);"
+      },
+      "why": "2Mcc 8:9"
+    },
+    {
+      "match": {
+        "stem": "coemptio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "buying up, purchase; fictitious marriage to free heiress; mock sale of estate to free it of burdens;"
+      },
+      "why": "2Mcc 8:11"
+    },
+    {
+      "match": {
+        "stem": "renunti",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "report, announce; reject;",
+        "also": "renounce"
+      },
+      "why": "Lc 9:61 take leave; Lc 14:33 and Aquinas renounce"
+    },
+    {
+      "match": {
+        "stem": "sugill",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "wear out, annoy; insult, humiliate;"
+      },
+      "why": "Lc 18:5; L&S: to annoy, Vulg."
+    },
+    {
+      "match": {
+        "stem": "conquisitio",
+        "pos": "N",
+        "mean_starts": "levy/levying"
+      },
+      "set": {
+        "mean": "dispute, inquiry; levy/levying (troops)/conscription; raising/requisition; collecting/search;"
+      },
+      "why": "Act 15:7 conquisitio magna"
+    },
+    {
+      "match": {
+        "stem": "bolis",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "sounding lead; kind of meteor (large, fiery);"
+      },
+      "why": "Act 27:28"
+    },
+    {
+      "match": {
+        "stem": "praescrib",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "order, direct; set forth;",
+        "also": "set forth"
+      },
+      "why": "Gal 3:1 praescriptus est, set forth"
+    },
+    {
+      "match": {
+        "stem": "interminat",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "endless, boundless; forbidden w/threats; menaced/threatened; endless, infinite, unbound (Ecc);"
+      },
+      "why": "1Tim 1:4 genealogiis interminatis"
+    },
+    {
+      "match": {
+        "stem": "antiqu",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "make old, make obsolete; reject (bill); vote for the rejection;"
+      },
+      "why": "Hbr 8:13; L&S eccl.: to make old, Vulg."
+    },
+    {
+      "match": {
+        "stem": "destitutio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "putting away, abolishing; desertion; letting down; betrayal; forsaking (L+S); failure; letting down;"
+      },
+      "why": "Hbr 9:26; L&S: a putting away, Vulg.; Aquinas: the loss of a power"
+    },
+    {
+      "match": {
+        "stem": "provocatio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "provoking, stirring up; challenge;"
+      },
+      "why": "Hbr 10:24; L&S: a stimulus, provocation, Vulg.; Aquinas 5 uses"
+    },
+    {
+      "match": {
+        "stem": "subtractio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "withdrawal, drawing back; subtraction (math.);"
+      },
+      "why": "Hbr 10:39; Aquinas 75 uses; L&S: a drawing back, Vulg."
     }
   ],
   "add": [
@@ -8882,6 +9710,139 @@
     {
       "dictline": "palati             palati                                                   N      2 4 N T          E E X B E palace;",
       "why": "palatium is 'palace' in 27 of 27 Vulgate verses; Whitaker has only the Palatine Hill"
+    },
+    {
+      "dictline": "jubile             jubile                                                   N      2 1 M T          E E X C E jubilee;",
+      "why": "Lv 25, 27, Jos 6:6; read as 'wild shout'"
+    },
+    {
+      "dictline": "lustratio          lustration                                               N      3 1 F T          E E X C E purification, ritual cleansing;",
+      "why": "Nm 8:7, 19:20 aqua lustrationis"
+    },
+    {
+      "dictline": "tonsio             tonsion                                                  N      3 1 F T          E E X C E shearing, mowing;",
+      "why": "Dt 18:4, Am 7:1; read as 'thundering'"
+    },
+    {
+      "dictline": "lapicidin          lapicidin                                                N      1 1 F T          E E X C E quarry;",
+      "why": "4Rg 22:6, 2Par 34:11"
+    },
+    {
+      "dictline": "fundibulari        fundibulari                                              N      2 4 M P          E E X C E slinger;",
+      "why": "Jdt 6:8, 1Mcc 9:11"
+    },
+    {
+      "dictline": "sustentatio        sustentation                                             N      3 1 F T          E E X C E support, sustenance; patience, forbearance;",
+      "why": "support of life in Aquinas (76 uses); patience in Rom 3:26, Sir 2:3",
+      "also": "patience"
+    },
+    {
+      "dictline": "natatori           natatori                                                 N      1 1 F T          E E X C E pool, swimming place;",
+      "why": "Jo 9:7, 11; L&S: a pool, Vulg."
+    },
+    {
+      "dictline": "muraenul           muraenul                                                 N      1 1 F T          E E X C E necklace, small chain;",
+      "why": "Nm 31:50; read as a kind of eel"
+    },
+    {
+      "dictline": "modiol             modiol                                                   N      2 1 M T          E E X C E hub (of a wheel);",
+      "why": "3Rg 7:33; L&S: the nave of a wheel"
+    },
+    {
+      "dictline": "suffusio           suffusion                                                N      3 1 F T          E E X C E blush, flushing;",
+      "why": "4Rg 8:11 suffusionem vultus"
+    },
+    {
+      "dictline": "praecipiti         praecipiti                                               N      2 4 N T          E E X C E precipice, steep place;",
+      "why": "Jdt 7:8; L&S"
+    },
+    {
+      "dictline": "pellican           pellican                                                 N      2 1 M T          E E X C E pelican;",
+      "why": "Ps 101:7; read as 'mistress'"
+    },
+    {
+      "dictline": "gemmul             gemmul                                                   N      1 1 F T          E E X C E small gem;",
+      "why": "Sir 32:7; L&S, Vulg."
+    },
+    {
+      "dictline": "praetoriol         praetoriol                                               N      2 2 N T          E E X C E small cabin;",
+      "why": "Ez 27:6 the cabins of a ship"
+    },
+    {
+      "dictline": "spiculator         spiculator                                               N      3 1 M P          E E X C E executioner, guard;",
+      "why": "Mc 6:27"
+    },
+    {
+      "dictline": "stabulari          stabulari                                                N      2 4 M P          E E X C E innkeeper;",
+      "why": "Lc 10:35"
+    },
+    {
+      "dictline": "utensile           utensil                                                  N      3 4 N T          E E X C E vessel, utensil;",
+      "why": "Ex 30:27, Nm 1:50 utensilia; Whitaker has only the adjective 'useful'"
+    },
+    {
+      "dictline": "probatissim        probatissim                                              ADJ    1 1 POS          E E X C E finest, choicest, most approved;",
+      "why": "1Par 29:4, 2Par 3:7, Ct 5:5; read as 'most testing'"
+    },
+    {
+      "dictline": "nominatissim       nominatissim                                             ADJ    1 1 POS          E E X C E most renowned;",
+      "why": "1Par 11:20, 24; read as 'most naming'"
+    },
+    {
+      "dictline": "opinatissim        opinatissim                                              ADJ    1 1 POS          E E X C E most renowned;",
+      "why": "Jdt 2:13; read as 'most supposed'"
+    },
+    {
+      "dictline": "lunatic            lunatic                                                  ADJ    1 1 POS          E E X C E lunatic, moonstruck, epileptic;",
+      "why": "Mt 4:24, 17:14; L&S, Vulg."
+    },
+    {
+      "dictline": "gemmari            gemmari                                                  ADJ    1 1 POS          E E X C E gem-cutter's, of gems;",
+      "why": "Ex 39:6 arte gemmaria"
+    },
+    {
+      "dictline": "vinari             vinari                                                   ADJ    1 1 POS          E E X C E of wine, wine-;",
+      "why": "Jos 9:4 utres vinarios, 1Par 27:27 cellis vinariis"
+    },
+    {
+      "dictline": "insimulat          insimulat                                                ADJ    1 1 POS          E E X C E unfeigned, genuine;",
+      "why": "Sap 18:16 insimulatum imperium"
+    },
+    {
+      "dictline": "importabil         importabil                                               ADJ    3 2 POS          E E X C E unbearable;",
+      "why": "Mt 23:4; L&S: that cannot be borne"
+    },
+    {
+      "dictline": "indeclinabil       indeclinabil                                             ADJ    3 2 POS          E E X C E unwavering, unbending;",
+      "why": "Hbr 10:23"
+    },
+    {
+      "dictline": "pigrit             pigrit             zzz                pigritat           V      1 1 DEP          E E X C E be slow, delay;",
+      "why": "Act 9:38 ne pigriteris"
+    },
+    {
+      "dictline": "praecise                                                                    ADV    POS              E E X C E precisely, strictly; briefly;",
+      "why": "read as a form of praecisus; an adverb in Aquinas"
+    },
+    {
+      "dictline": "pertract           pertract           pertractav         pertractat         V      1 1 TRANS        E E X C E consider thoroughly, treat of; handle, touch;",
+      "why": "Job 5:27 mente pertracta; read as pertraho drag"
+    },
+    {
+      "unique": [
+        "petissent",
+        "V      3 1 PLUP ACTIVE  SUB 3 P X      X X X A O",
+        "ask, seek, beg;"
+      ],
+      "why": "contracted from petivissent (Mc 15:6), read as petisso"
+    },
+    {
+      "unique": [
+        "petisses",
+        "V      3 1 PLUP ACTIVE  SUB 2 S X      X X X A O",
+        "ask, seek, beg;"
+      ],
+      "why": "contracted from petivisses (Jo 4:10), read as petisso"
     }
   ],
   "names_why": "Bible names whose forms the popup read as an unrelated common word (Abner: \"I may be swum\"), found by matching capitalized Vulgate words with the names in the Douay-Rheims verse (tools/audit/names.js, Dec 2026). Keyed by Whitaker's declension, variant, gender and kind (P person, L place, G people); 9 9 is a name with one form. Name=English where the English differs, Nom/stem for the third declension. A name already in the dictionary is only marked. engine.js puts a marked name first when the word is written with a capital, last when it is not.",
@@ -12838,7 +13799,7 @@
         {
           "stem": "sag",
           "pos": "N",
-          "mean_starts": "cloak"
+          "mean_starts": "curtain"
         }
       ],
       "forms": [
@@ -13557,6 +14518,547 @@
       ],
       "forms": [
         "boream"
+      ]
+    },
+    {
+      "word": {
+        "stem": "major",
+        "pos": "N",
+        "mean_starts": "ancestors (pl.);"
+      },
+      "to": [
+        {
+          "stem": "magn",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "extrem",
+        "pos": "N",
+        "mean_starts": "rear (pl.);"
+      },
+      "to": [
+        {
+          "stem": "extrem",
+          "pos": "N",
+          "mean_starts": "end, edge, tip; limit, o"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "grat",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "gratis",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "gratis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "grates",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "gratis",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "gratis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "exter",
+        "pos": "ADJ",
+        "mean_starts": "outer/external; outward;"
+      },
+      "to": [
+        {
+          "stem": "extrem",
+          "pos": "N",
+          "mean_starts": "end, edge, tip; limit, o"
+        }
+      ],
+      "forms": [
+        "extremis",
+        "extremo",
+        "extremi",
+        "extremorum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pertrah",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "pertract",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "pertracta"
+      ]
+    },
+    {
+      "word": {
+        "stem": "continu",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "continuo",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "continuo"
+      ]
+    },
+    {
+      "word": {
+        "stem": "continu",
+        "pos": "V",
+        "mean_starts": "make continuous (space/t"
+      },
+      "to": [
+        {
+          "stem": "continuo",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "continuo"
+      ]
+    },
+    {
+      "word": {
+        "stem": "marit",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "marit",
+          "pos": "N",
+          "mean_starts": "husband, married man; lo"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "penit",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "penitus",
+          "pos": "ADV"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "labr",
+        "pos": "N",
+        "mean_starts": "lip (of person/vessel/di"
+      },
+      "to": [
+        {
+          "stem": "labr",
+          "pos": "N",
+          "mean_starts": "basin, washing vessel; b"
+        }
+      ],
+      "forms": [
+        "labrum",
+        "labrumque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "praecis",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "praecise",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "praecise"
+      ]
+    },
+    {
+      "word": {
+        "stem": "praecid",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "praecise",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "praecise"
+      ]
+    },
+    {
+      "word": {
+        "stem": "continens",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "continenti",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "continentia"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pupill",
+        "pos": "N",
+        "mean_starts": "orphan girl, ward, minor"
+      },
+      "to": [
+        {
+          "stem": "pupill",
+          "pos": "N",
+          "mean_starts": "pupil of the eye;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "contin",
+        "pos": "V",
+        "mean_starts": "contain, hold, keep in; "
+      },
+      "to": [
+        {
+          "stem": "continenti",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "continentia"
+      ]
+    },
+    {
+      "word": {
+        "stem": "marit",
+        "pos": "N",
+        "mean_starts": "wife;"
+      },
+      "to": [
+        {
+          "stem": "marit",
+          "pos": "N",
+          "mean_starts": "husband, married man; lo"
+        }
+      ],
+      "forms": [
+        "maritis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "continens",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "contin",
+          "pos": "V",
+          "mean_starts": "contain, hold, keep in; "
+        }
+      ],
+      "forms": [
+        "continentes",
+        "continentem"
+      ]
+    },
+    {
+      "word": {
+        "stem": "commune",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "commun",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "hyacinthin",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "hyacinthin",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "utensil",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "utensile",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "seduct",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "seduc",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "emer",
+        "pos": "V",
+        "mean_starts": "earn, obtain by service,"
+      },
+      "to": [
+        {
+          "stem": "em",
+          "pos": "V",
+          "mean_starts": "buy; gain, acquire, obta"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "impend",
+        "pos": "V",
+        "mean_starts": "overhang, hang over; thr"
+      },
+      "to": [
+        {
+          "stem": "impend",
+          "pos": "V",
+          "mean_starts": "expend, spend; devote (t"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "praecis",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "praecid",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "verend",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "verend",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "verenda"
+      ]
+    },
+    {
+      "word": {
+        "stem": "ver",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "verend",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "verenda"
+      ]
+    },
+    {
+      "word": {
+        "stem": "disser",
+        "pos": "V",
+        "mean_starts": "plant/sow at intervals; "
+      },
+      "to": [
+        {
+          "stem": "disser",
+          "pos": "V",
+          "mean_starts": "discuss, reason; explain"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "otios",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "otios",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ostend",
+        "pos": "V",
+        "mean_starts": "show; reveal; make clear"
+      },
+      "to": [
+        {
+          "stem": "ostent",
+          "pos": "N",
+          "mean_starts": "wonder, sign; prodigy, m"
+        }
+      ],
+      "forms": [
+        "ostenta"
+      ]
+    },
+    {
+      "word": {
+        "stem": "circumfulci",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "circumfulg",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "vinari",
+        "pos": "N",
+        "mean_starts": "vintner, wine merchant;"
+      },
+      "to": [
+        {
+          "stem": "vinari",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "vinari",
+        "pos": "N",
+        "mean_starts": "wine flask/jar;"
+      },
+      "to": [
+        {
+          "stem": "vinari",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "spuri",
+        "pos": "N",
+        "mean_starts": "female external genitali"
+      },
+      "to": [
+        {
+          "stem": "spuri",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "commoli",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "commol",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "intermin",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "interminat",
+          "pos": "ADJ"
+        }
+      ],
+      "forms": [
+        "interminatis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "insimul",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "insimulat",
+          "pos": "ADJ"
+        }
+      ],
+      "forms": [
+        "insimulatum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "declinabil",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "indeclinabil",
+          "pos": "ADJ"
+        }
       ]
     }
   ]

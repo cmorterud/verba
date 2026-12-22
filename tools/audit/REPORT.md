@@ -498,3 +498,19 @@ distinct words change (9,259 uses in the four texts); `before-after-wrong-word.t
 - Left as they are: words where both readings are real and the case of the first letter can't tell
   (Paulo, Festus, Felix, Aquila at the start of a sentence), and names broken in two in the Bible text itself
   ("Id umaeam" Ps 59:2, "Is maelitis", "Salpha ad"): these are faults of the text, not of the dictionary.
+
+## Words where no listed meaning fits (Dec 2026)
+
+Both readers had found that none of the listed meanings fits 84 entries (28 and 56, listed above); 82 of them change and
+2 stay. The 14 where a reader was unsure and the frequent ones left from the first pass are done with them. Each was checked against all its verses in the Douay-Rheims, against the Lewis & Short entry
+(Perseus text, for the sense only) and against its uses in Aquinas and Augustine, which outnumber the Vulgate for many.
+635 of 91,495 distinct words (10,904 uses) change; `before-after-no-meaning-fits.txt`.
+
+- New first meaning: unio "union" (was "large single pearl", 619 uses), contineo "contain", intendo "attend to / intend",
+  contritio "destruction / contrition", luminare "light", exigo "require", planta "plant / sole of the foot", vitrum "glass".
+- The right entry was there but came second (`yields`): maior is magnus "greater" (was "ancestors"), communis, gratis, penitus,
+  maritus "husband", continuo "immediately", otiosus "idle", impendo "spend".
+- 29 entries the dictionary lacked (`add`), read before as a guess from another word: lunaticus "moon", tonsio "thundering",
+  pellicanus "mistress", sustentatio, praecipitium, natatoria, stabularius, jubileus.
+- Left as they are, because the sources disagree or one verse is too little to go on: onocrotalus (Douay bittern, Lewis &
+  Short pelican, as now), bubalus (beef or gazelle), sponsalia, laicus, explico (Sir 32:2), offuscatio, insidiator, aemulator.
