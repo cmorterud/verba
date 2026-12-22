@@ -135,7 +135,7 @@
     const top0 = res[0];
     let tagged = tag ? VerbaTags.apply(en, res, tag) : res;
     if (!tag && pick) { const r = VerbaCaseCtx.rescore(res, pick.pos, pick.want); if (r !== res) tagged = r; }
-    const moved = tagged !== res && !(pick && !tag && VerbaTags.sig(en, tagged[0]) === VerbaTags.sig(en, top0));
+    const moved = tagged !== res && !((VerbaTags.isSure(tag) || (pick && !tag)) && VerbaTags.sig(en, tagged[0]) === VerbaTags.sig(en, top0));
     res = tagged;
     const n = norm(word);
     const close = `<button type="button" class="px" data-popclose aria-label="Close">×</button>`;

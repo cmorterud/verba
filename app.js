@@ -369,7 +369,7 @@ const readers = VerbaReader.TEXTS.map((t) => VerbaReader.create(t, {
   prepare: (text) => (text === "bible" ? loadUnknown() : null),
   drawn: (r) => {
     if (r.text === "bible") addEnglishButtons();
-    if (r.text === "summa" || r.text === "scg") loadTags(r.text, r.key());
+    if (r.text !== "bible") loadTags(r.text, r.key()); // (the Bible's wait for the list of parses: loadBreakdowns)
     if (r.text === "bible") loadBreakdowns("bible", r.b);
     if (r.text === "scg") loadBreakdowns("scg", r.key());
   },
@@ -446,7 +446,8 @@ function neighbors(span) {
   out.before = before ? before.textContent : "";
   return out;
 }
-// what the case marks need to know about a word's place (marks.js)
+// what the case marks need to know about a word's place (marks.js). The tags of the Confessions and the Bible are left
+// out: they were not reviewed, and the marks alone are right more often (tools/parsecheck/cases.js --tags)
 VerbaMarks.setContext((el) => ({ nb: neighbors(el), tag: el.closest("#gText, #sText") ? tagAt(wordPlace(el)) : null, want: sentenceWant(el) }));
 // What the sentence says each word's case is (casectx.js): from the model's parse where the verse has one,
 // else from the rules' subjects and objects. Worked out once per paragraph, with the marks.
@@ -510,9 +511,17 @@ function loadBreakdowns(text, book) {
   // machine parses (<text>/parse/<book>.json, from tools/breakdown/export_parse.js), the fallback
   // between a written breakdown and the rules
   if (!parseIndex.has(text)) parseIndex.set(text, getJSON(text + "/parse/index.json").catch(() => []));
-  parseIndex.get(text).then((list) => { if (list.includes(book)) getJSON(text + "/parse/" + book + ".json").then((t) => { parseFiles.set(k, t); VerbaMarks.refresh(); }, () => {}); });
+  parseIndex.get(text).then((list) => {
+    // a Bible book has a parse or, until it gets one, tags; a parse is the better guide, so its book's tags are not read
+    if (text === "bible" && !list.includes(book)) {
+      if (!tagIndex) tagIndex = getJSON("bible/tags/index.json").catch(() => []);
+      tagIndex.then((tagged) => { if (tagged.includes(book)) loadTags(text, book); });
+    }
+    if (list.includes(book)) getJSON(text + "/parse/" + book + ".json").then((t) => { parseFiles.set(k, t); VerbaMarks.refresh(); }, () => {});
+  });
 }
 const parseIndex = new Map(), parseFiles = new Map();
+let tagIndex = null; // the Bible books that have tags
 // a paragraph's words and what follows each: "." (a stop), "," or ""
 function paraWords(para) {
   // (a word's text may sit in its own inner span, as the case colors put it: marks.js)

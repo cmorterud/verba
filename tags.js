@@ -7,6 +7,8 @@
 // A tag is a reading's signature: its dictionary word, part of speech and grammar, e.g.
 // "res, rei|N|ABL P C". Tags files hold only the words whose first reading the tag changes:
 // { "<paragraph key>": { "<word index>": "<signature>" } }.
+// In the Confessions and the Bible (tools/tags/careful.js) a signature may end in "!": the sentence
+// leaves no doubt, so the popup does not offer the other words beside it ("X or Y").
 (function (root) {
   "use strict";
   const GRAM = ["case", "num", "gender", "tense", "voice", "mood", "person", "comp"];
@@ -25,16 +27,19 @@
   // The readings (from Engine.prototype.analyze, best first) with the tagged one moved to the
   // front, as the best of all. Readings the tag doesn't name keep their order behind it. A tag
   // that names no reading (the dictionary changed since it was made) changes nothing.
+  const SURE_LEAD = 23; // more than the lead under which popup.js offers a second word
+  const isSure = (tag) => !!tag && tag.endsWith("!");
+  const named = (tag) => (isSure(tag) ? tag.slice(0, -1) : tag); // the signature without its "!"
   function apply(en, res, tag) {
     if (!tag || !res.length) return res;
-    const hit = res.filter((r) => sig(en, r) === tag);
+    const want = named(tag), hit = res.filter((r) => sig(en, r) === want);
     if (!hit.length) return res;
     const top = Math.max(...res.map((r) => r.score));
-    for (const r of hit) r.score = top + 1;
+    for (const r of hit) r.score = top + (isSure(tag) ? SURE_LEAD : 1);
     return hit.concat(res.filter((r) => !hit.includes(r)));
   }
 
-  const api = { sig, apply };
+  const api = { sig, apply, named, isSure };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.VerbaTags = api;
 })(typeof window !== "undefined" ? window : this);

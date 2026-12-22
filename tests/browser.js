@@ -251,6 +251,22 @@ async function main() {
     assert(/“true”/.test(text) && !/“but/.test(text.split("More")[0]), `vero: the popup says ${JSON.stringify(text.slice(0, 300))}`);
   });
 
+  await check("reader: the Confessions and an Old Testament book with no parse pick a meaning by their tags (aliud genus: \"the kind\", not \"of the knee\")", async (pg) => {
+    for (const [url, file, box, form, want, not] of [
+      ["confessions/5/", "confessions/tags/5.json", "#cText", "genus", /“the kind/, /knee/],
+      ["bible/jdc/2/", "bible/tags/jdc.json", "#rText", "dii", /“the gods/, /day/],
+    ]) {
+      const tags = pg.waitForResponse((r) => r.url().endsWith("/" + file));
+      await pg.goto(BASE + url);
+      await pg.waitForSelector(box + " .w");
+      await ready(pg);
+      await (await tags).finished();
+      await pg.waitForFunction(([b, f]) => { const w = [...document.querySelectorAll(b + " .w")].find((x) => x.textContent === f); return w && tagAt(wordPlace(w)); }, [box, form]);
+      const text = (await popupOf(pg, word(pg, box, form))).split("More")[0];
+      assert(want.test(text) && !not.test(text), `${form}: the popup says ${JSON.stringify(text.slice(0, 300))}`);
+    }
+  });
+
   await check("reader: the popup says what a word is doing in its sentence, and marks the words it names", async (pg) => {
     const parse = pg.waitForResponse((r) => r.url().endsWith("/bible/parse/jac.json"));
     await pg.goto(BASE + "bible/jac/1/");
