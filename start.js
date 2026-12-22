@@ -7,10 +7,10 @@
   const S = root.VerbaSite || require("./site.js");
   const esc = S.esc;
   const ABOUT = [
-    ["The easiest", "Short sentences, and the commonest words again and again."],
+    ["The easiest", "Short sentences, and the most common words again and again."],
     ["Easy", "Still short sentences, with more new words."],
     ["In between", "Longer stories and speeches."],
-    ["Harder", "Longer sentences, and Paul’s arguments."],
+    ["Harder", "Longer sentences, and the arguments in Paul’s letters."],
     ["The hardest here", "Long sentences and rarer words."],
   ];
   const chapters = (path) => path.steps.flat();

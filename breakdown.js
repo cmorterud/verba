@@ -23,37 +23,83 @@
   "use strict";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  // Grammar terms, each with a plain explanation and an example from the texts. Shown when a
-  // term is tapped in the word popup or in a breakdown.
+  // Grammar terms, shown when a term is tapped in the word popup or in a breakdown. They are written for
+  // someone new to Latin who skims: the point first, in plain words (say), then examples (eg: Latin,
+  // English), then a tip if one helps (tip). What only some readers want is folded away (more).
   const TERMS = {
-    gerundive: { name: "gerundive", text: "An adjective made from a verb, meaning “to be ___ed”. It agrees with a noun. Joined to a noun after a preposition, English turns it into “-ing”: <i>in rebus nominandis</i>, “in things to be named”, is “in naming things”. With <i>esse</i> it means “must be”: <i>sequendum est</i>, “it must be followed”." },
-    gerund: { name: "gerund", text: "A noun made from a verb, like English “-ing”: <i>ars amandi</i>, “the art of loving”. It has no nominative; the infinitive does that job." },
-    participle: { name: "participle", text: "An adjective made from a verb. Present (-ns, -ntis): “-ing”, <i>principantes</i> “ruling”. Perfect passive (-tus): “(having been) ___ed”, <i>ordinatus</i> “ordered”. Future (-turus): “about to ___”. Like any adjective it can stand for a noun: <i>ordinata</i> “things ordered”." },
-    supine: { name: "supine", text: "A verb form in -um or -u. In -um after a verb of motion it means “to, in order to”: <i>venit videre</i>; in -u after an adjective it means “to ___”: <i>mirabile dictu</i>, “wonderful to say”." },
-    infinitive: { name: "infinitive", text: "The “to ___” form: <i>ordinare</i> “to order”, <i>sumi</i> “to be taken”. It can be the subject of <i>est</i> (<i>sapientis est ordinare</i>, “to order is the wise man's part”) or report what someone says or thinks (see accusative + infinitive)." },
-    subjunctive: { name: "subjunctive", text: "The mood for what is not stated as plain fact: wished, intended, possible, or reported. Words like <i>ut</i>, <i>cum</i> and <i>ne</i> often require it, and then English usually translates it as an ordinary verb: <i>ut sapientes dicantur</i>, “that they are called wise”." },
-    imperative: { name: "imperative", text: "A command: <i>audi</i> “hear!”, <i>venite</i> “come!” (plural)." },
-    passive: { name: "passive", text: "The subject has the action done to it: <i>dicuntur</i> “they are called”, <i>ponitur</i> “it is laid down”. Who does it is <i>a/ab</i> + ablative: <i>a Philosopho</i>, “by the Philosopher”." },
-    deponent: { name: "deponent", text: "A verb with passive forms but an active meaning: <i>sequor</i> “I follow”, <i>principatur</i> “it rules over”. Its dictionary form ends in -or, and its third principal part is <i>secutus sum</i>." },
-    "acc-inf": { name: "accusative + infinitive", text: "How Latin reports what someone says, thinks, knows or finds necessary. The reported sentence's subject goes in the accusative and its verb becomes an infinitive: <i>Philosophus censet usum sequendum esse</i>, “the Philosopher judges that usage should be followed”. Add “that” in English. <i>esse</i> is often left out." },
-    "ut-clause": { name: "ut clause", text: "<i>ut</i> + subjunctive says a purpose (“in order that”), a result (“so that”), or the content of a verb like happen, prevail, ask (“that”): <i>obtinuit ut sapientes dicantur</i>, “it has prevailed that they are called wise”. <i>ut</i> + an ordinary verb means “as” or “when”." },
-    relative: { name: "relative clause", text: "A clause starting with <i>qui, quae, quod</i> (“who, which”) that describes a noun in the rest of the sentence. The pronoun takes its gender and number from that noun, but its case from its own job inside the clause: in <i>usus, quem … sequendum censet</i>, <i>quem</i> is masculine singular like <i>usus</i> but accusative." },
-    "abl-abs": { name: "ablative absolute", text: "A noun and a participle, both in the ablative, set beside the sentence: <i>his dictis</i>, “these things having been said”, so “after this was said”. Translate with “when”, “since”, “after” or “although”, whichever fits." },
-    article: { name: "Summa article", text: "Every article of the <i>Summa Theologiae</i> runs the same way. It asks a question (<i>Utrum Deus sit</i>, “whether God exists”), gives the objections (<i>Videtur quod…</i>, “it seems that…”, then <i>Praeterea</i>, “besides”), sets one authority against them (<i>Sed contra est quod…</i>, “but on the contrary…”), answers (<i>Respondeo dicendum quod…</i>, “I answer that it must be said that…”), and ends by replying to each objection in turn (<i>Ad primum ergo dicendum quod…</i>, “to the first, then, it must be said that…”)." },
-    checked: { name: "how the grammar is checked", text: "Most Bible breakdowns are read by an AI model (Claude), not by a person. To check its reading without relying on AI, Verba works out each sentence a second time with its own rules, which use only the dictionary and the grammar of Latin endings. A ✓ marks a subject or object that the rules found too. A warning appears when the AI's reading breaks a rule of grammar: for example, a subject that can't be nominative, or an adjective that can't agree with its noun. We measured both against scholars' hand-made analyses of the Vulgate New Testament (the PROIEL treebank). Words with a ✓ were right 97% of the time, and words without one 89%. Eight warnings in ten pointed at a real mistake. A reading without a warning can still be wrong, because grammar often allows more than one reading. The code and the numbers are open, in the <a href=\"https://github.com/cmorterud/verba/blob/main/tools/parsecheck/README.md\">Verba repository</a>." },
-    job: { name: "in this sentence", text: "What the word is doing here: which verb it is the subject or object of, or which word it goes with. The words named are underlined in the text. An AI model (Claude) read the Bible's sentences for this, and no person has checked it, so it can be wrong. “Probably” marks sentences the AI was unsure of. Verba leaves the line out where the word's ending rules it out." },
-    quod: { name: "quod clause", text: "<i>quod</i> + a verb can mean “that” (the fact that, what is said) or “because”. In <i>ponitur quod sapientis est ordinare</i> it is “that”: what is laid down." },
+    // the parts of a sentence
+    parts: { name: "parts of a sentence", say: "Find these three first. Then fit the rest around them.", eg: [["subject", "who or what the sentence is about"], ["verb", "what they do, or “is”"], ["object", "who or what it happens to"]], english: true, more: "A <b>complement</b> says what the subject is: “God” in “the Word was God”. A <b>linking word</b> joins two parts: “and”, “who”, “that”, “if”. Brackets [ ] mark a smaller part inside the sentence, called a clause." },
+    subject: { name: "subject", say: "Who or what the verb is about.", eg: [["<b>Dominus</b> regit me", "<b>the Lord</b> rules me"]], tip: "Latin often leaves it out. The verb’s ending already says “I”, “you” or “they”." },
+    object: { name: "object", say: "Who or what the action happens to.", eg: [["Dominus regit <b>me</b>", "the Lord rules <b>me</b>"]] },
+    clause: { name: "clause", say: "A part of a sentence built around its own verb.", tip: "Read the main clause first. Then add the others one at a time." },
+    // the cases
+    nominative: { name: "nominative", say: "The ending for the subject: who or what the verb is about.", eg: [["<b>Dominus</b> regit me", "<b>the Lord</b> rules me"]], tip: "After “is” or “was”, it can also say what the subject is." },
+    genitive: { name: "genitive", say: "The “of” ending. It often says whose something is.", eg: [["filius <b>Dei</b>", "the son <b>of God</b>"]] },
+    dative: { name: "dative", say: "The “to” or “for” ending: who gets something.", eg: [["dedit <b>eis</b>", "he gave <b>to them</b>"]] },
+    accusative: { name: "accusative", say: "The ending for the object: who or what the action happens to.", eg: [["Dominus regit <b>me</b>", "the Lord rules <b>me</b>"]], tip: "It also comes after some small words, like <i>ad</i> (to) and <i>per</i> (through)." },
+    ablative: { name: "ablative", say: "The “by, with, from, in” ending.", eg: [["in <b>principio</b>", "in <b>the beginning</b>"]], tip: "It often comes after a small word, like <i>in</i>, <i>cum</i> (with) or <i>de</i> (about, from)." },
+    vocative: { name: "vocative", say: "The ending for someone you are talking to.", eg: [["<b>Domine</b>!", "<b>Lord</b>!"]], tip: "It usually looks the same as the nominative." },
+    locative: { name: "locative", say: "The “at” ending, for a place. It is rare.", eg: [["<b>domi</b>", "<b>at home</b>"]] },
+    // when it happens
+    perfect: { name: "perfect", say: "It happened, and it is finished.", eg: [["dedit", "he gave, he has given"]] },
+    imperfect: { name: "imperfect", say: "It was going on in the past, or kept happening.", eg: [["dabat", "he was giving, he used to give"]] },
+    pluperfect: { name: "pluperfect", say: "It had already happened before something else in the past.", eg: [["dederat", "he had given"]] },
+    "future perfect": { name: "future perfect", say: "It will be finished by some later time.", eg: [["dederit", "he will have given"]] },
+    // the verb's other labels
+    indicative: { name: "indicative", say: "The normal form of a verb, for saying or asking plain facts.", eg: [["venit", "he comes"]] },
+    subjunctive: { name: "subjunctive", say: "A verb form for things that are not plain facts: wishes, purposes, “might”.", eg: [["ut <b>crederent</b>", "so that <b>they might believe</b>"]], tip: "Words like <i>ut</i>, <i>cum</i> and <i>ne</i> often call for it. Then English may just use a normal verb." },
+    imperative: { name: "imperative", say: "A command.", eg: [["audi", "hear! (to one person)"], ["venite", "come! (to several)"]] },
+    infinitive: { name: "infinitive", say: "The “to ___” form of a verb.", eg: [["ordinare", "to order"], ["sumi", "to be taken"]], more: "It can be the subject of a sentence: <i>sapientis est ordinare</i>, “to order is the wise man’s job”. It can also report what someone says or thinks. That is called “accusative + infinitive”." },
+    passive: { name: "passive", say: "The action is done <b>to</b> the subject.", eg: [["dicuntur", "they are called"]], tip: "To say who does it, Latin uses <i>a</i> or <i>ab</i>: <i>a Philosopho</i>, “by the Philosopher”." },
+    deponent: { name: "deponent", say: "A verb that looks passive but isn’t. Translate it as a normal verb.", eg: [["sequor", "I follow (not “I am followed”)"]], tip: "Its dictionary form ends in <i>-or</i>." },
+    // verbs used as other words
+    participle: { name: "participle", say: "A verb used to describe someone or something, like “running” in “a running man”.", eg: [["principantes", "ruling"], ["ordinatus", "ordered, having been ordered"], ["venturus", "about to come"]], more: "It can also stand alone and mean the people or things described: <i>ordinata</i>, “things ordered”." },
+    gerundive: { name: "gerundive", say: "A verb form that means “to be done” or “must be done”.", eg: [["sequendum est", "it must be followed"]], tip: "Look for <i>-nd-</i> near the end of the word.", more: "With a noun, English often says “-ing” instead: <i>in rebus nominandis</i> is “in things to be named”, so “in naming things”." },
+    gerund: { name: "gerund", say: "A verb used as a thing, like “loving” in “the art of loving”.", eg: [["ars <b>amandi</b>", "the art <b>of loving</b>"]], tip: "Look for <i>-nd-</i> near the end of the word." },
+    supine: { name: "supine", say: "A rare verb form that means “to ___”.", eg: [["mirabile <b>dictu</b>", "wonderful <b>to say</b>"], ["<b>spectatum</b> veniunt", "they come <b>to watch</b>"]] },
+    // the kinds of clause
+    "acc-inf": { name: "accusative + infinitive", say: "How Latin says “that …” after words like say, think and know. Add “that” in English.", eg: [["censet usum sequendum esse", "he judges <b>that</b> usage should be followed"]], more: "Latin has no word for “that” here. Instead, the person or thing the report is about goes in the accusative (<i>usum</i>), and its verb becomes an infinitive (<i>esse</i>). <i>esse</i> is often left out." },
+    "ut-clause": { name: "ut clause", say: "<i>ut</i> usually means “so that” or “that”.", eg: [["<b>ut</b> crederent", "<b>so that</b> they might believe"]], tip: "If its verb is a normal one (not subjunctive), <i>ut</i> means “as” or “when”." },
+    "cum-clause": { name: "cum clause", say: "<i>cum</i> with a verb means “when”, “since” or “although”. Pick the one that fits.", tip: "<i>cum</i> with a noun means “with”." },
+    relative: { name: "relative clause", say: "A part that describes someone or something. It starts with “who”, “which” or “that”: <i>qui, quae, quod</i>.", eg: [["pater <b>qui</b> misit me", "the Father <b>who</b> sent me"]], more: "<i>qui</i> matches the word it describes in gender and number. Its case comes from its own job in the clause: <i>qui</i> is “who” (subject), <i>quem</i> is “whom” (object)." },
+    "abl-abs": { name: "ablative absolute", say: "A short phrase that sets the scene: “with this done …”.", eg: [["his dictis", "with these things said, so “after he said this”"]], tip: "Start it with “when”, “after”, “since” or “although” in English, whichever fits.", more: "It is a noun and a participle, both in the ablative." },
+    quod: { name: "quod clause", say: "Here <i>quod</i> means “that” or “because”.", eg: [["ponitur <b>quod</b> …", "it is laid down <b>that</b> …"]] },
+    // about the site
+    cases: { name: "what the colors mean", say: "A Latin word’s ending shows its job in the sentence. Each job is called a case, and each case has a color.", eg: [["nom", "the subject: who or what it is about"], ["gen", "“of”"], ["dat", "“to” or “for”"], ["acc", "the object: who or what the action happens to"], ["abl", "“by, with, from, in”"], ["voc", "someone being spoken to"]], english: true, tip: "New to this? Look for blue and green first: the subject and the object.", more: "Gender marks each noun <b>m</b> (masculine), <b>f</b> (feminine) or <b>n</b> (neuter). A describing word matches its noun, so this helps you see which words go together." },
+    article: { name: "Summa article", say: "Every article is a debate, always in the same order.", eg: [["Utrum …", "the question: “whether …”"], ["Videtur quod …", "arguments for the other side (the objections)"], ["Sed contra …", "“but on the contrary”: a quote against them"], ["Respondeo …", "“I answer”: what Thomas himself thinks"], ["Ad primum …", "his reply to objection 1, then 2, and so on"]], tip: "In a hurry? Read the question, then <i>Respondeo</i>." },
+    checked: { name: "how the grammar is checked", say: "An AI (Claude) worked out most of the Bible breakdowns. Verba then checks them with grammar rules that use no AI.", eg: [["✓", "the rules agree. These were right 97% of the time."], ["no ✓", "only the AI says so. These were right 89% of the time."], ["⚠", "it breaks a grammar rule. About 8 in 10 of these were real mistakes."]], english: true, more: "No ⚠ doesn’t prove it is right, because grammar often allows more than one reading. We got the numbers by comparing with scholars’ own analysis of the Latin New Testament (the PROIEL treebank). The <a href=\"https://github.com/cmorterud/verba/blob/main/tools/parsecheck/README.md\">code and numbers</a> are open." },
+    job: { name: "in this sentence", say: "What this word is doing here. The words it names are underlined in the text.", tip: "An AI model (Claude) worked this out and no person checked it, so it can be wrong. “Probably” means the AI was unsure." },
   };
+  // A term's explanation as HTML
+  function termHTML(key) {
+    const t = TERMS[key];
+    if (!t) return "";
+    return `<b>${esc(t.name[0].toUpperCase() + t.name.slice(1))}.</b> ${t.say}` +
+      (t.eg || []).map(([a, b]) => `<span class="teg">${t.english ? `<b>${a}</b>: ${b}` : `<i lang="la">${a}</i> = ${key === "article" ? b : `“${b}”`}`}</span>`).join("") +
+      (t.tip ? `<span class="teg">${t.tip}</span>` : "") +
+      (t.more ? `<details class="tmore"><summary>Tell me more</summary>${t.more}</details>` : "");
+  }
   const KIND = {
     main: "Main clause", relative: "Relative clause", ut: "ut clause", quod: "quod clause", cum: "cum clause",
     "acc-inf": "Accusative + infinitive", "abl-abs": "Ablative absolute", question: "Question", if: "if clause", other: "Clause",
   };
-  const KIND_TERM = { relative: "relative", ut: "ut-clause", quod: "quod", "acc-inf": "acc-inf", "abl-abs": "abl-abs" };
-  const ROLE = { S: "subject", V: "verb", O: "object", C: "complement", L: "linking word" };
+  const KIND_TERM = { main: "clause", question: "clause", if: "clause", other: "clause", cum: "cum-clause", relative: "relative", ut: "ut-clause", quod: "quod", "acc-inf": "acc-inf", "abl-abs": "abl-abs" };
+  const ROLE = { S: "subject", V: "verb", O: "object", C: "complement (what the subject is)", L: "linking word" };
 
   const termButton = (key, label) => TERMS[key] ? `<button type="button" class="term" data-term="${esc(key)}" aria-expanded="false">${esc(label || TERMS[key].name)}</button>` : esc(label || key);
+  // Grammar words in a line of HTML become term buttons, except inside Latin, a link or a button.
+  // seen (optional): a Set of the terms already linked, so a panel links each one once.
+  const LINKED = "future perfect|pluperfect|imperfect|perfect|nominative|genitive|dative|accusative|ablative|vocative|locative|indicative|subjunctive|imperative|infinitive|passive|deponent|gerundive|gerund|participle|supine|subject|object";
+  function linkTerms(h, seen) {
+    return h.replace(new RegExp(`<(?:button\\b|a\\b|i\\b|b lang="la")[^>]*>.*?</\\w+>|<[^>]+>|\\b(${LINKED})\\b`, "g"), (m, t) => {
+      if (!t || (seen && seen.has(t))) return m;
+      if (seen) seen.add(t);
+      return termButton(t, t);
+    });
+  }
   // a note's markup: *latin* in italics, [[term]] or [[term|label]] as a term button
-  const noteHTML = (s) => esc(s).replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, k, l) => termButton(k, l)).replace(/\*([^*]+)\*/g, "<i>$1</i>");
+  const noteHTML = (s, seen) => linkTerms(noteMarkup(s), seen);
+  const noteMarkup = (s) => esc(s).replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, k, l) => termButton(k, l)).replace(/\*([^*]+)\*/g, "<i>$1</i>");
 
   // The sentence that word i of a paragraph's breakdowns is in
   const sentenceAt = (list, i) => (list || []).find((s) => i >= s.w[0] && i <= s.w[1]) || null;
@@ -61,8 +107,8 @@
   // what the no-AI checks say about an AI parse (see verify)
   function verifyHTML(vf, words) {
     if (!vf) return "";
-    let h = vf.so.length ? `<p class="bdver">✓ ${vf.ok.length} of ${vf.so.length} subjects and objects also found by Verba's grammar rules (no AI). ${termButton("checked", "How we check")}</p>` : "";
-    if (vf.bad.length) h += `<p class="bdwarn"><b>⚠ Probably wrong here:</b> ${vf.bad.map((f) => esc(f.msg)).join("; ")}.${vf.so.length ? "" : " " + termButton("checked", "How we check")}</p>`;
+    let h = vf.so.length ? `<p class="bdver">✓ ${vf.ok.length} of ${vf.so.length} subjects and objects pass a second check. ${termButton("checked", "How we check")}</p>` : "";
+    if (vf.bad.length) h += `<p class="bdwarn"><b>⚠ Probably wrong here:</b> ${vf.bad.map((f) => linkTerms(esc(f.msg))).join("; ")}.${vf.so.length ? "" : " " + termButton("checked", "How we check")}</p>`;
     return h;
   }
 
@@ -97,6 +143,7 @@
       for (const i of c.w) clauseOf.set(i, c.id);
       for (const [i, r] of Object.entries(c.roles || {})) roleOf.set(+i, r);
     }
+    const seen = new Set();
     const vf = s.verify, okSet = new Set(vf ? vf.ok : []), badSet = new Set(vf ? vf.bad.map((f) => f.i) : []);
     const rw = (i) => {
       const r = roleOf.get(i), c = clauseOf.get(i);
@@ -123,7 +170,7 @@
     // each clause: what kind it is and what it hangs on, its Latin, its English, notes
     const items = seq.slice(0, n).map(({ c, depth: d }) => {
       const par = c.parent && s.clauses.find((x) => x.id === c.parent);
-      const hang = par ? ` <span class="bdon">→ hangs on <i>${esc(words[c.to] || "")}</i> in ${letter.get(par.id)}</span>` : "";
+      const hang = par ? ` <span class="bdon">→ goes with <i>${esc(words[c.to] || "")}</i> in ${letter.get(par.id)}</span>` : "";
       const kt = KIND_TERM[c.kind];
       const lat = c.w.slice().sort((a, b) => a - b).map((i, k, a) => (k && i > a[k - 1] + 1 ? "… " : "") + rw(i)).join(" ");
       const eng = esc(c.en || "").replace(/\{(\w+)\}/g, (m, id) => letter.has(id) ? ` <span class="bdref">[${letter.get(id)}]</span>` : "").replace(/^[ ,]+|[ ,.]+$/g, "");
@@ -131,7 +178,7 @@
         `<p class="bdk"><span class="bdl">${letter.get(c.id)}</span> ${kt ? termButton(kt, KIND[c.kind]) : `<b>${esc(KIND[c.kind] || c.kind)}</b>`}${hang}</p>` +
         `<p class="bdla" lang="la">${lat}</p>${c.en ? `<p class="bden">“${eng}”</p>` : ""}` +
         // stepping through, only the newest clause keeps its notes, so the page stays short
-        (c.notes && c.notes.length && (!step || c.id === cur) ? `<ul class="bdn">${c.notes.map((x) => `<li>${noteHTML(x)}</li>`).join("")}</ul>` : "") + `</li>`;
+        (c.notes && c.notes.length && (!step || c.id === cur) ? `<ul class="bdn">${c.notes.map((x) => `<li>${noteHTML(x, seen)}</li>`).join("")}</ul>` : "") + `</li>`;
     }).join("");
     // several main clauses (joined by et, sed) are read one after the other
     const built = !s.en ? "" : seq.filter((x) => !x.c.parent).map((x) => shown.has(x.c.id) ? (x.c.id === cur ? `<mark>${stitch(s, x.c, shown, cur, letter)}</mark>` : stitch(s, x.c, shown, cur, letter)) : `<span class="bdgap">[${letter.get(x.c.id)}]</span>`).join(" ");
@@ -142,12 +189,12 @@
         : `<button type="button" data-bdstep="1">Build it up step by step</button>`) + `</div>`;
     return `<div class="bdh"><b>Sentence breakdown</b><button type="button" class="px" data-bdclose aria-label="Close">×</button></div>` +
       `<p class="bds" lang="la">${sent}</p>` +
-      `<p class="bdkey"><span class="bw rS">subject</span> <span class="bw rV">verb</span> <span class="bw rO">object</span> <span class="bw rC">complement</span> <span class="bw rL">linking word</span> <span class="bk d1">[ ]</span> a clause inside the sentence${vf ? ` <span class="bw vok"></span> confirmed by grammar rules` : ""}</p>` +
+      `<p class="bdkey"><span class="bw rS">subject</span> <span class="bw rV">verb</span> <span class="bw rO">object</span> <span class="bw rC">complement</span> <span class="bw rL">linking word</span> <span class="bk d1">[ ]</span> a smaller part${vf ? ` <span class="bw vok"></span> passed a second check` : ""} ${termButton("parts", "What are these?")}</p>` +
       nav + `<ol class="bdt">${items}</ol>` +
       (!s.en ? "" : step && n < seq.length ? `<p class="bdsofar"><b>So far:</b> “${built}”</p>` : `<p class="bdsoft"><b>Word for word:</b> “${built}”</p><p class="bdsoft"><b>In plain English:</b> “${esc(s.en)}”</p>`) +
       (step && n < seq.length ? nav : "") +
-      (s.parsed ? `<p class="bdsrc">Read by an AI model (Claude) and not checked by a person${s.sure ? "" : "; the model itself marked this one as unsure"}: it can be wrong, and it gives no translation.</p>` + verifyHTML(vf, words) : s.auto ? `<p class="bdsrc">Worked out by Verba from its dictionary and the sentence's commas, by rules, not by a person: it can be wrong, and it gives no translation.</p>`
-        : `<p class="bdsrc">Written with an AI model (Claude) and checked; it may still have mistakes.</p>`);
+      (s.parsed ? `<p class="bdsrc">An AI model (Claude) worked this out and no person checked it. It can be wrong.${s.sure ? "" : " The AI was unsure about this one."} It has no translation.</p>` + verifyHTML(vf, words) : s.auto ? `<p class="bdsrc">Verba worked this out by rule, from its dictionary and the commas. It can be wrong. It has no translation.</p>`
+        : `<p class="bdsrc">An AI model (Claude) wrote this and it was checked. It may still have mistakes.</p>`);
   }
 
   // ---------- Breakdowns worked out from the dictionary (no model) ----------
@@ -511,13 +558,13 @@
     const ORD = "primum|secundum|tertium|quartum|quintum|sextum|septimum|octavum|nonum|decimum|undecimum|duodecimum";
     function formulaNote() {
       const m = (re) => re.test(lead);
-      if (m(new RegExp(`^ad (${ORD}) sic proceditur`))) return "*Ad … sic proceditur* (“it proceeds thus to the …”) is the fixed phrase that opens each article of the Summa; the objections follow. See the [[article|Summa article]].";
-      if (m(/^videtur( ergo| autem)? quod/)) return "*Videtur quod* (“it seems that …”) opens an objection: the *quod* clause is the claim being argued. See the [[article|Summa article]].";
-      if (m(/^praeterea/)) return "*Praeterea* (“besides”) adds the next objection or argument.";
-      if (m(/^sed contra/)) return "*Sed contra* (“but on the contrary”) opens the one authority set against the objections; *est quod* then means “it is (the case) that …”. See the [[article|Summa article]].";
-      if (m(/^respondeo( autem)? dicendum/)) return "*Respondeo dicendum quod* (“I answer that it must be said that …”) opens Aquinas's own answer. *dicendum* is a [[gerundive]] with *est* left out. See the [[article|Summa article]].";
-      if (m(new RegExp(`^ad (${ORD})( ergo| autem| vero)? dicendum`)) || m(/^ad (primum|secundum|tertium) /) && /dicendum/.test(lead)) return "*Ad … dicendum quod* (“to the …, it must be said that …”) opens the reply to one objection, in the order they were given. *dicendum* is a [[gerundive]] with *est* left out. See the [[article|Summa article]].";
-      if (m(/^utrum/)) return "*Utrum* (“whether”) asks the question an article is about; its verb is [[subjunctive]]. See the [[article|Summa article]].";
+      if (m(new RegExp(`^ad (${ORD}) sic proceditur`))) return "*Ad … sic proceditur* (“it proceeds thus to the …”) is the fixed phrase that opens each article. The objections come next. [[article|How an article works]].";
+      if (m(/^videtur( ergo| autem)? quod/)) return "*Videtur quod* (“it seems that …”) opens an objection. What comes after *quod* is the claim. [[article|How an article works]].";
+      if (m(/^praeterea/)) return "*Praeterea* (“besides”) adds the next argument.";
+      if (m(/^sed contra/)) return "*Sed contra* (“but on the contrary”) opens the quote against the objections. *est quod* then means “it is (true) that …”. [[article|How an article works]].";
+      if (m(/^respondeo( autem)? dicendum/)) return "*Respondeo dicendum quod* (“I answer that it must be said that …”) opens Aquinas's own answer. *dicendum* is a [[gerundive]], “must be said”, with *est* left out. [[article|How an article works]].";
+      if (m(new RegExp(`^ad (${ORD})( ergo| autem| vero)? dicendum`)) || m(/^ad (primum|secundum|tertium) /) && /dicendum/.test(lead)) return "*Ad … dicendum quod* (“to the …, it must be said that …”) opens the reply to one objection. *dicendum* is a [[gerundive]], “must be said”, with *est* left out. [[article|How an article works]].";
+      if (m(/^utrum/)) return "*Utrum* (“whether”) asks the question of the article. Its verb is [[subjunctive]]. [[article|How an article works]].";
       return null;
     }
     // notes, from the readings: what the verb, subject and object are, and the constructions seen
@@ -525,28 +572,28 @@
     for (const c of clauses) {
       const notes = [];
       const vs = c.verbs;
-      if (c.kind === "relative") notes.push(c.headless ? `${W(c.first)} starts a [[relative]] with no noun before it to describe: read it as “he who, that which”.` : `${W(c.first)}${G(c.first)} starts a [[relative]]. It stands for ${W(c.to)}; its case comes from its job in this clause.`);
-      else if (c.kind === "ut") notes.push(`${W(c.first)} starts an [[ut-clause]]${vs.some((v) => P(v).mood === "SUB") ? "; its verb is [[subjunctive]]" : vs.length ? ". Its verb is not subjunctive, so here it means “as, when”" : ""}.`);
-      else if (c.kind === "quod") notes.push(`${W(c.first)} here means “that” or “because” (a [[quod]])${c.to === undefined ? ", tying this to the sentence before" : ""}.`);
-      else if (c.kind === "acc-inf") notes.push(`${W(c.sub)}${G(c.sub)} is the subject of the infinitive ${W(c.inf)}${G(c.inf)}: an [[acc-inf]], “that …”. It hangs on ${W(c.to)}.`);
-      else if (c.kind !== "main") notes.push(`${W(c.first)}${G(c.first)} starts a clause that hangs on ${c.to !== undefined ? W(c.to) : "the sentence before"}.`);
+      if (c.kind === "relative") notes.push(c.headless ? `${W(c.first)} starts a [[relative]] with nothing before it to describe. Read it as “he who” or “that which”.` : `${W(c.first)}${G(c.first)} starts a [[relative]]. It stands for ${W(c.to)}.`);
+      else if (c.kind === "ut") notes.push(`${W(c.first)} starts an [[ut-clause]]${vs.some((v) => P(v).mood === "SUB") ? ". Its verb is [[subjunctive]]" : vs.length ? ". Its verb is not subjunctive, so here *ut* means “as” or “when”" : ""}.`);
+      else if (c.kind === "quod") notes.push(`${W(c.first)} here means “that” or “because” (a [[quod]])${c.to === undefined ? ". It ties this to the sentence before" : ""}.`);
+      else if (c.kind === "acc-inf") notes.push(`${W(c.sub)}${G(c.sub)} goes with ${W(c.inf)}${G(c.inf)}. Put “that” in front of it in English: it is an [[acc-inf]] after ${W(c.to)}.`);
+      else if (c.kind !== "main") notes.push(`${W(c.first)}${G(c.first)} starts a part that goes with ${c.to !== undefined ? W(c.to) : "the sentence before"}.`);
       if (vs.length) {
         const vv = vs.map((v) => c.compound !== undefined && Math.abs(c.compound - v) === 1 ? `*${words[Math.min(v, c.compound)]} ${words[Math.max(v, c.compound)]}*` : W(v) + G(v));
         notes.push(`${c.kind === "main" && c === clauses[0] ? "Start here: the" : "The"} verb ${vs.length > 1 ? "words are" : "is"} ${vv.join(" and ")}.` +
           (vs.some((v) => passive(P(v))) ? " It is [[passive]]." : ""));
-      } else notes.push(c.kind === "main" ? "No verb of its own was found here; it may be left out (often a form of *esse*), or be in the next part of the sentence." : "No verb found in this clause; it may be understood from the rest of the sentence.");
+      } else notes.push(c.kind === "main" ? "No verb was found here. Latin often leaves out “is” or “was” (*est*, *erat*). Or the verb may come later." : "No verb was found here. Try reusing the verb from the rest of the sentence.");
       const ss = Object.keys(c.roles).filter((i) => c.roles[i] === "S"), os = Object.keys(c.roles).filter((i) => c.roles[i] === "O");
       const s = ss[0], o = os[0];
       const list = (xs) => xs.map((i) => W(+i) + G(+i)).join(" and ");
       if (s !== undefined && +s !== c.first) notes.push(`Its ${ss.length > 1 ? "subjects" : "subject"} (nominative): ${list(ss)}.`);
-      else if (s === undefined && vs.length && clauses.some((k) => k.parent === c.id && /^(quod|ut|acc-inf)$/.test(k.kind) && vs.includes(k.to))) notes.push(`No subject word: the subject may be the whole clause that hangs on the verb (“that …”).`);
-      else if (s === undefined && vs.length) notes.push(`No subject word: it is in the verb's ending (“${{ 1: "I/we", 2: "you" }[P(vs[0]).person] || "he, she, it, they"}”), or carried over from before.`);
+      else if (s === undefined && vs.length && clauses.some((k) => k.parent === c.id && /^(quod|ut|acc-inf)$/.test(k.kind) && vs.includes(k.to))) notes.push(`No subject word. The subject may be the whole “that …” part.`);
+      else if (s === undefined && vs.length) notes.push(`No subject word. The verb's ending says it (“${{ 1: "I/we", 2: "you" }[P(vs[0]).person] || "he, she, it, they"}”), or it is the same as before.`);
       if (o !== undefined && +o !== c.first) notes.push(`Its ${os.length > 1 ? "objects" : "object"} (accusative): ${list(os)}.`);
       for (const i of c.w) {
         const r = P(i);
-        if (r.pos === "V" && r.mood === "INF") notes.push(`${W(i)}${G(i)} is an [[infinitive]]. If an accusative goes with it after a verb of saying or thinking, or after *necesse est*, it is an [[acc-inf]].`);
+        if (r.pos === "V" && r.mood === "INF") notes.push(`${W(i)}${G(i)} is an [[infinitive]]. After a word like “say” or “think”, it may be an [[acc-inf]] (“that …”).`);
         if (r.pos === "VPAR" && r.tense === "FUT" && r.voice === "PASSIVE") notes.push(`${W(i)} is a [[gerundive]]${G(i)}.`);
-        if (r.pos === "VPAR" && r.case === "ABL" && !govern[at(i)] && c.w.some((j) => j !== i && Math.abs(j - i) <= 3 && /^(N|PRON)$/.test(P(j).pos) && P(j).case === "ABL" && !govern[at(j)])) notes.push(`${W(i)} is an ablative [[participle]] beside an ablative noun: maybe an [[abl-abs]].`);
+        if (r.pos === "VPAR" && r.case === "ABL" && !govern[at(i)] && c.w.some((j) => j !== i && Math.abs(j - i) <= 3 && /^(N|PRON)$/.test(P(j).pos) && P(j).case === "ABL" && !govern[at(j)])) notes.push(`${W(i)} and the noun next to it are both ablative. They may set the scene, like “with this done”: an [[abl-abs]].`);
       }
       // the fixed opening of an article of the Summa (see FORMULAS): said first, and once
       if (c === clauses[0] && c.kind !== "relative") { const f = formulaNote(); if (f) notes.unshift(f); }
@@ -646,7 +693,7 @@
     s.verify = { so: so.sort((a, b) => a - b), ok: ok.sort((a, b) => a - b), bad: (flags || []).filter((f) => f.i >= s.w[0] && f.i <= s.w[1]) };
     return s;
   }
-  const api = { fromParse, verify, TERMS, termButton, noteHTML, sentenceAt, order, html, readings, auto, sentenceSpan };
+  const api = { fromParse, verify, TERMS, termHTML, termButton, linkTerms, noteHTML, sentenceAt, order, html, readings, auto, sentenceSpan };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.VerbaBreakdown = api;
 })(typeof window !== "undefined" ? window : this);

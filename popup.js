@@ -19,9 +19,8 @@
   let en = null, names = null; // the engine; the proper names the dictionary lacks (a Set)
 
   const TAGS_SOURCE = { url: "https://github.com/cmorterud/verba/blob/main/PROVENANCE.md#which-reading-a-word-has-in-its-sentence-context-tags" };
-  // grammar words in the popup's top lines that open an explanation
-  const TERM_WORDS = { gerundive: "gerundive", gerund: "gerund", participle: "participle", supine: "supine", infinitive: "infinitive", subjunctive: "subjunctive", imperative: "imperative", passive: "passive", deponent: "deponent" };
-  const termLinks = (h) => h.replace(/\b(gerundive|gerund|participle|supine|infinitive|subjunctive|imperative|passive|deponent)\b/g, (m) => VerbaBreakdown.termButton(TERM_WORDS[m], m));
+  // grammar words in the popup's top lines open an explanation
+  const termLinks = VerbaBreakdown.linkTerms;
   // The popup's first lines: what the word means here and what it is doing, in one glance.
   // Everything else (other readings, all meanings, notes) sits behind "More".
   const shortGram = (d) => d.tags.map((t) => t.label.replace(/ (tense|voice|mood|case)$/, "")).filter((l) => !["positive degree", "participle", "gerund", "gerundive", "supine"].includes(l)).join(" ").replace(/ (\d\w\w person|singular|plural|masculine|feminine|neuter)/g, ", $1").replace(/^(\w+), /, "$1 ").replace("person, ", "person ");
@@ -33,7 +32,7 @@
     const mean = c.r.e.mean.split(/;/).map((x) => x.trim()).filter(Boolean).slice(0, 3).join("; ");
     return `<p class="pbig">“${esc(c.english)}”</p>` +
       `<p class="pkind"><b>verb</b>${kindLinks(esc((hw.note || "").split(",").slice(1).map((x) => "," + x).join("")))}</p>` +
-      `<p class="pkind">${esc(c.label)} <span class="pg">(${esc(word)} + ${esc(c.aux)}: ${c.deponent ? "a deponent verb's perfect is made this way" : "Latin makes the perfect passive this way"})</span></p>` +
+      `<p class="pkind">${termLinks(esc(c.label))} <span class="pg">(${esc(word)} + ${esc(c.aux)}: two words, one verb)</span></p>` +
       `<p class="pg">from <b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
   }
 
@@ -135,7 +134,7 @@
   // beside it; pick, its part of speech and case by the parse and the cases the marks show; job, what it is doing.
   function popHTML(word, here, canBreak) {
     const { tag, nb, pick, job: does } = here || {};
-    const job = does && { j: does.j, line: `<p class="pkind pjob">${VerbaBreakdown.termButton("job", "In this sentence")}${does.sure ? "" : ", probably"}: ${does.html}</p>` };
+    const job = does && { j: does.j, line: `<p class="pkind pjob">${VerbaBreakdown.termButton("job", "In this sentence")}${does.sure ? "" : ", probably"}: ${termLinks(does.html)}</p>` };
     let res = en.analyze(word);
     const top0 = res[0];
     let tagged = tag ? VerbaTags.apply(en, res, tag) : res;
@@ -147,7 +146,7 @@
     const close = `<button type="button" class="px" data-popclose aria-label="Close">×</button>`;
     let h = close + `<h3 lang="la">${esc(word)}</h3>`;
     if (!res.length) {
-      h += names && names.has(n) || /^[A-Z]/.test(word) ? `<p class="pg">Probably a proper name. It is not in the dictionary.</p>` : `<p class="pg">Not in the dictionary.</p>`;
+      h += names && names.has(n) || /^[A-Z]/.test(word) ? `<p class="pg">Probably a name. It is not in the dictionary.</p>` : `<p class="pg">Not in the dictionary.</p>`;
       const s = en.suggest(word, { max: 3, budgetMs: 150 });
       if (s.length) h += `<p class="pn">Similar: ${s.map((x) => esc(displayForm(x.best) || x.form)).join(", ")}</p>`;
     } else {
@@ -177,13 +176,13 @@
             (opts ? [] : others).map((it) => { const d = L.describe(it, en); return `<div class="pt">or <b>${esc(word)}</b> = “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>`; }).join("") +
             (all[0].trick || all[0].enclitic ? `<p class="pn">${esc(L.describe(all[0], en).notes[0] || "")}</p>` : "") +
             (all.length > others.length + 1 ? `<p class="pn">+ ${all.length - others.length - 1} more possible ${all.length - others.length - 1 === 1 ? "form" : "forms"} (see full entry)</p>` : "") +
-            (moved ? `<p class="pn">First reading chosen for this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
+            (moved ? `<p class="pn">We picked the meaning that fits this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
         }
         return `<div class="pe"><div>${from}<b>${esc(hw.text)}</b>${hw.note ? ` <span class="pg">· ${esc(hw.note)}</span>` : ""}</div><div class="pg">${esc(mean.length > 140 ? mean.slice(0, 140) + "…" : mean)}</div>` +
           items.map((it) => { const d = L.describe(it, en); const sm = many ? "" : L.summary(it); return `<div class="pt"><b>${esc(word)}</b> = “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>${sm ? `<div class="pc ps">${esc(sm)}</div>` : ""}`; }).join("") +
           (g.items[0].trick || g.items[0].enclitic ? `<p class="pn">${esc(L.describe(g.items[0], en).notes[0] || "")}</p>` : "") +
           (g.items.length > items.length ? `<p class="pn">+ ${g.items.length - items.length} more possible ${g.items.length - items.length === 1 ? "form" : "forms"} (see full entry)</p>` : "") +
-          (moved && g === groups[0] ? `<p class="pn">First reading chosen for this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
+          (moved && g === groups[0] ? `<p class="pn">We picked the meaning that fits this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
       }).join("");
       if (groups.length > show.length) h += `<p class="pn">${groups.length - show.length} other possible ${groups.length - show.length === 1 ? "word" : "words"}</p>`;
       h += `</details>`;

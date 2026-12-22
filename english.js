@@ -209,15 +209,15 @@
   // ---- term explanations ----
   const T = {
     PRES: ["present tense", "happening now (or generally true)"],
-    IMPF: ["imperfect tense", "was happening, used to happen, or kept happening in the past"],
+    IMPF: ["imperfect tense", "was going on, or kept happening, in the past"],
     FUT: ["future tense", "will happen"],
-    PERF: ["perfect tense", "a completed action: did it, or has done it"],
-    PLUP: ["pluperfect tense", "had already happened before some other past event"],
-    FUTP: ["future perfect tense", "will have happened by some point in the future"],
+    PERF: ["perfect tense", "it happened and is finished: did it, or has done it"],
+    PLUP: ["pluperfect tense", "had already happened before something else in the past"],
+    FUTP: ["future perfect tense", "will be finished by some later time"],
     ACTIVE: ["active voice", "the subject does the action"],
-    PASSIVE: ["passive voice", "the subject receives the action (is ___ed)"],
-    IND: ["indicative mood", "a plain statement or question of fact"],
-    SUB: ["subjunctive mood", "a possibility, wish, purpose or hypothetical; the exact English depends on the sentence"],
+    PASSIVE: ["passive voice", "the action is done to the subject (is ___ed)"],
+    IND: ["indicative mood", "a plain fact, or a question about one"],
+    SUB: ["subjunctive mood", "not a plain fact: a wish, a purpose or a \"might\""],
     IMP: ["imperative mood", "a command"],
     INF: ["infinitive", "the \"to ___\" form of a verb"],
     "1S": ["1st person singular", "I"],
@@ -226,27 +226,27 @@
     "1P": ["1st person plural", "we"],
     "2P": ["2nd person plural", "you all (more than one person)"],
     "3P": ["3rd person plural", "they"],
-    NOM: ["nominative case", "the subject of the sentence, or what something is (\"the girl sings\")"],
-    VOC: ["vocative case", "the person or thing being spoken to (\"O Marcus!\")"],
-    GEN: ["genitive case", "possession or \"of\" (\"the girl's\", \"of the girl\")"],
-    DAT: ["dative case", "the indirect object: to or for someone (\"I give it to the girl\")"],
-    ACC: ["accusative case", "the direct object (\"I see the girl\"), or after certain prepositions"],
-    ABL: ["ablative case", "by, with, from, in or on; also after certain prepositions"],
-    LOC: ["locative case", "place where (\"at home\", \"in Rome\"); only for towns and a few words"],
+    NOM: ["nominative case", "the subject: who or what the sentence is about (\"the girl sings\")"],
+    VOC: ["vocative case", "someone you are talking to (\"Marcus!\")"],
+    GEN: ["genitive case", "\"of\", or whose it is (\"of the girl\", \"the girl's\")"],
+    DAT: ["dative case", "\"to\" or \"for\" someone (\"I give it to the girl\")"],
+    ACC: ["accusative case", "the object: who or what the action happens to (\"I see the girl\"); also after some small words like ad (to)"],
+    ABL: ["ablative case", "by, with, from, in or on; often after a small word like cum (with)"],
+    LOC: ["locative case", "\"at\" a place (\"at home\", \"in Rome\"); rare"],
     S: ["singular", "one"],
     P: ["plural", "more than one"],
-    M: ["masculine", "grammatically masculine"],
-    F: ["feminine", "grammatically feminine"],
-    N: ["neuter", "grammatically neither masculine nor feminine"],
+    M: ["masculine", "a masculine word; this is grammar, so it can be a thing as well as a man"],
+    F: ["feminine", "a feminine word; this is grammar, so it can be a thing as well as a woman"],
+    N: ["neuter", "a word that is neither masculine nor feminine"],
     C: ["masculine or feminine", "can be masculine or feminine"],
     POS: ["positive degree", "the plain form (\"good\")"],
     COMP: ["comparative degree", "more ___, or rather ___ (\"better\")"],
     SUPER: ["superlative degree", "most ___, or very ___ (\"best\", \"very good\")"],
-    PPL: ["participle", "a verb used as an adjective; it changes its ending to match a noun"],
-    GERUND: ["gerund", "a verb used as a noun (\"___ing\"): of ___ing, by ___ing, for ___ing"],
-    GERUNDIVE: ["gerundive", "a verb-adjective meaning \"needing to be ___ed\"; also used for purpose (\"for ___ing\")"],
-    SUPINE: ["supine", "a rare verb-noun; the -um form shows purpose after verbs of motion (\"went to ___\"), the -u form means \"to ___\" after adjectives (\"easy to say\")"],
-    DEP: ["deponent verb", "looks passive, but means active (\"hortatur\" = \"he encourages\")"],
+    PPL: ["participle", "a verb used to describe someone or something, like \"running\" in \"a running man\""],
+    GERUND: ["gerund", "a verb used as a thing, like \"loving\" in \"the art of loving\""],
+    GERUNDIVE: ["gerundive", "a verb form that means \"to be ___ed\" or \"must be ___ed\""],
+    SUPINE: ["supine", "a rare verb form that means \"to ___\" (\"easy to say\", \"they come to watch\")"],
+    DEP: ["deponent verb", "looks passive, but translate it as a normal verb (\"hortatur\" = \"he encourages\")"],
   };
   // Which question each label answers, shown beside its explanation
   const CAT = {
@@ -260,13 +260,14 @@
   };
   const term = (k) => (T[k] ? { key: k, label: T[k][0], help: T[k][1], cat: CAT[k] || "" } : null);
 
-  // One plain-English sentence that says what the whole label means
-  const TENSE_S = { PRES: "an action happening now", IMPF: "an ongoing or repeated action in the past", FUT: "an action that will happen", PERF: "a finished action", PLUP: "an action that was already finished before another past event", FUTP: "an action that will be finished by some point in the future" };
-  const VOICE_S = { ACTIVE: "done by the subject", PASSIVE: "done to the subject" };
-  const MOOD_S = { IND: "stated as a plain fact", SUB: "expressed as a possibility, wish or what-if (not a plain fact)", IMP: "given as a command" };
-  const WHO_S = { "1S": "I", "2S": "you (one person)", "3S": "he, she or it", "1P": "we", "2P": "you all", "3P": "they" };
-  const CASE_S = { NOM: "the subject (the one doing the action), or what something is", VOC: "the person or thing being spoken to", GEN: "\"of\" or possession (whose?)", DAT: "\"to\" or \"for\" someone (the indirect object)", ACC: "the direct object (what receives the action), or after a preposition", ABL: "\"by\", \"with\", \"from\", \"in\" or \"on\", or after a preposition", LOC: "place where (at, in)" };
-  const NUM_S = { S: "one", P: "more than one" };
+  // The whole label in plain English, in short sentences
+  const TENSE_S = { PRES: "It is happening now, or is true in general.", IMPF: "It was going on, or kept happening, in the past.", FUT: "It will happen.", PERF: "It happened and is finished.", PLUP: "It had already happened before something else in the past.", FUTP: "It will be finished by some later time." };
+  // (a subjunctive's tense says less about when)
+  const TENSE_SUB = { PRES: "It is about now or later.", IMPF: "It often goes with a verb in the past.", PERF: "It is about something finished.", PLUP: "It is about something that came before another past event." };
+  const VOICE_S = { ACTIVE: "The subject does it.", PASSIVE: "It is done to the subject." };
+  const MOOD_S = { IND: "", SUB: "It is not a plain fact, but a wish, a purpose or a \"might\"." };
+  const WHO_S = { "1S": "\"I\"", "2S": "\"you\" (one person)", "3S": "\"he\", \"she\" or \"it\"", "1P": "\"we\"", "2P": "\"you all\"", "3P": "\"they\"" };
+  const CASE_S = { NOM: "the subject (who or what the verb is about), or what the subject is", VOC: "someone being spoken to", GEN: "\"of\", or whose something is", DAT: "\"to\" or \"for\" someone", ACC: "the object (who or what the action happens to), or it follows a small word like ad (to)", ABL: "\"by\", \"with\", \"from\", \"in\" or \"on\"", LOC: "\"at\" or \"in\" a place" };
   const GEN_S = { M: "masculine", F: "feminine", N: "neuter", C: "masculine or feminine" };
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   function summary(r) {
@@ -274,27 +275,28 @@
     const a = r.u ? r.u.a : r.x ? r.x.a : {};
     const kind = r.u ? r.u.a.kind : r.e && r.e.a.kind;
     const dep = kind === "DEP";
-    const voice = dep ? "done by the subject (it looks passive, but this verb always means active)" : VOICE_S[a.voice];
+    const voice = dep ? "It looks passive, but the subject does it." : kind === "TO_BE" ? "" : VOICE_S[a.voice];
     if (pos === "V") {
       // a word Whitaker lists as a verb with no conjugation (MANE, the writing on the wall): nothing to explain
       if (!TENSE_S[a.tense] && !MOOD_S[a.mood] && a.mood !== "INF") return "It never changes form.";
-      if (a.mood === "INF") return cap("the \"to ___\" form of the verb, " + ({ PRES: "for an action at the same time", PERF: "for an action already finished", FUT: "for an action still to come" }[a.tense] || "") + ", " + voice + ".");
-      if (a.mood === "IMP") return (a.voice === "PASSIVE" && !dep ? "A command to be ___ed (passive)" : "A command") + ", given to " + (a.person === "3" ? "a third person (\"let him/her/them ___\")" : a.num === "P" ? "more than one person" : "one person") + ".";
-      return cap((TENSE_S[a.tense] || "an action") + ", " + voice + ", " + (MOOD_S[a.mood] || "") + ". The subject is " + (WHO_S[a.person + a.num] || "") + ".");
+      const say = (...xs) => xs.filter(Boolean).join(" ");
+      if (a.mood === "INF") return say("The \"to ___\" form of the verb.", voice, { PERF: "It is about something already finished.", FUT: "It is about something still to come." }[a.tense]);
+      if (a.mood === "IMP") return (a.voice === "PASSIVE" && !dep ? "A command to be ___ed" : "A command") + ", given to " + (a.person === "3" ? "someone else (\"let him/her/them ___\")" : a.num === "P" ? "more than one person" : "one person") + ".";
+      return say("The subject is " + (WHO_S[a.person + a.num] || "not named") + ".", voice, (a.mood === "SUB" ? TENSE_SUB : TENSE_S)[a.tense], MOOD_S[a.mood]);
     }
-    if (pos === "VPAR" && a.gerund) return "A verb used as a noun (\"___ing\"). Its job is " + (CASE_S[a.case] || "") + ".";
+    if (pos === "VPAR" && a.gerund) return "A verb used as a thing (\"___ing\"). Its job: " + (CASE_S[a.case] || "") + ".";
     if (pos === "VPAR") {
-      const what = a.tense === "FUT" && a.voice === "PASSIVE" ? "A verb used as an adjective meaning \"needing to be ___ed\"" : "A verb used as an adjective (" + ({ PRES: "\"___ing\"", PERF: dep ? "\"having ___ed\"" : "\"having been ___ed\"", FUT: "\"about to ___\"" }[a.tense] || "") + ")";
-      return what + ". It describes " + (a.gender && GEN_S[a.gender] ? "a " + GEN_S[a.gender] + " " : "a ") + (a.num === "P" ? "plural" : "singular") + " noun whose job is " + (CASE_S[a.case] || "") + ".";
+      const what = a.tense === "FUT" && a.voice === "PASSIVE" ? "A verb used to describe something: \"to be ___ed\" or \"must be ___ed\"" : "A verb used to describe someone or something (" + ({ PRES: "\"___ing\"", PERF: dep ? "\"having ___ed\"" : "\"having been ___ed\"", FUT: "\"about to ___\"" }[a.tense] || "") + ")";
+      return what + ". It describes " + (a.gender && GEN_S[a.gender] ? "a " + GEN_S[a.gender] + " " : "a ") + (a.num === "P" ? "plural" : "singular") + " noun. That noun's job: " + (CASE_S[a.case] || "") + ".";
     }
     if (pos === "ADJ") {
       const deg = a.comp === "COMP" ? "The \"more ___\" form. " : a.comp === "SUPER" ? "The \"most ___\" or \"very ___\" form. " : "";
       if (a.case === "X") return deg + "It never changes its ending.";
-      return deg + "It describes " + (a.gender && GEN_S[a.gender] ? "a " + GEN_S[a.gender] + " " : "a ") + (a.num === "P" ? "plural" : "singular") + " noun whose job is " + (CASE_S[a.case] || "") + ".";
+      return deg + "It describes " + (a.gender && GEN_S[a.gender] ? "a " + GEN_S[a.gender] + " " : "a ") + (a.num === "P" ? "plural" : "singular") + " noun. That noun's job: " + (CASE_S[a.case] || "") + ".";
     }
     if (pos === "N" || pos === "PRON" || pos === "NUM") {
       if (!a.case || a.case === "X") return "It never changes its ending.";
-      return "Its job in the sentence: " + (CASE_S[a.case] || "") + ". It is " + (a.num === "P" ? "plural (more than one)" : a.num === "S" ? "singular (just one)" : "singular or plural") + ".";
+      return "Its job in the sentence: " + (CASE_S[a.case] || "") + ". " + (a.num === "P" ? "There is more than one." : a.num === "S" ? "There is just one." : "It can be one or more than one.");
     }
     return "";
   }
@@ -435,22 +437,22 @@
       }
       if (deponent) {
         tags.push(term("DEP"));
-        notes.push("Deponent verb: the form is passive, but the meaning is active.");
+        notes.push("It looks passive, but translate it as a normal verb. Verbs like this are called deponent.");
       }
-      if (kind === "IMPERS") notes.push("Impersonal verb: normally used with \"it\" as the subject.");
+      if (kind === "IMPERS") notes.push("Its subject is usually just \"it\", as in \"it rains\". Verbs like this are called impersonal.");
       english = verbPhrase(gloss, a, deponent);
       if (a.mood === "IND" && a.tense === "PERF") {
         const { verb, rest } = splitVerb(gloss);
         if (verb && verb !== "be") english += "  (or: " + (SUBJ[a.person + a.num] || "") + " " + (a.person + a.num === "3S" ? "has" : "have") + " " + pp(verb) + (rest ? " " + rest : "") + ")";
       }
-      if (a.mood === "SUB") notes.push("The subjunctive has no single English equivalent; \"may/would\" is only a rough guide.");
+      if (a.mood === "SUB") notes.push("\"May\" and \"would\" are only a rough guide. In a sentence, English often uses a normal verb instead.");
     } else if (pos === "VPAR" && a.gerund) {
       push("GERUND");
       push(a.case);
       const { verb, rest } = splitVerb(gloss);
       const v = ing(verb) + (rest ? " " + rest : "");
       english = { GEN: "of " + v, DAT: "to/for " + v, ACC: v, ABL: "by " + v }[a.case] || v;
-      if (a.case === "ACC") notes.push("The accusative gerund comes after a preposition: ad " + ((r.stem || "") + (r.ending || "")) + " = \"for " + v + "\".");
+      if (a.case === "ACC") notes.push("This form comes after a small word like ad: ad " + ((r.stem || "") + (r.ending || "")) + " = \"for " + v + "\".");
     } else if (pos === "VPAR") {
       const isGerundive = a.tense === "FUT" && a.voice === "PASSIVE";
       if (isGerundive) push("GERUNDIVE");
@@ -469,9 +471,9 @@
         const who = pl ? "they" : { F: "she", N: "it" }[a.gender] || "he";
         const aux = pl ? "sunt" : "est";
         const vb = splitVerb(gloss).verb;
-        notes.push("With a form of \"sum\" it makes the perfect " + (deponent ? "tense" : "passive") + ": \"" + formTxt + " " + aux + "\" = \"" + who + " " + (deponent ? past(vb) : (pl ? "were" : "was") + " " + pp(vb)) + "\".");
+        notes.push("Next to a form of \"sum\" (\"to be\"), the two words make one verb: \"" + formTxt + " " + aux + "\" = \"" + who + " " + (deponent ? past(vb) : (pl ? "were" : "was") + " " + pp(vb)) + "\".");
       }
-      if (isGerundive && /nd/.test(formTxt)) notes.push("The related gerund (verbal noun) looks similar: \"" + formTxt.replace(/nd[a-z]*$/, "ndi") + "\" = \"of " + ing(splitVerb(gloss).verb) + "\".");
+      if (isGerundive && /nd/.test(formTxt)) notes.push("The gerund looks similar: \"" + formTxt.replace(/nd[a-z]*$/, "ndi") + "\" = \"of " + ing(splitVerb(gloss).verb) + "\".");
     } else if (pos === "SUPINE") {
       push("SUPINE");
       push(a.case);
@@ -482,7 +484,7 @@
       if (a.num && a.num !== "X") push(a.num);
       if (a.gender && a.gender !== "X" && pos !== "N" && !(pos === "PRON" && a.gender === "C")) push(a.gender);
       if (pos === "N" && e && e.a.gender) push(e.a.gender === "X" ? null : e.a.gender);
-      if (a.case === "X") notes.push("This word does not change its ending (indeclinable).");
+      if (a.case === "X") notes.push("This word never changes its ending.");
       if (pos === "N" && /^no one, nobody/i.test(meanSrc || "")) {
         // nemo: a pronoun in all but its listing, so no "the" and no "(as the subject)"
         const NEMO = { GEN: "of no one", DAT: "to/for no one", ABL: "by/with/from no one" };
@@ -498,7 +500,7 @@
         const ic = IC[adj.toLowerCase()];
         english = a.comp === "COMP" ? (ic ? ic[0] : "more " + adj) + " / rather " + adj : a.comp === "SUPER" ? (ic ? ic[1] : "most " + adj) + " / very " + adj : adj;
         const caseLbl = (term(a.case) || {}).label;
-        if (caseLbl) notes.push("Adjectives match the noun they describe. This form goes with a " + [(term(a.gender) || {}).label, (term(a.num) || {}).label, "noun"].filter(Boolean).join(" ") + " in the " + caseLbl + ".");
+        if (caseLbl) notes.push("A describing word matches its noun. This one goes with a " + [(term(a.gender) || {}).label, (term(a.num) || {}).label, "noun"].filter(Boolean).join(" ") + " in the " + caseLbl + ".");
       } else {
         const OBL = { i: "me", we: "us", he: "him", she: "her", they: "them", who: "whom", "he/she/it": "him/her/it" };
         let pg = gloss;
@@ -534,10 +536,10 @@
       } else if (e.pos === "PREP") {
         push(e.a.case);
         english = gloss;
-        notes.push("A preposition: the noun after it goes in the " + ((term(e.a.case) || {}).label || e.a.case) + ".");
+        notes.push("A small word that goes in front of a noun (a preposition). The noun after it goes in the " + ((term(e.a.case) || {}).label || e.a.case) + ".");
       } else {
         english = gloss;
-        notes.push(e.pos === "CONJ" ? "A conjunction: it joins words or clauses. It never changes form." : "An interjection: an exclamation. It never changes form.");
+        notes.push(e.pos === "CONJ" ? "A joining word, like \"and\" or \"because\" (a conjunction). It never changes form." : "An exclamation, like \"oh!\" (an interjection). It never changes form.");
       }
     }
     // a word with no forms to translate (cumi, eleison: an indeclinable verb) still says what it means
@@ -545,16 +547,16 @@
     const T2 = r.trick;
     if (T2) {
       const f = (x) => (x || "").replace(/u(?=[aeio])/g, (m, i, str) => (i === 0 || "aeio".includes(str[i - 1]) ? "v" : m));
-      if (T2.kind === "syncope") notes.unshift("Shortened (syncopated) form of " + f(T2.form) + ". Latin often drops the -v- (and sometimes a vowel) in perfect-tense forms.");
-      else if (T2.kind === "spelling") notes.unshift("Spelling variant of " + f(T2.form) + ".");
+      if (T2.kind === "syncope") notes.unshift("Short for " + f(T2.form) + ". Latin often drops the -v- in the perfect tense.");
+      else if (T2.kind === "spelling") notes.unshift("Another spelling of " + f(T2.form) + ".");
       else if (T2.kind === "medieval") notes.unshift("Probably a later or Church Latin spelling of " + f(T2.form) + ". Check the context.");
-      else if (T2.kind === "prefix") notes.unshift("Same word as " + f(T2.form) + ": the prefix's last letter changes to match the next one (ad + s → ass).");
+      else if (T2.kind === "prefix") notes.unshift("Same word as " + f(T2.form) + ": the end of the prefix changes to match the next letter (ad + s → ass).");
       else if (T2.kind === "prefixed") notes.unshift("Compound word: " + T2.prefix + "- (" + T2.mean.replace(/;\s*$/, "") + ") + " + f(T2.rest) + ".");
-      else if (T2.kind === "suffix") notes.unshift("Not listed in the dictionary itself. It is built from " + (e && e.derived ? engine.dictionaryForm(e.derived.from).text + " (" + firstGloss(e.derived.from.mean) + ")" : "another word") + " + the ending -" + T2.suffix + " (" + (e && e.derived ? suffixMean(e.derived.suffix.mean) : "") + "). The translation is a best guess from that pattern.");
+      else if (T2.kind === "suffix") notes.unshift("This word is not in the dictionary. It is built from " + (e && e.derived ? engine.dictionaryForm(e.derived.from).text + " (" + firstGloss(e.derived.from.mean) + ")" : "another word") + " + the ending -" + T2.suffix + " (" + (e && e.derived ? suffixMean(e.derived.suffix.mean) : "") + "). So the translation is a best guess.");
       else if (T2.kind === "compound") notes.unshift("Two words written as one: " + T2.parts.map(f).join(" + ") + ".");
     }
-    if (r.genComp) notes.unshift("A regular " + (a.comp === "COMP" ? "comparative" : "superlative") + " formed from the adjective's stem.");
-    if (r.enclitic) notes.unshift("Ends in \"-" + (r.enclitic.text === "ue" ? "ve" : r.enclitic.text) + "\" (" + r.enclitic.meaning + "), which is attached to the end of the word.");
+    if (r.genComp) notes.unshift("This is the " + (a.comp === "COMP" ? "\"more ___\" (comparative)" : "\"most ___\" (superlative)") + " form of the word.");
+    if (r.enclitic) notes.unshift("Ends in \"-" + (r.enclitic.text === "ue" ? "ve" : r.enclitic.text) + "\" (" + r.enclitic.meaning + "), a small word stuck onto the end.");
     if (r.enclitic && r.enclitic.text === "que") english = "and " + english;
     if (r.enclitic && r.enclitic.text === "ue") english = "or " + english;
     if (r.enclitic && r.enclitic.text === "cum") english = "with " + english.replace(/^by\/with\/from /, "");
@@ -637,9 +639,9 @@
       return { key: k, label: T[k][0], help: T[k][1], form: f, current: cur };
     });
     let note = "";
-    if (pos === "N" && g === "gender") note = "A noun's gender is fixed: it does not change. Adjectives change their ending to match it.";
-    if (dep && g === "voice") note = "This is a deponent verb: it only has passive-looking forms, but they mean active.";
-    if (g === "mood" && pos === "V") note = "The subjunctive has no single English equivalent; its meaning depends on the sentence.";
+    if (pos === "N" && g === "gender") note = "A noun's gender never changes. Describing words change their ending to match it.";
+    if (dep && g === "voice") note = "This verb only has passive-looking forms, but translate them as a normal verb. It is called a deponent verb.";
+    if (g === "mood" && pos === "V") note = "The subjunctive has no one English match. Its meaning depends on the sentence.";
     return { title: GROUPS[g].title, label: t.label, help: t.help, items, note };
   }
 

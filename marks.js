@@ -335,7 +335,8 @@
       [["", "Off"], ["1", "On"]].map(([m, t]) => `<button type="button" data-mkgender="${m}" aria-pressed="${(m === "1") === gmode}">${t}</button>`).join("") +
       `</span><span class="mkbar" role="group" aria-label="Grammar marks"><span class="mklbl">Cases:</span>` +
       [["", "Off"], ["c", "Colors"], ["h", "Colors + hints"]].map(([m, t]) => `<button type="button" data-mkmode="${m}" aria-pressed="${m === mode}">${t}</button>`).join("") +
-      `</span><span class="mklegend">${legend}<span class="mkkey mkverb">verb</span><span class="mkkey mkmany">striped: could be any of these</span></span>`;
+      `</span><span class="mklegend">${legend}<span class="mkkey mkverb">verb</span><span class="mkkey mkmany">striped: could be any of these</span></span>` +
+      `<button type="button" class="term mkwhat" data-term="cases" aria-expanded="false">What are these?</button>`;
   }
   function setMode(m) {
     mode = m;
@@ -367,7 +368,7 @@
     const esc = (t) => t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
     const g = partner && partner.dataset.g;
     const that = partner ? ` Here: <b>${esc(partner.textContent)}</b>${g ? " (" + g.split("/").map((x) => GNAME[x]).join("/") + ")" : ""}.` : "";
-    return `<p class="agn">Goes with a ${need} noun.${that}</p>`;
+    return `<p class="agn">Describes a ${need} noun.${that}</p>`;
   }
   api.showPartner = showPartner; api.agreeNote = agreeNote;
   function init() {

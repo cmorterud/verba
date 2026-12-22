@@ -111,7 +111,7 @@ module.exports = {
         title: "Latin dictionary A to Z | Verba",
         description: "Browse the Verba Latin dictionary from A to Z: common Latin words and the forms that occur most in the Vulgate, each with its meaning, grammar and every form.",
         h1: "Latin dictionary, A to Z",
-        body: `<p class="lead">Every reasonably common word in the dictionary, and the forms that occur most often in the Vulgate and the Confessions. Any other form can be looked up in the <a href="./">dictionary</a>.</p>${az}`,
+        body: `<p class="lead">Pick a letter to see its words. Can’t find yours? Type it in the <a href="./">dictionary</a>, which knows many more.</p>${az}`,
         jsonld: [breadcrumb([["Verba", "./"], ["Dictionary", "words/"]])],
       }),
     };
