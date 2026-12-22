@@ -4,9 +4,6 @@
 name: Vulgate scan candidates
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ["tools/vulgate/probe_ia.py", ".github/workflows/ocr-vulgate-probe.yml"]
 permissions:
   contents: write
 jobs:

@@ -33,3 +33,4 @@ node tests/browser.js /tmp/site && node tests/a11y.js /tmp/site  # if anything a
 - What readers see meets WCAG 2.1 AA (`ACCESSIBILITY.md`), works on a phone, and is worded for someone learning Latin.
 - A new source or license is recorded in `PROVENANCE.md`.
 - A workflow that uses the scan bucket (`environment: r2-mirror`) runs only on `main`.
+- A workflow that commits what it made (`ocr.yml`, `ocr-train.yml`, the two `probe` ones) is started by hand on a branch and merged by pull request, never on `main`. Its commit doesn't start the checks; your next push does.
