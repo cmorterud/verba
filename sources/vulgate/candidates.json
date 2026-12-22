@@ -59,6 +59,28 @@
   "apocalypsis": 5410217
  },
  {
+  "contributor": "Internet Archive",
+  "date": "1922-01-01T00:00:00Z",
+  "identifier": "bibliasacravulga0000unse_q4b0",
+  "imagecount": 1326,
+  "language": "Latin",
+  "publisher": "Ratisbonæ : F. Pustet",
+  "title": "Biblia Sacra vulgatæ editionis : Sixti V Pont. Max. iussu recognita et Clementis VIII auctoritate edita",
+  "files": [
+   "bibliasacravulga0000unse_q4b0.pdf",
+   "bibliasacravulga0000unse_q4b0_djvu.txt",
+   "bibliasacravulga0000unse_q4b0_djvu.xml",
+   "bibliasacravulga0000unse_q4b0_jp2.zip",
+   "bibliasacravulga0000unse_q4b0_orig_jp2.tar"
+  ],
+  "possible_copyright_status": null,
+  "text_len": 5048303,
+  "start": "I oie esiti The Library SCHOOL OF THEOLOGY AT CLAREMONT WEST FOOTHILL AT COLLEGE AVENUE CLAREMONT, CALIFORNIA n. S E BIBLIA SACRA VULGATJE EDITIONIS SIXTI V PONT. MAX. IUSSU RECOGNITA ET CLEMENTIS VIII AUCTORITATE EDITA | 66? pce E EX TRIBUS EDITIONIBUS CLEMENTINIS CRITICE DESCRIPSIT, DISPOSITIONIBUS LOGICIS ET NOTIS EXEGETICIS ILLUSTRAVIT, APPENDICE LECTIONUM HEBRAICARUM ET GRZECARUM AUXIT P. MICHAEL HETZENAUER ORD. MIN. CAP. PROFESSOR SACR4E SCRIPTURZE ET CONSULTOR PONTIFICLE COMMISSIONIS BIBLIC/E EDITIO ALTERA EMENDATIOR RATISBON 7E ET ROMZE SUMPTIBUS ET TYPIS FRIDERICI PUSTET S. SEDIS APOSTOLIC4E ET 8. RITUUM CONGR. TYPOGRAPHI NEO EBORACI ET CINCINNATI: APUD FR. PUSTET & C? 1922 &cHooL OE THEOLOGY | AME CLAREMONT | V eeHo : Dibonti: Diibel Ue doceas . lecti one conditus sit.\" | ad. Noptonim pres iM \"Nomine Ssmi D. N. Pii Papae XI Eminentissimus Dominus Cardinalis Gasparri ad auctorem hujus libri sequentes litteras dedit: PrEgIA pi ST\" DI SUA SANTITA No. 3019. DA CITARSI NELLA RISPOSTA Rev\"» Padre, I] Santo Padre ha ricevuto con particolare gradimento il bellissimo volume della 2* edizione migliorata della Biblia Sacra, testé pubblicata per .le cure di V. P. dal Signor Federico Pustet. Sua Santità non ha mancato di rilevare i pregi della nuova pubblicazione e la grande cura con cui Ella e l'editore hanno procurato di mettere a disposizione degli ecclesiastici la S. Scrittura jin una veste elegante e corretta, che ne renda facile e gradevole la lettura. Nel ringraziarla per mio mezzo del devoto omaggio Sua Santità si augura che la nuova edi- zione trovi larga diffusione, certo che dalla lettura e meditazione assidua del libro divino ne prover- ranno i piü grandi vantaggi, ed imparte a V. P. ed al zelante editore l'Apostolica Benedizione. Con distinta e sincera stima mi raffermo DR della P. V. Rey\" P. MICHAEL HETZENAUER affe gel Signore Seminario Lateranense : ROMA P. Card. Gasparri 45 40D DAL VATICANO, 2. Maggio 1922 . RATIO HUIUS EDITIONIS. . Disseram de principiis meis critieis, de orthographia et interpunotione, de dispositionibus logicis et parallelismo membrorum et notis exegeticis, de appendice lectionum Clementinarum atque Hebraiearum et Grecarum discerepantium, de relatione editionum (Enipontans et Ratisbonensis. 1.De principiis meis criticis. Principia mea criti",
+  "in principio creavit": -1,
+  "in principio erat verbum": 4039627,
+  "apocalypsis": 42332
+ },
+ {
   "date": "1906-01-01T00:00:00Z",
   "identifier": "biblia-sacra-1906",
   "imagecount": 1384,
@@ -139,24 +161,22 @@
  {
   "contributor": "Internet Archive",
   "date": "1922-01-01T00:00:00Z",
-  "identifier": "bibliasacravulga0000unse_q4b0",
+  "identifier": "bibliasacra0000pmic",
   "imagecount": 1326,
-  "language": "Latin",
-  "publisher": "Ratisbonæ : F. Pustet",
-  "title": "Biblia Sacra vulgatæ editionis : Sixti V Pont. Max. iussu recognita et Clementis VIII auctoritate edita",
+  "title": "Biblia Sacra",
   "files": [
-   "bibliasacravulga0000unse_q4b0.pdf",
-   "bibliasacravulga0000unse_q4b0_djvu.txt",
-   "bibliasacravulga0000unse_q4b0_djvu.xml",
-   "bibliasacravulga0000unse_q4b0_jp2.zip",
-   "bibliasacravulga0000unse_q4b0_orig_jp2.tar"
+   "bibliasacra0000pmic.pdf",
+   "bibliasacra0000pmic_djvu.txt",
+   "bibliasacra0000pmic_djvu.xml",
+   "bibliasacra0000pmic_jp2.zip",
+   "bibliasacra0000pmic_orig_jp2.tar"
   ],
   "possible_copyright_status": null,
-  "text_len": 5048303,
-  "start": "I oie esiti The Library SCHOOL OF THEOLOGY AT CLAREMONT WEST FOOTHILL AT COLLEGE AVENUE CLAREMONT, CALIFORNIA n. S E BIBLIA SACRA VULGATJE EDITIONIS SIXTI V PONT. MAX. IUSSU RECOGNITA ET CLEMENTIS VIII AUCTORITATE EDITA | 66? pce E EX TRIBUS EDITIONIBUS CLEMENTINIS CRITICE DESCRIPSIT, DISPOSITIONIBUS LOGICIS ET NOTIS EXEGETICIS ILLUSTRAVIT, APPENDICE LECTIONUM HEBRAICARUM ET GRZECARUM AUXIT P. MICHAEL HETZENAUER ORD. MIN. CAP. PROFESSOR SACR4E SCRIPTURZE ET CONSULTOR PONTIFICLE COMMISSIONIS BIBLIC/E EDITIO ALTERA EMENDATIOR RATISBON 7E ET ROMZE SUMPTIBUS ET TYPIS FRIDERICI PUSTET S. SEDIS APOSTOLIC4E ET 8. RITUUM CONGR. TYPOGRAPHI NEO EBORACI ET CINCINNATI: APUD FR. PUSTET & C? 1922 &cHooL OE THEOLOGY | AME CLAREMONT | V eeHo : Dibonti: Diibel Ue doceas . lecti one conditus sit.\" | ad. Noptonim pres iM \"Nomine Ssmi D. N. Pii Papae XI Eminentissimus Dominus Cardinalis Gasparri ad auctorem hujus libri sequentes litteras dedit: PrEgIA pi ST\" DI SUA SANTITA No. 3019. DA CITARSI NELLA RISPOSTA Rev\"» Padre, I] Santo Padre ha ricevuto con particolare gradimento il bellissimo volume della 2* edizione migliorata della Biblia Sacra, testé pubblicata per .le cure di V. P. dal Signor Federico Pustet. Sua Santità non ha mancato di rilevare i pregi della nuova pubblicazione e la grande cura con cui Ella e l'editore hanno procurato di mettere a disposizione degli ecclesiastici la S. Scrittura jin una veste elegante e corretta, che ne renda facile e gradevole la lettura. Nel ringraziarla per mio mezzo del devoto omaggio Sua Santità si augura che la nuova edi- zione trovi larga diffusione, certo che dalla lettura e meditazione assidua del libro divino ne prover- ranno i piü grandi vantaggi, ed imparte a V. P. ed al zelante editore l'Apostolica Benedizione. Con distinta e sincera stima mi raffermo DR della P. V. Rey\" P. MICHAEL HETZENAUER affe gel Signore Seminario Lateranense : ROMA P. Card. Gasparri 45 40D DAL VATICANO, 2. Maggio 1922 . RATIO HUIUS EDITIONIS. . Disseram de principiis meis critieis, de orthographia et interpunotione, de dispositionibus logicis et parallelismo membrorum et notis exegeticis, de appendice lectionum Clementinarum atque Hebraiearum et Grecarum discerepantium, de relatione editionum (Enipontans et Ratisbonensis. 1.De principiis meis criticis. Principia mea criti",
+  "text_len": 5024985,
+  "start": "£ a T —— 3 «ty » è 3 $ Z NS RUD —\" (GATAE. EDITIONIS * e m n t n p e a etie hi rt rr e eie a i Y | E a r d Ta s S PAS, s.a. ue ! jl Di MT \"PUT IU TUIS Wert X0 \" ui i ó u^ c Ee BIBLIA SACRA VULGAT//E EDITIONIS SIXTI V PONT. MAX. IUSSU RECOGNITA ET CLEMENTIS VIII AUCTORITATE EDITA ———— M2 ——————— EX TRIBUS EDITIONIBUS CLEMENTINIS CRITICE DESCRIPSIT, DISPOSITIONIBUS LOGICIS ET NOTIS EXEGETICIS ILLUSTRAVIT, APPENDICE LECTIONUM HEBRAICARUM ET GRE/ECARUM AUXIT P. MICHAEL HETZENAUER ORD. MIN. CAP. PROFESSOR SACRÆ SCRIPTURÆ ET CONSULTOR PONTIFICIÆ COMMISSIONIS BIBLICÆ EDITIO ALTERA EMENDATIOR RATISBON Æ ET ROMÆ SUMPTIBUS ET TYPIS FRIDERICI PUSTET S. SEDIS APOSTOLICÆ ET S. RITUUM CONGR. TYPOGRAPHI NEO EBORACI ET CINCINNATI: APUD FR. PUSTET & C? 1922 This is the property of Souther: Evangelica] Seminary en , Tilley Morris Rd., Mautiews, 28105 „Divinas Scripturas sepius lege, immo nunquam de manibus tuis sacra lectio deponatur. | Disce quod doceas . . . sermo presbyteri Scripturarum lectione conditus sit.“ S. Hieronymus ad Nepotianum presbyterum. Printed in Germany PRZEFATIO I. EDITIONIS. ^ 3 Septem abhinc annis Œniponte, sumptibus librarig academiez Wagnerianze,Enipontana criticam textus Clementini editionem tali forma emisi, ut vicem trium editionum rin originalium expleret. Tres enim editiones officiales in pluribus rebus, ad fidem et bonos mores non po pias pertinentibus, inter se discrepant, quæ differentiæ correctorio officiali, tertiæ elucubrata, editioni prefixo, minimam tantum partem auferuntur. Propterea viris criticis una vel altera editio officialis non sufficit: debent omnes tres in manibus habere, ut ex iis textum a Clemente VIII. re vera intentum eruere possint. Extra Italiam autem multe bibliothecæ nullum exemplar originale habent, quadam duo exem- plaria tenent, perpaucæ omnes tres editiones originales possident. Hæc ego ipse, bibliotheeas urbium celebriorum visitans, experientia didici, atque »Nestle quoque testatus est. Plurimi igitur viri critici extra Italiam commorantes necessario editionibus Vulgate privatis confidere debent. Qui cum ita sint, illis viris editionem offerre volui, ex qua sine labore eam ie a utilitatem percipere possent, quam tres editiones officiales criticis, lectiones varias mit laboriose colligentibus et examinantibus, afferunt. Quo consilio textum, qui -a Clement",
   "in principio creavit": -1,
-  "in principio erat verbum": 4039627,
-  "apocalypsis": 42332
+  "in principio erat verbum": 4022292,
+  "apocalypsis": 48643
  },
  {
   "contributor": "Internet Archive",
@@ -179,47 +199,75 @@
   "apocalypsis": 50314
  },
  {
-  "contributor": "Internet Archive",
-  "date": "1922-01-01T00:00:00Z",
-  "identifier": "bibliasacra0000pmic",
-  "imagecount": 1326,
-  "title": "Biblia Sacra",
+  "contributor": "National Central Library of Rome",
+  "date": "1861-01-01T00:00:00Z",
+  "identifier": "bub_gb_5R3VDdAvU3IC",
+  "imagecount": 874,
+  "language": "Latin",
+  "publisher": "typis s. Congregationis de propaganda fide",
+  "title": "Biblia sacra vulgatae editionis Sixti 5. et Clementis 8. pontt. maxx. iussu recognita atque edita",
   "files": [
-   "bibliasacra0000pmic.pdf",
-   "bibliasacra0000pmic_djvu.txt",
-   "bibliasacra0000pmic_djvu.xml",
-   "bibliasacra0000pmic_jp2.zip",
-   "bibliasacra0000pmic_orig_jp2.tar"
+   "bub_gb_5R3VDdAvU3IC.pdf",
+   "bub_gb_5R3VDdAvU3IC_djvu.txt",
+   "bub_gb_5R3VDdAvU3IC_djvu.xml",
+   "bub_gb_5R3VDdAvU3IC_jp2.zip"
   ],
   "possible_copyright_status": null,
-  "text_len": 5024985,
-  "start": "£ a T —— 3 «ty » è 3 $ Z NS RUD —\" (GATAE. EDITIONIS * e m n t n p e a etie hi rt rr e eie a i Y | E a r d Ta s S PAS, s.a. ue ! jl Di MT \"PUT IU TUIS Wert X0 \" ui i ó u^ c Ee BIBLIA SACRA VULGAT//E EDITIONIS SIXTI V PONT. MAX. IUSSU RECOGNITA ET CLEMENTIS VIII AUCTORITATE EDITA ———— M2 ——————— EX TRIBUS EDITIONIBUS CLEMENTINIS CRITICE DESCRIPSIT, DISPOSITIONIBUS LOGICIS ET NOTIS EXEGETICIS ILLUSTRAVIT, APPENDICE LECTIONUM HEBRAICARUM ET GRE/ECARUM AUXIT P. MICHAEL HETZENAUER ORD. MIN. CAP. PROFESSOR SACRÆ SCRIPTURÆ ET CONSULTOR PONTIFICIÆ COMMISSIONIS BIBLICÆ EDITIO ALTERA EMENDATIOR RATISBON Æ ET ROMÆ SUMPTIBUS ET TYPIS FRIDERICI PUSTET S. SEDIS APOSTOLICÆ ET S. RITUUM CONGR. TYPOGRAPHI NEO EBORACI ET CINCINNATI: APUD FR. PUSTET & C? 1922 This is the property of Souther: Evangelica] Seminary en , Tilley Morris Rd., Mautiews, 28105 „Divinas Scripturas sepius lege, immo nunquam de manibus tuis sacra lectio deponatur. | Disce quod doceas . . . sermo presbyteri Scripturarum lectione conditus sit.“ S. Hieronymus ad Nepotianum presbyterum. Printed in Germany PRZEFATIO I. EDITIONIS. ^ 3 Septem abhinc annis Œniponte, sumptibus librarig academiez Wagnerianze,Enipontana criticam textus Clementini editionem tali forma emisi, ut vicem trium editionum rin originalium expleret. Tres enim editiones officiales in pluribus rebus, ad fidem et bonos mores non po pias pertinentibus, inter se discrepant, quæ differentiæ correctorio officiali, tertiæ elucubrata, editioni prefixo, minimam tantum partem auferuntur. Propterea viris criticis una vel altera editio officialis non sufficit: debent omnes tres in manibus habere, ut ex iis textum a Clemente VIII. re vera intentum eruere possint. Extra Italiam autem multe bibliothecæ nullum exemplar originale habent, quadam duo exem- plaria tenent, perpaucæ omnes tres editiones originales possident. Hæc ego ipse, bibliotheeas urbium celebriorum visitans, experientia didici, atque »Nestle quoque testatus est. Plurimi igitur viri critici extra Italiam commorantes necessario editionibus Vulgate privatis confidere debent. Qui cum ita sint, illis viris editionem offerre volui, ex qua sine labore eam ie a utilitatem percipere possent, quam tres editiones officiales criticis, lectiones varias mit laboriose colligentibus et examinantibus, afferunt. Quo consilio textum, qui -a Clement",
+  "text_len": 5776653,
+  "start": "• • ^ Digitized by Google Digitized by Google Digjjized 'by Google BIBLJA SACBA WLGATAE EDITIONIS SIXTI V. ET CLEMENTIS VIII. PONTT. MAXX. 1VSSV RECOGNITA ATQYE EDITA ROMAE TYPIS S. CONGREGATIONIS DE PROPAGANDA FIDE AMO MDCCCLXI. ll i' I i • '■ v \" ■ - -•! • • - ••/ DILECTO FILIO RELIGIOSO VIHO _ EAROLO VERCELLONE SODALI RARNABITAE m m PIUS PP. IX. Ihlecle Fili Religione Vir, Salutem et Ajiostolicam Beiiedicliouem Nihil corte nobis gratius, quam optimas quasque disciplinas praesertim sacras omni studio iuvarc. fovere, et singulari eos prosequi benevolentia, qui utilem in illis excolendis operam ponunt et collocant. Itaque libentissime animo oxeepimus primum Volumen superiore anno in hac alma urbe Nostra typis editum operis latine a te conscripti, Nobisque dicati, cui titulus: Vibiae lectiones vulgatae latina», bibliohlb editionis Gravissimae ac multiplices Supremi Nostri Pontificatus occupationes , et acerbissimae, quibus paene obruimur curae et angustiae plane obstiterunt quominus adhuc volumen idem evolvere ac legere possemus. Verum tibi , Dilecte Fili , sum- moperc gratulamur, quod in hoc suscipiendo labore nihil antiquius habeas, quum commemoratam latinao Vulgatae Bibliorum editionem ub acalholicorum criminationi- bus vindicare, et quod tuum animum strenue applicueris ad opus sane doctum la- boriosumque elucubrandum, ex quo apparet quantopere Romanis Pontificibus cordi fuerint divinarum Scripturarum studia, et qua mira cura, vigilantia et sollicitudine Praedecessores potissimum Nostri Pius V. Sixtus V. Gregorius XIV. et Clemens VIII in Vulgatae lati nae Biblia expolienda incubuerint. Cum autem haud ignoremus qua eximia religione, pietate, ingenio et eruditione praestes, tibi addimus animos, ut inceptum opus naviter scionterque absolvendum ac perficiendum cures . omnesque ingenii tui vires in iis peragendis semper impendas, quae asperrimis hisce praeci- pue temporibus magno christianac et civili rcipublicae usui et ornamento esse |»s- sint Denique caelestium omnium munerum auspicem . ac |iaternoe Nostrae in te ca- ritatis pignus Aposlolicam Benedicliunem loto cordis aflcctu tibi ipsi . Dilecte Fili religiose vir. peramanter impertimu",
   "in principio creavit": -1,
-  "in principio erat verbum": 4022292,
-  "apocalypsis": 48643
+  "in principio erat verbum": -1,
+  "apocalypsis": 44782
  },
  {
-  "contributor": "Kelly - University of Toronto",
-  "date": "1914-01-01T00:00:00Z",
-  "identifier": "bibliasacravulga00helzuoft",
-  "imagecount": 1316,
-  "language": "lat",
-  "publisher": "Ratisbonae ; Romae : F. Pustet",
-  "title": "Biblia sacra : vulgatae editionis Sixti V. Pont. Max. iussu recognita et Clementis VIII auctoritate edita",
+  "contributor": "Harold B. Lee Library",
+  "date": "1891-01-01T00:00:00Z",
+  "identifier": "bibliasacravulga01pari",
+  "imagecount": 812,
+  "language": "Latin.",
+  "publisher": "Parisiis : Sumptibus P. Lethielleux",
+  "title": "Biblia sacra : vulgatae editionis",
+  "volume": "1",
   "files": [
-   "bibliasacravulga00helzuoft.pdf",
-   "bibliasacravulga00helzuoft_bw.pdf",
-   "bibliasacravulga00helzuoft_djvu.txt",
-   "bibliasacravulga00helzuoft_djvu.xml",
-   "bibliasacravulga00helzuoft_jp2.zip",
-   "bibliasacravulga00helzuoft_orig_jp2.tar"
+   "bibliasacravulga01pari.pdf",
+   "bibliasacravulga01pari_djvu.txt",
+   "bibliasacravulga01pari_djvu.xml",
+   "bibliasacravulga01pari_jp2.zip",
+   "bibliasacravulga01pari_orig_jp2.tar"
   ],
-  "possible_copyright_status": "NOT_IN_COPYRIGHT",
-  "text_len": 5008206,
-  "start": "D DEDI a o * weteturs O00 LIT 26 \"s \"bia :i ret / * Mme lt DONDE U . * - B D \" A Be is\" : «m - «n 0.4 dC RW A 4 $ed or «4 oM (eque. ct c. 9 E E DOPPSOCDRCRO UE * er ?\" LOCALI 4€ DL A B DODOLLLAU east Eier) 5o * PODODOOE DINI! adl AS Cp GEN epe Cose [ANNA JOHN M. KELLY LIBDADY P4 EN P pr ANPANDZNUANE PASE A SNZAA SNLA SNZAANZA BNZAÓ NA NS VASA eni enm AE NUS pEOI Rb | / Rn E f^ s Holy REDEEMER LiBK&Ry, WINBSOR «5 BIBLIA SACRA VULGATZ/E EDITIONIS SEN TIEV. PONT MASS. IUSSU RECOGNITA ET CLEMENTIS VIII AUCTORITATE EDITA « 26$» Q EX TRIBUS EDITIONIBUS CLEMENTINIS CRITICE DESCRIPSIT, DISPOSITIONIBUS LOGICIS ET NOTIS EXEGETICIS ILLUSTRAVIT, APPENDICE LECTIONUM HEBRAICARUM ET GR/ECARUM AUXIT P. MICHAEL HETZENAUER ORD. MIN. CAP. PROFESSOR EXEGESIS IN UNIVERSITATE PONTIFICII SEMINARII ROMANI RATISBONZE ET ROMZE SUMPTIBUS ET TYPIS FRIDERICI PUSTET S. SEDIS APOSTOLICZE ET S. RITUUM CONGR. TYPOGRAPHI NEO EBORACI ET CINCINNATI: APUD FR. PUSTET & C? MCMXIV ^ a, DEEMER LÍÉRARY, WINDSOR HOLY RE id LHO Le EEKIS à a2 eUAOTPRIS SS PASA PIV | — utc EVO V VON T - KETXAOODGGI-deed EE rv ETHER ZRrYIOa gTATPBIOTONE $n em a : Arednuo-r SÓPGPINO SIMVDEGNGUID PH MO DPPPEUE nie : | GIVXASUECUAAI EIOY EXE EUPO THCEIDIDSI EUrTaon AE LULUTE THEE ACER SEL NE HUSLAE KASEGAENM QUOTÉOS £ S JAVHETSE JS AHOTIE as WEADECVEU. XIX FSELULOS IPLA; I GIC EE HOD TEGS acri jEX Yin x CIEGO SS He \"MOST E EOS DARE A ied ! TaTaUs oon elsrcoyu SUHET gisacpodts. cones THO Tr cS Hui EA -— 'G o6. - cUucTEGURATCHTEMEDAENRTTI mi UE x t rale | ES i0gcHIW. Y vagi 1333038 vH PRZEFATIO EDITORIS. INI Septem abhinc annis (Eniponte, sumptibus librarie academic: Wagneriang,Enipontana criticam textus Clementini editionem tali forma emisi, ut vicem trium editionum or\" originalium expleret. Tres enim editiones officiales in pluribus rebus, ad fidem et bonos mores non P? Us pertinentibus, inter se discrepant, qua differenti: correctorio officiali, tertiae elucubrata, editioni praefixo, minimam tantum partem auferuntur. Propterea viris criticis - una vel altera editio officialis non sufficit: debent omnes tres in manibus habere, ut ex iis textum a Clemente VIII. re vera intentum eruere possint. Extra Italiam autem multe bibliothecze nullum exemplar originale habent, quedam duo exe",
+  "possible_copyright_status": null,
+  "text_len": 2894396,
+  "start": "HAROLD B ARY BRIGHA?tf VC UNIVERSITY PRO JO, UTAH *-f Digitized by the Internet Archive in 2011 with funding from Brigham Young University http://www.archive.org/details/bibliasacravulga01pari / BIBLIA SACRA TOMUS PRIMUS PROLEGOMENA — GENESIS-ECCLESIASTES J'ai examine la nouvelle edition de la Bible latine editee par M. P. Letiiielleux, etfai constate quelle reproduit exacte- ment X edition du P. Vercellone, publiee a Rome par la Propa- ganda, et qui estune edition cfficielle. V edition de M. Lethielleux merite done d'etre approuvee par V Ordinaire. Fr. VIGOUKOUX. Seminaii'C Saint-Sulpice, 19 avril 1890. IMPRIMATUR : Parisii.s, die 28 Aprilis 1890. j FRANC1SCUS CARD. RICHARD Arch. Paruiensis, J^BIBLIA SACRA VULGATiE EDITIONIS SIXTI V ET CLEMENTIS VIII PONTT. MAXX. JUSSU * RECOGNITA ATQUE EDITA JUXTA ED1TIONEM, CURA ET STUDIO CaROLI VERGE LLONE AN. 1861 DATAM ROM^ RECENSITA AD AMUSSIM Nemon ab avMoritate Ordmarii canonice permissa TOMUS PRIMUS PROLEGOMENA — GENESIS -ECCLESIASTES PARISIIS, MDCCCXCI /y SUMPTIBUS P. LETHIELLEUX, BIBLIOP -EDITORIS 10, VIA « CASSETTE », 10 r. \\V \\\\ HAROLD B. LL »RIGHAM YOUMG U> »*»« Y DE CANONIGIS SGRIPTURIS DEGRETUM EX CONCILIO TRTDKNTINO, SESSIONE QUARTA Sacrosancta oecumenica et generalis Tri- dentina synodus, in Spiritu Sancto legitime congregata, prfesidentibus in ea eisdem tribus Apostolica? Sedis Legatis, hoc sibi perpetuo ante oculos proponens, ut, sub- latis erroribus, puritas ipsa Evangelii in Ecclesia conservetur. kt infra : Sacrorum vero librorum indicem huic decreto adscribendum censuit, nc cui du- bitatio suboriri possit, quinam sint, qui ab ipsa synodo suscipiuntur. Sunt vero inlrascripti : Testamcnti veteris : Quinque Moysi, id est, Genesis, Exodus, Leviticus, Numcri, Dcutcronomium : Josue, Judicum, Ruth : Quatuor Regum : Duo Paralipo- menon : Esdrae primus et secundus, qui dicitur Nchemias : Tobias, Judith, Esther, Job, Psalterium Davidicum centum quin- quaginta Psalmorum, Parabolse, Eccle- siastes, Canticum canticorum, Sapientia, Ec- clesiaslicus, Isaias, Jeremias cum Baruch. Ezechiel, D;miel : Duodecim Prophetae mi- nores,",
   "in principio creavit": -1,
-  "in principio erat verbum": 4035818,
-  "apocalypsis": 49304
+  "in principio erat verbum": -1,
+  "apocalypsis": 3179
+ },
+ {
+  "contributor": "Robarts - University of Toronto",
+  "date": "1899-01-01T00:00:00Z",
+  "identifier": "bibliasacravulga3v4loch",
+  "imagecount": 684,
+  "language": [
+   "lat",
+   "und"
+  ],
+  "publisher": "Ratisbonae, \"Nationale Verlagsanstalt\"",
+  "title": "Biblia Sacra vulgatae editionis juxta exemplaria, ex typographia apostolica Vaticana, Romae 1592 et 1593, inter se collata et ad normam correctionum Romanarum exacta auctoritate summi pontificis Pii IX;",
+  "volume": "3 -4",
+  "files": [
+   "bibliasacravulga3v4loch.pdf",
+   "bibliasacravulga3v4loch_bw.pdf",
+   "bibliasacravulga3v4loch_djvu.txt",
+   "bibliasacravulga3v4loch_djvu.xml",
+   "bibliasacravulga3v4loch_jp2.zip",
+   "bibliasacravulga3v4loch_orig_jp2.tar"
+  ],
+  "possible_copyright_status": null,
+  "text_len": 2731257,
+  "start": ",<«^.^ v^ '*^ i^:!^r .^ 'i^ '^;* u ' ' .* *'^''»'^'' '•\" - Vjj^j>2 Presented to ©be IHibrarg of tl]e PiiiUersxtg of 9Iorottto from the library of the late Professor M.W. Buchanan ^ Digitized by the Internet Archive in 2010 with funding from University of Toronto http://www.archive.org/details/bibliasacravulga3v4loch UolT BIBLIA SACRA vulgatje editionis JUXTA EXEMPLARIA EX TYPOGRAPHIA APOSTOLICA VATICANA m^E 1592 & 1593 INTER :SE COLL ATA ET AD NORMAM CORRECTIONUM ROMANARUM EXACTA AUCTORITATE SUMMI PONTIFICIS PII IX. BDIDIT VALENTINUS LOCH, SB. THEOLOGI^i DOCTOR ET PROFESSOR PUBLICU8 IN LYCBO BAM- BERQENSI; ARCHIEPISCOPI IN ECCLESIA8T1CIS CONSILIARIUB. TOMIS 111. EDITIO SEPTIMA. RATISBONiE. TtPIS ET SuMPTIBUS ,^ATlONALE VeRLAOSANSTALi\". 1899. PROPHETIA ISAI^. CAPUT I. 1. Visio Isaise filii Amos, quam vi- dit super Judam et Jerusalem in die- bus Oziae, Joathan, Achaz et Eze- chiae, regum Juda. 2. Audiie, coeli. et auribus percipe, terra, quoniam Dominus ioculus est. Filios enutrivi et exaitavi: ipsi au- tem spreverunt me. 3. Cognovit bos possessorem suum, et asinus praesepe domini sui: Is- rael autem me non cognovit, et po- pulus mens non intellexit. 4. Vae genti peccatrici,populo gravi iniquitate, semininequam, fiiiissce- leratis : dereliquerunt Dominum, blasphemaverunt Sanctum Israel, abalienati sunt retrorsum. 5. Super quo percutiam vos ultra, addenies praevaricationem? omne caput languidum, et omne cor mce- rens. 6. A planta pedis usque ad verti- cem non est in eo sanitas: vulnus et livor, et piaga tumens non est cir- cumligata, nee curata medicamine, neque fota oleo. 7. Terra vestra deserta, civitates vestrae succensae igni : regionemves- tram coram vobis alieni devorant, et desolabitur sicut in vastitate bo- stili. Unfr. 5, 6.) 8. Et derelinquetur filia Sion ut umbraculum in vinea, et sicut tu- gurium in cucumerario, et sicut ci- vitas, quae vastaiur. 9. Nisi Dominus exercituum reli- quisset nobis semen, quasi Sodoma fuissemus, et quasi Gomorrha simi- les essemus. [Rom. 9, 29.) 10. Audite verbum Domini, princi- pes Sodomorum, percipite auribus legem Dei nostri, po",
+  "in principio creavit": -1,
+  "in principio erat verbum": -1,
+  "apocalypsis": 2229158
  },
  {
   "contributor": "Harold B. Lee Library",
@@ -244,6 +292,29 @@
   "in principio creavit": -1,
   "in principio erat verbum": -1,
   "apocalypsis": 1159
+ },
+ {
+  "contributor": "Kelly - University of Toronto",
+  "date": "1914-01-01T00:00:00Z",
+  "identifier": "bibliasacravulga00helzuoft",
+  "imagecount": 1316,
+  "language": "lat",
+  "publisher": "Ratisbonae ; Romae : F. Pustet",
+  "title": "Biblia sacra : vulgatae editionis Sixti V. Pont. Max. iussu recognita et Clementis VIII auctoritate edita",
+  "files": [
+   "bibliasacravulga00helzuoft.pdf",
+   "bibliasacravulga00helzuoft_bw.pdf",
+   "bibliasacravulga00helzuoft_djvu.txt",
+   "bibliasacravulga00helzuoft_djvu.xml",
+   "bibliasacravulga00helzuoft_jp2.zip",
+   "bibliasacravulga00helzuoft_orig_jp2.tar"
+  ],
+  "possible_copyright_status": "NOT_IN_COPYRIGHT",
+  "text_len": 5008206,
+  "start": "D DEDI a o * weteturs O00 LIT 26 \"s \"bia :i ret / * Mme lt DONDE U . * - B D \" A Be is\" : «m - «n 0.4 dC RW A 4 $ed or «4 oM (eque. ct c. 9 E E DOPPSOCDRCRO UE * er ?\" LOCALI 4€ DL A B DODOLLLAU east Eier) 5o * PODODOOE DINI! adl AS Cp GEN epe Cose [ANNA JOHN M. KELLY LIBDADY P4 EN P pr ANPANDZNUANE PASE A SNZAA SNLA SNZAANZA BNZAÓ NA NS VASA eni enm AE NUS pEOI Rb | / Rn E f^ s Holy REDEEMER LiBK&Ry, WINBSOR «5 BIBLIA SACRA VULGATZ/E EDITIONIS SEN TIEV. PONT MASS. IUSSU RECOGNITA ET CLEMENTIS VIII AUCTORITATE EDITA « 26$» Q EX TRIBUS EDITIONIBUS CLEMENTINIS CRITICE DESCRIPSIT, DISPOSITIONIBUS LOGICIS ET NOTIS EXEGETICIS ILLUSTRAVIT, APPENDICE LECTIONUM HEBRAICARUM ET GR/ECARUM AUXIT P. MICHAEL HETZENAUER ORD. MIN. CAP. PROFESSOR EXEGESIS IN UNIVERSITATE PONTIFICII SEMINARII ROMANI RATISBONZE ET ROMZE SUMPTIBUS ET TYPIS FRIDERICI PUSTET S. SEDIS APOSTOLICZE ET S. RITUUM CONGR. TYPOGRAPHI NEO EBORACI ET CINCINNATI: APUD FR. PUSTET & C? MCMXIV ^ a, DEEMER LÍÉRARY, WINDSOR HOLY RE id LHO Le EEKIS à a2 eUAOTPRIS SS PASA PIV | — utc EVO V VON T - KETXAOODGGI-deed EE rv ETHER ZRrYIOa gTATPBIOTONE $n em a : Arednuo-r SÓPGPINO SIMVDEGNGUID PH MO DPPPEUE nie : | GIVXASUECUAAI EIOY EXE EUPO THCEIDIDSI EUrTaon AE LULUTE THEE ACER SEL NE HUSLAE KASEGAENM QUOTÉOS £ S JAVHETSE JS AHOTIE as WEADECVEU. XIX FSELULOS IPLA; I GIC EE HOD TEGS acri jEX Yin x CIEGO SS He \"MOST E EOS DARE A ied ! TaTaUs oon elsrcoyu SUHET gisacpodts. cones THO Tr cS Hui EA -— 'G o6. - cUucTEGURATCHTEMEDAENRTTI mi UE x t rale | ES i0gcHIW. Y vagi 1333038 vH PRZEFATIO EDITORIS. INI Septem abhinc annis (Eniponte, sumptibus librarie academic: Wagneriang,Enipontana criticam textus Clementini editionem tali forma emisi, ut vicem trium editionum or\" originalium expleret. Tres enim editiones officiales in pluribus rebus, ad fidem et bonos mores non P? Us pertinentibus, inter se discrepant, qua differenti: correctorio officiali, tertiae elucubrata, editioni praefixo, minimam tantum partem auferuntur. Propterea viris criticis - una vel altera editio officialis non sufficit: debent omnes tres in manibus habere, ut ex iis textum a Clemente VIII. re vera intentum eruere possint. Extra Italiam autem multe bibliothecze nullum exemplar originale habent, quedam duo exe",
+  "in principio creavit": -1,
+  "in principio erat verbum": 4035818,
+  "apocalypsis": 49304
  },
  {
   "contributor": "Oxford University",
@@ -312,77 +383,6 @@
   "apocalypsis": 2970707
  },
  {
-  "contributor": "Robarts - University of Toronto",
-  "date": "1899-01-01T00:00:00Z",
-  "identifier": "bibliasacravulga3v4loch",
-  "imagecount": 684,
-  "language": [
-   "lat",
-   "und"
-  ],
-  "publisher": "Ratisbonae, \"Nationale Verlagsanstalt\"",
-  "title": "Biblia Sacra vulgatae editionis juxta exemplaria, ex typographia apostolica Vaticana, Romae 1592 et 1593, inter se collata et ad normam correctionum Romanarum exacta auctoritate summi pontificis Pii IX;",
-  "volume": "3 -4",
-  "files": [
-   "bibliasacravulga3v4loch.pdf",
-   "bibliasacravulga3v4loch_bw.pdf",
-   "bibliasacravulga3v4loch_djvu.txt",
-   "bibliasacravulga3v4loch_djvu.xml",
-   "bibliasacravulga3v4loch_jp2.zip",
-   "bibliasacravulga3v4loch_orig_jp2.tar"
-  ],
-  "possible_copyright_status": null,
-  "text_len": 2731257,
-  "start": ",<«^.^ v^ '*^ i^:!^r .^ 'i^ '^;* u ' ' .* *'^''»'^'' '•\" - Vjj^j>2 Presented to ©be IHibrarg of tl]e PiiiUersxtg of 9Iorottto from the library of the late Professor M.W. Buchanan ^ Digitized by the Internet Archive in 2010 with funding from University of Toronto http://www.archive.org/details/bibliasacravulga3v4loch UolT BIBLIA SACRA vulgatje editionis JUXTA EXEMPLARIA EX TYPOGRAPHIA APOSTOLICA VATICANA m^E 1592 & 1593 INTER :SE COLL ATA ET AD NORMAM CORRECTIONUM ROMANARUM EXACTA AUCTORITATE SUMMI PONTIFICIS PII IX. BDIDIT VALENTINUS LOCH, SB. THEOLOGI^i DOCTOR ET PROFESSOR PUBLICU8 IN LYCBO BAM- BERQENSI; ARCHIEPISCOPI IN ECCLESIA8T1CIS CONSILIARIUB. TOMIS 111. EDITIO SEPTIMA. RATISBONiE. TtPIS ET SuMPTIBUS ,^ATlONALE VeRLAOSANSTALi\". 1899. PROPHETIA ISAI^. CAPUT I. 1. Visio Isaise filii Amos, quam vi- dit super Judam et Jerusalem in die- bus Oziae, Joathan, Achaz et Eze- chiae, regum Juda. 2. Audiie, coeli. et auribus percipe, terra, quoniam Dominus ioculus est. Filios enutrivi et exaitavi: ipsi au- tem spreverunt me. 3. Cognovit bos possessorem suum, et asinus praesepe domini sui: Is- rael autem me non cognovit, et po- pulus mens non intellexit. 4. Vae genti peccatrici,populo gravi iniquitate, semininequam, fiiiissce- leratis : dereliquerunt Dominum, blasphemaverunt Sanctum Israel, abalienati sunt retrorsum. 5. Super quo percutiam vos ultra, addenies praevaricationem? omne caput languidum, et omne cor mce- rens. 6. A planta pedis usque ad verti- cem non est in eo sanitas: vulnus et livor, et piaga tumens non est cir- cumligata, nee curata medicamine, neque fota oleo. 7. Terra vestra deserta, civitates vestrae succensae igni : regionemves- tram coram vobis alieni devorant, et desolabitur sicut in vastitate bo- stili. Unfr. 5, 6.) 8. Et derelinquetur filia Sion ut umbraculum in vinea, et sicut tu- gurium in cucumerario, et sicut ci- vitas, quae vastaiur. 9. Nisi Dominus exercituum reli- quisset nobis semen, quasi Sodoma fuissemus, et quasi Gomorrha simi- les essemus. [Rom. 9, 29.) 10. Audite verbum Domini, princi- pes Sodomorum, percipite auribus legem Dei nostri, po",
-  "in principio creavit": -1,
-  "in principio erat verbum": -1,
-  "apocalypsis": 2229158
- },
- {
-  "contributor": "National Central Library of Rome",
-  "date": "1861-01-01T00:00:00Z",
-  "identifier": "bub_gb_5R3VDdAvU3IC",
-  "imagecount": 874,
-  "language": "Latin",
-  "publisher": "typis s. Congregationis de propaganda fide",
-  "title": "Biblia sacra vulgatae editionis Sixti 5. et Clementis 8. pontt. maxx. iussu recognita atque edita",
-  "files": [
-   "bub_gb_5R3VDdAvU3IC.pdf",
-   "bub_gb_5R3VDdAvU3IC_djvu.txt",
-   "bub_gb_5R3VDdAvU3IC_djvu.xml",
-   "bub_gb_5R3VDdAvU3IC_jp2.zip"
-  ],
-  "possible_copyright_status": null,
-  "text_len": 5776653,
-  "start": "• • ^ Digitized by Google Digitized by Google Digjjized 'by Google BIBLJA SACBA WLGATAE EDITIONIS SIXTI V. ET CLEMENTIS VIII. PONTT. MAXX. 1VSSV RECOGNITA ATQYE EDITA ROMAE TYPIS S. CONGREGATIONIS DE PROPAGANDA FIDE AMO MDCCCLXI. ll i' I i • '■ v \" ■ - -•! • • - ••/ DILECTO FILIO RELIGIOSO VIHO _ EAROLO VERCELLONE SODALI RARNABITAE m m PIUS PP. IX. Ihlecle Fili Religione Vir, Salutem et Ajiostolicam Beiiedicliouem Nihil corte nobis gratius, quam optimas quasque disciplinas praesertim sacras omni studio iuvarc. fovere, et singulari eos prosequi benevolentia, qui utilem in illis excolendis operam ponunt et collocant. Itaque libentissime animo oxeepimus primum Volumen superiore anno in hac alma urbe Nostra typis editum operis latine a te conscripti, Nobisque dicati, cui titulus: Vibiae lectiones vulgatae latina», bibliohlb editionis Gravissimae ac multiplices Supremi Nostri Pontificatus occupationes , et acerbissimae, quibus paene obruimur curae et angustiae plane obstiterunt quominus adhuc volumen idem evolvere ac legere possemus. Verum tibi , Dilecte Fili , sum- moperc gratulamur, quod in hoc suscipiendo labore nihil antiquius habeas, quum commemoratam latinao Vulgatae Bibliorum editionem ub acalholicorum criminationi- bus vindicare, et quod tuum animum strenue applicueris ad opus sane doctum la- boriosumque elucubrandum, ex quo apparet quantopere Romanis Pontificibus cordi fuerint divinarum Scripturarum studia, et qua mira cura, vigilantia et sollicitudine Praedecessores potissimum Nostri Pius V. Sixtus V. Gregorius XIV. et Clemens VIII in Vulgatae lati nae Biblia expolienda incubuerint. Cum autem haud ignoremus qua eximia religione, pietate, ingenio et eruditione praestes, tibi addimus animos, ut inceptum opus naviter scionterque absolvendum ac perficiendum cures . omnesque ingenii tui vires in iis peragendis semper impendas, quae asperrimis hisce praeci- pue temporibus magno christianac et civili rcipublicae usui et ornamento esse |»s- sint Denique caelestium omnium munerum auspicem . ac |iaternoe Nostrae in te ca- ritatis pignus Aposlolicam Benedicliunem loto cordis aflcctu tibi ipsi . Dilecte Fili religiose vir. peramanter impertimu",
-  "in principio creavit": -1,
-  "in principio erat verbum": -1,
-  "apocalypsis": 44782
- },
- {
-  "contributor": "Harold B. Lee Library",
-  "date": "1891-01-01T00:00:00Z",
-  "identifier": "bibliasacravulga01pari",
-  "imagecount": 812,
-  "language": "Latin.",
-  "publisher": "Parisiis : Sumptibus P. Lethielleux",
-  "title": "Biblia sacra : vulgatae editionis",
-  "volume": "1",
-  "files": [
-   "bibliasacravulga01pari.pdf",
-   "bibliasacravulga01pari_djvu.txt",
-   "bibliasacravulga01pari_djvu.xml",
-   "bibliasacravulga01pari_jp2.zip",
-   "bibliasacravulga01pari_orig_jp2.tar"
-  ],
-  "possible_copyright_status": null,
-  "text_len": 2894396,
-  "start": "HAROLD B ARY BRIGHA?tf VC UNIVERSITY PRO JO, UTAH *-f Digitized by the Internet Archive in 2011 with funding from Brigham Young University http://www.archive.org/details/bibliasacravulga01pari / BIBLIA SACRA TOMUS PRIMUS PROLEGOMENA — GENESIS-ECCLESIASTES J'ai examine la nouvelle edition de la Bible latine editee par M. P. Letiiielleux, etfai constate quelle reproduit exacte- ment X edition du P. Vercellone, publiee a Rome par la Propa- ganda, et qui estune edition cfficielle. V edition de M. Lethielleux merite done d'etre approuvee par V Ordinaire. Fr. VIGOUKOUX. Seminaii'C Saint-Sulpice, 19 avril 1890. IMPRIMATUR : Parisii.s, die 28 Aprilis 1890. j FRANC1SCUS CARD. RICHARD Arch. Paruiensis, J^BIBLIA SACRA VULGATiE EDITIONIS SIXTI V ET CLEMENTIS VIII PONTT. MAXX. JUSSU * RECOGNITA ATQUE EDITA JUXTA ED1TIONEM, CURA ET STUDIO CaROLI VERGE LLONE AN. 1861 DATAM ROM^ RECENSITA AD AMUSSIM Nemon ab avMoritate Ordmarii canonice permissa TOMUS PRIMUS PROLEGOMENA — GENESIS -ECCLESIASTES PARISIIS, MDCCCXCI /y SUMPTIBUS P. LETHIELLEUX, BIBLIOP -EDITORIS 10, VIA « CASSETTE », 10 r. \\V \\\\ HAROLD B. LL »RIGHAM YOUMG U> »*»« Y DE CANONIGIS SGRIPTURIS DEGRETUM EX CONCILIO TRTDKNTINO, SESSIONE QUARTA Sacrosancta oecumenica et generalis Tri- dentina synodus, in Spiritu Sancto legitime congregata, prfesidentibus in ea eisdem tribus Apostolica? Sedis Legatis, hoc sibi perpetuo ante oculos proponens, ut, sub- latis erroribus, puritas ipsa Evangelii in Ecclesia conservetur. kt infra : Sacrorum vero librorum indicem huic decreto adscribendum censuit, nc cui du- bitatio suboriri possit, quinam sint, qui ab ipsa synodo suscipiuntur. Sunt vero inlrascripti : Testamcnti veteris : Quinque Moysi, id est, Genesis, Exodus, Leviticus, Numcri, Dcutcronomium : Josue, Judicum, Ruth : Quatuor Regum : Duo Paralipo- menon : Esdrae primus et secundus, qui dicitur Nchemias : Tobias, Judith, Esther, Job, Psalterium Davidicum centum quin- quaginta Psalmorum, Parabolse, Eccle- siastes, Canticum canticorum, Sapientia, Ec- clesiaslicus, Isaias, Jeremias cum Baruch. Ezechiel, D;miel : Duodecim Prophetae mi- nores,",
-  "in principio creavit": -1,
-  "in principio erat verbum": -1,
-  "apocalypsis": 3179
- },
- {
   "date": "1883-01-01T00:00:00Z",
   "identifier": "biblia_sacra_vulgatae_editionis_tomus_i-ii_1883",
   "imagecount": 388,
@@ -430,69 +430,6 @@
   "apocalypsis": 36246
  },
  {
-  "contributor": "National Central Library of Rome",
-  "date": "1873-01-01T00:00:00Z",
-  "identifier": "bub_gb_k15UmF7vNWAC",
-  "imagecount": 1074,
-  "language": "Latin",
-  "publisher": "Brockhaus",
-  "title": "Biblia Sacra latina Veteris Testamenti Hieronymo interprete ex antiquissima auctoritate in stickos descripta Vulgatam lectionem ex editione Clementina principe anni 1592 et Romana ultima anni 1861 repetitam testimonium comitatur codicis Amiatini Latinorum omnium antquissimi editionem instituit ... Theodorius Heyse",
-  "files": [
-   "bub_gb_k15UmF7vNWAC.pdf",
-   "bub_gb_k15UmF7vNWAC_djvu.txt",
-   "bub_gb_k15UmF7vNWAC_djvu.xml",
-   "bub_gb_k15UmF7vNWAC_jp2.zip"
-  ],
-  "possible_copyright_status": null,
-  "text_len": 4805642,
-  "start": "Digitized by Google Digitized by Google BIBLIA SACRA LATINA VETERIS TESTAMENTI. Digitized by Google Digitized by Google 1 BIBLIA SACRA LATINA VETERIS TESTAMENTI HIERONYMO INTERPRETE EX ANTIQUISSIMA AUCTORITATE IN STICHOS DESCRIPTA. VULGATAM LECTIONEM EX EDITIONE CLEMENTI NA ' PRINCIPE ANNI MDXCII ET ROMANA ULTIMA ANNI MDCCCLXI REPETITAM TESTIMONIUM COMITATUR CODICIS AMIATINI LATINORUM OMNIUM ANTIQUISSIMI. KD1TIONEM INSTITUIT SUASORE CHR1ST. CAllOLO TOSTA 1)E BUNSEN THEODORUS HEYSE AI) FINEM PERDUXIT CONSTANTINUS I)E TISCHENDORF. LIPSIAK: F. A. BROCKHAUS. 1873 . Digitized by Google ‘ '.-T>v f* ostquam libris Novi Tcstniuenti ex codice Amiutino ante annos duo et viginti a me editis rara praestantia libri eius antiquissimi a viris doctis perspecta est, non defuerunt qui exoptarent ut etiam altera eius pars, quae Veteris Testamenti scripta complectitur, criticum in usum converteretur. Quod quantum subsidii eis adlaturum esset qui pristino nitori reddendus curarent Hieronymi interpretis circa Vetus Testamentum labores toto orbe Christiano illos quidem celeberrimos, Christianus Carolus Josias de llunsen, vir de sacris litteris meritissimus, tantopere sensit atque intellexit, ut nova studia circa thesaurum illum bibliothecae Laurentianae Mediceae suis sumptibus ineunda curaret. Totum igitur Vetus Testamentum ut accurate cum editis conferret, Theodoro Hcyse mandavit, viro in litteris et profanis et sacris multum versato atque in excutiendis ipsis veteribus libris exerci- tatissimo. Quo in labore consumpsit ille totos novem menses a mense Iunio anui 1857 usque ad mensem Martium anni 1808. Paucis annis post, Bunsenio brevi ante defuncto, domus Lipsiensis Horcntissima quae a F. A. Brockhaus nomen gerit, beati viri quocum coniuuctissima fuerat vo- luntati ut satisfaceret, Biblia Latina cum conlutione Amiatina edendi sumptus suscepit, editionis cura in Theodorum lleyse delata. Ilie vero, in Florentiae urbem remigrans, ut ipsum Amiatinum codicem quotidie deuuo inspiccro atque consulere posset, in eo quod promiserat negotio non acquiescendum sibi putabat, sed, quod suadebat maxime collectio variarum lectionum a Carolo Vcrcellone tum temporis instituta, cum Amiatinis plures alias coniunxit lectiones easque ipsas passim subtilius examinavit, ratione etiam Hebraicorum verborum et Alexandrinae interpretationis habita, quo magis rem iuvaret criticam. Quem in modum auctis laboribus ac vale",
-  "in principio creavit": 284984,
-  "in principio erat verbum": -1,
-  "apocalypsis": 14452
- },
- {
-  "contributor": "Internet Archive",
-  "date": "1873-01-01T00:00:00Z",
-  "identifier": "gtu_32400003922881",
-  "imagecount": 1076,
-  "language": "Latin",
-  "title": "Biblia Sacra Latina veteris Testamenti. Hieronymo interprete ... in stichos descripta. Vulgatam lectionem ex editione Clementina principe anni MDXCII et Romana ultima anni MDCCCLXI repetitam testimonium comitatur codicis Amiatini ...",
-  "files": [
-   "gtu_32400003922881.pdf",
-   "gtu_32400003922881_djvu.txt",
-   "gtu_32400003922881_djvu.xml",
-   "gtu_32400003922881_jp2.zip",
-   "gtu_32400003922881_orig_jp2.tar"
-  ],
-  "possible_copyright_status": null,
-  "text_len": 4791597,
-  "start": "— S, TNR RR T — — Tog mee M A TUADIDUI EU uec BERKELEY, CALIFORNIA 3RBarbaro Ciníbersitu 3iibraro of tbe T3íbinito School THE BEQUEST OF JOSEPH HENEYSDEATYTER LATE PROFESSOR IN THE SCHOOL 20 March 1902 Digitized by the Internet Archive in 2022 with funding from Kahle/Austin Foundation https://archive.org/details/gtu 32400003922881 Lid ., ry | m BIBLIA SACRA LATINA VETERIS TESTAMENTI. BIBLIA SACRA. LATINA VETERIS TESTAMENTI HIERONYMO INTERPRETE EX ANTIQUISSIMA AUCTORITATE IN STICHOS DESCRIPTA. VULGATAM LECTIONEM EX EDITIONE CLEMENTINA PRINCIPE ANNI MDXCII. ET ROMANA ULTIMA ANNI MDCCCLXI REPETITAM TESTIMONIUM COMITATUR CODICIS AMIATINI LATINORUM OMNIUM ANTIQUISSIMI. EDITIONEM INSTITUIT SUASORE CHRIST. CAROLO IOSIA DE BUNSEN THEODORUS HEYSE AD FINEM PERDUXIT CONSTANTINUS DE TISCHENDORF. M TABÜELA Property of CUM TA AS dei CBS Please retum to. ax | & 2 t Rm (mmt I Graduate i2eolocital LIPSIAE: F. 4A. BROCKHAUS. 1813. gas d AMOUR E Mew Sas ms si iie diis Lis d D ostquam libris Novi Testamenti ex codice Amiatino ante annos duo et viginti à me editis rara praestantia libri eius antiquissimi a viris doctis perspecta est, non defuerunt qui exoptarent ut etiam altera eius pars, quae Veteris Testamenti scripta complectitur, criticum in usum converteretur. Quod quantum subsidii eis adlaturum esset qui pristino nitori reddendos curarent Hieronymi interpretis circa Vetus Testamentum labores toto orbe Christiano illos quidem celeberrimos, Christianus Carolus Josias de Bunsen, vir de sacris litteris meritissimus, tantopere sensit atque intellexit, ut nova studia circa thesaurum illum bibliothecae Laurentianae Mediceae suis sumptibus ineunda curaret. Totum igitur Vetus Testamentum ut accurate cum editis conferret, Theodoro Heyse mandavit, viro in litteris et profanis et sacris multum versato atque in excutiendis ipsis veteribus libris exerci- tatissimo. Quo in labore consumpsit ille totos novem menses a mense Iunio anni 1857 usque ad mensem Martium anni 1858. Paucis annis post, Bunsenio brevi ante defuncto, domus Lipsiensis florentissima quae a F. A. Brockhaus nomen gerit, beati viri quocum coniunctissima fuerat vo- luntati ut satisfaceret, Biblia Latina cum conlatione Amiatina edendi sumptus suscepit, editionis cura in Theodorum Heyse delata. Hie vero, in Florentiae urbem remigrans, ut ipsum Amiatinum codicem quotidie denuo inspicere atque consulere",
-  "in principio creavit": 290726,
-  "in principio erat verbum": -1,
-  "apocalypsis": 14769
- },
- {
-  "contributor": "National Library of Naples",
-  "date": "1873-01-01T00:00:00Z",
-  "identifier": "bub_gb_eiJqaQdR9_sC",
-  "imagecount": 1074,
-  "language": "Latin",
-  "publisher": "Brockhaus",
-  "title": "Biblia Sacra latina Veteris Testamenti Hieronymo interprete ex antiquissima auctoritate in stickos descripta Vulgatam lectionem ex editione Clementina principe anni 1592 et Romana ultima anni 1861 repetitam testimonium comitatur codicis Amiatini Latinorum omnium antquissimi editionem instituit ... Theodorius Heyse",
-  "files": [
-   "bub_gb_eiJqaQdR9_sC.pdf",
-   "bub_gb_eiJqaQdR9_sC_djvu.txt",
-   "bub_gb_eiJqaQdR9_sC_djvu.xml",
-   "bub_gb_eiJqaQdR9_sC_jp2.zip"
-  ],
-  "possible_copyright_status": null,
-  "text_len": 5360667,
-  "start": "Digilized by Google Digitized by Googie Digilized by Coogie BIBIJA SACRA LATINA VKTEKIS TESTAMENTI. Digitized by Googlc Digitized by Google BIBLIA SACKA LATINA ' 4 VETERIS TESTAMENTI ? IIIKRONYMO INTERPRETE EX ANTIUUISSIMA AUCTORITATE IN STICHO, S DESCRIPTA. VULOATAM LECTIONEM E\\ EDITIONE CLEMENTINA PRINCIPE ANNI MDXCII ET ROMANA ULTIMA ANNI MDCCCLXI REPETITAM TESTIMONIUM COMITATUR CODICIS AMIATINI LATINORUM OMNIUM ANTIQUISSIMI. KBITIONKM IXSTITDIT SUASUliE CHRIST. CAKOLO lOSIA DE BUNSEN THEOOOKUS REYSE AD FINEM PEKDCXIT CONSTANTINUS DE TlSfHENDORK. Digitized by Googie ilut • K.< Digilized by Google X*ostquam libris Novi Testiimenti cx codioe Amiatino ante aunos duo ut viginti a me editis rara praestantia libri eius antiquissimi a viris ductis perspecta est, non defuerunt qui exoptarent ut etiam altera eius pars, quae Veteris Testamenti scripta complectitur, criticum in usum converteretur. Quod quantum subsidii eis adlaturum esset qui pristino nitori reddendus curarent Hieronymi interpretis circa Vetus Testamentum lalrores toto orbo Christiano illos quidem celeberrimos, Christianus Carolus Josias de Huiison, vir de sacris litteris meritissimus, tantopere sensit atque intellexit, ut nova studia circa thesaurum illum bibliothecae Laurentianae Mediceae suis sumptibus ineunda curaret. Totum igitur Vetus Testamentum ut accurato cum editis conferret, Theodoro Heyse mandavit, viro in litteris et profanis et sacris multum versato atque in excutiendis ipsis veteribus libris exerci- tatissimo. Quo in labore consumpsit ille totos novem menses a mense lunio anni 1857 usque lul mensem Martium anni 1858. Paucis annis post, Bunsenio brevi ante defuncto, domus Lipsionsis florentissima quae a F. A. Brockbaus nomen gerit, beati viri quocuni coniuuetissima fuerat vo- luntati ut satisfaceret, Biblia Latina cum conlationo Amiatina edendi sumptus suscepit, editionis cura in Theodorum lleyse delata. Ilie vero, in Florentiae urbem remigrans, ut ipsum Amiatinura codicem (piotidio deuno inspicere aUiuc consulere posset, in eo quod promiserat negotio non acquiescendum sibi putabat, sed, quod suadebat maxime collectio variarum lectionum a Carolo Nercellone tum temj)",
-  "in principio creavit": -1,
-  "in principio erat verbum": -1,
-  "apocalypsis": 109120
- },
- {
   "contributor": "Princeton Theological Seminary Library",
   "date": "1888-01-01T00:00:00Z",
   "identifier": "bibliasacrajuxta02unse",
@@ -516,6 +453,27 @@
   "apocalypsis": -1
  },
  {
+  "contributor": "National Central Library of Rome",
+  "date": "1873-01-01T00:00:00Z",
+  "identifier": "bub_gb_k15UmF7vNWAC",
+  "imagecount": 1074,
+  "language": "Latin",
+  "publisher": "Brockhaus",
+  "title": "Biblia Sacra latina Veteris Testamenti Hieronymo interprete ex antiquissima auctoritate in stickos descripta Vulgatam lectionem ex editione Clementina principe anni 1592 et Romana ultima anni 1861 repetitam testimonium comitatur codicis Amiatini Latinorum omnium antquissimi editionem instituit ... Theodorius Heyse",
+  "files": [
+   "bub_gb_k15UmF7vNWAC.pdf",
+   "bub_gb_k15UmF7vNWAC_djvu.txt",
+   "bub_gb_k15UmF7vNWAC_djvu.xml",
+   "bub_gb_k15UmF7vNWAC_jp2.zip"
+  ],
+  "possible_copyright_status": null,
+  "text_len": 4805642,
+  "start": "Digitized by Google Digitized by Google BIBLIA SACRA LATINA VETERIS TESTAMENTI. Digitized by Google Digitized by Google 1 BIBLIA SACRA LATINA VETERIS TESTAMENTI HIERONYMO INTERPRETE EX ANTIQUISSIMA AUCTORITATE IN STICHOS DESCRIPTA. VULGATAM LECTIONEM EX EDITIONE CLEMENTI NA ' PRINCIPE ANNI MDXCII ET ROMANA ULTIMA ANNI MDCCCLXI REPETITAM TESTIMONIUM COMITATUR CODICIS AMIATINI LATINORUM OMNIUM ANTIQUISSIMI. KD1TIONEM INSTITUIT SUASORE CHR1ST. CAllOLO TOSTA 1)E BUNSEN THEODORUS HEYSE AI) FINEM PERDUXIT CONSTANTINUS I)E TISCHENDORF. LIPSIAK: F. A. BROCKHAUS. 1873 . Digitized by Google ‘ '.-T>v f* ostquam libris Novi Tcstniuenti ex codice Amiutino ante annos duo et viginti a me editis rara praestantia libri eius antiquissimi a viris doctis perspecta est, non defuerunt qui exoptarent ut etiam altera eius pars, quae Veteris Testamenti scripta complectitur, criticum in usum converteretur. Quod quantum subsidii eis adlaturum esset qui pristino nitori reddendus curarent Hieronymi interpretis circa Vetus Testamentum labores toto orbe Christiano illos quidem celeberrimos, Christianus Carolus Josias de llunsen, vir de sacris litteris meritissimus, tantopere sensit atque intellexit, ut nova studia circa thesaurum illum bibliothecae Laurentianae Mediceae suis sumptibus ineunda curaret. Totum igitur Vetus Testamentum ut accurate cum editis conferret, Theodoro Hcyse mandavit, viro in litteris et profanis et sacris multum versato atque in excutiendis ipsis veteribus libris exerci- tatissimo. Quo in labore consumpsit ille totos novem menses a mense Iunio anui 1857 usque ad mensem Martium anni 1808. Paucis annis post, Bunsenio brevi ante defuncto, domus Lipsiensis Horcntissima quae a F. A. Brockhaus nomen gerit, beati viri quocum coniuuctissima fuerat vo- luntati ut satisfaceret, Biblia Latina cum conlutione Amiatina edendi sumptus suscepit, editionis cura in Theodorum lleyse delata. Ilie vero, in Florentiae urbem remigrans, ut ipsum Amiatinum codicem quotidie deuuo inspiccro atque consulere posset, in eo quod promiserat negotio non acquiescendum sibi putabat, sed, quod suadebat maxime collectio variarum lectionum a Carolo Vcrcellone tum temporis instituta, cum Amiatinis plures alias coniunxit lectiones easque ipsas passim subtilius examinavit, ratione etiam Hebraicorum verborum et Alexandrinae interpretationis habita, quo magis rem iuvaret criticam. Quem in modum auctis laboribus ac vale",
+  "in principio creavit": 284984,
+  "in principio erat verbum": -1,
+  "apocalypsis": 14452
+ },
+ {
   "contributor": "Wellesley College Library",
   "date": "1887-01-01T00:00:00Z",
   "identifier": "bibliasacrajuxta00fill",
@@ -536,6 +494,27 @@
   "in principio creavit": -1,
   "in principio erat verbum": -1,
   "apocalypsis": 5325646
+ },
+ {
+  "contributor": "National Library of Naples",
+  "date": "1873-01-01T00:00:00Z",
+  "identifier": "bub_gb_eiJqaQdR9_sC",
+  "imagecount": 1074,
+  "language": "Latin",
+  "publisher": "Brockhaus",
+  "title": "Biblia Sacra latina Veteris Testamenti Hieronymo interprete ex antiquissima auctoritate in stickos descripta Vulgatam lectionem ex editione Clementina principe anni 1592 et Romana ultima anni 1861 repetitam testimonium comitatur codicis Amiatini Latinorum omnium antquissimi editionem instituit ... Theodorius Heyse",
+  "files": [
+   "bub_gb_eiJqaQdR9_sC.pdf",
+   "bub_gb_eiJqaQdR9_sC_djvu.txt",
+   "bub_gb_eiJqaQdR9_sC_djvu.xml",
+   "bub_gb_eiJqaQdR9_sC_jp2.zip"
+  ],
+  "possible_copyright_status": null,
+  "text_len": 5360667,
+  "start": "Digilized by Google Digitized by Googie Digilized by Coogie BIBIJA SACRA LATINA VKTEKIS TESTAMENTI. Digitized by Googlc Digitized by Google BIBLIA SACKA LATINA ' 4 VETERIS TESTAMENTI ? IIIKRONYMO INTERPRETE EX ANTIUUISSIMA AUCTORITATE IN STICHO, S DESCRIPTA. VULOATAM LECTIONEM E\\ EDITIONE CLEMENTINA PRINCIPE ANNI MDXCII ET ROMANA ULTIMA ANNI MDCCCLXI REPETITAM TESTIMONIUM COMITATUR CODICIS AMIATINI LATINORUM OMNIUM ANTIQUISSIMI. KBITIONKM IXSTITDIT SUASUliE CHRIST. CAKOLO lOSIA DE BUNSEN THEOOOKUS REYSE AD FINEM PEKDCXIT CONSTANTINUS DE TlSfHENDORK. Digitized by Googie ilut • K.< Digilized by Google X*ostquam libris Novi Testiimenti cx codioe Amiatino ante aunos duo ut viginti a me editis rara praestantia libri eius antiquissimi a viris ductis perspecta est, non defuerunt qui exoptarent ut etiam altera eius pars, quae Veteris Testamenti scripta complectitur, criticum in usum converteretur. Quod quantum subsidii eis adlaturum esset qui pristino nitori reddendus curarent Hieronymi interpretis circa Vetus Testamentum lalrores toto orbo Christiano illos quidem celeberrimos, Christianus Carolus Josias de Huiison, vir de sacris litteris meritissimus, tantopere sensit atque intellexit, ut nova studia circa thesaurum illum bibliothecae Laurentianae Mediceae suis sumptibus ineunda curaret. Totum igitur Vetus Testamentum ut accurato cum editis conferret, Theodoro Heyse mandavit, viro in litteris et profanis et sacris multum versato atque in excutiendis ipsis veteribus libris exerci- tatissimo. Quo in labore consumpsit ille totos novem menses a mense lunio anni 1857 usque lul mensem Martium anni 1858. Paucis annis post, Bunsenio brevi ante defuncto, domus Lipsionsis florentissima quae a F. A. Brockbaus nomen gerit, beati viri quocuni coniuuetissima fuerat vo- luntati ut satisfaceret, Biblia Latina cum conlationo Amiatina edendi sumptus suscepit, editionis cura in Theodorum lleyse delata. Ilie vero, in Florentiae urbem remigrans, ut ipsum Amiatinura codicem (piotidio deuno inspicere aUiuc consulere posset, in eo quod promiserat negotio non acquiescendum sibi putabat, sed, quod suadebat maxime collectio variarum lectionum a Carolo Nercellone tum temj)",
+  "in principio creavit": -1,
+  "in principio erat verbum": -1,
+  "apocalypsis": 109120
  },
  {
   "contributor": "Princeton Theological Seminary Library",
@@ -582,5 +561,26 @@
   "in principio creavit": -1,
   "in principio erat verbum": -1,
   "apocalypsis": -1
+ },
+ {
+  "contributor": "Internet Archive",
+  "date": "1873-01-01T00:00:00Z",
+  "identifier": "gtu_32400003922881",
+  "imagecount": 1076,
+  "language": "Latin",
+  "title": "Biblia Sacra Latina veteris Testamenti. Hieronymo interprete ... in stichos descripta. Vulgatam lectionem ex editione Clementina principe anni MDXCII et Romana ultima anni MDCCCLXI repetitam testimonium comitatur codicis Amiatini ...",
+  "files": [
+   "gtu_32400003922881.pdf",
+   "gtu_32400003922881_djvu.txt",
+   "gtu_32400003922881_djvu.xml",
+   "gtu_32400003922881_jp2.zip",
+   "gtu_32400003922881_orig_jp2.tar"
+  ],
+  "possible_copyright_status": null,
+  "text_len": 4791597,
+  "start": "— S, TNR RR T — — Tog mee M A TUADIDUI EU uec BERKELEY, CALIFORNIA 3RBarbaro Ciníbersitu 3iibraro of tbe T3íbinito School THE BEQUEST OF JOSEPH HENEYSDEATYTER LATE PROFESSOR IN THE SCHOOL 20 March 1902 Digitized by the Internet Archive in 2022 with funding from Kahle/Austin Foundation https://archive.org/details/gtu 32400003922881 Lid ., ry | m BIBLIA SACRA LATINA VETERIS TESTAMENTI. BIBLIA SACRA. LATINA VETERIS TESTAMENTI HIERONYMO INTERPRETE EX ANTIQUISSIMA AUCTORITATE IN STICHOS DESCRIPTA. VULGATAM LECTIONEM EX EDITIONE CLEMENTINA PRINCIPE ANNI MDXCII. ET ROMANA ULTIMA ANNI MDCCCLXI REPETITAM TESTIMONIUM COMITATUR CODICIS AMIATINI LATINORUM OMNIUM ANTIQUISSIMI. EDITIONEM INSTITUIT SUASORE CHRIST. CAROLO IOSIA DE BUNSEN THEODORUS HEYSE AD FINEM PERDUXIT CONSTANTINUS DE TISCHENDORF. M TABÜELA Property of CUM TA AS dei CBS Please retum to. ax | & 2 t Rm (mmt I Graduate i2eolocital LIPSIAE: F. 4A. BROCKHAUS. 1813. gas d AMOUR E Mew Sas ms si iie diis Lis d D ostquam libris Novi Testamenti ex codice Amiatino ante annos duo et viginti à me editis rara praestantia libri eius antiquissimi a viris doctis perspecta est, non defuerunt qui exoptarent ut etiam altera eius pars, quae Veteris Testamenti scripta complectitur, criticum in usum converteretur. Quod quantum subsidii eis adlaturum esset qui pristino nitori reddendos curarent Hieronymi interpretis circa Vetus Testamentum labores toto orbe Christiano illos quidem celeberrimos, Christianus Carolus Josias de Bunsen, vir de sacris litteris meritissimus, tantopere sensit atque intellexit, ut nova studia circa thesaurum illum bibliothecae Laurentianae Mediceae suis sumptibus ineunda curaret. Totum igitur Vetus Testamentum ut accurate cum editis conferret, Theodoro Heyse mandavit, viro in litteris et profanis et sacris multum versato atque in excutiendis ipsis veteribus libris exerci- tatissimo. Quo in labore consumpsit ille totos novem menses a mense Iunio anni 1857 usque ad mensem Martium anni 1858. Paucis annis post, Bunsenio brevi ante defuncto, domus Lipsiensis florentissima quae a F. A. Brockhaus nomen gerit, beati viri quocum coniunctissima fuerat vo- luntati ut satisfaceret, Biblia Latina cum conlatione Amiatina edendi sumptus suscepit, editionis cura in Theodorum Heyse delata. Hie vero, in Florentiae urbem remigrans, ut ipsum Amiatinum codicem quotidie denuo inspicere atque consulere",
+  "in principio creavit": 290726,
+  "in principio erat verbum": -1,
+  "apocalypsis": 14769
  }
 ]
