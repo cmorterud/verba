@@ -211,6 +211,21 @@ test("--model opus: pass 1 is Opus at twice Sonnet's batch price; the scorer nam
   assert.match(S.score(cdir), /Opus read \d+/);
 });
 
+test("--model sonnet-5.6: both passes are Sonnet 5.6 at 5.5's price, `sonnet` stays 5.5, a schema stop is a failure", () => {
+  const dir = tmp(), f = path.join(dir, "i.json"); fs.writeFileSync(f, JSON.stringify(built.trial));
+  const plan = (model) => { const r = run(BATCH, ["plan", "vulgate", f, "--run", path.join(dir, model), "--model", model]); return r.stdout.match(/estimated cost at batch rates: \$([0-9.]+)/)[1]; };
+  assert.strictEqual(plan("sonnet-5.6"), plan("sonnet"));
+  const cdir = path.join(dir, "sonnet-5.6"), req = (d) => L.readJsonl(path.join(d, "pass1-requests.jsonl"))[0].params;
+  assert.strictEqual(req(cdir).model, "claude-sonnet-5-6");
+  assert.strictEqual(req(cdir).output_config.effort, "medium");
+  assert.strictEqual(req(path.join(dir, "sonnet")).model, "claude-sonnet-5-5");
+  assert.deepStrictEqual(J(path.join(cdir, "run.json")).models, { 1: "claude-sonnet-5-6", 2: "claude-sonnet-5-6" });
+  assert.strictEqual(run(BATCH, ["submit", cdir, "--pass", "1", "--mock"]).status, 0);
+  assert.strictEqual(run(BATCH, ["collect", cdir, "--pass", "1", "--mock"]).status, 0);
+  assert.match(S.score(cdir), /Sonnet 5\.6 read \d+/);
+  assert.strictEqual(L.parseAnswer({ stop_reason: "schema_enforcement_failed", content: [{ type: "text", text: "{}" }] }, 1).status, "failed");
+});
+
 test("retry --model opus: only the failed items go to Opus, the answer keeps who read it, the merge says so", () => {
   const dir = tmp(), items = path.join(dir, "items.json"), ovr = path.join(dir, "ovr");
   fs.writeFileSync(items, JSON.stringify(built.trial));

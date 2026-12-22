@@ -307,6 +307,27 @@ for a capped, independent second Sonnet read of the verses where pass 1 failed, 
 parser, plus a small audit sample. `--readings` stays optional too: it helped Sonnet's subjects but hurt Haiku in the
 Index Thomisticus check.
 
+`--model sonnet-5.6` reads with Sonnet 5.6 (same batch price as 5.5, $1 in / $5 out per million tokens, same medium
+effort; checked 2026-12-22). `sonnet` still means 5.5, so runs already made keep their model. Its real token use on
+this job is not known until a trial is billed: the printed estimate uses 5.5's.
+
+#### The rest of the Old Testament (39 books, Sonnet 5.6)
+
+The New Testament, Job, the Psalms and the wisdom books are done (`bible/parse/index.json`). What is left, estimated:
+Genesis to Deuteronomy 5,853 items, **$31**; the histories and prophets 15,206 items, **$91**. Trial first (John 1:1-18
+against the hand-written breakdowns, plus 30 Gospel and 30 Pentateuch verses, about $0.40), then the Pentateuch:
+
+```sh
+node tools/batch/items/vulgate.js /tmp/v56 --books jo,gn,ex,lv,nm,dt --trial 258
+node tools/batch/overnight.js plan vulgate /tmp/v56/trial.json --run /tmp/v56t --chunk 500 --model sonnet-5.6
+node tools/batch/overnight.js submit /tmp/v56t --pass 1 --max-cost 1 --yes
+node tools/batch/overnight.js collect /tmp/v56t --pass 1 --wait
+node tools/batch/vulgate_score.js /tmp/v56t/chunk-01
+node tools/batch/items/vulgate.js /tmp/vpent --books gn,ex,lv,nm,dt
+node tools/batch/overnight.js plan vulgate /tmp/vpent/items.json --run /tmp/vpentp --chunk 5000 --model sonnet-5.6
+node tools/batch/overnight.js submit /tmp/vpentp --pass 1 --max-cost 47 --yes
+```
+
 #### Trial: 500 verses, Sonnet only, about $3
 
 ```sh

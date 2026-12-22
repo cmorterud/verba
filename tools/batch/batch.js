@@ -2,7 +2,7 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // Model review through the Message Batches API, in two passes. See README.md.
 //
-//   node tools/batch/batch.js plan    <tags|examples|senses|parse|vulgate> <items> --run DIR [--limit N] [--model haiku|sonnet|opus]   (--model: who reads in pass 1; default haiku)
+//   node tools/batch/batch.js plan    <tags|examples|senses|parse|vulgate> <items> --run DIR [--limit N] [--model haiku|sonnet|sonnet-5.6|opus]   (--model: who reads in pass 1; default haiku)
 //   node tools/batch/batch.js submit  DIR --pass 1|2 [--yes] [--max-cost USD]
 //   node tools/batch/batch.js collect DIR --pass 1|2 [--wait]
 //   node tools/batch/batch.js sample  DIR [--n 5] [--random] [--seed S] [--pass 1|2] [--yes]   (a few real requests, to inspect)

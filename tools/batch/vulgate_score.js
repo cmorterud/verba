@@ -41,7 +41,7 @@ class PRF {
       const tp = this.tp[r], p = tp / (tp + this.fp[r] || 1), c = tp / (tp + this.fn[r] || 1);
       return `${r} F1 ${pct(2 * p * c / (p + c || 1))} (P ${pct(p)} R ${pct(c)}, ${tp + this.fn[r]} gold)`;
     });
-    return `  ${name.padEnd(8)} ${parts.join("   ")}`;
+    return `  ${name.padEnd(10)} ${parts.join("   ")}`;
   }
 }
 // roles of a parse in the item's own numbering, shifted to the verse's (absolute) numbering
@@ -56,8 +56,8 @@ function score(dir, show = 0) {
   const ok = (a) => a && a.status === "ok";
   const lines = [];
   // who read in each pass: Haiku then Sonnet by default, Sonnet then a second Sonnet read in a run made with --model sonnet
-  const nm = (id) => (/sonnet/.test(id) ? "Sonnet" : /opus/.test(id) ? "Opus" : /haiku/.test(id) ? "Haiku" : id);
-  const sonnetFirst = run.firstModel === "sonnet" || run.firstModel === "opus";   // pass 1 is not Haiku
+  const nm = (id) => (/sonnet-5-6/.test(id) ? "Sonnet 5.6" : /sonnet/.test(id) ? "Sonnet" : /opus/.test(id) ? "Opus" : /haiku/.test(id) ? "Haiku" : id);
+  const sonnetFirst = ["sonnet", "sonnet-5.6", "opus"].includes(run.firstModel);   // pass 1 is not Haiku
   const A1 = nm(run.models[1]), A2 = sonnetFirst ? "Sonnet (2nd read)" : nm(run.models[2]);
   lines.push(`Vulgate trial: ${items.length} items, prompt version ${run.promptVersion || "?"}, models ${run.models[1]} / ${run.models[2]}`);
 
