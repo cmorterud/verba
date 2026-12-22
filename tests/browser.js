@@ -267,6 +267,31 @@ async function main() {
     }
   });
 
+  await check("reader: each text's words are found on the printed page, on every copy", async (pg) => {
+    for (const [url, box, copies] of [["bible/jo/1/", "#rText", 2], ["confessions/1/", "#cText", 2], ["summa/ia/102/", "#sText", 3], ["scg/1/13/", "#gText", 2]]) {
+      await pg.goto(BASE + url);
+      await pg.waitForSelector(box + " .w");
+      await ready(pg);
+      await popupOf(pg, pg.locator(box + " [data-k] .w").nth(12));
+      if (!(await pg.locator("#pop .pscan[open]").count())) await pg.click("#pop .pscan summary");
+      await pg.waitForSelector("#pop .sprim .scrop img", { state: "attached", timeout: 15000 });
+      const n = await pg.locator("#pop .sprim, #pop .salt").count(), text = await pg.innerText("#pop .pscan");
+      assert(n === copies && /page image \d+/.test(text), `${url}: ${n} of ${copies} copies: ${JSON.stringify(text.slice(0, 300))}`);
+    }
+  });
+
+  await check("pages: a generated page has the other tabs too, though it carries only its own", async (pg) => {
+    for (const url of ["word/amo/", "bible/jo/1/", "words/"]) {
+      await pg.goto(BASE + url);
+      await ready(pg);
+      assert(!(await pg.locator("[data-fill]").count()), `${url}: a tab was left empty`);
+      for (const [tab, sel] of [["cards", "#cardBox *"], ["read", "#rText .w"], ["conf", "#cText .w"], ["summa", "#sText .w"], ["scg", "#gText .w"]]) {
+        await pg.click(`nav.tabs [data-view="${tab}"]`);
+        await pg.waitForSelector(sel, { timeout: 15000 });
+      }
+    }
+  });
+
   await check("reader: the popup says what a word is doing in its sentence, and marks the words it names", async (pg) => {
     const parse = pg.waitForResponse((r) => r.url().endsWith("/bible/parse/jac.json"));
     await pg.goto(BASE + "bible/jac/1/");

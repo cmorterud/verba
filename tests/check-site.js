@@ -24,7 +24,7 @@ const read = (rel) => fs.readFileSync(file(rel), "utf8");
 
 // ---------- the files every visit needs ----------
 for (const f of ["index.html", "404.html", "sitemap.xml", "robots.txt", "app.js", "app.css", "site.js", "lookup.js", "engine.js",
-  "english.js", "grammar.js", "marks.js", "cards.js", "wordlist.json", "examples.json", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "popup.js", "reader.js", "bible/en/index.json", "bible/en/jo.json", "confessions/en/1.json", "data.json", "bible/books.json", "confessions/books.json", "summa/index.json", "scg/index.json",
+  "english.js", "grammar.js", "marks.js", "cards.js", "wordlist.json", "examples.json", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "popup.js", "scanmap.js", "reader.js", "views.js", "bible/en/index.json", "bible/en/jo.json", "confessions/en/1.json", "data.json", "bible/books.json", "confessions/books.json", "summa/index.json", "scg/index.json",
   "bible/scan/index.json", "confessions/scan/index.json", "summa/scan/index.json", "scg/scan/index.json"]) {
   if (!exists(f)) fail(`missing ${f}`);
 }
@@ -126,6 +126,44 @@ for (const w of ["deus", "gratia", "sum", "amo", "verbum"]) if (!inMap(`word/${w
 for (const [u, from] of linkTargets) {
   if (!exists(u) && !exists(u.replace(/\/?$/, "/"))) fail(`${from || "index.html"} links to ${u}, which isn't there`);
 }
+
+// ---------- the scan maps, packed ----------
+const { unpack } = require(path.join(T.ROOT, "scanmap.js"));
+let mapFiles = 0;
+for (const text of T.NAMES) {
+  const at = `${text}/scan/index.json`;
+  if (!exists(at)) continue;
+  const idx = JSON.parse(read(at));
+  if (!idx.packed) fail(`${at} doesn't say the maps are packed`);
+  for (const { id } of idx.scans) {
+    const want = fs.readdirSync(path.join(T.ROOT, text, "scan", id)).filter((f) => f.endsWith(".json"));
+    const have = new Set(fs.existsSync(path.join(DIR, text, "scan", id)) ? fs.readdirSync(path.join(DIR, text, "scan", id)) : []);
+    for (const f of want) if (!have.has(f + ".gz")) fail(`missing ${text}/scan/${id}/${f}.gz`);
+    if (have.size !== want.length) fail(`${text}/scan/${id}/ has ${have.size} files, the repository ${want.length}`);
+    // one opened, to know they can be
+    const f = want[0], map = unpack(JSON.parse(require("zlib").gunzipSync(fs.readFileSync(path.join(DIR, text, "scan", id, f + ".gz")))));
+    if (JSON.stringify(map) !== JSON.stringify(T.readJSON(`${text}/scan/${id}/${f}`))) fail(`${text}/scan/${id}/${f}.gz isn't the repository's map`);
+    mapFiles += want.length;
+  }
+}
+
+// ---------- the site's size ----------
+// GitHub Pages publishes at most 1 GB. Past WARN a run says so on its summary; past MAX it fails,
+// while there is still room to publish a fix. tools/site/build.js is the place to save.
+const WARN_MB = 800, MAX_MB = 950;
+const sizes = {};
+(function add(dir, top) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) add(p, top || e.name);
+    else sizes[top || "files"] = (sizes[top || "files"] || 0) + fs.statSync(p).size;
+  }
+})(DIR, "");
+const mb = (n) => Math.round(n / 1e6), size = mb(Object.values(sizes).reduce((a, b) => a + b, 0));
+const parts = Object.entries(sizes).sort((a, b) => b[1] - a[1]).filter((x) => mb(x[1]) > 0).map(([k, n]) => `${k} ${mb(n)}`).join(", ");
+console.log(`${size} MB of the 1,000 MB GitHub Pages allows (${parts}); ${mapFiles} scan maps`);
+if (size > MAX_MB) fail(`the site is ${size} MB; GitHub Pages publishes at most 1,000`);
+else if (size > WARN_MB) console.log(`::warning::The site is ${size} MB of the 1,000 MB GitHub Pages allows (${parts})`);
 
 console.log(`${checked} pages checked (${expected.length} chapters, books, questions and lists, ${words} word pages), ${locs.size} addresses in the sitemap, ${linkTargets.size} link targets`);
 if (errors.length) {
