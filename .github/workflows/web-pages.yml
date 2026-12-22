@@ -48,7 +48,7 @@ jobs:
       SHARDS: ${{ inputs.shards }}
       FORMAT: ${{ inputs.format }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: List the pages the bucket already has
         env:
@@ -71,7 +71,7 @@ jobs:
           echo "$manifest" > /tmp/plan/manifest.txt
           echo "shards=$(python3 tools/mirror/web_plan.py "$manifest" "$SOURCE" "$TEXT" /tmp/existing.txt "$SHARDS" /tmp/plan/shards.json "$FORMAT")" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: web-plan
           path: /tmp/plan
@@ -94,9 +94,9 @@ jobs:
       SOURCE: ${{ inputs.source }}
       FORMAT: ${{ inputs.format }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: web-plan
           path: /tmp/plan

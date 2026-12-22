@@ -1,0 +1,11 @@
+# Once a month, one pull request with the newer versions of the GitHub Actions the workflows use.
+# (There are no packages to update: the site has none, and the tests pin their two.)
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories: ["/", "/.github/actions/*"]
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
