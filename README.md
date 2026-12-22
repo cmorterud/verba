@@ -115,7 +115,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | `tags.js` | Picks a word's reading from its sentence |
 | `cards.js`, `wordlist.json` | The Word list and flashcards, and the words a reader saves |
 | `job.js` | The popup's line on what a word is doing in its sentence |
-| `bible/en/`, `confessions/en/`, `tools/english/` | The English beside each Bible verse (Douay-Rheims) and each section of the *Confessions* (Pusey), and how it was made |
+| `bible/en/`, `confessions/en/`, `summa/en/`, `tools/english/` | The English beside each Bible verse (Douay-Rheims), each section of the *Confessions* (Pusey) and each paragraph of the *Summa Theologiae* (English Dominicans, 1913-1929), and how it was made |
 
 **The data:**
 

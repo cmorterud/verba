@@ -368,17 +368,18 @@ const readers = VerbaReader.TEXTS.map((t) => VerbaReader.create(t, {
   isOpen: (v) => view === v,
   prepare: (text) => (text === "bible" ? loadUnknown() : null),
   drawn: (r) => {
-    if (ENGLISH[r.text]) addEnglishButtons(r);
+    if (ENGLISH[r.text] && r.b !== "suppl") addEnglishButtons(r); // (the Summa's Supplement has no English yet)
     if (r.text !== "bible") loadTags(r.text, r.key()); // (the Bible's wait for the list of parses: loadBreakdowns)
     if (r.text === "bible") loadBreakdowns("bible", r.b);
     if (r.text === "scg") loadBreakdowns("scg", r.key());
   },
 }));
 const readerOf = (v) => readers.find((r) => r.view === v); // undefined for the other views
-// "English" at the end of each verse of the Bible and each section of the Confessions shows an old translation
-// under it, the Douay-Rheims or Pusey's (bible/en/ and confessions/en/<book>.json, tools/english/): hidden until
-// asked for, so a reader can work the Latin out first, then check. Text -> what its paragraphs are called.
-const ENGLISH = { bible: "verse", confessions: "section" };
+// "English" at the end of each verse of the Bible, each section of the Confessions and each paragraph of the Summa
+// shows an old translation under it, the Douay-Rheims, Pusey's or the English Dominicans' (bible/en/, confessions/en/
+// and summa/en/, tools/english/): hidden until asked for, so a reader can work the Latin out first, then check.
+// Text -> what its paragraphs are called.
+const ENGLISH = { bible: "verse", confessions: "section", summa: "paragraph" };
 const enBooks = new Map();
 function englishBook(text, id) {
   const url = text + "/en/" + id + ".json";
@@ -391,10 +392,17 @@ function addEnglishButtons(r) {
     const b = document.createElement("button");
     b.type = "button"; b.className = "enb"; b.lang = "en"; b.textContent = "English";
     b.setAttribute("aria-expanded", "false");
-    b.setAttribute("aria-label", "English for " + ENGLISH[r.text] + " " + p.dataset.k.split(":").pop());
+    b.setAttribute("aria-label", "English for " + (r.text === "summa" ? summaPlace(p) : ENGLISH[r.text] + " " + p.dataset.k.split(":").pop()));
     p.append(" ", b);
   });
 }
+// "article 2, Obj. 1" for a paragraph of the Summa
+function summaPlace(p) {
+  const m = /^a(\d+)\./.exec(p.dataset.k);
+  return m ? `article ${m[1]}, ${p.querySelector(".vn").textContent}` : "the introduction";
+}
+// Where the Latin has a paragraph the English doesn't, the English next to it often covers both.
+const noEnglish = (text) => (text === "summa" ? "The English has no separate paragraph here. Its neighbors above and below may cover this one too." : `The English copy used here doesn't have this ${ENGLISH[text]}.`);
 async function toggleEnglish(btn) {
   const p = btn.closest(".v"), next = p.nextElementSibling, r = readers.find((x) => x.box.contains(btn));
   if (next && next.classList.contains("entr")) { next.remove(); btn.setAttribute("aria-expanded", "false"); return; }
@@ -403,8 +411,8 @@ async function toggleEnglish(btn) {
   p.after(box);
   btn.setAttribute("aria-expanded", "true");
   try {
-    const t = (await englishBook(r.text, r.b))[p.dataset.k];
-    box.textContent = t || "The English copy used here doesn't have this " + ENGLISH[r.text] + ".";
+    const t = (await englishBook(r.text, r.text === "summa" ? r.key() : r.b))[p.dataset.k];
+    box.textContent = t || noEnglish(r.text);
   } catch (e) { box.textContent = "The English could not load. Tap again to retry."; }
 }
 let selW = null;
