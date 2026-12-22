@@ -183,6 +183,7 @@
     // already plural: "his men", "carnal things", "body parts"
     if (Object.values(IRR_PL).includes(h) && !IRR_PL[h] || /[^aiosu]s$/.test(h)) return n;
     if (IRR_PL[h]) h = IRR_PL[h];
+    else if (/[aeiou]sis$/.test(h)) h = h.slice(0, -2) + "es"; // hypostases, bases
     else if (/(s|x|z|ch|sh)$/.test(h)) h += "es";
     else if (/[^aeiou]y$/.test(h)) h = h.slice(0, -1) + "ies";
     else h += "s";

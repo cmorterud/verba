@@ -481,3 +481,20 @@ the Douay-Rheims. 23 entries changed, each with its count in the `why` of its co
 
 The review also turned up English spelling faults, fixed in `english.js`: "commited", "begining", "forgeting",
 "compeled" now double the consonant, and "having been been glad" / "needing to be been free" lost the extra "been".
+
+## Words matched to the wrong entry (Dec 2026)
+
+The reads above set aside words whose verses show a different word from the one the popup opens. 852 of 92,216
+distinct words change (9,319 uses in the four texts); `before-after-wrong-word.txt`.
+
+- About 90 `yields` step a rare word back where a common one has the same form: genere is genus (not geno), instanti
+  is the noun instans "instant", passus is patior, merces is "reward", libris is liber, facis is facio.
+- 392 Bible names are added or marked (`names` in `tools/corrections.json`), found with `names.js`: a capitalized
+  Latin word whose verses have a like-spelled English name. Edom was "kid", Abner "I may be swum". The dictionary
+  names (`n` in `data.json`) come first for a capitalized word, and a lower-case word prefers a common noun
+  (`Engine.prototype.capitals`). A Bible name is never offered as the root of a misspelled or derived word.
+- Context tags in scg/tags and summa/tags that named a stepped-back reading were moved with `tools/tags/refresh.js`
+  (499 moved to the right word, 163 dropped).
+- Left as they are: words where both readings are real and the case of the first letter can't tell
+  (Paulo, Festus, Felix, Aquila at the start of a sentence), and names broken in two in the Bible text itself
+  ("Id umaeam" Ps 59:2, "Is maelitis", "Salpha ad"): these are faults of the text, not of the dictionary.

@@ -8348,6 +8348,149 @@
         "rank": -25
       },
       "why": "secor is a medieval spelling of sequor with the same meaning, so sequor's participle secutus was dropped as its duplicate and the popup named 'secor'."
+    },
+    {
+      "match": {
+        "stem": "Levit",
+        "pos": "N",
+        "mean_starts": "deacon"
+      },
+      "set": {
+        "mean": "Levite; deacon;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'Levite' in 165 of 168 Vulgate verses"
+    },
+    {
+      "match": {
+        "stem": "pull",
+        "pos": "N",
+        "mean_starts": "chicken"
+      },
+      "set": {
+        "mean": "young animal, foal, chick, chicken, young hen;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'colt/foal' in 21 of 37 Vulgate verses, 'young' (dove) in 15"
+    },
+    {
+      "match": {
+        "stem": "concili",
+        "pos": "N",
+        "mean_starts": "public gathering"
+      },
+      "set": {
+        "mean": "council, public gathering/meeting; popular assembly; hearing; debate/discussion; association, society, company; union/connection (of objects); league of states; sexual union/coition; close conjunction; bond of union; plant iasione blossom;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'council' in 31 of 35 Vulgate verses"
+    },
+    {
+      "match": {
+        "stem": "simil",
+        "pos": "N",
+        "mean_starts": "normal flour"
+      },
+      "set": {
+        "mean": "fine flour, finest wheat flour; normal flour produced from triticum;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'flour' in 26 of 26 Vulgate verses"
+    },
+    {
+      "match": {
+        "stem": "vectis",
+        "pos": "N",
+        "mean_starts": "crowbar"
+      },
+      "set": {
+        "mean": "bar, bolt, crowbar, lever;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'bar' in 55 of 61 Vulgate verses"
+    },
+    {
+      "match": {
+        "stem": "papilio",
+        "pos": "N",
+        "mean_starts": "butterfly"
+      },
+      "set": {
+        "mean": "tent, pavilion; butterfly, moth;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'tent/pavilion' in all 3 Vulgate verses; never a butterfly"
+    },
+    {
+      "match": {
+        "stem": "cune",
+        "pos": "N",
+        "mean_starts": "wedge"
+      },
+      "set": {
+        "mean": "troop, company, battalion/etc in a wedge; wedge; wedge-shaped stone/area/rack/block of seats;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'company/troop/band' in all 9 Vulgate verses checked, 'wedge' in none"
+    },
+    {
+      "match": {
+        "stem": "cam",
+        "pos": "N",
+        "mean_starts": "necklace"
+      },
+      "set": {
+        "mean": "muzzle/bit/curb for horses (late); necklace; collar for neck (L+S);"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): the bit in Ps 31:9, 4Rg 19:28, Pr 26:3"
+    },
+    {
+      "match": {
+        "stem": "merces",
+        "pos": "N",
+        "mean_starts": "pay, recompense"
+      },
+      "set": {
+        "mean": "reward, pay, recompense, hire, salary; rent, price; bribe;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'reward' in 49 of 89 Vulgate verses, 'wages/hire/pay' in 36"
+    },
+    {
+      "match": {
+        "stem": "sit",
+        "pos": "ADJ",
+        "mean_starts": "laid up"
+      },
+      "set": {
+        "mean": "situated, positioned; laid up, stored; centered (on);"
+      },
+      "why": "sita, sitae in the Vulgate are places 'situated' (Gn 25:9, Dt 3:10)"
+    },
+    {
+      "match": {
+        "stem": "hypostasis",
+        "pos": "N",
+        "mean_starts": "basis, foundation"
+      },
+      "set": {
+        "mean": "hypostasis, person, individual substance; basis, foundation;"
+      },
+      "why": "Aquinas's technical word (536 uses, almost all his), not a physical basis"
+    },
+    {
+      "match": {
+        "stem": "brut",
+        "pos": "ADJ",
+        "mean_starts": "heavy, unwieldy"
+      },
+      "set": {
+        "mean": "brute, irrational, dull, stupid; insensitive, brutish; heavy, unwieldy, inert;"
+      },
+      "why": "animalia bruta, 'brute animals', in Aquinas; the forms read as Brutus"
+    },
+    {
+      "match": {
+        "stem": "regul",
+        "pos": "N",
+        "mean_starts": "petty king"
+      },
+      "set": {
+        "mean": "basilisk (serpent); petty king, prince;"
+      },
+      "why": "the serpent in Pr 23:32, Is 11:8, Is 14:29, Jr 8:17; the petty king in Jos 13:3"
     }
   ],
   "add": [
@@ -8703,8 +8846,59 @@
     {
       "dictline": "Cyrin              Cyrin                                                    N      2 1 M P          E E X D E Quirinius (governor of Syria);",
       "why": "a name (Lc 2:2 Cyrino): without it the suffix rules read a form of Cyrus"
+    },
+    {
+      "dictline": "instans            instant                                                  N      3 4 N T          E E X B E instant, moment;",
+      "why": "Aquinas's word for an instant (in instanti); Whitaker has only the adjective and the verb insto"
+    },
+    {
+      "dictline": "agoni              agoni                                                    N      1 1 F T          E E X C E agony, struggle, anguish;",
+      "why": "Lc 22:43 factus in agonia (Greek agonia); Whitaker has only the sacrificial victim"
+    },
+    {
+      "dictline": "cor                cor                                                      N      2 1 M T          E E X D E kor (dry measure, about 60 gallons), core;",
+      "why": "Hebrew measure (3Rg 4:22 cori similae), read as the north-west wind"
+    },
+    {
+      "dictline": "sat                sat                                                      N      2 2 N T          E E X C E measure (of flour, Hebrew seah); standing corn, crops (pl.);",
+      "why": "Gn 18:6 tria sata similae, read as 'sprung'"
+    },
+    {
+      "dictline": "pene                                                                        ADV    POS              X X X B X almost, nearly;",
+      "why": "pene = paene, read as a form of penis (Jos 10:20)"
+    },
+    {
+      "dictline": "reperi             reper              reper              repert             V      3 4 TRANS        X X X C X discover, learn; light on; find/obtain/get; find out/to be, get to know; invent;",
+      "why": "the perfect with one p, repereris beside reppereris (Dt 17:4), read as repo 'creep'; same meaning as reperio, so the forms they share are not listed twice"
+    },
+    {
+      "dictline": "Gen                                                                         N      9 9 F N          E E X B E Genesis (abbreviation in citations);",
+      "why": "Gen in the citations of Aquinas and Augustine read '(you) give birth to!'"
+    },
+    {
+      "dictline": "Reg                                                                         N      9 9 M N          E E X B E Kings (abbreviation in citations: the books of Samuel and Kings);",
+      "why": "Reg in citations (I Reg.) read '(you) rule!'"
+    },
+    {
+      "dictline": "palati             palati                                                   N      2 4 N T          E E X B E palace;",
+      "why": "palatium is 'palace' in 27 of 27 Vulgate verses; Whitaker has only the Palatine Hill"
     }
   ],
+  "names_why": "Bible names whose forms the popup read as an unrelated common word (Abner: \"I may be swum\"), found by matching capitalized Vulgate words with the names in the Douay-Rheims verse (tools/audit/names.js, Dec 2026). Keyed by Whitaker's declension, variant, gender and kind (P person, L place, G people); 9 9 is a name with one form. Name=English where the English differs, Nom/stem for the third declension. A name already in the dictionary is only marked. engine.js puts a marked name first when the word is written with a capital, last when it is not.",
+  "names": {
+    "1 1 F L": "Gaza Gerara Creta=Crete Bala Caria Adria Gazara Berea",
+    "1 1 F P": "Anna Axa Dina Cetura Nanea Martha Appia Edissa Prisca Priscilla",
+    "1 1 M P": "Amasa Ana Sceva Chusa Levita",
+    "1 7 M G": "Ammonites=Ammonite Agagites=Agagite Musites Gadites=Gadite Corites=Corite",
+    "1 8 M P": "Amasias Urias Onias Amarias Silas Ahias Achias Annas Adaias Adonias Malachias Azanias Messias=Messiah Demas Parmenas Aretas Colias Nymphas Michas Abias=Abia Cephas",
+    "2 1 M L": "Pontus Cocytus Nilus=Nile",
+    "2 1 M P": "Libanus Assuerus Alcimus Andronicus Silvanus=Sylvanus Fortunatus Hircanus Attalus Arius Prochorus Carpus Crispus Caius Urbanus Narcissus Philologus Abobus Marcus=Mark Porcius Paulus Saturnus=Saturn",
+    "2 2 N L": "Rhegium Iconium",
+    "3 1 F L": "Sidon/Sidon Persis/Persid=Persia",
+    "3 1 M P": "Simon/Simon Simeon/Simeon Clemens/Clement=Clement Antipater/Antipatr Orion/Orion",
+    "9 9 X N": "Abner Edom Semei Aser Amalec Merari Hiram Sellum Nabat Saba Lachis Accaron Amos Phares Thersa Asor Ner Osee Aroer Soba Seth Agar Baana Siba Beor Mello Bani Heth Hemor Sela Gera Saph=Saphat Cedes Vasthi Chamos Nobe Seba Dison Nebo Abdon Baria Chus Thema Mara Nabo Hosa Etam Doeg Rapha Amasai Aduram Eser Suar Bocci Achor Cana Bonni Abisue Siloe Onam Obdia Ulam Ater Sophar Aner Sepho Husam Etham Phalti Arad Sechem Semida Hered Eder Phara Acces Gadi Sebia Amathi Habor Haram Asom Abdi Accos Rehum Adonicam Hasum Neri Doram=Dora Asson=Assos Bernice Irad Chale Messa Bara Abida Maheleth Gatham Medad Huri Gaddi Rebe Sedada Rebla Merom Telem Harma Asena Bera Ceni Abela Hira Ribai Zio Mesa Hala Adoram Sephi Saled Mered Harsa Nasia Obedia Eddo Herem Sellai Luith Ararat Cetthim Chalanne Adamam=Adama Lesa Sephar Tabee Acan Hiras Arodi Echi Ared Atad Soar Aggi=Aggites Evi Arada Elidad Esem Adullam Ether Archi Casis Avim Ophera Amosa Asem Beer Sarid Abes Amma Assedim Horem Acron Bane Cartha Hares Merome Harad Emor Seror Aphia Metri Haret Bete Sobi Elica Orori Sarar Macces Husi Pharue Arsa Avah Messulam Ardon Canath Molid Aggith Anani Sereth Phesse Reia Sebe Haggia Cusi Anem Chanana Aher Leci Aniam Elada Thale Selles Huram Marma Heder Asana Assem Sage Phallet Baalia Noga Saphai Soam Sephim Dudia Marai Balanam Setrai Adli Adali Asaæ=Asaa Ather Besee Ami Calita Remeia Accus Bavai Arem Addon Habia Ania Chanani Nebai Amassai Rheum Madia Hanni Celai Adalia Aridai Maeleth Cisson Amana Calano Aiath Sargon Ophi Baalis Salom Baali Adama Chalane Adarsa Calphi Ador Tripolis Melea Menna Rhode Damaris Josue Jemini Jare Jesue Jethur Jora Core Sue=Sue Sina=Sina Cedar Asa Arsaces Tigris Dorcas Candace Manasses Levi Abram Emath Nun Aram Cades Amnon Cis Ariel Addo Dor Enos Salem Cison Ur Addar Ava Beri Cos Lud Gen Reg Abia Micha Achia Adonia Silo Ahio Bale=Bala Macer Manue Levites=Levite",
+    "2 1 M G": "Medus=Mede"
+  },
   "yields_why": "From the 200 most frequent Vulgate forms the popup hedged (Dec 2026). Each pair was checked against the part of speech the sentence parses (bible/parse, 34 books) give the form: a word was put back only where that reading is absent or very rare.",
   "yields": [
     {
@@ -11620,6 +11814,1702 @@
       ],
       "forms": [
         "iudaeis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "torr",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "torrens",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "torrens",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "torrens",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "sin",
+        "pos": "V",
+        "mean_starts": "allow"
+      },
+      "to": [
+        {
+          "stem": "sitis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "siti"
+      ]
+    },
+    {
+      "word": {
+        "stem": "sin",
+        "pos": "V",
+        "mean_starts": "allow"
+      },
+      "to": [
+        {
+          "stem": "sit",
+          "pos": "ADJ"
+        }
+      ],
+      "forms": [
+        "situm",
+        "sita",
+        "sitae"
+      ]
+    },
+    {
+      "word": {
+        "stem": "spond",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "spons",
+          "pos": "N",
+          "mean_starts": "bride;"
+        },
+        {
+          "stem": "spons",
+          "pos": "N",
+          "mean_starts": "bridegroom"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "spons",
+        "pos": "N",
+        "mean_starts": "agreement"
+      },
+      "to": [
+        {
+          "stem": "spons",
+          "pos": "N",
+          "mean_starts": "bridegroom"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "spons",
+        "pos": "N",
+        "mean_starts": "contract"
+      },
+      "to": [
+        {
+          "stem": "spons",
+          "pos": "N",
+          "mean_starts": "bridegroom"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "spons",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "spons",
+          "pos": "N",
+          "mean_starts": "bride;"
+        },
+        {
+          "stem": "spons",
+          "pos": "N",
+          "mean_starts": "bridegroom"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "vect",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "vectis",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "libr",
+        "pos": "N",
+        "mean_starts": "scales"
+      },
+      "to": [
+        {
+          "stem": "liber",
+          "pos": "N",
+          "mean_starts": "book"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "loc",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "loc",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "loca"
+      ]
+    },
+    {
+      "word": {
+        "stem": "fax",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "faci",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "facis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "vad",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "vad",
+          "pos": "V",
+          "mean_starts": "go, advance"
+        }
+      ],
+      "forms": [
+        "vado",
+        "vadis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "vad",
+        "pos": "V",
+        "mean_starts": "ford"
+      },
+      "to": [
+        {
+          "stem": "vad",
+          "pos": "V",
+          "mean_starts": "go, advance"
+        }
+      ],
+      "forms": [
+        "vado"
+      ]
+    },
+    {
+      "word": {
+        "stem": "gen",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "genus",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "genere"
+      ]
+    },
+    {
+      "word": {
+        "stem": "adolesc",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "adolescens",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "adolescens",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "adolescens",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "dilect",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "dilig",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "familiar",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "famili",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "familiarum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "familiaris",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "famili",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "familiarum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cav",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "cav",
+          "pos": "V",
+          "mean_starts": "beware"
+        }
+      ],
+      "forms": [
+        "cave"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pand",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "pati",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "pass",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "pati",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "passus",
+        "passum",
+        "passi",
+        "passo"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pass",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "pati",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "passus",
+        "passum",
+        "passi",
+        "passo",
+        "passa"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pell",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "pellis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "pelles",
+        "pelle",
+        "pellis",
+        "pelli",
+        "pellesque",
+        "pellem"
+      ]
+    },
+    {
+      "word": {
+        "stem": "merx",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "merces",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "merces"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pend",
+        "pos": "V",
+        "mean_starts": "weigh out"
+      },
+      "to": [
+        {
+          "stem": "pend",
+          "pos": "V",
+          "mean_starts": "hang"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ser",
+        "pos": "V",
+        "mean_starts": "wreath"
+      },
+      "to": [
+        {
+          "stem": "ser",
+          "pos": "V",
+          "mean_starts": "sow"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "lu",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "lut",
+          "pos": "N",
+          "mean_starts": "mud"
+        }
+      ],
+      "forms": [
+        "luto",
+        "luti",
+        "lutum",
+        "lutis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cal",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "Calend",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "calendis",
+        "calendas",
+        "calendarum",
+        "calendae",
+        "calendisque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "uber",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "uber",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "uberibus",
+        "uberum",
+        "ubere",
+        "uberi"
+      ]
+    },
+    {
+      "word": {
+        "stem": "capt",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "capi",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "capta"
+      ]
+    },
+    {
+      "word": {
+        "stem": "sin",
+        "pos": "N",
+        "mean_starts": "bowl"
+      },
+      "to": [
+        {
+          "stem": "sin",
+          "pos": "N",
+          "mean_starts": "bosom"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "austr",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "auster",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "pull",
+        "pos": "N",
+        "mean_starts": "dark-gray"
+      },
+      "to": [
+        {
+          "stem": "pull",
+          "pos": "N",
+          "mean_starts": "young animal"
+        }
+      ],
+      "forms": [
+        "pullum",
+        "pulli",
+        "pullo",
+        "pullos"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pull",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "pull",
+          "pos": "N",
+          "mean_starts": "young animal"
+        }
+      ],
+      "forms": [
+        "pullum",
+        "pulli",
+        "pullo",
+        "pullos"
+      ]
+    },
+    {
+      "word": {
+        "stem": "simil",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "simil",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "simila",
+        "similam"
+      ]
+    },
+    {
+      "word": {
+        "stem": "rog",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "rog",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "rogo"
+      ]
+    },
+    {
+      "word": {
+        "stem": "labes",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "labi",
+          "pos": "N",
+          "mean_starts": "lip; flange"
+        }
+      ],
+      "forms": [
+        "labium",
+        "labiumque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "penis",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "penes",
+          "pos": "PREP"
+        }
+      ],
+      "forms": [
+        "penes"
+      ]
+    },
+    {
+      "word": {
+        "stem": "penis",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "pene",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "pene"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pari",
+        "pos": "V",
+        "mean_starts": "acquire"
+      },
+      "to": [
+        {
+          "stem": "pari",
+          "pos": "V",
+          "mean_starts": "bear"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "pari",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "par",
+          "pos": "ADJ"
+        }
+      ],
+      "forms": [
+        "pari"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pari",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "part",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "partus",
+        "partum",
+        "partu"
+      ]
+    },
+    {
+      "word": {
+        "stem": "parc",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "parc",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Parc",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "parc",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mist",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "mist",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "concili",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "concili",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "concilio",
+        "concilia"
+      ]
+    },
+    {
+      "word": {
+        "stem": "arte",
+        "pos": "ADV"
+      },
+      "to": [
+        {
+          "stem": "ars",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "art",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "ars",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "arte"
+      ]
+    },
+    {
+      "word": {
+        "stem": "effer",
+        "pos": "V",
+        "mean_starts": "make wild"
+      },
+      "to": [
+        {
+          "stem": "effer",
+          "pos": "V",
+          "mean_starts": "carry"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "nit",
+        "pos": "V",
+        "mean_starts": "shine"
+      },
+      "to": [
+        {
+          "stem": "nit",
+          "pos": "V",
+          "mean_starts": "strive"
+        }
+      ],
+      "forms": [
+        "nitebatur",
+        "nitebantur",
+        "niteris",
+        "niteretur",
+        "niti",
+        "nititur",
+        "nituntur",
+        "nitentes",
+        "nitentibus",
+        "nitens"
+      ]
+    },
+    {
+      "word": {
+        "stem": "refer",
+        "pos": "V",
+        "mean_starts": "it matters"
+      },
+      "to": [
+        {
+          "stem": "refer",
+          "pos": "V",
+          "mean_starts": "bring"
+        }
+      ],
+      "forms": [
+        "retulit",
+        "retulitque",
+        "retulisset",
+        "retulerunt",
+        "retulerint",
+        "retulerit",
+        "retulissent",
+        "retuleruntque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pasc",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "pasc",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "bellic",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "bellic",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "bat",
+        "pos": "N",
+        "mean_starts": "bramble"
+      },
+      "to": [
+        {
+          "stem": "bat",
+          "pos": "N",
+          "mean_starts": "bath"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "batis",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "bat",
+          "pos": "N",
+          "mean_starts": "bath"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "pil",
+        "pos": "N",
+        "mean_starts": "javelin"
+      },
+      "to": [
+        {
+          "stem": "pil",
+          "pos": "N",
+          "mean_starts": "hair"
+        }
+      ],
+      "forms": [
+        "pilorum",
+        "pili",
+        "pilos",
+        "pilis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pil",
+        "pos": "N",
+        "mean_starts": "pestle"
+      },
+      "to": [
+        {
+          "stem": "pil",
+          "pos": "N",
+          "mean_starts": "hair"
+        }
+      ],
+      "forms": [
+        "pilorum",
+        "pili",
+        "pilos",
+        "pilis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pil",
+        "pos": "N",
+        "mean_starts": "javelin"
+      },
+      "to": [
+        {
+          "stem": "pil",
+          "pos": "N",
+          "mean_starts": "pestle"
+        }
+      ],
+      "forms": [
+        "pilo",
+        "piloque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pil",
+        "pos": "N",
+        "mean_starts": "hair"
+      },
+      "to": [
+        {
+          "stem": "pil",
+          "pos": "N",
+          "mean_starts": "pestle"
+        }
+      ],
+      "forms": [
+        "pilo",
+        "piloque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "clav",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "claves",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "conserv",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "conserv",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "conserva"
+      ]
+    },
+    {
+      "word": {
+        "stem": "strid",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "stridor",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "stridor"
+      ]
+    },
+    {
+      "word": {
+        "stem": "min",
+        "pos": "N",
+        "mean_starts": "Greek"
+      },
+      "to": [
+        {
+          "stem": "min",
+          "pos": "N",
+          "mean_starts": "threats"
+        }
+      ],
+      "forms": [
+        "minas",
+        "minarum",
+        "minis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "sag",
+        "pos": "N",
+        "mean_starts": "witch"
+      },
+      "to": [
+        {
+          "stem": "sag",
+          "pos": "N",
+          "mean_starts": "cloak"
+        }
+      ],
+      "forms": [
+        "saga",
+        "sagis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "lib",
+        "pos": "V",
+        "mean_starts": "it pleases"
+      },
+      "to": [
+        {
+          "stem": "libere",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "libere"
+      ]
+    },
+    {
+      "word": {
+        "stem": "lib",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "libere",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "libere"
+      ]
+    },
+    {
+      "word": {
+        "stem": "avi",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "avis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "avium"
+      ]
+    },
+    {
+      "word": {
+        "stem": "avi",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "avis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "avium"
+      ]
+    },
+    {
+      "word": {
+        "stem": "circ",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "circum",
+          "pos": "PREP"
+        }
+      ],
+      "forms": [
+        "circum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "coctio",
+        "pos": "N",
+        "mean_starts": "dealer"
+      },
+      "to": [
+        {
+          "stem": "coctio",
+          "pos": "N",
+          "mean_starts": "cooking"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "conci",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "concio",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "concio"
+      ]
+    },
+    {
+      "word": {
+        "stem": "calx",
+        "pos": "N",
+        "mean_starts": "heel"
+      },
+      "to": [
+        {
+          "stem": "calx",
+          "pos": "N",
+          "mean_starts": "limestone"
+        }
+      ],
+      "forms": [
+        "calce"
+      ]
+    },
+    {
+      "word": {
+        "stem": "optio",
+        "pos": "N",
+        "mean_starts": "adjutant"
+      },
+      "to": [
+        {
+          "stem": "optio",
+          "pos": "N",
+          "mean_starts": "option"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "cellari",
+        "pos": "N",
+        "mean_starts": "steward"
+      },
+      "to": [
+        {
+          "stem": "cellari",
+          "pos": "N",
+          "mean_starts": "store"
+        }
+      ],
+      "forms": [
+        "cellario",
+        "cellarium",
+        "cellaria",
+        "cellariorum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cellari",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "cellari",
+          "pos": "N",
+          "mean_starts": "store"
+        }
+      ],
+      "forms": [
+        "cellario",
+        "cellarium",
+        "cellaria",
+        "cellariorum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "rudis",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "rud",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "praetori",
+        "pos": "N",
+        "mean_starts": "ex"
+      },
+      "to": [
+        {
+          "stem": "praetori",
+          "pos": "N",
+          "mean_starts": "governor"
+        }
+      ],
+      "forms": [
+        "praetorio",
+        "praetorii"
+      ]
+    },
+    {
+      "word": {
+        "stem": "praetori",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "praetori",
+          "pos": "N",
+          "mean_starts": "governor"
+        }
+      ],
+      "forms": [
+        "praetorio",
+        "praetorii"
+      ]
+    },
+    {
+      "word": {
+        "stem": "aps",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "apis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "apes"
+      ]
+    },
+    {
+      "word": {
+        "stem": "apes",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "apis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "apes"
+      ]
+    },
+    {
+      "word": {
+        "stem": "call",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "callis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "calle"
+      ]
+    },
+    {
+      "word": {
+        "stem": "call",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "callis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "calle"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cup",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "cupi",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "cupis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "lent",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "lens",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "lentem"
+      ]
+    },
+    {
+      "word": {
+        "stem": "sepi",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "sepi",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "sepiam"
+      ]
+    },
+    {
+      "word": {
+        "stem": "suavi",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "suav",
+          "pos": "ADJ"
+        }
+      ],
+      "forms": [
+        "suavi"
+      ]
+    },
+    {
+      "word": {
+        "stem": "tribulis",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "tribul",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "tribulis",
+        "tribulisque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "acer",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "acerv",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "acervis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "attrit",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "atter",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "attritus"
+      ]
+    },
+    {
+      "word": {
+        "stem": "basi",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "basis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "basium"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cassis",
+        "pos": "N",
+        "mean_starts": "hunting"
+      },
+      "to": [
+        {
+          "stem": "cassis",
+          "pos": "N",
+          "mean_starts": "helmet"
+        }
+      ],
+      "forms": [
+        "cassis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "detract",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "detractor",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "detractor"
+      ]
+    },
+    {
+      "word": {
+        "stem": "evocat",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "evoc",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "evocati",
+        "evocatum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cam",
+        "pos": "N",
+        "mean_starts": "kind"
+      },
+      "to": [
+        {
+          "stem": "cam",
+          "pos": "N",
+          "mean_starts": "muzzle"
+        }
+      ],
+      "forms": [
+        "camum",
+        "camo"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cam",
+        "pos": "N",
+        "mean_starts": "small"
+      },
+      "to": [
+        {
+          "stem": "cam",
+          "pos": "N",
+          "mean_starts": "muzzle"
+        }
+      ],
+      "forms": [
+        "camum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "rep",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "reperi",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "repereris"
+      ]
+    },
+    {
+      "word": {
+        "stem": "sat",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "sat",
+          "pos": "N",
+          "mean_starts": "measure"
+        }
+      ],
+      "forms": [
+        "sata"
+      ]
+    },
+    {
+      "word": {
+        "stem": "ser",
+        "pos": "V",
+        "mean_starts": "sow"
+      },
+      "to": [
+        {
+          "stem": "sat",
+          "pos": "N",
+          "mean_starts": "measure"
+        }
+      ],
+      "forms": [
+        "sata"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cor",
+        "pos": "N",
+        "mean_starts": "north"
+      },
+      "to": [
+        {
+          "stem": "cor",
+          "pos": "N",
+          "mean_starts": "kor"
+        }
+      ],
+      "forms": [
+        "corum",
+        "cori",
+        "coros",
+        "coro"
+      ]
+    },
+    {
+      "word": {
+        "stem": "agoni",
+        "pos": "N",
+        "mean_starts": "victim"
+      },
+      "to": [
+        {
+          "stem": "agoni",
+          "pos": "N",
+          "mean_starts": "agony"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "inst",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "instans",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "instans",
+        "instantis",
+        "instanti",
+        "instante"
+      ]
+    },
+    {
+      "word": {
+        "stem": "inst",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "instanti",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "instantia",
+        "instantiam",
+        "instantiae"
+      ]
+    },
+    {
+      "word": {
+        "stem": "instans",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "instans",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "instans",
+        "instantis",
+        "instanti",
+        "instante"
+      ]
+    },
+    {
+      "word": {
+        "stem": "adol",
+        "pos": "V",
+        "mean_starts": "fawn"
+      },
+      "to": [],
+      "forms": [
+        "adoletur"
+      ]
+    },
+    {
+      "word": {
+        "stem": "mist",
+        "pos": "N"
+      },
+      "to": [],
+      "forms": [
+        "commistum",
+        "commista",
+        "commistae"
+      ]
+    },
+    {
+      "word": {
+        "stem": "acer",
+        "pos": "ADJ"
+      },
+      "to": [],
+      "forms": [
+        "acervis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "Palati",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "palati",
+          "pos": "N"
+        }
       ]
     }
   ]
