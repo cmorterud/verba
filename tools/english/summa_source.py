@@ -2,8 +2,9 @@
 # Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 """The sources of the English beside the Summa (see README.md here): the transcription, the scanned printings of
 1913-1929 it is held to, and the reading of each into articles. Used by build_summa.py and compare_summa.py."""
-import hashlib, os, re, sys, urllib.request
+import hashlib, json, os, re, sys, urllib.request
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 ORD = ("FIRST SECOND THIRD FOURTH FIFTH SIXTH SEVENTH EIGHTH NINTH TENTH ELEVENTH TWELFTH THIRTEENTH FOURTEENTH "
        "FIFTEENTH SIXTEENTH SEVENTEENTH EIGHTEENTH").split()
 # part -> (archive.org item, file, SHA-256)
@@ -39,6 +40,17 @@ VOLUMES = [
     ("suppl", 69, 86, 1921, ["summatheologi20thom", "summatheologicao0020thom_q5p9", "summatheologicao0020thom", "summatheologicao36thom", "summatheologicao20thomuoft", "bwb_S0-BMB-665"]),
     ("suppl", 87, 99, 1922, ["summatheologicao0000unse_f4n0", "bwb_S0-BMB-668", "summatheologicao0021thom", "summatheologicao37thom", "summatheologi21thom", "sumatheologicaof0021unse"]),
 ]
+# Of these, the scans whose title page or its back prints no year before 1931: undated impressions, and reprints of 1941
+# and 1942. They helped to settle what the OCR misreads, but a word or a reference that only they have is not proved.
+NOT_PROOF = set("""summatheologic01thom summatheologi01thom summatheologi02thom summatheologi03thom summatheologicao003thom
+    summatheologica03thom summatheologicao04thom summatheologicao004thom summatheologi04thom thesummatheologi04thomuoft
+    summatheologicao05thomuoft summatheologicao05thom in.ernet.dli.2015.52352 thesummatheologi05thomuoft
+    summatheologicao0007fath in.ernet.dli.2015.188904 summatheologicao223thom summatheologicao11thomuoft summatheologi11thom
+    summatheologicao224thom summatheologicao0013thom summatheologicao225thom summatheologicao13thomuoft summatheologi14thom
+    summatheologicao226thom bwb_S0-BMB-670""".split())
+
+
+def proof(vol): return [item for item in vol[4] if item not in NOT_PROOF]
 
 
 def fetched(d, item, name, sha=None):
@@ -113,4 +125,22 @@ def put_right(t, fixes, at):
         while b < min(len(old), len(new)) - a and old[-1 - b] == new[-1 - b]: b += 1
         edits.append((i + a, i + len(old) - b, new[a:len(new) - b]))
     for a, b, new in sorted(edits, reverse=True): t = t[:a] + new + t[b:]
+    return t
+
+
+# The corrections, in the order they are made: each file's are looked for in the text as the one before leaves it.
+CORRECTIONS = ["summa-corrections.json", "summa-by-hand.json", "summa-references.json"]
+
+
+def corrections():
+    """[{section: [[old, new], ...]}, ...], one for each file"""
+    out = []
+    for name in CORRECTIONS:
+        with open(os.path.join(HERE, name), encoding="utf8") as f: out.append(json.load(f))
+    return out
+
+
+def put_all_right(t, fixes, at):
+    """the section with all its corrections, which are taken out of fixes"""
+    for f in fixes: t = put_right(t, f.pop(at, []), at)
     return t

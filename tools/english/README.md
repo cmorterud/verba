@@ -93,6 +93,7 @@ python3 -I tools/english/build_summa.py              # summa/en/, from the sourc
 python3 -I tools/english/compare_summa.py            # the corrected text against the scanned printings
 python3 -I tools/english/compare_summa.py --fixes    # makes summa-corrections.json again
 python3 -I tools/english/compare_summa.py --unproved # makes summa-not-in-scans.json again
+python3 -I tools/english/summa_references.py         # makes summa-references-left.json again
 ```
 
 ## Where the text comes from
@@ -112,33 +113,34 @@ python3 -I tools/english/compare_summa.py --unproved # makes summa-not-in-scans.
 
 In the United States, everything published before 1931 is out of copyright. The translation came out in volumes, by R. & T. Washbourne (later Burns Oates & Washbourne) in London and Benziger Brothers in New York. For each volume a scan whose own pages carry a date before 1931 was looked at:
 
-| Part, questions | Date (link: the page that prints it) | Scan | Words in the same place | Scans compared |
-|---|---|---|---|---|
-| I, 1-26 | [1920, second and revised edition](https://iiif.archive.org/iiif/summatheologicao011thom$9/full/1200,/0/default.jpg) | [summatheologicao011thom](https://archive.org/details/summatheologicao011thom) | 99.1% | 3 |
-| I, 27-49 | [1921, second and revised edition](https://iiif.archive.org/iiif/summatheologicao0002unse$9/full/1200,/0/default.jpg) | [summatheologicao0002unse](https://archive.org/details/summatheologicao0002unse) | 99.6% | 3 |
-| I, 50-74 | [1922, second and revised edition](https://iiif.archive.org/iiif/summatheologicao0003unse$7/full/1200,/0/default.jpg) | [summatheologicao0003unse](https://archive.org/details/summatheologicao0003unse) | 99.6% | 5 |
-| I, 75-102 | [1922, second and revised edition](https://iiif.archive.org/iiif/summatheologicao0004thom$7/full/1200,/0/default.jpg) | [summatheologicao0004thom](https://archive.org/details/summatheologicao0004thom) | 99.6% | 5 |
-| I, 103-119 | [1922](https://iiif.archive.org/iiif/summatheologicao0005thom$9/full/1200,/0/default.jpg) | [summatheologicao0005thom](https://archive.org/details/summatheologicao0005thom) | 99.6% | 5 |
-| I-II, 1-48 | first published 1914, second edition 1927 (on the [back of the title page](https://iiif.archive.org/iiif/summatheologicao0006thom$6/full/1200,/0/default.jpg)) | [summatheologicao0006thom](https://archive.org/details/summatheologicao0006thom) | 99.5% | 5 |
-| I-II, 49-89 | first published 1915, second edition 1927 (on the [back of the title page](https://iiif.archive.org/iiif/summatheologicao0007thom$8/full/1200,/0/default.jpg)) | [summatheologicao0007thom](https://archive.org/details/summatheologicao0007thom) | 99.6% | 3 |
-| I-II, 90-114 | [1915](https://iiif.archive.org/iiif/summatheologi08thom$7/full/1200,/0/default.jpg) | [summatheologi08thom](https://archive.org/details/summatheologi08thom) | 98.7% | 2 |
-| II-II, 1-46 | [1917](https://iiif.archive.org/iiif/summatheologi09thom$9/full/1200,/0/default.jpg) | [summatheologi09thom](https://archive.org/details/summatheologi09thom) | 98.7% | 4 |
-| II-II, 47-79 | [1929](https://iiif.archive.org/iiif/summatheologicao0010thom$9/full/1200,/0/default.jpg) | [summatheologicao0010thom](https://archive.org/details/summatheologicao0010thom) | 99.2% | 3 |
-| II-II, 80-100 | [1922](https://iiif.archive.org/iiif/summatheologicao0000stth$9/full/1200,/0/default.jpg) | [summatheologicao0000stth](https://archive.org/details/summatheologicao0000stth) | 98.6% | 5 |
-| II-II, 101-140 | [1922](https://iiif.archive.org/iiif/summatheologicao12thomuoft$9/full/1200,/0/default.jpg) | [summatheologicao12thomuoft](https://archive.org/details/summatheologicao12thomuoft) | 98.9% | 5 |
-| II-II, 141-170 | [1921](https://iiif.archive.org/iiif/summatheologicas0000stth_p8v6$9/full/1200,/0/default.jpg) | [summatheologicas0000stth_p8v6](https://archive.org/details/summatheologicas0000stth_p8v6) | 98.7% | 5 |
-| II-II, 171-189 | [1922](https://iiif.archive.org/iiif/summatheologicas0000stth$7/full/1200,/0/default.jpg) | [summatheologicas0000stth](https://archive.org/details/summatheologicas0000stth) | 97.7% | 5 |
-| III, 1-26 | [1913](https://iiif.archive.org/iiif/bwb_S0-BMB-880$7/full/1200,/0/default.jpg) | [bwb_S0-BMB-880](https://archive.org/details/bwb_S0-BMB-880) | 98.9% | 5 |
-| III, 27-59 | [1914](https://iiif.archive.org/iiif/summatheologicao00thomuoft$7/full/1200,/0/default.jpg) | [summatheologicao00thomuoft](https://archive.org/details/summatheologicao00thomuoft) | 98.7% | 5 |
-| III, 60-83 | [1914](https://iiif.archive.org/iiif/summatheologicao17thomuoft$7/full/1200,/0/default.jpg) | [summatheologicao17thomuoft](https://archive.org/details/summatheologicao17thomuoft) | 99.5% | 5 |
-| III, 84-90 | [1917](https://iiif.archive.org/iiif/summatheologicao18thomuoft$7/full/1200,/0/default.jpg) | [summatheologicao18thomuoft](https://archive.org/details/summatheologicao18thomuoft) | 99.3% | 4 |
+| Part, questions | Date (link: the page that prints it) | Scan | Words in the same place | Dated scans | Other scans |
+|---|---|---|---|---|---|
+| I, 1-26 | [1920, second and revised edition](https://iiif.archive.org/iiif/summatheologicao011thom$9/full/1200,/0/default.jpg) | [summatheologicao011thom](https://archive.org/details/summatheologicao011thom) | 99.2% | 1 | 2 |
+| I, 27-49 | [1921, second and revised edition](https://iiif.archive.org/iiif/summatheologicao0002unse$9/full/1200,/0/default.jpg) | [summatheologicao0002unse](https://archive.org/details/summatheologicao0002unse) | 99.7% | 2 | 1 |
+| I, 50-74 | [1922, second and revised edition](https://iiif.archive.org/iiif/summatheologicao0003unse$7/full/1200,/0/default.jpg) | [summatheologicao0003unse](https://archive.org/details/summatheologicao0003unse) | 99.7% | 2 | 3 |
+| I, 75-102 | [1922, second and revised edition](https://iiif.archive.org/iiif/summatheologicao0004thom$7/full/1200,/0/default.jpg) | [summatheologicao0004thom](https://archive.org/details/summatheologicao0004thom) | 99.6% | 1 | 4 |
+| I, 103-119 | [1922](https://iiif.archive.org/iiif/summatheologicao0005thom$9/full/1200,/0/default.jpg) | [summatheologicao0005thom](https://archive.org/details/summatheologicao0005thom) | 99.7% | 3 | 2 |
+| I-II, 1-48 | first published 1914, second edition 1927 (on the [back of the title page](https://iiif.archive.org/iiif/summatheologicao0006thom$6/full/1200,/0/default.jpg)) | [summatheologicao0006thom](https://archive.org/details/summatheologicao0006thom) | 99.6% | 3 | 2 |
+| I-II, 49-89 | first published 1915, second edition 1927 (on the [back of the title page](https://iiif.archive.org/iiif/summatheologicao0007thom$8/full/1200,/0/default.jpg)) | [summatheologicao0007thom](https://archive.org/details/summatheologicao0007thom) | 99.7% | 2 | 1 |
+| I-II, 90-114 | [1915](https://iiif.archive.org/iiif/summatheologi08thom$7/full/1200,/0/default.jpg) | [summatheologi08thom](https://archive.org/details/summatheologi08thom) | 98.9% | 2 | 0 |
+| II-II, 1-46 | [1917](https://iiif.archive.org/iiif/summatheologi09thom$9/full/1200,/0/default.jpg) | [summatheologi09thom](https://archive.org/details/summatheologi09thom) | 99.0% | 3 | 1 |
+| II-II, 47-79 | [1929](https://iiif.archive.org/iiif/summatheologicao0010thom$9/full/1200,/0/default.jpg) | [summatheologicao0010thom](https://archive.org/details/summatheologicao0010thom) | 99.3% | 3 | 0 |
+| II-II, 80-100 | [1922](https://iiif.archive.org/iiif/summatheologicao0000stth$9/full/1200,/0/default.jpg) | [summatheologicao0000stth](https://archive.org/details/summatheologicao0000stth) | 99.0% | 2 | 3 |
+| II-II, 101-140 | [1922](https://iiif.archive.org/iiif/summatheologicao12thomuoft$9/full/1200,/0/default.jpg) | [summatheologicao12thomuoft](https://archive.org/details/summatheologicao12thomuoft) | 99.1% | 4 | 1 |
+| II-II, 141-170 | [1921](https://iiif.archive.org/iiif/summatheologicas0000stth_p8v6$9/full/1200,/0/default.jpg) | [summatheologicas0000stth_p8v6](https://archive.org/details/summatheologicas0000stth_p8v6) | 98.9% | 2 | 3 |
+| II-II, 171-189 | [1922](https://iiif.archive.org/iiif/summatheologicas0000stth$7/full/1200,/0/default.jpg) | [summatheologicas0000stth](https://archive.org/details/summatheologicas0000stth) | 98.1% | 3 | 2 |
+| III, 1-26 | [1913](https://iiif.archive.org/iiif/bwb_S0-BMB-880$7/full/1200,/0/default.jpg) | [bwb_S0-BMB-880](https://archive.org/details/bwb_S0-BMB-880) | 99.1% | 5 | 0 |
+| III, 27-59 | [1914](https://iiif.archive.org/iiif/summatheologicao00thomuoft$7/full/1200,/0/default.jpg) | [summatheologicao00thomuoft](https://archive.org/details/summatheologicao00thomuoft) | 99.0% | 4 | 1 |
+| III, 60-83 | [1914](https://iiif.archive.org/iiif/summatheologicao17thomuoft$7/full/1200,/0/default.jpg) | [summatheologicao17thomuoft](https://archive.org/details/summatheologicao17thomuoft) | 99.7% | 5 | 0 |
+| III, 84-90 | [1917](https://iiif.archive.org/iiif/summatheologicao18thomuoft$7/full/1200,/0/default.jpg) | [summatheologicao18thomuoft](https://archive.org/details/summatheologicao18thomuoft) | 99.5% | 4 | 0 |
 
 "Words in the same place" is the share of the text's words, as the site shows them, that stand in the same place in that scan. The scans' text is raw OCR, so its misreadings, British spellings and differently printed references count against the match. All the scans used are listed in `VOLUMES` in [`summa_source.py`](summa_source.py).
 
-Two things to know:
+Three things to know:
 
 1. **Later editions were not used as proof.** Some volumes were revised again. The revised [II-II, 171-189](https://archive.org/details/thesummatheologi14aquiuoft) is dated 1934, too late for the rule above, and the second editions of III, 1-26 and III, 27-59 have no year on the title page. Those three volumes are held to the printings of 1922, 1913 and 1914 instead.
-2. **Only the United States was checked.** The title pages name no single translator, only "Fathers of the English Dominican Province", so the rule of the author's life and 70 years more, as in Britain and the European Union, was not worked out.
+2. **Only dated scans count as proof.** "Dated scans" are those whose own pages print a year before 1931. "Other scans" print no year, or are reprints of 1941 or 1942 (`NOT_PROOF` in `summa_source.py`). They helped to find typing slips, but no word or reference is called proved because only they have it. This matters: one undated copy of II-II, 1-46 has a later text, and it had hidden about 400 references and some rewordings that the scans dated 1917 don't have. Those now follow the 1917 scans.
+3. **Only the United States was checked.** The title pages name no single translator, only "Fathers of the English Dominican Province", so the rule of the author's life and 70 years more, as in Britain and the European Union, was not worked out.
 
 ## What is changed
 
@@ -146,104 +148,30 @@ Every change to the transcription's words is written down:
 
 - **[`summa-corrections.json`](summa-corrections.json)**: 4,458 corrections in 3,436 paragraphs, each with the words before and after. They are the places where the scans of the dated printing agree on other words than the transcription: at least three scans of a volume that has five, or two where there are fewer. About a fifth are "It seems" for "It would seem". Where a whole passage was reworded, it is replaced as one piece.
 - **[`summa-by-hand.json`](summa-by-hand.json)**: 436 more, read from the scans' text one at a time: every other place where the text had words that no dated scan has.
+- **[`summa-references.json`](summa-references.json)**: 5,267 more in 4,169 paragraphs, nearly all in the references. The later printing had changed many of them: other numbers, "Ethic. v, 5" where the old printings have "loc. cit.", or a book named where they name none. Each now says what the dated scans say. The way numbers are written is the transcription's: "Matth. 5:3" for "Matth. v. 3", "Q. 14, A. 3" for "Q. XIV., A. 3".
 - **Added** (`ADDED` in [`build_summa.py`](build_summa.py)): the third objection of I, 76, 3 and the prologue of II-II, which the printings have and the transcription lacks.
 - **Left out** (`LEFT_OUT`): the reply to the third objection in III, 22, 2 and in II-II, 184, 5, which the printings of 1913 and 1922 don't have.
 - Footnotes and marks of italics are left out. A few words in square brackets, such as "[not]", are the transcriber's or the translators' own additions.
 
 ## What still differs from the old printings
 
-After the corrections, every word of the text was looked for in all the dated scans of its volume. In 3,635 places, out of about 2 million words, no scan has the word there. **[`summa-not-in-scans.json`](summa-not-in-scans.json)** lists them all. They were sorted, and those that are not plainly references were read against the scans' text. What is left is of these kinds, and none is a rewording:
+After the corrections the text was checked twice against the dated scans of each volume.
 
-- **References**, about 3,200 places: "Isa." for "Isaias", "Phys." for "Physic.", and the book, letter or canon by name where the old printings have "loc. cit." or give it in a footnote. The numbers in the references also follow the later printing. They were not checked one by one.
-- **Greek and Latin words**, about 215: the old printings have the Greek in Greek letters, which the scans' OCR can't read.
-- **Spelling and the OCR's misreadings**, about 200: "ecstasy" for "extasy", "Judah" for "Juda", "color" for "colour".
-- **Single words in square brackets**, about 10, such as "[not]": the transcriber's repairs of what looks like a misprint.
+**The references.** [`summa_references.py`](summa_references.py) looks up every reference by its names and by the value of its numbers. Of the 21,507 references, 21,245 stand in a dated scan as they do in the text. The other 262 are in **[`summa-references-left.json`](summa-references-left.json)**, each with what the scans have there. They are:
+
+- mostly places where the scans' OCR is too poor to read the reference;
+- references that the old printings give in a footnote;
+- **misprints of the old printings, where the text keeps the right number.** John 17:3 (II-II, 1, 8), Matth. 12:32 (14, 3), Ps. 35:4 (15, 1), Ps. 30:2 (18, 2), Judith 9:17 (21, 2), Ezech. 44:25 (26, 10), Ps. 147:3 (29, 2), Ps. 34:13 (32, 3), Deut. 23:18 (32, 7), Job 33:15-17 (33, 7), Matth. 15:12 and 15:14 (43, 6 and 7), Matt. 22:15 (97, 1), John 3:14 (III, 18, 2) and 1 Cor. 11:25 (III, 78, 3). So too Augustine's Ep. lxxxii (II-II, 43, 6) and Q. 8 (III, 18, 3).
+
+**All other words.** `compare_summa.py --unproved` lists every word that no dated scan has in that place: **[`summa-not-in-scans.json`](summa-not-in-scans.json)**, 967 places out of about 2 million words. They were compared with the scans' text around them. No rewording was found among them. They are of these kinds:
+
+- **the OCR's misreadings**, such as "iiatural" for "natural". About a quarter are in I, 1-26, which has only one dated scan;
+- **Greek words**, which the old printings have in Greek letters that the OCR can't read;
+- **spelling**: "ecstasy" for "extasy", "color" for "colour", "aeviternity" for "æviternity".
+
+Two words in square brackets, "[no]" (I-II, 113, 8) and "[not]" (II-II, 129, 6), are the transcriber's repairs of what looks like a misprint.
 
 Two limits of this check. It finds words that were put in or changed, not words that were left out, and not a change of order. And it counts a word as proved if one dated scan has it, so where the printings of 1913 to 1929 differ among themselves the text may follow any of them. American spelling and quotation marks (the old printings have italics) are the transcription's throughout.
-
-## How it is lined up with the Latin
-
-- The printed copies number the sections as the Latin on the site does. The transcription leaves the numbers out, but starts a new paragraph at each section. `build_confessions.py` counts the paragraphs and lists the exceptions (`GOES_ON`, `STARTS`).
-- `compare_confessions.py` looks for each section's number in the scans: 446 of the 453 stand at the section's first words in at least two printings. The other seven (3.11, 8.1, 8.12, 10.1, 11.11, 12.19 and 13.23) are misprinted, misread or missing there, and were placed by the Latin.
-- The first and last words of every section were then read beside the Latin's. At seven places Pusey begins a section a sentence or more away from where the Latin does. The English is divided there as the Latin is (`MOVED`).
-- No section is without its English.
-
-## What is changed
-
-Every change to the transcription's words is written down:
-
-- **[`confessions-corrections.json`](confessions-corrections.json)** lists all 170 corrections, in 140 sections, each with the words before and after. They are typing slips, such as "malicious birth" for "malicious mirth" (3.6), "often" for "ten" and "to" for "lo". Nearly all are places where at least four of the six scans agree on another word; a few are plain misprints picked by hand.
-- **`build_confessions.py`** leaves out the file's header and end, joins the lines, and removes a stray ">" and stray spaces before closing quotation marks. It also divides the sections (`GOES_ON`, `STARTS`, `MOVED`), which changes no words.
-
-The transcription's modern spellings ("show" for "shew") are kept. Pusey's notes and Scripture references are not in it. Smaller slips may remain.
-
-# The English beside the Summa
-
-`summa/en/<part>-<question>.json` holds the translation by the Fathers of the English Dominican Province, in the wording of its printings of 1913 to 1929: one piece of English for 22,928 of the 22,960 paragraphs of the Latin in Parts I, I-II, II-II and III. **The Supplement has no English**: no transcription of it was found, only scans. The reader shows the English only when asked.
-
-```sh
-python3 -I tools/english/build_summa.py              # summa/en/, from the source below
-python3 -I tools/english/compare_summa.py            # the corrected text against the scanned printings
-python3 -I tools/english/compare_summa.py --fixes    # makes summa-corrections.json again
-python3 -I tools/english/compare_summa.py --unproved # makes summa-not-in-scans.json again
-```
-
-## Where the text comes from
-
-| Part | File | Project Gutenberg etext, released | SHA-256 |
-|---|---|---|---|
-| I | <https://archive.org/download/summatheologicap17611gut/17611.txt> | 17611, 26 January 2006 | `42c63460f754e61caeaf551d15142064fdafa597f682f220f3835f350ecf9630` |
-| I-II | <https://archive.org/download/summatheologicap17897gut/17897.txt> | 17897, 1 March 2006 | `0f4dd4447dc604fe18f5d4b308b4c2458103263dc7fa3f07b6b05c744d2c4f76` |
-| II-II | <https://archive.org/download/summatheologicap18755gut/18755-8.txt> | 18755, 4 July 2006 | `28bb30f1b07d4ef0219192cd7b6160745d7ea5b2cce46ad3f26cac757fd8bdd5` |
-| III | <https://archive.org/download/summatheologicap19950gut/19950.txt> | 19950, 28 November 2006 | `3730bef6765fe6b9ea927ade376614a282638ccb3c43e4260cc636b0eefde28a` |
-
-- The links are to the Internet Archive's copies, downloaded on 22 December 2026. The build stops if a file changes.
-- Each file says it was produced by Sandra K. Perry, with corrections by David McClamrock, from "the printed translation published by Benziger Brothers". It names no year. **It follows a later printing than the ones below**, because it has wording that they don't. So the text was not taken as it stands: it was put back to the wording of the dated printings (see "What is changed").
-- The site's pages don't use Project Gutenberg's name, and none of the files' own headers, notes, contents or licence text is copied.
-
-## Why it is in the public domain
-
-In the United States, everything published before 1931 is out of copyright. The translation came out in volumes, by R. & T. Washbourne (later Burns Oates & Washbourne) in London and Benziger Brothers in New York. For each volume a scan whose own pages carry a date before 1931 was looked at:
-
-| Part, questions | Date (link: the page that prints it) | Scan | Words in the same place | Scans compared |
-|---|---|---|---|---|
-| I, 1-26 | [1920, second and revised edition](https://iiif.archive.org/iiif/summatheologicao011thom$9/full/1200,/0/default.jpg) | [summatheologicao011thom](https://archive.org/details/summatheologicao011thom) | 99.1% | 3 |
-| I, 27-49 | [1921, second and revised edition](https://iiif.archive.org/iiif/summatheologicao0002unse$9/full/1200,/0/default.jpg) | [summatheologicao0002unse](https://archive.org/details/summatheologicao0002unse) | 99.6% | 3 |
-| I, 50-74 | [1922, second and revised edition](https://iiif.archive.org/iiif/summatheologicao0003unse$7/full/1200,/0/default.jpg) | [summatheologicao0003unse](https://archive.org/details/summatheologicao0003unse) | 99.6% | 5 |
-| I, 75-102 | [1922, second and revised edition](https://iiif.archive.org/iiif/summatheologicao0004thom$7/full/1200,/0/default.jpg) | [summatheologicao0004thom](https://archive.org/details/summatheologicao0004thom) | 99.6% | 5 |
-| I, 103-119 | [1922](https://iiif.archive.org/iiif/summatheologicao0005thom$9/full/1200,/0/default.jpg) | [summatheologicao0005thom](https://archive.org/details/summatheologicao0005thom) | 99.6% | 5 |
-| I-II, 1-48 | first published 1914, second edition 1927 (on the [back of the title page](https://iiif.archive.org/iiif/summatheologicao0006thom$6/full/1200,/0/default.jpg)) | [summatheologicao0006thom](https://archive.org/details/summatheologicao0006thom) | 99.5% | 5 |
-| I-II, 49-89 | first published 1915, second edition 1927 (on the [back of the title page](https://iiif.archive.org/iiif/summatheologicao0007thom$8/full/1200,/0/default.jpg)) | [summatheologicao0007thom](https://archive.org/details/summatheologicao0007thom) | 99.6% | 3 |
-| I-II, 90-114 | [1915](https://iiif.archive.org/iiif/summatheologi08thom$7/full/1200,/0/default.jpg) | [summatheologi08thom](https://archive.org/details/summatheologi08thom) | 98.7% | 2 |
-| II-II, 1-46 | [1917](https://iiif.archive.org/iiif/summatheologi09thom$9/full/1200,/0/default.jpg) | [summatheologi09thom](https://archive.org/details/summatheologi09thom) | 98.7% | 4 |
-| II-II, 47-79 | [1929](https://iiif.archive.org/iiif/summatheologicao0010thom$9/full/1200,/0/default.jpg) | [summatheologicao0010thom](https://archive.org/details/summatheologicao0010thom) | 99.2% | 3 |
-| II-II, 80-100 | [1922](https://iiif.archive.org/iiif/summatheologicao0000stth$9/full/1200,/0/default.jpg) | [summatheologicao0000stth](https://archive.org/details/summatheologicao0000stth) | 98.6% | 5 |
-| II-II, 101-140 | [1922](https://iiif.archive.org/iiif/summatheologicao12thomuoft$9/full/1200,/0/default.jpg) | [summatheologicao12thomuoft](https://archive.org/details/summatheologicao12thomuoft) | 98.9% | 5 |
-| II-II, 141-170 | [1921](https://iiif.archive.org/iiif/summatheologicas0000stth_p8v6$9/full/1200,/0/default.jpg) | [summatheologicas0000stth_p8v6](https://archive.org/details/summatheologicas0000stth_p8v6) | 98.7% | 5 |
-| II-II, 171-189 | [1922](https://iiif.archive.org/iiif/summatheologicas0000stth$7/full/1200,/0/default.jpg) | [summatheologicas0000stth](https://archive.org/details/summatheologicas0000stth) | 97.7% | 5 |
-| III, 1-26 | [1913](https://iiif.archive.org/iiif/bwb_S0-BMB-880$7/full/1200,/0/default.jpg) | [bwb_S0-BMB-880](https://archive.org/details/bwb_S0-BMB-880) | 98.9% | 5 |
-| III, 27-59 | [1914](https://iiif.archive.org/iiif/summatheologicao00thomuoft$7/full/1200,/0/default.jpg) | [summatheologicao00thomuoft](https://archive.org/details/summatheologicao00thomuoft) | 98.7% | 5 |
-| III, 60-83 | [1914](https://iiif.archive.org/iiif/summatheologicao17thomuoft$7/full/1200,/0/default.jpg) | [summatheologicao17thomuoft](https://archive.org/details/summatheologicao17thomuoft) | 99.5% | 5 |
-| III, 84-90 | [1917](https://iiif.archive.org/iiif/summatheologicao18thomuoft$7/full/1200,/0/default.jpg) | [summatheologicao18thomuoft](https://archive.org/details/summatheologicao18thomuoft) | 99.3% | 4 |
-
-"Words in the same place" is the share of the text's words, as the site shows them, that stand in the same place in that scan. The scans' text is raw OCR, so its misreadings, British spellings and differently printed references count against the match. All the scans used are listed in `VOLUMES` in [`summa_source.py`](summa_source.py).
-
-Two things to know:
-
-1. **Later editions were not used as proof.** Some volumes were revised again. The revised [II-II, 171-189](https://archive.org/details/thesummatheologi14aquiuoft) is dated 1934, too late for the rule above, and the second editions of III, 1-26 and III, 27-59 have no year on the title page. Those three volumes are held to the printings of 1922, 1913 and 1914 instead.
-2. **Only the United States was checked.** The title pages name no single translator, only "Fathers of the English Dominican Province", so the rule of the author's life and 70 years more, as in Britain and the European Union, was not worked out.
-
-## What is changed
-
-Every change to the transcription's words is written down:
-
-- **[`summa-corrections.json`](summa-corrections.json)**: 4,458 corrections in 3,436 paragraphs, each with the words before and after. They are the places where the scans of the dated printing agree on other words than the transcription: at least three scans of a volume that has five, or two where there are fewer. About a fifth are "It seems" for "It would seem". Where a whole passage was reworded, it is replaced as one piece.
-- **[`summa-by-hand.json`](summa-by-hand.json)**: 436 more, read from the scans' text one at a time: every other place where the text had words that no dated scan has.
-- **Added** (`ADDED` in [`build_summa.py`](build_summa.py)): the third objection of I, 76, 3 and the prologue of II-II, which the printings have and the transcription lacks.
-- **Left out** (`LEFT_OUT`): the reply to the third objection in III, 22, 2 and in II-II, 184, 5, which the printings of 1913 and 1922 don't have.
-- Footnotes and marks of italics are left out. A few words in square brackets, such as "[not]", are the transcriber's or the translators' own additions.
-
-What still differs from the old printings: American spelling ("honor"), the form of references ("as stated above (A. 1)" where some printings have "in the foregoing Article"; "Isa." for "Isaias"), quotation marks, and some single words and short phrases beside a reference. In about 350 more places the scans' text was too poor or too different to settle the wording, and the transcription's stands. Smaller slips may remain.
 
 ## How it is lined up with the Latin
 
