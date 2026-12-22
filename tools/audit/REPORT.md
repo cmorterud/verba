@@ -463,3 +463,21 @@ is not clearly common (se, sextus, semetipse, praesto, thalamus, colonus, etc.).
 Third batch: anima now reads "the soul / life" (Douay: soul 694, life 141 of 922 uses; the Greek psyche and
 Hebrew nephesh are ambiguous the same way). 7 words, 7,871 uses; `before-after-anima.txt`. Checked and left
 alone: spiritus (spirit 572, Holy Ghost 93, wind/breath 42 of 716), caro (flesh 375 of 382), cor (heart 1,007 of 1,031).
+
+## Recount of the two-sense words (Dec 2026)
+
+The second words above were chosen from five sampled verses each. `recount.py` counts every Vulgate verse against
+the Douay-Rheims. 23 entries changed, each with its count in the `why` of its correction; before/after in
+`before-after-recount.txt`. The counts cover the Vulgate only; Aquinas and the Confessions have no aligned English.
+
+- One sense is enough: virga "rod", ante "before", aetas "age", vanitas "vanity", immunditia "uncleanness",
+  demonstro "show", graviter "grievously".
+- Both kept, better words or order: a/ab/abs "from / by", aequus "equal / just", annuo "beckon / consent",
+  caedo "cut down / strike", committo "commit / join", decerno "decree / decide", inanis "vain / empty",
+  insto "be at hand / press on", invado "fall upon / seize", perficio "complete / perfect",
+  permaneo "continue / remain", tabula "tablet / board", vaco "be free / attend to".
+- Unchanged: usque, circa, impero, disciplina, signo, induco, comprehendo, animal, retro, fingo, mitigo, census, anima.
+- Few verses, so weaker evidence: census 7, mitigo 8, annuo 11, graviter 11, demonstro 14, vaco 17.
+
+The review also turned up English spelling faults, fixed in `english.js`: "commited", "begining", "forgeting",
+"compeled" now double the consonant, and "having been been glad" / "needing to be been free" lost the extra "been".

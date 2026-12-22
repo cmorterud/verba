@@ -53,6 +53,16 @@ test("scheduling: boxes rise on hits, drop to 0 on a miss, and the deck can run 
   assert.strictEqual(C.pick(all, 2, 0), null);
 });
 
+test("scheduling: saved words come before the list's next new word, after reviews that are due", () => {
+  const st = { w: {} }, saved = ["s:pascua, pascuae", 7];
+  assert.deepStrictEqual(C.pick(st, 500, 0, saved), { i: "s:pascua, pascuae", fresh: true });
+  C.grade(st, "s:pascua, pascuae", false, 0);
+  assert.deepStrictEqual(C.pick(st, 500, 1, saved), { i: 7, fresh: true });   // a saved word that is on the list
+  C.grade(st, 7, true, 1);
+  assert.deepStrictEqual(C.pick(st, 500, 2, saved), { i: 0, fresh: true });
+  assert.deepStrictEqual(C.pick(st, 500, 61e3, saved), { i: "s:pascua, pascuae", fresh: false });
+});
+
 test("examples.json: each example is a real Vulgate verse that holds its word, read as its headword", () => {
   const ex = JSON.parse(fs.readFileSync(path.join(ROOT, "examples.json"), "utf8"));
   const T = require("./lib/texts.js"), WL = require("../tools/wordlist.js");

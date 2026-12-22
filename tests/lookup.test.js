@@ -329,8 +329,10 @@ for (const [form, english] of [
 
 // Words with two common senses show both ("by / from"): the shared words stay, the differing ones are joined.
 for (const [form, english] of [
-  ["a", "by / from"], ["ab", "by / from"], ["ante", "in front of / before"], ["usque", "all the way / until"],
-  ["imperare", "to order / rule over"], ["permanere", "to last / remain"], ["disciplinae", "of the teaching / discipline"],
+  ["a", "from / by"], ["ab", "from / by"], ["ante", "before"], ["usque", "all the way / until"],
+  ["imperare", "to order / rule over"], ["permanere", "to continue / remain"], ["virga", "the rod (as the subject)"], ["tabulae", "of the tablet / board"],
+  // spelling and "be" phrases
+  ["committi", "to be committed / joined"], ["vacandum", "(needing) to be free / attended to"], ["disciplinae", "of the teaching / discipline"],
 ]) {
   test(`lookup: two senses ${form} reads "${english}"`, () => {
     assert.strictEqual(first(form).english, english);
@@ -353,3 +355,9 @@ for (const [word, not] of [["sum", "sumo, sumere, sumpsi, sumptus"], ["populus",
 test("lookup: a form that really is two words still offers both", () => {
   for (const w of ["vestrum", "cum", "os", "facies", "tribus"]) assert.ok(close(w).length > 1, w);
 });
+// Vulgate words Whitaker's dictionary lacks (tools/corrections.json "add"), and Clementine spellings
+// the spelling rules reach (quu for cu, y for i).
+for (const [form, english] of [["quendam", "certain"], ["superscriptio", "the inscription (as the subject)"], ["usquedum", "until"], ["abintus", "from within"],
+  ["nequissimi", "most wicked"], ["sequutæ", "having followed"], ["hyeme", "by/with/from the winter"], ["annunciasti", "you announced (or: you have announced)"],
+  ["Cyrino", "to/for Quirinius"], ["Elymas", "Elymas"]])
+  test(`lookup: ${form} is in the dictionary and reads "${english}"`, () => assert.strictEqual(first(form).english, english));

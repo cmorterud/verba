@@ -416,12 +416,42 @@ async function renderRead(verse) {
     $("rText").innerHTML = VerbaSite.chapterHTML(norm, b.id, c, data.ch[c - 1], unknownSet);
     $("rText").dataset.ch = key;
   }
+  addEnglishButtons();
   loadBreakdowns("bible", b.id);
   document.querySelectorAll("#rText .v.hl").forEach((el) => el.classList.remove("hl"));
   if (verse) {
     const el = document.getElementById("v" + verse);
     if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "center" }); }
   }
+}
+// "English" at the end of each verse shows the Douay-Rheims translation under it (bible/en/<book>.json,
+// tools/english/): hidden until asked for, so a reader can work the Latin out first, then check.
+const enBooks = new Map();
+function englishBook(id) {
+  if (!enBooks.has(id)) enBooks.set(id, getJSON("bible/en/" + id + ".json").catch((e) => { enBooks.delete(id); throw e; }));
+  return enBooks.get(id);
+}
+function addEnglishButtons() {
+  document.querySelectorAll("#rText .v[data-k]").forEach((p) => {
+    if (p.querySelector(".enb")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "enb"; b.lang = "en"; b.textContent = "English";
+    b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-label", "English for verse " + p.dataset.k.split(":")[1]);
+    p.append(" ", b);
+  });
+}
+async function toggleEnglish(btn) {
+  const p = btn.closest(".v"), next = p.nextElementSibling;
+  if (next && next.classList.contains("entr")) { next.remove(); btn.setAttribute("aria-expanded", "false"); return; }
+  const box = document.createElement("p");
+  box.className = "entr"; box.lang = "en"; box.textContent = "Loading…";
+  p.after(box);
+  btn.setAttribute("aria-expanded", "true");
+  try {
+    const t = (await englishBook(rBook))[p.dataset.k];
+    box.textContent = t || "The English copy used here doesn't have this verse.";
+  } catch (e) { box.textContent = "The English could not load. Tap again to retry."; }
 }
 function goChapter(delta) {
   if (!books) return;
@@ -630,6 +660,7 @@ function goScg(delta) {
 let selW = null;
 // Closing the popup while focus is inside it (its Close button, a link, Escape) puts focus back on the text it came from, so a keyboard reader isn't sent to the top of the page.
 function closePop() {
+  showJob(null);
   VerbaMarks.showPartner(null);
   const box = selW && selW.closest(".rtext"), inside = $("pop").contains(document.activeElement);
   $("pop").hidden = true; if (selW) selW.classList.remove("sel"); selW = null;
@@ -674,21 +705,35 @@ VerbaMarks.setContext((el) => ({ nb: neighbors(el), tag: el.closest("#gText, #sT
 // else from the rules' subjects and objects. Worked out once per paragraph, with the marks.
 const wantCache = new WeakMap();
 function sentenceWant(el) {
+  const at = wordPlace(el), c = at && sentenceCtx(el, at);
+  return (c && c.w[at.i]) || null;
+}
+// What the parse says the word is here, for the popup's choice of reading (casectx.js rescore): { pos, want }
+function sentencePick(el) {
+  const at = wordPlace(el), c = at && sentenceCtx(el, at);
+  return (c && c.t[at.i]) || null;
+}
+function sentenceCtx(el, at) {
   if (!window.VerbaCaseCtx || !en) return null;
   const para = el.closest("[data-k]:not(.w)");
   if (!para) return null;
-  const at = wordPlace(el);
-  const pf = at && parseFiles.get(at.text + "/" + at.book), pieces = pf && pf[at.k];
+  const pf = parseFiles.get(at.text + "/" + at.book), pieces = pf && pf[at.k];
   let c = wantCache.get(para);
   if (!c || c.parsed !== !!pieces) {
-    c = { parsed: !!pieces, w: [] };
+    c = { parsed: !!pieces, w: [], t: [] };
     try {
       const { words, punct } = paraWords(para);
       const rs = words.map((w) => VerbaBreakdown.readings(en, L, en.analyze(w)));
       const covered = new Array(words.length).fill(false);
       for (const p of pieces || []) {
         if (p.t.length !== p.w[1] - p.w[0] + 1 || p.w[1] >= words.length) continue;
-        VerbaCaseCtx.resolveParse(p.t, words.slice(p.w[0], p.w[1] + 1), rs.slice(p.w[0], p.w[1] + 1)).forEach((x, k) => { c.w[p.w[0] + k] = x; covered[p.w[0] + k] = true; });
+        const ws = words.slice(p.w[0], p.w[1] + 1), rds = rs.slice(p.w[0], p.w[1] + 1);
+        const wants = VerbaCaseCtx.resolveParse(p.t, ws, rds);
+        wants.forEach((x, k) => {
+          c.w[p.w[0] + k] = x;
+          c.t[p.w[0] + k] = { pos: p.t[k][2], want: VerbaCaseCtx.prepWant(p.t, ws, rds, wants, k) || x };
+          covered[p.w[0] + k] = true;
+        });
       }
       // sentences the parse leaves out: the rules (not on the verses of a parse, where they would second-guess it)
       for (let i = 0; i < words.length;) {
@@ -696,10 +741,10 @@ function sentenceWant(el) {
         if (!covered.slice(lo, hi + 1).some(Boolean)) VerbaCaseCtx.resolveAuto(VerbaBreakdown.auto(words, rs, punct, lo, hi), words, rs, c.w);
         i = hi + 1;
       }
-    } catch (e) { c.w = []; }
+    } catch (e) { c.w = []; c.t = []; }
     wantCache.set(para, c);
   }
-  return (at && c.w[at.i]) || null;
+  return c;
 }
 function tagAt(at) {
   const t = at && tagFiles.get(at.text + "/" + at.book);
@@ -730,7 +775,7 @@ function paraWords(para) {
   let last = -1;
   for (let n; (n = walk.nextNode());) {
     const el = n.parentElement;
-    if (el.closest(".bd, .vn, .lbl")) continue;
+    if (el.closest(".bd, .vn, .lbl, .enb")) continue;
     const w = el.closest(".w");
     if (w) last = ws.indexOf(w);
     else if (last >= 0) punct[last] += /[.;:?!]/.test(n.textContent) ? "." : /,/.test(n.textContent) ? "," : "";
@@ -835,7 +880,28 @@ function compoundTopHTML(word, c) {
     `<p class="pkind">${esc(c.label)} <span class="pg">(${esc(word)} + ${esc(c.aux)}: ${c.deponent ? "a deponent verb's perfect is made this way" : "Latin makes the perfect passive this way"})</span></p>` +
     `<p class="pg">from <b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
 }
-function popTopHTML(word, g) {
+// what the word is doing in its sentence (job.js), from the parse: { j, words, sure, line }
+function sentenceJob(span) {
+  const at = wordPlace(span);
+  if (!window.VerbaJob || !en || !at) return null;
+  const pf = parseFiles.get(at.text + "/" + at.book), pieces = pf && pf[at.k];
+  const p = pieces && pieces.find((x) => at.i >= x.w[0] && at.i <= x.w[1]);
+  if (!p || p.t.length !== p.w[1] - p.w[0] + 1) return null;
+  const para = [...span.closest("[data-k]:not(.w)").querySelectorAll(".w")];
+  const els = para.slice(p.w[0], p.w[1] + 1), words = els.map((w) => w.textContent);
+  if (words.length !== p.t.length) return null;
+  const j = VerbaJob.job(p.t, words, words.map((w) => VerbaBreakdown.readings(en, L, en.analyze(w))), at.i - p.w[0]);
+  return j && { j, els: j.parts.filter((x) => typeof x !== "string").map((x) => els[x.w]),
+    line: `<p class="pkind pjob">${VerbaBreakdown.termButton("job", "In this sentence")}${p.s === 0 ? ", probably" : ""}: ${VerbaJob.html(j, words)}</p>` };
+}
+// the words the popup's line names, marked in the text while it is open
+let jobEls = [];
+function showJob(els) {
+  jobEls.forEach((el) => el.classList.remove("joblink"));
+  jobEls = els || [];
+  jobEls.forEach((el) => el.classList.add("joblink"));
+}
+function popTopHTML(word, g, job) {
   const it = g.items.slice().sort((a, b) => b.score - a.score)[0];
   const d = L.describe(it, en);
   const hw = g.fam ? en.dictionaryForm(g.fam) : headword(it);
@@ -849,13 +915,24 @@ function popTopHTML(word, g) {
   const nounGender = it.x && it.x.pos === "N";
   let gram = shortGram({ tags: d.tags.filter((t) => !(nounGender && /^(masculine|feminine|neuter)$/.test(t.label))) });
   // the case's job, in plain words: "genitive singular (“of”)"
-  const cas = it.x && it.x.a && G.CASE_SHORT[it.x.a.case];
-  const job = cas ? ` <span class="pg">(${esc({ subject: "the subject", object: "the object" }[cas] || "“" + cas + "”")})</span>` : "";
+  const kase = it.x && it.x.a && it.x.a.case;
+  let cas = kase && G.CASE_SHORT[kase], english = d.english;
+  if (job && !VerbaJob.fits(job.j, kase)) job = null;
+  if (job && kase) {
+    // the line below says what the word is doing here, so the guess from its form alone goes: "the joy (as the
+    // subject)", and after a preposition "by/with/from the place"
+    if (job.j.kind === "speak" && kase === "NOM") { gram = gram.replace("nominative", "vocative"); cas = ""; }
+    if (cas === "subject" || cas === "object" || job.j.kind === "prep") cas = "";
+    english = english.replace(/ \(as the (subject|object)\)$/, "");
+    if (job.j.kind === "prep") english = english.replace(/^(by\/with\/from|to\/for) /, "");
+  }
+  const caseNote = cas ? ` <span class="pg">(${esc({ subject: "the subject", object: "the object" }[cas] || "“" + cas + "”")})</span>` : "";
   const mean = (g.fam ? g.fam.senses.map((x) => x.mean) : [it.u ? it.u.mean : it.e.mean]).join(";").split(/;/).map((x) => x.trim()).filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 3).join("; ");
   const from = norm(hw.text.split(/[ ,/]/)[0]) !== norm(word);
-  return `<p class="pbig">“${esc(d.english)}”</p>` +
+  return `<p class="pbig">“${esc(english)}”</p>` +
+    (job ? job.line : "") +
     `<p class="pkind"><b>${termLinks(esc(special ? special : (hw.note || "").split(",")[0]))}</b>${special ? ` <span class="pg">(${SPECIAL_W[special]})</span>` : ""}${termLinks(kindLinks(esc(special ? " · from a " + (hw.note || "") : (hw.note || "").split(",").slice(1).map((x) => "," + x).join(""))))}</p>` +
-    (gram ? `<p class="pkind">${termLinks(esc(gram))}${job}</p>` : "") +
+    (gram ? `<p class="pkind">${termLinks(esc(gram))}${caseNote}</p>` : "") +
     `<p class="pg">${from ? "from " : ""}<b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
 }
 // One short Vulgate verse per frequent headword (examples.json, tools/examples.js), shown under the
@@ -904,13 +981,54 @@ function couldBeHTML(opts) {
   return `<p class="pbig">${opts.map((o) => `“${esc(o.e)}”`).join(' <span class="pg">or</span> ')}</p>` +
     opts.map((o) => `<p class="pkind">“${esc(o.e)}”${o.f ? ` <span class="pg">is ${termLinks(esc(o.f))}</span>` : ""}</p>`).join("");
 }
-function popHTML(word, tag, nb, canBreak) {
+// "Save" keeps the dictionary word for the flashcards (cards.js), with the verse it was met in
+const POS_W = { N: "noun", V: "verb", ADJ: "adjective", ADV: "adverb", PREP: "preposition", CONJ: "conjunction", PRON: "pronoun", INTERJ: "interjection", NUM: "number", PACK: "pronoun" };
+const saveLabel = (on) => (on ? "★ Saved" : "☆ Save");
+function saveButton(it, fam) {
+  const hw = fam ? en.dictionaryForm(fam) : headword(it), e = fam || it.u || it.e;
+  if (!hw || !hw.text) return "";
+  const mean = fam ? fam.senses.map((x) => x.mean).join("; ") : cleanMean((it.u || it.e).mean);
+  const on = VerbaCards.isSaved(hw.text);
+  return `<button type="button" class="psave" data-save="${esc(hw.text)}" data-pos="${esc(POS_W[e.pos] || "")}" data-gloss="${esc(VerbaCards.shorten(mean))}" aria-pressed="${on}" aria-label="Save ${esc(hw.text.split(",")[0])} to your flashcards">${saveLabel(on)}</button>`;
+}
+// the text around a word, as it stands on the page: { c: "... Dominus regit me ...", a, b } (the word at c.slice(a, b))
+function contextOf(span) {
+  const para = span.closest("[data-k]:not(.w)"), walk = document.createTreeWalker(para, NodeFilter.SHOW_TEXT);
+  let t = "", a = 0, b = 0;
+  for (let n; (n = walk.nextNode());) {
+    if (n.parentElement.closest(".bd, .vn, .lbl, .enb")) continue;
+    if (span.contains(n)) { if (!b) a = t.length; b = (t + n.textContent).length; }
+    t += n.textContent;
+  }
+  // a long paragraph: some sixty letters on each side, cut between words
+  const lo = a > 80 ? t.indexOf(" ", a - 70) + 1 : 0, cut = t.length - b > 80 ? t.lastIndexOf(" ", b + 70) : t.length, hi = Math.max(cut, b);
+  const lead = t.slice(lo, a).replace(/\s+/g, " ").trimStart(), pre = (lo ? "… " : "") + lead;
+  return { c: pre + t.slice(a, b) + t.slice(b, hi).replace(/\s+/g, " ").trimEnd() + (hi < t.length ? " …" : ""), a: pre.length, b: pre.length + b - a };
+}
+function toggleSave(btn) {
+  const h = btn.dataset.save, on = !VerbaCards.isSaved(h);
+  if (!on) VerbaCards.unsave(h);
+  else {
+    const para = selW.closest("[data-k]:not(.w)"), vn = para.querySelector(".vn"), at = wordPlace(selW);
+    const title = { bible: "rTitle", confessions: "cTitle", summa: "sTitle", scg: "gTitle" }[at.text];
+    const n = vn ? vn.textContent.trim() : "";
+    VerbaCards.save({ h, p: btn.dataset.pos, g: btn.dataset.gloss, ...contextOf(selW), r: $(title).textContent + (n ? (at.text === "bible" ? ":" : ", ") + n : ""), u: vn ? vn.getAttribute("href") : "" });
+  }
+  btn.setAttribute("aria-pressed", on);
+  btn.textContent = saveLabel(on);
+}
+// tag: the word's context tag (tags.js); pick: what the sentence's parse says it is (sentencePick), where there is no tag
+// job: what it is doing in the sentence (sentenceJob)
+function popHTML(word, tag, nb, canBreak, pick, job) {
   let res = en.analyze(word);
-  const tagged = tag ? VerbaTags.apply(en, res, tag) : res;
-  const moved = tagged !== res;
+  const top0 = res[0];
+  let tagged = tag ? VerbaTags.apply(en, res, tag) : res;
+  if (!tag && pick) { const r = VerbaCaseCtx.rescore(res, pick.pos, pick.want); if (r !== res) tagged = r; }
+  const moved = tagged !== res && !(pick && !tag && VerbaTags.sig(en, tagged[0]) === VerbaTags.sig(en, top0));
   res = tagged;
   const n = norm(word);
-  let h = `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3 lang="la">${esc(word)}</h3>`;
+  const close = `<button type="button" class="px" data-popclose aria-label="Close">×</button>`;
+  let h = close + `<h3 lang="la">${esc(word)}</h3>`;
   if (!res.length) {
     h += nameSet && nameSet.has(n) || /^[A-Z]/.test(word) ? `<p class="pg">Probably a proper name. It is not in the dictionary.</p>` : `<p class="pg">Not in the dictionary.</p>`;
     const s = en.suggest(word, { max: 3, budgetMs: 150 });
@@ -920,8 +1038,9 @@ function popHTML(word, tag, nb, canBreak) {
     const top = groups[0].best;
     const show = shownGroups(groups).slice(0, 3);
     const cmp = nb && VerbaLookup.compound(res, nb);
+    if (canBreak) h = close + saveButton(cmp ? { e: cmp.r.e, u: cmp.r.u } : groups[0].items.slice().sort((a, b) => b.score - a.score)[0], !cmp && groups[0].fam) + `<h3 lang="la">${esc(word)}</h3>`;
     const opts = cmp ? null : couldBe(groups);
-    h += (cmp ? compoundTopHTML(word, cmp) : opts ? couldBeHTML(opts) : popTopHTML(word, groups[0])) + `<details class="pmore"><summary>More</summary>`;
+    h += (cmp ? compoundTopHTML(word, cmp) + (job && job.j.kind === "verb" ? job.line : "") : opts ? couldBeHTML(opts) + (job ? job.line : "") : popTopHTML(word, groups[0], job)) + `<details class="pmore"><summary>More</summary>`;
     h += show.map((g) => {
       const r = g.items[0];
       const hw = g.fam ? en.dictionaryForm(g.fam) : headword(r);
@@ -1090,17 +1209,27 @@ function agreementShow(span, pop) {
   const note = VerbaMarks.agreeNote(span, partner);
   if (note) { const at2 = pop.querySelector(".pscan"); if (at2) at2.insertAdjacentHTML("beforebegin", note); else pop.insertAdjacentHTML("beforeend", note); }
 }
+// On a phone the popup is a sheet over the foot of the screen: move the page up when it covers the verse
+// (as much of the verse as fits, and always the word itself).
+function clearOfPop(span, pop) {
+  const line = span.getBoundingClientRect(), para = span.closest("[data-k]:not(.w)");
+  const edge = window.innerHeight - pop.offsetHeight - 12;
+  const by = Math.min((para || span).getBoundingClientRect().bottom - edge, line.top - 12);
+  if (by > 0) window.scrollBy({ top: by, behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+}
 function openPop(span) {
   if (selW) selW.classList.remove("sel");
   selW = span;
   span.classList.add("sel");
   if (view === "conf") { const v = span.closest(".v"); if (v && v.id) { cSec = v.id.slice(1); saveConf(); } }
   const pop = $("pop");
-  pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), neighbors(span), !!wordPlace(span)) + scanSection(span)
+  const job = sentenceJob(span);
+  pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), neighbors(span), !!wordPlace(span), sentencePick(span), job) + scanSection(span)
     : `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3 lang="la">${esc(span.textContent)}</h3><p class="pg">Loading the dictionary…</p>`;
   pop.hidden = false;
   pop.setAttribute("aria-label", "Word lookup: " + span.textContent);
   announce(pop);
+  showJob(job && pop.querySelector(".pjob") ? job.els : null);
   agreementShow(span, pop);
   const det = pop.querySelector(".pscan");
   if (det) {
@@ -1109,7 +1238,7 @@ function openPop(span) {
     det.addEventListener("toggle", () => { scanOpen = det.open; try { localStorage.setItem("verba-scan", scanOpen ? "1" : "0"); } catch (e) {} if (det.open) load(); });
     if (det.open) load();
   }
-  if (window.matchMedia("(max-width:600px)").matches) return;
+  if (window.matchMedia("(max-width:600px)").matches) return clearOfPop(span, pop);
   const r = span.getBoundingClientRect();
   const host = pop.offsetParent ? pop.offsetParent.getBoundingClientRect() : { left: 0, top: 0 };
   const w = pop.offsetWidth;
@@ -1289,6 +1418,10 @@ document.addEventListener("click", (ev) => {
   if (!$("tip").hidden && !ev.target.closest("#tip")) hideTip(true);
   const wd = ev.target.closest("#rText .w, #cText .w, #sText .w, #gText .w");
   if (wd) { ev.stopPropagation(); if (selW === wd) return closePop(); return openPop(wd); }
+  const enb = ev.target.closest(".enb");
+  if (enb) return toggleEnglish(enb);
+  const sv = ev.target.closest("[data-save]");
+  if (sv && selW) return toggleSave(sv);
   if (ev.target.closest("[data-popclose]")) return closePop();
   const term = ev.target.closest("[data-term]");
   if (term) { ev.stopPropagation(); return toggleTerm(term); }
@@ -1365,7 +1498,7 @@ document.addEventListener("click", (ev) => {
 });
 document.addEventListener("toggle", (ev) => {
   const d = ev.target;
-  if (d.classList && d.classList.contains("forms") && d.open && !d.dataset.done) {
+  if (d.classList && d.classList.contains("forms") && d.open && d.dataset.e && !d.dataset.done) {
     d.dataset.done = "1";
     d.lastElementChild.innerHTML = tableHTML(entryById(+d.dataset.e), d.dataset.w);
   }

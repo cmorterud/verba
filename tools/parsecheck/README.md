@@ -67,3 +67,10 @@ The breakdown panel runs the same checks live for an AI parse (app.js `breakdown
   (6,020 words). About two thirds of the subjects and objects shown are confirmed.
 - **⚠ grammar break**: a hard rule of `parsecheck.js` fires; the words are underlined and the rule is named.
 - Anything else stays "read by an AI model", as before.
+
+## The popup's choice of reading
+
+`casectx.js` `rescore` uses the same parse to put a word's right reading first in the popup: readings of
+another part of speech or case lose points. `node tools/parsecheck/readings.js /tmp/proiel` measures it. Over the
+whole New Testament (101,161 words, 2026-12-21): right word and form 81.1% -> 93.9%, right word 96.3% -> 99.0%,
+"X or Y" popups 13.0% -> 4.4%. The held-out test part gives the same picture (94.3%).

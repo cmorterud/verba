@@ -212,7 +212,7 @@ function check(tokens, words, readings) {
   return flags;
 }
 
-const api = { check, cases, forms, SOFT, base };
+const api = { check, cases, forms, agree, SOFT, base };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else root.VerbaParseCheck = api;
 })(typeof window !== "undefined" ? window : this);
