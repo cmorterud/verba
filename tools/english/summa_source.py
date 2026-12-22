@@ -141,6 +141,8 @@ def corrections():
 
 
 def put_all_right(t, fixes, at):
-    """the section with all its corrections, which are taken out of fixes"""
-    for f in fixes: t = put_right(t, f.pop(at, []), at)
+    """the section with all its corrections, which are taken out of fixes. "at#2" is for the second section of that name"""
+    for f in fixes:
+        t = put_right(t, f.pop(at, []), at)
+        if at + "#2" in f: f[at] = f.pop(at + "#2")
     return t
