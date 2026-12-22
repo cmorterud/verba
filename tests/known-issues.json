@@ -1188,17 +1188,6 @@
     }
   },
   "scans": {
-    "map-count": {
-      "bible/vulgate-1914b/3rg": 1,
-      "bible/vulgate-1914b/act": 2,
-      "bible/vulgate-1914b/dt": 1,
-      "bible/vulgate-1914b/ez": 3,
-      "bible/vulgate-1914b/gn": 1,
-      "bible/vulgate-1914b/lc": 1,
-      "bible/vulgate-1914b/ps": 1,
-      "bible/vulgate-1914b/rom": 1,
-      "bible/vulgate-1914b/sir": 1
-    },
     "map-key": {
       "confessions/confessions/1": 21,
       "confessions/confessions/2": 11,
