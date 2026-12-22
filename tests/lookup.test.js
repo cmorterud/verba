@@ -33,6 +33,26 @@ const FORMS = [
   ["sum", "sum, esse, fui, futurus", "I am"],
   // James 1:13 intentator (Greek apeirastos): missing from Whitaker, read as an imperative of intento "point"
   ["intentator", "intentator, intentatoris", "the one who cannot be tempted (as the subject)"],
+  // Roman numerals in capitals (engine.js romanValue): "II" was read as "they", "III" had no reading at all
+  ["XLVI", "XLVI", "46"],
+  ["III", "III", "3"],
+  ["ii", "is, ea, id", "they"],
+  ["DI", "di", "the gods (as the subject)"],
+  // what the Greek and Hebrew of the wisdom books showed to be wrong (tools/batch/greek_wisdom.sh)
+  ["responsio", "responsio, responsionis", "the answer (as the subject)"],
+  ["processio", "processio, processionis", "the going forth (as the subject)"],
+  ["salutare", "salutare, salutaris", "the salvation (as the subject)"],
+  ["meritum", "meritum, meriti", "the merit (as the subject)"],
+  ["ubicumque", "ubicumque", "wherever"],
+  ["suavis", "suavis, suave", ""],
+  ["generis", "genus, generis", "of the kind"],
+  ["fundatur", "fundo, fundare, fundavi, fundatus", ""],
+  ["educere", "educo, educere, eduxi, eductus", "to lead out"],
+  ["palus", "palus, pali", "the stake (as the subject)"],
+  ["venialis", "venialis, veniale", "venial"],
+  ["successive", "successive", "one after another"],
+  ["comparatio", "comparatio, comparationis", "the comparison (as the subject)"],
+  ["murenulas", "murenula, murenulae", "the small chains (as the object)"],
   // what the Greek New Testament showed to be wrong (tools/batch, the greek job)
   ["tentator", "tentator, tentatoris", "the tempter (as the subject)"],
   ["palam", "palam", ""],

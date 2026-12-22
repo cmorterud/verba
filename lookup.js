@@ -21,7 +21,7 @@
     return (r.stem || "") + (r.ending || "") + (r.pack || "");
   }
   function headword(r) {
-    if (r.u) return { text: r.u.orig, note: { N: "noun", V: "verb", PRON: "pronoun", ADJ: "adjective" }[r.u.pos] || "" };
+    if (r.u) return { text: r.u.orig, note: { N: "noun", V: "verb", PRON: "pronoun", ADJ: "adjective", NUM: "Roman numeral" }[r.u.pos] || "" };
     return en.dictionaryForm(r.e, r.x);
   }
   function cleanMean(m) {
