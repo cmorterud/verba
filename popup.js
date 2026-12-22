@@ -37,7 +37,7 @@
       `<p class="pg">from <b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
   }
 
-  function popTopHTML(word, g, job) {
+  function popTopHTML(word, g, job, vocative) {
     const it = g.items.slice().sort((a, b) => b.score - a.score)[0];
     const d = L.describe(it, en);
     const hw = g.fam ? en.dictionaryForm(g.fam) : headword(it);
@@ -54,6 +54,8 @@
     const kase = it.x && it.x.a && it.x.a.case;
     let cas = kase && G.CASE_SHORT[kase], english = d.english;
     if (job && !VerbaJob.fits(job.j, kase)) job = null;
+    // the vocative has the nominative's form: in "Viri fratres" say what it is here
+    if (vocative && kase === "NOM") { gram = gram.replace("nominative", "vocative"); cas = ""; english = english.replace(/ \(as the subject\)$/, ""); }
     if (job && kase) {
       // the line below says what the word is doing here, so the guess from its form alone goes: "the joy (as the
       // subject)", and after a preposition "by/with/from the place"
@@ -128,13 +130,17 @@
     return `<button type="button" class="psave" data-save="${esc(hw.text)}" data-pos="${esc(POS_W[e.pos] || "")}" data-gloss="${esc(VerbaCards.shorten(mean))}" aria-pressed="${on}" aria-label="Save ${esc(hw.text.split(",")[0])} to your flashcards">${saveLabel(on)}</button>`;
   }
 
-  // tag: the word's context tag (tags.js); pick: what the sentence's parse says it is (sentencePick), where there is no tag
-  // job: what it is doing in the sentence (sentenceJob)
-  function popHTML(word, tag, nb, canBreak, pick, job) {
+  // canBreak: the word stands in a text, whose sentence can be broken down.
+  // here: what the sentence says of the word, or null. It comes from sentence.js popup(): tag, its context tag (tags.js); nb, the words
+  // beside it; pick, its part of speech and case by the parse and the cases the marks show; job, what it is doing.
+  function popHTML(word, here, canBreak) {
+    const { tag, nb, pick, job: does } = here || {};
+    const job = does && { j: does.j, line: `<p class="pkind pjob">${VerbaBreakdown.termButton("job", "In this sentence")}${does.sure ? "" : ", probably"}: ${does.html}</p>` };
     let res = en.analyze(word);
     const top0 = res[0];
     let tagged = tag ? VerbaTags.apply(en, res, tag) : res;
-    if (!tag && pick) { const r = VerbaCaseCtx.rescore(res, pick.pos, pick.want); if (r !== res) tagged = r; }
+    if (!tag && pick && pick.pos) { const r = VerbaCaseCtx.rescore(res, pick.pos, pick.want); if (r !== res) tagged = r; }
+    if (pick) tagged = VerbaCaseCtx.settle(tagged, pick.cases);
     const moved = tagged !== res && !((VerbaTags.isSure(tag) || (pick && !tag)) && VerbaTags.sig(en, tagged[0]) === VerbaTags.sig(en, top0));
     res = tagged;
     const n = norm(word);
@@ -151,7 +157,7 @@
       const cmp = nb && VerbaLookup.compound(res, nb);
       if (canBreak) h = close + saveButton(cmp ? { e: cmp.r.e, u: cmp.r.u } : groups[0].items.slice().sort((a, b) => b.score - a.score)[0], !cmp && groups[0].fam) + `<h3 lang="la">${esc(word)}</h3>`;
       const opts = cmp ? null : couldBe(groups);
-      h += (cmp ? compoundTopHTML(word, cmp) + (job && job.j.kind === "verb" ? job.line : "") : opts ? couldBeHTML(opts) + (job ? job.line : "") : popTopHTML(word, groups[0], job)) + `<details class="pmore"><summary>More</summary>`;
+      h += (cmp ? compoundTopHTML(word, cmp) + (job && job.j.kind === "verb" ? job.line : "") : opts ? couldBeHTML(opts) + (job ? job.line : "") : popTopHTML(word, groups[0], job, !!pick && String(pick.cases) === "VOC")) + `<details class="pmore"><summary>More</summary>`;
       h += show.map((g) => {
         const r = g.items[0];
         const hw = g.fam ? en.dictionaryForm(g.fam) : headword(r);

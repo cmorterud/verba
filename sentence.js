@@ -1,0 +1,92 @@
+// Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+// What each word of a paragraph is in its sentence: the one place where that is decided. The case colors
+// (marks.js), the popup's reading (popup.js) and its "In this sentence" line (job.js) all take their answer
+// from here, so they cannot tell a reader different things about the same word.
+//
+//   VerbaSentence.read(en, { words, punct, gap, pieces, tags, markTags }) -> para
+//     words, punct  the paragraph's words, and what follows each: "." (a stop), "," or ""
+//     gap           what else stands between a word and the next (true: they are not neighbors); punct if left out
+//     pieces        the paragraph's parses, bible/parse/<book>.json: [{ w: [first, last], t: [[head, rel, pos], ...] }]
+//     tags          its context tags { "<word index>": signature } (tags.js)
+//     markTags      the case marks always go by the tags (the Summas, whose tags were reviewed). Elsewhere the marks
+//                   alone are right more often (tools/parsecheck/cases.js --tags), and a tag counts only where
+//                   nothing else in the sentence speaks
+//   para.mark(i)    what the marks show: describe()'s answer (marks.js)
+//   para.popup(i)   what popHTML (popup.js) needs: { tag, nb, pick, job }
+//   para.job(i)     what the word is doing (job.js), with the words it names: { j, at: [indices], sure } or null
+//
+// The evidence, strongest first: the parse, where the verse has one; the subjects and objects the rules find
+// (casectx.js resolveAuto); a preposition just before the word; the dictionary's own order. No page is needed:
+// the page (app.js) and the tools and tests give it words.
+(function (root) {
+"use strict";
+const need = (name, file) => root[name] || require(file);
+const L = need("LatinEnglish", "./english.js");
+const Marks = need("VerbaMarks", "./marks.js");
+const Breakdown = need("VerbaBreakdown", "./breakdown.js");
+const Ctx = need("VerbaCaseCtx", "./casectx.js");
+const Job = need("VerbaJob", "./job.js");
+
+function read(en, { words, punct, gap = punct, pieces, tags, markTags }) {
+  tags = tags || {};
+  const n = words.length;
+  // every reading the dictionary gives each word, no tag applied
+  const readings = words.map((w) => { try { return Breakdown.readings(en, L, en.analyze(w)); } catch (e) { return []; } });
+  const want = new Array(n).fill(null), pos = new Array(n).fill(null), prep = new Array(n).fill(null), piece = new Array(n).fill(null);
+  try {
+    for (const p of pieces || []) {
+      const [lo, hi] = p.w;
+      if (p.t.length !== hi - lo + 1 || hi >= n) continue;
+      const ws = words.slice(lo, hi + 1), rs = readings.slice(lo, hi + 1), wants = Ctx.resolveParse(p.t, ws, rs);
+      wants.forEach((x, k) => { want[lo + k] = x; pos[lo + k] = p.t[k][2]; prep[lo + k] = Ctx.prepWant(p.t, ws, rs, wants, k); piece[lo + k] = p; });
+    }
+    // sentences the parse leaves out: the rules (not on the verses of a parse, where they would second-guess it)
+    for (let i = 0; i < n;) {
+      const [lo, hi] = Breakdown.sentenceSpan(punct, i);
+      if (!piece.slice(lo, hi + 1).some(Boolean)) Ctx.resolveAuto(Breakdown.auto(words, readings, punct, lo, hi), words, readings, want);
+      i = hi + 1;
+    }
+  } catch (e) { want.fill(null); pos.fill(null); prep.fill(null); }
+
+  // the words just after and before, with nothing between them; .before: the one before that
+  // ("facta sunt" is one verb; in "facta sunt intellecta" sunt goes with facta)
+  function neighbors(i) {
+    const nb = [i + 1 < n && !gap[i] ? words[i + 1] : "", i > 0 && !gap[i - 1] ? words[i - 1] : ""];
+    nb.before = nb[1] && i > 1 && !gap[i - 2] ? words[i - 2] : "";
+    return nb;
+  }
+  const marks = new Array(n);
+  function mark(i) {
+    if (marks[i] === undefined) {
+      const ctx = { nb: neighbors(i), tag: (markTags && tags[i]) || null, want: want[i], parsed: !!piece[i], pos: pos[i] };
+      try {
+        let m = Marks.describe(words[i], en, ctx);
+        // no parse, rule or preposition says anything here: a tag that differs from the dictionary's first word
+        // knows more than it does ("dii" is "the gods", not "of the day")
+        if (tags[i] && !ctx.tag && m && !want[i] && !Marks.prepCase(words[i], ctx, en) && !Marks.twoCase(words[i], ctx, en)) {
+          const t = Marks.describe(words[i], en, { ...ctx, tag: tags[i] });
+          if (t && !m.compound && (!!t.verb !== !!m.verb || (t.cases.length && !t.cases.some((c) => m.cases.includes(c))))) m = t;
+        }
+        marks[i] = m;
+      } catch (e) { marks[i] = null; }
+    }
+    return marks[i];
+  }
+  function job(i) {
+    const p = piece[i];
+    if (!p) return null;
+    const lo = p.w[0], j = Job.job(p.t, words.slice(lo, p.w[1] + 1), readings.slice(lo, p.w[1] + 1), i - lo);
+    return j && { j, at: j.parts.filter((x) => typeof x !== "string").map((x) => lo + x.w), html: Job.html(j, words.slice(lo, p.w[1] + 1)), sure: p.s !== 0 };
+  }
+  function popup(i) {
+    const m = mark(i);
+    // cases: what the marks say the word can be here, or "verb"; the popup's first reading is one of them (settle)
+    return { tag: tags[i] || null, nb: neighbors(i), pick: { pos: pos[i], want: prep[i] || want[i], cases: m && (m.verb && !m.compound ? "verb" : m.cases) }, job: job(i) };
+  }
+  return { words, readings, mark, popup, job };
+}
+
+const api = { read };
+root.VerbaSentence = api;
+if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);

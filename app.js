@@ -435,69 +435,23 @@ function loadTags(text, book) {
     getJSON(text + "/tags/" + book + ".json").then((t) => { tagFiles.set(k, t); VerbaMarks.refresh(); }, () => {});
   }
 }
-// The words just after and before a word in its sentence (no punctuation between): "facta"
-// followed by "sunt" is one verb, "they were made".
-function neighbors(span) {
-  const step = (el, dir) => {
-    let n = el && el[dir];
-    while (n && n.nodeType === 3 && !n.textContent.trim()) n = n[dir];
-    return n && n.nodeType === 1 && n.classList.contains("w") ? n : null;
-  };
-  const next = step(span, "nextSibling"), prev = step(span, "previousSibling");
-  const out = [next ? next.textContent : "", prev ? prev.textContent : ""];
-  // the word before the previous one: in "facta sunt intellecta", sunt goes with facta
-  const before = prev && step(prev, "previousSibling");
-  out.before = before ? before.textContent : "";
-  return out;
-}
-// what the case marks need to know about a word's place (marks.js). The tags of the Confessions and the Bible are left
-// out: they were not reviewed, and the marks alone are right more often (tools/parsecheck/cases.js --tags)
-VerbaMarks.setContext((el) => ({ nb: neighbors(el), tag: el.closest("#gText, #sText") ? tagAt(wordPlace(el)) : null, want: sentenceWant(el) }));
-// What the sentence says each word's case is (casectx.js): from the model's parse where the verse has one,
-// else from the rules' subjects and objects. Worked out once per paragraph, with the marks.
-const wantCache = new WeakMap();
-function sentenceWant(el) {
-  const at = wordPlace(el), c = at && sentenceCtx(el, at);
-  return (c && c.w[at.i]) || null;
-}
-// What the parse says the word is here, for the popup's choice of reading (casectx.js rescore): { pos, want }
-function sentencePick(el) {
-  const at = wordPlace(el), c = at && sentenceCtx(el, at);
-  return (c && c.t[at.i]) || null;
-}
-function sentenceCtx(el, at) {
-  if (!window.VerbaCaseCtx || !en) return null;
-  const para = el.closest("[data-k]:not(.w)");
-  if (!para) return null;
-  const pf = parseFiles.get(at.text + "/" + at.book), pieces = pf && pf[at.k];
-  let c = wantCache.get(para);
-  if (!c || c.parsed !== !!pieces) {
-    c = { parsed: !!pieces, w: [], t: [] };
-    try {
-      const { words, punct } = paraWords(para);
-      const rs = words.map((w) => VerbaBreakdown.readings(en, L, en.analyze(w)));
-      const covered = new Array(words.length).fill(false);
-      for (const p of pieces || []) {
-        if (p.t.length !== p.w[1] - p.w[0] + 1 || p.w[1] >= words.length) continue;
-        const ws = words.slice(p.w[0], p.w[1] + 1), rds = rs.slice(p.w[0], p.w[1] + 1);
-        const wants = VerbaCaseCtx.resolveParse(p.t, ws, rds);
-        wants.forEach((x, k) => {
-          c.w[p.w[0] + k] = x;
-          c.t[p.w[0] + k] = { pos: p.t[k][2], want: VerbaCaseCtx.prepWant(p.t, ws, rds, wants, k) || x };
-          covered[p.w[0] + k] = true;
-        });
-      }
-      // sentences the parse leaves out: the rules (not on the verses of a parse, where they would second-guess it)
-      for (let i = 0; i < words.length;) {
-        const [lo, hi] = VerbaBreakdown.sentenceSpan(punct, i);
-        if (!covered.slice(lo, hi + 1).some(Boolean)) VerbaCaseCtx.resolveAuto(VerbaBreakdown.auto(words, rs, punct, lo, hi), words, rs, c.w);
-        i = hi + 1;
-      }
-    } catch (e) { c.w = []; c.t = []; }
-    wantCache.set(para, c);
+// What each word of a paragraph is in its sentence (sentence.js), for the case marks and the popup alike:
+// worked out once per paragraph, and again when its parse or tags arrive. { s, at, words: [elements] } or null
+const sentences = new WeakMap();
+function sentenceOf(el) {
+  const at = en && wordPlace(el);
+  if (!at) return null;
+  const para = el.closest("[data-k]:not(.w)"), key = at.text + "/" + at.book;
+  const pieces = (parseFiles.get(key) || {})[at.k], tags = (tagFiles.get(key) || {})[at.k];
+  let c = sentences.get(para);
+  if (!c || c.pieces !== pieces || c.tags !== tags) {
+    const { words, punct, gap } = paraWords(para);
+    c = { pieces, tags, s: VerbaSentence.read(en, { words, punct, gap, pieces, tags, markTags: at.text === "summa" || at.text === "scg" }) };
+    sentences.set(para, c);
   }
-  return c;
+  return { s: c.s, at, words: [...para.querySelectorAll(".w")] };
 }
+VerbaMarks.setContext((el) => { const x = sentenceOf(el); return x ? x.s.mark(x.at.i) : undefined; });
 function tagAt(at) {
   const t = at && tagFiles.get(at.text + "/" + at.book);
   return (t && t[at.k] && t[at.k][at.i]) || null;
@@ -530,18 +484,22 @@ let tagIndex = null; // the Bible books that have tags
 function paraWords(para) {
   // (a word's text may sit in its own inner span, as the case colors put it: marks.js)
   const ws = [...para.querySelectorAll(".w")];
-  const words = ws.map((w) => w.textContent), punct = ws.map(() => "");
+  // gap: anything but a space before the next word (a comma, a bracket, a verse number): not neighbors
+  const words = ws.map((w) => w.textContent), punct = ws.map(() => ""), gap = ws.map(() => false);
   const walk = document.createTreeWalker(para, NodeFilter.SHOW_TEXT);
   let last = -1;
   for (let n; (n = walk.nextNode());) {
     const el = n.parentElement;
-    if (el.closest(".bd, .vn, .lbl, .enb")) continue;
+    if (el.closest(".bd, .vn, .lbl, .enb")) { if (last >= 0) gap[last] = true; continue; }
     const w = el.closest(".w");
     if (w) last = ws.indexOf(w);
-    else if (last >= 0) punct[last] += /[.;:?!]/.test(n.textContent) ? "." : /,/.test(n.textContent) ? "," : "";
+    else if (last >= 0) {
+      punct[last] += /[.;:?!]/.test(n.textContent) ? "." : /,/.test(n.textContent) ? "," : "";
+      if (n.textContent.trim()) gap[last] = true;
+    }
   }
   if (punct.length) punct[punct.length - 1] = ".";
-  return { words, punct };
+  return { words, punct, gap };
 }
 function breakdownAt(at, para) {
   if (!at) return null;
@@ -622,20 +580,6 @@ function toggleTerm(btn) {
   box.innerHTML = `<b>${esc(t.name[0].toUpperCase() + t.name.slice(1))}.</b> ${t.text}`;
   line.after(box);
   btn.setAttribute("aria-expanded", "true");
-}
-// what the word is doing in its sentence (job.js), from the parse: { j, words, sure, line }
-function sentenceJob(span) {
-  const at = wordPlace(span);
-  if (!window.VerbaJob || !en || !at) return null;
-  const pf = parseFiles.get(at.text + "/" + at.book), pieces = pf && pf[at.k];
-  const p = pieces && pieces.find((x) => at.i >= x.w[0] && at.i <= x.w[1]);
-  if (!p || p.t.length !== p.w[1] - p.w[0] + 1) return null;
-  const para = [...span.closest("[data-k]:not(.w)").querySelectorAll(".w")];
-  const els = para.slice(p.w[0], p.w[1] + 1), words = els.map((w) => w.textContent);
-  if (words.length !== p.t.length) return null;
-  const j = VerbaJob.job(p.t, words, words.map((w) => VerbaBreakdown.readings(en, L, en.analyze(w))), at.i - p.w[0]);
-  return j && { j, els: j.parts.filter((x) => typeof x !== "string").map((x) => els[x.w]),
-    line: `<p class="pkind pjob">${VerbaBreakdown.termButton("job", "In this sentence")}${p.s === 0 ? ", probably" : ""}: ${VerbaJob.html(j, words)}</p>` };
 }
 // the words the popup's line names, marked in the text while it is open
 let jobEls = [];
@@ -820,13 +764,13 @@ function openPop(span) {
   const v = span.closest(".v");
   if (v && v.id && readerOf(view)) readerOf(view).keepPlace(v.id.slice(1));
   const pop = $("pop");
-  const job = sentenceJob(span);
-  pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), neighbors(span), !!wordPlace(span), sentencePick(span), job) + scanSection(span)
+  const x = sentenceOf(span), here = x && x.s.popup(x.at.i);
+  pop.innerHTML = en ? popHTML(span.textContent, here, !!wordPlace(span)) + scanSection(span)
     : `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3 lang="la">${esc(span.textContent)}</h3><p class="pg">Loading the dictionary…</p>`;
   pop.hidden = false;
   pop.setAttribute("aria-label", "Word lookup: " + span.textContent);
   announce(pop);
-  showJob(job && pop.querySelector(".pjob") ? job.els : null);
+  showJob(here && here.job && pop.querySelector(".pjob") ? here.job.at.map((i) => x.words[i]) : null);
   agreementShow(span, pop);
   const det = pop.querySelector(".pscan");
   if (det) {
