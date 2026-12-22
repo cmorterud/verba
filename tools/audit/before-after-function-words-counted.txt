@@ -1,0 +1,103 @@
+102 of 91495 distinct words changed (88145 uses)
+19881	quae	qui / quis, quae / qua, quod / quid = who	=>	qui / quis, quae / qua, quod / quid = which / who
+9930	quam	qui / quis, quae / qua, quod / quid = whom	=>	qui / quis, quae / qua, quod / quid = which / whom
+5498	aliquid	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = something	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = something / anything
+4416	quo	qui / quis, quae / qua, quod / quid = by/with/from whom	=>	qui / quis, quae / qua, quod / quid = by/with/from whom / which
+3900	aliquis	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = someone	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = someone / anyone
+2894	quibus	qui / quis, quae / qua, quod / quid = to/for whom	=>	qui / quis, quae / qua, quod / quid = to/for whom / which
+2654	quaedam	quidam, quaedam = certain	=>	quidam, quaedam = a certain / some
+2606	aliqua	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = some	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = some / any
+2572	qua	qui / quis, quae / qua, quod / quid = by/with/from whom	=>	qui / quis, quae / qua, quod / quid = by/with/from which / whom
+2558	his	hic, haec, hoc = to/for this	=>	hic, haec, hoc = to/for these
+1871	cuius	qui / quis, quae / qua, quod / quid = of whom	=>	qui / quis, quae / qua, quod / quid = whose / of which
+1816	quem	qui / quis, quae / qua, quod / quid = whom	=>	qui / quis, quae / qua, quod / quid = whom / which
+1605	siue	sive = or if	=>	sive = or / whether
+1511	aliquo	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = by/with/from someone	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = by/with/from someone / anyone
+1500	aliquod	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = some	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = some / any
+1472	quidam	quidam, quaedam = certain	=>	quidam, quaedam = some / a certain
+1293	illis	ille, illa, illud = to/for that	=>	ille, illa, illud = to/for those
+1269	cui	qui / quis, quae / qua, quod / quid = to/for whom	=>	qui / quis, quae / qua, quod / quid = to/for whom / which
+1241	alicuius	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = of someone	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = of someone / anyone
+1203	aliquam	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = someone	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = someone / anyone
+975	quorum	qui / quis, quae / qua, quod / quid = of whom	=>	qui / quis, quae / qua, quod / quid = whose / of which
+858	quos	qui / quis, quae / qua, quod / quid = whom	=>	qui / quis, quae / qua, quod / quid = whom / which
+784	quas	qui / quis, quae / qua, quod / quid = whom	=>	qui / quis, quae / qua, quod / quid = which / whom
+766	aliquem	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = someone	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = someone / anyone
+726	alicui	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = to/for someone	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = to/for someone / anyone
+710	ista	iste, ista, istud = that	=>	iste, ista, istud = this
+588	aliqui	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = some people	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = some / any people
+552	quoddam	quoddam = certain	=>	quoddam = a certain
+516	illos	ille, illa, illud = that	=>	ille, illa, illud = those
+490	quibusdam	quidam, quaedam = to/for certain	=>	quidam, quaedam = to/for some
+449	quaecumque	quicumque, quaecumque = whoever	=>	quicumque, quaecumque = whatever
+432	horum	hic, haec, hoc = of this	=>	hic, haec, hoc = of these
+408	quadam	quaedam = by/with/from certain	=>	quaedam = by/with/from a certain
+389	iste	iste, ista, istud = that	=>	iste, ista, istud = this
+363	seu	seu = or if	=>	seu = or
+352	hi	hic, haec, hoc = this	=>	hic, haec, hoc = these
+332	aliquibus	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = to/for some people	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = to/for some / any people
+325	quaelibet	quilibet, quaelibet = whoever you please	=>	quilibet, quaelibet = any
+314	quilibet	quilibet, quaelibet = whoever you please	=>	quilibet, quaelibet = any
+297	illorum	ille, illa, illud = of that	=>	ille, illa, illud = of those
+297	quodam	quidam, quaedam = by/with/from certain	=>	quidam, quaedam = by/with/from a certain
+297	quolibet	quilibet, quaelibet = by/with/from whoever you please	=>	quilibet, quaelibet = by/with/from any
+289	o	o = Oh!	=>	o = O
+280	cuiuslibet	quilibet, quaelibet = of whoever you please	=>	quilibet, quaelibet = of any
+274	quarum	qui / quis, quae / qua, quod / quid = of whom	=>	qui / quis, quae / qua, quod / quid = whose / of which
+212	prae	prae = before	=>	prae = because of / above
+209	qualibet	quaelibet = by/with/from whoever you please	=>	quaelibet = by/with/from any
+207	aliquos	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = some people	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = some / any people
+203	istis	iste, ista, istud = to/for that	=>	iste, ista, istud = to/for these
+196	isti	iste, ista, istud = to/for that	=>	iste, ista, istud = these
+190	aliquas	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = some people	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = some / any people
+189	illae	ille, illa, illud = that	=>	ille, illa, illud = those
+186	aliquae	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = some people	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = some / any people
+167	istum	iste, ista, istud = that	=>	iste, ista, istud = this
+156	quosdam	quidam, quaedam = certain	=>	quidam, quaedam = some
+153	isto	iste, ista, istud = by/with/from that	=>	iste, ista, istud = by/with/from this
+143	quendam	quendam = certain	=>	quendam = a certain
+140	quasdam	quidam, quaedam = certain	=>	quidam, quaedam = some
+137	hos	hic, haec, hoc = this	=>	hic, haec, hoc = these
+137	quodlibet	quodlibet = whatever	=>	quodlibet = any
+135	cuilibet	quilibet, quaelibet = to/for whoever you please	=>	quilibet, quaelibet = to/for any
+133	istud	iste, ista, istud = that	=>	iste, ista, istud = this
+132	hae	hic, haec, hoc = this	=>	hic, haec, hoc = these
+127	has	hic, haec, hoc = this	=>	hic, haec, hoc = these
+127	aliquorum	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = of some people	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = of some / any people
+113	istam	iste, ista, istud = that	=>	iste, ista, istud = this
+111	cuiusdam	quidam, quaedam = of certain	=>	quidam, quaedam = of a certain
+101	illas	ille, illa, illud = that	=>	ille, illa, illud = those
+93	harum	hic, haec, hoc = of this	=>	hic, haec, hoc = of these
+92	istae	iste, ista, istud = that	=>	iste, ista, istud = these
+85	quamlibet	quilibet, quaelibet = whoever you please	=>	quilibet, quaelibet = any
+64	istorum	iste, ista, istud = of that	=>	iste, ista, istud = of these
+51	istos	iste, ista, istud = that	=>	iste, ista, istud = these
+49	quemlibet	quilibet, quaelibet = whoever you please	=>	quilibet, quaelibet = any
+48	illarum	ille, illa, illud = of that	=>	ille, illa, illud = of those
+44	heli	Heli = My God	=>	Heli = Heli
+36	aliquarum	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = of some people	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = of some / any people
+31	istas	iste, ista, istud = that	=>	iste, ista, istud = these
+29	istius	iste, ista, istud = of that	=>	iste, ista, istud = of this
+25	cuiusmodi	qui / quis, quae / qua, quod / quid = of whom	=>	qui / quis, quae / qua, quod / quid = whose / of which
+22	istarum	iste, ista, istud = of that	=>	iste, ista, istud = of these
+22	quamdam	quidam, quaedam = certain	=>	quidam, quaedam = a certain
+22	quibuslibet	quilibet, quaelibet = to/for whoever you please	=>	quilibet, quaelibet = to/for any
+15	cuidam	quidam, quaedam = to/for certain	=>	quidam, quaedam = to/for a certain
+12	quemdam	quidam, quaedam = certain	=>	quidam, quaedam = a certain
+10	quorumlibet	quilibet, quaelibet = of whoever you please	=>	quilibet, quaelibet = of any
+7	quaslibet	quilibet, quaelibet = whoever you please	=>	quilibet, quaelibet = any
+6	quoslibet	quilibet, quaelibet = whoever you please	=>	quilibet, quaelibet = any
+4	quarumlibet	quilibet, quaelibet = of whoever you please	=>	quilibet, quaelibet = of any
+3	illisque	ille, illa, illud = and to/for that	=>	ille, illa, illud = and to/for those
+3	quorumdam	quidam, quaedam = of certain	=>	quidam, quaedam = of some
+3	quidlibet	quidlibet = whatever you please	=>	quidlibet = anything
+2	illaeque	ille, illa, illud = and that	=>	ille, illa, illud = and those
+2	eliab	-	=>	Eliab = Eliab
+1	haecine	hic, haec, hoc = this	=>	hic, haec, hoc = these
+1	hisque	hic, haec, hoc = and to/for this	=>	hic, haec, hoc = and to/for these
+1	istane	iste, ista, istud = that?	=>	iste, ista, istud = this?
+1	quibusue	qui / quis, quae / qua, quod / quid = or to/for whom	=>	qui / quis, quae / qua, quod / quid = or to/for whom / which
+1	aliquotis	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = by/with/from someone	=>	aliqui / aliquis, aliqua / aliquae, aliquid / aliquod = by/with/from someone / anyone
+1	quane	qui / quis, quae / qua, quod / quid = by/with/from whom?	=>	qui / quis, quae / qua, quod / quid = by/with/from which / whom?
+1	quelibet	quilibet, quaelibet = whoever you please	=>	quilibet, quaelibet = any
+1	quaecunque	quicunque, quaecunque = whoever	=>	quicunque, quaecunque = whatever
