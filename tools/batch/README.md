@@ -302,10 +302,36 @@ test sentences scored against the Index Thomisticus Sonnet beat Haiku on subject
 O 96.0 vs 90.9, old prompt). Add `--model sonnet` to `plan` (batch.js or overnight.js) and pass 1 uses Sonnet with the
 same settings as a Sonnet second read; the choice is recorded in `run.json` (`firstModel`) and in `overnight.json`, so
 every later step (`submit`, `collect`, `select`, `second`, `merge`, `vulgate_score.js`) follows it without the flag.
-`--model opus` does the same with Opus 5.5 (batch price $2 in / $10 out per million tokens, twice Sonnet's, so about twice the cost per verse; its output size is estimated like Sonnet's until a sample shows the real tokens). It is meant for a small comparison on the trial, not for the whole Bible. Without `--model` pass 1 is Haiku, as before. A second read is then **optional**: skip it, or run `second --max-read N`
+`--model opus` does the same with Opus 5.6 (5.5 before 2026-12-22, same price; batch price $2 in / $10 out per million tokens, twice Sonnet's, so about twice the cost per verse; its output size is estimated like Sonnet's until a sample shows the real tokens). It is meant for a small comparison on the trial, not for the whole Bible. Without `--model` pass 1 is Haiku, as before. A second read is then **optional**: skip it, or run `second --max-read N`
 for a capped, independent second Sonnet read of the verses where pass 1 failed, was unsure or disagrees with the rule
 parser, plus a small audit sample. `--readings` stays optional too: it helped Sonnet's subjects but hurt Haiku in the
 Index Thomisticus check.
+
+`--model sonnet-5.6` reads with Sonnet 5.6 (same batch price as 5.5, $1 in / $5 out per million tokens, same medium
+effort; checked 2026-12-22). `sonnet` still means 5.5, so runs already made keep their model. It writes about
+30% more per verse, so a verse costs about a fifth more: the 78-verse trial billed $0.493 where 5.5's numbers print
+$0.406. The printed estimate for 5.6 includes this. On John 1:1-18 it scored V 97.3, S 87.9, O 96.0 (5.5: 96.5, 89.6,
+91.7), with no failed answers and 26% unsure.
+
+#### The rest of the Old Testament (39 books, Sonnet 5.6)
+
+The New Testament, Job, the Psalms and the wisdom books are done (`bible/parse/index.json`). What is left, estimated:
+Genesis to Deuteronomy 5,853 items, **$38**; the histories and prophets 15,206 items, **$111**. Trial first (John 1:1-18
+against the hand-written breakdowns, plus 30 Gospel and 30 Pentateuch verses, about $0.50), then the Pentateuch:
+
+```sh
+node tools/batch/items/vulgate.js /tmp/v56 --books jo,gn,ex,lv,nm,dt --trial 258
+node tools/batch/overnight.js plan vulgate /tmp/v56/trial.json --run /tmp/v56t --chunk 500 --model sonnet-5.6
+node tools/batch/overnight.js submit /tmp/v56t --pass 1 --max-cost 1 --yes
+node tools/batch/overnight.js collect /tmp/v56t --pass 1 --wait
+node tools/batch/vulgate_score.js /tmp/v56t/chunk-01
+node tools/batch/items/vulgate.js /tmp/vpent --books gn,ex,lv,nm,dt
+node tools/batch/overnight.js plan vulgate /tmp/vpent/items.json --run /tmp/vpentp --chunk 5000 --model sonnet-5.6
+node tools/batch/overnight.js submit /tmp/vpentp --pass 1 --max-cost 57 --yes
+node tools/batch/overnight.js collect /tmp/vpentp --pass 1 --wait
+node tools/batch/overnight.js retry /tmp/vpentp --model opus --yes --wait          # Opus 5.6 reads only the failed items
+node tools/batch/overnight.js merge /tmp/vpentp --out /tmp/vulgate-pentateuch-parse.json
+```
 
 #### Trial: 500 verses, Sonnet only, about $3
 
