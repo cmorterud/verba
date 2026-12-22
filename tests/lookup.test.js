@@ -103,10 +103,10 @@ const FORMS = [
   ["hominem", "homo, hominis", null, "accusative"],
   ["qui", "qui / quis, quae / qua, quod / quid"],
   // an indefinite pronoun's gloss follows the form's gender: aliquid is "something", never "anyone"
-  ["aliquid", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "something"],
-  ["aliquem", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "someone"],
-  ["alicuius", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "of someone"],
-  ["aliquis", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "someone"],
+  ["aliquid", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "something / anything"],
+  ["aliquem", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "someone / anyone"],
+  ["alicuius", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "of someone / anyone"],
+  ["aliquis", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "someone / anyone"],
   ["quicquam", "quicquam", "anything"],
   ["quisquam", "quisquam", "anyone"],
   ["quiddam", "quiddam", "a certain thing"],
@@ -302,10 +302,21 @@ test("marks: gender and what noun an adjective or pronoun goes with", () => {
 
 // Indefinite and reflexive pronouns: one dictionary entry covers every gender and number, so the
 // first reading must follow the form (aliquid "something", seipsos "themselves").
+// Function words, by how the Douay-Rheims translates every Vulgate use (tools/audit/REPORT.md, "Function words, counted").
+const FUNCTION_WORDS = [
+  ["iste", "this"], ["isti", "these"], ["istis", "to/for these"], ["hi", "these"], ["hic", "this"], ["illae", "those"], ["ille", "that"],
+  ["quidam", "some / a certain"], ["quaedam", "a certain / some"], ["quosdam", "some"], ["cuiusdam", "of a certain"], ["quiddam", "a certain thing"],
+  ["qui", "who"], ["quae", "which / who"], ["quam", "which / whom"], ["quem", "whom / which"], ["cuius", "whose / of which"], ["quod", "which, what"],
+  ["sive", "or / whether"], ["seu", "or"], ["prae", "because of / above"], ["o", "O"], ["Heli", "Heli"], ["Eli", "My God"],
+  ["quodlibet", "any"], ["cuilibet", "to/for any"], ["quaecumque", "whatever"], ["quemcumque", "whoever"], ["aliquis", "someone / anyone"],
+];
+for (const [form, english] of FUNCTION_WORDS)
+  test(`lookup: the function word ${form} reads "${english}"`, () => assert.strictEqual(first(form).english, english));
+
 const GENDER_FORMS = [
-  ["aliquid", "something"], ["aliquem", "someone"], ["aliqua", "some"], ["quicquam", "anything"],
+  ["aliquid", "something / anything"], ["aliquem", "someone / anyone"], ["aliqua", "some / any"], ["quicquam", "anything"],
   ["quisque", "each one"], ["quidque", "each thing"], ["quiddam", "a certain thing"], ["quippiam", "something"],
-  ["quidlibet", "whatever you please"], ["quidvis", "whatever it be"], ["quilibet", "whoever you please"],
+  ["quidlibet", "anything"], ["quidvis", "whatever it be"], ["quilibet", "any"],
   ["seipsum", "himself"], ["nemo", "no one"], ["quicumque", "whoever"], ["seipsos", "themselves"], ["seipsa", "herself"], ["seipsis", "to/for themselves"],
 ];
 for (const [form, english] of GENDER_FORMS) {
@@ -357,7 +368,7 @@ test("lookup: a form that really is two words still offers both", () => {
 });
 // Vulgate words Whitaker's dictionary lacks (tools/corrections.json "add"), and Clementine spellings
 // the spelling rules reach (quu for cu, y for i).
-for (const [form, english] of [["quendam", "certain"], ["superscriptio", "the inscription (as the subject)"], ["usquedum", "until"], ["abintus", "from within"],
+for (const [form, english] of [["quendam", "a certain"], ["superscriptio", "the inscription (as the subject)"], ["usquedum", "until"], ["abintus", "from within"],
   ["nequissimi", "most wicked"], ["sequutæ", "having followed"], ["hyeme", "by/with/from the winter"], ["annunciasti", "you announced (or: you have announced)"],
   ["Cyrino", "to/for Quirinius"], ["Elymas", "Elymas"]])
   test(`lookup: ${form} is in the dictionary and reads "${english}"`, () => assert.strictEqual(first(form).english, english));

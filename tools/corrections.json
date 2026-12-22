@@ -9319,6 +9319,85 @@
         "mean": "withdrawal, drawing back; subtraction (math.);"
       },
       "why": "Hbr 10:39; Aquinas 75 uses; L&S: a drawing back, Vulg."
+    },
+    {
+      "match": {
+        "stem": "ist",
+        "pos": "PRON",
+        "mean_starts": "that, that of yours, that which"
+      },
+      "set": {
+        "mean": "this; that, that of yours, that which you refer to; such;"
+      },
+      "why": "Function-word count against the Douay-Rheims (Dec 2026): 'this/these' in 785 of 876 verses"
+    },
+    {
+      "match": {
+        "stem": "sive",
+        "pos": "CONJ",
+        "mean_starts": "or if"
+      },
+      "set": {
+        "mean": "or; whether; or if; [sive ... sive => whether ... or];",
+        "also": "whether"
+      },
+      "why": "Function-word count (Dec 2026): 'or' in 171 and 'whether' in 90 of 198 uses, 'or if' in 2"
+    },
+    {
+      "match": {
+        "stem": "seu",
+        "pos": "CONJ",
+        "mean_starts": "or if"
+      },
+      "set": {
+        "mean": "or; whether; or if; [sive ... sive => whether ... or, either ... or];"
+      },
+      "why": "Not in the Vulgate; Aquinas (362 uses) joins two words for one thing with it: 'quidditas seu natura'"
+    },
+    {
+      "match": {
+        "stem": "prae",
+        "pos": "PREP",
+        "mean_starts": "before, in front"
+      },
+      "set": {
+        "mean": "because of, for; above, more than; before, in front; in view of;",
+        "also": "above"
+      },
+      "why": "All 86 Vulgate verses read (Dec 2026): 'because of, for' 70, 'above, more than' 16, 'before' none; Aquinas mostly 'above' (prae aliis)"
+    },
+    {
+      "match": {
+        "stem": "o",
+        "pos": "INTERJ",
+        "mean_starts": "Oh!"
+      },
+      "set": {
+        "mean": "O; Oh!;"
+      },
+      "why": "Function-word count (Dec 2026): the Douay-Rheims has 'O' for nearly every one of 79 uses"
+    },
+    {
+      "match": {
+        "stem": "aliqu",
+        "pos": "PRON",
+        "mean_starts": "anyone/anybody/anything; someone"
+      },
+      "set": {
+        "also": "any, anyone"
+      },
+      "why": "Function-word count (Dec 2026): 'any' in 111, 'some' in 63 of 198 verses"
+    },
+    {
+      "match": {
+        "stem": "aliqu",
+        "pos": "PRON",
+        "mean_starts": "some; any"
+      },
+      "set": {
+        "also": "any"
+      },
+      "why": "Function-word count (Dec 2026): 'any' in 111, 'some' in 63 of 198 verses"
     }
   ],
   "add": [
@@ -9857,7 +9936,7 @@
     "2 2 N L": "Rhegium Iconium",
     "3 1 F L": "Sidon/Sidon Persis/Persid=Persia",
     "3 1 M P": "Simon/Simon Simeon/Simeon Clemens/Clement=Clement Antipater/Antipatr Orion/Orion",
-    "9 9 X N": "Abner Edom Semei Aser Amalec Merari Hiram Sellum Nabat Saba Lachis Accaron Amos Phares Thersa Asor Ner Osee Aroer Soba Seth Agar Baana Siba Beor Mello Bani Heth Hemor Sela Gera Saph=Saphat Cedes Vasthi Chamos Nobe Seba Dison Nebo Abdon Baria Chus Thema Mara Nabo Hosa Etam Doeg Rapha Amasai Aduram Eser Suar Bocci Achor Cana Bonni Abisue Siloe Onam Obdia Ulam Ater Sophar Aner Sepho Husam Etham Phalti Arad Sechem Semida Hered Eder Phara Acces Gadi Sebia Amathi Habor Haram Asom Abdi Accos Rehum Adonicam Hasum Neri Doram=Dora Asson=Assos Bernice Irad Chale Messa Bara Abida Maheleth Gatham Medad Huri Gaddi Rebe Sedada Rebla Merom Telem Harma Asena Bera Ceni Abela Hira Ribai Zio Mesa Hala Adoram Sephi Saled Mered Harsa Nasia Obedia Eddo Herem Sellai Luith Ararat Cetthim Chalanne Adamam=Adama Lesa Sephar Tabee Acan Hiras Arodi Echi Ared Atad Soar Aggi=Aggites Evi Arada Elidad Esem Adullam Ether Archi Casis Avim Ophera Amosa Asem Beer Sarid Abes Amma Assedim Horem Acron Bane Cartha Hares Merome Harad Emor Seror Aphia Metri Haret Bete Sobi Elica Orori Sarar Macces Husi Pharue Arsa Avah Messulam Ardon Canath Molid Aggith Anani Sereth Phesse Reia Sebe Haggia Cusi Anem Chanana Aher Leci Aniam Elada Thale Selles Huram Marma Heder Asana Assem Sage Phallet Baalia Noga Saphai Soam Sephim Dudia Marai Balanam Setrai Adli Adali Asaæ=Asaa Ather Besee Ami Calita Remeia Accus Bavai Arem Addon Habia Ania Chanani Nebai Amassai Rheum Madia Hanni Celai Adalia Aridai Maeleth Cisson Amana Calano Aiath Sargon Ophi Baalis Salom Baali Adama Chalane Adarsa Calphi Ador Tripolis Melea Menna Rhode Damaris Josue Jemini Jare Jesue Jethur Jora Core Sue=Sue Sina=Sina Cedar Asa Arsaces Tigris Dorcas Candace Manasses Levi Abram Emath Nun Aram Cades Amnon Cis Ariel Addo Dor Enos Salem Cison Ur Addar Ava Beri Cos Lud Gen Reg Abia Micha Achia Adonia Silo Ahio Bale=Bala Macer Manue Levites=Levite",
+    "9 9 X N": "Abner Edom Semei Aser Amalec Merari Hiram Sellum Nabat Saba Lachis Accaron Amos Phares Thersa Asor Ner Osee Aroer Soba Seth Agar Baana Siba Beor Mello Bani Heth Hemor Sela Gera Saph=Saphat Cedes Vasthi Chamos Nobe Seba Dison Nebo Abdon Baria Chus Thema Mara Nabo Hosa Etam Doeg Rapha Amasai Aduram Eser Suar Bocci Achor Cana Bonni Abisue Siloe Onam Obdia Ulam Ater Sophar Aner Sepho Husam Etham Phalti Arad Sechem Semida Hered Eder Phara Acces Gadi Sebia Amathi Habor Haram Asom Abdi Accos Rehum Adonicam Hasum Neri Doram=Dora Asson=Assos Bernice Irad Chale Messa Bara Abida Maheleth Gatham Medad Huri Gaddi Rebe Sedada Rebla Merom Telem Harma Asena Bera Ceni Abela Hira Ribai Zio Mesa Hala Adoram Sephi Saled Mered Harsa Nasia Obedia Eddo Herem Sellai Luith Ararat Cetthim Chalanne Adamam=Adama Lesa Sephar Tabee Acan Hiras Arodi Echi Ared Atad Soar Aggi=Aggites Evi Arada Elidad Esem Adullam Ether Archi Casis Avim Ophera Amosa Asem Beer Sarid Abes Amma Assedim Horem Acron Bane Cartha Hares Merome Harad Emor Seror Aphia Metri Haret Bete Sobi Elica Orori Sarar Macces Husi Pharue Arsa Avah Messulam Ardon Canath Molid Aggith Anani Sereth Phesse Reia Sebe Haggia Cusi Anem Chanana Aher Leci Aniam Elada Thale Selles Huram Marma Heder Asana Assem Sage Phallet Baalia Noga Saphai Soam Sephim Dudia Marai Balanam Setrai Adli Adali Asaæ=Asaa Ather Besee Ami Calita Remeia Accus Bavai Arem Addon Habia Ania Chanani Nebai Amassai Rheum Madia Hanni Celai Adalia Aridai Maeleth Cisson Amana Calano Aiath Sargon Ophi Baalis Salom Baali Adama Chalane Adarsa Calphi Ador Tripolis Melea Menna Rhode Damaris Josue Jemini Jare Jesue Jethur Jora Core Sue=Sue Sina=Sina Cedar Asa Arsaces Tigris Dorcas Candace Manasses Levi Abram Emath Nun Aram Cades Amnon Cis Ariel Addo Dor Enos Salem Cison Ur Addar Ava Beri Cos Lud Gen Reg Abia Micha Achia Adonia Silo Ahio Bale=Bala Macer Manue Levites=Levite Heli Eliab",
     "2 1 M G": "Medus=Mede"
   },
   "yields_why": "From the 200 most frequent Vulgate forms the popup hedged (Dec 2026). Each pair was checked against the part of speech the sentence parses (bible/parse, 34 books) give the form: a word was put back only where that reading is absent or very rare.",

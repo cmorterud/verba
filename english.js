@@ -335,7 +335,10 @@
     else if (/^anyone\/anybody\/anything/.test(m)) words = ["anyone", "anything", "any people", "any things"];
     else if (/^any, anyone/.test(m) || /^any; anything/.test(m) || /^(quisq|quicq)/.test(stem)) words = ["anyone", "anything", "any people", "any things"];
     else if (/^each, each one/.test(m) || /^each one, every single one/.test(m)) words = ["each one", "each thing", "each of them", "each of them"];
-    else if (/^a certain \(one\)/.test(m)) words = ["a certain person", "a certain thing", "certain people", "certain things"];
+    else if (/^a certain \(one\)/.test(m)) words = ["a certain person", "a certain thing", "some people", "some things"];
+    // quidam with a noun: "a certain man", but "some men" for more than one. The subject forms quidam and
+    // quaedam are spelled alike for both, so they show both, the commoner in the Vulgate first
+    else if (/^(a )?certain\b/.test(m)) return !pl ? "a certain" : a.case !== "NOM" || n ? "some" : a.gender === "F" ? "a certain / some" : "some / a certain";
     // seipsum, ipsum: "himself/herself/itself" for one thing, "themselves" for more than one
     else if (/^(he himself|himself\/herself\/itself)/.test(m)) {
       if (pl) return "themselves";
@@ -343,12 +346,25 @@
     }
     // quidlibet, quidvis: "whatever" for the neuter, "whoever" for the masculine and feminine
     // quicumque (masculine or feminine): "whoever"; neuter: "whatever"
-    else if (/^who\/whatever, no matter who/.test(m)) return n ? "whatever" : "whoever";
+    // quaecumque is nearly always the neuter plural, "whatever things" (96 of 100 Vulgate verses)
+    else if (/^who\/whatever, no matter who/.test(m)) return n || (a.gender === "F" && pl && a.case === "NOM") ? "whatever" : "whoever";
+    // quilibet: "any" (quilibet homo "any man"); quidlibet, which stands alone: "anything"
+    else if (/^whoever\/whatever you please/.test(m) || /^whatever, whichever, no matter, what you please/.test(m)) return n && e.a.var === "6" ? "anything" : "any";
     else if (/^whoever(\/whatever)? (you please|it be)/.test(m)) return (n ? "whatever " : "whoever ") + m.match(/(you please|it be)/)[1];
     // quippiam ("some one"), quispiam: "something" for the neuter, "someone" otherwise
     else if (m === "some one" || /^some\/any one\/thing/.test(m) || /^any\/somebody, any, some/.test(m)) words = ["someone", "something", "some people", "some things"];
     else return null;
     return words[(pl ? 2 : 0) + (n ? 1 : 0)];
+  }
+
+  // The relative qui, quae, quod by the form's gender and case, or null for another word. Latin gives things
+  // a gender too, so the feminine is mostly "which", and the other cases may be either; only the masculine
+  // subject qui is nearly always a person. (Counts against the Douay-Rheims: tools/audit/REPORT.md.)
+  function relative(mean, a) {
+    if (!/^who; that; which/.test(mean || "") || a.gender === "N") return null;
+    if (a.case === "NOM") return a.gender === "F" ? "which / who" : "who";
+    if (a.case === "GEN") return "whose / of which";
+    return a.gender === "F" ? "which / whom" : "whom / which";
   }
 
   // A word with two common senses ("a/ab": "by" and "from") shows both: the words the two readings share
@@ -489,15 +505,19 @@
         // indefinite pronouns: the dictionary lists one gloss for every gender ("anyone/anybody/anything"),
         // so aliquid read "anyone". The neuter says "thing", the masculine/feminine "someone", and so on.
         const ind = indefinite(meanSrc || "", e, a);
+        const rel = relative(meanSrc, a);
         if (ind) pg = ind;
+        else if (rel) pg = rel;
+        // hi "these", illae "those"
+        else if (a.num === "P" && /^(this|that)$/.test(pg)) pg = pg === "this" ? "these" : "those";
         // is, ea, id ("he/she/it/they (by GENDER/NUMBER)"): the pronoun the form's gender and number
         // give, so eas is "them", not "him"
         if (/^he\/she\/it/i.test(meanSrc || "")) pg = a.num === "P" ? "they" : a.gender === "F" ? "she" : a.gender === "N" ? "it" : a.gender === "M" ? "he" : "he/she/it";
-        if (ind) { /* already fitted to gender and number */ }
+        if (ind || rel) { /* already fitted to gender and number */ }
         else if (a.gender === "N" && /^who\b/i.test(pg)) pg = /\?/.test(pg) || /^who\/what\/which\?/i.test(meanSrc || "") ? "what?" : "which, what";
         else if (a.case && a.case !== "NOM" && a.case !== "VOC" && OBL[pg.toLowerCase()]) pg = OBL[pg.toLowerCase()];
         english = pg;
-        if (a.case === "GEN") english = "of " + pg;
+        if (a.case === "GEN" && !rel) english = "of " + pg;
         else if (a.case === "DAT") english = "to/for " + pg;
         else if (a.case === "ABL") english = "by/with/from " + pg;
       }
