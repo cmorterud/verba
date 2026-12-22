@@ -215,6 +215,21 @@ test("greek items: verses numbered differently are paired by length and order", 
   assert.deepStrictEqual(G.romansOrder([{ k: "14:23" }, { k: "14:24" }, { k: "15:1" }]).map((x) => x.k), ["14:23", "15:1", "16:25"]);
 });
 
+test("greek items: the Septuagint's words are put back into verses and paired inside each chapter", () => {
+  const G = require(path.join(ROOT, "tools/batch/items/greek.js"));
+  const lxx = G.parseSwete("1\tμακάριος\n2\tἀνὴρ\n3\tοὐχ\n4\tοὕτως\n5\tἵνα\n6\tτί\n", "1\tPsa.1:1\n3\tPsa.1:4\n5\tPsa.2:1\n");
+  assert.deepEqual(lxx.Psa.map((v) => [v.k, v.t]), [["1:1", "μακάριος ἀνὴρ"], ["1:4", "οὐχ οὕτως"], ["2:1", "ἵνα τί"]]);
+  const la = [{ ch: 1, k: "1:1", t: "Beatus vir" }, { ch: 1, k: "1:4", t: "Non sic impii" }, { ch: 2, k: "2:1", t: "Quare" }];
+  assert.deepEqual(G.lxxGreek("Ps", la, lxx.Psa), ["μακάριος ἀνὴρ", "οὐχ οὕτως", "ἵνα τί"]);
+  assert.equal(G.lxxGreek("Sir", la, lxx.Psa)[0], "μακάριος ἀνὴρ οὐχ οὕτως");   // with its neighbors, but not the next chapter's
+});
+test("greek items: forms already shown under the same headword are left out", () => {
+  const G = require(path.join(ROOT, "tools/batch/items/greek.js"));
+  const vs = [{ ref: "Ps 1:1", words: ["Beatus", "vir"], gr: "μακάριος ἀνὴρ", heb: false }], norm = (w) => w.toLowerCase();
+  const read = (ws) => ws.map((w) => ({ id: w, h: norm(w), pos: "N", mean: "x;", english: "x" }));
+  assert.equal(G.build(vs, read, norm).length, 2);
+  assert.deepEqual(G.build(vs, read, norm, { seen: new Set(["vir|vir"]) }).map((x) => x.h), ["beatus"]);
+});
 test("greek items: every form gets a verse, unknown words are items, names and function words are not", () => {
   const G = require(path.join(ROOT, "tools/batch/items/greek.js"));
   const rd = { a1: 1, a2: 1, a3: 1, et: 2 };
