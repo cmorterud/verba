@@ -113,3 +113,6 @@ them now right).
 A tags file holds only the words whose first reading the tag changes, so a change to the dictionary's
 first reading (`"rank"`, `"yields"` in `tools/corrections.json`) also moves every untagged use in these
 texts. After one, check the untagged uses of the words it moved, and run the fix-ups again.
+
+After a dictionary change that corrects which word a form belongs to, `node tools/tags/refresh.js changes.txt`
+(the before/after file of `tools/audit/snapshot.js`) moves the tags that named the old word, without retraining.

@@ -8,5 +8,6 @@ Meaning audit of the Vulgate against the Douay-Rheims (Dec 2026). Report: REPORT
     # Haiku reads each items-NN.txt, Sonnet re-reads those with a problem; merged answers -> apply.py
     node tools/audit/snapshot.js snap before.json     # before and after a change to corrections:
     node tools/audit/snapshot.js diff before.json after.json diff.txt
+    node tools/audit/names.js                         # Bible names the popup reads as another word
 
 The reads in this run were done by Haiku and Sonnet subagents (the cloud session cannot reach api.anthropic.com); tools/batch can run the same items with the Batches API.

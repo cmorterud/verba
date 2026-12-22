@@ -19,7 +19,7 @@ function words(t) {
 // Each text: { name, books: [{ id, paras: [{ k, t }], ... }] }. `book` is the name the scan maps
 // use for the file (bible/scan/<source>/<book>.json): a Bible book, a Confessions book, a Summa
 // question (<part>-<q>), a Contra Gentiles chapter (<book>-<ch>).
-function bible() {
+function bible(readJSON) {
   const index = readJSON("bible/books.json");
   const books = index.map((b) => {
     const d = readJSON(`bible/${b.id}.json`);
@@ -29,7 +29,7 @@ function bible() {
   });
   return { name: "bible", index, books };
 }
-function confessions() {
+function confessions(readJSON) {
   const index = readJSON("confessions/books.json");
   const books = index.map((b) => {
     const d = readJSON(`confessions/${b.id}.json`);
@@ -43,7 +43,7 @@ function confessions() {
   });
   return { name: "confessions", index, books };
 }
-function summa() {
+function summa(readJSON) {
   const index = readJSON("summa/index.json");
   const books = [];
   for (const part of index.parts) {
@@ -58,7 +58,7 @@ function summa() {
   }
   return { name: "summa", index, books };
 }
-function scg() {
+function scg(readJSON) {
   const index = readJSON("scg/index.json");
   const books = [];
   for (const book of index.books) {
@@ -73,8 +73,10 @@ function scg() {
 const LOADERS = { bible, confessions, summa, scg };
 const cache = new Map();
 function load(name) {
-  if (!cache.has(name)) cache.set(name, LOADERS[name]());
+  if (!cache.has(name)) cache.set(name, LOADERS[name](readJSON));
   return cache.get(name);
 }
+// the same, with the files read by `read(rel)`: another version of the text (tools/carry.js)
+const loadWith = (name, read) => LOADERS[name](read);
 
-module.exports = { ROOT, readJSON, S, norm, words, load, NAMES: Object.keys(LOADERS) };
+module.exports = { ROOT, readJSON, S, norm, words, load, loadWith, NAMES: Object.keys(LOADERS) };

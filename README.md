@@ -166,6 +166,8 @@ python3 tools/rebuild.py --check         # change nothing; fail if a rebuild wou
 
 Each text is built from its OCR and its logged corrections, both under `sources/`. See `PROVENANCE.md`. To fix a word, log the reading in the source's `corrections.json` and rebuild; never edit the text files by hand. `rebuild.yml` checks on pull requests that a rebuild gives exactly the text in the repository.
 
+A rebuild also moves everything that finds a word by its number in the paragraph (context tags, parses, breakdowns, the other copies' scan maps) with `tools/carry.js`, and lists what it had to drop.
+
 The automatic fixes of OCR slips are kept in `sources/<id>/auto-fixes.json`, so a change to the dictionary can't change a text. `build_words.js --new-fixes` works them out again.
 
 </details>
