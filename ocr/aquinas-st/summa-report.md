@@ -304,7 +304,7 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 70565, coloris specie, sicut et prius videbatur, videtur
 - 70577, £D SEXTUM SIC PROCEbITUR. Videtur quod
 - 70580, D PRIMUM sic PROCEDITUR. Videtur quod
-- 70584, D PRIMUM siC PROCEDITUR. Videtur quod | portionatus locato. 
+- 70584, D PRIMUM siC PROCEDITUR. Videtur quod
 - 80046, 2 D SECUNDUM SIC PROCEDITUR. Videtur quod
 - 80083, yD TERTIUM siC PRoCEDrTUR. Videtur quod
 - 80088, pD SECUNDUM siC PRoCEDITUR. Videtur quod
@@ -523,7 +523,7 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 80714, j. SEPTIMUM SIC PROCEDITUR. Videtur quod ignis pur-
 - 80715, A PRIMUM SIC PROCEDITUR. Videtur quod peccato ori-
 
-### heading_in_text (179)
+### heading_in_text (163)
 
 
 
@@ -547,13 +547,7 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 10521, — E 5 :
 - 10536, ZLL — —
 - 10542, UTRUM ANGELUS CUSTOS QUANDOQUE DESERAT HOMINEM
-- 20037, 5151 rn AUO A,3 M.
-- 20037, E
-- 20037, : —SuwMAE TuEoL. D. TuouAE T. III. ; 4
 - 20061, : ( QUAESTIO V, ARTICULUS IV
-- 20164, . L
-- 20165, r. —XX»
-- 20165, SuMMAE TuEor. D. TuowaE T. III. 20
 - 20355, eni ARTICULIUS TERTIUS
 - 20355, UTRUM HABITUS DISTINGUANTUR SECUNDUM BONUM ET MALUM
 - 20355, III Sent., dist. xxxur, qu. 1, art. i, qu* r.
@@ -562,8 +556,6 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 30044, LLLLL——————
 - 30078, E
 - 30078, L .2
-- 30101, A .J
-- 30101, M.
 - 30125, ImN.
 - 30143, Ead an. : ARTICULUS TÉRTIUS
 - 30143, UTRUM.PECCATUM VENIALE SIP DISPOSITIO AD MORTALE
@@ -597,10 +589,6 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 50067, : ad 1,. TRUM MEDIUM EODEM MODO. ACCIPIATUR IN IUSTITIA DISTRIBUTIVA.
 - 50067, 1 5 a mn : COMMUTATIVA.. on
 - 50067, ia bor . a - » ^ » u ASent., dist. xxxrt, qu. » art. 5, gu? 2; v Ethic
-- 50135, 5 U5
-- 50135, E 3
-- 50135, AC. . i ,
-- 50135, 5 E
 - 50156, SED coNTRA EsT quod III, qu. vir *, multae per- . misericordiae interd
 - 50161, Infra, qu. cLvm, art. 5, ad 3; Ad Gal., cap. m, lect. 1.
 - 50196, dotali, Extra, de Usuris, cap. Salubriter : et ratio ibi assi- .
@@ -612,14 +600,10 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 50310, UTRUM LICEAT PER CREATURAS IURARE
 - 50310, III Sent., dist. xxxix, art. 1; Expos. Litt.; De Dec. Praecept, cap. d
 - 50321, i rum, ut patet Extra, de Iureiurando, cap. Si vero; quan-
-- 50330, * D. 926.
-- 50425, SuMMAE TuEor. D. THouaE T. VI. 50
 - 50437, UTRUM INGRATITUDO SEMPER SIT PECCATUM MORTALE
 - 50440, UTRUM INGRATIS SINT BENEFICIA SUBTRAHENDA
-- 50441, SAE TuEor. D. TuowaE T. VI. : 52
 - 50503, dicans secundum communes leges, ut superius in qu. r5, .
 - 50505, Supra, qu. rxxxm, art. 9, ad 3; I^ II46, qu. rxix, art. 3, ad 3; III S
-- 60045, b DA
 - 60063, Infra, art. 11, ad 1; de Verit., qu. xsvt, art. 7; III Ethic. lect. xv
 - 60077, tino, in dicto tractatu *, qu. r **, circa illud : Martyrium in- ,
 - 60141, UTRUM PATIENTIA SIT POTISSIMA VIRTUTUM
@@ -707,7 +691,7 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 80711, SANCTI THOMAE AQUINATIS
 - 80714, AD GUINTUM DICENDUM quod, quamvis veniale ex pro- 4» venialium per lig
 
-### missed_article_heading (49)
+### missed_article_heading (47)
 
 Places where Thomas's type follows Cajetan's for 12 lines without an ARTICULUS heading (taken as Thomas)
 
@@ -716,12 +700,10 @@ Places where Thomas's type follows Cajetan's for 12 lines without an ARTICULUS h
 - 10335, D SEPTIMUM SIC PROCEDITUR. Videtur quod
 - 10372, Nctu, nisi sit aliquo modo praesens in
 - 10542, quamus ergo eam. Et Isaiae v $: Auferam sepem
-- 20164, -biup. eu boup. inino eumi. m i binp. b E. .
 - 20355, ZD TERTIUM SIC PROCEDITUR. Videtur quod
 - 30143, D TERTIUM sIC-pROCEDITUR. Videtur quod
 - 30320, À N (à enim qualitas agit in suum subiectum:
 - 40081, 2. PRAETEREA, nullus debet examinari de eo
-- 40210, b . . b5. : n
 - 40212, CqD SECUNDUM sIC PROCEDITUR. Videtur quod
 - 40221, ; nimorni no9.
 - 40247, tv, omne quod diligit, seipso diligit, qui est caritas 5.
@@ -1000,7 +982,7 @@ Places where Cajetan's type follows Thomas's for 10 lines without a 'Commentaria
 - suppl, 98, 80703
 - suppl, 99, 80707
 
-### no_respondeo (129)
+### no_respondeo (125)
 
 Articles with no RESPONDEO found: part, question, article, leaf
 
@@ -1012,7 +994,6 @@ Articles with no RESPONDEO found: part, question, article, leaf
 - 1, 65, 4, 10162
 - 1, 84, 1, 10323
 - 1, 105, 5, 10487
-- 1, 107, 5, 10505
 - 1-2, 1, 2, 20021
 - 1-2, 5, 8, 20066
 - 1-2, 14, 4, 20119
@@ -1032,7 +1013,6 @@ Articles with no RESPONDEO found: part, question, article, leaf
 - 1-2, 60, 3, 20401
 - 1-2, 82, 3, 30104
 - 1-2, 87, 5, 30134
-- 1-2, 102, 2, 30237
 - 1-2, 104, 2, 30267
 - 2-2, 1, 9, 40070
 - 2-2, 2, 2, 40075
@@ -1064,13 +1044,12 @@ Articles with no RESPONDEO found: part, question, article, leaf
 - 2-2, 88, 9, 50293
 - 2-2, 95, 1, 50343
 - 2-2, 95, 8, 50358
-- 2-2, 107, 1, 50436
+- 2-2, 98, 1, 50373
 - 2-2, 107, 2, 50437
 - 2-2, 107, 3, 50437
 - 2-2, 118, 7, 50494
 - 2-2, 124, 1, 60069
 - 2-2, 138, 1, 60156
-- 2-2, 164, 1, 60376
 - 2-2, 173, 3, 60430
 - 2-2, 182, 1, 60482
 - 2-2, 184, 4, 60497
@@ -1086,7 +1065,6 @@ Articles with no RESPONDEO found: part, question, article, leaf
 - 3, 37, 1, 70431
 - 3, 37, 2, 70433
 - 3, 38, 3, 70439
-- 3, 38, 4, 70440
 - 3, 38, 5, 70440
 - 3, 39, 2, 70445
 - 3, 39, 4, 70447
@@ -1134,7 +1112,7 @@ Articles with no RESPONDEO found: part, question, article, leaf
 - suppl, 99, 3, 80712
 - suppl, 99, 8, 80714
 
-### no_sed_contra (210)
+### no_sed_contra (209)
 
 Articles with no SED CONTRA found: part, question, article, leaf
 
@@ -1236,7 +1214,6 @@ Articles with no SED CONTRA found: part, question, article, leaf
 - 2-2, 147, 6, 60204
 - 2-2, 161, 6, 60349
 - 2-2, 162, 4, 60359
-- 2-2, 164, 1, 60376
 - 2-2, 164, 2, 60378
 - 2-2, 167, 2, 60388
 - 2-2, 170, 1, 60405
@@ -1349,7 +1326,7 @@ Articles with no SED CONTRA found: part, question, article, leaf
 - suppl, 99, 1, 80715
 - suppl, 99, 2, 80716
 
-### no_title (351)
+### no_title (349)
 
 Articles whose title (UTRUM ...) was not read
 
@@ -1590,7 +1567,6 @@ Articles whose title (UTRUM ...) was not read
 - 2-2, 120, 2, 50502
 - 2-2, 121, 2, 50505
 - 2-2, 123, 10, 60063
-- 2-2, 123, 11, 60065
 - 2-2, 124, 4, 60078
 - 2-2, 125, 2, 60086
 - 2-2, 126, 2, 60090
@@ -1602,7 +1578,6 @@ Articles whose title (UTRUM ...) was not read
 - 2-2, 139, 2, 60161
 - 2-2, 140, 2, 60163
 - 2-2, 141, 4, 60168
-- 2-2, 141, 7, 60172
 - 2-2, 145, 3, 60190
 - 2-2, 149, 4, 60223
 - 2-2, 154, 7, 60276

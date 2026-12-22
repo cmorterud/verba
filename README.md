@@ -101,7 +101,9 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | File | Job |
 | --- | --- |
 | `index.html` | The page, and the template for generated pages |
-| `app.js`, `app.css` | Interface: views, addresses, readers, word popup |
+| `app.js`, `app.css` | Interface: views, addresses, keyboard and taps, opening the word popup |
+| `reader.js` | The reader the four texts share: menus, previous and next, drawing a chapter. `TEXTS` describes each text |
+| `popup.js` | What the word popup says |
 | `site.js` | Addresses and reader HTML, shared with the page generator |
 | `lookup.js` | Draws a dictionary lookup as HTML |
 | `engine.js` | Splits a word into stem and ending and checks it against the dictionary (ported from Whitaker's WORDS) |
@@ -201,6 +203,7 @@ What they catch:
 
 - **`lookup.test.js`**: the first meaning shown for about fifty common forms (*sitis* is "you all may be", not "thirst").
 - **`popup.test.js`**: every one of the ~105,000 word forms in the texts gets a popup that reads as English (no empty “” translation, no "undefined"), and well-formed case and gender marks.
+- **`reader.test.js`**: Previous and Next walk every chapter of the four texts in order, and each chapter's address opens it.
 - **`texts.test.js`**: the texts are whole and in order, with no new OCR junk (glued footnote numbers like *4Abel*, stray symbols, broken-off paragraphs).
 - **`reading.test.js`**: no new words broken at a line end (*sum- mitate*), split in two (*pec catum*), printed twice, or missing from the dictionary (*guartum*).
 - **`scan-maps.test.js`**: every word points to a real spot on a scan page.

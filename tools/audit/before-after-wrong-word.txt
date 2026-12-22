@@ -1,4 +1,4 @@
-849 of 92216 distinct words changed (9305 uses)
+847 of 91621 distinct words changed (9259 uses)
 757	genere	geno, genere = to give birth to	=>	genus, generis = by/with/from the kind
 462	gen	geno, genere = (you) give birth to!	=>	Gen = Genesis
 218	instanti	insto, instare, institi = being at hand / pressing on	=>	instans, instantis = to/for the instant
@@ -6,7 +6,7 @@
 191	pari	pario, parere, peperi, partus = to be borne	=>	par, paris = equal
 188	hypostasis	Hypostasis, Hypostasis = Substance (as the subject)	=>	hypostasis, hypostasis = the hypostasis (as the subject)
 130	passus	passus, passus = the step (as the subject)	=>	patior, pati, passus sum = having suffered
-118	loca	loco, locare, locavi, locatus = (you) place!	=>	locum, loci = the places (as the subject)
+117	loca	loco, locare, locavi, locatus = (you) place!	=>	locum, loci = the places (as the subject)
 109	brutis	Brutus, Bruti = to/for Brutus	=>	brutus, bruta, brutum = brute
 108	leui	levis, leve = light	=>	Levi = Levi
 108	arte	arte, artius, artissime = closely	=>	ars, artis = by/with/from the skill
@@ -32,9 +32,9 @@
 51	concilio	concilio, conciliare, conciliavi, conciliatus = I unite	=>	concilium, concili = to/for the council
 50	abram	abra, abrae = the maid (as the object)	=>	Abram = Abram
 49	libris	libra, librae = to/for the scales	=>	liber, libri = to/for the books
-48	situm	sino, sinere, sivi, situs = (having been) allowed	=>	situs, situs = the situation (as the object)
 48	dilectus	dilectus, dilectus = the levy (as the subject)	=>	diligo, diligere, dilexi, dilectus = (having been) loved
 47	semei	se = him	=>	Semei = Semei
+47	situm	sino, sinere, sivi, situs = (having been) allowed	=>	situs, situs = the situation (as the object)
 46	simeon	-	=>	Simeon, Simeonis = Simeon (as the subject)
 46	leuitarum	Levita, Levitae = of the deacons	=>	Levita, Levitae = of the Levites
 45	torrentem	torreo, torrere, torrui, tostus = parching	=>	torrens, torrentis = the torrent (as the object)
@@ -63,20 +63,20 @@
 35	familiarum	familiaris, familiare = domestic	=>	familia, familiae = of the families
 34	hiram	ira, irae = the anger (as the object)	=>	Hiram = Hiram
 34	silo	silus, sila, silum = snub-nosed	=>	Silo = Silo
-33	nun	nun = nun	=>	Nun = Nun
 33	sponsa	spondeo, spondere, spepondi, sponsus = (having been) promised	=>	sponsa, sponsae = the bride (as the subject)
 33	passum	pando, pandere, pandi, passus = (having been) spread out	=>	patior, pati, passus sum = having suffered
 32	passi	pando, pandere, pandi, passus = (having been) spread out	=>	patior, pati, passus sum = having suffered
 32	sponsam	spondeo, spondere, spepondi, sponsus = (having been) promised	=>	sponsa, sponsae = the bride (as the object)
+31	nun	nun = nun	=>	Nun = Nun
 31	sellum	sella, sellae = of the seats	=>	Sellum = Sellum
 29	manasses	Manasses, Manassae = Manasses (as the subject)	=>	Manasses = Manasses
 29	graeco	Graecus, Graeci = to/for Greek	=>	graecus, graeca, graecum = Greek
 28	cades	cado, cadere, cecidi, casus = you will fall	=>	Cades = Cades
 28	uado	vadum, vadi = to/for the shallow place	=>	vado, vadere, vasi = I go
 27	libano	libanus = cake	=>	Libanus, Libani = to/for Libanus
-27	amnon	non = not	=>	Amnon = Amnon
 27	simonem	-	=>	Simon, Simonis = Simon (as the object)
 26	siti	sino, sinere, sivi, situs = (having been) allowed	=>	sitis, sitis = to/for the thirst
+26	amnon	non = not	=>	Amnon = Amnon
 26	instantia	insto, instare, institi = being at hand / pressing on	=>	instantia, instantiae = the earnestness (as the subject)
 26	simonis	-	=>	Simon, Simonis = of Simon
 25	saba	sapa, sapae = the new wine (as the subject)	=>	Saba = Saba
@@ -120,7 +120,6 @@
 18	anna	anno, annare, annavi, annatus = (you) swim to!	=>	Anna, Annae = Anna (as the subject)
 18	ner	no, nare, navi = I may be swum	=>	Ner = Ner
 18	simoni	-	=>	Simon, Simonis = to/for Simon
-18	ap	Ap = Appius	=>	apo, apere, aptus = (you) fasten!
 17	pelle	pello, pellere, pepuli, pulsus = (you) beat!	=>	pellis, pellis = by/with/from the skin
 17	thersa	tersus, tersa, tersum = neat	=>	Thersa = Thersa
 17	asor	asso, assare, assavi, assatus = I am (being) roasted	=>	Asor = Asor
@@ -131,8 +130,6 @@
 16	micha	mico, micare, micui = (you) vibrate!	=>	Micha = Micha
 15	agar	ago, agere, egi, actus = I will be done	=>	Agar = Agar
 15	adonias	-	=>	Adonias, Adoniae = Adonias (as the subject)
-15	au	Au = Aulus	=>	au = oh! ow! oh dear! goodness gracious!
-15	dis	Dis, Ditis = Dis (as the subject)	=>	dis, ditis = rich
 14	partu	pario, parere, peperi, partus = to bear	=>	partus, partus = by/with/from the birth
 14	detractor	detracto, detractare, detractavi, detractatus = I am (being) refused	=>	detractor, detractoris = the detractor (as the subject)
 14	gallus	Gallus, Galli = Gaul (as the subject)	=>	gallus, galli = the cock (as the subject)
@@ -146,7 +143,7 @@
 13	pulli	pullus, pulli = of the chicken	=>	pullus, pulli = of the young animal
 13	uriae	uria = of the wild ox	=>	Urias, Uriae = to/for Urias
 13	palatii	Palatium, Palati = at/in Palatine Hill	=>	palatium, palati = of the palace
-13	corum	corus, cori = the north-west wind (as the object)	=>	corus, cori = the kor (as the object)
+13	au	Au = Aulus	=>	au = oh! ow! oh dear! goodness gracious!
 13	bruti	Brutus, Bruti = of Brutus	=>	brutus, bruta, brutum = brute
 12	gazam	gaza, gazae = the treasure (as the object)	=>	Gaza, Gazae = Gaza (as the object)
 12	passa	pando, pandere, pandi, passus = (having been) spread out	=>	patior, pati, passus sum = having suffered
@@ -155,8 +152,8 @@
 12	soba	subo, subare, subavi, subatus = (you) be in heat!	=>	Soba = Soba
 12	bellica	bellicum, bellici = the signals for march (as the subject)	=>	bellicus, bellica, bellicum = of war
 12	addo	addo, addere, addidi, additus = I add	=>	Addo = Addo
-12	circum	circus, circi = the race course (as the object)	=>	circum = around
 12	assueri	sueo, suere, suevi = to be accustomed	=>	Assuerus, Assueri = of Assuerus
+12	corum	corus, cori = the north-west wind (as the object)	=>	corus, cori = the kor (as the object)
 12	sponso	spondeo, spondere, spepondi, sponsus = (having been) promised	=>	sponsus, sponsi = to/for the bridegroom
 11	ana	anus, ana, anum = old	=>	Ana, Anae = Ana (as the subject)
 11	ariel	ariel = altar	=>	Ariel = Ariel
@@ -164,7 +161,9 @@
 11	siba	sipo, sipare, sipavi, sipatus = (you) throw!	=>	Siba = Siba
 11	uriam	uria = the wild ox (as the object)	=>	Urias, Uriae = Urias (as the object)
 11	chusai	-	=>	Chusa, Chusae = of Chusa
+11	circum	circus, circi = the race course (as the object)	=>	circum = around
 11	palatio	Palatium, Palati = to/for Palatine Hill	=>	palatium, palati = to/for the palace
+11	dis	Dis, Ditis = Dis (as the subject)	=>	dis, ditis = rich
 10	sidonem	-	=>	Sidon, Sidonis = Sidon (as the object)
 10	hemor	emo, emere, emi, emptus = I am (being) bought	=>	Hemor = Hemor
 10	beor	beo, beare, beavi, beatus = I am (being) blessed	=>	Beor = Beor
@@ -176,7 +175,6 @@
 10	bani	bannus, banni = of the proclamation	=>	Bani = Bani
 10	alcimus	-	=>	Alcimus, Alcimi = Alcimus (as the subject)
 10	oniam	unio, unire, univi, unitus = I will unite	=>	Onias, Oniae = Onias (as the object)
-10	cato	Cato, Catonis = Cato (as the subject)	=>	catus, cati = to/for the cat
 9	heth	heth = het	=>	Heth = Heth
 9	repererunt	reperio, reperire, repperi, repertus = they discovered (or: they have discovered)	=>	reperio, reperire, reperi, repertus = they discovered (or: they have discovered)
 9	pascam	pasca, pascae = the vinegar mixed in water (as the object)	=>	pasco, pascere, pavi, pastus = I will feed
@@ -203,7 +201,6 @@
 8	chamos	camus, cami = the necklaces (as the object)	=>	Chamos = Chamos
 8	calendis	caleo, calere, calui = (needing) to be kept warm	=>	Calenda, Calendae = to/for Kalends
 8	nobe	nubes, nubis = by/with/from the cloud	=>	Nobe = Nobe
-8	ser	Ser, Seris = Chinese (as the subject)	=>	sero, serere, sevi, satus = (you) sow!
 8	petris	Petrus, Petri = to/for Peter	=>	petra, petrae = to/for the rocks
 8	seba	sebum, sebi = the suets (as the subject)	=>	Seba = Seba
 8	conserua	conserva, conservae = the fellow-slave (as the subject)	=>	conservo, conservare, conservavi, conservatus = (you) keep safe!
@@ -214,8 +211,8 @@
 8	pependit	pendo, pendere, pependi, pensus = he/she/it weighed out (or: he/she/it has weighed out)	=>	pendeo, pendere, pependi = he/she/it hung (or: he/she/it has hung)
 8	mistum	mistes, mistae = of the initiates	=>	mistus, mista, mistum = mixed
 8	rudi	rudis, rudis = to/for the stick	=>	rudis, rude = undeveloped
+8	cato	Cato, Catonis = Cato (as the subject)	=>	catus, cati = to/for the cat
 8	pendentis	pendo, pendere, pependi, pensus = weighing out	=>	pendeo, pendere, pependi = hanging
-7	enos	aenus, aena, aenum = copper	=>	Enos = Enos
 7	sue	suus, sua, suum = his	=>	Sue = Sue
 7	rufus	Rufus, Rufi = Rufus (as the subject)	=>	rufus, rufa, rufum = red
 7	pellis	pello, pellere, pepuli, pulsus = you beat	=>	pellis, pellis = the skin (as the subject)
@@ -244,6 +241,7 @@
 7	urbanus	urbanus, urbani = the city wit (as the subject)	=>	Urbanus, Urbani = Urbanus (as the subject)
 7	brutum	Brutus, Bruti = Brutus (as the object)	=>	brutus, bruta, brutum = brute
 7	axa	-	=>	Axa, Axae = Axa (as the subject)
+6	enos	aenus, aena, aenum = copper	=>	Enos = Enos
 6	chus	chus, chois = the liquid measure (as the subject)	=>	Chus = Chus
 6	sidone	sido, sidere, sidi = I settle?	=>	Sidon, Sidonis = at/in Sidon
 6	balae	balis, balis = by/with/from the unidentified plant	=>	Bala, Balae = of Bala
@@ -275,7 +273,6 @@
 6	passurus	pando, pandere, pandi, passus = about to spread out	=>	patior, pati, passus sum = about to suffer
 6	agonia	agonium, agoni = the victims (as the subject)	=>	agonia, agoniae = the agony (as the subject)
 6	rudibus	rudis, rudis = to/for the sticks	=>	rudis, rude = undeveloped
-6	minis	mina, minae = to/for the Greek weight units	=>	mina, minae = to/for the threats
 5	aduram	aduro, adurere, adussi, adustus = I will scorch	=>	Aduram = Aduram
 5	eser	sero, serere, serui, sertus = (you) wreath!	=>	Eser = Eser
 5	instante	insto, instare, institi = being at hand / pressing on	=>	instans, instantis = to/for the instant
@@ -293,7 +290,6 @@
 5	amasae	asa, asae = of the altar	=>	Amasa, Amasae = of Amasa
 5	bonni	bonum, boni = of the good	=>	Bonni = Bonni
 5	batos	batus, bati = the brambles (as the object)	=>	batus, bati = the baths (as the object)
-5	aua	ava, avae = the grandmother (as the subject)	=>	Ava = Ava
 5	abisue	abeo, abire, abivi, abitus = or you depart	=>	Abisue = Abisue
 5	adaia	-	=>	Adaias, Adaiae = O Adaias! (speaking to)
 5	siloe	sileo, silere, silui = (you) be silent!	=>	Siloe = Siloe
@@ -336,6 +332,7 @@
 4	ahia	hio, hiare, hiavi, hiatus = (you) be wide open!	=>	Ahias, Ahiae = O Ahias! (speaking to)
 4	ahias	aio, ait = you may say	=>	Ahias, Ahiae = Ahias (as the subject)
 4	retulerunt	refert, referre, retulit, relatus = they ited matters a difference of importance (or: they have ited matters a difference of importance)	=>	refero, referre, retuli, relatus = they brought back (or: they have brought back)
+4	aua	ava, avae = the grandmother (as the subject)	=>	Ava = Ava
 4	bale	balis, balis = by/with/from the unidentified plant	=>	Bale = Bala
 4	obdia	obdium = the puttings before (as the subject)	=>	Obdia = Obdia
 4	ulam	ullus, ulla, ullum = any	=>	Ulam = Ulam
@@ -351,6 +348,7 @@
 4	silas	silus, sila, silum = snub-nosed	=>	Silas, Silae = Silas (as the subject)
 4	caium	caia, caiae = of the cudgels	=>	Caius, Caii = Caius (as the object)
 4	hypostasum	Hypostasis, Hypostasis = of Substance	=>	hypostasis, hypostasis = of the hypostases
+4	minis	mina, minae = to/for the Greek weight units	=>	mina, minae = to/for the threats
 4	passis	pando, pandere, pandi, passus = (having been) spread out	=>	patior, pati, passus sum = having suffered
 4	palatia	Palatium, Palati = Palatine Hill (as the subject)	=>	palatium, palati = the palaces (as the subject)
 3	ponti	pontus, ponti = of the sea	=>	Pontus, Ponti = of Pontus
@@ -394,7 +392,6 @@
 3	haram	hara, harae = the pen (as the object)	=>	Haram = Haram
 3	asom	assum, assi = the sudatorium (as the subject)	=>	Asom = Asom
 3	abdi	abdo, abdere, abdidi, abditus = to be removed	=>	Abdi = Abdi
-3	beri	pereo, perire, perivi, peritus = (you) die!	=>	Beri = Beri
 3	accos	acus, acus = of the needle	=>	Accos = Accos
 3	rehum	reus, rei = the party in law suit (as the object)	=>	Rehum = Rehum
 3	adonicam	adonicus = species of southernwood	=>	Adonicam = Adonicam
@@ -429,6 +426,7 @@
 3	spurii	Spurius, Spuri = at/in Spurius	=>	spurius, spurii = of the bastard
 3	mercedi	merces, mercedis = to/for the pay	=>	merces, mercedis = to/for the reward
 3	bruto	Brutus, Bruti = to/for Brutus	=>	brutus, bruta, brutum = brute
+3	pendente	pendo, pendere, pependi, pensus = weighing out	=>	pendeo, pendere, pependi = hanging
 2	irad	ira, irae = by/with/from the anger	=>	Irad = Irad
 2	chale	caleo, calere, calui = (you) be kept warm!	=>	Chale = Chale
 2	iare	eo, ire, ivi, itus = you may be gone	=>	Jare = Jare
@@ -481,6 +479,7 @@
 2	saled	salo, salere, salsus = he/she/it will salt	=>	Saled = Saled
 2	mered	mereo, merere, merui, meritus = he/she/it earns	=>	Mered = Mered
 2	amariam	aria, ariae = the open space (as the object)	=>	Amarias, Amariae = Amarias (as the object)
+2	beri	pereo, perire, perivi, peritus = (you) die!	=>	Beri = Beri
 2	adaias	aio, ait = you may say	=>	Adaias, Adaiae = Adaias (as the subject)
 2	coritae	coritus = north-west wind	=>	Corites, Coritae = the Corites (as the subject)
 2	passam	pando, pandere, pandi, passus = (having been) spread out	=>	patior, pati, passus sum = having suffered
@@ -542,13 +541,11 @@
 2	saturni	-	=>	Saturnus, Saturni = of Saturn
 2	senatusconsulta	Senatusconsultum, Senatusconsulti = decree of the Senate (as the subject)	=>	senatusconsultum, senatusconsulti = the recommendations of Roman Senate to magistrate (as the subject)
 2	pertinaci	Pertinax, Pertinacis = to/for Pertinax	=>	pertinax, pertinacis = persevering
-2	puli	pullus, pulli = of the chicken	=>	pullus, pulli = of the young animal
 2	anum	anus, anus = the old woman (as the object)	=>	Ana, Anae = of Ana
 2	luciferi	Lucifer, Luciferi = at/in Lucifer	=>	Lucifer, Luciferi = Lucifer (as the subject)
 2	petrino	Petrinus = Peter	=>	petrinus = rock
 2	parci	parcus, parca, parcum = sparing	=>	parco, parcere, parcui, parsus = to be spared
 2	indicis	Indicus, Indica, Indicum = Indian	=>	index, indicis = of the sign
-2	pendente	pendo, pendere, pependi, pensus = weighing out	=>	pendeo, pendere, pependi = hanging
 2	arium	aria, ariae = of the open spaces	=>	Arius, Arii = Arius (as the object)
 1	cetthim	setthim = shittim wood	=>	Cetthim = Cetthim
 1	chalanne	chalo, chalare, chalavi, chalatus = (you) let down!?	=>	Chalanne = Chalanne
@@ -833,6 +830,7 @@
 1	passuri	pando, pandere, pandi, passus = about to spread out	=>	patior, pati, passus sum = about to suffer
 1	batum	batus, bati = the bramble (as the object)	=>	batus, bati = the bath (as the object)
 1	auli	Aulus, Auli = of Aulus	=>	aulos, auli = the kinds of bivalve (as the subject)
+1	puli	pullus, pulli = of the chicken	=>	pullus, pulli = of the young animal
 1	boris	Borras, Borrae = to/for north wind	=>	borrio, borrire, borrivi, borritus = you swarm
 1	rude	rudis, rudis = by/with/from the stick	=>	rudis, rude = undeveloped
 1	serant	sero, serere, serui, sertus = they may wreath	=>	sero, serere, sevi, satus = they may sow

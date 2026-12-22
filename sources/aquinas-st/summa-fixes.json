@@ -1,6 +1,982 @@
 {
-  "about": "Hand fixes for tools/aquinas/summa.py, checked on the page images. question_numbers: leaf -> the number of the question whose heading is on that leaf, where the OCR misread the ordinal.",
+  "about": "Hand fixes for tools/aquinas/summa.py, checked on the page images. question_numbers: leaf -> the number of the question whose heading is on that leaf, where the OCR misread the ordinal. lines: leaf -> \"drop\" (boxes on the page that hold no text of Thomas's: show-through from the back of the leaf, the editors' notes) and \"read\" (printed lines read by eye from the page image, where the OCR lost or garbled them: the column, the line's box, its text without the marks for the notes).",
   "question_numbers": {
     "70548": 52
+  },
+  "lines": {
+    "10535": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            571,
+            841,
+            1568,
+            891
+          ],
+          "text": "cit enim Gregorius, in Homilia: Et mit-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            571,
+            893,
+            1568,
+            943
+          ],
+          "text": "tuntur igitur angeli, et assistunt: quia"
+        }
+      ]
+    },
+    "20037": {
+      "drop": [
+        [
+          0,
+          554,
+          2852,
+          3990
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            343,
+            405,
+            1240,
+            455
+          ],
+          "text": "non est ultimus finis hominis, sed ipse Deus."
+        },
+        {
+          "block": "left",
+          "bbox": [
+            397,
+            457,
+            1400,
+            505
+          ],
+          "text": "AD TERTIUM DICENDUM quod bonum creatum"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1453,
+            403,
+            2506,
+            452
+          ],
+          "text": "quod est infinitum. Bonum autem quod partici-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1453,
+            455,
+            2506,
+            508
+          ],
+          "text": "patur ab angelo, et a toto universo, est bonum"
+        }
+      ]
+    },
+    "20164": {
+      "drop": [
+        [
+          0,
+          480,
+          2852,
+          4152
+        ]
+      ]
+    },
+    "20165": {
+      "drop": [
+        [
+          340,
+          3255,
+          2540,
+          3350
+        ]
+      ]
+    },
+    "30237": {
+      "drop": [
+        [
+          340,
+          2795,
+          2510,
+          2885
+        ]
+      ]
+    },
+    "30290": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            339,
+            760,
+            1401,
+            814
+          ],
+          "text": "cilia sunt: Non occides, Non adulterabis. Man-"
+        }
+      ]
+    },
+    "40210": {
+      "drop": [
+        [
+          0,
+          2710,
+          2892,
+          4056
+        ]
+      ]
+    },
+    "40276": {
+      "drop": [
+        [
+          400,
+          3485,
+          2600,
+          3560
+        ]
+      ]
+    },
+    "40452": {
+      "drop": [
+        [
+          400,
+          655,
+          2600,
+          760
+        ],
+        [
+          1960,
+          480,
+          2840,
+          520
+        ],
+        [
+          1770,
+          540,
+          2840,
+          566
+        ],
+        [
+          500,
+          500,
+          1320,
+          512
+        ]
+      ],
+      "read": [
+        {
+          "block": "right",
+          "bbox": [
+            1535,
+            502,
+            2589,
+            553
+          ],
+          "text": "quia iracundus appetit esse manifestus in nocendo,"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1535,
+            553,
+            2280,
+            603
+          ],
+          "text": "ut dicit Philosophus, in II Rhet."
+        }
+      ]
+    },
+    "50135": {
+      "drop": [
+        [
+          0,
+          575,
+          2860,
+          3990
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            410,
+            320,
+            1417,
+            370
+          ],
+          "text": "AD TERTIUM DICENDUM quod iudex, si inordinate"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            357,
+            470,
+            1416,
+            522
+          ],
+          "text": "hoc quod peccata vitentur: unde Deut. XIII,"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            357,
+            524,
+            1416,
+            574
+          ],
+          "text": "post poenam seductoris, subditur: Ut omnis Israel,"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1471,
+            420,
+            2526,
+            470
+          ],
+          "text": "est illata iniuria, quae recompensationem accipit"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1471,
+            473,
+            2526,
+            525
+          ],
+          "text": "per quandam restitutionem honoris in poena in-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1471,
+            527,
+            1655,
+            572
+          ],
+          "text": "iuriantis."
+        }
+      ]
+    },
+    "50330": {
+      "drop": [
+        [
+          180,
+          840,
+          478,
+          930
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            398,
+            830,
+            1456,
+            880
+          ],
+          "text": "Deinde considerandum est de vitiis religioni"
+        }
+      ]
+    },
+    "50425": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            449,
+            1256,
+            1329,
+            1306
+          ],
+          "text": "inobedientia non sit peccatum mortale."
+        },
+        {
+          "block": "left",
+          "bbox": [
+            449,
+            1309,
+            1329,
+            1358
+          ],
+          "text": "Omne enim peccatum est inobedientia:"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            449,
+            1360,
+            1329,
+            1412
+          ],
+          "text": "ut patet per definitionem Ambrosii su-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            265,
+            1415,
+            1330,
+            1465
+          ],
+          "text": "perius positam. Si ergo inobedientia esset pec-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            320,
+            1521,
+            1328,
+            1572
+          ],
+          "text": "2. PRAETEREA, Gregorius dicit, XXXI Moral.,"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            266,
+            1575,
+            1330,
+            1628
+          ],
+          "text": "quod inobedientia oritur ex inani gloria. Sed ina-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            320,
+            1734,
+            1332,
+            1786
+          ],
+          "text": "3. PRAETEREA, tunc dicitur aliquis esse inobe-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            320,
+            2160,
+            1331,
+            2212
+          ],
+          "text": "SED CONTRA EST quod Rom. I, et II ad Tim. III,"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            265,
+            2214,
+            1333,
+            2265
+          ],
+          "text": "inter alia peccata mortalia computatur: parenti-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            320,
+            2320,
+            1333,
+            2372
+          ],
+          "text": "RESPONDEO DICENDUM quod, sicut supra di-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            267,
+            2374,
+            1334,
+            2424
+          ],
+          "text": "ctum est, peccatum mortale est quod contrariatur"
+        }
+      ]
+    },
+    "50441": {
+      "drop": [
+        [
+          300,
+          700,
+          2460,
+          800
+        ],
+        [
+          380,
+          3550,
+          2460,
+          3640
+        ]
+      ]
+    },
+    "60045": {
+      "drop": [
+        [
+          170,
+          2350,
+          730,
+          2366
+        ],
+        [
+          480,
+          2400,
+          1250,
+          2432
+        ],
+        [
+          1440,
+          2550,
+          2330,
+          2570
+        ],
+        [
+          0,
+          2010,
+          150,
+          2100
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            225,
+            2030,
+            1264,
+            2080
+          ],
+          "text": "Consequenter, post iustitiam, considerandum"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            261,
+            2085,
+            1264,
+            2136
+          ],
+          "text": "de fortitudine. Et primo, de ipsa vir-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1376,
+            2430,
+            2407,
+            2484
+          ],
+          "text": "Nono: utrum fortitudo maxime consistat in"
+        }
+      ]
+    },
+    "70440": {
+      "drop": [
+        [
+          530,
+          3570,
+          2700,
+          3640
+        ],
+        [
+          2080,
+          3540,
+          2700,
+          3580
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            655,
+            3368,
+            1555,
+            3418
+          ],
+          "text": "baptismus Ioannis cessare debuerit post-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            655,
+            3420,
+            1557,
+            3470
+          ],
+          "text": "quam Christus est baptizatus. Dicitur"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            655,
+            3472,
+            1554,
+            3521
+          ],
+          "text": "enim Ioan. I: Ut manifestetur Israeli,"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            3314,
+            2660,
+            3365
+          ],
+          "text": "propterea veni in aqua baptizans. Sed, Christo"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            3368,
+            2660,
+            3418
+          ],
+          "text": "baptizato, sufficienter fuit manifestatus: tum per"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            3472,
+            2660,
+            3525
+          ],
+          "text": "bae; tum etiam testimonio paternae vocis. Ergo"
+        }
+      ]
+    },
+    "70504": {
+      "read": [
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2158,
+            2680,
+            2206
+          ],
+          "text": "dicit, in libro de Consensu Evang., « hora erat"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2207,
+            2680,
+            2255
+          ],
+          "text": "quasi sexta », cum traditus esset Dominus cruci-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2261,
+            2680,
+            2309
+          ],
+          "text": "figendus a Pilato, ut Ioannes dicit, Non enim erat"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2314,
+            2680,
+            2362
+          ],
+          "text": "plena sexta, sed « quasi sexta »: idest, peracta"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2368,
+            2680,
+            2416
+          ],
+          "text": "quinta, et aliquid de sexta esse coeperat, donec,"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2420,
+            2680,
+            2468
+          ],
+          "text": "completa sexta, Christo pendente in cruce, tene-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2474,
+            2680,
+            2522
+          ],
+          "text": "brae fierent. Intelligitur autem fuisse hora tertia"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2526,
+            2657,
+            2574
+          ],
+          "text": "cum clamaverunt Iudaei ut Dominus crucifigere-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2579,
+            2680,
+            2627
+          ],
+          "text": "tur: et veracissime demonstratur tunc eos crucifi-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2632,
+            2680,
+            2680
+          ],
+          "text": "xisse quando clamaverunt. Ergo, ne quisquam co-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2685,
+            2680,
+            2733
+          ],
+          "text": "gitationem tanti criminis a Iudaeis aversus in mi-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2737,
+            2680,
+            2785
+          ],
+          "text": "lites converteret, « Erat », inquit, « hora tertia, et"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2790,
+            2680,
+            2838
+          ],
+          "text": "crucifixerunt eum »: ut illi potius eum crucifixisse"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2846,
+            2680,
+            2894
+          ],
+          "text": "inveniantur qui hora tertia ut crucifigeretur cla-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2897,
+            1815,
+            2945
+          ],
+          "text": "maverunt."
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            2948,
+            2589,
+            2996
+          ],
+          "text": "Quanquam non desint qui « parasceve », quam"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            3003,
+            2612,
+            3051
+          ],
+          "text": "Ioannes commemorat, dicens, « Erat autem pa-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            3056,
+            2680,
+            3104
+          ],
+          "text": "rasceve hora quasi sexta », horam diei tertiam ve-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            3108,
+            2680,
+            3156
+          ],
+          "text": "lint intelligi. Parasceve quippe interpretatur « prae-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            3166,
+            2680,
+            3214
+          ],
+          "text": "paratio ». Verum autem pascha, quod in passione"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            3220,
+            2657,
+            3268
+          ],
+          "text": "Domini celebratur, incoepit praeparari ab hora"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            3266,
+            2680,
+            3314
+          ],
+          "text": "noctis nona, quando scilicet omnes principes sa-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            3310,
+            2680,
+            3358
+          ],
+          "text": "cerdotum dixerunt, « Reus est mortis ». Ab illa"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1610,
+            3376,
+            2680,
+            3424
+          ],
+          "text": "ergo hora noctis usque ad Christi crucifixionem"
+        }
+      ]
+    },
+    "70509": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            200,
+            369,
+            1258,
+            417
+          ],
+          "text": "deducetur, non tanquam chartam discerpens, sed"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            200,
+            421,
+            1258,
+            469
+          ],
+          "text": "tanquam verbum imperiale disrumpens. Non ergo"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            200,
+            476,
+            1258,
+            524
+          ],
+          "text": "securus sit Iudaeus, tanquam purum hominem cru-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1310,
+            369,
+            2369,
+            417
+          ],
+          "text": "cifigens. Quod enim videbat, quasi charta erat:"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1310,
+            421,
+            2369,
+            469
+          ],
+          "text": "quod autem in ea celabatur, imperiale Verbum"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1310,
+            476,
+            2369,
+            524
+          ],
+          "text": "erat, natum ex natura, non prolatum per linguam."
+        }
+      ],
+      "drop": [
+        [
+          0,
+          525,
+          2872,
+          3970
+        ]
+      ]
+    },
+    "70526": {
+      "drop": [
+        [
+          540,
+          800,
+          1600,
+          860
+        ]
+      ],
+      "read": [
+        {
+          "block": "right",
+          "bbox": [
+            1640,
+            701,
+            2555,
+            752
+          ],
+          "text": "eam reconciliamur Deo, ut infra dicetur."
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1640,
+            648,
+            2662,
+            700
+          ],
+          "text": "pae; per modum autem sacrificii, inquantum per"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1640,
+            596,
+            2660,
+            646
+          ],
+          "text": "inquantum per eam liberamur a servitute cul-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1640,
+            544,
+            2665,
+            594
+          ],
+          "text": "reatu poenae; per modum vero redemptionis,"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1640,
+            493,
+            2660,
+            542
+          ],
+          "text": "satisfactionis, inquantum per eam liberamur a"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1640,
+            441,
+            2660,
+            492
+          ],
+          "text": "sideratur in ipsa carne Christi, agit per modum"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1640,
+            390,
+            2660,
+            440
+          ],
+          "text": "per modum meriti; secundum vero quod con-"
+        }
+      ]
+    },
+    "70580": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            485,
+            2903,
+            1381,
+            2953
+          ],
+          "text": "tactum corporalem ad mortuos qui resurgent,"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            486,
+            2956,
+            1381,
+            3006
+          ],
+          "text": "propter distantiam temporis et loci. Similiter"
+        }
+      ]
+    }
   }
 }

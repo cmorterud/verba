@@ -55,6 +55,8 @@ def caps_ratio(text):
 
 def is_caietan_heading(text):
     t = text.replace(" ", "").lower()
+    if "utrum" in t:
+        return False  # one of the question's articles: "Undecimo: utrum sit virtus cardinalis."
     return len(t) < 45 and ("ardinalis" in t or "caietan" in t or "aietani" in t) and (
         "mment" in t or "omm" in t or "ardinalis" in t)
 
@@ -380,6 +382,34 @@ def guess_gutter(page):
     if not (0 < b - a < 0.08 * width):
         return None
     return (a + b) / 2
+
+
+VALLEY_RULE = set("|!l1I[]")
+VALLEY_RATIO = 0.3  # words over the gutter, against over the columns' middles
+
+
+def valley_gutter(page):
+    """The gutter of a page reorder_columns.py found none on, from the valley in the words'
+    coverage: the x between 35% and 65% of the width that the fewest words cover, if that
+    is under 30% of what covers the columns' middles (reorder_columns.py wants under 15%:
+    a few words the OCR boxed across the gutter put 17-27% of the SCG's pages above that,
+    and Tesseract had read those two-column pages straight across, so that a line held a
+    left line and the right line beside it)."""
+    width = page["size"][0]
+    words = [w for line in page["lines"] for w in line["words"]
+             if not (set(w[0]) <= VALLEY_RULE and len(w[0]) <= 2)]
+    if len(words) < 80:
+        return None
+    cover = [0] * (width + 1)
+    for w in words:
+        for x in range(max(0, w[1]), min(width, w[3])):
+            cover[x] += 1
+    step = max(1, width // 400)
+    best = min(range(int(width * 0.35), int(width * 0.65), step), key=lambda x: sum(cover[x - step:x + step + 1]))
+    mid = min(max(cover[int(width * 0.2):int(width * 0.3)] or [0]), max(cover[int(width * 0.7):int(width * 0.8)] or [0]))
+    if mid < 10 or cover[best] > VALLEY_RATIO * mid:
+        return None
+    return best
 
 
 def heading_like(words):

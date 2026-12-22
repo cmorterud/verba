@@ -484,8 +484,8 @@ The review also turned up English spelling faults, fixed in `english.js`: "commi
 
 ## Words matched to the wrong entry (Dec 2026)
 
-The reads above set aside words whose verses show a different word from the one the popup opens. 849 of 92,216
-distinct words change (9,305 uses in the four texts); `before-after-wrong-word.txt`.
+The reads above set aside words whose verses show a different word from the one the popup opens. 847 of 91,621
+distinct words change (9,259 uses in the four texts); `before-after-wrong-word.txt`.
 
 - About 90 `yields` step a rare word back where a common one has the same form: genere is genus (not geno), instanti
   is the noun instans "instant", passus is patior, merces is "reward", libris is liber, facis is facio.
