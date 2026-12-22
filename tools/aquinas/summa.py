@@ -1202,6 +1202,11 @@ SWAPS = {}  # sources/aquinas-st/summa-swaps.json (tools/aquinas/summa_swaps.js)
 # sources/aquinas-st/corrections.json: readings checked on the page images (the review of
 # the places where the second scan disagrees), by "<leaf>:<x0>:<y0>"; loaded by build
 REVIEWED = {}
+# sources/<text>/points.json: punctuation settled against the page (tools/aquinas/points.py), by
+# "<leaf>:<x0>:<y0>" of the token before it: [what the build has there, what is printed, how that
+# is known: "both" the page image and the second scan, "page" the page image, "read" by eye];
+# loaded by build
+POINTS, POINTS_MADE = {}, []
 JOINED, JOIN_MISSED = [], []  # words joined across a line end by corrections.json "join_next"
 SPLIT_JOINED = []  # (the second half, the word) where in_two joined them
 LETTER_SPAN = re.compile(r"[^\W\d_](?:.*[^\W\d_])?")
@@ -1246,11 +1251,36 @@ def without_speck(text):
     return m.group(1) + m.group(3) if counts[a + b] >= max(5, 3 * min(counts[a], counts[b])) else text
 
 
+def load_points(folder):
+    POINTS.clear()
+    POINTS_MADE.clear()
+    path = os.path.join(folder, "points.json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            POINTS.update(json.load(f))
+
+
+def report_points():
+    print(f"punctuation settled against the page: {len(POINTS_MADE)} of the {len(POINTS)} in points.json", file=sys.stderr)
+
+
+def settle_points(parts, at):
+    """Put right the points the OCR read from specks, or for a comma ("sed statim. potest"),
+    as points.json has them. at: for each part of the text, the token its end is read from."""
+    for i, t in enumerate(at):
+        fix = POINTS.get(f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}")
+        if fix and parts[i] == fix[0]:
+            parts[i] = fix[1]
+            POINTS_MADE.append(fix)
+    return parts
+
+
 def tokens_text(tokens):
     """The text of a section and, for every word in it as the reader counts words, its
     place on the scan: [leaf, x0, y0, x1, y1] or [..., 0, [ocr, rule]] where the reading
     differs from what the OCR read."""
     parts, places = [], []
+    at = []  # for each part, the token its end is read from
     pending = None  # the box of the second half of a word joined across a line end
     last = None  # the token of parts[-1]
     for t in tokens:
@@ -1272,6 +1302,7 @@ def tokens_text(tokens):
                 # the second half's own reading when the reader gave one, else what the OCR read
                 half = rev["reading"] if rev else text
                 parts[-1] += half
+                at[-1] = t
                 # a word the OCR ran onto the second half ("rius..spiritus") has a place of its own
                 places.extend([[t["leaf"], *t["bbox"]]] * (len(WORD.findall(half)) - 1))
                 JOINED.append(key)
@@ -1309,12 +1340,13 @@ def tokens_text(tokens):
             parts[-1] = re.sub(r"[^\w\s]+$", "", parts[-1]) + text
             places.extend([[t["leaf"], *t["bbox"]]] * (len(WORD.findall(text)) - 1))
             SPLIT_JOINED.append((f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}", parts[-1]))
-            last = t
+            last = at[-1] = t
             continue
         whole = without_speck(text)
         if whole != text:
             text, t["rule"] = whole, t.get("rule") or "letter-swap"
         parts.append(text)
+        at.append(t.get("hyphen") or t)
         last = t
         e = [t["leaf"], *t["bbox"]]
         if t.get("rule") and t["rule"] != "case":
@@ -1323,7 +1355,7 @@ def tokens_text(tokens):
             places.append(e)
         if rev and rev.get("join_next") and key2 is None:
             pending = [rev["join_next"]["leaf"], *rev["join_next"]["bbox"]]
-    text = " ".join(parts)
+    text = " ".join(settle_points(parts, at))
     text = re.sub(r"\s+([,.;:!?])", r"\1", text)
     return text, places
 
@@ -1417,8 +1449,8 @@ def save_json(path, obj, indent=None):
         f.write("\n")
 
 
-def cmd_build():
-    cfg = load_config()
+def load_fixes():
+    """The logged readings and automatic fixes, which tokens_text applies."""
     swaps = os.path.join(os.path.dirname(CONFIG), "summa-swaps.json")
     if os.path.exists(swaps):
         with open(swaps, encoding="utf-8") as f:
@@ -1428,6 +1460,12 @@ def cmd_build():
         with open(reviewed, encoding="utf-8") as f:
             for c in json.load(f):
                 REVIEWED[f"{c['leaf']}:{c['bbox'][0]}:{c['bbox'][1]}"] = c
+    load_points(os.path.dirname(CONFIG))
+
+
+def cmd_build():
+    cfg = load_config()
+    load_fixes()
     book = build_book(cfg)
     check_book(book, cfg)
     proper = proper_nouns(book)
@@ -1505,6 +1543,7 @@ def cmd_build():
     print(f"{sum(1 for _ in seen)} questions written to {SITE}")
     print(f"joins across a line end: {len(JOINED)} made, {len(JOIN_MISSED)} with no second half where the correction said", file=sys.stderr)
     for k in JOIN_MISSED: print("  join missed at", k, file=sys.stderr)
+    report_points()
 
 
 def write_report(book):
