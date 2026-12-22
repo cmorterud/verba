@@ -106,3 +106,14 @@ test("casectx: a word the parse can't place keeps the dictionary's order", () =>
   const res = H.en.analyze("vero");
   assert.strictEqual(CC.rescore(res, "X", null), res);
 });
+test("rescore: quae as a neuter plural object is \"which\", not \"any things\" (mandata quae ego praecipio vobis)", () => {
+  const EN = require("../english.js"), LK = require("../lookup.js"), H = require("../tools/breakdown/harness.js");
+  LK.setEngine(H.en);
+  const top = (res) => EN.describe(LK.groupResults(res)[0].items.slice().sort((x, y) => y.score - x.score)[0], H.en).english;
+  for (const w of ["quae", "quæ"]) assert.match(top(require("../casectx.js").rescore(H.en.analyze(w), "PRON", { c: ["ACC"], n: ["P"] })), /^which/);
+});
+test("cælum is heaven, with no offer of \"the chisel\" (Gn 1:1)", () => {
+  const LK = require("../lookup.js"); LK.setEngine(H.en);
+  const g = LK.groupResults(H.en.analyze("cælum")), near = g.filter((x) => x.best >= g[0].best - 22);
+  assert.ok(near.every((x) => x.items.every((r) => /^heaven/.test(r.e.mean))), near.map((x) => x.items[0].e.mean).join(" / "));
+});

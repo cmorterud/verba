@@ -40,7 +40,7 @@ test("job: silent where the word's ending cannot do the job", () => {
   assert.equal(J.fits({ kind: "object" }, "NOM"), false);
   assert.equal(J.fits({ kind: "object" }, "ACC"), true);
 });
-test("job: every line in the 34 books names other words of its own sentence and has no gaps", () => {
+test("job: every line in the books with a parse names other words of its own sentence and has no gaps", () => {
   let n = 0;
   for (const key in P) {
     const v = L.verseWords(key);
@@ -53,7 +53,7 @@ test("job: every line in the 34 books names other words of its own sentence and 
         if (!j) return;
         n++;
         const t = J.text(j, ws);
-        assert.ok(!/\bundefined\b|\bnull\b|\s\s|^\s|\s$/.test(t), `${key} ${w}: ${t}`);
+        assert.ok(!/\bundefined\b|\bnull(?!\p{L})|\s\s|^\s|\s$/u.test(t), `${key} ${w}: ${t}`);
         for (const x of j.parts) if (typeof x !== "string") assert.ok(x.w !== i && ws[x.w], `${key} ${w} names itself: ${t}`);
       });
     }
