@@ -48,6 +48,7 @@ test("files: scripts load in an order where each finds what it needs", () => {
   before("marks.js", "app.js");
   for (const f of ["engine.js", "english.js", "grammar.js", "site.js", "lookup.js", "tags.js", "breakdown.js", "casectx.js", "job.js", "cards.js"]) before(f, "popup.js");
   before("site.js", "reader.js");
+  before("site.js", "start.js");
   assert.strictEqual(loaded[loaded.length - 1], "app.js", "app.js runs last");
 });
 test("files: every app script parses", () => {

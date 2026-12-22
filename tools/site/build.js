@@ -37,8 +37,8 @@ const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8
 // ---------- the app's files ----------
 // Everything the page loads. (bible/ and confessions/ also hold scan/, the maps from each word to
 // its place on the printed page.)
-const APP_FILES = ["app.css", "app.js", "site.js", "lookup.js", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "popup.js", "reader.js", "marks.js", "cards.js", "engine.js", "english.js", "grammar.js",
-  "data.json", "vulgate-check.json", "wordlist.json", "examples.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "summa", "scg"];
+const APP_FILES = ["app.css", "app.js", "site.js", "lookup.js", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "popup.js", "reader.js", "marks.js", "cards.js", "start.js", "engine.js", "english.js", "grammar.js",
+  "data.json", "vulgate-check.json", "wordlist.json", "readpath.json", "examples.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "summa", "scg"];
 
 // ---------- the page template: index.html ----------
 // Each script and the stylesheet is named with a hash of its contents (app.js?v=1a2b3c4d), so
