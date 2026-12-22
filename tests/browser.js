@@ -64,7 +64,7 @@ async function page(phone) {
 async function ready(pg) {
   await pg.evaluate(() => window.dispatchEvent(new Event("pointerdown")));
   await pg.waitForFunction(() => /Type a word|Found|result/i.test((document.getElementById("status") || {}).textContent || "") || !document.getElementById("pop").hidden || document.querySelector("#out .card"), null, { timeout: 60000 });
-  await pg.waitForFunction(() => window.VerbaPopup && (() => { try { return /pbig/.test(VerbaPopup.popHTML("est", null, null, false)); } catch (e) { return false; } })(), null, { timeout: 60000 });
+  await pg.waitForFunction(() => window.VerbaPopup && (() => { try { return /pbig/.test(VerbaPopup.popHTML("est", null, false)); } catch (e) { return false; } })(), null, { timeout: 60000 });
 }
 async function check(name, fn, opts = {}) {
   const pg = await page(opts.phone);
@@ -109,7 +109,7 @@ async function sweep(pg, sel) {
       if (seen.has(w)) continue;
       seen.add(w);
       let h;
-      try { h = VerbaPopup.popHTML(w, null, null, true); } catch (e) { bad.push(`${w}: popup throws ${e.message}`); continue; }
+      try { h = VerbaPopup.popHTML(w, null, true); } catch (e) { bad.push(`${w}: popup throws ${e.message}`); continue; }
       const text = h.replace(/<[^>]*>/g, " ");
       const m = /\bundefined\b|\bNaN\b|\[object|“”|\bnull\b/.exec(text);
       if (m) bad.push(`${w}: popup shows "${text.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, " ")}"`);
@@ -246,7 +246,7 @@ async function main() {
     await pg.waitForSelector("#rText .w");
     await ready(pg);
     await (await parse).finished();
-    await pg.waitForFunction(() => { const p = document.querySelector("#rText .w"); return p && sentencePick(p); });
+    await pg.waitForFunction(() => { const p = document.querySelector("#rText .w"); const x = p && sentenceOf(p); return x && x.s.popup(x.at.i).pick.pos; });
     const text = await popupOf(pg, word(pg, "#rText", "vero"));
     assert(/“true”/.test(text) && !/“but/.test(text.split("More")[0]), `vero: the popup says ${JSON.stringify(text.slice(0, 300))}`);
   });
@@ -298,7 +298,7 @@ async function main() {
     await pg.waitForSelector("#rText .w");
     await ready(pg);
     await (await parse).finished();
-    await pg.waitForFunction(() => { const p = document.querySelector("#rText .w"); return p && sentencePick(p); });
+    await pg.waitForFunction(() => { const p = document.querySelector("#rText .w"); const x = p && sentenceOf(p); return x && x.s.popup(x.at.i).pick.pos; });
     // James 1:2 Omne gaudium existimate fratres mei
     const v2 = pg.locator('#rText [data-k="1:2"] .w');
     let text = await popupOf(pg, v2.nth(1));

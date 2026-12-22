@@ -81,7 +81,7 @@ async function keyboard(browser, BASE) {
     await pg.goto(BASE + "bible/jo/1/");
     await pg.waitForSelector("#rText .w");
     await pg.evaluate(() => window.dispatchEvent(new Event("pointerdown")));
-    await pg.waitForFunction(() => window.VerbaPopup && (() => { try { return /pbig/.test(VerbaPopup.popHTML("est", null, null, false)); } catch (e) { return false; } })(), null, { timeout: 60000 });
+    await pg.waitForFunction(() => window.VerbaPopup && (() => { try { return /pbig/.test(VerbaPopup.popHTML("est", null, false)); } catch (e) { return false; } })(), null, { timeout: 60000 });
     await pg.keyboard.press("Shift");
     await pg.focus("#rText");
     await pg.keyboard.press("Enter");
@@ -131,7 +131,7 @@ async function keyboard(browser, BASE) {
   });
   await check("a grammar term opens from the keyboard and says it is open", async (pg) => {
     await open(pg);
-    await pg.evaluate(() => { document.getElementById("pop").innerHTML = VerbaPopup.popHTML("facta", null, null, true); });
+    await pg.evaluate(() => { document.getElementById("pop").innerHTML = VerbaPopup.popHTML("facta", null, true); });
     const t = pg.locator("#pop .term").first();
     ok(await t.count(), "the popup has no grammar term to open");
     ok((await t.getAttribute("aria-expanded")) === "false", "a term doesn't say it is closed");
@@ -186,7 +186,7 @@ async function reflow(browser, BASE) {
   await pg.goto(BASE + "bible/jo/1/");
   await pg.waitForSelector("#rText .w");
   await pg.evaluate(() => window.dispatchEvent(new Event("pointerdown")));
-  await pg.waitForFunction(() => { try { return /pbig/.test(VerbaPopup.popHTML("est", null, null, false)); } catch (e) { return false; } }, null, { timeout: 60000 });
+  await pg.waitForFunction(() => { try { return /pbig/.test(VerbaPopup.popHTML("est", null, false)); } catch (e) { return false; } }, null, { timeout: 60000 });
   await pg.locator("#rText .w").nth(5).click();
   await pg.waitForSelector("#pop .pbig");
   if ((await pg.getAttribute("#rText", "lang")) !== "la") fail("the Bible text isn't marked lang=la");
@@ -211,7 +211,7 @@ async function main() {
         await pg.waitForFunction(() => document.readyState === "complete");
         if (/^(|#)/.test(url) && !/^(word)/.test(url)) {
           await pg.evaluate(() => window.dispatchEvent(new Event("pointerdown")));
-          await pg.waitForFunction(() => window.VerbaPopup && (() => { try { return /pbig/.test(VerbaPopup.popHTML("est", null, null, false)); } catch (e) { return false; } })(), null, { timeout: 60000 });
+          await pg.waitForFunction(() => window.VerbaPopup && (() => { try { return /pbig/.test(VerbaPopup.popHTML("est", null, false)); } catch (e) { return false; } })(), null, { timeout: 60000 });
         }
         if (setup) await setup(pg);
         await pg.waitForTimeout(300);

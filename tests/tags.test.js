@@ -53,7 +53,7 @@ test("tags: the Bible's index lists the books that have tags", () => {
 test("tags: a sure tag stands alone in the popup, any other keeps the second word beside it", () => {
   const P = require(path.join(T.ROOT, "popup.js"));
   P.setEngine(en);
-  const top = (tag) => P.popHTML("generis", tag, null, true).split("<details")[0];
+  const top = (tag) => P.popHTML("generis", { tag }, true).split("<details")[0];
   const tag = "genus, generis|N|GEN S X";
   assert.ok(en.analyze("generis").some((r) => Tags.sig(en, r) === tag), "the dictionary's reading was renamed");
   assert.match(top(null), /son-in-law/);
