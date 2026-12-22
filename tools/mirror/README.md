@@ -34,6 +34,7 @@ afterwards. Re-running it rotates the key and offers to revoke the old one.
   `.jxl`/`.zst`, not the plain file. Same for the originals' tar in `fetch_originals()`:
   on failure, restore the needed originals from the mirror. `base` is either a public R2
   URL or a folder filled first with `aws s3 sync` using the secrets.
+
 ## How OCR runs fill the mirror
 
 `.github/workflows/ocr.yml` mirrors as it reads: each parallel OCR job packs the pages it
@@ -46,6 +47,9 @@ them the upload is skipped with a notice. `mirror.yml` is still there for a one-
 mirror of a small source (it downloads every page in one job, too slow for the Vulgate),
 and accepts `scan-manifest.json` as well as `manifest.json`.
 
+To back up pages without reading them, run `ocr.yml` with `mirror_only`; add `missing` to
+skip pages the mirror has, and `shown` for only the pages the site's word popup shows.
+
 ## Web copies for the reader
 
 The word popup loads grayscale WebP copies of the pages from `<bucket>/web/<source>/`
@@ -54,3 +58,9 @@ for one small book. For large sources run `.github/workflows/web-pages.yml` on m
 splits the pages into parallel shards, makes only the pages a text's popup uses when given
 `text` (from `<text>/scan/index.json`, planned by `web_plan.py`), and skips pages already
 in the bucket, so a rerun fills only the gaps.
+
+`web-pages.yml` can also make AVIF copies (`format`), about a third of the size. They go
+beside the WebP ones, so a text can move over without a gap: make its AVIF copies, check
+them, then change `.webp` to `.avif` in the scan's `image` where its `scan/index.json` is
+generated. The mirrored originals are never recompressed: only these display copies are.
+

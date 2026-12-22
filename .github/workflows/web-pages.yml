@@ -1,6 +1,6 @@
 # Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Make the reader's web copies of scan pages (grayscale WebP, tools/mirror/web_pages.py)
+# Make the reader's web copies of scan pages (grayscale WebP or AVIF, tools/mirror/web_pages.py)
 # and upload them to <bucket>/web/<source>/, where the word popup loads them from.
 # mirror.yml does this too, but in one job that downloads every page of the manifest;
 # the Archive serves about one page in 10 s, so the Leonine volumes (thousands of pages)
@@ -21,6 +21,11 @@ on:
       text:
         description: "Only the pages this text's popup uses (summa, scg, bible, confessions); empty: every page"
         default: ""
+      format:
+        description: "Image format. AVIF copies go beside the WebP ones; a text shows them once its scan/index.json names .avif"
+        type: choice
+        options: [webp, avif]
+        default: webp
       shards:
         description: "Parallel jobs"
         default: "12"
@@ -41,6 +46,7 @@ jobs:
       SOURCE: ${{ inputs.source }}
       TEXT: ${{ inputs.text }}
       SHARDS: ${{ inputs.shards }}
+      FORMAT: ${{ inputs.format }}
     steps:
       - uses: actions/checkout@v5
 
@@ -54,7 +60,7 @@ jobs:
         run: |
           aws s3 ls "s3://$R2_BUCKET/web/$SOURCE/" --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
             > /tmp/existing.txt || true
-          echo "$(grep -c '\.webp$' /tmp/existing.txt || true) web copies already in the bucket"
+          echo "$(grep -c "\.$FORMAT\$" /tmp/existing.txt || true) $FORMAT copies already in the bucket"
 
       - name: Plan the shards
         id: plan
@@ -63,7 +69,7 @@ jobs:
           [ -n "$manifest" ] || { echo "::error::sources/$SOURCE has no manifest"; exit 1; }
           mkdir -p /tmp/plan
           echo "$manifest" > /tmp/plan/manifest.txt
-          echo "shards=$(python3 tools/mirror/web_plan.py "$manifest" "$SOURCE" "$TEXT" /tmp/existing.txt "$SHARDS" /tmp/plan/shards.json)" >> "$GITHUB_OUTPUT"
+          echo "shards=$(python3 tools/mirror/web_plan.py "$manifest" "$SOURCE" "$TEXT" /tmp/existing.txt "$SHARDS" /tmp/plan/shards.json "$FORMAT")" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -86,6 +92,7 @@ jobs:
     env:
       PYTHONUNBUFFERED: "1"
       SOURCE: ${{ inputs.source }}
+      FORMAT: ${{ inputs.format }}
     steps:
       - uses: actions/checkout@v5
 
@@ -114,7 +121,7 @@ jobs:
           EOF
 
       - name: Make the web copies
-        run: python3 tools/mirror/web_pages.py /tmp/shard.json scans /tmp/web
+        run: python3 tools/mirror/web_pages.py /tmp/shard.json scans /tmp/web "$FORMAT"
 
       - name: Upload them to Cloudflare R2
         env:
@@ -128,12 +135,12 @@ jobs:
         run: |
           endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
           aws s3 sync /tmp/web "s3://$R2_BUCKET/web/$SOURCE" --endpoint-url "$endpoint" \
-            --exclude "*" --include "*.webp" \
-            --cache-control "public, max-age=2592000" --content-type image/webp
+            --exclude "*" --include "*.$FORMAT" \
+            --cache-control "public, max-age=2592000" --content-type "image/$FORMAT"
           # each shard's list of what it made (source file, sha256, size), beside the copies
           aws s3 cp /tmp/web/web-pages.json "s3://$R2_BUCKET/web/$SOURCE/web-pages/${{ github.run_id }}-${{ matrix.shard }}.json" \
             --endpoint-url "$endpoint"
-          first=$(ls /tmp/web/*.webp | head -1); first=${first##*/}
+          first=$(ls /tmp/web/*.$FORMAT | head -1); first=${first##*/}
           url="https://scans.verbalatin.org/web/$SOURCE/$first"
-          if curl -sfI "$url" | grep -qi "content-type: image/webp"; then echo "Served: $url"
-          else echo "::warning::$url is not served as a WebP image yet"; fi
+          if curl -sfI "$url" | grep -qi "content-type: image/$FORMAT"; then echo "Served: $url"
+          else echo "::warning::$url is not served as image/$FORMAT yet"; fi
