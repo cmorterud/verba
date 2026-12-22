@@ -44,3 +44,27 @@ jobs:
 
       - name: Run the tests
         run: node --test "tests/*.test.js"
+
+  # data.json, wordlist.json and vulgate-check.json are what their sources build today, and the
+  # example verses still read as they do in the Bible (tools/generate.js). About a minute.
+  generated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            bible
+            confessions
+            summa
+            scg
+            tests
+            tools
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the generated files
+        run: node tools/generate.js --check

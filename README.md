@@ -144,9 +144,11 @@ Most people never need this. Everything below is already built and committed.
 <summary><b>Dictionary</b></summary>
 
 ```sh
-git clone https://github.com/mk270/whitakers-words
-python3 tools/build_dictionary.py whitakers-words data.json
+node tools/generate.js           # the dictionary, the word list and the Bible check
+node tools/generate.js --check   # change nothing; fail if one is out of date
 ```
+
+It downloads the pinned version of Whitaker's WORDS, then rebuilds whatever depends on the dictionary or the Bible text. `tests.yml` runs the check on pull requests.
 
 **Fixing a wrong meaning:** Whitaker's data is very good but not perfect (it left out the common "that" sense of *quod*, for example). Corrections live in `tools/corrections.json`. Each entry matches a dictionary line by stem and part of speech, replaces its meaning and/or frequency, and says why. Edit it, then rerun the command above.
 
@@ -177,17 +179,6 @@ python3 tools/ocr/second_opinion.py sources/confessions/manifest.json ocr/confes
 node tools/ocr/build_words.js sources/confessions/manifest.json ocr/confessions
 python3 tools/ocr/crosscheck.py sources/confessions-1837/manifest.json ocr/confessions-1837 \
     sources/confessions/manifest.json ocr/confessions ocr/confessions
-```
-
-</details>
-
-<details>
-<summary><b>Bible check</b></summary>
-
-Rerun after changing the dictionary, the engine or the Bible text:
-
-```sh
-node tools/check_vulgate.js
 ```
 
 </details>
