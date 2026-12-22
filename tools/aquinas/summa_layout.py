@@ -55,6 +55,8 @@ def caps_ratio(text):
 
 def is_caietan_heading(text):
     t = text.replace(" ", "").lower()
+    if "utrum" in t:
+        return False  # one of the question's articles: "Undecimo: utrum sit virtus cardinalis."
     return len(t) < 45 and ("ardinalis" in t or "caietan" in t or "aietani" in t) and (
         "mment" in t or "omm" in t or "ardinalis" in t)
 
@@ -255,7 +257,9 @@ def join_split_headings(page):
     """A question heading set large that reorder_columns.py split at the gutter
     ("QUAESTIO" left, "TRIGESIMA" right; the ornament before it read as letters): the
     left half becomes the heading, with the whole text in line["heading_text"], and the
-    right half a heading line. {line index: class}."""
+    right half a heading line. For an article's ("ARTICULUS" left, "SECUNDUS" right) the
+    right half is the heading, since the left one is read before the right column above
+    it. {line index: class}."""
     lines = page.get("lines", [])
     scale = page_scale(page)
     tall = [i for i, l in enumerate(lines) if l["words"] and max(w[4] - w[2] for w in l["words"]) * scale >= 55
@@ -275,7 +279,21 @@ def join_split_headings(page):
                 lines[i]["heading_text"] = "QUAESTIO " + line_text(lines[j])
                 out[i], out[j] = "quaestio", "heading"
                 break
+    for i, l in enumerate(lines):
+        t = line_text(l)
+        if l.get("block") != "left" or not is_article_heading(t) or heading_number(t, "ARTICULUS", "M")[1] is not None:
+            continue
+        for j, r in enumerate(lines):
+            if r.get("block") == "right" and abs(r["bbox"][1] - l["bbox"][1]) <= 20 and \
+                    ordinal_value(line_text(r), ORDINAL_M) is not None:
+                r["heading_text"] = "ARTICULUS " + line_text(r)
+                out[i], out[j] = "speck", "articulus"
+                break
     return out
+
+
+# the Supplement's article headings, with the title run in ("ART. III. UTRUM ...", "ARTT. II. UrRUM ...")
+RUN_IN_HEADING = re.compile(r"^[\W\d]{0,4}A\W?R\W?T.{0,12}U[TRr]{1,3}UM\b")
 
 
 def classify_page(page):
@@ -309,12 +327,14 @@ def classify_page(page):
             continue
         if l["bbox"][2] - l["bbox"][0] > 700 and len(l["words"]) >= 5 and caps_ratio(line_text(l)) < 0.5:
             body_top = l["bbox"][1] if body_top is None else min(body_top, l["bbox"][1])
-    # a question's heading high on the page: its title and article count below it are
-    # in the top band too, but not the running head
+    # a question's or an article's heading high on the page: its title (and article count)
+    # below it is in the top band too, but not the running head
     heading_y = None
     for i, l in enumerate(lines):
         text = joined.get(i) and l.get("heading_text") or line_text(l)
-        if QUAESTIO.match(text) and heading_number(text, "QUAESTIO", "F")[1] is not None or joined.get(i) == "quaestio":
+        if QUAESTIO.match(text) and heading_number(text, "QUAESTIO", "F")[1] is not None or \
+                ARTICULUS.match(text) and heading_number(text, "ARTICULUS", "M")[1] is not None or \
+                joined.get(i) in ("quaestio", "articulus"):
             heading_y = l["bbox"][3] if heading_y is None else min(heading_y, l["bbox"][3])
     for i, l in enumerate(lines):
         b = l.get("block") or "none"
@@ -326,7 +346,10 @@ def classify_page(page):
         if b.startswith("margin"):
             out.append((i, "margin"))
             continue
-        if i in specks:
+        if l.get("by_hand") and (caps_ratio(text) <= 0.7 or "PROCEDITUR" in text):
+            out.append((i, "thomas"))  # Thomas's text, read by eye (summa-fixes.json)
+            continue
+        if i in specks or l.get("refs"):  # the references under an article's title
             out.append((i, "speck"))
             continue
         # a heading with its number, or a bare "QUAESTIO" set large (its number on the next
@@ -340,7 +363,7 @@ def classify_page(page):
             out.append((i, "head"))
             continue
         if y0 < 0.12 * height and (body_top is None or y1 <= body_top + 10) and not numbered and \
-                (heading_y is None or y0 < heading_y) and (
+                not RUN_IN_HEADING.match(text) and (heading_y is None or y0 < heading_y - 10) and (
                 re.search(r"QUAEST|ARTIC|^\d+$|\d+$|^\d+", text) or caps_ratio(text) > 0.6 or len(text) <= 4):
             out.append((i, "head"))
             continue
@@ -382,6 +405,34 @@ def guess_gutter(page):
     return (a + b) / 2
 
 
+VALLEY_RULE = set("|!l1I[]")
+VALLEY_RATIO = 0.3  # words over the gutter, against over the columns' middles
+
+
+def valley_gutter(page):
+    """The gutter of a page reorder_columns.py found none on, from the valley in the words'
+    coverage: the x between 35% and 65% of the width that the fewest words cover, if that
+    is under 30% of what covers the columns' middles (reorder_columns.py wants under 15%:
+    a few words the OCR boxed across the gutter put 17-27% of the SCG's pages above that,
+    and Tesseract had read those two-column pages straight across, so that a line held a
+    left line and the right line beside it)."""
+    width = page["size"][0]
+    words = [w for line in page["lines"] for w in line["words"]
+             if not (set(w[0]) <= VALLEY_RULE and len(w[0]) <= 2)]
+    if len(words) < 80:
+        return None
+    cover = [0] * (width + 1)
+    for w in words:
+        for x in range(max(0, w[1]), min(width, w[3])):
+            cover[x] += 1
+    step = max(1, width // 400)
+    best = min(range(int(width * 0.35), int(width * 0.65), step), key=lambda x: sum(cover[x - step:x + step + 1]))
+    mid = min(max(cover[int(width * 0.2):int(width * 0.3)] or [0]), max(cover[int(width * 0.7):int(width * 0.8)] or [0]))
+    if mid < 10 or cover[best] > VALLEY_RATIO * mid:
+        return None
+    return best
+
+
 def heading_like(words):
     """Whether words that run across the gutter are a line set across the page: a heading
     in capitals, the references under an article's title (short, with numerals), or a
@@ -395,10 +446,12 @@ def heading_like(words):
     return False
 
 
-def in_columns(page):
+def in_columns(page, headings_in_columns=False):
     """The page with its lines in reading order and a block on every line, re-read from
     the OCR's words with the gutter found by reorder_columns.py (or guessed, where it found
-    none), and with only headings set across the page."""
+    none), and with only headings set across the page. headings_in_columns: the Supplement's
+    pages, whose questions and articles are headed inside the columns; each column is read
+    from top to bottom, and only a title above the text runs across the page."""
     import copy
     import os
     import sys
@@ -410,4 +463,12 @@ def in_columns(page):
     if g is None:
         return page
     p = copy.deepcopy(page)
-    return reorder(p, gutter=g, is_full=heading_like)
+    if not headings_in_columns:
+        return reorder(p, gutter=g, is_full=heading_like)
+    body = [l["bbox"][1] for l in p["lines"] if len(l["words"]) >= 5 and not heading_like(l["words"])
+            and l["bbox"][2] - l["bbox"][0] < 0.45 * p["size"][0]]
+    top = min(body, default=0)  # where the columns begin
+
+    def title(words):
+        return min(w[2] for w in words) < top and heading_like(words)
+    return reorder(p, gutter=g, is_full=title, bands=False)

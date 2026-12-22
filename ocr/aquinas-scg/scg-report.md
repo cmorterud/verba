@@ -5,10 +5,10 @@ separation or the structure step was unsure of, for review against the page imag
 
 | book | chapters | expected | paragraphs | words |
 |---|---|---|---|---|
-| 1 | 101 | 102 | 775 | 52075 |
-| 2 | 98 | 101 | 972 | 76098 |
-| 3 | 159 | 163 | 1449 | 111487 |
-| 4 | 97 | 97 | 975 | 83316 |
+| 1 | 101 | 102 | 775 | 52070 |
+| 2 | 98 | 101 | 972 | 76085 |
+| 3 | 159 | 163 | 1449 | 111478 |
+| 4 | 97 | 97 | 975 | 83296 |
 
 ### chapter_from_type_size (1)
 
@@ -141,6 +141,12 @@ Places where the commentary's type follows Thomas's for 10 lines without a 'Comm
 - 10154, Comment. ERTI0* ostenditur quod neque in cognitionc. habita 
 - 10517, IT"e1rariensis
 - 10519, getur ei a Deo. Nec satisfactoria dicetur, cum non fuerit ex
+
+### opening_not_applied (1)
+
+Chapter-opening fixes whose OCR text no longer begins the chapter: book, chapter, ocr, text
+
+- 4, 40, Sed contra hanc Catholicae fidei senten! tiam, Sed contra hanc Catholicae fidei sentent
 
 ### ornament_dropped (360)
 

@@ -53,6 +53,9 @@
   function Engine(data) {
     this.rank = data.r || {};
     this.yields = data.y || {};
+    this.preferred = new Set(Object.values(this.yields).flatMap((ys) => ys.flatMap((y) => y[0]))); // what the others yield to
+    this.names = new Set(data.n || []);
+    this.bibleNames = new Set((data.n || []).filter((id) => /\(a name in the Bible\)/.test(data.e[id][4]))); // not those Whitaker has
     this.entries = data.e.map((e, id) => ({
       id,
       stems: e[0],
@@ -246,7 +249,7 @@
   };
 
   // Core analysis of one normalized word, without enclitics.
-  const locOk = (e) => e.pos !== "N" || e.a.kind === "L" || e.a.kind === "W" || /^[A-Z]/.test(e.stems[0]) || ["dom", "ru", "hum", "mil", "bell", "rur"].includes(e.ns[0]);
+  const locOk = (e) => e.pos !== "N" || e.a.kind === "L" || e.a.kind === "W" || (/^[A-Z]/.test(e.stems[0]) && e.a.kind !== "P") || ["dom", "ru", "hum", "mil", "bell", "rur"].includes(e.ns[0]);
   Engine.locOk = locOk;
   Engine.prototype.analyzeBare = function (w, packTackon, needs) {
     const out = [];
@@ -261,6 +264,7 @@
         for (const [eid, key] of cands) {
           if (key !== x.key) continue;
           const e = this.entries[eid];
+          if (this.noNames && this.bibleNames.has(eid)) continue;
           if (packTackon) {
             if (e.pos !== "PACK" || e.tackon !== packTackon) continue;
             if (!this.matches(e, x, true)) continue;
@@ -336,6 +340,7 @@
         if (s.conn && !base.endsWith(s.conn)) continue;
         for (const [eid, key] of this.stemIndex.get(base) || []) {
           const be = this.entries[eid];
+          if (this.noNames && this.bibleNames.has(eid)) continue;
           if ((s.from !== "X" && be.pos !== s.from) || key !== s.fromKey) continue;
           const dk = s.id + "|" + eid;
           let d = this.derived.get(dk);
@@ -494,7 +499,11 @@
     const w = norm(input);
     if (!w) return [];
     let res = this.analyzeCore(w);
-    if (!res.length) res = this.fallback(w);
+    // a Bible name is only itself: no misspelling, prefix or suffix of one (Ahicam is not from Ahias)
+    if (!res.length) {
+      this.noNames = true;
+      try { res = this.fallback(w); } finally { this.noNames = false; }
+    }
     // Whitaker lists some deponents twice: as an active verb (domino) and as a deponent (dominor) with
     // the same meaning, so the passive forms of the active line (dominabitur "he will be ruled") may
     // really be the deponent's ("he will rule"). Where the deponent line is the commoner one (or a
@@ -525,6 +534,7 @@
     for (const r of res) r.score = this.score(r);
     if (/e$/.test(w)) adverbInE(res);
     this.stepBack(w, res);
+    this.capitals(input, res);
     res.sort((a, b) => b.score - a.score);
     return res;
   };
@@ -545,9 +555,27 @@
       for (const [to, forms, by] of this.yields[r.e.id] || []) {
         if (forms.length && !forms.includes(w)) continue;
         if (to.length && !to.some((id) => has.has(id))) continue;
+        r.back = true; // tools/tags/refresh.js drops a context tag that names it
         r.score = by ? r.score - by : to.length ? Math.min(r.score, best(to) - 30) : r.score - 40;
       }
     }
+  };
+  // A capital tells a name from a common word of the same form: "Core" is Core, "Levi" is Levi, but
+  // "levi" is "light", "gallus" the cock and not the Gaul. A marked Bible name (tools/corrections.json,
+  // "names") goes ahead of every other reading of a capitalized word. Other capitalized entries only
+  // step back when the word is lower-case, as any word may be capitalized to open a sentence.
+  Engine.prototype.capitals = function (input, res) {
+    const top = (list) => Math.max(...list.map((r) => r.score));
+    const names = res.filter((r) => r.e && this.names.has(r.e.id));
+    const rest = res.filter((r) => !names.includes(r));
+    if (/^[^\p{L}]*\p{Lu}/u.test(input)) {
+      if (!names.length || !rest.length) return;
+      const up = top(rest) + 1 - top(names);
+      if (up > 0) for (const r of names) r.score += up;
+      return;
+    }
+    const proper = res.filter((r) => r.e && (r.e.pos === "N" || r.e.pos === "ADJ") && /^[A-Z]/.test(r.e.stems[0]) && !this.preferred.has(r.e.id));
+    if (proper.length < res.length) for (const r of proper) { r.score -= 40; r.back = true; }
   };
   // The gerund (movendo "by moving", essendi "of being") is spelled like the neuter singular of the
   // gerundive, which is all Whitaker lists; each such reading gets a gerund twin (x.a.gerund).
@@ -596,6 +624,10 @@
     if (r.x && r.x.pos === "N" && r.e && r.e.a.kind === "G" && r.x.a.num === "P") s += 1;
     // qua: the relative ("by which") before the indefinite of si qua ("any")
     if (r.x && r.x.pos === "PRON" && r.x.end === "a" && r.x.a.num === "S" && r.e && r.e.stems[0] === "qu" && r.e.pos === "PRON" && !r.pack && r.e.a.kind !== "REL") s -= 6;
+    // Ieremiæ, Tobiæ: "of Jeremias" far more than "to/for Jeremias"
+    if (r.x && r.x.pos === "N" && r.x.a.case === "DAT" && r.x.a.num === "S" && r.x.end === "ae" && this.names.has(r.e.id)) s -= 0.5;
+    // and one person has no plural: Ionæ is "of Jonas", not a nominative plural
+    if (r.x && r.x.pos === "N" && r.x.a.num === "P" && r.e.a.kind === "P" && this.names.has(r.e.id)) s -= 2;
     // a plural is hardly ever a locative (Iudaeis "to the Jews", not "at/in")
     if (r.x && r.x.a.case === "LOC" && r.x.a.num === "P") s -= 5;
     // the supine is rare, and always spelled like the far commoner participle or a noun (factum, conspectu)
@@ -612,6 +644,8 @@
     // quis, aliquis, quisquam: the nominative singular. Whitaker also lists them as an old short form
     // of dative/ablative plural (quis = quibus), which is far rarer.
     if (r.x && r.x.pos === "PRON" && r.x.end === "is" && (r.x.a.case === "DAT" || r.x.a.case === "ABL") && r.x.a.num === "P" && r.e && /^(qu|aliqu|[a-z]*qu)$/.test(r.e.stems[0] || "")) s -= 6;
+    // isti: "these" before the dative "to this" (102 of 124 Vulgate verses)
+    if (r.x && r.e && r.e.stems[0] === "ist" && r.x.end === "i" && r.x.a.case === "DAT") s -= 1;
     if (r.u) s += 20;
     if ("FGH".includes(f.age)) s -= 15; // medieval / scholarly / modern
     if ("AB".includes(f.age)) s -= 5;

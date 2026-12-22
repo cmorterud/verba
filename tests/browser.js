@@ -4,7 +4,7 @@
 // reads as English and fits on the screen; the case colors, the hints and the sentence breakdown
 // switch on and mark the words; the dictionary, the word list and the grammar tab work; a phone
 // screen doesn't scroll sideways; and no page throws an error or asks for a file that isn't there.
-// It also runs the popup's own code (app.js popHTML) over every word of a few chapters of each text.
+// It also runs the popup's own code (popup.js popHTML) over every word of a few chapters of each text.
 //
 // The site is served from the build folder on this machine; nothing is fetched from the internet
 // (the fonts, the visit counter and the scan images are blocked), so the run is the same each time.
@@ -64,7 +64,7 @@ async function page(phone) {
 async function ready(pg) {
   await pg.evaluate(() => window.dispatchEvent(new Event("pointerdown")));
   await pg.waitForFunction(() => /Type a word|Found|result/i.test((document.getElementById("status") || {}).textContent || "") || !document.getElementById("pop").hidden || document.querySelector("#out .card"), null, { timeout: 60000 });
-  await pg.waitForFunction(() => typeof popHTML === "function" && (() => { try { return /pbig/.test(popHTML("est", null, null, false)); } catch (e) { return false; } })(), null, { timeout: 60000 });
+  await pg.waitForFunction(() => window.VerbaPopup && (() => { try { return /pbig/.test(VerbaPopup.popHTML("est", null, null, false)); } catch (e) { return false; } })(), null, { timeout: 60000 });
 }
 async function check(name, fn, opts = {}) {
   const pg = await page(opts.phone);
@@ -109,7 +109,7 @@ async function sweep(pg, sel) {
       if (seen.has(w)) continue;
       seen.add(w);
       let h;
-      try { h = popHTML(w, null, null, true); } catch (e) { bad.push(`${w}: popup throws ${e.message}`); continue; }
+      try { h = VerbaPopup.popHTML(w, null, null, true); } catch (e) { bad.push(`${w}: popup throws ${e.message}`); continue; }
       const text = h.replace(/<[^>]*>/g, " ");
       const m = /\bundefined\b|\bNaN\b|\[object|“”|\bnull\b/.exec(text);
       if (m) bad.push(`${w}: popup shows "${text.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, " ")}"`);
@@ -430,6 +430,53 @@ async function main() {
       }
     }, { phone: true });
   }
+
+  for (const addr of ["bible/jo/1/", "confessions/1/", "summa/ia/2/", "scg/1/1/"]) {
+    await check(`phone: ${addr} keeps its controls short, so the text starts on the first screen`, async (pg) => {
+      await pg.goto(BASE + addr);
+      await pg.waitForSelector(".rtext .w");
+      const m = await pg.evaluate(() => {
+        const bar = [...document.querySelectorAll(".rbar")].find((b) => b.offsetWidth), mid = (e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; };
+        return { last: mid([...bar.querySelectorAll("select")].pop()), nav: mid(bar.querySelector(".rnav")), word: document.querySelector(".rtext .w").getBoundingClientRect().bottom, screen: window.innerHeight };
+      });
+      assert(Math.abs(m.last - m.nav) < 4, "Prev and Next aren't on the last menu's row");
+      assert(m.word < m.screen * 0.7, `the text starts ${Math.round(m.word)}px down a ${m.screen}px screen`);
+    }, { phone: true });
+  }
+
+  await check("phone turned sideways: the popup is on the screen, under the word", async (pg) => {
+    await pg.setViewportSize({ width: 844, height: 390 });
+    await pg.goto(BASE + "bible/jo/1/");
+    await ready(pg);
+    const w = word(pg, "#rText", "comprehenderunt");
+    await popupOf(pg, w);
+    await pg.waitForTimeout(700);
+    const p = await pg.locator("#pop").boundingBox(), b = await w.boundingBox();
+    assert(p.y >= 0 && p.y + p.height <= 391, `the popup spans ${Math.round(p.y)} to ${Math.round(p.y + p.height)} on a 390px screen`);
+    assert(b.y >= 0 && b.y + b.height <= p.y, "the popup covers the word");
+    await noSideScroll(pg, "turned sideways with the popup open");
+  }, { phone: true });
+
+  await check("phone: a finger can hit the popup's buttons and the verse's English button", async (pg) => {
+    await pg.goto(BASE + "bible/jo/1/");
+    await ready(pg);
+    await popupOf(pg, word(pg, "#rText", "erat"));
+    for (const sel of [".px", ".psave", ".pa button"]) {
+      const b = await pg.locator(`#pop ${sel}`).first().boundingBox();
+      assert(b && b.height >= 44 && b.width >= 44, `${sel} is ${b && `${Math.round(b.width)}x${Math.round(b.height)}`}, under 44x44`);
+    }
+    await pg.locator("#pop .px").tap();
+    // just above the button's edge still counts as the button
+    const hit = await pg.evaluate(() => { const e = document.querySelector("#rText .enb"); e.scrollIntoView({ block: "center" }); const r = e.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top - 4) === e; });
+    // (Playwright's Firefox has touch but no coarse pointer, so it keeps the mouse's target)
+    assert(hit || !(await pg.evaluate(() => matchMedia("(pointer:coarse)").matches)), "a tap just above the English button misses it");
+  }, { phone: true });
+
+  await check("dictionary: an entry reads from the left (the flashcards' centered style stays on the flashcards)", async (pg) => {
+    await pg.goto(BASE + "word/amo/");
+    const al = await pg.evaluate(() => { const c = getComputedStyle(document.querySelector("#out .card")); return [c.textAlign, c.display]; });
+    assert(/^(start|left)$/.test(al[0]) && al[1] === "block", `the entry is ${al.join(", ")}`);
+  });
 
   await check("404: an unknown address gets the site's not-found page", async (pg) => {
     const r = await pg.goto(BASE + "no/such/page/");

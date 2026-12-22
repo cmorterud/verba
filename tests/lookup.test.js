@@ -103,10 +103,10 @@ const FORMS = [
   ["hominem", "homo, hominis", null, "accusative"],
   ["qui", "qui / quis, quae / qua, quod / quid"],
   // an indefinite pronoun's gloss follows the form's gender: aliquid is "something", never "anyone"
-  ["aliquid", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "something"],
-  ["aliquem", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "someone"],
-  ["alicuius", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "of someone"],
-  ["aliquis", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "someone"],
+  ["aliquid", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "something / anything"],
+  ["aliquem", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "someone / anyone"],
+  ["alicuius", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "of someone / anyone"],
+  ["aliquis", "aliqui / aliquis, aliqua / aliquae, aliquid / aliquod", "someone / anyone"],
   ["quicquam", "quicquam", "anything"],
   ["quisquam", "quisquam", "anyone"],
   ["quiddam", "quiddam", "a certain thing"],
@@ -302,10 +302,21 @@ test("marks: gender and what noun an adjective or pronoun goes with", () => {
 
 // Indefinite and reflexive pronouns: one dictionary entry covers every gender and number, so the
 // first reading must follow the form (aliquid "something", seipsos "themselves").
+// Function words, by how the Douay-Rheims translates every Vulgate use (tools/audit/REPORT.md, "Function words, counted").
+const FUNCTION_WORDS = [
+  ["iste", "this"], ["isti", "these"], ["istis", "to/for these"], ["hi", "these"], ["hic", "this"], ["illae", "those"], ["ille", "that"],
+  ["quidam", "some / a certain"], ["quaedam", "a certain / some"], ["quosdam", "some"], ["cuiusdam", "of a certain"], ["quiddam", "a certain thing"],
+  ["qui", "who"], ["quae", "which / who"], ["quam", "which / whom"], ["quem", "whom / which"], ["cuius", "whose / of which"], ["quod", "which, what"],
+  ["sive", "or / whether"], ["seu", "or"], ["prae", "because of / above"], ["o", "O"], ["quæsumus", "we beg"], ["querulosi", "complaining"], ["Heli", "Heli"], ["Eli", "My God"],
+  ["quodlibet", "any"], ["cuilibet", "to/for any"], ["quaecumque", "whatever"], ["quemcumque", "whoever"], ["aliquis", "someone / anyone"],
+];
+for (const [form, english] of FUNCTION_WORDS)
+  test(`lookup: the function word ${form} reads "${english}"`, () => assert.strictEqual(first(form).english, english));
+
 const GENDER_FORMS = [
-  ["aliquid", "something"], ["aliquem", "someone"], ["aliqua", "some"], ["quicquam", "anything"],
+  ["aliquid", "something / anything"], ["aliquem", "someone / anyone"], ["aliqua", "some / any"], ["quicquam", "anything"],
   ["quisque", "each one"], ["quidque", "each thing"], ["quiddam", "a certain thing"], ["quippiam", "something"],
-  ["quidlibet", "whatever you please"], ["quidvis", "whatever it be"], ["quilibet", "whoever you please"],
+  ["quidlibet", "anything"], ["quidvis", "whatever it be"], ["quilibet", "any"],
   ["seipsum", "himself"], ["nemo", "no one"], ["quicumque", "whoever"], ["seipsos", "themselves"], ["seipsa", "herself"], ["seipsis", "to/for themselves"],
 ];
 for (const [form, english] of GENDER_FORMS) {
@@ -329,8 +340,10 @@ for (const [form, english] of [
 
 // Words with two common senses show both ("by / from"): the shared words stay, the differing ones are joined.
 for (const [form, english] of [
-  ["a", "by / from"], ["ab", "by / from"], ["ante", "in front of / before"], ["usque", "all the way / until"],
-  ["imperare", "to order / rule over"], ["permanere", "to last / remain"], ["disciplinae", "of the teaching / discipline"],
+  ["a", "from / by"], ["ab", "from / by"], ["ante", "before"], ["usque", "all the way / until"],
+  ["imperare", "to order / rule over"], ["permanere", "to continue / remain"], ["virga", "the rod (as the subject)"], ["tabulae", "of the tablet / board"],
+  // spelling and "be" phrases
+  ["committi", "to be committed / joined"], ["vacandum", "(needing) to be free / attended to"], ["disciplinae", "of the teaching / discipline"],
 ]) {
   test(`lookup: two senses ${form} reads "${english}"`, () => {
     assert.strictEqual(first(form).english, english);
@@ -355,7 +368,56 @@ test("lookup: a form that really is two words still offers both", () => {
 });
 // Vulgate words Whitaker's dictionary lacks (tools/corrections.json "add"), and Clementine spellings
 // the spelling rules reach (quu for cu, y for i).
-for (const [form, english] of [["quendam", "certain"], ["superscriptio", "the inscription (as the subject)"], ["usquedum", "until"], ["abintus", "from within"],
+for (const [form, english] of [["quendam", "a certain"], ["superscriptio", "the inscription (as the subject)"], ["usquedum", "until"], ["abintus", "from within"],
   ["nequissimi", "most wicked"], ["sequutæ", "having followed"], ["hyeme", "by/with/from the winter"], ["annunciasti", "you announced (or: you have announced)"],
   ["Cyrino", "to/for Quirinius"], ["Elymas", "Elymas"]])
   test(`lookup: ${form} is in the dictionary and reads "${english}"`, () => assert.strictEqual(first(form).english, english));
+
+// Bible names the dictionary lacked, with their endings (tools/corrections.json "names").
+for (const [form, english] of [
+  ["Ioseph", "Joseph"], ["Aaron", "Aaron"], ["Abraham", "Abraham"], ["Abrahæ", "of Abraham"], ["Samuel", "Samuel"], ["Samuelem", "Samuel (as the object)"],
+  ["Ieremiæ", "of Jeremias"], ["Ionathan", "Jonathan"], ["Iacobum", "James (as the object)"], ["Pharisæi", "the Pharisees (as the subject)"],
+  ["Philisthiim", "Philistines"], ["Iordanem", "Jordan (as the object)"], ["Sichem", "Sichem"], ["Uriæ", "of Urias"]])
+  test(`lookup: the Bible name ${form} reads "${english}"`, () => assert.strictEqual(first(form).english, english));
+
+// The word meant, not a look-alike: Bible names by their capital, and common words that used to lose to a rarer one.
+for (const [form, english] of [
+  ["Abner", "Abner"], ["Core", "Core"], ["Levi", "Levi"], ["levi", "light"], ["Libani", "of Libanus"], ["Amasiam", "Amasias (as the object)"],
+  ["Paulum", "Paul (as the object)"], ["Levitas", "the Levites (as the object)"], ["Ammonitarum", "of the Ammonites"], ["gallus", "the cock (as the subject)"],
+  ["Gen", "Genesis"], ["instanti", "to/for the instant"], ["genere", "by/with/from the kind"], ["torrentem", "the torrent (as the object)"],
+  ["librum", "the book (as the object)"], ["loca", "the places (as the subject)"], ["merces", "the reward (as the subject)"], ["pendet", "he/she/it hangs"],
+  ["vectes", "the bars (as the subject)"], ["pene", "almost"], ["calendis", "to/for Kalends"], ["brutis", "brute"], ["hypostases", "the hypostases (as the subject)"],
+  ["repereris", "you will have discovered"], ["palatii", "of the palace"],
+]) {
+  test(`lookup: right word ${form} reads "${english}"`, () => {
+    assert.strictEqual(first(form).english, english);
+  });
+}
+test("lookup: a name is not a misspelling or a stem of another (Ahicam is not from Ahias)", () => {
+  assert.ok(en.analyze("Ahicam").every((r) => r.e.stems[0] === "Ahicam"));
+  assert.strictEqual(en.analyze("Ahical").length, 0);
+});
+test("lookup: a lower-case deum is still God, not a form of goddess", () => {
+  assert.strictEqual(first("deum").english, "God (as the object)");
+  assert.strictEqual(first("deus").english, "God (as the subject)");
+});
+for (const [form, english] of [
+  ["unionem", "the union (as the object)"], // not a pearl
+  ["maiorem", "greater / rather great"], // not the ancestors
+  ["continet", "he/she/it contains"],
+  ["luminaria", "the lights (as the subject)"], // Gn 1:14; not window-shutters
+  ["gratis", "freely / without cause"],
+  ["maritus", "the husband (as the subject)"],
+  ["continentia", "the continence (as the subject)"],
+  ["pupillam", "the pupil of the eye (as the object)"], // Ps 16:8
+  ["lunaticus", "lunatic"],
+  ["fractione", "by/with/from the breaking"], // Lc 24:35
+  ["petisses", "you would have asked"], // Jo 4:10
+  ["plantis", "to/for the plants / soles of the foot"],
+  ["labrum", "the basin (as the subject)"],
+  ["labris", "to/for the lips"],
+]) {
+  test(`lookup: a meaning that fits its verses: ${form} reads "${english}"`, () => {
+    assert.strictEqual(first(form).english, english);
+  });
+}

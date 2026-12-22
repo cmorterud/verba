@@ -3864,9 +3864,9 @@
         "mean_starts": "of/belonging to hyacinth; hyacinth-color"
       },
       "set": {
-        "mean": "hyacinth-colored/violet/blue/sapphire/purple; of/belonging to hyacinth;"
+        "mean": "violet, blue, hyacinth-colored; hyacinth-colored/violet/blue/sapphire/purple; of/belonging to hyacinth;"
       },
-      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (6 uses) read 'hyacinth-colored/violet/blue/sapphire/purple'; the popup showed 'of to hyacinth'. Moved to the front, no new text. Haiku first read, Sonnet second read."
+      "why": "Douay-Rheims audit (Dec 2026): the Vulgate verses (6 uses) read 'hyacinth-colored/violet/blue/sapphire/purple'; the popup showed 'of to hyacinth'. Moved to the front, no new text. Haiku first read, Sonnet second read.; Douay violet; the cloth of the tabernacle"
     },
     {
       "match": {
@@ -7802,9 +7802,10 @@
         "mean_starts": "by (agent)"
       },
       "set": {
-        "also": "from"
+        "mean": "from; by (agent); (departure, cause, remote origin/time); after (reference);",
+        "also": "by"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'from' in 1,482 of 2,318 verses, 'by' in 503"
     },
     {
       "match": {
@@ -7813,9 +7814,10 @@
         "mean_starts": "by (agent)"
       },
       "set": {
-        "also": "from"
+        "mean": "from; by (agent); (departure, cause, remote origin/time); after (reference);",
+        "also": "by"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'from' in 743 of 1,148 verses, 'by' in 258"
     },
     {
       "match": {
@@ -7824,9 +7826,10 @@
         "mean_starts": "by (agent)"
       },
       "set": {
-        "also": "from"
+        "mean": "from; by (agent); (departure, cause, remote origin (time); after (reference);",
+        "also": "by"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'from' in 10 of 10 verses"
     },
     {
       "match": {
@@ -7835,9 +7838,9 @@
         "mean_starts": "in front/presence"
       },
       "set": {
-        "also": "before"
+        "mean": "before (space/time/degree); in front/presence of, in view; over against, facing;"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'before' in 521 of 572 verses, for place and time alike"
     },
     {
       "match": {
@@ -7879,9 +7882,9 @@
         "mean_starts": "emptiness"
       },
       "set": {
-        "also": "vanity"
+        "mean": "vanity; emptiness, untruthfulness; futility, foolishness, empty pride;"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'vanity/vain' in 62 of 63 verses"
     },
     {
       "match": {
@@ -7912,9 +7915,10 @@
         "mean_starts": "metal/stone tablet"
       },
       "set": {
+        "mean": "tablet (metal/stone), panel w/text; writing tablet (wax covered board); records (pl.); document, deed, will; list; plank/board, flat piece of wood; door panel; counting/playing/notice board; picture, painting; wood panel for painting;",
         "also": "board"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'board' in 32 of 66 verses, 'table' (mostly of stone) in 33; 'metal' was misleading"
     },
     {
       "match": {
@@ -7923,9 +7927,10 @@
         "mean_starts": "level, even"
       },
       "set": {
+        "mean": "equal, level, even, like; just, kind, impartial, fair; patient, contented;",
         "also": "just"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'equal/even' in 15 of 25 verses, 'just/right' in 6"
     },
     {
       "match": {
@@ -7956,9 +7961,10 @@
         "mean_starts": "chop, hew"
       },
       "set": {
+        "mean": "cut down, chop, hew, cut out/to pieces; strike, smite, murder; slaughter; sodomize;",
         "also": "strike"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'cut/hew' in 23 of 75 verses, 'beat/strike' in 27, 'kill/slay' in 27"
     },
     {
       "match": {
@@ -7967,9 +7973,10 @@
         "mean_starts": "decide/settle"
       },
       "set": {
-        "also": "decree"
+        "mean": "decree/declare/ordain; decide/settle/determine/resolve; judge; vote for/contend;",
+        "also": "decide"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'decree' in 22 of 40 verses, 'determine/decide' in 10"
     },
     {
       "match": {
@@ -7978,9 +7985,10 @@
         "mean_starts": "last, continue"
       },
       "set": {
+        "mean": "continue, last; remain; endure;",
         "also": "remain"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'continue/endure' in 60 of 111 verses, 'remain/abide' in 43"
     },
     {
       "match": {
@@ -8000,9 +8008,9 @@
         "mean_starts": "switch, rod"
       },
       "set": {
-        "also": "sprout"
+        "mean": "rod, switch; twig, sprout, stalk; staff, wand; stripe/streak; scepter (Plater);"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'rod' in 92 of 106 verses, 'sprout/branch' in 2"
     },
     {
       "match": {
@@ -8022,9 +8030,10 @@
         "mean_starts": "complete, finish"
       },
       "set": {
-        "also": "accomplish"
+        "mean": "complete, finish; perfect; execute; bring about, accomplish; do thoroughly;",
+        "also": "perfect"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'finish/accomplish/perform' in 22 of 53 verses at most, 'perfect' in 14; 'accomplish' only repeated 'complete'"
     },
     {
       "match": {
@@ -8033,9 +8042,10 @@
         "mean_starts": "bring together"
       },
       "set": {
-        "also": "entrust"
+        "mean": "commit; join, bring together, unite, connect/attach; put together, construct; entrust; engage (battle), set against; begin/start; bring about; commit; incur; forfeit;",
+        "also": "join"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'commit' in 16 of 45 verses, 'join/fight (battle)' in 19, 'entrust/deliver' in 2"
     },
     {
       "match": {
@@ -8044,9 +8054,9 @@
         "mean_starts": "lifetime, age"
       },
       "set": {
-        "also": "age"
+        "mean": "age, lifetime, generation; period; stage, period of life, time, era;"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'age' in 32 of 39 verses, 'lifetime' in none"
     },
     {
       "match": {
@@ -8055,9 +8065,9 @@
         "mean_starts": "lifetime, age"
       },
       "set": {
-        "also": "age"
+        "mean": "age, lifetime, generation; period; stage, period of life, time, era;"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): spelling of aetas"
     },
     {
       "match": {
@@ -8088,9 +8098,10 @@
         "mean_starts": "void, empty"
       },
       "set": {
-        "also": "vain"
+        "mean": "vain; empty, void, hollow; inane, foolish;",
+        "also": "empty"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'vain' in 16 of 25 verses, 'empty/void' in 9"
     },
     {
       "match": {
@@ -8099,9 +8110,9 @@
         "mean_starts": "point out"
       },
       "set": {
-        "also": "show"
+        "mean": "show, point out/at/to, draw attention to; explain/describe, give an account of; reveal, mention, refer to; allege; prove, demonstrate; represent; recommend;"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'shew' in 13 of 14 verses, 'point out' in none"
     },
     {
       "match": {
@@ -8132,9 +8143,9 @@
         "mean_starts": "violently"
       },
       "set": {
-        "also": "grievously"
+        "mean": "grievously, severely; deeply; violently; reluctantly; [ferre ~ => to be vexed/upset];"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'grievously/sore' in 4 of 11 verses, 'greatly/much' in 5, 'violently' in 1"
     },
     {
       "match": {
@@ -8143,9 +8154,10 @@
         "mean_starts": "designate w/nod"
       },
       "set": {
+        "mean": "beckon, designate w/nod, nod assent; indicate, declare; favor/smile on; agree to, grant;",
         "also": "consent"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'wink/beckon' in 7 of 11 verses, 'consent' in 2"
     },
     {
       "match": {
@@ -8154,9 +8166,10 @@
         "mean_starts": "pursue, threaten"
       },
       "set": {
-        "also": "press hard"
+        "mean": "be at hand; press on; pursue, threaten; approach, press hard; be close to (w/DAT); stand in/on;",
+        "also": "press on"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'at hand/present/instant' in 13 of 31 verses, 'press/pursue/earnest' in 7"
     },
     {
       "match": {
@@ -8165,9 +8178,10 @@
         "mean_starts": "enter, attempt"
       },
       "set": {
-        "also": "invade"
+        "mean": "fall upon, attack; seize, take possession of; enter, attempt; invade; attack (with in +acc.);",
+        "also": "seize"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'fall upon' in 7 of 20 verses, 'seize' in 5, 'enter/invade' in 2"
     },
     {
       "match": {
@@ -8176,9 +8190,10 @@
         "mean_starts": "be empty"
       },
       "set": {
-        "also": "be idle"
+        "mean": "be free; attend to, have time for; be idle; be empty; be vacant; be free from, be unoccupied;",
+        "also": "attend to"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): read all 17 verses: about 9 'give oneself/attend to', 3 'idle', 1 'empty'"
     },
     {
       "match": {
@@ -8187,9 +8202,9 @@
         "mean_starts": "dirtiness"
       },
       "set": {
-        "also": "filth"
+        "mean": "uncleanness, dirtiness/untidiness; foulness (moral); lust/wantonness; dirty conditions (pl.);"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'uncleanness' in 41 of 47 verses, 'filth' in 9"
     },
     {
       "match": {
@@ -8333,6 +8348,1056 @@
         "rank": -25
       },
       "why": "secor is a medieval spelling of sequor with the same meaning, so sequor's participle secutus was dropped as its duplicate and the popup named 'secor'."
+    },
+    {
+      "match": {
+        "stem": "Levit",
+        "pos": "N",
+        "mean_starts": "deacon"
+      },
+      "set": {
+        "mean": "Levite; deacon;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'Levite' in 165 of 168 Vulgate verses"
+    },
+    {
+      "match": {
+        "stem": "pull",
+        "pos": "N",
+        "mean_starts": "chicken"
+      },
+      "set": {
+        "mean": "young animal, foal, chick, chicken, young hen;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'colt/foal' in 21 of 37 Vulgate verses, 'young' (dove) in 15"
+    },
+    {
+      "match": {
+        "stem": "concili",
+        "pos": "N",
+        "mean_starts": "public gathering"
+      },
+      "set": {
+        "mean": "council, public gathering/meeting; popular assembly; hearing; debate/discussion; association, society, company; union/connection (of objects); league of states; sexual union/coition; close conjunction; bond of union; plant iasione blossom;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'council' in 31 of 35 Vulgate verses"
+    },
+    {
+      "match": {
+        "stem": "simil",
+        "pos": "N",
+        "mean_starts": "normal flour"
+      },
+      "set": {
+        "mean": "fine flour, finest wheat flour; normal flour produced from triticum;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'flour' in 26 of 26 Vulgate verses"
+    },
+    {
+      "match": {
+        "stem": "vectis",
+        "pos": "N",
+        "mean_starts": "crowbar"
+      },
+      "set": {
+        "mean": "bar, bolt, crowbar, lever;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'bar' in 55 of 61 Vulgate verses"
+    },
+    {
+      "match": {
+        "stem": "papilio",
+        "pos": "N",
+        "mean_starts": "butterfly"
+      },
+      "set": {
+        "mean": "tent, pavilion; butterfly, moth;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'tent/pavilion' in all 3 Vulgate verses; never a butterfly"
+    },
+    {
+      "match": {
+        "stem": "cune",
+        "pos": "N",
+        "mean_starts": "wedge"
+      },
+      "set": {
+        "mean": "troop, company, battalion/etc in a wedge; wedge; wedge-shaped stone/area/rack/block of seats;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'company/troop/band' in all 9 Vulgate verses checked, 'wedge' in none"
+    },
+    {
+      "match": {
+        "stem": "cam",
+        "pos": "N",
+        "mean_starts": "necklace"
+      },
+      "set": {
+        "mean": "muzzle/bit/curb for horses (late); necklace; collar for neck (L+S);"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): the bit in Ps 31:9, 4Rg 19:28, Pr 26:3"
+    },
+    {
+      "match": {
+        "stem": "merces",
+        "pos": "N",
+        "mean_starts": "pay, recompense"
+      },
+      "set": {
+        "mean": "reward, pay, recompense, hire, salary; rent, price; bribe;"
+      },
+      "why": "Checked against the Douay-Rheims (Dec 2026): 'reward' in 49 of 89 Vulgate verses, 'wages/hire/pay' in 36"
+    },
+    {
+      "match": {
+        "stem": "sit",
+        "pos": "ADJ",
+        "mean_starts": "laid up"
+      },
+      "set": {
+        "mean": "situated, positioned; laid up, stored; centered (on);"
+      },
+      "why": "sita, sitae in the Vulgate are places 'situated' (Gn 25:9, Dt 3:10)"
+    },
+    {
+      "match": {
+        "stem": "hypostasis",
+        "pos": "N",
+        "mean_starts": "basis, foundation"
+      },
+      "set": {
+        "mean": "hypostasis, person, individual substance; basis, foundation;"
+      },
+      "why": "Aquinas's technical word (536 uses, almost all his), not a physical basis"
+    },
+    {
+      "match": {
+        "stem": "brut",
+        "pos": "ADJ",
+        "mean_starts": "heavy, unwieldy"
+      },
+      "set": {
+        "mean": "brute, irrational, dull, stupid; insensitive, brutish; heavy, unwieldy, inert;"
+      },
+      "why": "animalia bruta, 'brute animals', in Aquinas; the forms read as Brutus"
+    },
+    {
+      "match": {
+        "stem": "regul",
+        "pos": "N",
+        "mean_starts": "petty king"
+      },
+      "set": {
+        "mean": "basilisk (serpent); petty king, prince;"
+      },
+      "why": "the serpent in Pr 23:32, Is 11:8, Is 14:29, Jr 8:17; the petty king in Jos 13:3"
+    },
+    {
+      "match": {
+        "stem": "magn",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "great, large; big, vast, huge; much; powerful; tall/long/broad; extensive/spacious; great (achievement); mighty; distinguished; skilled; bold/confident; proud; full/complete/utter/pure; intense; loud; at high price; notable/famous; old;"
+      },
+      "why": "Vulgate: 'great' in 652 of 785 verses (Douay)"
+    },
+    {
+      "match": {
+        "stem": "quippe",
+        "pos": "ADV"
+      },
+      "set": {
+        "mean": "for, indeed; of course; as you see; obviously; naturally; by all means;"
+      },
+      "why": "Douay 'for' in 70 of 73 verses; L&S: for, for in fact, because"
+    },
+    {
+      "match": {
+        "stem": "ger",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "do, carry on; bear, carry, wear; manage, govern; (se gerere = to conduct oneself);",
+        "also": "bear"
+      },
+      "why": "Douay do/deeds in 50 verses, bear/carry in 34"
+    },
+    {
+      "match": {
+        "stem": "extrem",
+        "pos": "N",
+        "mean_starts": "limit, outsi"
+      },
+      "set": {
+        "mean": "end, edge, tip; limit, outside;"
+      },
+      "why": "Douay 'end' 46, 'tip' 9 of 76"
+    },
+    {
+      "match": {
+        "stem": "contritio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "destruction, ruin; contrition; affliction, grief; grief, dismay, despondency; grinding (L+S);",
+        "also": "contrition"
+      },
+      "why": "Douay destruction 35 of 45; in Aquinas the sorrow for sin (300 uses)"
+    },
+    {
+      "match": {
+        "stem": "intend",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "attend to, look closely; intend, aim at; hold out; stretch, strain, exert;",
+        "also": "intend"
+      },
+      "why": "Douay attend 18, look 9 of 47; in Aquinas 'intend' (850 uses)"
+    },
+    {
+      "match": {
+        "stem": "suburban",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "suburb, land around a city; people (pl.) dwelling near the city;"
+      },
+      "why": "Vulgate: suburbana, the lands of the Levites' cities (42 of 42)"
+    },
+    {
+      "match": {
+        "stem": "gratis",
+        "pos": "ADV"
+      },
+      "set": {
+        "mean": "freely, for nothing; without cause; gratis, without payment, for nothing; for no reward but thanks;",
+        "also": "without cause"
+      },
+      "why": "Douay freely 25, without cause 11 of 28"
+    },
+    {
+      "match": {
+        "stem": "extermin",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "destroy, lay waste; banish, expel; dismiss;"
+      },
+      "why": "Douay destroy 28 of 40; L&S late Latin: abolish, extirpate, destroy"
+    },
+    {
+      "match": {
+        "stem": "penitus",
+        "pos": "ADV"
+      },
+      "set": {
+        "mean": "utterly, altogether, at all; inside; deep within; thoroughly;"
+      },
+      "why": "Douay utterly/altogether/at all 19 of 22"
+    },
+    {
+      "match": {
+        "stem": "contin",
+        "pos": "V",
+        "mean_starts": "secure, main"
+      },
+      "set": {
+        "mean": "contain, hold, keep in; secure, maintain, sustain; fasten/hold in position; retain, keep safe, preserve; hinder, contain/shut in/confine; stay; restrain/hold back; comprise/form basis; keep/hold/hang together/fast; surround, enclose, contain, limit; concentrate;"
+      },
+      "why": "Douay contain/hold; Aquinas 'contain' (736 uses)"
+    },
+    {
+      "match": {
+        "stem": "continens",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "continent, temperate, self-restrained; bordering, adjacent, contiguous, next; immediately, without delay (w/in/ex); temperate, moderate, not indulging in excess; restrained, exhibiting restraint; close (in time); linked; continuous, unbroken, uninterrupted; homogeneous;"
+      },
+      "why": "continens as an adjective in Sir 26:20 and Aquinas; 'containing' is the verb"
+    },
+    {
+      "match": {
+        "stem": "plant",
+        "pos": "N",
+        "mean_starts": "cutting, hee"
+      },
+      "set": {
+        "mean": "plant, young shoot; cutting, heel, young shoot detached for propagation; seedling, young plant;",
+        "also": "sole of the foot"
+      },
+      "why": "'plant' in Aquinas (200 uses); in the Vulgate always the sole of the foot (13)"
+    },
+    {
+      "match": {
+        "stem": "reclud",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "shut up, shut in; open; open up, lay open, disclose, reveal;"
+      },
+      "why": "shut up in 13 of 13 verses (Lv 13); L&S: to shut off, up (late)"
+    },
+    {
+      "match": {
+        "stem": "obru",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "overwhelm, cover over; cover up, hide, bury; overwhelm, ruin; crush;"
+      },
+      "why": "Douay stone (with lapidibus), drown, bury"
+    },
+    {
+      "match": {
+        "stem": "luminare",
+        "pos": "N",
+        "mean_starts": "window-shutt"
+      },
+      "set": {
+        "mean": "light, lamp; luminary, heavenly body; window-shutter, window;"
+      },
+      "why": "lights in 11 of 11 verses (Gn 1:14); L&S"
+    },
+    {
+      "match": {
+        "stem": "sag",
+        "pos": "N",
+        "mean_starts": "cloak;"
+      },
+      "set": {
+        "mean": "curtain, covering; cloak;"
+      },
+      "why": "curtain of the tabernacle in 15 of 16; L&S: a curtain, tent-cover, Vulg."
+    },
+    {
+      "match": {
+        "stem": "exig",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "require, exact, demand; drive out, expel; finish; examine, weigh;"
+      },
+      "why": "Douay exact; Aquinas require (300 uses)"
+    },
+    {
+      "match": {
+        "stem": "labr",
+        "pos": "N",
+        "mean_starts": "bowl; large "
+      },
+      "set": {
+        "mean": "basin, washing vessel; bowl; large basin/vat; tub/bathing place; teasel (prickly plant/genus Dipsacus);"
+      },
+      "why": "the laver of the tabernacle in 9 of 9"
+    },
+    {
+      "match": {
+        "stem": "aversio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "turning away, revolt, rebellion; loathing, abhorrence; distraction (of attention/from the point); (for) lump sum;"
+      },
+      "why": "Douay rebellion, revolting; Aquinas aversio a Deo (114 uses); L&S: a turning away"
+    },
+    {
+      "match": {
+        "stem": "reticul",
+        "pos": "N",
+        "mean_starts": "small (fish) net; small mesh bag; hair net;  type of undergarment; network; te"
+      },
+      "set": {
+        "mean": "caul, membrane over the liver; small (fish) net; small mesh bag; hair net; type of undergarment; network; tennis-racket;"
+      },
+      "why": "caul of the liver in 11 of 11 verses"
+    },
+    {
+      "match": {
+        "stem": "reticul",
+        "pos": "N",
+        "mean_starts": "small (fish) net; small mesh bag; hair net;  type of undergarment; network;"
+      },
+      "set": {
+        "mean": "caul, membrane over the liver; small (fish) net; small mesh bag; hair net; type of undergarment; network;"
+      },
+      "why": "caul of the liver in 11 of 11 verses"
+    },
+    {
+      "match": {
+        "stem": "occumb",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "set, go down (of the sun); fall; meet with (death); meet one's death;"
+      },
+      "why": "Douay set/go down in 5 of 6; L&S"
+    },
+    {
+      "match": {
+        "stem": "support",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "bear with, support; carry up, transport;"
+      },
+      "why": "6 of 6 verses"
+    },
+    {
+      "match": {
+        "stem": "compung",
+        "pos": "V",
+        "mean_starts": "prick, punct"
+      },
+      "set": {
+        "mean": "prick with remorse, make sorry; prick, puncture (thoroughly); goad, stimulate; mark with points, tattoo;"
+      },
+      "why": "Douay be sorry, repent, compunction; L&S: to feel remorse"
+    },
+    {
+      "match": {
+        "stem": "praecid",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "cut off, cut; cut off in front; cut back, cut short;"
+      },
+      "why": "5 of 5 verses"
+    },
+    {
+      "match": {
+        "stem": "romphe",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "sword; long spear/javelin; (Thracian origin);"
+      },
+      "why": "5 of 5 verses"
+    },
+    {
+      "match": {
+        "stem": "verend",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "private parts, nakedness; external sexual organs, private parts (pl.); [partes ~ae => private parts];"
+      },
+      "why": "Douay nakedness, secrets (4 of 4)"
+    },
+    {
+      "match": {
+        "stem": "praecin",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "sing, lead the singing; predict;"
+      },
+      "why": "4 of 4 verses; L&S: to sing or play before"
+    },
+    {
+      "match": {
+        "stem": "cyath",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "cup; 1/12 sextarius/pint; shot (liquid measure); 10 drachmae (dry measure);"
+      },
+      "why": "4 of 4 verses; L&S: a small ladle"
+    },
+    {
+      "match": {
+        "stem": "disser",
+        "pos": "V",
+        "mean_starts": "arrange, dis"
+      },
+      "set": {
+        "mean": "discuss, reason; explain; arrange, dispose, set in order; examine; explain, set out in words;"
+      },
+      "why": "Douay reason, dispute, explain (4 of 4); L&S"
+    },
+    {
+      "match": {
+        "stem": "trull",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "trowel; ladle; ladle, pan or basin; (instrument) eyepiece (Cal);"
+      },
+      "why": "mason's trowel 3 of 4 (Am 7:7-8), a vessel 1; L&S has both"
+    },
+    {
+      "match": {
+        "stem": "vitr",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "glass; woad, a blue dye used by the Britons;"
+      },
+      "why": "4 of 4 verses; L&S"
+    },
+    {
+      "match": {
+        "stem": "frame",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "sword; spear used by the Germani;"
+      },
+      "why": "4 verses (Psalms); L&S late Latin: a sword, Vulg."
+    },
+    {
+      "match": {
+        "stem": "vindex",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "avenger, punisher; defender, protector;"
+      },
+      "why": "4 of 4 verses; L&S"
+    },
+    {
+      "match": {
+        "stem": "ignobilitas",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "dishonor, shame; obscurity, want of fame; low birth;"
+      },
+      "why": "4 of 4 verses"
+    },
+    {
+      "match": {
+        "stem": "ostent",
+        "pos": "N",
+        "mean_starts": "prodigy, mar"
+      },
+      "set": {
+        "mean": "wonder, sign; prodigy, marvel; occurrence foreshadowing future events, portent;"
+      },
+      "why": "Ex 4:21, 7:3, 11:10"
+    },
+    {
+      "match": {
+        "stem": "crustul",
+        "pos": "N",
+        "mean_starts": "little rind/"
+      },
+      "set": {
+        "mean": "small cake, wafer; little rind/shell/crust;"
+      },
+      "why": "3 of 3 verses"
+    },
+    {
+      "match": {
+        "stem": "privat",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "private, personal; ordinary;",
+        "also": "deprived"
+      },
+      "why": "as the participle of privo: deprived (3 of 3 Vulgate verses; common in Aquinas)"
+    },
+    {
+      "match": {
+        "stem": "vecors",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "foolish, senseless; mad; frenzied;"
+      },
+      "why": "3 of 3 verses; L&S: destitute of reason, senseless, foolish"
+    },
+    {
+      "match": {
+        "stem": "eruc",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "caterpillar; rocket (rocquette), cruciformous herb (Eruca sativa); (salad/aphrodisiac);"
+      },
+      "why": "palmerworm in 3 of 3 verses; L&S: a caterpillar, cankerworm"
+    },
+    {
+      "match": {
+        "stem": "hamul",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "basin, small bucket; small hook;"
+      },
+      "why": "2 of 2 verses; L&S: a small water-bucket"
+    },
+    {
+      "match": {
+        "stem": "scrut",
+        "pos": "N",
+        "mean_starts": "trash (pl.),"
+      },
+      "set": {
+        "mean": "small wares, odds and ends; trash (pl.), old/broken stuff; job lot; trumpery;"
+      },
+      "why": "Neh 3:30, 3Rg 10:15"
+    },
+    {
+      "match": {
+        "stem": "clusor",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "smith, metalworker; one who encloses/encompasses;"
+      },
+      "why": "4Rg 24:14, 16"
+    },
+    {
+      "match": {
+        "stem": "insuls",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "unsalted, tasteless; boring, stupid;"
+      },
+      "why": "Job 6:6, Mc 9:49; L&S: unsalted, insipid"
+    },
+    {
+      "match": {
+        "stem": "susceptio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "receiving, taking up; protection; undertaking; taking upon oneself;",
+        "also": "protection"
+      },
+      "why": "Aquinas 117 uses (receiving a sacrament); Douay protection (Ps 21, 107)"
+    },
+    {
+      "match": {
+        "stem": "rusticatio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "farming, husbandry; living in the country;"
+      },
+      "why": "2 of 2 verses; L&S: agriculture, husbandry, Vulg."
+    },
+    {
+      "match": {
+        "stem": "commissio",
+        "pos": "N",
+        "mean_starts": "commencement"
+      },
+      "set": {
+        "mean": "commission, committing (of a wrong); commencement/holding (of games/other contests); event; speech opening games;"
+      },
+      "why": "Aquinas 25 uses (sins of commission); L&S: a perpetration. Sir 18:32 and 19:15 are obscure"
+    },
+    {
+      "match": {
+        "stem": "choler",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "bile, choler; European/summer cholera (cholera nostras); an attack of cholera;"
+      },
+      "why": "Sir 31:23, 37:33; one of the humors in Aquinas"
+    },
+    {
+      "match": {
+        "stem": "argentari",
+        "pos": "N",
+        "mean_starts": "banker, fina"
+      },
+      "set": {
+        "mean": "silversmith; banker, financial agent; money changer;"
+      },
+      "why": "Act 19:24, Is 40:19; L&S: a silversmith, Vulg."
+    },
+    {
+      "match": {
+        "stem": "fractio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "breaking, fracture; fraction (math.);"
+      },
+      "why": "the breaking of bread, Lc 24:35, Act 2:42; L&S"
+    },
+    {
+      "match": {
+        "stem": "protel",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "prolong, put off; drive/cause to retreat before one; drive forth, hound out, rout; beat back/off;"
+      },
+      "why": "Dt 5:33; L&S: to prolong, Vulg."
+    },
+    {
+      "match": {
+        "stem": "repetitio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "repetition;",
+        "also": "claim"
+      },
+      "why": "Jdc 11:26 'claim'; L&S: a demanding back"
+    },
+    {
+      "match": {
+        "stem": "phalang",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "band of troops, battle line; roller to move ships/military engines; carrying pole; cut length of wood/rod;"
+      },
+      "why": "1Rg 17:8 phalangas, the accusative of phalanx"
+    },
+    {
+      "match": {
+        "stem": "exanim",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "make faint, exhaust; kill, deprive of life; scare, alarm greatly; tire, exhaust; be out of breath;"
+      },
+      "why": "Est 15:18 almost in a swoon; L&S: to put out of breath, weaken"
+    },
+    {
+      "match": {
+        "stem": "obloqu",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "speak against, blame; interpose remarks, interrupt;"
+      },
+      "why": "Ps 43:17; L&S: to blame, condemn, Vulg."
+    },
+    {
+      "match": {
+        "stem": "quassatio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "affliction, disturbance, shaking; violent shaking;"
+      },
+      "why": "Ps 105:30; L&S: a disturbance, affliction, Vulg."
+    },
+    {
+      "match": {
+        "stem": "distentio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "stretching out, extension; distraction; spasm; distortion;",
+        "also": "distraction"
+      },
+      "why": "Augustine's 'time is a distentio' (6 uses); Ecl 8:16 distraction; L&S"
+    },
+    {
+      "match": {
+        "stem": "spuri",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "illegitimate, bastard; spurious, false; of illegitimate/irregular/out of wedlock birth;"
+      },
+      "why": "Sap 4:3 spuria vitulamina, bastard slips"
+    },
+    {
+      "match": {
+        "stem": "vortex",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "whirlpool, eddy; knot (in wood); whirlpool, eddy, vortex; crown of the head; peak, top, summit; the pole;",
+        "also": "knot"
+      },
+      "why": "Sap 13:13 vorticibus plenum, full of knots"
+    },
+    {
+      "match": {
+        "stem": "rogatio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "request, petition; proposed measure;"
+      },
+      "why": "Sir 4:4; L&S: a request, Vulg."
+    },
+    {
+      "match": {
+        "stem": "appositio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "adding, placing beside; serving (of food); comparison, action of comparing;"
+      },
+      "why": "Aquinas 17 uses (adding); Sir 30:18 dishes set out; L&S: a setting before"
+    },
+    {
+      "match": {
+        "stem": "commol",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "grind, crush; pound, grind down/thoroughly;"
+      },
+      "why": "Is 3:15"
+    },
+    {
+      "match": {
+        "stem": "probator",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "tester, trier, examiner; one who approves;"
+      },
+      "why": "Jr 6:27; L&S: a trier, examiner, Vulg."
+    },
+    {
+      "match": {
+        "stem": "continenti",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "continence, self-control; restraint/self-control/abstinence/holding back/repression (passion/appetite); contents of a work; contiguity; proximity;"
+      },
+      "why": "the virtue in Aquinas (ST II-II 155); L&S"
+    },
+    {
+      "match": {
+        "stem": "ordinator",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "arranger, one who sets in order; producer;"
+      },
+      "why": "Jr 48:12; L&S: an orderer, regulator, arranger"
+    },
+    {
+      "match": {
+        "stem": "unio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "union, unity; large single pearl;"
+      },
+      "why": "union in Aquinas (618 uses) and Ez 37:17; L&S: a unity, union"
+    },
+    {
+      "match": {
+        "stem": "permist",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "mixed, mingled; confused; disordered; (=permixtus, = alt. vpar of permisceo);"
+      },
+      "why": "2Mcc 8:9; the participle of permisceo"
+    },
+    {
+      "match": {
+        "stem": "experiens",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "experienced; active, enterprising (w/GEN);"
+      },
+      "why": "2Mcc 8:9"
+    },
+    {
+      "match": {
+        "stem": "coemptio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "buying up, purchase; fictitious marriage to free heiress; mock sale of estate to free it of burdens;"
+      },
+      "why": "2Mcc 8:11"
+    },
+    {
+      "match": {
+        "stem": "renunti",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "report, announce; reject;",
+        "also": "renounce"
+      },
+      "why": "Lc 9:61 take leave; Lc 14:33 and Aquinas renounce"
+    },
+    {
+      "match": {
+        "stem": "sugill",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "wear out, annoy; insult, humiliate;"
+      },
+      "why": "Lc 18:5; L&S: to annoy, Vulg."
+    },
+    {
+      "match": {
+        "stem": "conquisitio",
+        "pos": "N",
+        "mean_starts": "levy/levying"
+      },
+      "set": {
+        "mean": "dispute, inquiry; levy/levying (troops)/conscription; raising/requisition; collecting/search;"
+      },
+      "why": "Act 15:7 conquisitio magna"
+    },
+    {
+      "match": {
+        "stem": "bolis",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "sounding lead; kind of meteor (large, fiery);"
+      },
+      "why": "Act 27:28"
+    },
+    {
+      "match": {
+        "stem": "praescrib",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "order, direct; set forth;",
+        "also": "set forth"
+      },
+      "why": "Gal 3:1 praescriptus est, set forth"
+    },
+    {
+      "match": {
+        "stem": "interminat",
+        "pos": "ADJ"
+      },
+      "set": {
+        "mean": "endless, boundless; forbidden w/threats; menaced/threatened; endless, infinite, unbound (Ecc);"
+      },
+      "why": "1Tim 1:4 genealogiis interminatis"
+    },
+    {
+      "match": {
+        "stem": "antiqu",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "make old, make obsolete; reject (bill); vote for the rejection;"
+      },
+      "why": "Hbr 8:13; L&S eccl.: to make old, Vulg."
+    },
+    {
+      "match": {
+        "stem": "destitutio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "putting away, abolishing; desertion; letting down; betrayal; forsaking (L+S); failure; letting down;"
+      },
+      "why": "Hbr 9:26; L&S: a putting away, Vulg.; Aquinas: the loss of a power"
+    },
+    {
+      "match": {
+        "stem": "provocatio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "provoking, stirring up; challenge;"
+      },
+      "why": "Hbr 10:24; L&S: a stimulus, provocation, Vulg.; Aquinas 5 uses"
+    },
+    {
+      "match": {
+        "stem": "subtractio",
+        "pos": "N"
+      },
+      "set": {
+        "mean": "withdrawal, drawing back; subtraction (math.);"
+      },
+      "why": "Hbr 10:39; Aquinas 75 uses; L&S: a drawing back, Vulg."
+    },
+    {
+      "match": {
+        "stem": "ist",
+        "pos": "PRON",
+        "mean_starts": "that, that of yours, that which"
+      },
+      "set": {
+        "mean": "this; that, that of yours, that which you refer to; such;"
+      },
+      "why": "Function-word count against the Douay-Rheims (Dec 2026): 'this/these' in 785 of 876 verses"
+    },
+    {
+      "match": {
+        "stem": "sive",
+        "pos": "CONJ",
+        "mean_starts": "or if"
+      },
+      "set": {
+        "mean": "or; whether; or if; [sive ... sive => whether ... or];",
+        "also": "whether"
+      },
+      "why": "Function-word count (Dec 2026): 'or' in 171 and 'whether' in 90 of 198 uses, 'or if' in 2"
+    },
+    {
+      "match": {
+        "stem": "seu",
+        "pos": "CONJ",
+        "mean_starts": "or if"
+      },
+      "set": {
+        "mean": "or; whether; or if; [sive ... sive => whether ... or, either ... or];"
+      },
+      "why": "Not in the Vulgate; Aquinas (362 uses) joins two words for one thing with it: 'quidditas seu natura'"
+    },
+    {
+      "match": {
+        "stem": "prae",
+        "pos": "PREP",
+        "mean_starts": "before, in front"
+      },
+      "set": {
+        "mean": "because of, for; above, more than; before, in front; in view of;",
+        "also": "above"
+      },
+      "why": "All 86 Vulgate verses read (Dec 2026): 'because of, for' 70, 'above, more than' 16, 'before' none; Aquinas mostly 'above' (prae aliis)"
+    },
+    {
+      "match": {
+        "stem": "o",
+        "pos": "INTERJ",
+        "mean_starts": "Oh!"
+      },
+      "set": {
+        "mean": "O; Oh!;"
+      },
+      "why": "Function-word count (Dec 2026): the Douay-Rheims has 'O' for nearly every one of 79 uses"
+    },
+    {
+      "match": {
+        "stem": "aliqu",
+        "pos": "PRON",
+        "mean_starts": "anyone/anybody/anything; someone"
+      },
+      "set": {
+        "also": "any, anyone"
+      },
+      "why": "Function-word count (Dec 2026): 'any' in 111, 'some' in 63 of 198 verses"
+    },
+    {
+      "match": {
+        "stem": "aliqu",
+        "pos": "PRON",
+        "mean_starts": "some; any"
+      },
+      "set": {
+        "also": "any"
+      },
+      "why": "Function-word count (Dec 2026): 'any' in 111, 'some' in 63 of 198 verses"
     }
   ],
   "add": [
@@ -8688,8 +9753,208 @@
     {
       "dictline": "Cyrin              Cyrin                                                    N      2 1 M P          E E X D E Quirinius (governor of Syria);",
       "why": "a name (Lc 2:2 Cyrino): without it the suffix rules read a form of Cyrus"
+    },
+    {
+      "dictline": "instans            instant                                                  N      3 4 N T          E E X B E instant, moment;",
+      "why": "Aquinas's word for an instant (in instanti); Whitaker has only the adjective and the verb insto"
+    },
+    {
+      "dictline": "agoni              agoni                                                    N      1 1 F T          E E X C E agony, struggle, anguish;",
+      "why": "Lc 22:43 factus in agonia (Greek agonia); Whitaker has only the sacrificial victim"
+    },
+    {
+      "dictline": "cor                cor                                                      N      2 1 M T          E E X D E kor (dry measure, about 60 gallons), core;",
+      "why": "Hebrew measure (3Rg 4:22 cori similae), read as the north-west wind"
+    },
+    {
+      "dictline": "sat                sat                                                      N      2 2 N T          E E X C E measure (of flour, Hebrew seah); standing corn, crops (pl.);",
+      "why": "Gn 18:6 tria sata similae, read as 'sprung'"
+    },
+    {
+      "dictline": "pene                                                                        ADV    POS              X X X B X almost, nearly;",
+      "why": "pene = paene, read as a form of penis (Jos 10:20)"
+    },
+    {
+      "dictline": "reperi             reper              reper              repert             V      3 4 TRANS        X X X C X discover, learn; light on; find/obtain/get; find out/to be, get to know; invent;",
+      "why": "the perfect with one p, repereris beside reppereris (Dt 17:4), read as repo 'creep'; same meaning as reperio, so the forms they share are not listed twice"
+    },
+    {
+      "dictline": "Gen                                                                         N      9 9 F N          E E X B E Genesis (abbreviation in citations);",
+      "why": "Gen in the citations of Aquinas and Augustine read '(you) give birth to!'"
+    },
+    {
+      "dictline": "Reg                                                                         N      9 9 M N          E E X B E Kings (abbreviation in citations: the books of Samuel and Kings);",
+      "why": "Reg in citations (I Reg.) read '(you) rule!'"
+    },
+    {
+      "dictline": "palati             palati                                                   N      2 4 N T          E E X B E palace;",
+      "why": "palatium is 'palace' in 27 of 27 Vulgate verses; Whitaker has only the Palatine Hill"
+    },
+    {
+      "dictline": "jubile             jubile                                                   N      2 1 M T          E E X C E jubilee;",
+      "why": "Lv 25, 27, Jos 6:6; read as 'wild shout'"
+    },
+    {
+      "dictline": "lustratio          lustration                                               N      3 1 F T          E E X C E purification, ritual cleansing;",
+      "why": "Nm 8:7, 19:20 aqua lustrationis"
+    },
+    {
+      "dictline": "tonsio             tonsion                                                  N      3 1 F T          E E X C E shearing, mowing;",
+      "why": "Dt 18:4, Am 7:1; read as 'thundering'"
+    },
+    {
+      "dictline": "lapicidin          lapicidin                                                N      1 1 F T          E E X C E quarry;",
+      "why": "4Rg 22:6, 2Par 34:11"
+    },
+    {
+      "dictline": "fundibulari        fundibulari                                              N      2 4 M P          E E X C E slinger;",
+      "why": "Jdt 6:8, 1Mcc 9:11"
+    },
+    {
+      "dictline": "sustentatio        sustentation                                             N      3 1 F T          E E X C E support, sustenance; patience, forbearance;",
+      "why": "support of life in Aquinas (76 uses); patience in Rom 3:26, Sir 2:3",
+      "also": "patience"
+    },
+    {
+      "dictline": "natatori           natatori                                                 N      1 1 F T          E E X C E pool, swimming place;",
+      "why": "Jo 9:7, 11; L&S: a pool, Vulg."
+    },
+    {
+      "dictline": "muraenul           muraenul                                                 N      1 1 F T          E E X C E necklace, small chain;",
+      "why": "Nm 31:50; read as a kind of eel"
+    },
+    {
+      "dictline": "modiol             modiol                                                   N      2 1 M T          E E X C E hub (of a wheel);",
+      "why": "3Rg 7:33; L&S: the nave of a wheel"
+    },
+    {
+      "dictline": "suffusio           suffusion                                                N      3 1 F T          E E X C E blush, flushing;",
+      "why": "4Rg 8:11 suffusionem vultus"
+    },
+    {
+      "dictline": "praecipiti         praecipiti                                               N      2 4 N T          E E X C E precipice, steep place;",
+      "why": "Jdt 7:8; L&S"
+    },
+    {
+      "dictline": "pellican           pellican                                                 N      2 1 M T          E E X C E pelican;",
+      "why": "Ps 101:7; read as 'mistress'"
+    },
+    {
+      "dictline": "gemmul             gemmul                                                   N      1 1 F T          E E X C E small gem;",
+      "why": "Sir 32:7; L&S, Vulg."
+    },
+    {
+      "dictline": "praetoriol         praetoriol                                               N      2 2 N T          E E X C E small cabin;",
+      "why": "Ez 27:6 the cabins of a ship"
+    },
+    {
+      "dictline": "spiculator         spiculator                                               N      3 1 M P          E E X C E executioner, guard;",
+      "why": "Mc 6:27"
+    },
+    {
+      "dictline": "stabulari          stabulari                                                N      2 4 M P          E E X C E innkeeper;",
+      "why": "Lc 10:35"
+    },
+    {
+      "dictline": "utensile           utensil                                                  N      3 4 N T          E E X C E vessel, utensil;",
+      "why": "Ex 30:27, Nm 1:50 utensilia; Whitaker has only the adjective 'useful'"
+    },
+    {
+      "dictline": "probatissim        probatissim                                              ADJ    1 1 POS          E E X C E finest, choicest, most approved;",
+      "why": "1Par 29:4, 2Par 3:7, Ct 5:5; read as 'most testing'"
+    },
+    {
+      "dictline": "nominatissim       nominatissim                                             ADJ    1 1 POS          E E X C E most renowned;",
+      "why": "1Par 11:20, 24; read as 'most naming'"
+    },
+    {
+      "dictline": "opinatissim        opinatissim                                              ADJ    1 1 POS          E E X C E most renowned;",
+      "why": "Jdt 2:13; read as 'most supposed'"
+    },
+    {
+      "dictline": "lunatic            lunatic                                                  ADJ    1 1 POS          E E X C E lunatic, moonstruck, epileptic;",
+      "why": "Mt 4:24, 17:14; L&S, Vulg."
+    },
+    {
+      "dictline": "gemmari            gemmari                                                  ADJ    1 1 POS          E E X C E gem-cutter's, of gems;",
+      "why": "Ex 39:6 arte gemmaria"
+    },
+    {
+      "dictline": "vinari             vinari                                                   ADJ    1 1 POS          E E X C E of wine, wine-;",
+      "why": "Jos 9:4 utres vinarios, 1Par 27:27 cellis vinariis"
+    },
+    {
+      "dictline": "insimulat          insimulat                                                ADJ    1 1 POS          E E X C E unfeigned, genuine;",
+      "why": "Sap 18:16 insimulatum imperium"
+    },
+    {
+      "dictline": "importabil         importabil                                               ADJ    3 2 POS          E E X C E unbearable;",
+      "why": "Mt 23:4; L&S: that cannot be borne"
+    },
+    {
+      "dictline": "indeclinabil       indeclinabil                                             ADJ    3 2 POS          E E X C E unwavering, unbending;",
+      "why": "Hbr 10:23"
+    },
+    {
+      "dictline": "pigrit             pigrit             zzz                pigritat           V      1 1 DEP          E E X C E be slow, delay;",
+      "why": "Act 9:38 ne pigriteris"
+    },
+    {
+      "dictline": "praecise                                                                    ADV    POS              E E X C E precisely, strictly; briefly;",
+      "why": "read as a form of praecisus; an adverb in Aquinas"
+    },
+    {
+      "dictline": "pertract           pertract           pertractav         pertractat         V      1 1 TRANS        E E X C E consider thoroughly, treat of; handle, touch;",
+      "why": "Job 5:27 mente pertracta; read as pertraho drag"
+    },
+    {
+      "unique": [
+        "petissent",
+        "V      3 1 PLUP ACTIVE  SUB 3 P X      X X X A O",
+        "ask, seek, beg;"
+      ],
+      "why": "contracted from petivissent (Mc 15:6), read as petisso"
+    },
+    {
+      "unique": [
+        "petisses",
+        "V      3 1 PLUP ACTIVE  SUB 2 S X      X X X A O",
+        "ask, seek, beg;"
+      ],
+      "why": "contracted from petivisses (Jo 4:10), read as petisso"
+    },
+    {
+      "unique": [
+        "quaesumus",
+        "V      3 1 PRES ACTIVE  IND 1 P X          X X X B O",
+        "beg, ask; please;"
+      ],
+      "why": "the old plural of quaeso, common in prayers: 'Ne, quaesumus, tradas nos' (Dn 3:34, Jon 1:14)"
+    },
+    {
+      "dictline": "querulos           querulos           xxx                querulosissi       ADJ    1 1 X            X X X D O complaining, full of complaints;",
+      "why": "Jud 1:16 murmuratores querulosi, 'murmurers, full of complaints'"
     }
   ],
+  "names_why": "Bible names whose forms the popup read as an unrelated common word (Abner: \"I may be swum\"), found by matching capitalized Vulgate words with the names in the Douay-Rheims verse (tools/audit/names.js, Dec 2026). Keyed by Whitaker's declension, variant, gender and kind (P person, L place, G people); 9 9 is a name with one form. Name=English where the English differs, Nom/stem for the third declension. A name already in the dictionary is only marked. engine.js puts a marked name first when the word is written with a capital, last when it is not. Dec 2026, second batch: the names the dictionary did not know at all, used twice or more in the Vulgate (Aaron, Ioseph, Ieremias), each with the English its verses most often have in the Douay-Rheims. A name that is mostly one form but also takes endings (Samuel, Samuelem) is under both 9 9 and 3 1, and yields to the first.",
+  "names": {
+    "1 1 F L": "Gaza Gerara Creta=Crete Bala Caria Adria Gazara Berea Ierosolyma=Jerusalem Sichima=Sichem Sodoma=Sodom Galgala=Galgal Bethsura Achaia Ephratha=Ephrata Ephrata Lystra Laodicia=Laodicea Arimathæa=Arimathea Thyatira Lydda Thecua Cœlesyria=Celesyria Idumæa=Idumea Mesopotamia Ceila Bethulia Bethania Maceda Cilicia Bosra Lobna Phasga Bethsaida Luza Taphua Iamnia=Jamnia Pamphylia Cappadocia Aila Chasphia Seleucia Mysia Philadelphia Sarepta Lycia Pisidia Bithynia Gomorrha",
+    "1 1 F P": "Anna Axa Dina Cetura Nanea Martha Appia Edissa Prisca Priscilla Lydia Sara Sarvia Maacha Lia Rebecca Melcha Susanna Debbora Ooliba Zelpha Oolla Sephora Phenenna",
+    "1 1 M P": "Amasa Ana Sceva Chusa Levita Abraha=Abraham Ioiada=Joiada Elcana Sisara Elisama Oza Romelia Mathania Sobna Phadaia Idaia Asaia Raphaia Mathusala Rohobia Meselemia Semaia=Samaia Sebenia Naaria Zara Hasabia Michaia Icamia Odaia=Oduia Iesbacassa=Jesbacassa",
+    "1 7 M G": "Ammonites=Ammonite Agagites=Agagite Musites Gadites=Gadite Corites=Corite Galaadites=Galaadite Spartiates=Spartan Gabaonites=Gabaonite Iezrahelites=Jezrahelite Rubenites=Rubenite Silonites=Silonite Berothites=Berothite Ismaelites=Ismaelite Hebronites=Hebronite Gersonites=Gersonite Rechabites=Rechabite Elamites=Elamite Ælamites=Elamite Themanites=Themanite Iethrites=Jethrite Nehelamites=Nehelamite Netophathites=Netophathite Thesbites=Thesbite Ahohites=Ahohite Suhites=Suhite Arachites=Arachite Amalecites=Amalecite Naamathites=Naamathite Pharathonites=Pharathonite Anathothites=Anathothite Arorites=Arorite Husathites=Husathite Horonites=Horonite Ezrahites=Ezrahite Bethlehemites=Bethlehemite Arbathites=Arbathite Ismahelites=Ismahelite Ararites=Ararite Meronathites=Meronathite Buzites=Buzite Caathites=Caathite Merarites=Merarite Isaarites=Isaarite Nicolaites=Nicolaite Galates=Galatian",
+    "1 8 M P": "Amasias Urias Onias Amarias Silas Ahias Achias Annas Adaias Adonias Malachias Azanias Messias=Messiah Demas Parmenas Aretas Colias Nymphas Michas Abias=Abia Cephas Ionathas=Jonathan Barabbas Caiphas Esdras Stephanas=Stephanus Thomas Matthias Mathias=Matthias Epaphras Semeias Ieremias=Jeremias Ezechias Elias Tobias Sedecias Azarias Isaias Iosias=Josias Zacharias Ochozias Banaias Ozias Helcias Godolias Barnabas Lysias Mathathias Michæas=Micheas Ananias Ionas=Jonas Nathanias Nehemias Maasias Hananias Iechonias=Jechonias Saraias Barachias Melchias Gorgias Sophonias Nerias Selemias Abdias Sechenias Saphatias Chonenias Iezonias=Jezonias Hasabias Gamarias Mathanias Zabadias Osaias Thiras Athalias Samaias Obdias Sebenias Sarabias Dalaias Ierias=Jerias Barsabas Phaltias Ieseias=Jeseias Zaraias Macenias Pheltias Chæreas=Chereas Cleophas",
+    "2 1 M L": "Pontus Cocytus Nilus=Nile Emmaus Areopagus",
+    "2 1 M P": "Libanus Assuerus Alcimus Andronicus Silvanus=Sylvanus Fortunatus Hircanus Attalus Arius Prochorus Carpus Crispus Caius Urbanus Narcissus Philologus Abobus Marcus=Mark Porcius Paulus Saturnus=Saturn Iosephus=Joseph Eleazarus=Eleazar Mardochæus=Mardochai Timotheus=Timothy Machabæus=Machabeus Ptolemæus=Ptolemee Zebedæus=Zebedee Stephanus=Stephen Alphæus=Alpheus Cendebæus=Cendebeus Matthæus=Matthew Bartholomæus=Bartholomew Zachæus=Zacheus Xanthicus Dositheus Dosithæus=Dositheus Iacobus=James Antiochus Eliseus Demetrius Darius Menelaus Lazarus Heliodorus Apollonius Gabelus Cornelius Lysimachus Nicodemus Seleucus Aristarchus Tychicus Numenius Athenobius Trophimus Erastus Adeodatus Priapus Sostratus Iairus=Jairus Theophilus Agabus Onesimus Archippus Onesiphorus Eupolemus Eleutherus Thaddæus=Thaddeus Tertullus Epaphroditus",
+    "2 2 N L": "Rhegium Iconium Ierosolymum=Jerusalem Sodomum=Sodom Ecbatanum=Ecbatana Magdalum=Magdal",
+    "3 1 F L": "Sidon/Sidon Persis/Persid=Persia Ptolemais/Ptolemaid Ascalon/Ascalon Tanis/Tan Troas/Troad Tiberias/Tiberiad",
+    "3 1 M P": "Simon/Simon Simeon/Simeon Clemens/Clement=Clement Antipater/Antipatr Orion/Orion Holofernes/Holofern Nicanor/Nicanor Tryphon/Tryphon Iason/Iason=Jason Artaxerxes/Artaxerx Bacchides/Bacchid Eupator/Eupator Sosipater/Sosipatr Gallio/Gallion Samuel/Samuel Gedeon/Gedeon Rachel/Rachel Ismahel/Ismahel Raguel/Raguel Hazael/Hazael Ismael/Ismael Iair/Iair=Jair Ephron/Ephron Asael/Asael Isaar/Isaar Misael/Misael Bathuel/Bathuel Gedor/Gedor Cedron/Cedron Putiphar/Putiphar Lamuel/Lamuel",
+    "9 9 X N": "Abner Edom Semei Aser Amalec Merari Hiram Sellum Nabat Saba Lachis Accaron Amos Phares Thersa Asor Ner Osee Aroer Soba Seth Agar Baana Siba Beor Mello Bani Heth Hemor Sela Gera Saph=Saphat Cedes Vasthi Chamos Nobe Seba Dison Nebo Abdon Baria Chus Thema Mara Nabo Hosa Etam Doeg Rapha Amasai Aduram Eser Suar Bocci Achor Cana Bonni Abisue Siloe Onam Obdia Ulam Ater Sophar Aner Sepho Husam Etham Phalti Arad Sechem Semida Hered Eder Phara Acces Gadi Sebia Amathi Habor Haram Asom Abdi Accos Rehum Adonicam Hasum Neri Doram=Dora Asson=Assos Bernice Irad Chale Messa Bara Abida Maheleth Gatham Medad Huri Gaddi Rebe Sedada Rebla Merom Telem Harma Asena Bera Ceni Abela Hira Ribai Zio Mesa Hala Adoram Sephi Saled Mered Harsa Nasia Obedia Eddo Herem Sellai Luith Ararat Cetthim Chalanne Adamam=Adama Lesa Sephar Tabee Acan Hiras Arodi Echi Ared Atad Soar Aggi=Aggites Evi Arada Elidad Esem Adullam Ether Archi Casis Avim Ophera Amosa Asem Beer Sarid Abes Amma Assedim Horem Acron Bane Cartha Hares Merome Harad Emor Seror Aphia Metri Haret Bete Sobi Elica Orori Sarar Macces Husi Pharue Arsa Avah Messulam Ardon Canath Molid Aggith Anani Sereth Phesse Reia Sebe Haggia Cusi Anem Chanana Aher Leci Aniam Elada Thale Selles Huram Marma Heder Asana Assem Sage Phallet Baalia Noga Saphai Soam Sephim Dudia Marai Balanam Setrai Adli Adali Asaæ=Asaa Ather Besee Ami Calita Remeia Accus Bavai Arem Addon Habia Ania Chanani Nebai Amassai Rheum Madia Hanni Celai Adalia Aridai Maeleth Cisson Amana Calano Aiath Sargon Ophi Baalis Salom Baali Adama Chalane Adarsa Calphi Ador Tripolis Melea Menna Rhode Damaris Josue Jemini Jare Jesue Jethur Jora Core Sue=Sue Sina=Sina Cedar Asa Arsaces Tigris Dorcas Candace Manasses Levi Abram Emath Nun Aram Cades Amnon Cis Ariel Addo Dor Enos Salem Cison Ur Addar Ava Beri Cos Lud Gen Reg Abia Micha Achia Adonia Silo Ahio Bale=Bala Macer Manue Levites=Levite Heli Eliab Philisthiim=Philistines Ionathan=Jonathan Abraham Ioseph=Joseph Galaad Ammon Eleazar Sichem Nephthali=Nephtali Galgal Lot Loth=Lot Ioppe=Joppe Ioppen=Joppe Cariath Cariatharbe=Cariath Iehus=Jehu Memphis Mempheos=Memphis Taneos=Tanis Heliopoleos=Heliopolis Derben=Derbe Derbe Thecue=Thecua Decapolis Decapoli=Decapolis Decapoleos=Decapolis Cerethi Phatures Phathures=Phatures Iona=Jona Edrai Sadoc Zares Noe Noë=Noe Ælam=Elam Elam Cadesbarne Sesac Sesach=Sesac Aza Assur=Assyria Aaron Sion Beniamin=Benjamin Moab Ioab=Joab Isaac Achab Esau Gad Hebron Dan Bethel Iob=Job Basan Iehu=Jehu Abimelech Madian Zabulon Asaph Ioakim=Joakim Nathan Aman Caleb Issachar Seir Hesebon Achaz Geth Iohanan=Johanan Sehon Laban Abiathar Iudith=Judith Balac Ramoth Samson Iezrahel=Jezrahel Saphan Zorobabel Booz Benadad Arnon Baalim Ioachaz=Joachaz Thamar Og Iezabel=Jezabel Gerson Ithamar Masphath Nabal Adarezer Naboth Nadab Nathanael Achitophel Nachor Cariathiarim Ioel=Joel Obededom Sennacherib Cain Eliezer Aminadab Obed Michol Abigail Idithun Susan Bel Oziel Ierimoth=Jerimoth Anathoth Achitob Achimelech Amon Eliasib Baltassar Heman Naaman Hur Michael Siceleg Ierobaal=Jerobaal Miphiboseth Ionadab=Jonadab Iehiel=Jehiel Achior Sidrach Misach Eliphaz Astaroth Hermon Dagon Salathiel Iosedec=Josedec Raphaim Belial Eglon Gazer Barac Isboseth Rechab Gog Iapheth=Japheth Arphaxad Pharan Sur Sobal Abiu Moloch Rohob Iether=Jether Bethsan Ruth Abinadab Eliacim Iahiel=Jahiel Lamech Haran Cenez Her Dibon Iazer=Jazer Dabir Bethoron Beelzebub Rasin Ioachin=Joachin Segor Melchisedech Theman Elisabeth=Elizabeth Ammiud Dathan Abiron Agag Ennom Thabor Eliu Topheth Eliel Sanaballat Ophir Iobab=Jobab Nahasson Salphaad Soccoth Rabbath Bosor Rahab Gaal Ierameel=Jerameel Hanon Ethan Ioathan=Joathan Gersom Phassur Emmer Ornan Raphael Modin Malaleel Iared=Jared Mosoch Phaleg Aran Phanuel Sebeon Rahuel Iachin=Jachin Helon Saphat Enac Hor Aialon Aphec Gessur Zabad Accub Cedmihel Chobar Cainan Thubal Sennaar Seboim Cariathaim Basemath Lotan Beseleel Gamaliel Phogor Beroth Iabin=Jabin Esron Maon Abiezer Aod Oreb Goliath Sepharvaim Elnathan Zachur Gomer Dadan Iectan=Jectan Arioch Charan Achobor Onan Elisaphan Ahiezer Eliasaph Ar Sephor Beelphegor Sepher Thahath Asiongaber Garizim Hebal Achan Othoniel Esthaol Iahel=Jahel Zeb Elimelech Naioth=Najoth Arphad Melchom Asel Ioiarib=Joiarib Dedan Abdemelech Magog Sarug Chodorlahomor Nabaioth=Nabajoth Nahath Disan Elim Raphidim Sedeur Salamiel Phadassur Abidan Phegiel Ochran Duel Haseroth Ammiel Argob Manaim Asan Gebbethon Haber Zebul Salmon Bahurim Thou Ahilud Abisag Gihon Somer Mathan Salmanasar Cethim Abihail Macelloth Azmoth Telmon Iozabed=Jozabed Miamin Ioacim=Joacim Baldad Iavan=Javan Mesraim Nemrod Reu Iecsan=Jecsan Iaboc=Jaboc Dothain Bechor Iasiel=Jasiel Abiasaph Phihahiroth Ooliab Elisur Abarim Cenereth Sanir Asedoth Semeron Cabseel Carioth Samir Gethremmon Mahalon Athach Haggith Epher Amelech Gozan Baladan Asir Salomith Iahath=Jahath Ezer Iarib=Jarib Uriel Mahath Iadihel=Jadihel Lod Meribbaal Ahaz Semiramoth Ahimelech Harim Subael Ophel Sassabasar Azgad Pheshur Melluch Hananeel Hasub Eliachim Naasson Oronaim Hanameel Gabriel Ascenez Ebal Phicol Buz Camuel Opher Ihelon Omar Aseneth Ahod Hamul Nepheg Beelsephon Achisamech Oboth Zared Ieboc=Jeboc Havoth Baalgad Iaser=Jaser Hasersual Bethdagon Endor Dabereth Naalol Gaulon Adonibezec Haroseth Azor Selmon Chelion Suph Abiel Merob Gallim Besor Sobab Lodabar Azmaveth Gareb Ailath Segub Phul Theglathphalasar Adramelech Reseph Sarasar Amital Ragau Eman Sesan Bethsur Adiel Thelgathphalnasar Ioah=Joah Iephlat=Jephlat Abiud Elphaal Eliphalet Galal Iaziel=Jaziel Ierimuth=Jerimuth Azareel Leedan Iahaziel=Jahaziel Ledan Selemith Zabdiel Oded Adin Hadid Henadad Merimuth Genthon Azur Esdrelon Mamuchan Neregel Sereser=Serezer Carnaim Phison Gehon Maviael Mathusael Tubalcain Riphath Dodanim Ludim Anamim Laabim Phetrusim Hul=Hull Gether Elmodad Saleph Asarmoth Abimael Amraphel Thadal Asasonthamar Eschol=Escol Seor Madan Iesboc=Jesboc Assurim Adbeel Amalech Eseban Balaan Zavan Badad Avith Rohoboth Balanan Phau Meetabel Matred Mezaab Ietheth=Jetheth Phinon Mabsar Magdiel Iamuel=Jamuel Husim Iochabed=Jochabed Hobab Eldad Zechur Nahaliel Bamoth Betharan Maceloth Moseroth Beneiaacan=Benejaacan Gadgad Phunon Iieabarim=Ijeabarim Helmondeblathaim Bethsimoth Phaltiel Ahiud Cademoth Sarthan Sabarim Adonisedec Madon Achsaph Ceneroth Anab Thenac Bethiesimoth Geennom Baloth Eltholad Saraim Machmethath Bethmarchaboth Baalath Seon Cesion Sihor Hamon Bethanath Balaath Masal Salebim Chusan Rasathaim Samgar Anath Tob Thohu Ichabod Salim Badan Sual Magron Abital Gethaim Iebahar=Jebahar Eliphaleth Istob Sobach Rogelim Gob Heled Eliphelet Selec Genubath Abessalom Ahion Gineth Tharthan Nesroch Asarhaddon Thanehumeth Evilmerodach Manahath Iethran=Jethran Achar Abisur Apphaim Ophlal Gezez Saaph Elipheleth Esthon Hir Enoch Beelmeon Almath Balan Zethan Iacim=Jacim Esbaal Phithon Melech Alamath Bocru=Bochru Asahel Sachar Iedihel=Jedihel Baalpharasim Eliphalu Ozaziu Hemath Sophach Leheth Subuel Ieriau=Jeriau Salemoth Oziau Bocciau Romemthiezer Othir Mahazioth Gothoniel Iosabeth=Josabeth Mosollamoth Eliakim Phadon Gaher Munim Bacbuc Harhur Sophereth=Sopheret Geddel Hatil Phochereth Marimuth Mesezebel Hanun Hareph Sabaim Ioarib=Joarib Amoc Bagathan Barachel Sirach Nemrim Merodach Iuchal=Juchal Rebmag Balthasar Hethalon Auran Malasar Maozim Seron Mageth Carnion Achim Eliud Nephthalim Corozain Genesareth=Genezareth Ephraim Samuel Nabuchodonosor Ieroboam=Jeroboam Iosaphat=Josaphat Ruben Iericho=Jericho Ioram=Joram Gabaa Bethlehem Roboam Balaam Caath Gedeon Gabaon Rachel Sinai Bersabee Ismahel Phinees Hai Baasa Iabes=Jabes Raguel Abisai Mosollam Machir Gomorrha Maspha Achis Heber Ahicam Hazael Sem Amri Henoch Tharsis Iephte=Jephte Ismael Rama Cham Iephone=Jephone Ioatham=Joatham Noemi Capharnaum Ramatha Nabuzardan Hesron Iair=Jair Sarai Ela Abdenago Abel Ephron Asael Remmon Hanan Amram Moholi Ziph Thare Zechri Salmana Bethsabee Berzellai Hanani Giezi Athalia Mambre Mageddo Zebee Phacee Machmas Charmi Samma Gessen Zambri Saraa Ieroham=Jeroham Semeia Elioenai Isaar Enan Iesse=Jesse Zare Misael Musi Maresa Ethai Reblatha Ozi Maasia Iozabad=Jozabad Bathuel Oolibama Thamna Iethro=Jethro Lebna Socho Gelboe Bochri Manahem Rages Elon Hepher Iezrael=Jezrael Gedor Zamri Samri=Zamri Gessuri Bethaven Dalila Achinoam Odollam Nechao Hanania Taphnis Socoth Iamin=Jamin Thola Maraioth Eden Hevila Aia Horma Iasa=Jasa Azeca Engaddi Ophni Ephra Lais Phelethi Areuna Ioahe=Joahe Saraia Elasa Pharos Bebai Phallu Phua Ataroth Saron Gabaath Cedron Phahath Epha Lobni Surisaddai Ammisaddai Ahira Tholmai Medaba Noa Recem Eleale Sabama Machati Rabba Melchisua Samaa Namsi Ram Iesi=Jesi Ziza Ono Melchia Athersatha Bennui Amadathi Guni Iasub=Jasub Suthala Iemna=Jemna Thanach=Thanac Thanac Thogorma Regma Masma Iesua=Jesua Iessui=Jessui Maala Hegla Zabdi Iaphia=Japhia Baala Molada Zanoe Naama Abinoem Ezri Respha Chamaam Banaia Taphnes Iemla=Jemla Chanaana Azuba Helles Hasebia Saphatia Besai Necoda Beelteem Samsai Thathanai Stharbuzanai Zacharia Serebia Vagao Sared Melchiel Asbel Ieser=Jeser Namuel Mephaath Gossem Esriel Ezriel=Esriel Iecmaan=Jecmaan Duma Naphis Meza Semla Putiphare Beria Gersam Ietebatha=Jetebatha Asemona Gosen Sama Ruma Ieblaam=Jeblaam Thamnatha Hachila Esthamo Samua Sobochai Semma Eliada Thebni Phaceia Salma Sammai Dalaia Naara Iara=Jara Zabadia Ioha=Joha Charcamis Beguai Zethua Zachai Phasea Ahava Mathanai Nahum Geba Becbecia Azzi Golgotha Ioanna=Joanna Sabatha Suni Iezer=Jezer Helec Noeman Iacan=Jacan Ahiman Engannim Bezec Madai Decla Save Arbee Eldaa Mabsam Cedma Beeri Denaba Masreca Alva Ramesses Ramesse Sammua Sisai Matthana=Mathana Cozbi Iegbaa=Jegbaa Bethnemra Daphca Rethma Ressa Methca Hesmona Hebrona Sephama Salomi Selcha Masphe Salecha Apheca Iassa=Jassa Arbe Araba Boen Nephtoa Sesai Medemena Aen Gilo Gabee Arama Lesem Thamnathsare Bethbera Thebes Orpha Sunam Egla Elisua Semmaa Bethmaacha Husati=Husathi Harodi Maharai Eliaba Adoniram Abda Sarephta Iechelia=Jechelia Ierusa=Jerusa Tharaca Maachathi Mathusale Simmaa Iada=Jada Ethei Sisamoi Netophathi Halaa Maonathi Naham Semri Zamma Hotham Helem Tharaa Ioada=Joada Banaa Iedaia=Jedaia Iesbaam=Jesbaam Hachamoni Naarai Ozia Eliatha Geddelthi Mellothi Gersonni Iehieli=Jehieli Zarahi Holdai Netupha Cephira Senaa Hatita Sobai Hasupha Siaa=Sia Lebana Raaia Hacupha Mahida Bercos Hatipha Thelharsa Edna Mathatha Cholhoza Phalaia Sabania Phathahia Isaia Ieddoa=Jeddoa Harbona Bagatha Thares Laisa Rabsares Ulai Bethzacharam Iambri=Jambri Madaba Bethbessen Bethphage Gethsemani Salome Melchi Tabitha Putiphar Ozni Semran Ialel=Jalel Asriel Becher Thehen Heran Ahiram Supham Hupham Iesiel=Jesiel Sellem Ioadan=Joadan Gaderoth Zoom Lamuel Bar Sosthenes Ioas=Joas Achimaas Naas Gaas Ednas Thamnas Iebus=Jebus Hus Hattus Iaus=Jaus Enacim=Enacims Emim=Emims Capthorim Zamran=Zamram Mathat=Matthat Meraioth=Maraioth Abelmehula=Abelmahula Hagaba=Hegaba Zebedia=Zebodia Begoai=Begoia Maserephoth Euphraten=Euphrates Ptolemaidam=Ptolemais Ptolemaida=Ptolemais Iscariotem=Iscariot",
+    "2 1 M G": "Medus=Mede Philisthinus=Philistine Palæsthinus=Philistine Palæstinus=Philistine Philisthæus=Philistine Pharisæus=Pharisee Sichimus=Sichemite Amorrhæus=Amorrhite Hevæus=Hevite Hethæus=Hethite Iebusæus=Jebusite Pherezæus=Pherezite Nathinæus=Nathinite Sidonius=Sidonian Sadducæus=Sadducee Gethæus=Gethite Cinæus=Cinite Gerasenus=Gerasen Gergesæus=Gergesite Tyrius=Tyrian Iethræus=Jethrite Lydius=Lydian Lydus=Lydian Cenezæus=Cenezite Agareus=Agarite Idumæus=Edomite Themanus=Themanite Aracæus=Aracite Sinæus=Sinite Samaræus=Samarite Assidæus=Assidean Horrhæus=Horrhite Hamathæus=Hamathite Sabæus=Sabean",
+    "3 1 M L": "Iordanis/Iordan=Jordan",
+    "1 7 M P": "Rabsaces Iscariotes=Iscariot",
+    "3 1 F P": "Sunamitis/Sunamitid=Sunamitess Iezrahelitis/Iezrahelitid=Jezrahelitess Herodias/Herodiad",
+    "2 1 F L": "Miletus Tarsus Samus=Samos Gnidus Pergamus Rhodus=Rhodes"
+  },
   "yields_why": "From the 200 most frequent Vulgate forms the popup hedged (Dec 2026). Each pair was checked against the part of speech the sentence parses (bible/parse, 34 books) give the form: a word was put back only where that reading is absent or very rare.",
   "yields": [
     {
@@ -8761,7 +10026,7 @@
         {
           "stem": "a",
           "pos": "PREP",
-          "mean_starts": "by (agent), from (departure,"
+          "mean_starts": "from; by (agent)"
         }
       ],
       "forms": [
@@ -8778,7 +10043,7 @@
         {
           "stem": "a",
           "pos": "PREP",
-          "mean_starts": "by (agent), from (departure,"
+          "mean_starts": "from; by (agent)"
         }
       ],
       "forms": [
@@ -8795,7 +10060,7 @@
         {
           "stem": "a",
           "pos": "PREP",
-          "mean_starts": "by (agent), from (departure,"
+          "mean_starts": "from; by (agent)"
         }
       ],
       "forms": [
@@ -9132,7 +10397,7 @@
         {
           "stem": "ante",
           "pos": "PREP",
-          "mean_starts": "in front/presence of, in vie"
+          "mean_starts": "before (space/time/degree)"
         }
       ]
     },
@@ -10748,7 +12013,7 @@
       "word": {
         "stem": "caed",
         "pos": "V",
-        "mean_starts": "chop, hew, cut out/down/to p",
+        "mean_starts": "cut down, chop, hew",
         "attrs": "3 1 TRANS"
       },
       "to": [
@@ -11605,6 +12870,2570 @@
       ],
       "forms": [
         "iudaeis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "torr",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "torrens",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "torrens",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "torrens",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "sin",
+        "pos": "V",
+        "mean_starts": "allow"
+      },
+      "to": [
+        {
+          "stem": "sitis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "siti"
+      ]
+    },
+    {
+      "word": {
+        "stem": "sin",
+        "pos": "V",
+        "mean_starts": "allow"
+      },
+      "to": [
+        {
+          "stem": "sit",
+          "pos": "ADJ"
+        }
+      ],
+      "forms": [
+        "situm",
+        "sita",
+        "sitae"
+      ]
+    },
+    {
+      "word": {
+        "stem": "spond",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "spons",
+          "pos": "N",
+          "mean_starts": "bride;"
+        },
+        {
+          "stem": "spons",
+          "pos": "N",
+          "mean_starts": "bridegroom"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "spons",
+        "pos": "N",
+        "mean_starts": "agreement"
+      },
+      "to": [
+        {
+          "stem": "spons",
+          "pos": "N",
+          "mean_starts": "bridegroom"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "spons",
+        "pos": "N",
+        "mean_starts": "contract"
+      },
+      "to": [
+        {
+          "stem": "spons",
+          "pos": "N",
+          "mean_starts": "bridegroom"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "spons",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "spons",
+          "pos": "N",
+          "mean_starts": "bride;"
+        },
+        {
+          "stem": "spons",
+          "pos": "N",
+          "mean_starts": "bridegroom"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "vect",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "vectis",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "libr",
+        "pos": "N",
+        "mean_starts": "scales"
+      },
+      "to": [
+        {
+          "stem": "liber",
+          "pos": "N",
+          "mean_starts": "book"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "loc",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "loc",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "loca"
+      ]
+    },
+    {
+      "word": {
+        "stem": "fax",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "faci",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "facis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "vad",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "vad",
+          "pos": "V",
+          "mean_starts": "go, advance"
+        }
+      ],
+      "forms": [
+        "vado",
+        "vadis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "vad",
+        "pos": "V",
+        "mean_starts": "ford"
+      },
+      "to": [
+        {
+          "stem": "vad",
+          "pos": "V",
+          "mean_starts": "go, advance"
+        }
+      ],
+      "forms": [
+        "vado"
+      ]
+    },
+    {
+      "word": {
+        "stem": "gen",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "genus",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "genere"
+      ]
+    },
+    {
+      "word": {
+        "stem": "adolesc",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "adolescens",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "adolescens",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "adolescens",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "dilect",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "dilig",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "familiar",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "famili",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "familiarum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "familiaris",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "famili",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "familiarum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cav",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "cav",
+          "pos": "V",
+          "mean_starts": "beware"
+        }
+      ],
+      "forms": [
+        "cave"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pand",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "pati",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "pass",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "pati",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "passus",
+        "passum",
+        "passi",
+        "passo"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pass",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "pati",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "passus",
+        "passum",
+        "passi",
+        "passo",
+        "passa"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pell",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "pellis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "pelles",
+        "pelle",
+        "pellis",
+        "pelli",
+        "pellesque",
+        "pellem"
+      ]
+    },
+    {
+      "word": {
+        "stem": "merx",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "merces",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "merces"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pend",
+        "pos": "V",
+        "mean_starts": "weigh out"
+      },
+      "to": [
+        {
+          "stem": "pend",
+          "pos": "V",
+          "mean_starts": "hang"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ser",
+        "pos": "V",
+        "mean_starts": "wreath"
+      },
+      "to": [
+        {
+          "stem": "ser",
+          "pos": "V",
+          "mean_starts": "sow"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "lu",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "lut",
+          "pos": "N",
+          "mean_starts": "mud"
+        }
+      ],
+      "forms": [
+        "luto",
+        "luti",
+        "lutum",
+        "lutis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cal",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "Calend",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "calendis",
+        "calendas",
+        "calendarum",
+        "calendae",
+        "calendisque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "uber",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "uber",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "uberibus",
+        "uberum",
+        "ubere",
+        "uberi"
+      ]
+    },
+    {
+      "word": {
+        "stem": "capt",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "capi",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "capta"
+      ]
+    },
+    {
+      "word": {
+        "stem": "sin",
+        "pos": "N",
+        "mean_starts": "bowl"
+      },
+      "to": [
+        {
+          "stem": "sin",
+          "pos": "N",
+          "mean_starts": "bosom"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "austr",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "auster",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "pull",
+        "pos": "N",
+        "mean_starts": "dark-gray"
+      },
+      "to": [
+        {
+          "stem": "pull",
+          "pos": "N",
+          "mean_starts": "young animal"
+        }
+      ],
+      "forms": [
+        "pullum",
+        "pulli",
+        "pullo",
+        "pullos"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pull",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "pull",
+          "pos": "N",
+          "mean_starts": "young animal"
+        }
+      ],
+      "forms": [
+        "pullum",
+        "pulli",
+        "pullo",
+        "pullos"
+      ]
+    },
+    {
+      "word": {
+        "stem": "simil",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "simil",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "simila",
+        "similam"
+      ]
+    },
+    {
+      "word": {
+        "stem": "rog",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "rog",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "rogo"
+      ]
+    },
+    {
+      "word": {
+        "stem": "labes",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "labi",
+          "pos": "N",
+          "mean_starts": "lip; flange"
+        }
+      ],
+      "forms": [
+        "labium",
+        "labiumque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "penis",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "penes",
+          "pos": "PREP"
+        }
+      ],
+      "forms": [
+        "penes"
+      ]
+    },
+    {
+      "word": {
+        "stem": "penis",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "pene",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "pene"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pari",
+        "pos": "V",
+        "mean_starts": "acquire"
+      },
+      "to": [
+        {
+          "stem": "pari",
+          "pos": "V",
+          "mean_starts": "bear"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "pari",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "par",
+          "pos": "ADJ"
+        }
+      ],
+      "forms": [
+        "pari"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pari",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "part",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "partus",
+        "partum",
+        "partu"
+      ]
+    },
+    {
+      "word": {
+        "stem": "parc",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "parc",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Parc",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "parc",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "mist",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "mist",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "concili",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "concili",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "concilio",
+        "concilia"
+      ]
+    },
+    {
+      "word": {
+        "stem": "arte",
+        "pos": "ADV"
+      },
+      "to": [
+        {
+          "stem": "ars",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "art",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "ars",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "arte"
+      ]
+    },
+    {
+      "word": {
+        "stem": "effer",
+        "pos": "V",
+        "mean_starts": "make wild"
+      },
+      "to": [
+        {
+          "stem": "effer",
+          "pos": "V",
+          "mean_starts": "carry"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "nit",
+        "pos": "V",
+        "mean_starts": "shine"
+      },
+      "to": [
+        {
+          "stem": "nit",
+          "pos": "V",
+          "mean_starts": "strive"
+        }
+      ],
+      "forms": [
+        "nitebatur",
+        "nitebantur",
+        "niteris",
+        "niteretur",
+        "niti",
+        "nititur",
+        "nituntur",
+        "nitentes",
+        "nitentibus",
+        "nitens"
+      ]
+    },
+    {
+      "word": {
+        "stem": "refer",
+        "pos": "V",
+        "mean_starts": "it matters"
+      },
+      "to": [
+        {
+          "stem": "refer",
+          "pos": "V",
+          "mean_starts": "bring"
+        }
+      ],
+      "forms": [
+        "retulit",
+        "retulitque",
+        "retulisset",
+        "retulerunt",
+        "retulerint",
+        "retulerit",
+        "retulissent",
+        "retuleruntque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pasc",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "pasc",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "bellic",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "bellic",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "bat",
+        "pos": "N",
+        "mean_starts": "bramble"
+      },
+      "to": [
+        {
+          "stem": "bat",
+          "pos": "N",
+          "mean_starts": "bath"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "batis",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "bat",
+          "pos": "N",
+          "mean_starts": "bath"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "pil",
+        "pos": "N",
+        "mean_starts": "javelin"
+      },
+      "to": [
+        {
+          "stem": "pil",
+          "pos": "N",
+          "mean_starts": "hair"
+        }
+      ],
+      "forms": [
+        "pilorum",
+        "pili",
+        "pilos",
+        "pilis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pil",
+        "pos": "N",
+        "mean_starts": "pestle"
+      },
+      "to": [
+        {
+          "stem": "pil",
+          "pos": "N",
+          "mean_starts": "hair"
+        }
+      ],
+      "forms": [
+        "pilorum",
+        "pili",
+        "pilos",
+        "pilis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pil",
+        "pos": "N",
+        "mean_starts": "javelin"
+      },
+      "to": [
+        {
+          "stem": "pil",
+          "pos": "N",
+          "mean_starts": "pestle"
+        }
+      ],
+      "forms": [
+        "pilo",
+        "piloque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pil",
+        "pos": "N",
+        "mean_starts": "hair"
+      },
+      "to": [
+        {
+          "stem": "pil",
+          "pos": "N",
+          "mean_starts": "pestle"
+        }
+      ],
+      "forms": [
+        "pilo",
+        "piloque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "clav",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "claves",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "conserv",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "conserv",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "conserva"
+      ]
+    },
+    {
+      "word": {
+        "stem": "strid",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "stridor",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "stridor"
+      ]
+    },
+    {
+      "word": {
+        "stem": "min",
+        "pos": "N",
+        "mean_starts": "Greek"
+      },
+      "to": [
+        {
+          "stem": "min",
+          "pos": "N",
+          "mean_starts": "threats"
+        }
+      ],
+      "forms": [
+        "minas",
+        "minarum",
+        "minis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "sag",
+        "pos": "N",
+        "mean_starts": "witch"
+      },
+      "to": [
+        {
+          "stem": "sag",
+          "pos": "N",
+          "mean_starts": "curtain"
+        }
+      ],
+      "forms": [
+        "saga",
+        "sagis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "lib",
+        "pos": "V",
+        "mean_starts": "it pleases"
+      },
+      "to": [
+        {
+          "stem": "libere",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "libere"
+      ]
+    },
+    {
+      "word": {
+        "stem": "lib",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "libere",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "libere"
+      ]
+    },
+    {
+      "word": {
+        "stem": "avi",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "avis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "avium"
+      ]
+    },
+    {
+      "word": {
+        "stem": "avi",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "avis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "avium"
+      ]
+    },
+    {
+      "word": {
+        "stem": "circ",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "circum",
+          "pos": "PREP"
+        }
+      ],
+      "forms": [
+        "circum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "coctio",
+        "pos": "N",
+        "mean_starts": "dealer"
+      },
+      "to": [
+        {
+          "stem": "coctio",
+          "pos": "N",
+          "mean_starts": "cooking"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "conci",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "concio",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "concio"
+      ]
+    },
+    {
+      "word": {
+        "stem": "calx",
+        "pos": "N",
+        "mean_starts": "heel"
+      },
+      "to": [
+        {
+          "stem": "calx",
+          "pos": "N",
+          "mean_starts": "limestone"
+        }
+      ],
+      "forms": [
+        "calce"
+      ]
+    },
+    {
+      "word": {
+        "stem": "optio",
+        "pos": "N",
+        "mean_starts": "adjutant"
+      },
+      "to": [
+        {
+          "stem": "optio",
+          "pos": "N",
+          "mean_starts": "option"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "cellari",
+        "pos": "N",
+        "mean_starts": "steward"
+      },
+      "to": [
+        {
+          "stem": "cellari",
+          "pos": "N",
+          "mean_starts": "store"
+        }
+      ],
+      "forms": [
+        "cellario",
+        "cellarium",
+        "cellaria",
+        "cellariorum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cellari",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "cellari",
+          "pos": "N",
+          "mean_starts": "store"
+        }
+      ],
+      "forms": [
+        "cellario",
+        "cellarium",
+        "cellaria",
+        "cellariorum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "rudis",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "rud",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "praetori",
+        "pos": "N",
+        "mean_starts": "ex"
+      },
+      "to": [
+        {
+          "stem": "praetori",
+          "pos": "N",
+          "mean_starts": "governor"
+        }
+      ],
+      "forms": [
+        "praetorio",
+        "praetorii"
+      ]
+    },
+    {
+      "word": {
+        "stem": "praetori",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "praetori",
+          "pos": "N",
+          "mean_starts": "governor"
+        }
+      ],
+      "forms": [
+        "praetorio",
+        "praetorii"
+      ]
+    },
+    {
+      "word": {
+        "stem": "aps",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "apis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "apes"
+      ]
+    },
+    {
+      "word": {
+        "stem": "apes",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "apis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "apes"
+      ]
+    },
+    {
+      "word": {
+        "stem": "call",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "callis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "calle"
+      ]
+    },
+    {
+      "word": {
+        "stem": "call",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "callis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "calle"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cup",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "cupi",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "cupis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "lent",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "lens",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "lentem"
+      ]
+    },
+    {
+      "word": {
+        "stem": "sepi",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "sepi",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "sepiam"
+      ]
+    },
+    {
+      "word": {
+        "stem": "suavi",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "suav",
+          "pos": "ADJ"
+        }
+      ],
+      "forms": [
+        "suavi"
+      ]
+    },
+    {
+      "word": {
+        "stem": "tribulis",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "tribul",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "tribulis",
+        "tribulisque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "acer",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "acerv",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "acervis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "attrit",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "atter",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "attritus"
+      ]
+    },
+    {
+      "word": {
+        "stem": "basi",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "basis",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "basium"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cassis",
+        "pos": "N",
+        "mean_starts": "hunting"
+      },
+      "to": [
+        {
+          "stem": "cassis",
+          "pos": "N",
+          "mean_starts": "helmet"
+        }
+      ],
+      "forms": [
+        "cassis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "detract",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "detractor",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "detractor"
+      ]
+    },
+    {
+      "word": {
+        "stem": "evocat",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "evoc",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "evocati",
+        "evocatum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cam",
+        "pos": "N",
+        "mean_starts": "kind"
+      },
+      "to": [
+        {
+          "stem": "cam",
+          "pos": "N",
+          "mean_starts": "muzzle"
+        }
+      ],
+      "forms": [
+        "camum",
+        "camo"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cam",
+        "pos": "N",
+        "mean_starts": "small"
+      },
+      "to": [
+        {
+          "stem": "cam",
+          "pos": "N",
+          "mean_starts": "muzzle"
+        }
+      ],
+      "forms": [
+        "camum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "rep",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "reperi",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "repereris"
+      ]
+    },
+    {
+      "word": {
+        "stem": "sat",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "sat",
+          "pos": "N",
+          "mean_starts": "measure"
+        }
+      ],
+      "forms": [
+        "sata"
+      ]
+    },
+    {
+      "word": {
+        "stem": "ser",
+        "pos": "V",
+        "mean_starts": "sow"
+      },
+      "to": [
+        {
+          "stem": "sat",
+          "pos": "N",
+          "mean_starts": "measure"
+        }
+      ],
+      "forms": [
+        "sata"
+      ]
+    },
+    {
+      "word": {
+        "stem": "cor",
+        "pos": "N",
+        "mean_starts": "north"
+      },
+      "to": [
+        {
+          "stem": "cor",
+          "pos": "N",
+          "mean_starts": "kor"
+        }
+      ],
+      "forms": [
+        "corum",
+        "cori",
+        "coros",
+        "coro"
+      ]
+    },
+    {
+      "word": {
+        "stem": "agoni",
+        "pos": "N",
+        "mean_starts": "victim"
+      },
+      "to": [
+        {
+          "stem": "agoni",
+          "pos": "N",
+          "mean_starts": "agony"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "inst",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "instans",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "instans",
+        "instantis",
+        "instanti",
+        "instante"
+      ]
+    },
+    {
+      "word": {
+        "stem": "inst",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "instanti",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "instantia",
+        "instantiam",
+        "instantiae"
+      ]
+    },
+    {
+      "word": {
+        "stem": "instans",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "instans",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "instans",
+        "instantis",
+        "instanti",
+        "instante"
+      ]
+    },
+    {
+      "word": {
+        "stem": "adol",
+        "pos": "V",
+        "mean_starts": "fawn"
+      },
+      "to": [],
+      "forms": [
+        "adoletur"
+      ]
+    },
+    {
+      "word": {
+        "stem": "mist",
+        "pos": "N"
+      },
+      "to": [],
+      "forms": [
+        "commistum",
+        "commista",
+        "commistae"
+      ]
+    },
+    {
+      "word": {
+        "stem": "acer",
+        "pos": "ADJ"
+      },
+      "to": [],
+      "forms": [
+        "acervis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "Palati",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "palati",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "de",
+        "pos": "N",
+        "mean_starts": "goddess;"
+      },
+      "to": [
+        {
+          "stem": "De",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "deum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "veni",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "Venus",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "veneris",
+        "venere"
+      ]
+    },
+    {
+      "word": {
+        "stem": "bore",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "Bore",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "boream"
+      ]
+    },
+    {
+      "word": {
+        "stem": "major",
+        "pos": "N",
+        "mean_starts": "ancestors (pl.);"
+      },
+      "to": [
+        {
+          "stem": "magn",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "extrem",
+        "pos": "N",
+        "mean_starts": "rear (pl.);"
+      },
+      "to": [
+        {
+          "stem": "extrem",
+          "pos": "N",
+          "mean_starts": "end, edge, tip; limit, o"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "grat",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "gratis",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "gratis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "grates",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "gratis",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "gratis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "exter",
+        "pos": "ADJ",
+        "mean_starts": "outer/external; outward;"
+      },
+      "to": [
+        {
+          "stem": "extrem",
+          "pos": "N",
+          "mean_starts": "end, edge, tip; limit, o"
+        }
+      ],
+      "forms": [
+        "extremis",
+        "extremo",
+        "extremi",
+        "extremorum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pertrah",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "pertract",
+          "pos": "V"
+        }
+      ],
+      "forms": [
+        "pertracta"
+      ]
+    },
+    {
+      "word": {
+        "stem": "continu",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "continuo",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "continuo"
+      ]
+    },
+    {
+      "word": {
+        "stem": "continu",
+        "pos": "V",
+        "mean_starts": "make continuous (space/t"
+      },
+      "to": [
+        {
+          "stem": "continuo",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "continuo"
+      ]
+    },
+    {
+      "word": {
+        "stem": "marit",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "marit",
+          "pos": "N",
+          "mean_starts": "husband, married man; lo"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "penit",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "penitus",
+          "pos": "ADV"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "labr",
+        "pos": "N",
+        "mean_starts": "lip (of person/vessel/di"
+      },
+      "to": [
+        {
+          "stem": "labr",
+          "pos": "N",
+          "mean_starts": "basin, washing vessel; b"
+        }
+      ],
+      "forms": [
+        "labrum",
+        "labrumque"
+      ]
+    },
+    {
+      "word": {
+        "stem": "praecis",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "praecise",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "praecise"
+      ]
+    },
+    {
+      "word": {
+        "stem": "praecid",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "praecise",
+          "pos": "ADV"
+        }
+      ],
+      "forms": [
+        "praecise"
+      ]
+    },
+    {
+      "word": {
+        "stem": "continens",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "continenti",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "continentia"
+      ]
+    },
+    {
+      "word": {
+        "stem": "pupill",
+        "pos": "N",
+        "mean_starts": "orphan girl, ward, minor"
+      },
+      "to": [
+        {
+          "stem": "pupill",
+          "pos": "N",
+          "mean_starts": "pupil of the eye;"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "contin",
+        "pos": "V",
+        "mean_starts": "contain, hold, keep in; "
+      },
+      "to": [
+        {
+          "stem": "continenti",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "continentia"
+      ]
+    },
+    {
+      "word": {
+        "stem": "marit",
+        "pos": "N",
+        "mean_starts": "wife;"
+      },
+      "to": [
+        {
+          "stem": "marit",
+          "pos": "N",
+          "mean_starts": "husband, married man; lo"
+        }
+      ],
+      "forms": [
+        "maritis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "continens",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "contin",
+          "pos": "V",
+          "mean_starts": "contain, hold, keep in; "
+        }
+      ],
+      "forms": [
+        "continentes",
+        "continentem"
+      ]
+    },
+    {
+      "word": {
+        "stem": "commune",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "commun",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "hyacinthin",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "hyacinthin",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "utensil",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "utensile",
+          "pos": "N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "seduct",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "seduc",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "emer",
+        "pos": "V",
+        "mean_starts": "earn, obtain by service,"
+      },
+      "to": [
+        {
+          "stem": "em",
+          "pos": "V",
+          "mean_starts": "buy; gain, acquire, obta"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "impend",
+        "pos": "V",
+        "mean_starts": "overhang, hang over; thr"
+      },
+      "to": [
+        {
+          "stem": "impend",
+          "pos": "V",
+          "mean_starts": "expend, spend; devote (t"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "praecis",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "praecid",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "verend",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "verend",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "verenda"
+      ]
+    },
+    {
+      "word": {
+        "stem": "ver",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "verend",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "verenda"
+      ]
+    },
+    {
+      "word": {
+        "stem": "disser",
+        "pos": "V",
+        "mean_starts": "plant/sow at intervals; "
+      },
+      "to": [
+        {
+          "stem": "disser",
+          "pos": "V",
+          "mean_starts": "discuss, reason; explain"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "otios",
+        "pos": "N"
+      },
+      "to": [
+        {
+          "stem": "otios",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "ostend",
+        "pos": "V",
+        "mean_starts": "show; reveal; make clear"
+      },
+      "to": [
+        {
+          "stem": "ostent",
+          "pos": "N",
+          "mean_starts": "wonder, sign; prodigy, m"
+        }
+      ],
+      "forms": [
+        "ostenta"
+      ]
+    },
+    {
+      "word": {
+        "stem": "circumfulci",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "circumfulg",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "vinari",
+        "pos": "N",
+        "mean_starts": "vintner, wine merchant;"
+      },
+      "to": [
+        {
+          "stem": "vinari",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "vinari",
+        "pos": "N",
+        "mean_starts": "wine flask/jar;"
+      },
+      "to": [
+        {
+          "stem": "vinari",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "spuri",
+        "pos": "N",
+        "mean_starts": "female external genitali"
+      },
+      "to": [
+        {
+          "stem": "spuri",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "commoli",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "commol",
+          "pos": "V"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "intermin",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "interminat",
+          "pos": "ADJ"
+        }
+      ],
+      "forms": [
+        "interminatis"
+      ]
+    },
+    {
+      "word": {
+        "stem": "insimul",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "insimulat",
+          "pos": "ADJ"
+        }
+      ],
+      "forms": [
+        "insimulatum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "declinabil",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "indeclinabil",
+          "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Samuel",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Samuel",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Gedeon",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Gedeon",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Rachel",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Rachel",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Ismahel",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Ismahel",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Raguel",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Raguel",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Hazael",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Hazael",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Ismael",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Ismael",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Iair",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Iair",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Ephron",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Ephron",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Asael",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Asael",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Isaar",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Isaar",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Misael",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Misael",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Bathuel",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Bathuel",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Gedor",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Gedor",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Cedron",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Cedron",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Putiphar",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Putiphar",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Lamuel",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Lamuel",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Abrah",
+        "pos": "N",
+        "attrs": "1 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Abraham",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Ierosolym",
+        "pos": "N",
+        "attrs": "2 2 N L"
+      },
+      "to": [
+        {
+          "stem": "Ierosolym",
+          "pos": "N",
+          "attrs": "1 1 F L"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Sodom",
+        "pos": "N",
+        "attrs": "2 2 N L"
+      },
+      "to": [
+        {
+          "stem": "Sodom",
+          "pos": "N",
+          "attrs": "1 1 F L"
+        }
       ]
     }
   ]

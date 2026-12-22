@@ -2,7 +2,7 @@
 // Makes wordlist.json, the flashcard deck (cards.js): the most frequent words of the Vulgate,
 // each as the dictionary shows it first (so the Church-first meanings in tools/corrections.json
 // are the ones learned). Every Vulgate word form is read as the popup would read it alone,
-// counted under its headword, and the top COUNT headwords are kept. Run: node tools/wordlist.js
+// (in its most common spelling: a capital can mean a name) and counted under its headword, and the top COUNT headwords are kept. Run: node tools/wordlist.js
 "use strict";
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
@@ -13,6 +13,7 @@ const en = new Engine(require(path.join(ROOT, "data.json")));
 L.setEngine(en);
 
 const COUNT = 500;
+const KEEP_NAMES = new Set(["Simon, Simonis", "Paulus, Pauli", "Levita, Levitae", "Josue"]); // on the list, with flashcards, before the names were marked
 const POS = { N: "noun", V: "verb", ADJ: "adjective", ADV: "adverb", PREP: "preposition", CONJ: "conjunction", PRON: "pronoun", INTERJ: "interjection", NUM: "number", PACK: "pronoun" };
 // The dictionary's first reading for a few little words is a tie its sentence settles (cum "when"
 // or "with", super), which a flashcard can't; these say both. Keyed by headword.
@@ -41,12 +42,14 @@ function headOf(w) {
 
 function build() {
   const counts = new Map(), shown = new Map(); // shown: a form as the text spells it (venit, not uenit)
-  for (const b of T.load("bible").books) for (const p of b.paras) for (const w of T.words(p.t)) { const n = Engine.norm(w); counts.set(n, (counts.get(n) || 0) + 1); if (!shown.has(n) && !/^\p{Lu}/u.test(w)) shown.set(n, w); }
+  const spelled = new Map(); // a form -> how often each spelling of it is used
+  for (const b of T.load("bible").books) for (const p of b.paras) for (const w of T.words(p.t)) { const n = Engine.norm(w); if (!spelled.has(n)) spelled.set(n, new Map()); spelled.get(n).set(w, (spelled.get(n).get(w) || 0) + 1); counts.set(n, (counts.get(n) || 0) + 1); if (!shown.has(n) && !/^\p{Lu}/u.test(w)) shown.set(n, w); }
   const heads = new Map();
   for (const [w, c] of counts) {
-    const hd = headOf(w);
+    const hd = headOf([...spelled.get(w)].sort((a, b) => b[1] - a[1])[0][0]);
     if (!hd) continue;
     const { text, e } = hd;
+    if (en.names.has(e.id) && !KEEP_NAMES.has(text)) continue; // Ioseph, Moab...: names are not words to learn
     const h = heads.get(text) || { h: text, n: 0, top: 0, e, forms: [] };
     h.n += c;
     if (c > h.top) { h.top = c; h.e = e; }

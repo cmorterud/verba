@@ -45,11 +45,11 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "ocr"))
 import summa  # noqa: E402
-from summa import (LETTERS, NOT_PRINTED, WORD, line_tokens, proper_nouns_from, save_json,  # noqa: E402
+from summa import (LETTERS, NOT_PRINTED, WORD, join_held, line_tokens, proper_nouns_from, save_json,  # noqa: E402
                    sentence_case, tokens_text)
 from summa_layout import (_heading_number, _lev, _ordinals, caps_ratio, classify_page, column_bounds,  # noqa: E402
                           guess_gutter, in_columns, line_text, ordinal_value, page_scale, pitch_by_line,
-                          size_class)
+                          size_class, valley_gutter)
 
 SCAN_ID = "aquinas-scg"
 OCR = os.path.join(ROOT, "ocr", SCAN_ID)
@@ -95,35 +95,9 @@ def reread_lines():
     return REREAD["pages"]
 
 
-VALLEY_RULE = set("|!l1I[]")
 # Pages whose valley is too faint for valley_gutter (47 lines, one of them the opening of Book IV),
 # with the x of the dip in the words' coverage, read off by hand: leaf -> gutter.
 GUTTER_BY_HAND = {20057: 1440}
-VALLEY_RATIO = 0.3  # words over the gutter, against over the columns' middles
-
-
-def valley_gutter(page):
-    """The gutter of a page reorder_columns.py found none on, from the valley in the words'
-    coverage: the x between 35% and 65% of the width that the fewest words cover, if that
-    is under 30% of what covers the columns' middles (reorder_columns.py wants under 15%:
-    a few words the OCR boxed across the gutter put 17-27% of the SCG's pages above that,
-    and Tesseract had read those two-column pages straight across, so that a line held a
-    left line and the right line beside it)."""
-    width = page["size"][0]
-    words = [w for line in page["lines"] for w in line["words"]
-             if not (set(w[0]) <= VALLEY_RULE and len(w[0]) <= 2)]
-    if len(words) < 80:
-        return None
-    cover = [0] * (width + 1)
-    for w in words:
-        for x in range(max(0, w[1]), min(width, w[3])):
-            cover[x] += 1
-    step = max(1, width // 400)
-    best = min(range(int(width * 0.35), int(width * 0.65), step), key=lambda x: sum(cover[x - step:x + step + 1]))
-    mid = min(max(cover[int(width * 0.2):int(width * 0.3)] or [0]), max(cover[int(width * 0.7):int(width * 0.8)] or [0]))
-    if mid < 10 or cover[best] > VALLEY_RATIO * mid:
-        return None
-    return best
 
 
 def load_page(leaf, scale):
@@ -697,12 +671,7 @@ def build_book(cfg):
                 bk.ch["paras"].append([])
             sec = bk.ch["paras"][-1]
             if bk.hold is not None:
-                h = bk.hold
-                nxt = toks.pop(0)
-                h["t"] = h["t"][:-1] + nxt["t"]
-                h["ocr"] = h["ocr"] + " " + nxt["ocr"]
-                h["hyphen"] = {"leaf": nxt["leaf"], "bbox": nxt["bbox"]}
-                h.setdefault("rule", "joined")
+                join_held(bk.hold, toks, counts)
                 bk.hold = None
             if toks and len(toks[-1]["t"]) > 2 and toks[-1]["t"].endswith("-") and LETTERS.search(toks[-1]["t"]):
                 bk.hold = toks[-1]
@@ -832,6 +801,8 @@ def apply_opening(out, words, fix, rep):
         return
     if fix.get("title"):
         out["title"] = fix["title"]
+    if fix.get("motto"):
+        out["motto"] = fix["motto"]
     for _ in range(fix.get("drop_paras", 0)):
         if len(out["paras"]) > 1:
             out["paras"].pop(0)
@@ -884,11 +855,14 @@ def cmd_build():
                 continue
             seen.add((b, c["n"]))
             title_lines, motto_lines = split_title(join_title_lines(c["title"], bk.counts))
-            out = {"book": b, "ch": c["n"], "title": sentence_case(title_lines, proper) if title_lines else "", "paras": []}
+            # a preface has its verse in the title
+            verse = bool(title_lines) and title_lines[0].upper().startswith("PROOEMIUM")
+            title = sentence_case(title_lines, proper, points=verse) if title_lines else ""
+            out = {"book": b, "ch": c["n"], "title": title, "paras": []}
             if c.get("n2"):
                 out["ch2"] = c["n2"]
             if motto_lines:
-                motto = sentence_case(motto_lines, proper)
+                motto = sentence_case(motto_lines, proper, points=True)
                 out["motto"] = CITED.sub(lambda m: m.group(1).capitalize() + "." + m.group(2) + m.group(3).upper(), motto)
             words = {}
             for k, toks in enumerate(p for p in c["paras"] if p):

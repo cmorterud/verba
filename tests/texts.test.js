@@ -74,3 +74,11 @@ test("texts: well-known verses read as printed", () => {
   assert.match(plain(verse("jo", 4, 45)), / vidissent quæ fecerat /);
   assert.match(plain(verse("jr", 24, 8)), / reliquos de Ierusalem /);
 });
+
+// An automatic OCR fix once cut names the dictionary lacks into two Latin words ("Sichem" -> "Sic hem"): 188 places.
+// The list of fixes is kept in sources/vulgate/auto-fixes.json, so writing it again could bring them back.
+test("texts: Bible names are not cut in two", () => {
+  const cut = /\b(Sic hem|Sic himorum|Eli ab|Ac his|Id umæam|Id umaeam|Is mael\p{L}*|Is maelis|Salpha ad|Bana iam|Saph at|Iam uel|Iam in|Nam uel|Si donis?|Sub uel|En ac|Salo me|Quae sumus)\b/u;
+  const found = T.load("bible").books.flatMap((b) => b.paras).filter((p) => cut.test(p.t)).map((p) => p.t.slice(0, 80));
+  assert.deepStrictEqual(found, []);
+});

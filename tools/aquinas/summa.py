@@ -36,7 +36,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "ocr"))
-from summa_layout import caps_ratio, classify_page, column_bounds, in_columns, line_text  # noqa: E402
+from summa_layout import (caps_ratio, classify_page, column_bounds, guess_gutter, in_columns, line_text,  # noqa: E402
+                          valley_gutter)
 
 OCR = os.path.join(ROOT, "ocr", "aquinas-st")
 CONFIG = os.path.join(ROOT, "sources", "aquinas-st", "summa.json")
@@ -46,12 +47,77 @@ MISSED_CAIETAN = 10   # lines of the other type in a row that mean a missed head
 MISSED_ARTICULUS = 12
 
 
+# Two-column pages whose gutter nothing finds (little text on them, or words the OCR boxed across
+# the printed rule), with the x of that rule: leaf -> gutter. Without it their two columns were
+# read straight across.
+GUTTER_BY_HAND = {20037: 1415, 30101: 1357, 40452: 1495, 50135: 1435, 50441: 1355, 50447: 1425, 60045: 1285, 70509: 1285}
+
+
 def load_page(leaf):
     path = os.path.join(OCR, f"{leaf:04d}.json")
     if not os.path.exists(path):
         return None
     with open(path, encoding="utf-8") as f:
-        return in_columns(json.load(f))
+        page = json.load(f)
+    if (page.get("layout") or {}).get("gutter") is None and guess_gutter(page) is None:
+        g = GUTTER_BY_HAND.get(leaf) or valley_gutter(page)
+        if g is not None:
+            page["layout"] = {"gutter": g, "by": "summa.py load_page"}
+    page = in_columns(page, headings_in_columns=leaf in SMALL_TYPE_LEAVES)
+    fix = LINE_FIXES.get(str(leaf))
+    return lines_by_hand(page, fix) if fix else page
+
+
+SMALL_TYPE_LEAVES = set()  # the Supplement's, from summa.json "small_type", loaded by load_config
+LINE_FIXES = {}  # sources/aquinas-st/summa-fixes.json "lines", loaded by load_config
+
+
+def lines_by_hand(page, fix):
+    """The page without the lines of fix["drop"] (whose middle is in one of its boxes), and with
+    each line of fix["read"] in place of what the OCR read there in that column. A word's box in
+    a line read by eye is its share of the line's box, by its letters."""
+    def middle(b):
+        return (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+
+    def inside(b, box):
+        x, y = middle(b)
+        return box[0] <= x <= box[2] and box[1] <= y <= box[3]
+    lines = [l for l in page["lines"] if not any(inside(l["bbox"], d) for d in fix.get("drop", []))]
+    for r in fix.get("read", []):
+        x0, y0, x1, y1 = r["bbox"]
+        # up to the next line read by eye, if it follows straight on
+        end = min([n["bbox"][1] for n in fix["read"] if n["block"] == r["block"] and 0 <= n["bbox"][1] - y1 < 20], default=y1)
+        old = [i for i, l in enumerate(lines) if l.get("block") == r["block"] and not l.get("by_hand")
+               and y0 <= middle(l["bbox"])[1] <= end]
+        words, at, unit = [], x0, (x1 - x0) / len(r["text"])
+        for t in r["text"].split(" "):
+            words.append([t, round(at), y0, round(at + len(t) * unit), y1])
+            at += (len(t) + 1) * unit
+        line = {"bbox": r["bbox"], "words": words, "block": r["block"], "by_hand": True}
+        if old:
+            lines[old[0]] = line
+            lines = [l for i, l in enumerate(lines) if i not in old[1:]]
+            continue
+        # a line the OCR has nothing of: beside the nearest line of its column, or the heading over it
+        near = min((i for i, l in enumerate(lines) if l.get("block") in (r["block"], "full")),
+                   key=lambda i: abs(lines[i]["bbox"][1] - y0))
+        lines.insert(near + (lines[near]["bbox"][1] < y0), line)
+    # a garbled line may stand out of its place in the OCR: the lines read by eye go from the top down
+    for blk in ("left", "right"):
+        at = [i for i, l in enumerate(lines) if l.get("by_hand") and l["block"] == blk]
+        for i, l in zip(at, sorted((lines[i] for i in at), key=lambda l: l["bbox"][1])):
+            lines[i] = l
+    # what stands between an article's title and an opening read by eye is the references
+    for l in lines:
+        if l.get("by_hand") and "SIC PROCEDITUR" in line_text(l):
+            top = l["bbox"][1]
+            title = max((t["bbox"][3] for t in lines if t.get("block") == "full" and caps_ratio(line_text(t)) > 0.7
+                         and top - 330 < t["bbox"][3] <= top), default=None)
+            for t in lines if title is not None else []:
+                if t.get("block") in ("left", "right") and title - 5 < middle(t["bbox"])[1] < top - 5:
+                    t["refs"] = True
+    page["lines"] = lines
+    return page
 
 
 def stretch_leaves(st):
@@ -125,7 +191,7 @@ def walk(st, report):
                 events.append((i, "skip"))
                 continue
             if state == "thomas" and after_heading in ("quaestio", "articulus") and caps_ratio(text) > 0.7 \
-                    and len(text) < 90 and not seg:
+                    and len(text) < 90 and not seg and "PROCEDITUR" not in text.upper():
                 events.append((i, "title"))  # a heading set in the columns
                 continue
             after_heading = None
@@ -243,6 +309,10 @@ def load_config():
         cfg = json.load(f)
     with open(os.path.join(os.path.dirname(CONFIG), "summa-fixes.json"), encoding="utf-8") as f:
         cfg["fixes"] = json.load(f)
+    LINE_FIXES.update(cfg["fixes"].get("lines", {}))
+    for st in cfg["stretches"]:
+        if st.get("small_type"):
+            SMALL_TYPE_LEAVES.update(range(st["leaves"][0], st["leaves"][1] + 1))
     return cfg
 
 
@@ -283,17 +353,57 @@ def tok(w, leaf):
             "conf": w[5] if len(w) > 5 else None}
 
 
+def by_hand_margin(leaf, w):
+    """Whether corrections.json marks this word "margin": the end of a marginal note, an ornament
+    or a drop initial that the OCR read into Thomas's line. It goes before words broken at a line
+    end are joined, or it would be taken for one of the halves."""
+    return bool(REVIEWED.get(f"{leaf}:{w[1]}:{w[2]}", {}).get("margin"))
+
+
+def printed_words(_cache=[]):
+    """How often each word (lower case) stands in the OCR of the Summa's volumes."""
+    if not _cache:
+        counts, tdir = Counter(), os.path.join(OCR, "text")
+        for name in sorted(os.listdir(tdir)):
+            with open(os.path.join(tdir, name), encoding="utf-8") as f:
+                counts.update(w.lower() for w in WORD.findall(f.read()))
+        _cache.append(counts)
+    return _cache[0]
+
+
+def join_held(held, toks, counts=None):
+    """Put the first word of a line onto the word broken at the end of the line before. Specks
+    the OCR read ahead of that word ("Dama-", ")", "scenum"; "na-", "N", "turalium" with a
+    piece of the article's ornamented initial) are passed over, but only where the two halves
+    make a word that the volumes print elsewhere: the next word may as well be from a note or
+    the other column ("ratio-", ")", "est"). counts: how often the volumes print each word
+    (default: the Summa's)."""
+    k = next((i for i, t in enumerate(toks) if LETTERS.search(t["t"]) and not re.fullmatch(r"\W*[A-Z]\W*", t["t"])), 0)
+    if k and (all(t["t"] == "-" for t in toks[:k])
+              or (counts or printed_words())["".join(LETTERS.findall(held["t"] + toks[k]["t"])).lower()] >= 3):
+        del toks[:k]
+    nxt = toks.pop(0)
+    held["t"] = held["t"][:-1] + nxt["t"]
+    held["ocr"] = held["ocr"] + " " + nxt["ocr"]
+    held["hyphen"] = {"leaf": nxt["leaf"], "bbox": nxt["bbox"], "t": nxt["t"]}
+    held.setdefault("rule", "joined")
+
+
 def line_tokens(leaf, line, col=None):
     """The words of one of Thomas's lines, without the marks that point to the notes and
     margin: a token with no letters that holds a digit, *, ^ or ? (its punctuation goes to
     the word before), a short token raised above the line (a Greek letter mark), and words
     out past the column's edges (col: its median left and right edge), from the margin."""
     ws = line["words"]
+    if line.get("by_hand"):
+        return [tok(w, leaf) for w in ws], []  # read by eye, without marks or margin
     hs = sorted(w[4] - w[2] for w in ws if len(w[0]) >= 3)
     h = hs[len(hs) // 2] if hs else None
     base = sorted(w[4] for w in ws if len(w[0]) >= 3)
     base = base[len(base) // 2] if base else None
     out, dropped = [], []
+    ws, marked = [w for w in ws if not by_hand_margin(leaf, w)], [w for w in ws if by_hand_margin(leaf, w)]
+    dropped.extend(tok(w, leaf) for w in marked)
     in_margin = False
     for k, w in enumerate(ws):
         t = w[0]
@@ -412,6 +522,42 @@ def proper_case_opening(tokens, n=6):
         first = False
 
 
+# The opening word of a question's introduction as the OCR has it without its big initial, or
+# with it in capitals. None of the clipped forms is a word.
+OPENING_WORDS = {w[k:].upper().replace("Q", q): w for k in (0, 1) for q in "QG" for w in (
+    "Deinde", "Consequenter", "Post", "Postquam", "Postea", "Quia", "Quoniam", "Circa", "Consideratis",
+    "Praemissis")}
+
+
+def open_intro(q, by_hand):
+    """The opening of a question's introduction with its big initial, which the OCR misses
+    ("EINDE considerandum est") or takes for an ornament. by_hand: the openings read on the page
+    images where the OCR has less than that (summa-fixes.json "openings"): the words, their box,
+    and the first word after them; what the OCR has before that word goes. Returns whether the
+    question's opening by hand still fits its text."""
+    toks = q["intro"]
+
+    def reviewed(t):
+        rev = REVIEWED.get(f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}")
+        return rev["reading"] if rev else t["t"]
+    fix = by_hand.get(f"{SLUG[q['part']]}-{q['n']}")
+    if fix:
+        at = next((i for i, t in enumerate(toks[:12]) if fix["before"] in (letters(t["t"]), letters(reviewed(t)))), None)
+        if at is None:
+            return False
+        ocr = " ".join(t["ocr"] for t in toks[:at])
+        toks[:at] = [{"t": fix["text"], "ocr": ocr, "leaf": fix["leaf"], "bbox": fix["bbox"], "conf": None,
+                      "rule": "review", "by": fix["by"], "opening": True}]
+        return True
+    t = next((t for t in toks if LETTERS.search(reviewed(t))), None)
+    word = t and OPENING_WORDS.get(letters(reviewed(t)).upper())
+    if word and reviewed(t).rstrip(",") != word:
+        t["t"] = word + ("," if reviewed(t).endswith(",") else "")
+        t["rule"] = "case" if letters(t["ocr"]).upper() == word.upper() else "initial"
+        t["opening"] = True
+    return True
+
+
 def title_case(lines):
     """A heading in capitals ("UTRUM DEUS SIT IN OMNIBUS REBUS") as a sentence."""
     text = " ".join(lines)
@@ -484,6 +630,47 @@ OPENING = re.compile(r"P\W?R\W?O\W?[CG]{1,2}\W?E\W?D|(?:PRIM|SECUND|TERTI|QUART|
 RUN_IN_ARTICLE = re.compile(r"^(?:[a-z]\s)?[\W\d]{0,4}A\W?R\W?['T]{1,3}[\W\d]{0,4}([IVXLl1W]+|UNICUS)\b.{0,12}UTRUM\b")
 
 
+def beside_initial(toks, initial, held, rep, dropped):
+    """The words of a line beside an article's ornamented initial, without the letters the OCR
+    read out of the ornament: words that end before the text's edge ("W5) quod"), and letters
+    glued to the first word ("rvoluntatem"), where only the word without them is printed
+    elsewhere in the volumes. held: the first half of a word divided at the end of the line
+    before; its second half is judged with it."""
+    leaf, _, edge, _, unit = initial
+    seen = printed_words()
+    bare = lambda w: re.sub(r"^\W+|\W+$", "", w).lower()
+    # a word corrections.json has a reading for stays as the OCR read it, to be found there
+    reviewed = lambda t: len(re.sub(r"\W", "", REVIEWED.get("%s:%s:%s" % (leaf, *t["bbox"][:2]), {}).get("reading") or "")) >= 3
+    head = bare(held["t"]) if held else ""
+    keep = []
+    for t in toks:
+        if reviewed(t):
+            fix = REVIEWED["%s:%s:%s" % (leaf, *t["bbox"][:2])]
+            if held and not keep and fix["ocr"] in t["t"]:  # a second half: read before it is joined
+                t["t"] = t["t"].replace(fix["ocr"], fix["reading"], 1)
+            keep.append(t)
+            continue
+        x0, _, x1, _ = t["bbox"]
+        word = bare(t["t"])
+        sign = not re.search(r"[a-z]", t["t"]) or len(word) < 2  # capitals and signs, not a word
+        if x1 <= edge + (0.035 if sign else 0.01) * unit and (x0 + x1) / 2 < edge - (0.01 if sign else 0.025) * unit and \
+                not (word and head and not keep and seen[head + word] >= 3 or len(word) >= 3 and seen[word] >= 20):
+            dropped.append(t)
+            rep["ornament_dropped"].append((leaf, t["t"]))
+            continue
+        if not keep and x0 < edge - 0.015 * unit:
+            start = re.sub(r"^\W+", "", t["t"])
+            whole = seen[head + word]
+            for n in range(1, 4):
+                rest = bare(start[n:])
+                if len(head + rest) >= 4 and rest and whole < 5 and seen[head + rest] >= 5 and seen[head + rest] > 20 * whole:
+                    rep["ornament_dropped"].append((leaf, t["t"]))
+                    t["t"] = start[n:]
+                    break
+        keep.append(t)
+    return keep
+
+
 def build_book(cfg):
     book = Book(cfg)
     rep = book.report
@@ -498,6 +685,7 @@ def build_book(cfg):
         after = None           # what heading the following title lines belong to
         art_lines = 0          # Thomas lines since the article's heading
         ornament = None        # (leaf, x limit, y limit) of a big initial
+        initial = None         # the same, measured from the column, under an article's first line
         for leaf, line, what, bounds in walk(st, rep):
             text = line.get("heading_text") or line_text(line)
             # the Supplement's run-in article heads that the layout step took for text
@@ -524,6 +712,13 @@ def build_book(cfg):
                 after = "quaestio"
                 ornament = "next"
                 continue
+            if what == "articulus" and after == "quaestio" and book.a is None and \
+                    re.search(r"ARTICULOS|DIVISA", text.upper()):
+                # "IN SEX ARTICULOS DIVISA" under the question's title, not an article's heading
+                d = declared_articles(text)
+                if d:
+                    book.q["declared"] = d
+                continue
             if what == "articulus":
                 _, v = heading_number(text, "ARTICULUS", "M")
                 if v is None and small:
@@ -538,9 +733,9 @@ def build_book(cfg):
                 after = "articulus"
                 art_lines = 0
                 if small:  # "ART. IV. UTRUM ..." runs the title in
-                    m = re.search(r"UTRUM.*", text)
+                    m = re.search(r"U[TRr]{1,3}UM\b(.*)", text)
                     if m and book.a:
-                        book.a["title"].append(m.group(0))
+                        book.a["title"].append("UTRUM" + m.group(1))
                 continue
             if what in ("title", "refs", "heading") and after in ("quaestio", "articulus", "prologus"):
                 if after == "quaestio" and book.q and not book.q.get("numbered") and \
@@ -601,6 +796,15 @@ def build_book(cfg):
                 continue
             col_left = bounds.get(blk, (None,))[0] if blk in bounds else None
             x0 = line["bbox"][0]
+            top = sorted(w[2] for w in line["words"])[len(line["words"]) // 2]
+            if col_left is not None and not small and re.search(r"SIC PROCEDITUR", text.upper()):
+                # beside the ornament (four lines high) the text starts a fifth of the column in
+                unit = bounds[blk][1] - col_left
+                initial = (leaf, blk, col_left + 0.197 * unit, top + 0.172 * unit, unit)
+            elif initial and (leaf, blk) == initial[:2] and top < initial[3]:
+                toks = beside_initial(toks, initial, book.hold and book.hold[0], rep, dropped)
+                if not toks:
+                    continue
             if ornament == "next":
                 # the first line after a heading: a big initial leaves it indented
                 if col_left is not None and x0 - col_left > 90:
@@ -676,7 +880,9 @@ def build_book(cfg):
                     proper_case_opening(toks)
                 elif book.sec is None:
                     # before "AD PRIMUM SIC PROCEDITUR": the rest of the heading
-                    if re.search(r"[Vv]idetur|[Vv]idelur", text):
+                    # (a question of one article has no introduction: "Deinde quaeritur de opere
+                    # sextae diei. Et videtur quod ...")
+                    if re.search(r"[Vv]idetur|[Vv]idelur|^Deinde (considerandum|quaeritur)", text):
                         rep["first_objection_unmarked"].append((leaf, text[:60]))
                         book.open_section("o1")
                     else:
@@ -689,14 +895,10 @@ def build_book(cfg):
                 continue
             # join a word hyphenated at the end of the last line
             if book.hold is not None and toks:
-                h, sec = book.hold
-                nxt = toks.pop(0)
-                h["t"] = h["t"][:-1] + nxt["t"]
-                h["ocr"] = h["ocr"] + " " + nxt["ocr"]
-                h["hyphen"] = {"leaf": nxt["leaf"], "bbox": nxt["bbox"]}
-                h.setdefault("rule", "joined")
+                h, _ = book.hold
+                join_held(h, toks)
                 book.hold = None
-            if toks and len(toks[-1]["t"]) > 2 and toks[-1]["t"].endswith("-") and LETTERS.search(toks[-1]["t"]):
+            if toks and (len(toks[-1]["t"]) > 2 or toks[-1]["t"] == "e-") and toks[-1]["t"].endswith("-") and LETTERS.search(toks[-1]["t"]):
                 book.hold = (toks[-1], book.sec)
             book.sec.extend(toks)
         book.hold = None
@@ -788,12 +990,15 @@ def tokens_text(tokens):
         if not text:
             continue
         key = f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}"
-        rev = REVIEWED.get(key)
+        # (the opening word of an introduction is settled already, by open_intro)
+        rev, key2 = None if t.get("opening") else REVIEWED.get(key), None
         if pending is not None and not WORD.search(text):
             continue  # the hyphen mark at the line end, between the two halves
         if pending is not None:
             # corrections.json "join_next": this token is the second half, and the reader's
             # first half is already in parts[-1]; one word, so no place of its own
+            if rev and rev["reading"] == "" and [t["leaf"], *t["bbox"]] != pending:
+                continue  # a note mark or ornament between the two halves
             box, pending = pending, None
             if [t["leaf"], *t["bbox"]] == box and not (rev and rev["reading"] == ""):
                 # the second half's own reading when the reader gave one, else what the OCR read
@@ -810,6 +1015,12 @@ def tokens_text(tokens):
             # the first half of a word joined across a line end: the reading is the whole first half
             text = rev["reading"]
             t["rule"], t["by"] = "review", rev["by"]
+            half = t.get("hyphen")
+            if half and {k: half[k] for k in ("leaf", "bbox")} == rev["join_next"]:
+                # the build had joined the halves already: take the second one from there
+                key2 = f"{half['leaf']}:{half['bbox'][0]}:{half['bbox'][1]}"
+                text += REVIEWED[key2]["reading"] if key2 in REVIEWED else NOT_PRINTED.sub("", half["t"]).strip()
+                JOINED.append(key2)
         elif rev and rev["ocr"] in text:
             text = text.replace(rev["ocr"], rev["reading"], 1)
             t["rule"], t["by"] = "review", rev["by"]
@@ -829,7 +1040,7 @@ def tokens_text(tokens):
             e += [0, [t["ocr"], t["rule"]] + ([t["by"]] if t.get("by") else [])]
         for _ in WORD.findall(text):
             places.append(e)
-        if rev and rev.get("join_next"):
+        if rev and rev.get("join_next") and key2 is None:
             pending = [rev["join_next"]["leaf"], *rev["join_next"]["bbox"]]
     text = " ".join(parts)
     text = re.sub(r"\s+([,.;:!?])", r"\1", text)
@@ -856,7 +1067,50 @@ def proper_nouns_from(tokens):
     return {w for w, n in seen.items() if n >= 3 and caps[w] / n > 0.8}
 
 
-def sentence_case(lines, proper):
+TITLE_ACCENTS = str.maketrans("áàâéèêíìîóòôúùû", "aaaeeeiiiooouuu")
+TITLE_POINTS = {"etc", "cap", "ps"}  # words of a title that may be followed by a full stop
+
+
+def clean_title(text):
+    """An article's title (lower case) without the OCR's specks: points and signs inside it
+    ("sine. gratia", ".impii", "generalis,; sit"), letters read out of the ornament before
+    "utrum", two words run together at a speck ("utrum-voluntas"), and Q read as G or O in
+    the small capitals ("aliguis", "inouantum"), where only the word with Q is printed in
+    the volumes."""
+    seen = printed_words()
+    text = re.sub(r"^(?:\S{1,3}\s+){1,4}(?=utrum\b)", "", text.translate(TITLE_ACCENTS))
+    text = re.sub(r"^(?:u[it]r[uo]m|utrom|utrumn)\b", "utrum", text)
+    out = []
+    for w in text.split(" "):
+        if not re.search(r"[^\W_]", w):
+            if w in (",", ";", ":") and out and out[-1][-1].isalpha():
+                out[-1] += w
+            continue
+        w = re.sub(r"^[.,;:!\-—_'«»*]+|(?<=[a-z])-+$", "", w)
+        if re.fullmatch(r"[bfghjknpqrstyz]\W*", w):  # no Latin word, and no number
+            continue
+        w = re.sub(r"([,;:])[.,;:!'»]+$", r"\1", re.sub(r"[.!'»*]+([,;:]*)$", r"\1", w)
+                   if re.sub(r"\W", "", w) not in TITLE_POINTS else w)
+        parts = [p for p in re.split(r"[.\-—!]+", w) if p]
+        if len(parts) == 2 and all(re.fullmatch(r"[a-z]+[,;:]?", p) and seen[p.strip(",;:")] >= 5 for p in parts) \
+                and parts[0] != "non":
+            out += parts
+            continue
+        core = w.strip(",;:")
+        for a, b in (("g", "q"), ("o", "q")):
+            q = re.sub(a + "(?=u)", b, core)
+            if q != core and seen[q] >= 5 and seen[q] > 20 * seen[core]:
+                w = w.replace(core, q)
+                break
+        out.append(w)
+    # a letter or an "ad" after the title is from the margin
+    text = re.sub(r"\W+(?:[b-df-z]|ad)$", "", " ".join(out).strip(" .:;,'-"))
+    return re.sub(r"(?<=[a-z]) et primo,", ". Et primo,", text)  # "... IN SPECIALI. ET PRIMO, DE AMORE"
+
+
+def sentence_case(lines, proper, points=False):
+    """The capitals of a title in ordinary case. points: the lines are a verse, which keeps its
+    points and commas; a title has none."""
     text = " ".join(lines)
     text = NOT_PRINTED.sub("", text)
     # "IN OCTO ARTICULOS DIVISA", when the OCR lost "IN" and the count wasn't parsed
@@ -864,7 +1118,7 @@ def sentence_case(lines, proper):
     text = re.sub(r"\s+IN\s+(DUOS|TRES|QUATUOR|QUINQUE|SEX|SEPTEM|OCTO|NOVEM|DECEM|UNDECIM|DUODECIM|"
                   r"TREDECIM|QUATUORDECIM|SEDECIM)\W*$", "", text, flags=re.I)
     text = re.sub(r"^[^A-Za-z]+", "", re.sub(r"\s+", " ", text)).strip(" .:;,'")
-    words = text.lower().split(" ")
+    words = (text.lower() if points else clean_title(text.lower())).split(" ")
     out = []
     for k, w in enumerate(words):
         core = re.sub(r"[^\w]", "", w)
@@ -913,12 +1167,19 @@ def cmd_build():
                 continue
             seen.add((pid, q["n"]))
             words = {}
+            by_eye = cfg["fixes"].get("titles", {})
             title = "Prologus" if q["n"] == 0 else sentence_case(q["title"], proper)
+            title = by_eye.get(f"{slug}-{q['n']}", {}).get("text", title)
             out = {"part": slug, "q": q["n"], "title": title, "arts": []}
             if q["intro"]:
+                if not open_intro(q, cfg["fixes"].get("openings", {})):
+                    book.report["opening_not_found"].append((pid, q["n"], q["intro"][0]["leaf"]))
                 out["intro"], words["i"] = tokens_text(q["intro"])
             for a in q["arts"]:
                 art = {"n": a["n"], "title": sentence_case(a["title"], proper) if a["title"] else "", "secs": []}
+                read = by_eye.get(f"{slug}-{q['n']}.{a['n']}")
+                if read and read["leaf"] == a["leaf"]:
+                    art["title"] = read["text"]
                 if a.get("first_line_missing"):
                     art["note"] = "first line not read"
                 for key, toks in a["secs"]:
@@ -988,6 +1249,7 @@ def write_report(book):
         "article_heading_from_first_line": "Articles started from 'AD n-UM SIC PROCEDITUR' with no heading read",
         "article_from_section_order": "Articles started because an objection followed the replies (heading and first line not read)",
         "first_objection_unmarked": "Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur quod'",
+        "opening_not_found": "Questions whose opening words read on the page image no longer fit the text: part, question, leaf",
         "ornament_dropped": "Words dropped as part of a big initial's ornament",
     }
     for k, v in sorted(rep.items(), key=lambda kv: kv[0]):

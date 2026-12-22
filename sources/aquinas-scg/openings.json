@@ -1,5 +1,5 @@
 {
- "about": "Chapter openings read again from the page images: the big ornamented initial and the lines beside it, which the OCR often misread or skipped. For each chapter (book-chapter), the leading text 'ocr' of its first paragraph is replaced by 'reading'; 'title' replaces a title the OCR lost; 'drop_paras' drops that many leading paragraphs that were not Thomas's text. Applied by tools/aquinas/scg.py build.",
+ "about": "Chapter openings read again from the page images: the big ornamented initial and the lines beside it, which the OCR often misread or skipped. For each chapter (book-chapter), the leading text 'ocr' of its first paragraph is replaced by 'reading'; 'title' replaces a title the OCR lost or misread, and 'motto' the verse under it; 'drop_paras' drops that many leading paragraphs that were not Thomas's text. Applied by tools/aquinas/scg.py build.",
  "chapters": {
   "1-5": {
    "ocr": "Detur",
@@ -10,6 +10,10 @@
    "ocr": "Iusmodi",
    "reading": "Huiusmodi",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "1-8": {
+   "title": "Qualiter se habeat humana ratio ad veritatem fidei",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "1-10": {
    "ocr": "Mae.",
@@ -31,6 +35,10 @@
    "reading": "Apparet",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "1-20": {
+   "title": "Quod Deus non est corpus",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "1-21": {
    "ocr": "Ss x",
    "reading": "Ex",
@@ -51,15 +59,25 @@
    "reading": "Ex his",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "1-32": {
+   "title": "Quod nihil de Deo et rebus aliis univoce praedicatur",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "1-34": {
    "ocr": "awc",
    "reading": "Sic",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "1-35": {
+   "title": "Quod plura nomina dicta de Deo non sunt synonyma",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "1-39": {
    "ocr": "",
    "reading": "Ex",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod in Deo non potest esse malum",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "1-40": {
    "ocr": "",
@@ -74,7 +92,13 @@
   "1-46": {
    "ocr": "",
    "reading": "Ex",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod Deus per nihil aliud intelligit quam per suam essentiam",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "1-48": {
+   "title": "Quod Deus primo et per se solum seipsum cognoscit",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "1-50": {
    "ocr": "Comment.",
@@ -84,7 +108,9 @@
   "1-51": {
    "ocr": "De",
    "reading": "Sed",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Rationes ad inquirendum qualiter multitudo intellectorum sit in intellectu divino",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "1-60": {
    "ocr": "",
@@ -126,6 +152,10 @@
    "reading": "Expeditis",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "1-74": {
+   "title": "Quod principale volitum Dei est divina essentia",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "1-78": {
    "ocr": "",
    "reading": "Ex",
@@ -157,6 +187,14 @@
    "reading": "Ex",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "1-89": {
+   "title": "Quod in Deo non sunt passiones affectuum",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "1-92": {
+   "title": "Quomodo in Deo ponantur esse virtutes",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "1-94": {
    "ocr": "eE",
    "reading": "De",
@@ -175,7 +213,8 @@
   "2-1": {
    "ocr": "Ee",
    "reading": "Rei",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "motto": "Meditatus sum in omnibus operibus tuis, et in factis manuum tuarum meditabar. (Psalm. CXLII, 5)"
   },
   "2-2": {
    "ocr": "hEUUswoDr",
@@ -185,7 +224,9 @@
   "2-3": {
    "ocr": "—Sretiam",
    "reading": "Est etiam",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod cognoscere naturam creaturarum valet ad destruendum errores qui sunt circa Deum",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "2-4": {
    "ocr": "Cf ANIFESTUM",
@@ -232,6 +273,10 @@
    "reading": "Ex his",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "2-32": {
+   "title": "Rationes volentium probare aeternitatem mundi ex parte Dei acceptae",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "2-35": {
    "ocr": "Portet",
    "reading": "Oportet",
@@ -241,6 +286,10 @@
    "ocr": "",
    "reading": "Expeditis",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-43": {
+   "title": "Quod rerum distinctio non est per aliquem de secundis agentibus inducentem in materiam diversas formas",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "2-44": {
    "ocr": "Tunc",
@@ -267,6 +316,10 @@
    "reading": "Ex",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "2-51": {
+   "title": "Quod substantia intellectualis non sit forma materialis",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "2-53": {
    "ocr": "ex",
    "reading": "Ex",
@@ -275,12 +328,16 @@
   "2-56": {
    "ocr": "sqq. —UM",
    "reading": "Cum",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Per quem modum substantia intellectualis possit uniri corpori",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "2-57": {
    "ocr": "Iv.. ba. 9x",
    "reading": "Ex",
-   "by": "Opus 5.5, checked against the page image"
+   "by": "Opus 5.5, checked against the page image",
+   "title": "Positio Platonis de unione animae intellectualis ad corpus",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "2-58": {
    "ocr": "praec., OTEST",
@@ -296,6 +353,10 @@
    "ocr": "Si s",
    "reading": "His",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "2-63": {
+   "title": "Quod anima non sit complexio, ut posuit Galenus",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "2-64": {
    "ocr": "Ali",
@@ -347,6 +408,10 @@
    "reading": "Ad",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "2-91": {
+   "title": "Quod sunt aliquae substantiae intellectuales corporibus non unitae",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "2-92": {
    "ocr": "Snciendum",
    "reading": "Sciendum",
@@ -370,7 +435,10 @@
   "3-1": {
    "ocr": "In RNUM",
    "reading": "Unum",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Prooemium",
+   "title_by": "Claude Opus 5.6 (from the page image)",
+   "motto": "Deus magnus Dominus et rex magnus super omnes deos. Quoniam non repellet Dominus plebem suam. Quia in manu eius sunt omnes fines terrae, et altitudines montium ipsius sunt. Quoniam ipsius est mare et ipse fecit illud, et siccam manus eius formaverunt. (Psalm. XCIV, 3 sqq.)"
   },
   "3-2": {
    "ocr": "De STENDENDUM",
@@ -381,6 +449,10 @@
    "ocr": "Owunt",
    "reading": "Sunt",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-8": {
+   "title": "Rationes quibus videtur probari quod malum sit natura vel res aliqua",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-10": {
    "ocr": "",
@@ -397,10 +469,18 @@
    "reading": "Si",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "3-21": {
+   "title": "Quod res intendunt naturaliter assimilari Deo in hoc quod est causa",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "3-24": {
    "ocr": "",
    "reading": "Si",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-25": {
+   "title": "Quod intelligere Deum est finis omnis intellectualis substantiae",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-26": {
    "ocr": "Pla",
@@ -415,7 +495,9 @@
   "3-31": {
    "ocr": "Imliter",
    "reading": "Similiter",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod felicitas non consistit in potentia mundana",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-32": {
    "ocr": "gENUOD",
@@ -430,32 +512,46 @@
   "3-39": {
    "ocr": "",
    "reading": "Rursus,",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod felicitas humana non consistit in cognitione Dei quae habetur per demonstrationem",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-40": {
    "ocr": "Est gutem",
    "reading": "Est autem",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod felicitas humana non consistit in cognitione Dei quae est per fidem",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-41": {
    "ocr": "Aset autem e",
    "reading": "Habet autem et",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Utrum in hac vita homo possit intelligere substantias separatas per studium et inquisitionem scientiarum speculativarum",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-42": {
    "ocr": "Qua",
    "reading": "Quia",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod non possumus in hac vita cognoscere substantias separatas sicut ponit Alexander",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-43": {
    "ocr": "qSUl",
    "reading": "Quia",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "3-44": {
+   "title": "Quod ultima felicitas hominis non consistit in cognitione substantiarum separatarum qualem praedictae opiniones fingunt",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "3-45": {
    "ocr": "Qu",
    "reading": "Quia",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod non possumus in hac vita intelligere substantias separatas",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-46": {
    "ocr": "Edetur",
@@ -470,27 +566,47 @@
   "3-48": {
    "ocr": "Om",
    "reading": "Si",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod ultima hominis felicitas non sit in hac vita",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-50": {
    "ocr": "SAoN",
    "reading": "Non",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod in naturali cognitione quam habent substantiae separatae de Deo non quiescit earum naturale desiderium",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "3-53": {
+   "title": "Quod intellectus creatus indiget aliqua influentia divini luminis ad hoc ut Deum per essentiam videat",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-54": {
    "ocr": "BuciET",
    "reading": "Obiiciet",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Rationes quibus videtur probari quod Deus non possit videri per essentiam, et solutiones earum",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-55": {
    "ocr": "Ps U",
    "reading": "Quia",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "3-56": {
+   "title": "Quod nullus intellectus creatus, videndo Deum, videt omnia quae in eo videri possunt",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "3-57": {
+   "title": "Quod omnis intellectus, cuiuscumque gradus, particeps esse potest divinae visionis",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "3-58": {
    "ocr": "In UIA",
    "reading": "Quia",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod unus alio perfectius Deum videre potest",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-59": {
    "ocr": "Pla",
@@ -502,10 +618,22 @@
    "reading": "Cum",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "3-61": {
+   "title": "Quod per visionem Dei aliquis fit particeps vitae aeternae",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "3-62": {
    "ocr": "",
    "reading": "Ex",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-63": {
+   "title": "Qualiter in illa ultima felicitate omne desiderium hominis completur",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "3-65": {
+   "title": "Quod Deus conservat res in esse",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-66": {
    "ocr": "hoc",
@@ -520,6 +648,10 @@
    "title": "Quomodo idem effectus sit a Deo et a natura agente",
    "by": "Opus 5.5, checked against the page image"
   },
+  "3-71": {
+   "title": "Quod divina providentia non excludit totaliter malum a rebus",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "3-72": {
    "ocr": "Tur",
    "reading": "Sicut",
@@ -530,30 +662,64 @@
    "reading": "Quidam",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "3-78": {
+   "title": "Quod mediantibus creaturis intellectualibus aliae creaturae reguntur a Deo",
+   "by": "Title as before the column fix (a stray \"T\" from the margin joined it)"
+  },
+  "3-79": {
+   "title": "Quod substantiae intellectivae inferiores reguntur per superiores",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "3-80": {
+   "title": "De ordinatione angelorum ad invicem",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "3-82": {
+   "title": "Quod inferiora corpora reguntur a Deo per corpora caelestia",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "3-84": {
+   "title": "Quod corpora caelestia non imprimant in intellectus nostros",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "3-85": {
    "ocr": "Ex:",
    "reading": "Ex",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "3-86": {
+   "title": "Quod corporales effectus in istis inferioribus non sequuntur ex necessitate a corporibus caelestibus",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "3-87": {
    "ocr": "Tra- sT",
    "reading": "Est",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod motus caelestis corporis non sit causa electionum nostrarum ex virtute animae moventis, ut quidam dicunt",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-88": {
    "ocr": "In",
    "reading": "Non",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod substantiae separatae creatae non possunt esse causa directe electionum et voluntatum nostrarum, sed solus Deus",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-89": {
    "ocr": "De UIDAM",
    "reading": "Quidam",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "3-91": {
+   "title": "Quomodo res humanae ad superiores causas reducantur",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "3-92": {
    "ocr": "Ex his autem apparere potest quomodo",
    "reading": "Ex his autem apparere potest quomodo",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quomodo dicitur aliquis bene fortunatus, et quomodo adiuvatur homo ex superioribus causis",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-95": {
    "ocr": "Amonsiderare",
@@ -571,10 +737,20 @@
    "reading": "Ex",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "3-99": {
+   "title": "Quod Deus potest operari praeter ordinem rebus inditum, producendo effectus absque causis proximis",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "3-100": {
+   "title": "Quod ea quae Deus facit praeter naturae ordinem non sunt contra naturam",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "3-101": {
    "ocr": "Nec",
    "reading": "Haec",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "De miraculis",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-102": {
    "ocr": "Pr. x praemissis autem ostendi potest quod",
@@ -600,17 +776,27 @@
   "3-107": {
    "ocr": "In",
    "reading": "Non",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod substantia intellectualis cuius auxilio magicae artes utuntur, non est mala secundum suam naturam",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-108": {
    "ocr": "Ex",
    "reading": "Si",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "3-109": {
+   "title": "Quod in daemonibus possit esse peccatum, et qualiter",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "3-110": {
    "ocr": "",
    "reading": "Sic ergo quae obiecta sunt, non difficile",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-114": {
+   "title": "Quod divinitus hominibus leges dantur",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-116": {
    "ocr": "Bnn UA",
@@ -632,6 +818,10 @@
    "reading": "Quia",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "3-120": {
+   "title": "Quod latriae cultus soli Deo est exhibendus",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "3-121": {
    "ocr": "Tur",
    "reading": "Sicut",
@@ -640,7 +830,9 @@
   "3-122": {
    "ocr": "Ex hoc autem apparet vanam esse ratio. nem",
    "reading": "Ex hoc autem apparet vanam esse rationem",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Qua ratione fornicatio simplex secundum legem divinam sit peccatum: et quod matrimonium sit naturale",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-123": {
    "ocr": "Vir I",
@@ -672,10 +864,16 @@
    "reading": "Ex his",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "3-129": {
+   "title": "Quod in actibus humanis sunt aliqua recta secundum naturam, et non solum quasi lege posita",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "3-130": {
    "ocr": "Quia vero optimum bominis",
    "reading": "Quia vero optimum hominis",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "De consiliis quae dantur in lege divina",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-133": {
    "ocr": "Et",
@@ -685,17 +883,31 @@
   "3-135": {
    "ocr": "Ps osr",
    "reading": "Post",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Solutio eorum quae obiiciebantur contra diversos modos vivendi eorum qui assumunt voluntariam paupertatem",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-138": {
    "ocr": "suiBUsbAM",
    "reading": "Quibusdam",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "3-140": {
+   "title": "Quod actus hominis puniuntur vel praemiantur a Deo",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "3-142": {
    "ocr": "Cum autem divina iustitia id exigat quod, edes",
    "reading": "Cum autem divina iustitia id exigat quod, ad",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "3-143": {
+   "title": "De poena quae debetur peccato mortali et veniali per respectum ad ultimum finem",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "3-145": {
+   "title": "Quod peccata puniuntur etiam per experientiam alicuius nocivi",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-146": {
    "ocr": "Alia",
@@ -715,7 +927,9 @@
   "3-151": {
    "ocr": "Mj X",
    "reading": "Ex",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod gratia gratum faciens causat in nobis dilectionem Dei",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-152": {
    "ocr": "Ex hoc autem quod divina gratia caritatem in nobis causat t",
@@ -725,17 +939,27 @@
   "3-153": {
    "ocr": "Ex eisdem etiam ostendi potest qued",
    "reading": "Ex eisdem etiam ostendi potest quod",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod divina gratia causat in nobis spem",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-154": {
    "ocr": "Quia vero ea quae homo per se non videt, cognoscere non potest nisi",
    "reading": "Quia vero ea quae homo per se non videt, cognoscere non potest nisi ea",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "De donis gratiae gratis datae. In quo de divinationibus daemonum",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-155": {
-   "ocr": "Indiget etiam homo divinae gratiae au, Xilio",
+   "ocr": "Indiget etiam homo divinae gratiae auXilio",
    "reading": "Indiget etiam homo divinae gratiae auxilio",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod homo indiget divino auxilio ad perseverandum in bono",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "3-156": {
+   "title": "Quod ille qui decidit a gratia per peccatum, potest iterum per gratiam reparari",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-157": {
    "ocr": "Ex eisdem etiam ostendi potest quod homo a peccato mortali resurgere non esi",
@@ -755,7 +979,13 @@
   "3-160": {
    "ocr": "As UoD",
    "reading": "Quod",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod homo in peccato existens sine gratia peccatum vitare non potest",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "3-161": {
+   "title": "Quod Deus aliquos a peccato liberat, et aliquos in peccato relinquit",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "3-162": {
    "ocr": "Quamvis autem quosdam peccatores Deus pad se non convertat, sed in peccatis,) secundum eorum meerita,",
@@ -770,7 +1000,10 @@
   "4-1": {
    "ocr": "Intellectus humanus,a rebus sensibilibus",
    "reading": "Intellectus humanus, a rebus sensibilibus",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Prooemium",
+   "title_by": "Claude Opus 5.6 (from the page image)",
+   "motto": "Ecce, haec ex parte dicta sunt viarum eius, et cum vix parvam stillam sermonum eius audiverimus, quis poterit tonitruum magnitudinis eius intueri. (Iob XXVI, 14)"
   },
   "4-2": {
    "ocr": "Mj RINCIPIUM aütem",
@@ -785,7 +1018,9 @@
   "4-5": {
    "ocr": "vero",
    "reading": "Quia vero",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Opinio Sabellii de Filio Dei, et eius improbatio",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "4-8": {
    "ocr": "Quia vero veritas veritati contraria esse non potest, manifestum est ea quae ex j.",
@@ -795,7 +1030,9 @@
   "4-9": {
    "ocr": "Eg. x",
    "reading": "Ex",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Solutio ad auctoritates Photini et Sabellii",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "4-10": {
    "ocr": "Us",
@@ -822,10 +1059,18 @@
    "reading": "Quia",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "4-15": {
+   "title": "De Spiritu Sancto, quod sit in divinis",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "4-16": {
    "ocr": "Pinati",
    "reading": "Opinati",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-17": {
+   "title": "Quod Spiritus Sanctus sit verus Deus",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "4-18": {
    "ocr": "Sed quia quidam Spiritum Sanctum asserunt non esse personam subsistenPili ut quidam Macedonieani",
@@ -835,37 +1080,75 @@
   "4-19": {
    "ocr": "Cnanctarum igitur Scripturarum testimoniis edocti, hoc firmiter de Spiritu Sancto NW",
    "reading": "Sanctarum igitur Scripturarum testimoniis edocti, hoc firmiter de Spiritu Sancto",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quomodo intelligenda sunt quae de Spiritu Sancto dicuntur",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "4-20": {
    "ocr": "De PORTET",
    "reading": "Oportet",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "De effectibus attributis Spiritui Sancto in Scripturis respectu totius creaturae",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "4-22": {
    "ocr": "ps igitur considetatis",
    "reading": "His igitur consideratis",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "De effectibus attributis Spiritui Sancto secundum quod movet creaturam in Deum",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "4-23": {
+   "title": "Solutio rationum supra inductarum contra divinitatem Spiritus Sancti",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "4-24": {
-   "ocr": "Cniuiam vero circa Spiritus Sancti pro: E b cessionem errare inveniuntur, dicentes A",
+   "ocr": "Cniuiam vero circa Spiritus Sancti prob cessionem errare inveniuntur, dicentes A",
    "reading": "Quidam vero circa Spiritus Sancti processionem errare inveniuntur, dicentes",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-26": {
+   "title": "Quod non sunt nisi tres personae in divinis, Pater, Filius et Spiritus Sanctus",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "4-28": {
+   "title": "De errore Photini circa incarnationem",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "4-31": {
    "ocr": "Rrationabilius",
    "reading": "Irrationabilius",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "4-33": {
+   "title": "De errore Apollinaris dicentis animam rationalem non fuisse in Christo, et de errore Origenis dicentis animam Christi ante mundum fuisse",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "4-34": {
    "ocr": "Ex praemissis igitur apparet quod Christo",
    "reading": "Ex praemissis igitur apparet quod Christo",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "De errore Theodori Mopsuesteni et Nestorii circa incarnationem Verbi",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "4-35": {
    "ocr": "Quia ergo, sicut multipliciter ostensum )p est?,",
    "reading": "Quia ergo, sicut multipliciter ostensum est,",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Contra errorem Eutychetis",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "4-36": {
+   "title": "De errore Macarii Antiocheni ponentis unam tantum voluntatem in Christo",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "4-37": {
+   "title": "Contra eos qui dixerunt ex anima et corpore non esse aliquid unum constitutum in Christo",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "4-38": {
+   "title": "Contra eos qui ponunt duo supposita vel duas hypostases in una persona Christi",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "4-40": {
    "ocr": "Sed contra hanc Catholicae fidei senten! tiam",
@@ -875,12 +1158,28 @@
   "4-41": {
    "ocr": "Ad horum igitur solutionem considerandam,",
    "reading": "Ad horum igitur solutionem considerandam,",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quomodo oporteat intelligere incarnationem Filii Dei",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "4-42": {
+   "title": "Quod assumptio humanae naturae maxime competebat Verbo Dei",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "4-43": {
+   "title": "Quod humana natura assumpta a Verbo non praeextitit assumptioni, sed in ipsa conceptione fuit assumpta",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "4-44": {
    "ocr": "Tslteris",
    "reading": "Ulterius",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Quod natura humana assumpta a Verbo in ipsa conceptione fuit perfecta quantum ad animam et corpus",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
+  "4-47": {
+   "title": "Quod Christus non fuit Filius Spiritus Sancti secundum carnem",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "4-49": {
    "ocr": "Pr igitur habitis, ea quae contra Incarnationis",
@@ -925,12 +1224,18 @@
   "4-64": {
    "ocr": "Ps",
    "reading": "His",
-   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+   "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)",
+   "title": "Solutio eorum quae obiiciebantur ex parte loci",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "4-66": {
    "ocr": "Eg Is",
    "reading": "His",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-71": {
+   "title": "Quod homo peccans post sacramentorum gratiam potest converti per gratiam",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "4-74": {
    "ocr": "Xix, ANIFESTUM",
@@ -957,6 +1262,10 @@
    "reading": "Quamvis",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
+  "4-90": {
+   "title": "Quomodo substantiae incorporeae patiantur ab igne corporeo",
+   "title_by": "Claude Opus 5.6 (from the page image)"
+  },
   "4-91": {
    "ocr": "his",
    "reading": "Ex his",
@@ -968,18 +1277,18 @@
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
   },
   "4-94": {
-   "ocr": "Eeed quia quaedam animae sunt quae sta: tim post separationem ad beatitudinem d",
+   "ocr": "Eeed quia quaedam animae sunt quae statim post separationem ad beatitudinem d",
    "reading": "Sed quia quaedam animae sunt quae statim post separationem ad beatitudinem",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
+  },
+  "4-95": {
+   "title": "De immutabilitate communiter in omnibus animabus post separationem a corpore",
+   "title_by": "Claude Opus 5.6 (from the page image)"
   },
   "4-97": {
    "ocr": "Tracto",
    "reading": "Peracto",
    "by": "vision review of the chapter's first lines (Haiku 5.5, then Opus 5.5)"
-  },
-  "3-78": {
-   "title": "Quod mediantibus creaturis intellectualibus aliae creaturae reguntur a Deo",
-   "by": "Title as before the column fix (a stray \"T\" from the margin joined it)"
   }
  }
 }

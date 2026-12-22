@@ -2,6 +2,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141010);--ink:light-dark(#1f1a19,#efe9e6);--mute:light-dark(#6b605d,#a99d99);--line:light-dark(#e8e1de,#352b29);--card:light-dark(#ffffff,#1c1615);--red:light-dark(#9b1c1a,#6e1513);--gold:light-dark(#b27a12,#e8b84a);--gold-t:light-dark(#7a5008,#e8b84a);--red-t:light-dark(#9b1c1a,#f08a7e);--soft:light-dark(#f7f1ee,#241c1b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+/* phones: a turned iPhone doesn't enlarge the text by itself, and a quick second tap isn't a zoom (pinching still is) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Cinzel,"Times New Roman",serif;line-height:1.05;margin:0}
 button,input{font:inherit;color:inherit}
@@ -58,6 +60,9 @@ header:has(#dictCtl[hidden]) .tsearch{display:inline-flex}
   .tsearch{top:0;padding:0;width:44px;justify-content:center}
   .tsearch span{display:none}
   .rbar select{flex:1 1 100%}
+  .rbar select:last-of-type{flex:1 1 0} /* the chapter shares its row with Prev and Next */
+  .rnav{flex:none}
+  .rnav button{padding:0 12px}
 }
 main{padding:22px 16px 40px}
 #status{color:var(--mute);font-size:15px;margin:0 0 14px}
@@ -205,7 +210,7 @@ table.guide td,table.guide th{white-space:normal}
 .rbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
 .rbar select{font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);max-width:100%}
 .rnav{display:flex;gap:6px}
-.rnav button,.rfoot a{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.rnav button,.rfoot a{display:inline-flex;gap:.25em;align-items:center;text-decoration:none;color:var(--ink);min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
 .rnav button:hover,.rfoot a[href]:hover{border-color:var(--red)}
 .rhint{color:var(--mute);font-size:15px;margin:0 0 14px}
 .unkkey{border-bottom:2px dotted var(--mute)}
@@ -227,7 +232,7 @@ table.guide td,table.guide th{white-space:normal}
 .w.sel{background:var(--red);color:#fff}
 .rfoot a:not([href]){opacity:.45;cursor:default}
 .rfoot{display:flex;justify-content:space-between;gap:8px;margin:20px 0 12px;max-width:40em}
-.pop{position:absolute;z-index:20;width:min(380px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0003;padding:14px 16px 12px;font-size:16px;max-height:min(70vh,520px);overflow:auto}
+.pop{position:absolute;z-index:20;width:min(380px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0003;padding:14px 16px 12px;font-size:16px;max-height:min(70vh,520px);overflow:auto;overscroll-behavior:contain}
 .pop h3{font-size:20px;color:var(--red-t);margin:0 30px 2px 0}
 :root:not([data-theme=light]) .pop h3{color:light-dark(var(--red),#f08a7e)}
 .pop .px{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;font-size:22px;color:var(--mute);border-radius:8px}
@@ -251,7 +256,7 @@ table.guide td,table.guide th{white-space:normal}
 .pop .pc a,.pop .pn a{color:inherit}
 .backbar{margin:0 0 12px}
 .backbar a{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 14px;color:var(--ink);text-decoration:none}
-@media(max-width:600px){.pop{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:100%;border-radius:16px 16px 0 0;max-height:62vh;padding-bottom:calc(14px + env(safe-area-inset-bottom))}}
+@media(max-width:600px),(max-height:500px){.pop{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:100%;border-radius:16px 16px 0 0;max-height:62vh;max-height:62svh;padding-bottom:calc(14px + env(safe-area-inset-bottom))}}
 footer{border-top:1px solid var(--line);padding:18px 16px 30px;color:var(--mute);font-size:14px}
 footer a{color:inherit}
 footer .fhead{font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--ink);margin:0 0 6px}
@@ -275,6 +280,7 @@ footer .fsrc dd{margin:0}
 #vPage .lwords{columns:3 11em;padding-left:0;list-style:none;font-size:16px}
 #vPage .lwords li{margin:0 0 4px;break-inside:avoid}
 #vPage .lwords i{color:var(--mute);font-size:14px}
+@media (pointer:coarse){#vPage .lbooks li,#vPage .lwords li{margin:0 0 10px}#vPage .lbooks a,#vPage .lwords a{padding:5px 0}}
 /* grammar marks in the readers (marks.js): words colored by case, hints under them */
 :root{--k-VERB-bg:light-dark(#ffe9a8,#5a4a12);--k-NOM:light-dark(#1d5fc4,#7fa9ff);--k-GEN:light-dark(#8338b5,#c79bf0);--k-DAT:light-dark(#b85a00,#f2a24e);--k-ACC:light-dark(#18804a,#6fd197);--k-ABL:light-dark(#b8235a,#f27aa5);--k-VOC:light-dark(#5f6670,#b4b9c1);--k-LOC:light-dark(#8a6a2a,#d8b56a)}
 .mkrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:-6px 0 14px;font-size:15px}
@@ -350,7 +356,7 @@ footer .fsrc dd{margin:0}
 .bdnav .bdall{background:none;border:0;color:var(--mute);text-decoration:underline;padding:0 4px}
 /* word list flashcards (cards.js) */
 .cardstats{color:var(--mute);margin:0 0 10px}
-.card{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:22px 20px;margin:0 0 14px;text-align:center;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+#cardBox .card{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:22px 20px;margin:0 0 14px;text-align:center;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
 .cardn{color:var(--mute);font-size:14px;margin:0}
 .cardq{font:600 30px/1.2 "Source Serif 4",Georgia,serif;margin:6px 0;overflow-wrap:anywhere}
 .carda{font-size:22px;margin:4px 0;font-weight:600}
@@ -378,3 +384,15 @@ footer .fsrc dd{margin:0}
 .enb{font:600 13px/1 "Source Sans 3",sans-serif;color:var(--mute);background:none;border:1px solid var(--line);border-radius:7px;min-height:26px;padding:0 8px;margin-left:4px;vertical-align:2px;cursor:pointer;-webkit-user-select:none;user-select:none}
 .enb[aria-expanded=true]{background:var(--soft);color:var(--ink)}
 .entr{font:17px/1.5 "Source Sans 3",sans-serif;color:var(--ink);border-left:3px solid var(--line);margin:0 0 14px;padding:2px 0 2px 12px}
+/* a finger gets a taller target than the button shows, without spreading the lines */
+@media (pointer:coarse){.enb{position:relative}.enb::after{content:"";position:absolute;inset:-7px -4px}}
+/* phones: the popup's buttons are a finger tall */
+@media(max-width:600px),(max-height:500px){
+  .pop .px{top:4px;right:calc(max(16px,env(safe-area-inset-right)) - 12px);width:44px;height:44px}
+  .pop .pa button,.pop .pa a,.pop .psave{min-height:44px}
+  .pop .psave{margin-top:-8px}
+  .pop .pmore>summary{padding:8px 0;margin-top:0}
+  .pop .pscan summary{min-height:44px}
+}
+/* the page reaches the screen's edges (viewport-fit=cover); keep what is on it clear of a turned phone's notch */
+header,main,footer,.pop{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}

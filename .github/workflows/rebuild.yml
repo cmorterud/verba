@@ -1,0 +1,66 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Builds each text again from its scan data and fails if any word, verse or place on a page
+# would differ from the files in the repository (tools/rebuild.py --check). It catches a text
+# edited by hand without its correction being logged, and a change to a build script, or to the
+# dictionary, that would alter a text without anyone having asked for it. One to three minutes.
+name: Rebuild the texts
+
+on:
+  pull_request:
+    paths:
+      - "data.json"
+      - "engine.js"
+      - "bible/*.json"
+      - "bible/scan/**"
+      - "confessions/**"
+      - "summa/**"
+      - "!summa/tags/**"
+      - "scg/**"
+      - "!scg/tags/**"
+      - "sources/**"
+      - "ocr/**"
+      - "tools/ocr/**"
+      - "tools/aquinas/**"
+      - "tools/rebuild.py"
+      - ".github/workflows/rebuild.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rebuild-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { text: bible, ocr: vulgate }
+          - { text: confessions, ocr: confessions-1837 }
+          - { text: summa, ocr: aquinas-st }
+          # its titles are checked against the words the Summa's volumes print
+          - { text: scg, ocr: aquinas-scg, words: ocr/aquinas-st/text }
+    name: ${{ matrix.text }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            ${{ matrix.text }}
+            ocr/${{ matrix.ocr }}
+            ${{ matrix.words }}
+            sources
+            tools
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the text again and compare
+        run: python3 tools/rebuild.py --check ${{ matrix.text }}
