@@ -53,6 +53,18 @@ function candidates() {
   return out;
 }
 
+// What is wrong with examples.json since the text or the word list changed: [message]
+function outdated(list) {
+  const verses = new Map(), heads = new Set(list.map((x) => x.h)), bad = [];
+  for (const b of T.load("bible").books) for (const p of b.paras) verses.set(`${b.entry.code} ${p.k}`, clean(p.t));
+  for (const [h, x] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, "examples.json"), "utf8")))) {
+    if (!heads.has(h)) bad.push(`"${h}" is not in wordlist.json`);
+    if (verses.get(x.r) !== x.t) bad.push(`"${h}": ${x.r} now reads "${verses.get(x.r)}", not "${x.t}"`);
+    else if (!T.words(x.t).includes(x.w)) bad.push(`"${h}": no word ${x.w} in ${x.r}`);
+  }
+  return bad;
+}
+
 function apply(picksFile) {
   const picks = JSON.parse(fs.readFileSync(picksFile, "utf8"));
   const cand = candidates();
@@ -77,4 +89,4 @@ if (require.main === module) {
   } else if (cmd === "apply" && file) apply(file);
   else console.log("usage: node tools/examples.js candidates [out.json] | apply picks.json");
 }
-module.exports = { candidates };
+module.exports = { candidates, outdated };

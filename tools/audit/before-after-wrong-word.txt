@@ -1,4 +1,4 @@
-852 of 92216 distinct words changed (9319 uses)
+849 of 92216 distinct words changed (9305 uses)
 757	genere	geno, genere = to give birth to	=>	genus, generis = by/with/from the kind
 462	gen	geno, genere = (you) give birth to!	=>	Gen = Genesis
 218	instanti	insto, instare, institi = being at hand / pressing on	=>	instans, instantis = to/for the instant
@@ -149,7 +149,6 @@
 13	corum	corus, cori = the north-west wind (as the object)	=>	corus, cori = the kor (as the object)
 13	bruti	Brutus, Bruti = of Brutus	=>	brutus, bruta, brutum = brute
 12	gazam	gaza, gazae = the treasure (as the object)	=>	Gaza, Gazae = Gaza (as the object)
-12	ueneris	Venus, Veneris = of Venus	=>	venio, venire, veni, ventus = you will have come
 12	passa	pando, pandere, pandi, passus = (having been) spread out	=>	patior, pati, passus sum = having suffered
 12	iemini	eo, ire, ivi, itus = you all will be gone	=>	Jemini = Jemini
 12	manue	man = or manna	=>	Manue = Manue
@@ -575,12 +574,10 @@
 1	seritur	sero, serere, serui, sertus = he/she/it is (being) wreathed	=>	sero, serere, sevi, satus = he/she/it is (being) sown
 1	musitae	musitus = muse	=>	Musites, Musitae = Musites (as the subject)
 1	sati	satus, sata, satum = sprung	=>	satum, sati = of the measure
-1	boream	Boreas, Boreae = north wind (as the object)	=>	boreus, borea, boreum = northern
 1	papilionum	papilio, papilionis = of the butterflies	=>	papilio, papilionis = of the tents
 1	aggi	ago, agere, egi, actus = to be done	=>	Aggi = Aggites
 1	arada	aro, arare, aravi, aratus = (having been) plowed	=>	Arada = Arada
 1	elidad	elido, elidere, elisi, elisus = he/she/it may strike or dash out	=>	Elidad = Elidad
-1	uenere	Venus, Veneris = at/in Venus	=>	venio, venire, veni, ventus = they came (or: they have come)
 1	torrenti	torreo, torrere, torrui, tostus = parching	=>	torrens, torrentis = to/for the torrent
 1	repererit	reperio, reperire, repperi, repertus = he/she/it will have discovered	=>	reperio, reperire, reperi, repertus = he/she/it will have discovered
 1	efferas	effero, efferare, efferavi, efferatus = you make wild	=>	efferus, effera, efferum = savage

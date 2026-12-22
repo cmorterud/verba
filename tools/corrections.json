@@ -13511,6 +13511,53 @@
           "pos": "N"
         }
       ]
+    },
+    {
+      "word": {
+        "stem": "de",
+        "pos": "N",
+        "mean_starts": "goddess;"
+      },
+      "to": [
+        {
+          "stem": "De",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "deum"
+      ]
+    },
+    {
+      "word": {
+        "stem": "veni",
+        "pos": "V"
+      },
+      "to": [
+        {
+          "stem": "Venus",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "veneris",
+        "venere"
+      ]
+    },
+    {
+      "word": {
+        "stem": "bore",
+        "pos": "ADJ"
+      },
+      "to": [
+        {
+          "stem": "Bore",
+          "pos": "N"
+        }
+      ],
+      "forms": [
+        "boream"
+      ]
     }
   ]
 }

@@ -43,7 +43,7 @@ for (const w of words.values()) {
   if (w.trick) w.trickTo = r[0].trick.form || (r[0].trick.parts || []).join(" + ");
   if (!w.found) {
     // spelling variant? (ae/e/oe, ph/f, doubled letters, y/i, etc.)
-    const s = isName ? [] : en.suggest(w.n, { max: 3, budgetMs: 60 });
+    const s = isName ? [] : en.suggest(w.n, { max: 3, budgetMs: Infinity });
     w.variant = s.find((x) => x.cost === 0.5) || null;
     w.near = !w.variant && s.find((x) => x.cost <= 1) || null;
     w.cat = w.lower === 0 ? "name" : w.variant ? "spelling" : "word";

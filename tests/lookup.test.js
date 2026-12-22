@@ -378,3 +378,7 @@ for (const [form, english] of [
 test("lookup: a name is not a misspelling or a stem of another (Ahicam is not from Ahias)", () => {
   assert.strictEqual(en.analyze("Ahicam").length, 0);
 });
+test("lookup: a lower-case deum is still God, not a form of goddess", () => {
+  assert.strictEqual(first("deum").english, "God (as the object)");
+  assert.strictEqual(first("deus").english, "God (as the subject)");
+});

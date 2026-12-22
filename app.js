@@ -335,7 +335,7 @@ async function renderBible() {
       <input id="bq" type="search" placeholder="Filter the list" aria-label="Filter the list">
     </div>
     <div id="blist"></div>
-    <p class="note" style="margin-top:18px">Text: the site's Bible text (Hetzenauer's 1914 edition, read from its scan). To rerun after the dictionary or the text changes: <code>node tools/check_vulgate.js</code>, which writes this page's <code>vulgate-check.json</code>.</p>`;
+    <p class="note" style="margin-top:18px">Text: the site's Bible text (Hetzenauer's 1914 edition, read from its scan). To rerun after the dictionary or the text changes: <code>node tools/generate.js</code>, which writes this page's <code>vulgate-check.json</code>.</p>`;
   renderBList();
 }
 function renderBList() {

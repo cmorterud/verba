@@ -248,7 +248,7 @@ Same method, but Haiku could answer "don't know" (Cody preferred that to false c
 
 - Read by Haiku: 813 entries (3,543 uses). Fine: 362. Don't know: 223 (verses are names, split, or too few). Haiku proposed a fix: 228.
 - After Sonnet's check: both agree a listed meaning should come first: 162; both agree no listed meaning fits: 28 (not applied, new English needed); the headword is another word than the verses show: 29; disagree: 9.
-- Applied: 148 entries in `tools/corrections.json`. Before/after snapshot (`before-after-rare.txt`): 852 of 93,180 distinct words change (6,510 uses). Left of the 162: 14 not applied (tueor and lenio twin entries; mereor, whose test pins "earns"; fundus, recondo, competo, lividus, ambitio, luteus, frigo, celeuma, vacuitas on a second look).
+- Applied: 148 entries in `tools/corrections.json`. Before/after snapshot (`before-after-rare.txt`): 849 of 93,180 distinct words change (6,510 uses). Left of the 162: 14 not applied (tueor and lenio twin entries; mereor, whose test pins "earns"; fundus, recondo, competo, lividus, ambitio, luteus, frigo, celeuma, vacuitas on a second look).
 
 ### No listed meaning fits (both readers; for Cody)
 | Entry | Uses | Popup shows | English in the verses |
@@ -484,8 +484,8 @@ The review also turned up English spelling faults, fixed in `english.js`: "commi
 
 ## Words matched to the wrong entry (Dec 2026)
 
-The reads above set aside words whose verses show a different word from the one the popup opens. 852 of 92,216
-distinct words change (9,319 uses in the four texts); `before-after-wrong-word.txt`.
+The reads above set aside words whose verses show a different word from the one the popup opens. 849 of 92,216
+distinct words change (9,305 uses in the four texts); `before-after-wrong-word.txt`.
 
 - About 90 `yields` step a rare word back where a common one has the same form: genere is genus (not geno), instanti
   is the noun instans "instant", passus is patior, merces is "reward", libris is liber, facis is facio.
@@ -494,7 +494,7 @@ distinct words change (9,319 uses in the four texts); `before-after-wrong-word.t
   names (`n` in `data.json`) come first for a capitalized word, and a lower-case word prefers a common noun
   (`Engine.prototype.capitals`). A Bible name is never offered as the root of a misspelled or derived word.
 - Context tags in scg/tags and summa/tags that named a stepped-back reading were moved with `tools/tags/refresh.js`
-  (499 moved to the right word, 163 dropped).
+  (499 moved to the right word, 162 dropped).
 - Left as they are: words where both readings are real and the case of the first letter can't tell
   (Paulo, Festus, Felix, Aquila at the start of a sentence), and names broken in two in the Bible text itself
   ("Id umaeam" Ps 59:2, "Is maelitis", "Salpha ad"): these are faults of the text, not of the dictionary.

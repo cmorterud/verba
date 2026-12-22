@@ -14,7 +14,6 @@ if (cmd === "snap") {
   const out = {}, count = {}, spell = {};
   for (const name of T.NAMES) {
     const t = T.load(name);
-    for (const w of (t.words ? t.words : [])) {}
     const paras = t.books ? t.books.flatMap((x) => x.paras) : t.paras || [];
     for (const p of paras) for (const w of T.words(p.t)) { const n = Engine.norm(w); count[n] = (count[n] || 0) + 1; (spell[n] = spell[n] || {})[w] = (spell[n][w] || 0) + 1; }
   }
