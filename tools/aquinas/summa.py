@@ -63,11 +63,12 @@ def load_page(leaf):
         g = GUTTER_BY_HAND.get(leaf) or valley_gutter(page)
         if g is not None:
             page["layout"] = {"gutter": g, "by": "summa.py load_page"}
-    page = in_columns(page)
+    page = in_columns(page, headings_in_columns=leaf in SMALL_TYPE_LEAVES)
     fix = LINE_FIXES.get(str(leaf))
     return lines_by_hand(page, fix) if fix else page
 
 
+SMALL_TYPE_LEAVES = set()  # the Supplement's, from summa.json "small_type", loaded by load_config
 LINE_FIXES = {}  # sources/aquinas-st/summa-fixes.json "lines", loaded by load_config
 
 
@@ -292,6 +293,9 @@ def load_config():
     with open(os.path.join(os.path.dirname(CONFIG), "summa-fixes.json"), encoding="utf-8") as f:
         cfg["fixes"] = json.load(f)
     LINE_FIXES.update(cfg["fixes"].get("lines", {}))
+    for st in cfg["stretches"]:
+        if st.get("small_type"):
+            SMALL_TYPE_LEAVES.update(range(st["leaves"][0], st["leaves"][1] + 1))
     return cfg
 
 
@@ -501,6 +505,42 @@ def proper_case_opening(tokens, n=6):
         first = False
 
 
+# The opening word of a question's introduction as the OCR has it without its big initial, or
+# with it in capitals. None of the clipped forms is a word.
+OPENING_WORDS = {w[k:].upper().replace("Q", q): w for k in (0, 1) for q in "QG" for w in (
+    "Deinde", "Consequenter", "Post", "Postquam", "Postea", "Quia", "Quoniam", "Circa", "Consideratis",
+    "Praemissis")}
+
+
+def open_intro(q, by_hand):
+    """The opening of a question's introduction with its big initial, which the OCR misses
+    ("EINDE considerandum est") or takes for an ornament. by_hand: the openings read on the page
+    images where the OCR has less than that (summa-fixes.json "openings"): the words, their box,
+    and the first word after them; what the OCR has before that word goes. Returns whether the
+    question's opening by hand still fits its text."""
+    toks = q["intro"]
+
+    def reviewed(t):
+        rev = REVIEWED.get(f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}")
+        return rev["reading"] if rev else t["t"]
+    fix = by_hand.get(f"{SLUG[q['part']]}-{q['n']}")
+    if fix:
+        at = next((i for i, t in enumerate(toks[:12]) if fix["before"] in (letters(t["t"]), letters(reviewed(t)))), None)
+        if at is None:
+            return False
+        ocr = " ".join(t["ocr"] for t in toks[:at])
+        toks[:at] = [{"t": fix["text"], "ocr": ocr, "leaf": fix["leaf"], "bbox": fix["bbox"], "conf": None,
+                      "rule": "review", "by": fix["by"], "opening": True}]
+        return True
+    t = next((t for t in toks if LETTERS.search(reviewed(t))), None)
+    word = t and OPENING_WORDS.get(letters(reviewed(t)).upper())
+    if word and reviewed(t).rstrip(",") != word:
+        t["t"] = word + ("," if reviewed(t).endswith(",") else "")
+        t["rule"] = "case" if letters(t["ocr"]).upper() == word.upper() else "initial"
+        t["opening"] = True
+    return True
+
+
 def title_case(lines):
     """A heading in capitals ("UTRUM DEUS SIT IN OMNIBUS REBUS") as a sentence."""
     text = " ".join(lines)
@@ -612,6 +652,13 @@ def build_book(cfg):
                 book.q["numbered"] = v is not None
                 after = "quaestio"
                 ornament = "next"
+                continue
+            if what == "articulus" and after == "quaestio" and book.a is None and \
+                    re.search(r"ARTICULOS|DIVISA", text.upper()):
+                # "IN SEX ARTICULOS DIVISA" under the question's title, not an article's heading
+                d = declared_articles(text)
+                if d:
+                    book.q["declared"] = d
                 continue
             if what == "articulus":
                 _, v = heading_number(text, "ARTICULUS", "M")
@@ -765,7 +812,9 @@ def build_book(cfg):
                     proper_case_opening(toks)
                 elif book.sec is None:
                     # before "AD PRIMUM SIC PROCEDITUR": the rest of the heading
-                    if re.search(r"[Vv]idetur|[Vv]idelur", text):
+                    # (a question of one article has no introduction: "Deinde quaeritur de opere
+                    # sextae diei. Et videtur quod ...")
+                    if re.search(r"[Vv]idetur|[Vv]idelur|^Deinde (considerandum|quaeritur)", text):
                         rep["first_objection_unmarked"].append((leaf, text[:60]))
                         book.open_section("o1")
                     else:
@@ -873,7 +922,8 @@ def tokens_text(tokens):
         if not text:
             continue
         key = f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}"
-        rev, key2 = REVIEWED.get(key), None
+        # (the opening word of an introduction is settled already, by open_intro)
+        rev, key2 = None if t.get("opening") else REVIEWED.get(key), None
         if pending is not None and not WORD.search(text):
             continue  # the hyphen mark at the line end, between the two halves
         if pending is not None:
@@ -1009,6 +1059,8 @@ def cmd_build():
             title = "Prologus" if q["n"] == 0 else sentence_case(q["title"], proper)
             out = {"part": slug, "q": q["n"], "title": title, "arts": []}
             if q["intro"]:
+                if not open_intro(q, cfg["fixes"].get("openings", {})):
+                    book.report["opening_not_found"].append((pid, q["n"], q["intro"][0]["leaf"]))
                 out["intro"], words["i"] = tokens_text(q["intro"])
             for a in q["arts"]:
                 art = {"n": a["n"], "title": sentence_case(a["title"], proper) if a["title"] else "", "secs": []}
@@ -1081,6 +1133,7 @@ def write_report(book):
         "article_heading_from_first_line": "Articles started from 'AD n-UM SIC PROCEDITUR' with no heading read",
         "article_from_section_order": "Articles started because an objection followed the replies (heading and first line not read)",
         "first_objection_unmarked": "Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur quod'",
+        "opening_not_found": "Questions whose opening words read on the page image no longer fit the text: part, question, leaf",
         "ornament_dropped": "Words dropped as part of a big initial's ornament",
     }
     for k, v in sorted(rep.items(), key=lambda kv: kv[0]):

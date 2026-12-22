@@ -5,11 +5,11 @@ place the separation or the structure step was unsure of, for review against the
 
 | part | questions | articles | expected questions | expected articles |
 |---|---|---|---|---|
-| 1 | 119 | 585 | 119 | 584 |
+| 1 | 119 | 584 | 119 | 584 |
 | 1-2 | 114 | 619 | 114 | 619 |
 | 2-2 | 189 | 917 | 189 | 917 |
 | 3 | 90 | 547 | 90 | 549 |
-| suppl | 99 | 459 | 99 |  |
+| suppl | 99 | 452 | 99 |  |
 
 ### article_count (7)
 
@@ -23,7 +23,7 @@ Questions whose article count differs from the count their heading declares (IN 
 - 3, 65, 4, 3, 80080
 - 3, 80, 12, 13, 80252
 
-### article_from_section_order (34)
+### article_from_section_order (21)
 
 Articles started because an objection followed the replies (heading and first line not read)
 
@@ -45,24 +45,11 @@ Articles started because an objection followed the replies (heading and first li
 - 3, 67, 3, ('o', None), 80107, 2. PRAETEREA, baptizare pertinet ad officium
 - 3, 80, 11, ('o', None), 80267, 2. PRAETEREA, cuilibet licet abstinere ab his
 - 3, 80, 12, ('o', None), 80268, 2. PRAETEREA, ad perfectionem huius sacra-
-- suppl, 17, 2, ('o', None), 80494, 3. PRAETEREA, ad id quod aliquis habet ex seipso, 
-- suppl, 17, 3, ('o', None), 80495, 2. PRAETEREA, claves in collatione ordinis conferu
 - suppl, 21, 1, ('o', None), 80503, 2. PRAETEREA, Ecclesia militans debet imitari triu
-- suppl, 29, 2, ('o', None), 80514, 2. PRAETEREA, si non esset unum sacramentum, tunc,
-- suppl, 49, 1, ('o', None), 80553, 2. PRAETEREA, coniunctio Christi ad Ecclesiam, qua
 - suppl, 63, 1, ('o', None), 80589, 2. PRAETEREA, in omni sacramento adhibetur aliqua
-- suppl, 71, 3, ('o', None), 80612, 2. PRAETEREA, sicut Augustinus * dicit, in littera
-- suppl, 71, 6, ('o', None), 80615, 2. PRAETEREA, poena purgatorii est poena finita." 
-- suppl, 71, 7, ('o', None), 80615, 2. PRAETEREA, in littera * habetur ex verbis Augus
-- suppl, 71, 9, ('o', None), 80616, 2. PRAETEREA, Gregorius istis tribus connumerat ie
-- suppl, 71, 10, ('o', None), 80617, 2. PRAETEREA, meritum totius Ecclesiae est efficac
-- suppl, 71, 12, ('o', None), 80618, 2. PRAETEREA, sicut in littera * dicitur, secundum
 - suppl, 94, 3, ('o', None), 80687, 2. PRAETEREA, beati in patria erunt summe Deo con-
-- suppl, 97, 6, ('o', None), 80702, 2. PRAETEREA, Gregorius dicit, XV Moral. *, expone
-- suppl, 99, 2, ('sc',), 80712, SED coNTRA EsT quod Augustinus dicit, in quodam Se
-- suppl, 99, 6, ('sc',), 80714, . SED coNTRA, poena purgatorii est gravior quam po
 
-### article_heading_from_first_line (50)
+### article_heading_from_first_line (40)
 
 Articles started from 'AD n-UM SIC PROCEDITUR' with no heading read
 
@@ -102,27 +89,15 @@ Articles started from 'AD n-UM SIC PROCEDITUR' with no heading read
 - 3, 80, 8, 8, 80262
 - 3, 80, 9, 9, 80264
 - 3, 80, 10, 10, 80265
-- suppl, 10, 3, 4, 80482
 - suppl, 21, 2, 3, 80503
-- suppl, 29, 3, 2, 80514
 - suppl, 49, 5, 6, 80556
-- suppl, 71, 4, 4, 80613
-- suppl, 71, 5, 5, 80613
-- suppl, 71, 8, 8, 80616
-- suppl, 71, 11, None, 80617
-- suppl, 71, 13, 13, 80619
-- suppl, 71, 14, 14, 80619
 - suppl, 82, 3, 4, 80649
 - suppl, 91, 2, 3, 80675
-- suppl, 97, 7, 7, 80703
-- suppl, 99, 3, 4, 80712
 
-### article_number_jump (45)
+### article_number_jump (31)
 
 
 
-- 1, 61, 3, 3, 10117
-- 1, 61, 4, 4, 10118
 - 2-2, 45, 0, 2, 40388
 - 2-2, 45, 1, 3, 40389
 - 2-2, 45, 2, 4, 40390
@@ -140,34 +115,22 @@ Articles started from 'AD n-UM SIC PROCEDITUR' with no heading read
 - 3, 52, 4, 6, 70555
 - 3, 52, 5, 7, 70556
 - 3, 52, 6, 8, 70557
-- suppl, 10, 1, 4, 80482
-- suppl, 10, 2, 2, 80482
-- suppl, 10, 3, 3, 80482
-- suppl, 10, 5, 5, 80482
-- suppl, 29, 0, 2, 80513
-- suppl, 29, 3, 3, 80514
-- suppl, 29, 4, 4, 80515
-- suppl, 29, 5, 5, 80515
-- suppl, 29, 6, 6, 80516
-- suppl, 29, 7, 7, 80516
-- suppl, 29, 8, 8, 80516
-- suppl, 29, 9, 9, 80517
 - suppl, 52, 0, 2, 80560
 - suppl, 52, 1, 3, 80560
 - suppl, 52, 2, 4, 80561
 - suppl, 94, 1, 3, 80686
 - suppl, 99, 5, 1, 80711
 - suppl, 99, 6, 2, 80711
+- suppl, 99, 7, 3, 80712
 - suppl, 99, 8, 4, 80712
-- suppl, 99, 9, 3, 80712
-- suppl, 99, 11, 5, 80713
-- suppl, 99, 12, 6, 80713
-- suppl, 99, 14, 8, 80714
-- suppl, 99, 15, 7, 80714
-- suppl, 99, 16, 1, 80715
-- suppl, 99, 17, 2, 80716
+- suppl, 99, 9, 5, 80713
+- suppl, 99, 10, 6, 80713
+- suppl, 99, 11, 7, 80714
+- suppl, 99, 12, 8, 80714
+- suppl, 99, 13, 1, 80715
+- suppl, 99, 14, 2, 80716
 
-### first_objection_unmarked (351)
+### first_objection_unmarked (359)
 
 Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur quod'
 
@@ -186,8 +149,8 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 506, BOD TERTIUM sIC PROCEDITUR. Videtur quod
 - 10110, ( lectio enim electiva videtur esse amor
 - 10174, (0D TERTIUM sic PROCEDITUR. Videtur quod
-- 10192, W tae diei. Et videtur quod inconvenienter
-- 10194, videtur quod inconvenienter describatur.
+- 10192, Deinde considerandum est de opere quin-
+- 10194, Deinde quaeritur de opere sextae diei. Et
 - 10254, OD QUINTUM siC PROCEDITUR. Videtur quod
 - 10274, potentia ad intelligibilia, videtur quod non debeat
 - 10277, mundum. Ergo videtur quod intellectus agens
@@ -357,6 +320,7 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 80493, .A D SECUNDUM sIC PROCEDITUR. Videtur quod sancti ho-
 - 80493, a TERTIUM SIC PROCEDITUR. Videtur quod etiam ange-
 - 80494, AD SECUNDUM SIC PROCEDITUR. Videtur quod clavis non
+- 80495, A TERTIUM SIC PROCEDITUR. Videtur quod non sint duae
 - 80496, AL SECUNDUM sIC PROCEDITUR. Videtur quod sacerdos
 - 80499, A TERTIUM SIC PROCEDITUR. Videtur quod non soli sa-
 - 80500, A SEXTUM SIC PROCEDITUR. Videtur quod schismatici et
@@ -372,6 +336,7 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 80511, . PRIMUM SIC PROCEDITUR. Videtur quod indulgentia va-
 - 80512, A D QUARTUM SIC PROGEDITUR. Videtur quod indulgentia
 - 80512, n PRIMUM SIC PROCEDITUR, Videtur quod non debeat
+- 80513, A TERTIUM sIC PROCEDITUR. Videtur quod mulieribus
 - 80516, A SEPTIMUM SIC PROCEDITUR. Videtur quod hoc sacra-
 - 80518, A D TERTIUM sIC PROCEDITUR. Videtur quod hoc sacra-
 - 80519, AL SECUNDUM sIc PROCEDITUR. Videtur quod diaconi pos-
@@ -396,6 +361,7 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 80546, A PRIMUM SIC PROCEDITUR. Videtur quod consensus non
 - 80548, D QUINTUM sIc PROCEDITUR. Videtur quod consensus
 - 80548, A PRIMUM SIC PROCEDITUR. Videtur quod iuramentum
+- 80553, A D SECUNDUM sic PROcEDrTUR. Videtur quod insufficienter
 - 80557, A D PRIMUM SIC PROCEDITUR. Videtur quod error non de-
 - 80561, AP QUARTUM SIC PROCEDITUR. Videtur quod filii debeant
 - 80561, A PRIMUM sIC PROCEDITUR. Videtur quod per obligatio-
@@ -450,6 +416,11 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 80608, A SECUNDUM SIC PROCEDITUR. Videtur quod in anima
 - 80609, A TERTIUM SIC PROCEDITUR. Videtur quod anima sepa-
 - 80611, A PRIMUM SIC PROCEDITUR. Videtur quod suffragia per
+- 80615, AD SEXTUM sIC PROCEDITUR. Videtur quod nec etiam exi-
+- 80615, n SEPTIMUM SIC PROCEDITUR. Videtur quod suffragia
+- 80616, A NONUM sIC PROCEDITUR. Videtur quod non solum
+- 80617, A? DECIMUM SIC PROCEDITUR. Videtur quod indulgentiae
+- 80618, A DUODECIMUM SIC PROCEDITUR. Videtur quod suffragia 7o
 - 80621, a0 A D TERTIUM SIC PROCEDITUR. Videtur quod orationes san-
 - 80622, Ab PRIMUM SIC PROCEDITUR. Videtur quod adventum
 - 80624, A SECUNDUM SIC PROCEDITUR. Videtur quod haec pur-
@@ -492,7 +463,7 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 80673, D SECUNDUM sIcC PROCEDITUR. Videtur quod motus corpo-
 - 80676, AD QUARTUM SIC PROCEDITUR. Videtur quod elementa non
 - 80677, A GUINTUM SIC PROCEDITUR. Videtur quod plantae et alia
-- 80681, dium sub quo videtur. Et hoc est quod perficit visum ad
+- 80681, AD SECUNDUM sIC PROCEDITUR. Videtur quod sancti post
 - 80685, A SECUNDUM SIC PROCEDITUR. Videtur quod beatitudinis
 - 80686, AP SECUNDUM SIC PROCEDITUR. Videtur quod beati mise-
 - 80687, AD PRIMUM SIC PROCEDITUR. Videtur quod non sint po-
@@ -519,11 +490,11 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 80711, A SECUNDUM SIC PROCEDITUR. Videtur quod non sit
 - 80713, A QUINTUM SIC PROCEDITUR. Videtur quod animae in
 - 80713, A SEXTUM sIC PROCEDITUR. Videtur quod per poenam
-- 80714, A OCTAVUM sIC PROCEDITUR. Videtur quod ab illa poena
 - 80714, j. SEPTIMUM SIC PROCEDITUR. Videtur quod ignis pur-
+- 80714, A OCTAVUM sIC PROCEDITUR. Videtur quod ab illa poena
 - 80715, A PRIMUM SIC PROCEDITUR. Videtur quod peccato ori-
 
-### heading_in_text (163)
+### heading_in_text (144)
 
 
 
@@ -670,26 +641,7 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 80268, UTRUM LICEAT SUMERE CORPUS DOMINI SINE SANGUINE
 - 80268, IV Sent., dist. xi, qu. mr, art. 2, quó 2; n Ioan., cap. vi, lect. vit
 - 80268, D DUODECIMUM SIC PROCEDITUR. Videtur
-- 80494, 2. PRAETEREA, clavis est ad aperiendum et claudendum. 5 . 2. PRAETEREA
-- 80513, SOLEMNIS POENITENTIAE
-- 80553, ART. II. UTRUM SUFFICIENTER BONA MATRIMONII ASSIGNENTUR ,, tinet ad fi
-- 80567, * Exod. cap. xx, visitaturum in filiis comminatur *. — Tum quia in qua
-- 80612, Quod etiam per Dionysium patet, in ult. cap. * Eccles. 65 quireret sui
-- 80613, FACIENTIBUS PROSINT
-- 80615, IN PURGATORIO
-- 80615, IN LIMBO EXISTENTIBUS
-- 80615, 2. PRAETEREA, Dionysius dicit, vrr cap. * Eccles. Hier., 6;
-- 80616, SANCTIS EXISTENTIBUS IN PATRIA
-- 80616, ET SACRIFICIO ALTARIS, ET ELEEMOSYNIS
-- 80616, ANIMAE DEFUNCTORUM IUVENTUR; VEL EIS IUVENTUR PRAECIPUE
-- 80617, ETIAM MORTUIS PROSINT
-- 80618, MAGIS PROFICIANT EI PRO GUO FIUNT QUAM ALIIS
-- 80619, VALEANT SINGULIS AC SI PRO UNOGUOGUE SPECIALITER FIERENT
-- 80619, PRO GUIBUS SPECIALIA NON FIUNT, GUANTUM ILLIS
-- 80619, PRO GUIBUS FIUNT VALENT SPECIALIA ET COMMUNIA SIMUL
-- 80702, , A
 - 80711, SANCTI THOMAE AQUINATIS
-- 80714, AD GUINTUM DICENDUM quod, quamvis veniale ex pro- 4» venialium per lig
 
 ### missed_article_heading (47)
 
@@ -982,7 +934,7 @@ Places where Cajetan's type follows Thomas's for 10 lines without a 'Commentaria
 - suppl, 98, 80703
 - suppl, 99, 80707
 
-### no_respondeo (125)
+### no_respondeo (112)
 
 Articles with no RESPONDEO found: part, question, article, leaf
 
@@ -990,7 +942,6 @@ Articles with no RESPONDEO found: part, question, article, leaf
 - 1, 26, 3, 321
 - 1, 27, 3, 329
 - 1, 48, 6, 515
-- 1, 61, 1, 10116
 - 1, 65, 4, 10162
 - 1, 84, 1, 10323
 - 1, 105, 5, 10487
@@ -1090,29 +1041,17 @@ Articles with no RESPONDEO found: part, question, article, leaf
 - 3, 84, 1, 80310
 - 3, 85, 1, 80323
 - 3, 87, 1, 80339
-- suppl, 3, 3, 80468
 - suppl, 8, 4, 80476
 - suppl, 8, 6, 80478
-- suppl, 10, 4, 80482
-- suppl, 17, 1, 80494
-- suppl, 17, 3, 80494
-- suppl, 29, 4, 80514
+- suppl, 17, 2, 80494
 - suppl, 40, 6, 80536
 - suppl, 63, 2, 80589
-- suppl, 66, 1, 80596
 - suppl, 67, 1, 80598
 - suppl, 70, 1, 80607
-- suppl, 71, 2, 80612
-- suppl, 71, 7, 80615
-- suppl, 72, 1, 80620
 - suppl, 75, 1, 80629
-- suppl, 97, 6, 80702
 - suppl, 99, 1, 80707
-- suppl, 99, 4, 80712
-- suppl, 99, 3, 80712
-- suppl, 99, 8, 80714
 
-### no_sed_contra (209)
+### no_sed_contra (200)
 
 Articles with no SED CONTRA found: part, question, article, leaf
 
@@ -1129,7 +1068,6 @@ Articles with no SED CONTRA found: part, question, article, leaf
 - 1, 47, 1, 503
 - 1, 52, 1, 10030
 - 1, 58, 7, 10100
-- 1, 61, 1, 10116
 - 1, 65, 4, 10162
 - 1, 69, 1, 10184
 - 1, 70, 1, 10187
@@ -1279,15 +1217,12 @@ Articles with no SED CONTRA found: part, question, article, leaf
 - 3, 84, 6, 80317
 - 3, 87, 2, 80341
 - 3, 87, 3, 80343
-- suppl, 3, 3, 80468
 - suppl, 7, 1, 80474
 - suppl, 9, 4, 80481
-- suppl, 10, 4, 80482
 - suppl, 12, 3, 80486
-- suppl, 17, 1, 80494
-- suppl, 17, 3, 80494
+- suppl, 17, 2, 80494
 - suppl, 21, 1, 80502
-- suppl, 29, 3, 80514
+- suppl, 28, 3, 80513
 - suppl, 29, 9, 80517
 - suppl, 32, 6, 80520
 - suppl, 34, 2, 80522
@@ -1306,8 +1241,7 @@ Articles with no SED CONTRA found: part, question, article, leaf
 - suppl, 66, 2, 80596
 - suppl, 66, 5, 80598
 - suppl, 70, 1, 80607
-- suppl, 71, 4, 80612
-- suppl, 71, 10, 80616
+- suppl, 71, 9, 80616
 - suppl, 73, 3, 80623
 - suppl, 74, 8, 80628
 - suppl, 74, 9, 80628
@@ -1319,14 +1253,10 @@ Articles with no SED CONTRA found: part, question, article, leaf
 - suppl, 96, 4, 80693
 - suppl, 96, 11, 80699
 - suppl, 96, 12, 80699
-- suppl, 97, 6, 80702
-- suppl, 99, 4, 80712
-- suppl, 99, 3, 80712
-- suppl, 99, 7, 80714
 - suppl, 99, 1, 80715
 - suppl, 99, 2, 80716
 
-### no_title (349)
+### no_title (326)
 
 Articles whose title (UTRUM ...) was not read
 
@@ -1647,71 +1577,30 @@ Articles whose title (UTRUM ...) was not read
 - 3, 86, 3, 80334
 - 3, 87, 4, 80344
 - suppl, 6, 3, 80472
-- suppl, 10, 4, 80482
-- suppl, 17, 3, 80494
-- suppl, 17, 4, 80495
 - suppl, 21, 2, 80503
 - suppl, 21, 3, 80503
-- suppl, 29, 3, 80514
-- suppl, 29, 4, 80514
-- suppl, 49, 2, 80553
 - suppl, 49, 6, 80556
 - suppl, 55, 3, 80568
 - suppl, 63, 2, 80589
-- suppl, 71, 4, 80612
-- suppl, 71, 5, 80613
-- suppl, 71, 6, 80613
-- suppl, 71, 7, 80615
-- suppl, 71, 8, 80615
-- suppl, 71, 9, 80616
-- suppl, 71, 10, 80616
-- suppl, 71, 11, 80617
-- suppl, 71, 12, 80617
-- suppl, 71, 13, 80618
-- suppl, 71, 14, 80619
-- suppl, 71, 15, 80619
 - suppl, 82, 4, 80649
 - suppl, 91, 3, 80675
 - suppl, 94, 4, 80687
 - suppl, 95, 2, 80688
-- suppl, 97, 7, 80702
-- suppl, 97, 8, 80703
-- suppl, 99, 3, 80712
-- suppl, 99, 4, 80712
-- suppl, 99, 7, 80714
 
 ### ornament_dropped (5)
 
 Words dropped as part of a big initial's ornament
 
+- 10192, W
 - 10218, I
+- 20017, I
 - 40114, D
 - 70548, )
-- 80468, D
-- 80468, A
 
-### repeated_article_heading (42)
+### repeated_article_heading (9)
 
 
 
-- 1, 51, 1, 10024
-- 1, 52, 1, 10030
-- 1, 55, 1, 10064
-- 1, 56, 1, 10072
-- 1, 60, 1, 10108
-- 1, 65, 1, 10158
-- 1, 73, 1, 10196
-- 1, 75, 1, 10204
-- 1, 77, 1, 10246
-- 1, 78, 1, 10260
-- 1, 79, 1, 10268
-- 1, 81, 1, 10298
-- 1, 88, 1, 10374
-- 1, 91, 1, 10402
-- 1, 108, 1, 10506
-- 1, 109, 1, 10518
-- 1, 115, 1, 10550
-- 1-2, 67, 1, 20450
 - 2-2, 107, 4, 50440
 - 2-2, 128, 1, 60094
 - 2-2, 128, 1, 60095
@@ -1720,24 +1609,9 @@ Words dropped as part of a big initial's ornament
 - 3, 80, 10, 80265
 - 3, 80, 11, 80267
 - 3, 80, 12, 80268
-- suppl, 17, 3, 80495
-- suppl, 28, 2, 80513
-- suppl, 29, 2, 80514
-- suppl, 71, 4, 80613
-- suppl, 71, 5, 80613
-- suppl, 71, 6, 80615
-- suppl, 71, 7, 80615
-- suppl, 71, 8, 80616
-- suppl, 71, 9, 80616
-- suppl, 71, 10, 80617
-- suppl, 71, 11, 80617
-- suppl, 71, 12, 80618
-- suppl, 71, 13, 80619
-- suppl, 71, 14, 80619
 - suppl, 94, 3, 80687
-- suppl, 97, 7, 80703
 
-### repeated_section (10)
+### repeated_section (6)
 
 Articles where a section key repeats (two objections read as the first, a merged article)
 
@@ -1746,9 +1620,5 @@ Articles where a section key repeats (two objections read as the first, a merged
 - 2-2, 61, 1, 50066, ['o1', 'o2', 'o3', 'o4', 'o5', 'sc', 'r', 'ad1', 'ad2', 'ad3', 'ad4', 'ad5', 'ad1', 'ad2', 'ad3']
 - 3, 46, 5, 70497, ['o1', 'o2', 'sc', 'r', 'ad1', 'ad2', 'ad3', 'ad1', 'ad2', 'ad3', 'ad4', 'ad5', 'ad6']
 - 3, 65, 3, 80083, ['o1', 'o2', 'o3', 'o4', 'sc', 'r', 'ad1', 'ad3', 'ad4', 'r', 'ad1', 'ad2', 'ad3']
-- suppl, 10, 1, 80481, ['o1', 'o2', 'sc', 'r', 'ad1', 'ad2', 'ad1', 'ad2']
-- suppl, 28, 2, 80513, ['o1', 'o2', 'sc', 'r', 'ad1', 'ad2', 'r', 'ad1', 'ad2', 'ad3']
 - suppl, 69, 3, 80604, ['o1', 'o2', 'o3', 'sc', 'sc2', 'sc3', 'r', 'ad1', 'ad2', 'ad3', 'ad2', 'ad3']
-- suppl, 71, 8, 80615, ['o1', 'sc', 'r', 'r', 'ad1', 'ad2']
-- suppl, 74, 3, 80625, ['o1', 'o2', 'o3', 'sc', 'sc2', 'r', 'ad1', 'ad2', 'ad3', 'ad3']
 

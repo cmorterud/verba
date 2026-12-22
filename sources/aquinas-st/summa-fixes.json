@@ -1,5 +1,5 @@
 {
-  "about": "Hand fixes for tools/aquinas/summa.py, checked on the page images. question_numbers: leaf -> the number of the question whose heading is on that leaf, where the OCR misread the ordinal. lines: leaf -> \"drop\" (boxes on the page that hold no text of Thomas's: show-through from the back of the leaf, the editors' notes) and \"read\" (printed lines read by eye from the page image, where the OCR lost or garbled them: the column, the line's box, its text without the marks for the notes).",
+  "about": "Hand fixes for tools/aquinas/summa.py, checked on the page images. question_numbers: leaf -> the number of the question whose heading is on that leaf, where the OCR misread the ordinal. lines: leaf -> \"drop\" (boxes on the page that hold no text of Thomas's: show-through from the back of the leaf, the editors' notes) and \"read\" (printed lines read by eye from the page image, where the OCR lost or garbled them: the column, the line's box, its text without the marks for the notes). openings: the first words of a question's introduction, read by eye where the OCR lost more than the big initial: \"text\" and its box, and \"before\", the word that follows them.",
   "question_numbers": {
     "70548": 52
   },
@@ -977,6 +977,2614 @@
           "text": "propter distantiam temporis et loci. Similiter"
         }
       ]
+    },
+    "23": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            492,
+            1862,
+            1284,
+            1912
+          ],
+          "text": "Quia catholicae veritatis doctor non"
+        }
+      ]
+    },
+    "20017": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            586,
+            1995,
+            1352,
+            2045
+          ],
+          "text": "Quia, sicut Damascenus dicit, homo"
+        }
+      ]
+    },
+    "70061": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            605,
+            1795,
+            1383,
+            1843
+          ],
+          "text": "Quia Salvator noster Dominus Iesus"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            618,
+            1846,
+            1383,
+            1893
+          ],
+          "text": "Christus, teste Angelo, populum"
+        }
+      ]
+    },
+    "40053": {
+      "drop": [
+        [
+          780,
+          1767,
+          816,
+          1772
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            560,
+            1612,
+            1318,
+            1662
+          ],
+          "text": "Post communem considerationem de"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            560,
+            1665,
+            1320,
+            1714
+          ],
+          "text": "virtutibus et vitiis et aliis ad mate-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            560,
+            1717,
+            1318,
+            1766
+          ],
+          "text": "riam moralem pertinentibus, necesse"
+        }
+      ]
+    },
+    "10545": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            291,
+            888,
+            1532,
+            944
+          ],
+          "text": "Deinde considerandum est de impugnatione"
+        }
+      ]
+    },
+    "30084": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            379,
+            692,
+            1440,
+            740
+          ],
+          "text": "Deinde considerandum est de causis exteriori-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            460,
+            746,
+            1440,
+            796
+          ],
+          "text": "bus peccati. Et primo, ex parte Dei; secun-"
+        }
+      ]
+    },
+    "20337": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            333,
+            734,
+            1386,
+            778
+          ],
+          "text": "Deinde considerandum est de causa habituum."
+        },
+        {
+          "block": "left",
+          "bbox": [
+            410,
+            785,
+            1388,
+            833
+          ],
+          "text": "Et primo, quantum ad generationem ipso-"
+        }
+      ]
+    },
+    "50400": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            385,
+            796,
+            1440,
+            848
+          ],
+          "text": "Deinde, post religionem, considerandum est"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            463,
+            852,
+            1440,
+            903
+          ],
+          "text": "de pietate. Cuius opposita vitia ex ipsius"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            436,
+            1008,
+            1209,
+            1060
+          ],
+          "text": "Primo: ad quos pietas se extendat."
+        }
+      ]
+    },
+    "70371": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            211,
+            828,
+            1267,
+            880
+          ],
+          "text": "Deinde considerandum est de annuntiatione"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            290,
+            884,
+            660,
+            930
+          ],
+          "text": "Beatae Virginis."
+        }
+      ]
+    },
+    "10194": {
+      "drop": [
+        [
+          1753,
+          620,
+          2304,
+          666
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            1256,
+            620,
+            2304,
+            666
+          ],
+          "text": "DE OPERE SEXTAE DIEI"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            670,
+            972,
+            1758,
+            1029
+          ],
+          "text": "Deinde quaeritur de opere sextae diei. Et"
+        }
+      ]
+    },
+    "10192": {
+      "drop": [
+        [
+          1731,
+          582,
+          2323,
+          641
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            1256,
+            583,
+            2323,
+            629
+          ],
+          "text": "DE OPERE QUINTAE DIEI"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            755,
+            845,
+            1755,
+            895
+          ],
+          "text": "Deinde considerandum est de opere quin-"
+        }
+      ]
+    },
+    "80513": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            512,
+            2592,
+            1212,
+            2627
+          ],
+          "text": "ART. III. UTRUM SIT CONVENIENS RITUS"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1534,
+            3084,
+            2431,
+            3119
+          ],
+          "text": "ART. I. UTRUM EXTREMA UNCTIO SIT SACRAMENTUM"
+        }
+      ]
+    }
+  },
+  "openings": {
+    "ia-3": {
+      "text": "Cognito",
+      "before": "de",
+      "leaf": 53,
+      "bbox": [
+        267,
+        824,
+        507,
+        861
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-4": {
+      "text": "Post considerationem",
+      "before": "divinae",
+      "leaf": 68,
+      "bbox": [
+        262,
+        856,
+        822,
+        893
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-17": {
+      "text": "Deinde",
+      "before": "quaeritur",
+      "leaf": 236,
+      "bbox": [
+        329,
+        840,
+        544,
+        889
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-23": {
+      "text": "Post",
+      "before": "considerationem",
+      "leaf": 289,
+      "bbox": [
+        301,
+        840,
+        466,
+        878
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-26": {
+      "text": "Ultimo",
+      "before": "autem",
+      "leaf": 319,
+      "bbox": [
+        256,
+        956,
+        506,
+        996
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-28": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 336,
+      "bbox": [
+        291,
+        854,
+        506,
+        891
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-31": {
+      "text": "Post",
+      "before": "haec",
+      "leaf": 361,
+      "bbox": [
+        264,
+        888,
+        429,
+        924
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-36": {
+      "text": "Post",
+      "before": "haec",
+      "leaf": 393,
+      "bbox": [
+        275,
+        837,
+        440,
+        873
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-39": {
+      "text": "Post",
+      "before": "ea",
+      "leaf": 414,
+      "bbox": [
+        327,
+        864,
+        492,
+        889
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-48": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 508,
+      "bbox": [
+        324,
+        790,
+        539,
+        827
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-53": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 10040,
+      "bbox": [
+        549,
+        857,
+        949,
+        901
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-57": {
+      "text": "Deinde",
+      "before": "quaeritur",
+      "leaf": 10079,
+      "bbox": [
+        348,
+        983,
+        563,
+        1040
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-58": {
+      "text": "Post",
+      "before": "haec",
+      "leaf": 10090,
+      "bbox": [
+        551,
+        1011,
+        716,
+        1051
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-62": {
+      "text": "Consequenter",
+      "before": "investigandum",
+      "leaf": 10120,
+      "bbox": [
+        548,
+        933,
+        948,
+        987
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-69": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 10184,
+      "bbox": [
+        621,
+        815,
+        836,
+        858
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-74": {
+      "text": "Deinde",
+      "before": "quaeritur",
+      "leaf": 10199,
+      "bbox": [
+        328,
+        885,
+        543,
+        939
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-76": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 10218,
+      "bbox": [
+        554,
+        922,
+        769,
+        963
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-96": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 10438,
+      "bbox": [
+        545,
+        862,
+        760,
+        905
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-105": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 10483,
+      "bbox": [
+        308,
+        823,
+        523,
+        867
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-110": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 10522,
+      "bbox": [
+        550,
+        905,
+        765,
+        948
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "ia-113": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 10537,
+      "bbox": [
+        295,
+        950,
+        510,
+        993
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-1": {
+      "text": "Ubi",
+      "before": "primo",
+      "leaf": 20018,
+      "bbox": [
+        348,
+        799,
+        488,
+        848
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-8": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 20080,
+      "bbox": [
+        371,
+        829,
+        586,
+        867
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-10": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 20095,
+      "bbox": [
+        340,
+        753,
+        555,
+        791
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-15": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 20122,
+      "bbox": [
+        401,
+        805,
+        616,
+        843
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-16": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 20126,
+      "bbox": [
+        383,
+        840,
+        598,
+        877
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-18": {
+      "text": "Post",
+      "before": "hoc",
+      "leaf": 20139,
+      "bbox": [
+        313,
+        775,
+        478,
+        811
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-21": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 20176,
+      "bbox": [
+        352,
+        776,
+        567,
+        829
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-22": {
+      "text": "Post",
+      "before": "hoc",
+      "leaf": 20180,
+      "bbox": [
+        364,
+        768,
+        529,
+        804
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-23": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 20185,
+      "bbox": [
+        336,
+        782,
+        551,
+        819
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-24": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 20191,
+      "bbox": [
+        360,
+        785,
+        575,
+        832
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-25": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 20195,
+      "bbox": [
+        306,
+        801,
+        521,
+        839
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-26": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 20200,
+      "bbox": [
+        345,
+        710,
+        745,
+        747
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-27": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 20204,
+      "bbox": [
+        378,
+        711,
+        593,
+        750
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-28": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 20209,
+      "bbox": [
+        356,
+        770,
+        571,
+        821
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-40": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 20277,
+      "bbox": [
+        322,
+        819,
+        722,
+        857
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-45": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 20299,
+      "bbox": [
+        332,
+        713,
+        547,
+        751
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-55": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 20361,
+      "bbox": [
+        369,
+        737,
+        769,
+        774
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-71": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 30011,
+      "bbox": [
+        265,
+        1638,
+        665,
+        1676
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-73": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 30033,
+      "bbox": [
+        311,
+        727,
+        526,
+        764
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-78": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 30079,
+      "bbox": [
+        261,
+        717,
+        476,
+        755
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-80": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 30090,
+      "bbox": [
+        352,
+        699,
+        567,
+        736
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-83": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 30108,
+      "bbox": [
+        373,
+        699,
+        588,
+        746
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-84": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 30113,
+      "bbox": [
+        292,
+        749,
+        507,
+        785
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-86": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 30126,
+      "bbox": [
+        327,
+        680,
+        542,
+        718
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-93": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 30170,
+      "bbox": [
+        305,
+        675,
+        520,
+        712
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-99": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 30207,
+      "bbox": [
+        315,
+        663,
+        530,
+        709
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-102": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 30236,
+      "bbox": [
+        321,
+        633,
+        536,
+        671
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-103": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 30260,
+      "bbox": [
+        304,
+        679,
+        519,
+        717
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-104": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 30266,
+      "bbox": [
+        312,
+        669,
+        712,
+        708
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iaiiae-109": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 30297,
+      "bbox": [
+        267,
+        732,
+        667,
+        770
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-2": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40074,
+      "bbox": [
+        435,
+        699,
+        650,
+        736
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-6": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40109,
+      "bbox": [
+        300,
+        691,
+        515,
+        730
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-9": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40122,
+      "bbox": [
+        390,
+        689,
+        605,
+        727
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-10": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 40126,
+      "bbox": [
+        401,
+        668,
+        801,
+        705
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-11": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40145,
+      "bbox": [
+        280,
+        652,
+        495,
+        690
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-12": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40151,
+      "bbox": [
+        293,
+        645,
+        508,
+        683
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-13": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40155,
+      "bbox": [
+        291,
+        625,
+        506,
+        663
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-14": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40160,
+      "bbox": [
+        440,
+        670,
+        655,
+        708
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-15": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40166,
+      "bbox": [
+        418,
+        637,
+        633,
+        674
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-18": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40182,
+      "bbox": [
+        398,
+        713,
+        613,
+        750
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-23": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 40211,
+      "bbox": [
+        283,
+        651,
+        683,
+        689
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-24": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40222,
+      "bbox": [
+        406,
+        624,
+        621,
+        661
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-25": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40245,
+      "bbox": [
+        290,
+        656,
+        505,
+        693
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-26": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40257,
+      "bbox": [
+        295,
+        665,
+        510,
+        704
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-29": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40284,
+      "bbox": [
+        415,
+        710,
+        630,
+        749
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-37": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40348,
+      "bbox": [
+        417,
+        717,
+        632,
+        755
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-38": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40351,
+      "bbox": [
+        324,
+        623,
+        539,
+        668
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-39": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40354,
+      "bbox": [
+        392,
+        704,
+        607,
+        742
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-41": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40366,
+      "bbox": [
+        415,
+        686,
+        630,
+        724
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-42": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40368,
+      "bbox": [
+        408,
+        693,
+        623,
+        730
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-44": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40379,
+      "bbox": [
+        306,
+        664,
+        521,
+        702
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-49": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40415,
+      "bbox": [
+        348,
+        591,
+        563,
+        628
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-51": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40426,
+      "bbox": [
+        396,
+        739,
+        611,
+        775
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-52": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40431,
+      "bbox": [
+        336,
+        730,
+        551,
+        767
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-54": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 40443,
+      "bbox": [
+        366,
+        651,
+        581,
+        690
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-57": {
+      "text": "Consequenter",
+      "before": "post",
+      "leaf": 50035,
+      "bbox": [
+        204,
+        1960,
+        604,
+        2001
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-59": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50053,
+      "bbox": [
+        249,
+        787,
+        464,
+        825
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-62": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50073,
+      "bbox": [
+        333,
+        737,
+        548,
+        775
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-63": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50094,
+      "bbox": [
+        409,
+        832,
+        624,
+        869
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-65": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50111,
+      "bbox": [
+        253,
+        795,
+        468,
+        833
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-68": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50136,
+      "bbox": [
+        340,
+        725,
+        555,
+        762
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-69": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50141,
+      "bbox": [
+        325,
+        744,
+        540,
+        782
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-71": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50154,
+      "bbox": [
+        419,
+        744,
+        634,
+        781
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-74": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50171,
+      "bbox": [
+        344,
+        771,
+        559,
+        809
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-75": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50173,
+      "bbox": [
+        315,
+        771,
+        530,
+        809
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-77": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50179,
+      "bbox": [
+        322,
+        866,
+        537,
+        903
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-84": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50244,
+      "bbox": [
+        378,
+        787,
+        593,
+        824
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-86": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50252,
+      "bbox": [
+        420,
+        778,
+        635,
+        815
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-88": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50266,
+      "bbox": [
+        401,
+        799,
+        616,
+        836
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-90": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50323,
+      "bbox": [
+        332,
+        807,
+        547,
+        845
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-95": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50343,
+      "bbox": [
+        292,
+        792,
+        507,
+        829
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-96": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50362,
+      "bbox": [
+        408,
+        826,
+        623,
+        863
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-98": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50373,
+      "bbox": [
+        245,
+        802,
+        460,
+        840
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-99": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50379,
+      "bbox": [
+        303,
+        771,
+        518,
+        808
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-105": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50425,
+      "bbox": [
+        270,
+        782,
+        485,
+        821
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-106": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50428,
+      "bbox": [
+        444,
+        784,
+        659,
+        822
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-107": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50436,
+      "bbox": [
+        402,
+        794,
+        617,
+        832
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-108": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50442,
+      "bbox": [
+        417,
+        787,
+        632,
+        824
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-112": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50466,
+      "bbox": [
+        377,
+        734,
+        592,
+        772
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-113": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50469,
+      "bbox": [
+        319,
+        766,
+        534,
+        810
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-114": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50473,
+      "bbox": [
+        298,
+        760,
+        513,
+        798
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-115": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50476,
+      "bbox": [
+        414,
+        713,
+        629,
+        752
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-116": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50479,
+      "bbox": [
+        303,
+        737,
+        518,
+        776
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-119": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50497,
+      "bbox": [
+        293,
+        722,
+        508,
+        770
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-120": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50500,
+      "bbox": [
+        441,
+        801,
+        656,
+        840
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-122": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 50506,
+      "bbox": [
+        473,
+        740,
+        688,
+        777
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-124": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60069,
+      "bbox": [
+        289,
+        824,
+        504,
+        862
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-125": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60085,
+      "bbox": [
+        306,
+        812,
+        521,
+        850
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-135": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60137,
+      "bbox": [
+        271,
+        812,
+        486,
+        850
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-137": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60150,
+      "bbox": [
+        287,
+        873,
+        502,
+        911
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-142": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60175,
+      "bbox": [
+        322,
+        840,
+        537,
+        878
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-153": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60249,
+      "bbox": [
+        285,
+        826,
+        500,
+        863
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-157": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60308,
+      "bbox": [
+        321,
+        861,
+        536,
+        899
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-158": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60314,
+      "bbox": [
+        304,
+        850,
+        519,
+        888
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-159": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60327,
+      "bbox": [
+        283,
+        879,
+        498,
+        917
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-160": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60331,
+      "bbox": [
+        315,
+        821,
+        530,
+        858
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-162": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60352,
+      "bbox": [
+        284,
+        866,
+        499,
+        905
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-165": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60381,
+      "bbox": [
+        313,
+        852,
+        528,
+        889
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-166": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60384,
+      "bbox": [
+        319,
+        906,
+        534,
+        946
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-167": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60387,
+      "bbox": [
+        287,
+        834,
+        502,
+        872
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-168": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60391,
+      "bbox": [
+        276,
+        882,
+        491,
+        920
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-169": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60398,
+      "bbox": [
+        285,
+        890,
+        500,
+        928
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-171": {
+      "text": "Postquam",
+      "before": "dictum",
+      "leaf": 60407,
+      "bbox": [
+        261,
+        869,
+        551,
+        906
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-179": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 60463,
+      "bbox": [
+        278,
+        833,
+        678,
+        870
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-181": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60477,
+      "bbox": [
+        295,
+        833,
+        510,
+        870
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-183": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 60487,
+      "bbox": [
+        260,
+        876,
+        660,
+        914
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiaiiae-188": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 60563,
+      "bbox": [
+        308,
+        822,
+        523,
+        860
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-20": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 70303,
+      "bbox": [
+        242,
+        847,
+        457,
+        884
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-25": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 70331,
+      "bbox": [
+        230,
+        878,
+        445,
+        916
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-27": {
+      "text": "Post",
+      "before": "praedicta",
+      "leaf": 70344,
+      "bbox": [
+        478,
+        920,
+        643,
+        970
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-32": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 70389,
+      "bbox": [
+        198,
+        860,
+        413,
+        899
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-34": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 70401,
+      "bbox": [
+        182,
+        899,
+        397,
+        944
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-40": {
+      "text": "Consequenter,",
+      "before": "post",
+      "leaf": 70453,
+      "bbox": [
+        147,
+        821,
+        567,
+        862
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-41": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 70459,
+      "bbox": [
+        180,
+        788,
+        395,
+        883
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-43": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 70472,
+      "bbox": [
+        525,
+        796,
+        740,
+        888
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-45": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 70485,
+      "bbox": [
+        204,
+        813,
+        419,
+        852
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-47": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 70510,
+      "bbox": [
+        484,
+        875,
+        699,
+        914
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-48": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 70519,
+      "bbox": [
+        217,
+        877,
+        432,
+        915
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-49": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 70527,
+      "bbox": [
+        188,
+        817,
+        403,
+        856
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-51": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 70543,
+      "bbox": [
+        194,
+        844,
+        409,
+        882
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-52": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 70548,
+      "bbox": [
+        440,
+        869,
+        655,
+        921
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-53": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 70559,
+      "bbox": [
+        167,
+        799,
+        567,
+        844
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-55": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 70571,
+      "bbox": [
+        260,
+        858,
+        475,
+        896
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-56": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 70580,
+      "bbox": [
+        485,
+        851,
+        700,
+        890
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-61": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80038,
+      "bbox": [
+        430,
+        733,
+        645,
+        770
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-62": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80043,
+      "bbox": [
+        307,
+        746,
+        522,
+        785
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-72": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 80149,
+      "bbox": [
+        326,
+        774,
+        726,
+        812
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-81": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80280,
+      "bbox": [
+        437,
+        825,
+        652,
+        864
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-85": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80323,
+      "bbox": [
+        355,
+        795,
+        570,
+        833
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "iiia-89": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80351,
+      "bbox": [
+        402,
+        685,
+        617,
+        722
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-1": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80463,
+      "bbox": [
+        470,
+        1603,
+        635,
+        1634
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-4": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80468,
+      "bbox": [
+        1548,
+        1758,
+        1713,
+        1789
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-7": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80474,
+      "bbox": [
+        409,
+        2695,
+        574,
+        2726
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-13": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80487,
+      "bbox": [
+        350,
+        2681,
+        515,
+        2712
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-15": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80491,
+      "bbox": [
+        307,
+        1593,
+        472,
+        1624
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-16": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80492,
+      "bbox": [
+        1553,
+        1727,
+        1718,
+        1759
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-27": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80511,
+      "bbox": [
+        1485,
+        461,
+        1650,
+        493
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-29": {
+      "text": "Post hoc",
+      "before": "considerandum",
+      "leaf": 80513,
+      "bbox": [
+        1462,
+        2083,
+        1677,
+        2114
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-31": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80518,
+      "bbox": [
+        1537,
+        3103,
+        1702,
+        3135
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-32": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80519,
+      "bbox": [
+        1478,
+        1095,
+        1643,
+        1126
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-34": {
+      "text": "Post",
+      "before": "hoc",
+      "leaf": 80521,
+      "bbox": [
+        1487,
+        3446,
+        1607,
+        3476
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-35": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80523,
+      "bbox": [
+        1456,
+        3145,
+        1621,
+        3177
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-36": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80525,
+      "bbox": [
+        1471,
+        1364,
+        1636,
+        1396
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-39": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80532,
+      "bbox": [
+        1541,
+        2348,
+        1706,
+        2379
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-42": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80540,
+      "bbox": [
+        1520,
+        1964,
+        1685,
+        1996
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-50": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80556,
+      "bbox": [
+        1524,
+        381,
+        1689,
+        411
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-51": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80557,
+      "bbox": [
+        1475,
+        2030,
+        1640,
+        2062
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-54": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80563,
+      "bbox": [
+        1477,
+        2613,
+        1642,
+        2645
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-55": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80567,
+      "bbox": [
+        1501,
+        2633,
+        1666,
+        2665
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-56": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80572,
+      "bbox": [
+        1518,
+        739,
+        1683,
+        770
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-57": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80575,
+      "bbox": [
+        322,
+        889,
+        487,
+        921
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-58": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80576,
+      "bbox": [
+        1523,
+        2644,
+        1688,
+        2675
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-60": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80583,
+      "bbox": [
+        347,
+        3189,
+        512,
+        3220
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-61": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80584,
+      "bbox": [
+        391,
+        3328,
+        556,
+        3360
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-63": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 80588,
+      "bbox": [
+        1528,
+        1549,
+        1840,
+        1580
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-67": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80598,
+      "bbox": [
+        1512,
+        1144,
+        1677,
+        1176
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-68": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80601,
+      "bbox": [
+        1455,
+        2325,
+        1620,
+        2356
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-69": {
+      "text": "Post",
+      "before": "hoc",
+      "leaf": 80602,
+      "bbox": [
+        1531,
+        2171,
+        1651,
+        2202
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-71": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80611,
+      "bbox": [
+        314,
+        2337,
+        479,
+        2369
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-72": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80619,
+      "bbox": [
+        1439,
+        3307,
+        1604,
+        3339
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-75": {
+      "text": "Post",
+      "before": "hoc",
+      "leaf": 80629,
+      "bbox": [
+        330,
+        3087,
+        450,
+        3117
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-81": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80645,
+      "bbox": [
+        330,
+        2216,
+        495,
+        2250
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-82": {
+      "text": "Deinde considerandum",
+      "before": "est",
+      "leaf": 80647,
+      "bbox": [
+        326,
+        2374,
+        806,
+        2399
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-85": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80658,
+      "bbox": [
+        1510,
+        2944,
+        1675,
+        2976
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-86": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 80660,
+      "bbox": [
+        385,
+        3450,
+        697,
+        3483
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-89": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80667,
+      "bbox": [
+        362,
+        386,
+        527,
+        417
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-90": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80670,
+      "bbox": [
+        1515,
+        2341,
+        1680,
+        2373
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-93": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80684,
+      "bbox": [
+        1530,
+        1386,
+        1695,
+        1418
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-95": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80687,
+      "bbox": [
+        353,
+        2677,
+        518,
+        2709
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-96": {
+      "text": "Consequenter",
+      "before": "considerandum",
+      "leaf": 80691,
+      "bbox": [
+        353,
+        2691,
+        665,
+        2724
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
+    },
+    "suppl-99": {
+      "text": "Deinde",
+      "before": "considerandum",
+      "leaf": 80707,
+      "bbox": [
+        332,
+        769,
+        497,
+        801
+      ],
+      "by": "Claude Opus 5.6 (from the page image)"
     }
   }
 }
