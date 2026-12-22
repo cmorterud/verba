@@ -853,11 +853,14 @@ def cmd_build():
                 continue
             seen.add((b, c["n"]))
             title_lines, motto_lines = split_title(join_title_lines(c["title"], bk.counts))
-            out = {"book": b, "ch": c["n"], "title": sentence_case(title_lines, proper) if title_lines else "", "paras": []}
+            # a preface has its verse in the title
+            verse = bool(title_lines) and title_lines[0].upper().startswith("PROOEMIUM")
+            title = sentence_case(title_lines, proper, points=verse) if title_lines else ""
+            out = {"book": b, "ch": c["n"], "title": title, "paras": []}
             if c.get("n2"):
                 out["ch2"] = c["n2"]
             if motto_lines:
-                motto = sentence_case(motto_lines, proper)
+                motto = sentence_case(motto_lines, proper, points=True)
                 out["motto"] = CITED.sub(lambda m: m.group(1).capitalize() + "." + m.group(2) + m.group(3).upper(), motto)
             words = {}
             for k, toks in enumerate(p for p in c["paras"] if p):

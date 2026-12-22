@@ -44,7 +44,8 @@ jobs:
           - { text: bible, ocr: vulgate }
           - { text: confessions, ocr: confessions-1837 }
           - { text: summa, ocr: aquinas-st }
-          - { text: scg, ocr: aquinas-scg }
+          # its titles are checked against the words the Summa's volumes print
+          - { text: scg, ocr: aquinas-scg, words: ocr/aquinas-st/text }
     name: ${{ matrix.text }}
     steps:
       - uses: actions/checkout@v5
@@ -53,6 +54,7 @@ jobs:
           sparse-checkout: |
             ${{ matrix.text }}
             ocr/${{ matrix.ocr }}
+            ${{ matrix.words }}
             sources
             tools
 
