@@ -42,7 +42,7 @@
 <header>
   <div class="wrap">
     <h1>Verba</h1>
-    <p class="intro">Look up any Latin word in any form, or read the Latin Bible, St. Augustine's Confessions and St. Thomas Aquinas and tap any word. See what it means, what form it is, and what that form means in plain English. <a href="#start" data-view="start">New to reading Latin? Start here.</a></p>
+    <p class="intro">Read real Latin, and tap any word to see what it means in plain English. Or look up a word below. <a href="#start" data-view="start">New to reading Latin? Start here.</a></p>
     <a class="tsearch" href="./" data-view="dict" data-focus aria-label="Look up a word"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Look up a word</span></a>
     <nav class="tabs" aria-label="Sections">
       <button type="button" data-view="dict" aria-current="page">Dictionary</button>
@@ -63,7 +63,7 @@
       <button type="button" id="mLa" aria-pressed="true">Latin → English</button>
       <button type="button" id="mEn" aria-pressed="false">English → Latin</button>
     </div>
-    <div class="hint">You do not need macrons or a Latin keyboard: type <i>a</i> for <i>ā</i>. Use either <i>i</i> or <i>j</i>, and either <i>u</i> or <i>v</i>. Typos get "did you mean" suggestions.</div>
+    <div class="hint">Plain letters are fine: type <i>a</i> for <i>ā</i>. Not sure of the spelling? Guess, and Verba will suggest words.</div>
     <div class="ex" id="ex">Try:<button type="button" data-w="estis">estis</button><button type="button" data-w="amavit">amavit</button><button type="button" data-w="puellarum">puellarum</button><button type="button" data-w="senatusque">senatusque</button><button type="button" data-w="hortatur">hortatur</button><button type="button" data-w="optimus">optimus</button><button type="button" data-w="veni vidi vici">veni vidi vici</button><button type="button" data-w="amikus">amikus</button></div>
     </div>
   </div>
@@ -80,12 +80,18 @@
         <label class="sr" for="rCh">Chapter</label><select id="rCh"></select>
         <span class="rnav"><button type="button" id="rPrev">‹ Prev<span class="sr"> chapter</span></button><button type="button" id="rNext">Next<span class="sr"> chapter</span> ›</button></span>
       </div>
-      <p class="rhint">Tap any word to look it up, or “English” to check your reading of a verse. <span class="unkkey">Dotted words</span> are not in the dictionary.</p>
+      <p class="rhint">Tap any word to see what it means. Tap “English” to check a whole verse. <span class="unkkey">Dotted words</span> are not in the dictionary.</p>
       <h2 class="vh" id="rTitle"></h2>
       <div id="rText" class="rtext" lang="la" aria-live="polite"></div>
       <div id="rPath" class="rpath" hidden></div>
       <nav class="rfoot" aria-label="Chapters"><a id="rPrev2" rel="prev">‹ Previous chapter</a><a id="rNext2" rel="next">Next chapter ›</a></nav>
-      <p class="note">Text: the Clementine Vulgate as printed in Hetzenauer's edition (Ratisbon and Rome: Pustet, 1914), public domain, read word by word from <a href="https://archive.org/details/bibliasacravulga00helzuoft">its scan at the Internet Archive</a> (<a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">how</a>). Tap a word to see it on the printed page. Psalms follow the Vulgate's numbering, which is usually one lower than most English Bibles from Psalm 10 to 147. English: the Douay-Rheims Bible, which was translated from the Vulgate, in Bishop Challoner's revision (public domain; <a href="https://github.com/cmorterud/verba/blob/main/tools/english/README.md">source</a>).</p>
+      <p class="note"><b>About this text.</b> This is the Latin Bible the Catholic Church used for centuries, the Vulgate. Our copy was read from a book printed in 1914. Tap a word, then “See it on the printed page”, to check it.</p>
+      <details class="forms"><summary>More about this text</summary>
+        <ul class="note rules">
+          <li><b>The book:</b> the Clementine Vulgate, edited by Hetzenauer (Ratisbon and Rome: Pustet, 1914). It is in the public domain. <a href="https://archive.org/details/bibliasacravulga00helzuoft">See the scan</a>, or <a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">how the text was made</a>.</li>
+          <li><b>Psalm numbers:</b> from Psalm 10 to 147, English Bibles are usually one number higher. Psalm 22 here is their Psalm 23.</li>
+          <li><b>The English:</b> the Douay-Rheims Bible, revised by Bishop Challoner. It was translated from the Vulgate, so it matches the Latin closely. It is in the public domain (<a href="https://github.com/cmorterud/verba/blob/main/tools/english/README.md">source</a>).</li>
+        </ul></details>
     </div>
     <div id="vConf" hidden>
       <div class="rbar">
@@ -93,11 +99,18 @@
         <label class="sr" for="cCap">Chapter</label><select id="cCap"></select>
         <span class="rnav"><button type="button" id="cPrev">‹ Prev<span class="sr"> book</span></button><button type="button" id="cNext">Next<span class="sr"> book</span> ›</button></span>
       </div>
-      <p class="rhint">Tap any word to look it up.</p>
+      <p class="rhint">Tap any word to see what it means. Tap “English” to check a whole section.</p>
       <h2 class="vh" id="cTitle"></h2>
       <div id="cText" class="rtext" lang="la" aria-live="polite"></div>
       <nav class="rfoot" aria-label="Books"><a id="cPrev2" rel="prev">‹ Previous book</a><a id="cNext2" rel="next">Next book ›</a></nav>
-      <p class="note">Text: St. Augustine, <i>S. Aurelii Augustini Confessiones, ad fidem codicum Lipsiensium et editionum antiquiorum recognitae</i> (Leipzig: Tauchnitz, 1837; public domain), read from the <a href="https://archive.org/details/saureliiaugustin00augu">scan at the Internet Archive</a> (copy at Wellesley College Library). Every word is what that page shows: the page images were read with Tesseract OCR, each doubtful word was checked against the page image by a reviewer, and every change to what the OCR read is logged word by word with its rule or reviewer. A second scan, of the 1886 printing from the same plates, was read the same way as a cross-check. Tap a word and open “See it on the printed page” to see where it was read. Spelling, punctuation and chapter divisions are the 1837 edition’s; the numbered sections follow the Maurist numbering used in Migne’s <i>Patrologia Latina</i>, which this printing doesn’t print. <a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the text was made and checked</a>. English: E. B. Pusey’s translation (Oxford, 1838; public domain; <a href="https://github.com/cmorterud/verba/blob/main/tools/english/README.md#the-english-beside-the-confessions">source</a>).</p>
+      <p class="note"><b>About this text.</b> St. Augustine tells the story of his life, as a prayer to God. Our copy was read from a book printed in 1837. Tap a word, then “See it on the printed page”, to check it.</p>
+      <details class="forms"><summary>More about this text</summary>
+        <ul class="note rules">
+          <li><b>The book:</b> <i>S. Aurelii Augustini Confessiones, ad fidem codicum Lipsiensium et editionum antiquiorum recognitae</i> (Leipzig: Tauchnitz, 1837). It is in the public domain. <a href="https://archive.org/details/saureliiaugustin00augu">See the scan</a> of the copy at Wellesley College Library.</li>
+          <li><b>How it was read:</b> a computer read the page images (with a program called Tesseract). A reviewer checked each doubtful word against the page. We also compared a second scan, printed in 1886 from the same plates. Every change is logged. <a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the text was made and checked</a>.</li>
+          <li><b>Spelling and chapters</b> are the 1837 book’s. The small section numbers are not in that book. They are the usual ones, from Migne’s <i>Patrologia Latina</i>.</li>
+          <li><b>The English:</b> E. B. Pusey’s translation (Oxford, 1838). It is in the public domain (<a href="https://github.com/cmorterud/verba/blob/main/tools/english/README.md#the-english-beside-the-confessions">source</a>).</li>
+        </ul></details>
     </div>
     <div id="vSumma" hidden>
       <div class="rbar">
@@ -106,11 +119,17 @@
         <label class="sr" for="sArt">Article</label><select id="sArt"></select>
         <span class="rnav"><button type="button" id="sPrev">‹ Prev<span class="sr"> question</span></button><button type="button" id="sNext">Next<span class="sr"> question</span> ›</button></span>
       </div>
-      <p class="rhint">Tap any word to look it up, or “English” to check your reading of a paragraph.</p>
+      <p class="rhint">Tap a word to see what it means, or “English” to check yourself. <button type="button" class="term" data-term="article" aria-expanded="false">How to read an article</button></p>
       <h2 class="vh" id="sTitle"></h2>
       <div id="sText" class="rtext" lang="la" aria-live="polite"></div>
       <nav class="rfoot" aria-label="Questions"><a id="sPrev2" rel="prev">‹ Previous question</a><a id="sNext2" rel="next">Next question ›</a></nav>
-      <p class="note">Text: St. Thomas Aquinas, <i>Summa Theologiae</i>, in the Leonine edition, <i>Opera omnia iussu impensaque Leonis XIII P. M. edita</i>, tomes IV to XII (Rome, 1888 to 1906; public domain), read from the scans of the University of Toronto's copy at the Internet Archive. The Leonine pages print Cardinal Cajetan's commentary and the editors' notes with Thomas's text; only Thomas's text is shown here, told apart by its larger type. The Supplement, which the Leonine edition sets in smaller type, is included. The page images were read with Tesseract OCR and have not yet been checked word by word, so expect OCR mistakes. Tap a word and open “See it on the printed page” to see where it was read. <a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the text was made</a>. English: the translation by the Fathers of the English Dominican Province, as printed from 1913 to 1929 (public domain; <a href="https://github.com/cmorterud/verba/blob/main/tools/english/README.md#the-english-beside-the-summa">source</a>). The Supplement has no English yet.</p>
+      <p class="note"><b>About this text.</b> St. Thomas Aquinas’s big book of questions about God and how to live. A computer read it from old printed books, and no one has checked every word yet, so expect some mistakes. Tap a word, then “See it on the printed page”, to check it.</p>
+      <details class="forms"><summary>More about this text</summary>
+        <ul class="note rules">
+          <li><b>The books:</b> the Leonine edition, <i>Opera omnia iussu impensaque Leonis XIII P. M. edita</i>, volumes IV to XII (Rome, 1888 to 1906). It is in the public domain. The scans are of the University of Toronto’s copy, at the Internet Archive. <a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the text was made</a>.</li>
+          <li><b>What is left out:</b> the printed pages also have a commentary by Cardinal Cajetan and the editors’ notes. Only Thomas’s own text is here. The Supplement is included.</li>
+          <li><b>The English:</b> by the Fathers of the English Dominican Province, printed from 1913 to 1929. It is in the public domain (<a href="https://github.com/cmorterud/verba/blob/main/tools/english/README.md#the-english-beside-the-summa">source</a>). The Supplement has no English yet.</li>
+        </ul></details>
     </div>
     <div id="vScg" hidden>
       <div class="rbar">
@@ -118,32 +137,51 @@
         <label class="sr" for="gCh">Chapter</label><select id="gCh"></select>
         <span class="rnav"><button type="button" id="gPrev">‹ Prev<span class="sr"> chapter</span></button><button type="button" id="gNext">Next<span class="sr"> chapter</span> ›</button></span>
       </div>
-      <p class="rhint">Tap any word to look it up.</p>
+      <p class="rhint">Tap any word to see what it means.</p>
       <h2 class="vh" id="gTitle"></h2>
       <div id="gText" class="rtext" lang="la" aria-live="polite"></div>
       <nav class="rfoot" aria-label="Chapters"><a id="gPrev2" rel="prev">‹ Previous chapter</a><a id="gNext2" rel="next">Next chapter ›</a></nav>
-      <p class="note">Text: St. Thomas Aquinas, <i>Summa contra Gentiles</i>, in the Leonine edition, <i>Opera omnia iussu impensaque Leonis XIII P. M. edita</i>, tomes XIII to XV (Rome, 1918 to 1930; public domain in the United States), read from the scans at the Internet Archive (tome XIII from the University of Toronto's copy). The Leonine pages print the commentary of Francis Sylvester of Ferrara and the editors' notes on the manuscripts with Thomas's text; only Thomas's text is shown here, told apart by its larger type. Where the Leonine edition prints two chapters as one (as I, 51–52), so does this text. Paragraph numbers count the printed paragraphs of each chapter; they are not the Marietti numbers. The page images were read with Tesseract OCR and have only been partly checked by hand, so expect OCR mistakes. Tap a word and open “See it on the printed page” to see where it was read. <a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the text was made</a>.</p>
+      <p class="note"><b>About this text.</b> St. Thomas Aquinas explains and defends the Christian faith, step by step. A computer read it from old printed books, and only part has been checked by hand, so expect some mistakes. Tap a word, then “See it on the printed page”, to check it.</p>
+      <details class="forms"><summary>More about this text</summary>
+        <ul class="note rules">
+          <li><b>The books:</b> the Leonine edition, <i>Opera omnia iussu impensaque Leonis XIII P. M. edita</i>, volumes XIII to XV (Rome, 1918 to 1930). It is in the public domain in the United States. The scans are at the Internet Archive (volume XIII is the University of Toronto’s copy). <a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the text was made</a>.</li>
+          <li><b>What is left out:</b> the printed pages also have a commentary by Francis Sylvester of Ferrara and notes on the manuscripts. Only Thomas’s own text is here.</li>
+          <li><b>Chapters:</b> where the book prints two chapters as one (such as I, 51–52), so do we.</li>
+          <li><b>Paragraph numbers</b> just count the paragraphs in each chapter. They are not the numbers used in the Marietti edition.</li>
+        </ul></details>
     </div>
     <div id="vStart" hidden>
       <h2 class="vh">Start here</h2>
-      <p class="lead">Forty well-known chapters of the Latin Bible, from the easiest Latin to the hardest. Read them in order. Tap any word you don’t know, and use “English” after a verse to check yourself.</p>
+      <p class="lead">Read 40 famous Bible chapters, from the easiest Latin to the hardest.</p>
+      <ol class="rules">
+        <li><b>Open the first chapter</b> below.</li>
+        <li><b>Read a verse.</b> Tap any word you don’t know.</li>
+        <li><b>Tap “English”</b> after the verse to check yourself.</li>
+      </ol>
+      <p class="lead">One verse a day is a fine start. You don’t need to know any grammar yet.</p>
       <p id="startNext" class="startnext" aria-live="polite"></p>
       <div id="startSteps"></div>
-      <p>New words pile up? Learn the commonest ones with the <a href="#flashcards" data-view="cards">Word list</a>.</p>
+      <p>Too many new words? Learn the most common ones with the <a href="#flashcards" data-view="cards">Word list</a>.</p>
       <details class="forms" id="startAllBox"><summary>Every chapter, easiest to hardest</summary><div id="startAll"></div></details>
       <details class="forms"><summary>How the order was made</summary>
-        <p class="note">Each chapter of the Vulgate was measured two ways, which count equally: how common its words are in the whole Vulgate, and how long its sentences are. Names are left out. Both are counted in this site's own text; no outside word list or ranking was used. The forty chapters were picked by hand because they are well known, but the measurements put them in order. They can't see everything: psalms have short lines, but as poetry they can be harder than they rank.</p></details>
-      <p class="note">What you have read is remembered in this browser only.</p>
+        <p class="note">We picked the 40 chapters by hand because they are well known. Then we put them in order by two things, which count equally: how common the words are, and how long the sentences are. Names don’t count.</p>
+        <p class="note">The counts come from this site’s own Bible text, not from another list. They can’t see everything. Psalms have short lines, but they are poetry, so they can be harder than they look.</p></details>
+      <p class="note">Verba remembers what you have read, but only in this browser.</p>
     </div>
     <div id="vCards" hidden>
       <h2 class="vh">The most frequent words</h2>
-      <p class="lead">The 500 words you will meet most in the Latin Vulgate, most frequent first, with the meaning the Bible and the Church use first. Look at the word, say what you think it means, then check. Words you miss come back soon; words you know come back after longer and longer. Words you save while reading come first. Your progress and saved words stay in this browser.</p>
+      <p class="lead">Learn the 500 most common words in the Latin Bible, with flashcards.</p>
+      <ol class="rules">
+        <li><b>Look at the word.</b> Say what you think it means.</li>
+        <li><b>Check.</b> Then tap “Got it” or “Missed it”.</li>
+      </ol>
+      <p class="lead">Missed words come back soon. Words you know come back later and later. Words you save while reading come first.</p>
       <p class="cardstats" id="cardStats" aria-live="polite"></p>
       <div id="cardBox"></div>
       <details class="forms" id="cardSavedBox"><summary>Words you saved<span id="cardSavedN"></span></summary><div id="cardSaved" class="scroll" tabindex="0" role="region" aria-label="Your saved words"></div></details>
       <details class="forms"><summary>See the whole list</summary><div id="cardList" class="scroll" tabindex="0" role="region" aria-label="The whole word list"></div></details>
       <p class="note"><button type="button" class="more" id="cardReset">Start again</button></p>
-      <p class="note">Counted in the Clementine Vulgate as read on this site; the meanings are the dictionary's first meaning for each word, shortened.</p>
+      <p class="note">Your progress stays in this browser. The words were counted in this site's own Bible text, and each card shows the word's main meaning, shortened.</p>
     </div>
     <div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
     <div id="pop" class="pop" hidden role="dialog" aria-label="Word lookup"></div>
@@ -151,7 +189,7 @@
     <div id="vBible" hidden><p class="note">Loading the Bible check…</p></div>
     <div id="vEnd" hidden>
       <h2 class="vh">Ending finder</h2>
-      <p class="lead">Type an ending to see every case, number and declension it can be. Many endings can mean more than one thing. The dictionary form of the word tells you which one applies.</p>
+      <p class="lead">Type the end of a word, like <i>-ibus</i>, to see what it can mean. Many endings can mean more than one thing.</p>
       <form id="ef" autocomplete="off" class="ef">
         <input id="eq" type="search" placeholder="e.g. -ibus" aria-label="Ending" spellcheck="false" autocapitalize="off" enterkeyhint="search">
         <label class="chk"><input type="checkbox" id="erare"> Include rare and early forms</label>
@@ -165,7 +203,7 @@
 <footer>
   <div class="wrap">
     <h2 class="fhead">Where the texts come from</h2>
-    <p class="fnote">Each Latin word is read from a scan of a public domain printed edition. Tap a word and choose "See it on the printed page" to check it.</p>
+    <p class="fnote">Every Latin word comes from a photo of an old printed book that is in the public domain. Tap a word, then “See it on the printed page”, to check it.</p>
     <dl class="fsrc">
       <dt>Bible</dt><dd>Clementine Vulgate, ed. Hetzenauer (Ratisbon and Rome: Pustet, 1914). <a href="https://archive.org/details/bibliasacravulga00helzuoft">Scan</a>. Verses placed with the <a href="https://vulsearch.sourceforge.net/">Clementine Vulgate Project</a>'s text.</dd>
       <dt>Confessions</dt><dd>St. Augustine, <i>Confessiones</i> (Leipzig: Tauchnitz, 1837). <a href="https://archive.org/details/saureliiaugustin00augu">Scan</a></dd>
@@ -173,7 +211,7 @@
       <dt>Contra Gentiles</dt><dd>St. Thomas Aquinas, <i>Summa contra Gentiles</i>, Leonine edition (Rome, 1918 to 1930). Scans of tomes <a href="https://archive.org/details/operaomniaiussui13thom">XIII</a> <a href="https://archive.org/details/ilide.info-sancti-thomae-aquinatis-doctoris-angelici-opera-omnia-iussu-impensaqu">XIV</a> <a href="https://archive.org/details/sanctithomaeaqui0015unse">XV</a></dd>
     </dl>
     <p class="fnote"><a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the texts were made</a> · <a href="https://github.com/cmorterud/verba/issues">Report a mistake</a> · <a href="https://github.com/cmorterud/verba/blob/main/ACCESSIBILITY.md">Accessibility</a></p>
-    <p class="fnote fsmall">English glosses are rough, literal guides; read them in context. Dictionary: Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (<a href="https://github.com/cmorterud/verba/blob/main/WHITAKER-LICENCE.txt">free-use licence</a>). Code: <a href="https://github.com/cmorterud/verba">GitHub</a>, <a href="https://github.com/cmorterud/verba/blob/main/LICENSE">GPLv3</a>.</p>
+    <p class="fnote fsmall">The English meanings are rough, word-for-word guides. Dictionary: Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (<a href="https://github.com/cmorterud/verba/blob/main/WHITAKER-LICENCE.txt">free-use licence</a>). Code: <a href="https://github.com/cmorterud/verba">GitHub</a>, <a href="https://github.com/cmorterud/verba/blob/main/LICENSE">GPLv3</a>.</p>
     <p class="fnote fsmall">Browse: <a href="bible/">Bible</a> · <a href="confessions/">Confessions</a> · <a href="summa/">Summa</a> · <a href="scg/">Contra Gentiles</a> · <a href="words/">Dictionary A to Z</a></p>
     <p class="fnote fsmall">Tools: <a href="#endings" data-view="end">Ending finder</a> · <a href="#bible-check" data-view="bible">Bible check</a> · <a href="#declensions" data-view="decl">Grammar guide</a></p>
   </div>

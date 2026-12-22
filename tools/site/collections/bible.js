@@ -72,7 +72,7 @@ module.exports = {
         title: "The Latin Vulgate Bible, chapter by chapter | Verba",
         description: "Read the whole Latin Vulgate Bible (Hetzenauer's 1914 edition), every book and chapter, and tap any word for its meaning and grammar in plain English.",
         h1: "The Latin Bible (Vulgate)",
-        body: `<p class="lead">Every book of the Clementine Vulgate as printed in Hetzenauer's edition (1914), read from a scan of the book. Psalms use the Vulgate's numbering. Pick a chapter; in it, tap any word to look it up.</p>` + group("OT", "Old Testament") + group("NT", "New Testament"),
+        body: `<p class="lead">Pick a chapter. Then tap any word to see what it means. New to Latin? <a href="./#start">Start here</a>.</p><p class="note">The text is the Clementine Vulgate, from Hetzenauer's edition of 1914. Most psalms are one number lower than in English Bibles.</p>` + group("OT", "Old Testament") + group("NT", "New Testament"),
         jsonld: [Object.assign({ "@context": "https://schema.org" }, edition), breadcrumb([["Verba", "./"], ["Bible", "bible/"]])],
       }),
     };

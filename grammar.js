@@ -17,15 +17,15 @@
     "4 2": "neuter",
   };
   const VAR_NOTE = {
-    "2 1": "The vocative singular ends in -e: domine! (O master!).",
-    "2 2": "It is neuter, so the nominative and accusative are always the same, and both end in -a in the plural.",
-    "2 3": "The nominative singular has no -us ending (puer, ager). Some words, like ager, drop the e in the other forms (agrī).",
-    "2 4": "The genitive singular is often spelled with one i (-ī) instead of two (-iī).",
-    "2 5": "The vocative and genitive singular end in a single -ī: fīlī! (O son!), fīlī (of the son).",
-    "3 2": "It is neuter, so the nominative and accusative are always the same, and both end in -a in the plural.",
-    "3 3": "It is an i-stem, so the genitive plural ends in -ium instead of -um.",
-    "3 4": "It is a neuter i-stem: ablative singular -ī, nominative/accusative plural -ia, genitive plural -ium.",
-    "4 2": "It is neuter, so the nominative and accusative are always the same: -ū in the singular, -ua in the plural.",
+    "2 1": "When you speak to someone (the vocative), it ends in -e: domine! (master!).",
+    "2 2": "It is neuter, so it looks the same as subject (nominative) and object (accusative). In the plural both end in -a.",
+    "2 3": "Its first form has no -us (puer, ager). Some of these words, like ager, drop the e in the other forms (agrī).",
+    "2 4": "The \"of\" form (genitive singular) is often spelled with one i (-ī) instead of two (-iī).",
+    "2 5": "Two forms end in a single -ī: fīlī! (son!) and fīlī (of the son).",
+    "3 2": "It is neuter, so it looks the same as subject (nominative) and object (accusative). In the plural both end in -a.",
+    "3 3": "It is an \"i-stem\": its \"of\" form in the plural (genitive) ends in -ium instead of -um.",
+    "3 4": "It is a neuter \"i-stem\", so it has an extra i in three places: -ī (ablative singular), -ia (nominative and accusative plural) and -ium (genitive plural).",
+    "4 2": "It is neuter, so it looks the same as subject (nominative) and object (accusative): -ū for one, -ua for several.",
   };
   const CASE_SHORT = { NOM: "subject", GEN: "of", DAT: "to, for", ACC: "object", ABL: "by, with, from", VOC: "speaking to", LOC: "at, in (place)" };
   const CASE_NAME = { NOM: "Nominative", GEN: "Genitive", DAT: "Dative", ACC: "Accusative", ABL: "Ablative", VOC: "Vocative", LOC: "Locative" };
@@ -35,8 +35,8 @@
   function declInfo(en, e, x) {
     if (e.pos === "ADJ" && x && x.a && (x.a.comp === "COMP" || x.a.comp === "SUPER")) {
       return x.a.comp === "COMP"
-        ? { name: "Comparative adjective (3rd declension)", text: "Comparatives (-ior, -ius) follow the 3rd declension consonant pattern: ablative singular -e, genitive plural -um, neuter plural -a. The masculine and feminine share one form (melior); the neuter ends in -ius (melius).", link: "declensions-adj" }
-        : { name: "Superlative adjective (1st/2nd declension)", text: "Superlatives (-issimus, -errimus, -illimus) follow the 1st/2nd declension pattern, just like bonus, bona, bonum.", link: "declensions-adj" };
+        ? { name: "Comparative adjective (3rd declension)", text: "This is the \"more ___\" form. Masculine and feminine end in -ior (melior). Neuter ends in -ius (melius). Its other endings are 3rd declension.", link: "declensions-adj" }
+        : { name: "Superlative adjective (1st/2nd declension)", text: "This is the \"most ___\" or \"very ___\" form (-issimus, -errimus, -illimus). It takes the same endings as bonus, bona, bonum.", link: "declensions-adj" };
     }
     if (e.pos === "N") {
       const w = e.a.which;
@@ -47,19 +47,19 @@
       let how = "";
       if (gen) {
         const genForm = gen.s + gen.e;
-        how = "How to tell: the genitive singular is " + genForm + " (the second word of the dictionary form). A genitive ending in " + GEN_SHOW[w] + " marks the " + ORD[w] + " declension.";
+        how = "How to tell: look at the second word of its dictionary form, " + genForm + ". The ending " + GEN_SHOW[w] + " there means " + ORD[w] + " declension.";
       }
       const parts = [how, VAR_NOTE[key] || "", isGreek(e) ? "Borrowed from Greek, so some singular forms keep Greek endings. The plural is regular." : ""].filter(Boolean);
       return { name: label, text: parts.join(" "), link: "declensions-" + w };
     }
     if (e.pos === "ADJ") {
       const w = e.a.which, v = e.a.var;
-      if (w === "1") return { name: "1st/2nd declension adjective", text: "Its masculine and neuter forms follow the 2nd declension (like dominus and bellum). Its feminine forms follow the 1st declension (like rosa). It changes its ending to match the noun it describes.", link: "declensions-adj" };
+      if (w === "1") return { name: "1st/2nd declension adjective", text: "It changes its ending to match the noun it describes. Masculine: like dominus. Feminine: like rosa. Neuter: like bellum.", link: "declensions-adj" };
       if (w === "3") {
         const n = { 1: "one form", 2: "two forms", 3: "three forms" }[v];
-        return { name: "3rd declension adjective" + (n ? " (" + n + " in the nominative)" : ""), text: "It follows the 3rd-declension i-stem pattern: ablative singular -ī, genitive plural -ium, and neuter plural -ia. " + (v === "1" ? "One form serves all three genders in the nominative, so the dictionary gives the genitive (e.g. ingēns, ingentis)." : v === "2" ? "The masculine and feminine share one form (fortis), and the neuter has its own (forte)." : v === "3" ? "It has separate masculine, feminine and neuter forms (ācer, ācris, ācre)." : ""), link: "declensions-adj" };
+        return { name: "3rd declension adjective" + (n ? " (" + n + " in the nominative)" : ""), text: "It changes its ending to match the noun it describes. " + (v === "1" ? "Its first form is the same for all three genders (ingēns)." : v === "2" ? "Masculine and feminine share one form (fortis). Neuter has its own (forte)." : v === "3" ? "It has a form for each gender: masculine ācer, feminine ācris, neuter ācre." : "") + " Its endings have an extra i: -ī (ablative singular), -ium (genitive plural), -ia (neuter plural).", link: "declensions-adj" };
       }
-      if (w === "0") return { name: "Comparative or superlative form", text: "Comparatives (-ior, -ius) follow the 3rd declension consonant pattern: ablative singular -e, genitive plural -um, neuter plural -a. Superlatives (-issimus) follow the 1st/2nd pattern, like bonus.", link: "declensions-adj" };
+      if (w === "0") return { name: "Comparative or superlative form", text: "-ior and -ius mean \"more ___\", with 3rd declension endings. -issimus means \"most ___\", with the same endings as bonus.", link: "declensions-adj" };
       return { name: "Adjective (Greek type)", text: "This adjective is borrowed from Greek and keeps some Greek endings.", link: "declensions-adj" };
     }
     return null;

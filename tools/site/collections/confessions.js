@@ -59,7 +59,7 @@ module.exports = {
         title: "Augustine's Confessions in Latin, book by book | Verba",
         description: "Read St. Augustine's Confessions (Confessiones) in Latin, all 13 books, from the Leipzig edition of 1837, and tap any word for its meaning and grammar.",
         h1: "Augustine's Confessions in Latin",
-        body: `<p class="lead">All 13 books of the <i>Confessiones</i> in the Leipzig (Tauchnitz) edition of 1837, read word by word from a scan of the printed book. In each book, tap any word to look it up.</p><ul class="lbooks">` +
+        body: `<p class="lead">St. Augustine tells the story of his life, as a prayer to God. Pick a book. Then tap any word to see what it means.</p><p class="note">All 13 books of the <i>Confessiones</i>, from the Leipzig (Tauchnitz) edition of 1837.</p><ul class="lbooks">` +
           books.map((b) => `<li><a href="${S.routeURL(`conf-${b.id}`)}">${esc(b.en)} <span>(${esc(b.la)})</span></a></li>`).join("") + `</ul>`,
         jsonld: [Object.assign({ "@context": "https://schema.org" }, work), breadcrumb([["Verba", "./"], ["Confessions", "confessions/"]])],
       }),

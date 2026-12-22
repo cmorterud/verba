@@ -74,7 +74,7 @@ module.exports = {
         title: "Summa Theologiae in Latin, question by question | Verba",
         description: "Read St. Thomas Aquinas's Summa Theologiae in Latin (Leonine edition), every part and question, and tap any word for its meaning and grammar in plain English.",
         h1: "Summa Theologiae in Latin",
-        body: `<p class="lead">St. Thomas Aquinas's <i>Summa Theologiae</i> in the Leonine edition (Rome, 1888 to 1906), read from scans of the printed tomes. The text hasn't yet been checked word by word, so expect some OCR mistakes. In each question, tap any word to look it up.</p>` +
+        body: `<p class="lead">St. Thomas Aquinas’s big book of questions about God and how to live. Pick a question. Then tap any word to see what it means.</p><p class="note">From the Leonine edition (Rome, 1888 to 1906). A computer read the pages and not every word has been checked, so expect some mistakes.</p>` +
           idx.parts.map((part) => `<h2 class="lh">${esc(part.la)} <span>(${esc(part.en)})</span></h2><ul class="lbooks">${part.qs.map(([q, t]) =>
             `<li><a href="${S.routeURL(`summa-${part.id}-${q}`)}">${q ? `Q. ${q} <span>${esc(t)}</span>` : "Prologus"}</a></li>`).join("")}</ul>`).join(""),
         jsonld: [Object.assign({ "@context": "https://schema.org" }, work), breadcrumb([["Verba", "./"], ["Summa Theologiae", "summa/"]])],

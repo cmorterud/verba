@@ -113,7 +113,7 @@ async function sweep(pg, sel) {
       const text = h.replace(/<[^>]*>/g, " ");
       const m = /\bundefined\b|\bNaN\b|\[object|“”|\bnull\b/.exec(text);
       if (m) bad.push(`${w}: popup shows "${text.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, " ")}"`);
-      if (!/class="pbig"/.test(h) && !/Not in the dictionary|proper name/.test(h)) bad.push(`${w}: popup has no meaning line`);
+      if (!/class="pbig"/.test(h) && !/Not in the dictionary|Probably a name/.test(h)) bad.push(`${w}: popup has no meaning line`);
     }
     return { n: spans.length, bad };
   }, sel);

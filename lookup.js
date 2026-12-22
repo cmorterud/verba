@@ -84,7 +84,7 @@
     const sum = L.summary(r);
     const isVerb = r.x ? ["V", "VPAR", "SUPINE"].includes(r.x.pos) : r.u ? r.u.pos === "V" : false;
     const tags = d.tags.map((t) => { chips.push({ r, key: t.key }); return `<button type="button" class="chip" data-chip="${chips.length - 1}" aria-haspopup="dialog">${esc(t.label)}</button>`; }).join("");
-    const learn = `<p class="note" style="margin:6px 0 2px">Hover over or tap a label above to see the other choices and this word's form for each. <a class="learn" href="${routeURL("declensions-" + (isVerb ? "verbs" : "nouns"))}">How to read these labels</a></p>`;
+    const learn = `<p class="note" style="margin:6px 0 2px">Tap any label above to see the other choices. <a class="learn" href="${routeURL("declensions-" + (isVerb ? "verbs" : "nouns"))}">How to read these labels</a></p>`;
     const dl = d.tags.length ? `<dl class="terms">${d.tags.map((t) => `<dt>${esc(t.cat)}</dt><dd><b>${esc(t.label)}</b>: ${esc(t.help)}</dd>`).join("")}</dl>${learn}` : "";
     const cmp = L.compare(r, en);
     const cmpHTML = cmp ? `<details class="ex2"><summary>Compare with the other tenses</summary><div class="scroll"><table class="cmp"><tbody>${cmp.rows.map((x) => `<tr${x.current ? ' class="cur"' : ""}><th>${esc(x.tense)}</th><td>${esc(x.s)}<span class="end">${esc(x.e)}</span></td><td><q>${esc(x.english)}</q></td></tr>`).join("")}</tbody></table></div>${cmp.other ? `<p class="note">Same tense, ${esc(cmp.other.voice)}: ${esc(cmp.other.s)}<span class="end">${esc(cmp.other.e)}</span> = <q>${esc(cmp.other.english)}</q></p>` : ""}</details>` : "";
@@ -99,7 +99,7 @@
     </div>`;
   }
 
-  const SENSE = { REL: "Relative (who, which, that)", INTERR: "Question (who? what?)", INDEF: "Indefinite (any, some, whoever)", ADJECT: "With a noun (which? what? any)", DEMONS: "Demonstrative (this, that)", PERS: "Personal", REFLEX: "Reflexive (himself, herself)", INTENS: "Intensive (-self)", X: "" };
+  const SENSE = { REL: "Describing (who, which, that)", INTERR: "Asking (who? what?)", INDEF: "Anyone in general (any, some, whoever)", ADJECT: "With a noun (which? what? any)", DEMONS: "Pointing (this, that)", PERS: "Personal", REFLEX: "Pointing back (himself, herself)", INTENS: "For emphasis (-self)", X: "" };
   function sensesHTML(F) {
     return `<ul class="senses">${F.senses.map((x) => `<li>${SENSE[x.kind] ? `<b>${esc(SENSE[x.kind])}:</b> ` : ""}${esc(x.mean)}</li>`).join("")}</ul>`;
   }
@@ -167,7 +167,7 @@
     const sumLine = hits.length
       ? `<p class="hitsum"><span class="hitkey"></span><b>${esc(shown)}</b> ${hits.length === 1 ? "is" : "can be"} ${esc(hits.length > 1 ? hits.slice(0, -1).join(", ") + " or " + hits[hits.length - 1] : hits[0])}.</p>`
       : "";
-    const key = `<p class="note">Highlighted cells are your word. The <span class="end">colored letters</span> are the endings${nominal ? "; the rest is the stem" : ""}. Hover over a cell for its name, or tap a form to look it up.</p>`;
+    const key = `<p class="note">Your word is highlighted. The <span class="end">colored letters</span> are the endings. Tap any form to look it up.</p>`;
     return sumLine + html + key;
   }
 

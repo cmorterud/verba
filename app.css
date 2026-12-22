@@ -312,6 +312,10 @@ footer .fsrc dd{margin:0}
 .term:hover{color:var(--red-t)}
 :root:not([data-theme=light]) .term:hover{color:light-dark(var(--red),#f08a7e)}
 .termx{background:var(--soft);border-left:3px solid var(--gold);border-radius:6px;padding:7px 10px;margin:4px 0 6px;font-size:14.5px;line-height:1.45;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-style:normal;font-weight:400}
+.termx .teg{display:block;margin-top:3px}
+.termx .tmore{margin-top:4px}
+.termx .tmore summary{cursor:pointer;color:var(--mute);min-height:28px}
+.mkwhat{color:var(--mute);font-size:14px;min-height:36px}
 .pop .pa .pbd{background:var(--red);color:#fff;border-color:var(--red)}
 /* sentence breakdowns (breakdown.js) */
 .rtext .w.bdsel{background:light-dark(#fbf1d9,#3a2f17);border-radius:3px}
