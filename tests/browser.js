@@ -43,7 +43,7 @@ function serve() {
 const results = [];
 let browser, BASE;
 // what a popup or panel must never show
-const BROKEN = /\bundefined\b|\bNaN\b|\[object|“”|\bnull\b/;
+const BROKEN = /\bundefined\b|\bNaN\b|\[object|“”|\bnull(?!\p{L})/u;
 
 // a browser's complaint about something this run itself blocked (an address on the internet)
 const blocked = (m) => { const u = m.location().url || ""; return /net::ERR_FAILED/.test(m.text()) || (/^https?:/.test(u) && !u.startsWith(BASE)); };
@@ -288,7 +288,7 @@ async function main() {
     const bad = await pg.evaluate(() => [...document.querySelectorAll("#rText .w")].map((s) => {
       openPop(s);
       const t = document.querySelector("#pop").innerText;
-      return /\bundefined\b|\bNaN\b|\[object|“”|\bnull\b/.test(t) ? s.textContent + ": " + t.slice(0, 200) : "";
+      return /\bundefined\b|\bNaN\b|\[object|“”|\bnull(?!\p{L})/u.test(t) ? s.textContent + ": " + t.slice(0, 200) : "";
     }).filter(Boolean));
     assert(!bad.length, bad.slice(0, 5).join("\n    "));
     await pg.keyboard.press("Escape");
@@ -322,6 +322,24 @@ async function main() {
     await pg.click("#rNext");
     await pg.waitForSelector('#rText [data-k="23:1"] .enb');
     await noSideScroll(pg, "Psalm 23");
+  }, { phone: true });
+
+  await check("reader: the Confessions show a section's English the same way", async (pg) => {
+    await pg.goto(BASE + "confessions/10/");
+    await pg.waitForSelector("#cText .enb");
+    assert(!(await pg.locator("#cText .entr").count()), "English shows before it is asked for");
+    const btn = pg.locator("#cText #s38 .enb");
+    assert(await btn.getAttribute("aria-label") === "English for section 38", "the button doesn't name its section");
+    await btn.click();
+    await pg.waitForFunction(() => /^Too late loved I Thee/.test((document.querySelector("#cText #s38 + .entr") || {}).textContent || ""));
+    assert(await pg.locator("#cText .entr").count() === 1, "more than one section opened");
+    await btn.click();
+    assert(!(await pg.locator("#cText .entr").count()), "the English doesn't hide");
+    await pg.click("#cNext");
+    await pg.waitForFunction(() => document.getElementById("cText").dataset.book === "11" && document.querySelector("#cText #s1 .enb"));
+    await pg.click("#cText #s1 .enb");
+    await pg.waitForFunction(() => /^Lord, since eternity is Thine/.test((document.querySelector("#cText #s1 + .entr") || {}).textContent || ""));
+    await noSideScroll(pg, "Confessions, book 11");
   }, { phone: true });
 
   await check("flashcards: a word saved from the popup comes up in the deck with its verse, and can be removed", async (pg) => {

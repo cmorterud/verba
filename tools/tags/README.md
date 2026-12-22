@@ -123,11 +123,11 @@ Measured on the New Testament (tagged for the test only; the site uses its parse
 
 | PROIEL test part, 6,418 words | Dictionary (popups before) | Tagger, every word | Shipped (`--careful`) |
 |---|---|---|---|
-| Right word | 96.3% | 97.4% | 98.0% |
+| Right word | 96.3% | 97.3% | 98.0% |
 | Right word and form | 81.8% | 90.6% | 91.2% |
-| "X or Y" | 11.7% | 13.5% | 10.4% |
+| "X or Y" | 11.7% | 13.5% | 10.3% |
 
-Shipped tags fix 727 of those words and break 125. There is no treebank of the Confessions or the Old Testament.
+Shipped tags fix 727 of those words and break 126. There is no treebank of the Confessions or the Old Testament.
 Reading a random 100 changed words of the Confessions in their sentences (one reader, Claude, on a slightly earlier
 draft), about 75 were fixed, 19 broken and 6 wrong both ways; of 60 in the Old Testament, about 54, 5 and 1.
 Usual misses: dative for ablative in the plural, nominative for accusative, vocatives.
