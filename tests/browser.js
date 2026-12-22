@@ -444,6 +444,19 @@ async function main() {
     }, { phone: true });
   }
 
+  await check("phone turned sideways: the popup is on the screen, under the word", async (pg) => {
+    await pg.setViewportSize({ width: 844, height: 390 });
+    await pg.goto(BASE + "bible/jo/1/");
+    await ready(pg);
+    const w = word(pg, "#rText", "comprehenderunt");
+    await popupOf(pg, w);
+    await pg.waitForTimeout(700);
+    const p = await pg.locator("#pop").boundingBox(), b = await w.boundingBox();
+    assert(p.y >= 0 && p.y + p.height <= 391, `the popup spans ${Math.round(p.y)} to ${Math.round(p.y + p.height)} on a 390px screen`);
+    assert(b.y >= 0 && b.y + b.height <= p.y, "the popup covers the word");
+    await noSideScroll(pg, "turned sideways with the popup open");
+  }, { phone: true });
+
   await check("phone: a finger can hit the popup's buttons and the verse's English button", async (pg) => {
     await pg.goto(BASE + "bible/jo/1/");
     await ready(pg);

@@ -256,7 +256,7 @@ table.guide td,table.guide th{white-space:normal}
 .pop .pc a,.pop .pn a{color:inherit}
 .backbar{margin:0 0 12px}
 .backbar a{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 14px;color:var(--ink);text-decoration:none}
-@media(max-width:600px){.pop{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:100%;border-radius:16px 16px 0 0;max-height:62vh;max-height:62svh;padding-bottom:calc(14px + env(safe-area-inset-bottom))}}
+@media(max-width:600px),(max-height:500px){.pop{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:100%;border-radius:16px 16px 0 0;max-height:62vh;max-height:62svh;padding-bottom:calc(14px + env(safe-area-inset-bottom))}}
 footer{border-top:1px solid var(--line);padding:18px 16px 30px;color:var(--mute);font-size:14px}
 footer a{color:inherit}
 footer .fhead{font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--ink);margin:0 0 6px}
@@ -387,7 +387,7 @@ footer .fsrc dd{margin:0}
 /* a finger gets a taller target than the button shows, without spreading the lines */
 @media (pointer:coarse){.enb{position:relative}.enb::after{content:"";position:absolute;inset:-7px -4px}}
 /* phones: the popup's buttons are a finger tall */
-@media(max-width:600px){
+@media(max-width:600px),(max-height:500px){
   .pop .px{top:4px;right:4px;width:44px;height:44px}
   .pop .pa button,.pop .pa a,.pop .psave{min-height:44px}
   .pop .psave{margin-top:-8px}
@@ -395,4 +395,4 @@ footer .fsrc dd{margin:0}
   .pop .pscan summary{min-height:44px}
 }
 /* the page reaches the screen's edges (viewport-fit=cover); keep what is on it clear of a turned phone's notch */
-header,main,footer{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header,main,footer,.pop{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}

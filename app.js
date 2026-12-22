@@ -15,8 +15,10 @@ let en = null, mode = "la", pending = null, timer = null;
 
 // ---------- label explanations on hover ----------
 let tipChip = null, tipTimer = null, tipPinned = false;
+// On a phone, upright or turned sideways, popups are a sheet over the foot of the screen (the same query as .pop in app.css)
+const SHEET = window.matchMedia("(max-width:600px),(max-height:500px)");
 function placeFloat(el, anchor) {
-  if (window.matchMedia("(max-width:600px)").matches) { el.style.left = ""; el.style.top = ""; return; }
+  if (SHEET.matches) { el.style.left = ""; el.style.top = ""; return; }
   const r = anchor.getBoundingClientRect();
   const w = el.offsetWidth;
   const left = Math.max(8, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - w - 8));
@@ -815,7 +817,7 @@ function openPop(span) {
     det.addEventListener("toggle", () => { scanOpen = det.open; try { localStorage.setItem("verba-scan", scanOpen ? "1" : "0"); } catch (e) {} if (det.open) load(); });
     if (det.open) load();
   }
-  if (window.matchMedia("(max-width:600px)").matches) return clearOfPop(span, pop);
+  if (SHEET.matches) return clearOfPop(span, pop);
   const r = span.getBoundingClientRect();
   const host = pop.offsetParent ? pop.offsetParent.getBoundingClientRect() : { left: 0, top: 0 };
   const w = pop.offsetWidth;
