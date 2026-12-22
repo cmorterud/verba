@@ -428,7 +428,7 @@ The Douay-Rheims word-match test cannot judge these, so Haiku read each of the 1
 
 - **Bug found and fixed in `english.js`:** Whitaker gives one cardinal meaning to every form of a number, so ordinals, distributives and adverbs were shown as cardinals: tertius "three", quartus "four", decimus "ten", semel/bis/ter "one/two/three". Now "the third", "the fourth", "the tenth", "once", "twice", "three times", "two each". About 60 ordinal forms change, 225 distinct words in all (`before-after-function-words.txt`). Tests added.
 - **Meaning order fixed (12 entries, `tools/corrections.json`):** propter "because of" (was "near", 673 uses), enim "for" (was "namely", 2,432), de "from, out of" (was "down from", 4,832), nisi "unless" (was "if not"), donec "until" (was "while"), etenim "for", insuper "moreover" (adverb and preposition), siquidem "since, for", trans "beyond", vae "woe", an "or" (was "can it be that"), quamobrem "therefore".
-- **Left for Cody (both senses are common or my fix did not display well):**
+- **Left for Cody (both senses are common or my fix did not display well; settled later, see "Function words, counted"):**
 
 | Entry | Uses | Popup shows | Haiku's reading |
 |---|---|---|---|
@@ -498,3 +498,48 @@ distinct words change (9,259 uses in the four texts); `before-after-wrong-word.t
 - Left as they are: words where both readings are real and the case of the first letter can't tell
   (Paulo, Festus, Felix, Aquila at the start of a sentence), and names broken in two in the Bible text itself
   ("Id umaeam" Ps 59:2, "Is maelitis", "Salpha ad"): these are faults of the text, not of the dictionary.
+
+## Words where no listed meaning fits (Dec 2026)
+
+Both readers had found that none of the listed meanings fits 84 entries (28 and 56, listed above); 82 of them change and
+2 stay. The 14 where a reader was unsure and the frequent ones left from the first pass are done with them. Each was checked against all its verses in the Douay-Rheims, against the Lewis & Short entry
+(Perseus text, for the sense only) and against its uses in Aquinas and Augustine, which outnumber the Vulgate for many.
+635 of 91,495 distinct words (10,904 uses) change; `before-after-no-meaning-fits.txt`.
+
+- New first meaning: unio "union" (was "large single pearl", 619 uses), contineo "contain", intendo "attend to / intend",
+  contritio "destruction / contrition", luminare "light", exigo "require", planta "plant / sole of the foot", vitrum "glass".
+- The right entry was there but came second (`yields`): maior is magnus "greater" (was "ancestors"), communis, gratis, penitus,
+  maritus "husband", continuo "immediately", otiosus "idle", impendo "spend".
+- 29 entries the dictionary lacked (`add`), read before as a guess from another word: lunaticus "moon", tonsio "thundering",
+  pellicanus "mistress", sustentatio, praecipitium, natatoria, stabularius, jubileus.
+- Left as they are, because the sources disagree or one verse is too little to go on: onocrotalus (Douay bittern, Lewis &
+  Short pelican, as now), bubalus (beef or gazelle), sponsalia, laicus, explico (Sir 32:2), offuscatio, insidiator, aemulator.
+
+## Function words, counted (Dec 2026)
+
+The leftover function words above, settled by looking at every Vulgate use against the Douay-Rheims. For prae all 86
+verses were read. For the rest a script looked for each English word near the same place in the verse, so a verse
+can count for two words and common ones ("a", "that", "or") are overcounted: read the counts as shares, not exact.
+102 of 91,495 distinct words change (88,145 uses in the four texts); see `before-after-function-words-counted.txt`.
+
+| Word | Vulgate uses | Showed | Douay-Rheims | Shows now |
+|---|---|---|---|---|
+| iste | 876 | that | this/these 785, that/those at most 223 | this; plural these |
+| hic, ille (plural forms) | - | this, that | - | these, those |
+| quidam | 297 | certain | quidam: some 92, a certain 59; quosdam: some 19 of 21 | some / a certain; singular a certain, plural some |
+| qui | 6,669 | who | who 1,815, which 285 (often "he that") | who (unchanged) |
+| quae, quam, quas, qua | 4,763 | who, whom | quae: which 1,020, who 138; quam: which 511, whom 35 | which / who, which / whom |
+| quem, quos, quo, quibus, cui | 2,425 | whom | whom 801, which 573 | whom / which |
+| cuius, quorum, quarum | 376 | of whom | whose 223, which 45, whom 29 | whose / of which |
+| sive | 198 | or if | or 171, whether 90, or if 2 | or / whether |
+| seu | 0 (Aquinas 362) | or if | - | or |
+| aliquis | 198 | someone | any 111, some 63 | someone / anyone |
+| quilibet | 17 (Aquinas about 1,800) | whoever you please | any 16 | any |
+| quaecumque | 100 | whoever | what-, all or things in 96 | whatever |
+| prae | 86 (87 with one split word) | before | because of, for 70; above, more than 16; before 0 | because of / above |
+| o | 79 | Oh! | O 69 | O |
+
+Left as they are: e "out of" (22 of 78 uses are the idiom e regione, "over against", which one gloss for e can't show);
+quidnam "what?" (right in 16 of 22). Eli "My God" is right in Mt 27:46, its only real verse: the other 17 uses are the name
+Eliab, printed as two words ("Eli ab") in the site's Bible text, so the text needs the fix, not the dictionary. Heli
+(31 uses) read "My God" too, but is the priest Heli: added to the Bible names, with Eliab.

@@ -640,6 +640,8 @@
     // quis, aliquis, quisquam: the nominative singular. Whitaker also lists them as an old short form
     // of dative/ablative plural (quis = quibus), which is far rarer.
     if (r.x && r.x.pos === "PRON" && r.x.end === "is" && (r.x.a.case === "DAT" || r.x.a.case === "ABL") && r.x.a.num === "P" && r.e && /^(qu|aliqu|[a-z]*qu)$/.test(r.e.stems[0] || "")) s -= 6;
+    // isti: "these" before the dative "to this" (102 of 124 Vulgate verses)
+    if (r.x && r.e && r.e.stems[0] === "ist" && r.x.end === "i" && r.x.a.case === "DAT") s -= 1;
     if (r.u) s += 20;
     if ("FGH".includes(f.age)) s -= 15; // medieval / scholarly / modern
     if ("AB".includes(f.age)) s -= 5;
