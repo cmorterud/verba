@@ -1,0 +1,52 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Every week: copy git and the OCR data in GitHub Releases to Cloudflare R2, beside the scans, then
+# read the copy back and check that it can be restored (tools/backup/backup.py). A failure opens an
+# issue (tools/live/alert.sh), and the next good run closes it.
+#
+# Runs on main only: the r2-mirror environment holds the bucket's secrets and only main may use it.
+name: Back up
+
+on:
+  schedule:
+    - cron: "43 9 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: backup
+
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    environment: r2-mirror
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            tools/backup
+            tools/live
+
+      - name: Back up and read it back
+        shell: bash -eo pipefail {0}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          AWS_ENDPOINT_URL: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
+        run: python3 -u tools/backup/backup.py "s3://$R2_BUCKET/backup" 2>&1 | tee /tmp/backup.txt
+
+      - name: Tell the owner
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tools/live/alert.sh "The weekly backup failed" "${{ job.status }}" /tmp/backup.txt

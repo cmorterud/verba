@@ -222,6 +222,8 @@ What they catch:
 - **`browser.js`**: the built site in Chromium, Firefox and WebKit (Safari's engine), with no internet: each reader draws its text, tapped words open a popup that fits the screen, case colors, hints, gender and the sentence breakdown work, as do the dictionary, the word list and the grammar tab. Phone screens don't scroll sideways, and no page throws an error or asks for a missing file. A failure stops the deploy.
 - Also `breakdown`, `casectx`, `cards`, `readpath`, `parsecheck` and `tags` tests for those features.
 
+**After it is published**, `live.yml` checks the real site every day (`tools/live/check.js`): its files, a sample of its pages, photos from every scan, whether the last deploy worked, and a word tapped in a browser. `backup.yml` copies git and the Releases to Cloudflare every week and tests the copy ([how to restore](tools/backup/README.md)). A failure in either opens an issue.
+
 **Known OCR problems** are counted in `tests/known-issues.json`. A change only fails if it makes them worse. After fixing some, run `node tests/known-issues.js --update` to lower the counts.
 
 ---

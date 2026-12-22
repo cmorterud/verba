@@ -280,6 +280,22 @@ async function main() {
     }
   });
 
+  await check("reader: a word tapped before the page has finished loading keeps its popup", async (pg) => {
+    const slow = {};
+    for (const f of ["confessions/books.json", "data.json"]) {
+      const go = new Promise((r) => { slow[f] = r; });
+      await pg.route((u) => u.href.startsWith(BASE + f), async (r) => { await go; await r.continue(); });
+    }
+    await pg.goto(BASE + "confessions/1/");
+    await pg.locator("#cText [data-k] .w").nth(3).click();
+    assert(/Loading the dictionary/.test(await pg.innerText("#pop")), "no popup while the dictionary loads");
+    slow["confessions/books.json"]();
+    await pg.waitForFunction(() => document.querySelector("#cBook option"));
+    await pg.waitForTimeout(300);
+    slow["data.json"]();
+    await pg.waitForSelector("#pop:not([hidden]) .pbig", { timeout: 15000 });
+  });
+
   await check("pages: a generated page has the other tabs too, though it carries only its own", async (pg) => {
     for (const url of ["word/amo/", "bible/jo/1/", "words/"]) {
       await pg.goto(BASE + url);
