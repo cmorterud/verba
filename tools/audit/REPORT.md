@@ -248,7 +248,7 @@ Same method, but Haiku could answer "don't know" (Cody preferred that to false c
 
 - Read by Haiku: 813 entries (3,543 uses). Fine: 362. Don't know: 223 (verses are names, split, or too few). Haiku proposed a fix: 228.
 - After Sonnet's check: both agree a listed meaning should come first: 162; both agree no listed meaning fits: 28 (not applied, new English needed); the headword is another word than the verses show: 29; disagree: 9.
-- Applied: 148 entries in `tools/corrections.json`. Before/after snapshot (`before-after-rare.txt`): 849 of 93,180 distinct words change (6,510 uses). Left of the 162: 14 not applied (tueor and lenio twin entries; mereor, whose test pins "earns"; fundus, recondo, competo, lividus, ambitio, luteus, frigo, celeuma, vacuitas on a second look).
+- Applied: 148 entries in `tools/corrections.json`. Before/after snapshot (`before-after-rare.txt`): 852 of 93,180 distinct words change (6,510 uses). Left of the 162: 14 not applied (tueor and lenio twin entries; mereor, whose test pins "earns"; fundus, recondo, competo, lividus, ambitio, luteus, frigo, celeuma, vacuitas on a second look).
 
 ### No listed meaning fits (both readers; for Cody)
 | Entry | Uses | Popup shows | English in the verses |
