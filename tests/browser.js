@@ -251,6 +251,88 @@ async function main() {
     assert(/“true”/.test(text) && !/“but/.test(text.split("More")[0]), `vero: the popup says ${JSON.stringify(text.slice(0, 300))}`);
   });
 
+  await check("reader: the popup says what a word is doing in its sentence, and marks the words it names", async (pg) => {
+    const parse = pg.waitForResponse((r) => r.url().endsWith("/bible/parse/jac.json"));
+    await pg.goto(BASE + "bible/jac/1/");
+    await pg.waitForSelector("#rText .w");
+    await ready(pg);
+    await (await parse).finished();
+    await pg.waitForFunction(() => { const p = document.querySelector("#rText .w"); return p && sentencePick(p); });
+    // James 1:2 Omne gaudium existimate fratres mei
+    const v2 = pg.locator('#rText [data-k="1:2"] .w');
+    let text = await popupOf(pg, v2.nth(1));
+    assert(/In this sentence.*: the object of existimate/.test(text), `gaudium: ${JSON.stringify(text.slice(0, 300))}`);
+    assert(!/as the (subject|object)/.test(text.split("More")[0]), `gaudium still guesses from its form: ${JSON.stringify(text.slice(0, 300))}`);
+    assert((await pg.$$eval("#rText .joblink", (e) => e.map((x) => x.textContent))).join() === "existimate", "existimate isn't marked");
+    await pg.click("#pop [data-term=job]");
+    assert(/AI model/.test(await pg.innerText("#pop .termx")), "the line doesn't say where it comes from");
+    text = await popupOf(pg, v2.nth(0));
+    assert(/goes with gaudium/.test(text) && /accusative/.test(text), `Omne: ${JSON.stringify(text.slice(0, 300))}`);
+    // every word of the chapter
+    const bad = await pg.evaluate(() => [...document.querySelectorAll("#rText .w")].map((s) => {
+      openPop(s);
+      const t = document.querySelector("#pop").innerText;
+      return /\bundefined\b|\bNaN\b|\[object|“”|\bnull\b/.test(t) ? s.textContent + ": " + t.slice(0, 200) : "";
+    }).filter(Boolean));
+    assert(!bad.length, bad.slice(0, 5).join("\n    "));
+    await pg.keyboard.press("Escape");
+    assert(!(await pg.locator("#rText .joblink").count()), "words stay marked after the popup closes");
+  });
+
+  await check("reader: on a phone the popup doesn't cover the word or its verse", async (pg) => {
+    await pg.goto(BASE + "bible/jac/1/");
+    await pg.waitForSelector("#rText .w");
+    await ready(pg);
+    const w = pg.locator('#rText [data-k="1:5"] .w').nth(3);
+    await w.evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().top - window.innerHeight + 60));
+    await popupOf(pg, w);
+    await pg.waitForTimeout(700);
+    const [bottom, top] = await pg.evaluate(() => [document.querySelector('#rText [data-k="1:5"]').getBoundingClientRect().bottom, document.getElementById("pop").getBoundingClientRect().top]);
+    assert(bottom <= top, `the verse ends at ${bottom}, the popup starts at ${top}`);
+  }, { width: 390, height: 844 });
+
+  await check("reader: English shows a verse's translation under it, and hides it again", async (pg) => {
+    await pg.goto(BASE + "bible/ps/22/");
+    await pg.waitForSelector("#rText .enb");
+    assert(!(await pg.locator("#rText .entr").count()), "English shows before it is asked for");
+    const btn = pg.locator("#rText #v1 .enb");
+    await btn.click();
+    await pg.waitForFunction(() => /The Lord ruleth me/.test((document.querySelector("#rText #v1 + .entr") || {}).textContent || ""));
+    assert(await btn.getAttribute("aria-expanded") === "true", "the button doesn't say it is open");
+    assert(await pg.locator("#rText .entr").count() === 1, "more than one verse opened");
+    await btn.click();
+    assert(!(await pg.locator("#rText .entr").count()), "the English doesn't hide");
+    // the next chapter has its buttons too
+    await pg.click("#rNext");
+    await pg.waitForSelector('#rText [data-k="23:1"] .enb');
+    await noSideScroll(pg, "Psalm 23");
+  }, { width: 390, height: 844 });
+
+  await check("flashcards: a word saved from the popup comes up in the deck with its verse, and can be removed", async (pg) => {
+    await pg.goto(BASE + "bible/ps/22/");
+    await pg.waitForSelector("#rText .w");
+    await ready(pg);
+    await popupOf(pg, word(pg, "#rText", "refectionis"));
+    await pg.click("#pop .psave");
+    assert(/Saved/.test(await pg.innerText("#pop .psave")), "the button doesn't say Saved");
+    await pg.reload();   // kept in the browser
+    await ready(pg);
+    await popupOf(pg, word(pg, "#rText", "refectionis"));
+    assert(await pg.getAttribute("#pop .psave", "aria-pressed") === "true", "the saved word isn't remembered");
+    await pg.keyboard.press("Escape");
+    await pg.click('.tabs [data-view="cards"]');
+    await pg.waitForSelector("#cardShow");
+    assert(/refectio/.test(await pg.innerText("#cardBox")), `the first card is ${JSON.stringify(await pg.innerText("#cardBox"))}`);
+    await pg.click("#cardShow");
+    const t = await pg.innerText("#cardBox");
+    assert(/refectionis/.test(t) && /Psalm 22.*:2/.test(t) && !/English/.test(t) && !BROKEN.test(t), `the card: ${JSON.stringify(t)}`);
+    await pg.click("#cardYes");
+    assert(!/refectio/.test(await pg.innerText("#cardBox")), "the same card again after Got it");
+    await pg.click("#cardSavedBox summary");
+    await pg.click("#cardSaved [data-unsave]");
+    assert(/None yet/.test(await pg.innerText("#cardSaved")), "the word isn't removed");
+  });
+
   await check("breakdown: a sentence breaks down from the popup, with no gaps, and grammar terms open", async (pg) => {
     await pg.goto(BASE + "bible/jo/1/");
     await pg.waitForSelector("#rText .w");

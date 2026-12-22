@@ -41,7 +41,7 @@ test("files: the data files the app fetches are copied by the build", () => {
 test("files: scripts load in an order where each finds what it needs", () => {
   // each script's dependencies (the globals it reads at load) come before it
   const before = (a, b) => assert.ok(loaded.indexOf(a) >= 0 && loaded.indexOf(a) < loaded.indexOf(b), `${a} must load before ${b}`);
-  for (const f of ["lookup.js", "tags.js", "marks.js", "app.js", "breakdown.js", "casectx.js"]) before("engine.js", f);
+  for (const f of ["lookup.js", "tags.js", "marks.js", "app.js", "breakdown.js", "casectx.js", "job.js"]) before("engine.js", f);
   before("site.js", "app.js");
   before("lookup.js", "marks.js");
   before("tags.js", "marks.js");
