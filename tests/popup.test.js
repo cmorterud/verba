@@ -1,9 +1,9 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // The word popup and the case marks for every word of the four texts (about 105,000 forms): what
-// app.js popHTML and marks.js draw from the lookup must never be empty or broken (a translation
+// popup.js popHTML and marks.js draw from the lookup must never be empty or broken (a translation
 // that reads “”, a headword "undefined", a case hint with a stray label). tests/lookup.test.js
 // checks that the right meaning comes first for common words; this checks that every word a reader
-// can tap gets a popup that reads as English at all. About fifteen seconds.
+// can tap gets a popup that reads as English at all. About a minute.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
@@ -18,6 +18,8 @@ const M = require(path.join(ROOT, "marks.js"));
 const en = new Engine(require(path.join(ROOT, "data.json")));
 L.setEngine(en);
 M.setEngine(en);
+const P = require(path.join(ROOT, "popup.js"));
+P.setEngine(en);
 
 // text a program left in by mistake, or spacing that shows on the page
 const BROKEN = /\bundefined\b|\bNaN\b|\bnull\b|\[object|\s\s|^\s|\s$/;
@@ -79,3 +81,20 @@ test("popup sweep: grammar labels and notes are whole", () => {
   assert.ok(!problems.notes, show("notes"));
 });
 test("popup sweep: case and gender marks name only real cases and genders, in a well-formed hint", () => assert.ok(!problems.marks, show("marks")));
+
+test("popup: every word's popup draws whole (popup.js popHTML)", () => {
+  const bad = [];
+  // the words the dictionary lacks search it for look-alikes, which is slow: every fiftieth of those
+  let missing = 0;
+  for (const w of forms) {
+    if (!en.analyze(w).length && missing++ % 50) continue;
+    let h;
+    try { h = P.popHTML(w, null, null, true); } catch (e) { bad.push(`${w}: throws ${e.message}`); continue; }
+    const t = h.replace(/<[^>]*>/g, "");
+    if (/\bundefined\b|\bNaN\b|\[object|“”/.test(t)) bad.push(`${w}: ${t.slice(0, 120)}`);
+    for (const tag of ["p", "div", "details", "button", "a", "b", "span"]) {
+      if (h.split(new RegExp(`<${tag}[ >]`)).length !== h.split(`</${tag}>`).length) bad.push(`${w}: <${tag}> not closed`);
+    }
+  }
+  assert.deepStrictEqual(bad.slice(0, 20), []);
+});
