@@ -4,7 +4,7 @@
 // reads as English and fits on the screen; the case colors, the hints and the sentence breakdown
 // switch on and mark the words; the dictionary, the word list and the grammar tab work; a phone
 // screen doesn't scroll sideways; and no page throws an error or asks for a file that isn't there.
-// It also runs the popup's own code (app.js popHTML) over every word of a few chapters of each text.
+// It also runs the popup's own code (popup.js popHTML) over every word of a few chapters of each text.
 //
 // The site is served from the build folder on this machine; nothing is fetched from the internet
 // (the fonts, the visit counter and the scan images are blocked), so the run is the same each time.
@@ -64,7 +64,7 @@ async function page(phone) {
 async function ready(pg) {
   await pg.evaluate(() => window.dispatchEvent(new Event("pointerdown")));
   await pg.waitForFunction(() => /Type a word|Found|result/i.test((document.getElementById("status") || {}).textContent || "") || !document.getElementById("pop").hidden || document.querySelector("#out .card"), null, { timeout: 60000 });
-  await pg.waitForFunction(() => typeof popHTML === "function" && (() => { try { return /pbig/.test(popHTML("est", null, null, false)); } catch (e) { return false; } })(), null, { timeout: 60000 });
+  await pg.waitForFunction(() => window.VerbaPopup && (() => { try { return /pbig/.test(VerbaPopup.popHTML("est", null, null, false)); } catch (e) { return false; } })(), null, { timeout: 60000 });
 }
 async function check(name, fn, opts = {}) {
   const pg = await page(opts.phone);
@@ -109,7 +109,7 @@ async function sweep(pg, sel) {
       if (seen.has(w)) continue;
       seen.add(w);
       let h;
-      try { h = popHTML(w, null, null, true); } catch (e) { bad.push(`${w}: popup throws ${e.message}`); continue; }
+      try { h = VerbaPopup.popHTML(w, null, null, true); } catch (e) { bad.push(`${w}: popup throws ${e.message}`); continue; }
       const text = h.replace(/<[^>]*>/g, " ");
       const m = /\bundefined\b|\bNaN\b|\[object|“”|\bnull\b/.exec(text);
       if (m) bad.push(`${w}: popup shows "${text.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, " ")}"`);
