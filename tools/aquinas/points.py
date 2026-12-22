@@ -16,8 +16,10 @@ goes into sources/<text>/points.json, which summa.py and scg.py apply when they 
 "<leaf>:<x0>:<y0>" of the word -> [as the build has it, as printed, how that is known]:
   "both"  the page image and the second scan      "page"  the page image alone
   "read"  neither settled it, and it was read by eye on the page image (Claude Opus 5.6)
-The marks were never chosen from the Latin or from another edition. Tried on points, commas and
-colons the OCR had right, the page image gave the printed mark for 92 to 98 of a hundred.
+The marks were never chosen from the Latin or from another edition. Tried on 800
+places the OCR had right (points, commas, colons, semicolons, and nothing printed), the page
+image gave the printed mark at 604, could not tell at 177, and gave another at 19. It never saw a
+mark where nothing is printed, and missed a printed one at 7.
 
 usage: python3 tools/aquinas/points.py <summa|scg> [--write]
        lists what the build still has that can be settled; --write adds what is settled to points.json (then run
