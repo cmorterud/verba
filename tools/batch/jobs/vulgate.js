@@ -25,9 +25,10 @@ const system = (() => {
 // Calibrated on real billing (2026-12): Sonnet has billed about a third of the `parse` job's printed estimate
 // (about $0.004 per 12-word Aquinas sentence, where 2,200 output tokens would print $0.012), so its numbers here are
 // a third of the earlier guess. Haiku's are unchanged (no real Haiku figure has been reported for this job).
-const OUT = { haiku: { base: 150, perWord: 80 }, sonnet: { base: 100, perWord: 40 } };
+// Sonnet 5.6 writes about 30% more than 5.5: its 78-item trial (2026-12-22) billed $0.493 where 5.5's numbers print $0.406.
+const OUT = { haiku: { base: 150, perWord: 80 }, sonnet: { base: 100, perWord: 40 }, sonnet56: { base: 130, perWord: 52 } };
 const wordsOf = (request) => Math.max(1, (String(request.params.messages[0].content).match(/\n\d+ /g) || []).length);
-const outFor = (request) => { const o = OUT[/sonnet|opus/.test(request.params.model) ? "sonnet" : "haiku"]; return o.base + o.perWord * wordsOf(request); };
+const outFor = (request) => { const o = OUT[/sonnet-5-6/.test(request.params.model) ? "sonnet56" : /sonnet|opus/.test(request.params.model) ? "sonnet" : "haiku"]; return o.base + o.perWord * wordsOf(request); };
 
 module.exports = {
   ...parse,

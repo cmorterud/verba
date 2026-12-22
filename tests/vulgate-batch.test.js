@@ -211,10 +211,11 @@ test("--model opus: pass 1 is Opus at twice Sonnet's batch price; the scorer nam
   assert.match(S.score(cdir), /Opus read \d+/);
 });
 
-test("--model sonnet-5.6: both passes are Sonnet 5.6 at 5.5's price, `sonnet` stays 5.5, a schema stop is a failure", () => {
+test("--model sonnet-5.6: both passes are Sonnet 5.6, estimated above 5.5 (longer answers), `sonnet` stays 5.5, a schema stop is a failure", () => {
   const dir = tmp(), f = path.join(dir, "i.json"); fs.writeFileSync(f, JSON.stringify(built.trial));
   const plan = (model) => { const r = run(BATCH, ["plan", "vulgate", f, "--run", path.join(dir, model), "--model", model]); return r.stdout.match(/estimated cost at batch rates: \$([0-9.]+)/)[1]; };
-  assert.strictEqual(plan("sonnet-5.6"), plan("sonnet"));
+  const p56 = Number(plan("sonnet-5.6")), p55 = Number(plan("sonnet"));
+  assert.ok(p56 > p55 * 1.15 && p56 < p55 * 1.3, `${p56} vs ${p55}`);
   const cdir = path.join(dir, "sonnet-5.6"), req = (d) => L.readJsonl(path.join(d, "pass1-requests.jsonl"))[0].params;
   assert.strictEqual(req(cdir).model, "claude-sonnet-5-6");
   assert.strictEqual(req(cdir).output_config.effort, "medium");
