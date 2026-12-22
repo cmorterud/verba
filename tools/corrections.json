@@ -9922,6 +9922,18 @@
         "ask, seek, beg;"
       ],
       "why": "contracted from petivisses (Jo 4:10), read as petisso"
+    },
+    {
+      "unique": [
+        "quaesumus",
+        "V      3 1 PRES ACTIVE  IND 1 P X          X X X B O",
+        "beg, ask; please;"
+      ],
+      "why": "the old plural of quaeso, common in prayers: 'Ne, quaesumus, tradas nos' (Dn 3:34, Jon 1:14)"
+    },
+    {
+      "dictline": "querulos           querulos           xxx                querulosissi       ADJ    1 1 X            X X X D O complaining, full of complaints;",
+      "why": "Jud 1:16 murmuratores querulosi, 'murmurers, full of complaints'"
     }
   ],
   "names_why": "Bible names whose forms the popup read as an unrelated common word (Abner: \"I may be swum\"), found by matching capitalized Vulgate words with the names in the Douay-Rheims verse (tools/audit/names.js, Dec 2026). Keyed by Whitaker's declension, variant, gender and kind (P person, L place, G people); 9 9 is a name with one form. Name=English where the English differs, Nom/stem for the third declension. A name already in the dictionary is only marked. engine.js puts a marked name first when the word is written with a capital, last when it is not.",
