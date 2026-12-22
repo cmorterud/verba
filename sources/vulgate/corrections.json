@@ -35875,7 +35875,7 @@
    2957
   ],
   "ocr": "Douuntiantur,",
-  "reading": "Domini",
+  "reading": "Domini,",
   "by": "Claude Opus 5.5 (read from the page image)",
   "note": "box holds 'Do-' at line end; next line begins '...i, ut advena' (start cut at crop edge), i.e. Do-mini (Ios 8,33); 'Donuntiantur' was OCR noise",
   "dispute": "Jos 8:33",
@@ -57659,7 +57659,7 @@
    1827
   ],
   "ocr": "Babyurbis",
-  "reading": "Babylonis",
+  "reading": "Babylonis:",
   "by": "Claude Haiku 5.5 (read from the page image)",
   "note": "checked by Claude Opus 5.5",
   "dispute": "4Rg 25:8"
@@ -221627,7 +221627,7 @@
    3315
   ],
   "ocr": "revela0",
-  "reading": "revelabitur",
+  "reading": "revelabitur:",
   "by": "Claude Opus 5.5 (read from the page image)",
   "note": "revela- ends the page's text, continuation not visible (revelabitur assumed); second box is italic footnote reference number 31, printed",
   "dispute": "1Cor 3:13",
@@ -257082,7 +257082,7 @@
    2576
   ],
   "ocr": "vitaa,",
-  "reading": "vita",
+  "reading": "vita,",
   "by": "Claude Sonnet 5.5 (read from the page image)",
   "dispute": "sap 8:5"
  },
@@ -257095,7 +257095,7 @@
    1090
   ],
   "ocr": "pattri,",
-  "reading": "patri",
+  "reading": "patri,",
   "by": "Claude Sonnet 5.5 (read from the page image)",
   "dispute": "sir 3:7"
  },

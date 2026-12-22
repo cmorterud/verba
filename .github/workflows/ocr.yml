@@ -334,7 +334,10 @@ jobs:
         continue-on-error: ${{ startsWith(matrix.source, 'aquinas-') }}
         env:
           NODE_OPTIONS: --max-old-space-size=12288
-        run: node tools/ocr/build_words.js "$MANIFEST" ocr/$SOURCE 2>&1 | tee -a "$LOG"
+        # the pages were read again, so a source's list of automatic fixes is written again too
+        run: |
+          if [ -f sources/$SOURCE/auto-fixes.json ]; then NEW=--new-fixes; else NEW=; fi
+          node tools/ocr/build_words.js "$MANIFEST" ocr/$SOURCE $NEW 2>&1 | tee -a "$LOG"
 
       # the parser, PyTorch and the Latin models are downloaded once and then cached
       - name: Restore the parser and its Latin models
