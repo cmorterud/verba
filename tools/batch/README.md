@@ -132,7 +132,11 @@ meant to find mistakes like James 1:13 *intentator* (Greek ἀπείραστος
 command of *intento*, "point (at)".
 
 Everything below in one command, which stops before the trial if the known mistake is not found:
-`sh tools/batch/greek_trial.sh` (about $2; it can be run again if interrupted).
+`sh tools/batch/greek_trial.sh` (about $0.80; it can be run again if interrupted).
+Then the rest of the New Testament: `sh tools/batch/greek_full.sh` (about $15, in four parts, also safe to run again).
+
+The trial (2026-12-22, Sonnet 5.6, 300 items, $0.753, none failed) flagged 40 items and was unsure of 2. Nearly all
+of the 40 look like real mistakes, such as Lc 8:17 *palam* "the spade" and 1Ptr 2:9 *genus* "of the knee".
 
 ```sh
 # once: the Greek (Robinson-Pierpont Byzantine text, public domain) and the Douay-Rheims work files

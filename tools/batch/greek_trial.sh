@@ -1,6 +1,6 @@
 #!/bin/sh
 # The Greek check's trial in one go (README.md, `greek`): gets the Greek and the Douay-Rheims, checks that
-# Sonnet 5.6 finds the known mistake in James 1:13 (about $0.05), and only then reads 300 random items (about $2).
+# Sonnet 5.6 finds the known mistake in James 1:13 (about $0.05), and only then reads 300 random items (about $0.80).
 #   sh tools/batch/greek_trial.sh            safe to run again: a batch already sent is collected, not sent twice
 # GREEK_WORK is where the work files go (default ~/verba-greek). MOCK=1 uses the fake API: no sign-in, no cost.
 set -eu

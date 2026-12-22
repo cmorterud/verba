@@ -29,8 +29,8 @@ const read = (a) => (a ? { pick: a.pick, wrong: a.wrong, suggest: a.suggest, sur
 module.exports = {
   system,
   schema: SCHEMA,
-  // a guess until `sample` gives real tokens; Sonnet 5.6 writes about 30% more than 5.5 (jobs/vulgate.js)
-  outFor: (r) => (/haiku/.test(r.params.model) ? 400 : /-5-6/.test(r.params.model) ? 1170 : 900),
+  // Sonnet 5.6: from the 300-item trial (2026-12-22, billed $0.753); the others are still guesses
+  outFor: (r) => (/haiku/.test(r.params.model) ? 400 : /-5-6/.test(r.params.model) ? 300 : 900),
   load: (file) => JSON.parse(fs.readFileSync(file, "utf8")),
   prompt: (it) => (it.h ? `entry: ${it.h} (${it.pos})\nmeanings:\n${it.senses.map((s, j) => `  ${j + 1}) ${s}`).join("\n")}` : "entry: no entry") + "\nverses:\n" +
     it.verses.map((v, j) => `  ${j + 1}) ${v.ref}: ${v.la}\n      Greek: ${v.gr}\n      Douay-Rheims: ${v.en || "(not available)"}\n      dictionary shows: ${v.shows || "(nothing)"}`).join("\n"),

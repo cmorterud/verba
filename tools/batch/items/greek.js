@@ -14,6 +14,7 @@
 // of intento) shows up even when the entry's other forms are right. Words with no reading at all are items
 // too, except capitalized ones (names). Prepositions, conjunctions, pronouns, numerals and interjections are
 // left out: their sense depends on the sentence, and tools/audit has been through them.
+// --skip FILE leaves out the items of another items file; --part 2/4 keeps the second of four random parts.
 // --sample N takes N random items (a trial); --refs only the words of those verses; --data reads another
 // data.json, to see whether the job finds a mistake that is already fixed.
 "use strict";
@@ -158,6 +159,8 @@ if (require.main === module) {
   let items = build(verses, reader(path.resolve(opt.data || path.join(ROOT, "data.json"))), require(path.join(ROOT, "engine.js")).norm,
     { verses: opt.verses ? Number(opt.verses) : undefined, seed: opt.seed, refs: opt.refs ? opt.refs.split(",").map((s) => s.trim()) : null });
   const all = items.length, entries = new Set(items.map((x) => x.entry)).size;
+  if (opt.skip) { const done = new Set(JSON.parse(fs.readFileSync(opt.skip, "utf8")).map((x) => x.id)); items = items.filter((x) => !done.has(x.id)); }
+  if (opt.part) { const [k, n] = opt.part.split("/").map(Number); items = items.filter((x) => Math.floor(hash01(`part|${x.id}`) * n) === k - 1); }
   if (opt.sample) items = sample(items, Number(opt.sample), opt.seed);
   fs.writeFileSync(pos[2], JSON.stringify(items, null, 1) + "\n");
   console.log(`${verses.length} New Testament verses, ${verses.filter((v) => !v.gr).length} with no Greek; ${entries} entries (${items.length < all ? "whole set " : ""}${all} items, ${items.filter((x) => !x.h).length} of the written ones for words with no reading); wrote ${items.length} -> ${pos[2]}`);
