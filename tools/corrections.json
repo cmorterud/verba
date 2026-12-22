@@ -9936,20 +9936,24 @@
       "why": "Jud 1:16 murmuratores querulosi, 'murmurers, full of complaints'"
     }
   ],
-  "names_why": "Bible names whose forms the popup read as an unrelated common word (Abner: \"I may be swum\"), found by matching capitalized Vulgate words with the names in the Douay-Rheims verse (tools/audit/names.js, Dec 2026). Keyed by Whitaker's declension, variant, gender and kind (P person, L place, G people); 9 9 is a name with one form. Name=English where the English differs, Nom/stem for the third declension. A name already in the dictionary is only marked. engine.js puts a marked name first when the word is written with a capital, last when it is not.",
+  "names_why": "Bible names whose forms the popup read as an unrelated common word (Abner: \"I may be swum\"), found by matching capitalized Vulgate words with the names in the Douay-Rheims verse (tools/audit/names.js, Dec 2026). Keyed by Whitaker's declension, variant, gender and kind (P person, L place, G people); 9 9 is a name with one form. Name=English where the English differs, Nom/stem for the third declension. A name already in the dictionary is only marked. engine.js puts a marked name first when the word is written with a capital, last when it is not. Dec 2026, second batch: the names the dictionary did not know at all, used twice or more in the Vulgate (Aaron, Ioseph, Ieremias), each with the English its verses most often have in the Douay-Rheims. A name that is mostly one form but also takes endings (Samuel, Samuelem) is under both 9 9 and 3 1, and yields to the first.",
   "names": {
-    "1 1 F L": "Gaza Gerara Creta=Crete Bala Caria Adria Gazara Berea",
-    "1 1 F P": "Anna Axa Dina Cetura Nanea Martha Appia Edissa Prisca Priscilla",
-    "1 1 M P": "Amasa Ana Sceva Chusa Levita",
-    "1 7 M G": "Ammonites=Ammonite Agagites=Agagite Musites Gadites=Gadite Corites=Corite",
-    "1 8 M P": "Amasias Urias Onias Amarias Silas Ahias Achias Annas Adaias Adonias Malachias Azanias Messias=Messiah Demas Parmenas Aretas Colias Nymphas Michas Abias=Abia Cephas",
-    "2 1 M L": "Pontus Cocytus Nilus=Nile",
-    "2 1 M P": "Libanus Assuerus Alcimus Andronicus Silvanus=Sylvanus Fortunatus Hircanus Attalus Arius Prochorus Carpus Crispus Caius Urbanus Narcissus Philologus Abobus Marcus=Mark Porcius Paulus Saturnus=Saturn",
-    "2 2 N L": "Rhegium Iconium",
-    "3 1 F L": "Sidon/Sidon Persis/Persid=Persia",
-    "3 1 M P": "Simon/Simon Simeon/Simeon Clemens/Clement=Clement Antipater/Antipatr Orion/Orion",
-    "9 9 X N": "Abner Edom Semei Aser Amalec Merari Hiram Sellum Nabat Saba Lachis Accaron Amos Phares Thersa Asor Ner Osee Aroer Soba Seth Agar Baana Siba Beor Mello Bani Heth Hemor Sela Gera Saph=Saphat Cedes Vasthi Chamos Nobe Seba Dison Nebo Abdon Baria Chus Thema Mara Nabo Hosa Etam Doeg Rapha Amasai Aduram Eser Suar Bocci Achor Cana Bonni Abisue Siloe Onam Obdia Ulam Ater Sophar Aner Sepho Husam Etham Phalti Arad Sechem Semida Hered Eder Phara Acces Gadi Sebia Amathi Habor Haram Asom Abdi Accos Rehum Adonicam Hasum Neri Doram=Dora Asson=Assos Bernice Irad Chale Messa Bara Abida Maheleth Gatham Medad Huri Gaddi Rebe Sedada Rebla Merom Telem Harma Asena Bera Ceni Abela Hira Ribai Zio Mesa Hala Adoram Sephi Saled Mered Harsa Nasia Obedia Eddo Herem Sellai Luith Ararat Cetthim Chalanne Adamam=Adama Lesa Sephar Tabee Acan Hiras Arodi Echi Ared Atad Soar Aggi=Aggites Evi Arada Elidad Esem Adullam Ether Archi Casis Avim Ophera Amosa Asem Beer Sarid Abes Amma Assedim Horem Acron Bane Cartha Hares Merome Harad Emor Seror Aphia Metri Haret Bete Sobi Elica Orori Sarar Macces Husi Pharue Arsa Avah Messulam Ardon Canath Molid Aggith Anani Sereth Phesse Reia Sebe Haggia Cusi Anem Chanana Aher Leci Aniam Elada Thale Selles Huram Marma Heder Asana Assem Sage Phallet Baalia Noga Saphai Soam Sephim Dudia Marai Balanam Setrai Adli Adali Asaæ=Asaa Ather Besee Ami Calita Remeia Accus Bavai Arem Addon Habia Ania Chanani Nebai Amassai Rheum Madia Hanni Celai Adalia Aridai Maeleth Cisson Amana Calano Aiath Sargon Ophi Baalis Salom Baali Adama Chalane Adarsa Calphi Ador Tripolis Melea Menna Rhode Damaris Josue Jemini Jare Jesue Jethur Jora Core Sue=Sue Sina=Sina Cedar Asa Arsaces Tigris Dorcas Candace Manasses Levi Abram Emath Nun Aram Cades Amnon Cis Ariel Addo Dor Enos Salem Cison Ur Addar Ava Beri Cos Lud Gen Reg Abia Micha Achia Adonia Silo Ahio Bale=Bala Macer Manue Levites=Levite Heli Eliab",
-    "2 1 M G": "Medus=Mede"
+    "1 1 F L": "Gaza Gerara Creta=Crete Bala Caria Adria Gazara Berea Ierosolyma=Jerusalem Sichima=Sichem Sodoma=Sodom Galgala=Galgal Bethsura Achaia Ephratha=Ephrata Ephrata Lystra Laodicia=Laodicea Arimathæa=Arimathea Thyatira Lydda Thecua Cœlesyria=Celesyria Idumæa=Idumea Mesopotamia Ceila Bethulia Bethania Maceda Cilicia Bosra Lobna Phasga Bethsaida Luza Taphua Iamnia=Jamnia Pamphylia Cappadocia Aila Chasphia Seleucia Mysia Philadelphia Sarepta Lycia Pisidia Bithynia Gomorrha",
+    "1 1 F P": "Anna Axa Dina Cetura Nanea Martha Appia Edissa Prisca Priscilla Lydia Sara Sarvia Maacha Lia Rebecca Melcha Susanna Debbora Ooliba Zelpha Oolla Sephora Phenenna",
+    "1 1 M P": "Amasa Ana Sceva Chusa Levita Abraha=Abraham Ioiada=Joiada Elcana Sisara Elisama Oza Romelia Mathania Sobna Phadaia Idaia Asaia Raphaia Mathusala Rohobia Meselemia Semaia=Samaia Sebenia Naaria Zara Hasabia Michaia Icamia Odaia=Oduia Iesbacassa=Jesbacassa",
+    "1 7 M G": "Ammonites=Ammonite Agagites=Agagite Musites Gadites=Gadite Corites=Corite Galaadites=Galaadite Spartiates=Spartan Gabaonites=Gabaonite Iezrahelites=Jezrahelite Rubenites=Rubenite Silonites=Silonite Berothites=Berothite Ismaelites=Ismaelite Hebronites=Hebronite Gersonites=Gersonite Rechabites=Rechabite Elamites=Elamite Ælamites=Elamite Themanites=Themanite Iethrites=Jethrite Nehelamites=Nehelamite Netophathites=Netophathite Thesbites=Thesbite Ahohites=Ahohite Suhites=Suhite Arachites=Arachite Amalecites=Amalecite Naamathites=Naamathite Pharathonites=Pharathonite Anathothites=Anathothite Arorites=Arorite Husathites=Husathite Horonites=Horonite Ezrahites=Ezrahite Bethlehemites=Bethlehemite Arbathites=Arbathite Ismahelites=Ismahelite Ararites=Ararite Meronathites=Meronathite Buzites=Buzite Caathites=Caathite Merarites=Merarite Isaarites=Isaarite Nicolaites=Nicolaite Galates=Galatian",
+    "1 8 M P": "Amasias Urias Onias Amarias Silas Ahias Achias Annas Adaias Adonias Malachias Azanias Messias=Messiah Demas Parmenas Aretas Colias Nymphas Michas Abias=Abia Cephas Ionathas=Jonathan Barabbas Caiphas Esdras Stephanas=Stephanus Thomas Matthias Mathias=Matthias Epaphras Semeias Ieremias=Jeremias Ezechias Elias Tobias Sedecias Azarias Isaias Iosias=Josias Zacharias Ochozias Banaias Ozias Helcias Godolias Barnabas Lysias Mathathias Michæas=Micheas Ananias Ionas=Jonas Nathanias Nehemias Maasias Hananias Iechonias=Jechonias Saraias Barachias Melchias Gorgias Sophonias Nerias Selemias Abdias Sechenias Saphatias Chonenias Iezonias=Jezonias Hasabias Gamarias Mathanias Zabadias Osaias Thiras Athalias Samaias Obdias Sebenias Sarabias Dalaias Ierias=Jerias Barsabas Phaltias Ieseias=Jeseias Zaraias Macenias Pheltias Chæreas=Chereas Cleophas",
+    "2 1 M L": "Pontus Cocytus Nilus=Nile Emmaus Areopagus",
+    "2 1 M P": "Libanus Assuerus Alcimus Andronicus Silvanus=Sylvanus Fortunatus Hircanus Attalus Arius Prochorus Carpus Crispus Caius Urbanus Narcissus Philologus Abobus Marcus=Mark Porcius Paulus Saturnus=Saturn Iosephus=Joseph Eleazarus=Eleazar Mardochæus=Mardochai Timotheus=Timothy Machabæus=Machabeus Ptolemæus=Ptolemee Zebedæus=Zebedee Stephanus=Stephen Alphæus=Alpheus Cendebæus=Cendebeus Matthæus=Matthew Bartholomæus=Bartholomew Zachæus=Zacheus Xanthicus Dositheus Dosithæus=Dositheus Iacobus=James Antiochus Eliseus Demetrius Darius Menelaus Lazarus Heliodorus Apollonius Gabelus Cornelius Lysimachus Nicodemus Seleucus Aristarchus Tychicus Numenius Athenobius Trophimus Erastus Adeodatus Priapus Sostratus Iairus=Jairus Theophilus Agabus Onesimus Archippus Onesiphorus Eupolemus Eleutherus Thaddæus=Thaddeus Tertullus Epaphroditus",
+    "2 2 N L": "Rhegium Iconium Ierosolymum=Jerusalem Sodomum=Sodom Ecbatanum=Ecbatana Magdalum=Magdal",
+    "3 1 F L": "Sidon/Sidon Persis/Persid=Persia Ptolemais/Ptolemaid Ascalon/Ascalon Tanis/Tan Troas/Troad Tiberias/Tiberiad",
+    "3 1 M P": "Simon/Simon Simeon/Simeon Clemens/Clement=Clement Antipater/Antipatr Orion/Orion Holofernes/Holofern Nicanor/Nicanor Tryphon/Tryphon Iason/Iason=Jason Artaxerxes/Artaxerx Bacchides/Bacchid Eupator/Eupator Sosipater/Sosipatr Gallio/Gallion Samuel/Samuel Gedeon/Gedeon Rachel/Rachel Ismahel/Ismahel Raguel/Raguel Hazael/Hazael Ismael/Ismael Iair/Iair=Jair Ephron/Ephron Asael/Asael Isaar/Isaar Misael/Misael Bathuel/Bathuel Gedor/Gedor Cedron/Cedron Putiphar/Putiphar Lamuel/Lamuel",
+    "9 9 X N": "Abner Edom Semei Aser Amalec Merari Hiram Sellum Nabat Saba Lachis Accaron Amos Phares Thersa Asor Ner Osee Aroer Soba Seth Agar Baana Siba Beor Mello Bani Heth Hemor Sela Gera Saph=Saphat Cedes Vasthi Chamos Nobe Seba Dison Nebo Abdon Baria Chus Thema Mara Nabo Hosa Etam Doeg Rapha Amasai Aduram Eser Suar Bocci Achor Cana Bonni Abisue Siloe Onam Obdia Ulam Ater Sophar Aner Sepho Husam Etham Phalti Arad Sechem Semida Hered Eder Phara Acces Gadi Sebia Amathi Habor Haram Asom Abdi Accos Rehum Adonicam Hasum Neri Doram=Dora Asson=Assos Bernice Irad Chale Messa Bara Abida Maheleth Gatham Medad Huri Gaddi Rebe Sedada Rebla Merom Telem Harma Asena Bera Ceni Abela Hira Ribai Zio Mesa Hala Adoram Sephi Saled Mered Harsa Nasia Obedia Eddo Herem Sellai Luith Ararat Cetthim Chalanne Adamam=Adama Lesa Sephar Tabee Acan Hiras Arodi Echi Ared Atad Soar Aggi=Aggites Evi Arada Elidad Esem Adullam Ether Archi Casis Avim Ophera Amosa Asem Beer Sarid Abes Amma Assedim Horem Acron Bane Cartha Hares Merome Harad Emor Seror Aphia Metri Haret Bete Sobi Elica Orori Sarar Macces Husi Pharue Arsa Avah Messulam Ardon Canath Molid Aggith Anani Sereth Phesse Reia Sebe Haggia Cusi Anem Chanana Aher Leci Aniam Elada Thale Selles Huram Marma Heder Asana Assem Sage Phallet Baalia Noga Saphai Soam Sephim Dudia Marai Balanam Setrai Adli Adali Asaæ=Asaa Ather Besee Ami Calita Remeia Accus Bavai Arem Addon Habia Ania Chanani Nebai Amassai Rheum Madia Hanni Celai Adalia Aridai Maeleth Cisson Amana Calano Aiath Sargon Ophi Baalis Salom Baali Adama Chalane Adarsa Calphi Ador Tripolis Melea Menna Rhode Damaris Josue Jemini Jare Jesue Jethur Jora Core Sue=Sue Sina=Sina Cedar Asa Arsaces Tigris Dorcas Candace Manasses Levi Abram Emath Nun Aram Cades Amnon Cis Ariel Addo Dor Enos Salem Cison Ur Addar Ava Beri Cos Lud Gen Reg Abia Micha Achia Adonia Silo Ahio Bale=Bala Macer Manue Levites=Levite Heli Eliab Philisthiim=Philistines Ionathan=Jonathan Abraham Ioseph=Joseph Galaad Ammon Eleazar Sichem Nephthali=Nephtali Galgal Lot Loth=Lot Ioppe=Joppe Ioppen=Joppe Cariath Cariatharbe=Cariath Iehus=Jehu Memphis Mempheos=Memphis Taneos=Tanis Heliopoleos=Heliopolis Derben=Derbe Derbe Thecue=Thecua Decapolis Decapoli=Decapolis Decapoleos=Decapolis Cerethi Phatures Phathures=Phatures Iona=Jona Edrai Sadoc Zares Noe Noë=Noe Ælam=Elam Elam Cadesbarne Sesac Sesach=Sesac Aza Assur=Assyria Aaron Sion Beniamin=Benjamin Moab Ioab=Joab Isaac Achab Esau Gad Hebron Dan Bethel Iob=Job Basan Iehu=Jehu Abimelech Madian Zabulon Asaph Ioakim=Joakim Nathan Aman Caleb Issachar Seir Hesebon Achaz Geth Iohanan=Johanan Sehon Laban Abiathar Iudith=Judith Balac Ramoth Samson Iezrahel=Jezrahel Saphan Zorobabel Booz Benadad Arnon Baalim Ioachaz=Joachaz Thamar Og Iezabel=Jezabel Gerson Ithamar Masphath Nabal Adarezer Naboth Nadab Nathanael Achitophel Nachor Cariathiarim Ioel=Joel Obededom Sennacherib Cain Eliezer Aminadab Obed Michol Abigail Idithun Susan Bel Oziel Ierimoth=Jerimoth Anathoth Achitob Achimelech Amon Eliasib Baltassar Heman Naaman Hur Michael Siceleg Ierobaal=Jerobaal Miphiboseth Ionadab=Jonadab Iehiel=Jehiel Achior Sidrach Misach Eliphaz Astaroth Hermon Dagon Salathiel Iosedec=Josedec Raphaim Belial Eglon Gazer Barac Isboseth Rechab Gog Iapheth=Japheth Arphaxad Pharan Sur Sobal Abiu Moloch Rohob Iether=Jether Bethsan Ruth Abinadab Eliacim Iahiel=Jahiel Lamech Haran Cenez Her Dibon Iazer=Jazer Dabir Bethoron Beelzebub Rasin Ioachin=Joachin Segor Melchisedech Theman Elisabeth=Elizabeth Ammiud Dathan Abiron Agag Ennom Thabor Eliu Topheth Eliel Sanaballat Ophir Iobab=Jobab Nahasson Salphaad Soccoth Rabbath Bosor Rahab Gaal Ierameel=Jerameel Hanon Ethan Ioathan=Joathan Gersom Phassur Emmer Ornan Raphael Modin Malaleel Iared=Jared Mosoch Phaleg Aran Phanuel Sebeon Rahuel Iachin=Jachin Helon Saphat Enac Hor Aialon Aphec Gessur Zabad Accub Cedmihel Chobar Cainan Thubal Sennaar Seboim Cariathaim Basemath Lotan Beseleel Gamaliel Phogor Beroth Iabin=Jabin Esron Maon Abiezer Aod Oreb Goliath Sepharvaim Elnathan Zachur Gomer Dadan Iectan=Jectan Arioch Charan Achobor Onan Elisaphan Ahiezer Eliasaph Ar Sephor Beelphegor Sepher Thahath Asiongaber Garizim Hebal Achan Othoniel Esthaol Iahel=Jahel Zeb Elimelech Naioth=Najoth Arphad Melchom Asel Ioiarib=Joiarib Dedan Abdemelech Magog Sarug Chodorlahomor Nabaioth=Nabajoth Nahath Disan Elim Raphidim Sedeur Salamiel Phadassur Abidan Phegiel Ochran Duel Haseroth Ammiel Argob Manaim Asan Gebbethon Haber Zebul Salmon Bahurim Thou Ahilud Abisag Gihon Somer Mathan Salmanasar Cethim Abihail Macelloth Azmoth Telmon Iozabed=Jozabed Miamin Ioacim=Joacim Baldad Iavan=Javan Mesraim Nemrod Reu Iecsan=Jecsan Iaboc=Jaboc Dothain Bechor Iasiel=Jasiel Abiasaph Phihahiroth Ooliab Elisur Abarim Cenereth Sanir Asedoth Semeron Cabseel Carioth Samir Gethremmon Mahalon Athach Haggith Epher Amelech Gozan Baladan Asir Salomith Iahath=Jahath Ezer Iarib=Jarib Uriel Mahath Iadihel=Jadihel Lod Meribbaal Ahaz Semiramoth Ahimelech Harim Subael Ophel Sassabasar Azgad Pheshur Melluch Hananeel Hasub Eliachim Naasson Oronaim Hanameel Gabriel Ascenez Ebal Phicol Buz Camuel Opher Ihelon Omar Aseneth Ahod Hamul Nepheg Beelsephon Achisamech Oboth Zared Ieboc=Jeboc Havoth Baalgad Iaser=Jaser Hasersual Bethdagon Endor Dabereth Naalol Gaulon Adonibezec Haroseth Azor Selmon Chelion Suph Abiel Merob Gallim Besor Sobab Lodabar Azmaveth Gareb Ailath Segub Phul Theglathphalasar Adramelech Reseph Sarasar Amital Ragau Eman Sesan Bethsur Adiel Thelgathphalnasar Ioah=Joah Iephlat=Jephlat Abiud Elphaal Eliphalet Galal Iaziel=Jaziel Ierimuth=Jerimuth Azareel Leedan Iahaziel=Jahaziel Ledan Selemith Zabdiel Oded Adin Hadid Henadad Merimuth Genthon Azur Esdrelon Mamuchan Neregel Sereser=Serezer Carnaim Phison Gehon Maviael Mathusael Tubalcain Riphath Dodanim Ludim Anamim Laabim Phetrusim Hul=Hull Gether Elmodad Saleph Asarmoth Abimael Amraphel Thadal Asasonthamar Eschol=Escol Seor Madan Iesboc=Jesboc Assurim Adbeel Amalech Eseban Balaan Zavan Badad Avith Rohoboth Balanan Phau Meetabel Matred Mezaab Ietheth=Jetheth Phinon Mabsar Magdiel Iamuel=Jamuel Husim Iochabed=Jochabed Hobab Eldad Zechur Nahaliel Bamoth Betharan Maceloth Moseroth Beneiaacan=Benejaacan Gadgad Phunon Iieabarim=Ijeabarim Helmondeblathaim Bethsimoth Phaltiel Ahiud Cademoth Sarthan Sabarim Adonisedec Madon Achsaph Ceneroth Anab Thenac Bethiesimoth Geennom Baloth Eltholad Saraim Machmethath Bethmarchaboth Baalath Seon Cesion Sihor Hamon Bethanath Balaath Masal Salebim Chusan Rasathaim Samgar Anath Tob Thohu Ichabod Salim Badan Sual Magron Abital Gethaim Iebahar=Jebahar Eliphaleth Istob Sobach Rogelim Gob Heled Eliphelet Selec Genubath Abessalom Ahion Gineth Tharthan Nesroch Asarhaddon Thanehumeth Evilmerodach Manahath Iethran=Jethran Achar Abisur Apphaim Ophlal Gezez Saaph Elipheleth Esthon Hir Enoch Beelmeon Almath Balan Zethan Iacim=Jacim Esbaal Phithon Melech Alamath Bocru=Bochru Asahel Sachar Iedihel=Jedihel Baalpharasim Eliphalu Ozaziu Hemath Sophach Leheth Subuel Ieriau=Jeriau Salemoth Oziau Bocciau Romemthiezer Othir Mahazioth Gothoniel Iosabeth=Josabeth Mosollamoth Eliakim Phadon Gaher Munim Bacbuc Harhur Sophereth=Sopheret Geddel Hatil Phochereth Marimuth Mesezebel Hanun Hareph Sabaim Ioarib=Joarib Amoc Bagathan Barachel Sirach Nemrim Merodach Iuchal=Juchal Rebmag Balthasar Hethalon Auran Malasar Maozim Seron Mageth Carnion Achim Eliud Nephthalim Corozain Genesareth=Genezareth Ephraim Samuel Nabuchodonosor Ieroboam=Jeroboam Iosaphat=Josaphat Ruben Iericho=Jericho Ioram=Joram Gabaa Bethlehem Roboam Balaam Caath Gedeon Gabaon Rachel Sinai Bersabee Ismahel Phinees Hai Baasa Iabes=Jabes Raguel Abisai Mosollam Machir Gomorrha Maspha Achis Heber Ahicam Hazael Sem Amri Henoch Tharsis Iephte=Jephte Ismael Rama Cham Iephone=Jephone Ioatham=Joatham Noemi Capharnaum Ramatha Nabuzardan Hesron Iair=Jair Sarai Ela Abdenago Abel Ephron Asael Remmon Hanan Amram Moholi Ziph Thare Zechri Salmana Bethsabee Berzellai Hanani Giezi Athalia Mambre Mageddo Zebee Phacee Machmas Charmi Samma Gessen Zambri Saraa Ieroham=Jeroham Semeia Elioenai Isaar Enan Iesse=Jesse Zare Misael Musi Maresa Ethai Reblatha Ozi Maasia Iozabad=Jozabad Bathuel Oolibama Thamna Iethro=Jethro Lebna Socho Gelboe Bochri Manahem Rages Elon Hepher Iezrael=Jezrael Gedor Zamri Samri=Zamri Gessuri Bethaven Dalila Achinoam Odollam Nechao Hanania Taphnis Socoth Iamin=Jamin Thola Maraioth Eden Hevila Aia Horma Iasa=Jasa Azeca Engaddi Ophni Ephra Lais Phelethi Areuna Ioahe=Joahe Saraia Elasa Pharos Bebai Phallu Phua Ataroth Saron Gabaath Cedron Phahath Epha Lobni Surisaddai Ammisaddai Ahira Tholmai Medaba Noa Recem Eleale Sabama Machati Rabba Melchisua Samaa Namsi Ram Iesi=Jesi Ziza Ono Melchia Athersatha Bennui Amadathi Guni Iasub=Jasub Suthala Iemna=Jemna Thanach=Thanac Thanac Thogorma Regma Masma Iesua=Jesua Iessui=Jessui Maala Hegla Zabdi Iaphia=Japhia Baala Molada Zanoe Naama Abinoem Ezri Respha Chamaam Banaia Taphnes Iemla=Jemla Chanaana Azuba Helles Hasebia Saphatia Besai Necoda Beelteem Samsai Thathanai Stharbuzanai Zacharia Serebia Vagao Sared Melchiel Asbel Ieser=Jeser Namuel Mephaath Gossem Esriel Ezriel=Esriel Iecmaan=Jecmaan Duma Naphis Meza Semla Putiphare Beria Gersam Ietebatha=Jetebatha Asemona Gosen Sama Ruma Ieblaam=Jeblaam Thamnatha Hachila Esthamo Samua Sobochai Semma Eliada Thebni Phaceia Salma Sammai Dalaia Naara Iara=Jara Zabadia Ioha=Joha Charcamis Beguai Zethua Zachai Phasea Ahava Mathanai Nahum Geba Becbecia Azzi Golgotha Ioanna=Joanna Sabatha Suni Iezer=Jezer Helec Noeman Iacan=Jacan Ahiman Engannim Bezec Madai Decla Save Arbee Eldaa Mabsam Cedma Beeri Denaba Masreca Alva Ramesses Ramesse Sammua Sisai Matthana=Mathana Cozbi Iegbaa=Jegbaa Bethnemra Daphca Rethma Ressa Methca Hesmona Hebrona Sephama Salomi Selcha Masphe Salecha Apheca Iassa=Jassa Arbe Araba Boen Nephtoa Sesai Medemena Aen Gilo Gabee Arama Lesem Thamnathsare Bethbera Thebes Orpha Sunam Egla Elisua Semmaa Bethmaacha Husati=Husathi Harodi Maharai Eliaba Adoniram Abda Sarephta Iechelia=Jechelia Ierusa=Jerusa Tharaca Maachathi Mathusale Simmaa Iada=Jada Ethei Sisamoi Netophathi Halaa Maonathi Naham Semri Zamma Hotham Helem Tharaa Ioada=Joada Banaa Iedaia=Jedaia Iesbaam=Jesbaam Hachamoni Naarai Ozia Eliatha Geddelthi Mellothi Gersonni Iehieli=Jehieli Zarahi Holdai Netupha Cephira Senaa Hatita Sobai Hasupha Siaa=Sia Lebana Raaia Hacupha Mahida Bercos Hatipha Thelharsa Edna Mathatha Cholhoza Phalaia Sabania Phathahia Isaia Ieddoa=Jeddoa Harbona Bagatha Thares Laisa Rabsares Ulai Bethzacharam Iambri=Jambri Madaba Bethbessen Bethphage Gethsemani Salome Melchi Tabitha Putiphar Ozni Semran Ialel=Jalel Asriel Becher Thehen Heran Ahiram Supham Hupham Iesiel=Jesiel Sellem Ioadan=Joadan Gaderoth Zoom Lamuel Bar Sosthenes Ioas=Joas Achimaas Naas Gaas Ednas Thamnas Iebus=Jebus Hus Hattus Iaus=Jaus Enacim=Enacims Emim=Emims Capthorim Zamran=Zamram Mathat=Matthat Meraioth=Maraioth Abelmehula=Abelmahula Hagaba=Hegaba Zebedia=Zebodia Begoai=Begoia Maserephoth Euphraten=Euphrates Ptolemaidam=Ptolemais Ptolemaida=Ptolemais Iscariotem=Iscariot",
+    "2 1 M G": "Medus=Mede Philisthinus=Philistine Palæsthinus=Philistine Palæstinus=Philistine Philisthæus=Philistine Pharisæus=Pharisee Sichimus=Sichemite Amorrhæus=Amorrhite Hevæus=Hevite Hethæus=Hethite Iebusæus=Jebusite Pherezæus=Pherezite Nathinæus=Nathinite Sidonius=Sidonian Sadducæus=Sadducee Gethæus=Gethite Cinæus=Cinite Gerasenus=Gerasen Gergesæus=Gergesite Tyrius=Tyrian Iethræus=Jethrite Lydius=Lydian Lydus=Lydian Cenezæus=Cenezite Agareus=Agarite Idumæus=Edomite Themanus=Themanite Aracæus=Aracite Sinæus=Sinite Samaræus=Samarite Assidæus=Assidean Horrhæus=Horrhite Hamathæus=Hamathite Sabæus=Sabean",
+    "3 1 M L": "Iordanis/Iordan=Jordan",
+    "1 7 M P": "Rabsaces Iscariotes=Iscariot",
+    "3 1 F P": "Sunamitis/Sunamitid=Sunamitess Iezrahelitis/Iezrahelitid=Jezrahelitess Herodias/Herodiad",
+    "2 1 F L": "Miletus Tarsus Samus=Samos Gnidus Pergamus Rhodus=Rhodes"
   },
   "yields_why": "From the 200 most frequent Vulgate forms the popup hedged (Dec 2026). Each pair was checked against the part of speech the sentence parses (bible/parse, 34 books) give the form: a word was put back only where that reading is absent or very rare.",
   "yields": [
@@ -15149,6 +15153,286 @@
         {
           "stem": "indeclinabil",
           "pos": "ADJ"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Samuel",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Samuel",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Gedeon",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Gedeon",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Rachel",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Rachel",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Ismahel",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Ismahel",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Raguel",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Raguel",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Hazael",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Hazael",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Ismael",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Ismael",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Iair",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Iair",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Ephron",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Ephron",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Asael",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Asael",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Isaar",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Isaar",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Misael",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Misael",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Bathuel",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Bathuel",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Gedor",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Gedor",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Cedron",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Cedron",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Putiphar",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Putiphar",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Lamuel",
+        "pos": "N",
+        "attrs": "3 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Lamuel",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Abrah",
+        "pos": "N",
+        "attrs": "1 1 M P"
+      },
+      "to": [
+        {
+          "stem": "Abraham",
+          "pos": "N",
+          "attrs": "9 9 X N"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Ierosolym",
+        "pos": "N",
+        "attrs": "2 2 N L"
+      },
+      "to": [
+        {
+          "stem": "Ierosolym",
+          "pos": "N",
+          "attrs": "1 1 F L"
+        }
+      ]
+    },
+    {
+      "word": {
+        "stem": "Sodom",
+        "pos": "N",
+        "attrs": "2 2 N L"
+      },
+      "to": [
+        {
+          "stem": "Sodom",
+          "pos": "N",
+          "attrs": "1 1 F L"
         }
       ]
     }

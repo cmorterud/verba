@@ -624,6 +624,10 @@
     if (r.x && r.x.pos === "N" && r.e && r.e.a.kind === "G" && r.x.a.num === "P") s += 1;
     // qua: the relative ("by which") before the indefinite of si qua ("any")
     if (r.x && r.x.pos === "PRON" && r.x.end === "a" && r.x.a.num === "S" && r.e && r.e.stems[0] === "qu" && r.e.pos === "PRON" && !r.pack && r.e.a.kind !== "REL") s -= 6;
+    // Ieremiæ, Tobiæ: "of Jeremias" far more than "to/for Jeremias"
+    if (r.x && r.x.pos === "N" && r.x.a.case === "DAT" && r.x.a.num === "S" && r.x.end === "ae" && this.names.has(r.e.id)) s -= 0.5;
+    // and one person has no plural: Ionæ is "of Jonas", not a nominative plural
+    if (r.x && r.x.pos === "N" && r.x.a.num === "P" && r.e.a.kind === "P" && this.names.has(r.e.id)) s -= 2;
     // a plural is hardly ever a locative (Iudaeis "to the Jews", not "at/in")
     if (r.x && r.x.a.case === "LOC" && r.x.a.num === "P") s -= 5;
     // the supine is rare, and always spelled like the far commoner participle or a noun (factum, conspectu)

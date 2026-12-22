@@ -373,6 +373,13 @@ for (const [form, english] of [["quendam", "a certain"], ["superscriptio", "the 
   ["Cyrino", "to/for Quirinius"], ["Elymas", "Elymas"]])
   test(`lookup: ${form} is in the dictionary and reads "${english}"`, () => assert.strictEqual(first(form).english, english));
 
+// Bible names the dictionary lacked, with their endings (tools/corrections.json "names").
+for (const [form, english] of [
+  ["Ioseph", "Joseph"], ["Aaron", "Aaron"], ["Abraham", "Abraham"], ["Abrahæ", "of Abraham"], ["Samuel", "Samuel"], ["Samuelem", "Samuel (as the object)"],
+  ["Ieremiæ", "of Jeremias"], ["Ionathan", "Jonathan"], ["Iacobum", "James (as the object)"], ["Pharisæi", "the Pharisees (as the subject)"],
+  ["Philisthiim", "Philistines"], ["Iordanem", "Jordan (as the object)"], ["Sichem", "Sichem"], ["Uriæ", "of Urias"]])
+  test(`lookup: the Bible name ${form} reads "${english}"`, () => assert.strictEqual(first(form).english, english));
+
 // The word meant, not a look-alike: Bible names by their capital, and common words that used to lose to a rarer one.
 for (const [form, english] of [
   ["Abner", "Abner"], ["Core", "Core"], ["Levi", "Levi"], ["levi", "light"], ["Libani", "of Libanus"], ["Amasiam", "Amasias (as the object)"],
@@ -387,7 +394,8 @@ for (const [form, english] of [
   });
 }
 test("lookup: a name is not a misspelling or a stem of another (Ahicam is not from Ahias)", () => {
-  assert.strictEqual(en.analyze("Ahicam").length, 0);
+  assert.ok(en.analyze("Ahicam").every((r) => r.e.stems[0] === "Ahicam"));
+  assert.strictEqual(en.analyze("Ahical").length, 0);
 });
 test("lookup: a lower-case deum is still God, not a form of goddess", () => {
   assert.strictEqual(first("deum").english, "God (as the object)");

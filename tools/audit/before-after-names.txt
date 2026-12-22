@@ -1,0 +1,1920 @@
+1919 of 91514 distinct words changed (17062 uses)
+350	aaron	-	=>	Aaron = Aaron
+332	isaiae	-	=>	Isaias, Isaiae = of Isaias
+324	abraham	-	=>	Abraham = Abraham
+293	ioseph	-	=>	Ioseph = Joseph
+187	sion	-	=>	Sion = Sion
+180	ephraim	-	=>	Ephraim = Ephraim
+163	beniamin	-	=>	Beniamin = Benjamin
+155	moab	-	=>	Moab = Moab
+152	isaac	-	=>	Isaac = Isaac
+147	philisthiim	-	=>	Philisthiim = Philistines
+143	ioab	-	=>	Ioab = Joab
+140	abrahae	-	=>	Abraha, Abrahae = of Abraham
+130	iordanem	-	=>	Iordanis, Iordanis = Jordan (as the object)
+130	galaad	-	=>	Galaad = Galaad
+130	iob	-	=>	Iob = Job
+126	dan	-	=>	Dan = Dan
+122	ionathas	-	=>	Ionathas, Ionathae = Jonathan (as the subject)
+119	samuel	-	=>	Samuel = Samuel
+116	nabuchodonosor	-	=>	Nabuchodonosor = Nabuchodonosor
+107	ammon	-	=>	Ammon = Ammon
+101	esau	-	=>	Esau = Esau
+100	ieroboam	-	=>	Ieroboam = Jeroboam
+97	achab	-	=>	Achab = Achab
+91	iosaphat	-	=>	Iosaphat = Josaphat
+89	zeb	-	=>	Zeb = Zeb
+85	elias	-	=>	Elias, Eliae = Elias (as the subject)
+76	ieremias	-	=>	Ieremias, Ieremiae = Jeremias (as the subject)
+74	hebron	-	=>	Hebron = Hebron
+74	ruben	-	=>	Ruben = Ruben
+73	ezechias	-	=>	Ezechias, Ezechiae = Ezechias (as the subject)
+73	ieremiam	-	=>	Ieremias, Ieremiae = Jeremias (as the object)
+72	gad	-	=>	Gad = Gad
+69	pharisaei	-	=>	Pharisæus, Pharisæi = the Pharisees (as the subject)
+68	iericho	-	=>	Iericho = Jericho
+67	bethel	-	=>	Bethel = Bethel
+66	bethlehem	-	=>	Bethlehem = Bethlehem
+63	ioas	-	=>	Ioas = Joas
+61	noe	-	=>	Noe = Noe
+61	philisthinorum	-	=>	Philisthinus, Philisthini = of the Philistines
+59	iordanis	-	=>	Iordanis, Iordanis = Jordan (as the subject)
+58	iehu	-	=>	Iehu = Jehu
+58	tobias	-	=>	Tobias, Tobiae = Tobias (as the subject)
+55	basan	-	=>	Basan = Basan
+55	sadoc	-	=>	Sadoc = Sadoc
+53	nathan	-	=>	Nathan = Nathan
+52	abimelech	-	=>	Abimelech = Abimelech
+52	ionathan	-	=>	Ionathan = Jonathan
+52	ioram	-	=>	Ioram = Joram
+52	isaias	-	=>	Isaias, Isaiae = Isaias (as the subject)
+50	madian	-	=>	Madian = Madian
+50	nephthali	-	=>	Nephthali = Nephtali
+50	balaam	-	=>	Balaam = Balaam
+49	ierosolymis	-	=>	Ierosolyma, Ierosolymae = to/for Jerusalem
+49	ierosolymam	-	=>	Ierosolyma, Ierosolymae = Jerusalem (as the object)
+48	gabaa	-	=>	Gabaa = Gabaa
+47	roboam	-	=>	Roboam = Roboam
+46	zabulon	-	=>	Zabulon = Zabulon
+46	asaph	-	=>	Asaph = Asaph
+45	sichem	-	=>	Sichem = Sichem
+45	ioakim	-	=>	Ioakim = Joakim
+45	aman	-	=>	Aman = Aman
+44	melchisedech	-	=>	Melchisedech = Melchisedech
+44	eleazar	-	=>	Eleazar = Eleazar
+43	eliseus	-	=>	Eliseus, Elisei = Eliseus (as the subject)
+42	achaz	-	=>	Achaz = Achaz
+41	caleb	-	=>	Caleb = Caleb
+40	issachar	-	=>	Issachar = Issachar
+40	caath	-	=>	Caath = Caath
+40	ezechiae	-	=>	Ezechias, Ezechiae = of Ezechias
+39	assur	-	=>	Assur = Assyria
+39	seir	-	=>	Seir = Seir
+39	hesebon	-	=>	Hesebon = Hesebon
+37	gedeon	-	=>	Gedeon = Gedeon
+37	eliam	-	=>	Elias, Eliae = Elias (as the object)
+36	lot	-	=>	Lot = Lot
+36	gabaon	-	=>	Gabaon = Gabaon
+36	geth	-	=>	Geth = Geth
+36	iacobus	-	=>	Iacobus, Iacobi = James (as the subject)
+35	sinai	-	=>	Sinai = Sinai
+35	iosiae	-	=>	Iosias, Iosiae = of Josias
+35	mardochaeus	-	=>	Mardochæus, Mardochæi = Mardochai (as the subject)
+35	pharisaeorum	-	=>	Pharisæus, Pharisæi = of the Pharisees
+34	iudith	-	=>	Iudith = Judith
+34	samson	-	=>	Samson = Samson
+33	rachel	-	=>	Rachel = Rachel
+33	antiochus	-	=>	Antiochus, Antiochi = Antiochus (as the subject)
+32	iohanan	-	=>	Iohanan = Johanan
+31	bersabee	-	=>	Bersabee = Bersabee
+31	laban	-	=>	Laban = Laban
+31	phinees	-	=>	Phinees = Phinees
+31	sehon	-	=>	Sehon = Sehon
+31	iordane	-	=>	Iordanis, Iordanis = at/in Jordan
+31	azarias	-	=>	Azarias, Azariae = Azarias (as the subject)
+30	amorrhaei	-	=>	Amorrhæus, Amorrhæi = the Amorrhites (as the subject)
+30	ionathae	-	=>	Ionathas, Ionathae = of Jonathan
+30	abiathar	-	=>	Abiathar = Abiathar
+30	sedecias	-	=>	Sedecias, Sedeciae = Sedecias (as the subject)
+29	hai	-	=>	Hai = Hai
+29	sara	-	=>	Sara, Sarae = Sara (as the subject)
+29	balac	-	=>	Balac = Balac
+29	ramoth	-	=>	Ramoth = Ramoth
+29	ioel	-	=>	Ioel = Joel
+29	ismahel	-	=>	Ismahel = Ismahel
+28	thamar	-	=>	Thamar = Thamar
+28	iezrahel	-	=>	Iezrahel = Jezrahel
+28	ioiada	-	=>	Ioiada, Ioiadae = Joiada (as the subject)
+28	saphan	-	=>	Saphan = Saphan
+28	ieremiae	-	=>	Ieremias, Ieremiae = of Jeremias
+27	baasa	-	=>	Baasa = Baasa
+27	iezabel	-	=>	Iezabel = Jezabel
+27	demetrius	-	=>	Demetrius, Demetrii = Demetrius (as the subject)
+27	matthaeus	-	=>	Matthæus, Matthæi = Matthew (as the subject)
+26	iabes	-	=>	Iabes = Jabes
+26	booz	-	=>	Booz = Booz
+26	samuelem	-	=>	Samuel, Samuelis = Samuel (as the object)
+26	zorobabel	-	=>	Zorobabel = Zorobabel
+25	abisai	-	=>	Abisai = Abisai
+25	saruiae	-	=>	Sarvia, Sarviae = of Sarvia
+25	ioiadae	-	=>	Ioiada, Ioiadae = of Joiada
+25	benadad	-	=>	Benadad = Benadad
+24	aelam	-	=>	Ælam = Elam
+24	amorrhaeorum	-	=>	Amorrhæus, Amorrhæi = of the Amorrhites
+24	arnon	-	=>	Arnon = Arnon
+24	baalim	-	=>	Baalim = Baalim
+24	philisthaeos	-	=>	Philisthæus, Philisthæi = the Philistines (as the object)
+24	ioachaz	-	=>	Ioachaz = Joachaz
+24	zacharias	-	=>	Zacharias, Zachariae = Zacharias (as the subject)
+24	machabaeus	-	=>	Machabæus, Machabæi = Machabeus (as the subject)
+23	achis	-	=>	Achis = Achis
+23	isaiam	-	=>	Isaias, Isaiae = Isaias (as the object)
+23	mosollam	-	=>	Mosollam = Mosollam
+22	cain	-	=>	Cain = Cain
+22	maacha	-	=>	Maacha, Maachae = Maacha (as the subject)
+22	machir	-	=>	Machir = Machir
+22	og	-	=>	Og = Og
+22	idumaea	-	=>	Idumæa, Idumæae = Idumea (as the subject)
+22	maspha	-	=>	Maspha = Maspha
+22	ozias	-	=>	Ozias, Oziae = Ozias (as the subject)
+22	ezechiam	-	=>	Ezechias, Ezechiae = Ezechias (as the object)
+22	iacobi	-	=>	Iacobus, Iacobi = of James
+21	sem	-	=>	Sem = Sem
+21	heber	-	=>	Heber = Heber
+21	gerson	-	=>	Gerson = Gerson
+21	ithamar	-	=>	Ithamar = Ithamar
+21	masphath	-	=>	Masphath = Masphath
+21	nabal	-	=>	Nabal = Nabal
+21	adarezer	-	=>	Adarezer = Adarezer
+21	banaias	-	=>	Banaias, Banaiae = Banaias (as the subject)
+21	naboth	-	=>	Naboth = Naboth
+21	zachariae	-	=>	Zacharias, Zachariae = of Zacharias
+21	tobiae	-	=>	Tobias, Tobiae = of Tobias
+21	holofernis	-	=>	Holofernes, Holofernis = of Holofernes
+20	henoch	-	=>	Henoch = Henoch
+20	raguel	-	=>	Raguel = Raguel
+20	nadab	-	=>	Nadab = Nadab
+20	nathanael	-	=>	Nathanael = Nathanael
+20	iephte	-	=>	Iephte = Jephte
+20	achitophel	-	=>	Achitophel = Achitophel
+20	helciae	-	=>	Helcias, Helciae = of Helcias
+20	ahicam	-	=>	Ahicam = Ahicam
+20	timotheus	-	=>	Timotheus, Timothei = Timothy (as the subject)
+19	abel	-	=>	Abel = Abel
+19	nachor	-	=>	Nachor = Nachor
+19	sodomorum	-	=>	Sodomum, Sodomi = of Sodom
+19	eliezer	-	=>	Eliezer = Eliezer
+19	euphraten	-	=>	Euphraten = Euphrates
+19	elcana	-	=>	Elcana, Elcanae = Elcana (as the subject)
+19	michael	-	=>	Michael = Michael
+19	galgala	-	=>	Galgala, Galgalae = Galgal (as the subject)
+19	cariathiarim	-	=>	Cariathiarim = Cariathiarim
+19	obededom	-	=>	Obededom = Obededom
+19	amri	-	=>	Amri = Amri
+19	eliae	-	=>	Elias, Eliae = of Elias
+19	hazael	-	=>	Hazael = Hazael
+19	sennacherib	-	=>	Sennacherib = Sennacherib
+19	godoliam	-	=>	Godolias, Godoliae = Godolias (as the object)
+19	nathaniae	-	=>	Nathanias, Nathaniae = of Nathanias
+19	ionae	Ion, Ionis = at/in Isis	=>	Ionas, Ionae = of Jonas
+18	cham	-	=>	Cham = Cham
+18	tharsis	-	=>	Tharsis = Tharsis
+18	elisabeth	-	=>	Elisabeth = Elizabeth
+18	aminadab	-	=>	Aminadab = Aminadab
+18	ruth	-	=>	Ruth = Ruth
+18	sedeciam	-	=>	Sedecias, Sedeciae = Sedecias (as the object)
+18	bel	-	=>	Bel = Bel
+17	amorrhaeum	-	=>	Amorrhæus, Amorrhæi = Amorrhite (as the object)
+17	ephron	-	=>	Ephron = Ephron
+17	belial	-	=>	Belial = Belial
+17	rama	-	=>	Rama = Rama
+17	ioppen	-	=>	Ioppen = Joppe
+17	obed	-	=>	Obed = Obed
+17	michol	-	=>	Michol = Michol
+17	abigail	-	=>	Abigail = Abigail
+17	idithun	-	=>	Idithun = Idithun
+17	mathathias	-	=>	Mathathias, Mathathiae = Mathathias (as the subject)
+17	esdras	Esdras = Esdras	=>	Esdras, Esdrae = Esdras (as the subject)
+17	susan	-	=>	Susan = Susan
+17	baltassar	-	=>	Baltassar = Baltassar
+17	nicanor	-	=>	Nicanor, Nicanoris = Nicanor (as the subject)
+17	capharnaum	-	=>	Capharnaum = Capharnaum
+17	iacobum	-	=>	Iacobus, Iacobi = James (as the object)
+17	thomas	Thomas = Thomas	=>	Thomas, Thomae = Thomas (as the subject)
+17	pharisaeis	-	=>	Pharisæus, Pharisæi = to/for the Pharisees
+16	naaman	-	=>	Naaman = Naaman
+16	oziel	-	=>	Oziel = Oziel
+16	iephone	-	=>	Iephone = Jephone
+16	ierimoth	-	=>	Ierimoth = Jerimoth
+16	anathoth	-	=>	Anathoth = Anathoth
+16	ioatham	-	=>	Ioatham = Joatham
+16	noemi	-	=>	Noemi = Noemi
+16	achitob	-	=>	Achitob = Achitob
+16	achimelech	-	=>	Achimelech = Achimelech
+16	iosias	-	=>	Iosias, Iosiae = Josias (as the subject)
+16	amon	-	=>	Amon = Amon
+16	ochozias	-	=>	Ochozias, Ochoziae = Ochozias (as the subject)
+16	giezi	-	=>	Giezi = Giezi
+16	azariae	-	=>	Azarias, Azariae = of Azarias
+16	zachariam	-	=>	Zacharias, Zachariae = Zacharias (as the object)
+16	eliasib	-	=>	Eliasib = Eliasib
+16	achior	-	=>	Achior = Achior
+16	holofernes	-	=>	Holofernes, Holofernis = Holofernes (as the subject)
+16	sodoma	-	=>	Sodoma, Sodomae = Sodom (as the subject)
+16	lazarus	-	=>	Lazarus, Lazari = Lazarus (as the subject)
+15	iebusaeum	-	=>	Iebusæus, Iebusæi = Jebusite (as the object)
+15	sarai	-	=>	Sarai = Sarai
+15	ismael	-	=>	Ismael = Ismael
+15	heman	-	=>	Heman = Heman
+15	ela	-	=>	Ela = Ela
+15	iebusaei	-	=>	Iebusæus, Iebusæi = the Jebusites (as the subject)
+15	hur	-	=>	Hur = Hur
+15	elisama	-	=>	Elisama, Elisamae = Elisama (as the subject)
+15	siceleg	-	=>	Siceleg = Siceleg
+15	ierobaal	-	=>	Ierobaal = Jerobaal
+15	ramatha	-	=>	Ramatha = Ramatha
+15	samuelis	-	=>	Samuel, Samuelis = of Samuel
+15	achimaas	-	=>	Achimaas = Achimaas
+15	miphiboseth	-	=>	Miphiboseth = Miphiboseth
+15	ionadab	-	=>	Ionadab = Jonadab
+15	elia	-	=>	Elias, Eliae = O Elias! (speaking to)
+15	sedeciae	-	=>	Sedecias, Sedeciae = of Sedecias
+15	nabuzardan	-	=>	Nabuzardan = Nabuzardan
+15	iehiel	-	=>	Iehiel = Jehiel
+15	ptolemaeus	-	=>	Ptolemæus, Ptolemæi = Ptolemee (as the subject)
+15	sidrach	-	=>	Sidrach = Sidrach
+15	misach	-	=>	Misach = Misach
+15	abdenago	-	=>	Abdenago = Abdenago
+15	lysias	-	=>	Lysias, Lysiae = Lysias (as the subject)
+15	timotheum	-	=>	Timotheus, Timothei = Timothy (as the object)
+14	hethaeum	-	=>	Hethæus, Hethæi = Hethite (as the object)
+14	raphaim	-	=>	Raphaim = Raphaim
+14	saram	-	=>	Sara, Sarae = Sara (as the object)
+14	rebecca	-	=>	Rebecca, Rebeccae = Rebecca (as the subject)
+14	eliphaz	-	=>	Eliphaz = Eliphaz
+14	hesron	-	=>	Hesron = Hesron
+14	ar	-	=>	Ar = Ar
+14	iair	-	=>	Iair = Jair
+14	astaroth	-	=>	Astaroth = Astaroth
+14	hermon	-	=>	Hermon = Hermon
+14	gazer	-	=>	Gazer = Gazer
+14	dagon	-	=>	Dagon = Dagon
+14	asael	-	=>	Asael = Asael
+14	salathiel	-	=>	Salathiel = Salathiel
+14	iosedec	-	=>	Iosedec = Josedec
+14	ionas	-	=>	Ionas, Ionae = Jonas (as the subject)
+14	antiochi	-	=>	Antiochus, Antiochi = of Antiochus
+14	antiochum	-	=>	Antiochus, Antiochi = Antiochus (as the object)
+14	tryphon	-	=>	Tryphon, Tryphonis = Tryphon (as the subject)
+14	barnabas	-	=>	Barnabas, Barnabae = Barnabas (as the subject)
+13	lamech	-	=>	Lamech = Lamech
+13	heuaeum	-	=>	Hevæus, Hevæi = Hevite (as the object)
+13	hethaei	-	=>	Hethæus, Hethæi = the Hethites (as the subject)
+13	mesopotamia	-	=>	Mesopotamia, Mesopotamiae = Mesopotamia (as the subject)
+13	liam	-	=>	Lia, Liae = Lia (as the object)
+13	amram	-	=>	Amram = Amram
+13	moholi	-	=>	Moholi = Moholi
+13	moloch	-	=>	Moloch = Moloch
+13	eglon	-	=>	Eglon = Eglon
+13	remmon	-	=>	Remmon = Remmon
+13	barac	-	=>	Barac = Barac
+13	ionatha	-	=>	Ionathas, Ionathae = O Jonathan! (speaking to)
+13	isboseth	-	=>	Isboseth = Isboseth
+13	rechab	-	=>	Rechab = Rechab
+13	bethsabee	-	=>	Bethsabee = Bethsabee
+13	uriae	Urias, Uriae = to/for Urias	=>	Urias, Uriae = of Urias
+13	romeliae	-	=>	Romelia, Romeliae = of Romelia
+13	helcias	-	=>	Helcias, Helciae = Helcias (as the subject)
+13	hanan	-	=>	Hanan = Hanan
+13	gog	-	=>	Gog = Gog
+13	darii	-	=>	Darius, Darii = of Darius
+13	ananias	-	=>	Ananias, Ananiae = Ananias (as the subject)
+13	tobiam	-	=>	Tobias, Tobiae = Tobias (as the object)
+13	pharisaeos	-	=>	Pharisæus, Pharisæi = the Pharisees (as the object)
+12	iapheth	-	=>	Iapheth = Japheth
+12	sodomam	-	=>	Sodoma, Sodomae = Sodom (as the object)
+12	arphaxad	-	=>	Arphaxad = Arphaxad
+12	thare	-	=>	Thare = Thare
+12	pharan	-	=>	Pharan = Pharan
+12	sur	-	=>	Sur = Sur
+12	zara	-	=>	Zara, Zarae = Zara (as the subject)
+12	sobal	-	=>	Sobal = Sobal
+12	her	-	=>	Her = Her
+12	zechri	-	=>	Zechri = Zechri
+12	abiu	-	=>	Abiu = Abiu
+12	rohob	-	=>	Rohob = Rohob
+12	eleazari	-	=>	Eleazarus, Eleazari = of Eleazar
+12	iether	-	=>	Iether = Jether
+12	bethsan	-	=>	Bethsan = Bethsan
+12	salmana	-	=>	Salmana = Salmana
+12	abinadab	-	=>	Abinadab = Abinadab
+12	philisthaeus	-	=>	Philisthæus, Philisthæi = Philistine (as the subject)
+12	berzellai	-	=>	Berzellai = Berzellai
+12	hanani	-	=>	Hanani = Hanani
+12	eliseum	-	=>	Eliseus, Elisei = Eliseus (as the object)
+12	beelzebub	-	=>	Beelzebub = Beelzebub
+12	ochoziae	-	=>	Ochozias, Ochoziae = of Ochozias
+12	athalia	-	=>	Athalia = Athalia
+12	azariam	-	=>	Azarias, Azariae = Azarias (as the object)
+12	eliacim	-	=>	Eliacim = Eliacim
+12	iahiel	-	=>	Iahiel = Jahiel
+12	esdrae	-	=>	Esdras, Esdrae = of Esdras
+12	mardochaeum	-	=>	Mardochæus, Mardochæi = Mardochai (as the object)
+12	zebedaei	-	=>	Zebedæus, Zebedæi = of Zebedee
+11	haran	-	=>	Haran = Haran
+11	mambre	-	=>	Mambre = Mambre
+11	cenez	-	=>	Cenez = Cenez
+11	dathan	-	=>	Dathan = Dathan
+11	abiron	-	=>	Abiron = Abiron
+11	eleazaro	-	=>	Eleazarus, Eleazari = to/for Eleazar
+11	dibon	-	=>	Dibon = Dibon
+11	iazer	-	=>	Iazer = Jazer
+11	agag	-	=>	Agag = Agag
+11	zambri	-	=>	Zambri = Zambri
+11	cadesbarne	-	=>	Cadesbarne = Cadesbarne
+11	galgalis	-	=>	Galgala, Galgalae = to/for Galgal
+11	dabir	-	=>	Dabir = Dabir
+11	mageddo	-	=>	Mageddo = Mageddo
+11	zebee	-	=>	Zebee = Zebee
+11	philisthaeum	-	=>	Philisthæus, Philisthæi = Philistine (as the object)
+11	cedron	-	=>	Cedron = Cedron
+11	bethoron	-	=>	Bethoron = Bethoron
+11	michaeas	-	=>	Michæas, Michæae = Micheas (as the subject)
+11	michaeam	-	=>	Michæas, Michæae = Micheas (as the object)
+11	phacee	-	=>	Phacee = Phacee
+11	oziae	-	=>	Ozias, Oziae = of Ozias
+11	rasin	-	=>	Rasin = Rasin
+11	ioachin	-	=>	Ioachin = Joachin
+11	ram	-	=>	Ram = Ram
+11	nathinaei	-	=>	Nathinæus, Nathinæi = the Nathinites (as the subject)
+11	nehemias	-	=>	Nehemias, Nehemiae = Nehemias (as the subject)
+11	gabriel	-	=>	Gabriel = Gabriel
+11	demetrium	-	=>	Demetrius, Demetrii = Demetrius (as the object)
+10	segor	-	=>	Segor = Segor
+10	lia	-	=>	Lia, Liae = Lia (as the subject)
+10	theman	-	=>	Theman = Theman
+10	samma	-	=>	Samma = Samma
+10	gessen	-	=>	Gessen = Gessen
+10	pherezaeum	-	=>	Pherezæus, Pherezæi = Pherezite (as the object)
+10	ammiud	-	=>	Ammiud = Ammiud
+10	enacim	-	=>	Enacim = Enacims
+10	rahab	-	=>	Rahab = Rahab
+10	ennom	-	=>	Ennom = Ennom
+10	ziph	-	=>	Ziph = Ziph
+10	thabor	-	=>	Thabor = Thabor
+10	saraa	-	=>	Saraa = Saraa
+10	debbora	-	=>	Debbora, Debborae = Debbora (as the subject)
+10	ieroham	-	=>	Ieroham = Jeroham
+10	eliu	-	=>	Eliu = Eliu
+10	naas	-	=>	Naas = Naas
+10	machmas	-	=>	Machmas = Machmas
+10	philisthaei	-	=>	Philisthæus, Philisthæi = the Philistines (as the subject)
+10	gelboe	-	=>	Gelboe = Gelboe
+10	idumaeae	-	=>	Idumæa, Idumæae = of Idumea
+10	elisei	-	=>	Eliseus, Elisei = of Eliseus
+10	ioathan	-	=>	Ioathan = Joathan
+10	topheth	-	=>	Topheth = Topheth
+10	semeia	-	=>	Semeia = Semeia
+10	elioenai	-	=>	Elioenai = Elioenai
+10	eliel	-	=>	Eliel = Eliel
+10	ieremia	-	=>	Ieremias, Ieremiae = O Jeremias! (speaking to)
+10	semeias	-	=>	Semeias, Semeiae = Semeias (as the subject)
+10	raphael	-	=>	Raphael = Raphael
+10	sanaballat	-	=>	Sanaballat = Sanaballat
+10	iesse	-	=>	Iesse = Jesse
+10	idumaeam	-	=>	Idumæa, Idumæae = Idumea (as the object)
+10	nicanorem	-	=>	Nicanor, Nicanoris = Nicanor (as the object)
+10	bacchides	-	=>	Bacchides, Bacchidis = Bacchides (as the subject)
+10	nicanoris	-	=>	Nicanor, Nicanoris = of Nicanor
+10	ptolemaidam	-	=>	Ptolemaidam = Ptolemais
+10	sadducaeorum	-	=>	Sadducæus, Sadducæi = of the Sadducees
+10	matthaeum	-	=>	Matthæus, Matthæi = Matthew (as the object)
+10	pharisaeus	-	=>	Pharisæus, Pharisæi = Pharisee (as the subject)
+10	barnabam	-	=>	Barnabas, Barnabae = Barnabas (as the object)
+9	ophir	-	=>	Ophir = Ophir
+9	iobab	-	=>	Iobab = Jobab
+9	heuaei	-	=>	Hevæus, Hevæi = the Hevites (as the subject)
+9	charmi	-	=>	Charmi = Charmi
+9	isaar	-	=>	Isaar = Isaar
+9	musi	-	=>	Musi = Musi
+9	nahasson	-	=>	Nahasson = Nahasson
+9	enan	-	=>	Enan = Enan
+9	hethaeus	-	=>	Hethæus, Hethæi = Hethite (as the subject)
+9	hor	-	=>	Hor = Hor
+9	eleazarum	-	=>	Eleazarus, Eleazari = Eleazar (as the object)
+9	salphaad	-	=>	Salphaad = Salphaad
+9	soccoth	-	=>	Soccoth = Soccoth
+9	rabbath	-	=>	Rabbath = Rabbath
+9	bosor	-	=>	Bosor = Bosor
+9	cariath	-	=>	Cariath = Cariath
+9	maresa	-	=>	Maresa = Maresa
+9	gaal	-	=>	Gaal = Gaal
+9	michae	Michas, Michae = to/for Michas	=>	Michas, Michae = of Michas
+9	ceilam	-	=>	Ceila, Ceilae = Ceila (as the object)
+9	ierameel	-	=>	Ierameel = Jerameel
+9	oza	-	=>	Oza, Ozae = Oza (as the subject)
+9	hanon	-	=>	Hanon = Hanon
+9	ethai	-	=>	Ethai = Ethai
+9	banaiam	-	=>	Banaias, Banaiae = Banaias (as the object)
+9	ethan	-	=>	Ethan = Ethan
+9	sesac	-	=>	Sesac = Sesac
+9	ionam	-	=>	Ionas, Ionae = Jonas (as the object)
+9	reblatha	-	=>	Reblatha = Reblatha
+9	ozi	-	=>	Ozi = Ozi
+9	barachiae	-	=>	Barachias, Barachiae = of Barachias
+9	gersom	-	=>	Gersom = Gersom
+9	phassur	-	=>	Phassur = Phassur
+9	emmer	-	=>	Emmer = Emmer
+9	ornan	-	=>	Ornan = Ornan
+9	maasia	-	=>	Maasia = Maasia
+9	maasiae	-	=>	Maasias, Maasiae = of Maasias
+9	oniae	Onias, Oniae = to/for Onias	=>	Onias, Oniae = of Onias
+9	neriae	-	=>	Nerias, Neriae = of Nerias
+9	modin	-	=>	Modin = Modin
+9	iason	-	=>	Iason, Iasonis = Jason (as the subject)
+9	menelaus	-	=>	Menelaus, Menelai = Menelaus (as the subject)
+9	lazarum	-	=>	Lazarus, Lazari = Lazarus (as the object)
+9	thomae	-	=>	Thomas, Thomae = of Thomas
+9	stephanus	-	=>	Stephanus, Stephani = Stephen (as the subject)
+8	malaleel	-	=>	Malaleel = Malaleel
+8	iared	-	=>	Iared = Jared
+8	mosoch	-	=>	Mosoch = Mosoch
+8	phaleg	-	=>	Phaleg = Phaleg
+8	aran	-	=>	Aran = Aran
+8	melcha	-	=>	Melcha, Melchae = Melcha (as the subject)
+8	gomorrhae	-	=>	Gomorrha, Gomorrhae = of Gomorrha
+8	mesopotamiam	-	=>	Mesopotamia, Mesopotamiae = Mesopotamia (as the object)
+8	rebeccae	-	=>	Rebecca, Rebeccae = of Rebecca
+8	liae	-	=>	Lia, Liae = of Lia
+8	phanuel	-	=>	Phanuel = Phanuel
+8	oolibama	-	=>	Oolibama = Oolibama
+8	sebeon	-	=>	Sebeon = Sebeon
+8	rahuel	-	=>	Rahuel = Rahuel
+8	iehus	-	=>	Iehus = Jehu
+8	thamna	-	=>	Thamna = Thamna
+8	aia	-	=>	Aia = Aia
+8	iachin	-	=>	Iachin = Jachin
+8	iethro	-	=>	Iethro = Jethro
+8	helon	-	=>	Helon = Helon
+8	saphat	-	=>	Saphat = Saphat
+8	enac	-	=>	Enac = Enac
+8	amorrhaeus	-	=>	Amorrhæus, Amorrhæi = Amorrhite (as the subject)
+8	edrai	-	=>	Edrai = Edrai
+8	phogor	-	=>	Phogor = Phogor
+8	zare	-	=>	Zare = Zare
+8	lebna	-	=>	Lebna = Lebna
+8	bethauen	-	=>	Bethaven = Bethaven
+8	maceda	-	=>	Maceda, Macedae = Maceda (as the subject)
+8	aialon	-	=>	Aialon = Aialon
+8	aphec	-	=>	Aphec = Aphec
+8	socho	-	=>	Socho = Socho
+8	sisaram	-	=>	Sisara, Sisarae = Sisara (as the object)
+8	samuele	-	=>	Samuel, Samuelis = by/with/from Samuel
+8	ionatham	-	=>	Ionathas, Ionathae = Jonathan (as the object)
+8	cerethi	-	=>	Cerethi = Cerethi
+8	gessur	-	=>	Gessur = Gessur
+8	bochri	-	=>	Bochri = Bochri
+8	ahiae	Ahias, Ahiae = to/for Ahias	=>	Ahias, Ahiae = of Ahias
+8	mathan	-	=>	Mathan = Mathan
+8	iozabad	-	=>	Iozabad = Jozabad
+8	manahem	-	=>	Manahem = Manahem
+8	rabsaces	-	=>	Rabsaces, Rabsacae = Rabsaces (as the subject)
+8	achar	-	=>	Achar = Achar
+8	zabad	-	=>	Zabad = Zabad
+8	accub	-	=>	Accub = Accub
+8	ioppe	-	=>	Ioppe = Joppe
+8	cedmihel	-	=>	Cedmihel = Cedmihel
+8	artaxerxis	-	=>	Artaxerxes, Artaxerxis = of Artaxerxes
+8	nahum	-	=>	Nahum = Nahum
+8	rages	-	=>	Rages = Rages
+8	ciliciae	-	=>	Cilicia, Ciliciae = of Cilicia
+8	mardochaeo	-	=>	Mardochæus, Mardochæi = to/for Mardochai
+8	chobar	-	=>	Chobar = Chobar
+8	ananiam	-	=>	Ananias, Ananiae = Ananias (as the object)
+8	susanna	-	=>	Susanna, Susannae = Susanna (as the subject)
+8	bethsuram	-	=>	Bethsura, Bethsurae = Bethsura (as the object)
+8	bacchidem	-	=>	Bacchides, Bacchidis = Bacchides (as the object)
+8	barabbam	-	=>	Barabbas, Barabbae = Barabbas (as the object)
+8	iacobo	-	=>	Iacobus, Iacobi = to/for James
+8	lazari	-	=>	Lazarus, Lazari = of Lazarus
+7	cainan	-	=>	Cainan = Cainan
+7	thubal	-	=>	Thubal = Thubal
+7	sennaar	-	=>	Sennaar = Sennaar
+7	gomorrham	-	=>	Gomorrha, Gomorrhae = Gomorrha (as the object)
+7	seboim	-	=>	Seboim = Seboim
+7	cariathaim	-	=>	Cariathaim = Cariathaim
+7	basemath	-	=>	Basemath = Basemath
+7	elon	-	=>	Elon = Elon
+7	lotan	-	=>	Lotan = Lotan
+7	beseleel	-	=>	Beseleel = Beseleel
+7	gamaliel	-	=>	Gamaliel = Gamaliel
+7	gedeonis	-	=>	Gedeon, Gedeonis = of Gedeon
+7	iebusaeus	-	=>	Iebusæus, Iebusæi = Jebusite (as the subject)
+7	phasga	-	=>	Phasga, Phasgae = Phasga (as the subject)
+7	beelphegor	-	=>	Beelphegor = Beelphegor
+7	hepher	-	=>	Hepher = Hepher
+7	gessuri	-	=>	Gessuri = Gessuri
+7	beroth	-	=>	Beroth = Beroth
+7	garizim	-	=>	Garizim = Garizim
+7	galgalam	-	=>	Galgala, Galgalae = Galgal (as the object)
+7	iabin	-	=>	Iabin = Jabin
+7	sidoniorum	-	=>	Sidonius, Sidonii = of the Sidonians
+7	esron	-	=>	Esron = Esron
+7	maon	-	=>	Maon = Maon
+7	iezrael	-	=>	Iezrael = Jezrael
+7	abiezer	-	=>	Abiezer = Abiezer
+7	aod	-	=>	Aod = Aod
+7	oreb	-	=>	Oreb = Oreb
+7	dalila	-	=>	Dalila = Dalila
+7	gethaei	-	=>	Gethæus, Gethæi = the Gethites (as the subject)
+7	achinoam	-	=>	Achinoam = Achinoam
+7	goliath	-	=>	Goliath = Goliath
+7	odollam	-	=>	Odollam = Odollam
+7	phelethi	-	=>	Phelethi = Phelethi
+7	netophathites	-	=>	Netophathites, Netophathitae = Netophathite (as the subject)
+7	iezrahelitae	-	=>	Iezrahelites, Iezrahelitae = the Jezrahelites (as the subject)
+7	ochoziam	-	=>	Ochozias, Ochoziae = Ochozias (as the object)
+7	sepharuaim	-	=>	Sepharvaim = Sepharvaim
+7	nechao	-	=>	Nechao = Nechao
+7	elnathan	-	=>	Elnathan = Elnathan
+7	sophoniam	-	=>	Sophonias, Sophoniae = Sophonias (as the object)
+7	iechonias	-	=>	Iechonias, Iechoniae = Jechonias (as the subject)
+7	iechoniae	-	=>	Iechonias, Iechoniae = of Jechonias
+7	hananiae	-	=>	Hananias, Hananiae = of Hananias
+7	zachur	-	=>	Zachur = Zachur
+7	melchiae	-	=>	Melchias, Melchiae = of Melchias
+7	hanania	-	=>	Hanania = Hanania
+7	selemiae	-	=>	Selemias, Selemiae = of Selemias
+7	tobia	-	=>	Tobias, Tobiae = O Tobias! (speaking to)
+7	iechoniam	-	=>	Iechonias, Iechoniae = Jechonias (as the object)
+7	taphnis	-	=>	Taphnis = Taphnis
+7	gorgias	-	=>	Gorgias, Gorgiae = Gorgias (as the subject)
+7	demetrii	-	=>	Demetrius, Demetrii = of Demetrius
+7	heliodorum	-	=>	Heliodorus, Heliodori = Heliodorus (as the object)
+7	iscariotes	-	=>	Iscariotes, Iscariotae = Iscariot (as the subject)
+7	caiphas	-	=>	Caiphas, Caiphae = Caiphas (as the subject)
+7	nicodemus	-	=>	Nicodemus, Nicodemi = Nicodemus (as the subject)
+7	cornelius	-	=>	Cornelius, Cornelii = Cornelius (as the subject)
+7	cephae	Cephas, Cephae = to/for Cephas	=>	Cephas, Cephae = of Cephas
+6	eden	-	=>	Eden = Eden
+6	gomer	-	=>	Gomer = Gomer
+6	heuila	-	=>	Hevila = Hevila
+6	dadan	-	=>	Dadan = Dadan
+6	iectan	-	=>	Iectan = Jectan
+6	sodomis	-	=>	Sodoma, Sodomae = to/for Sodom
+6	arioch	-	=>	Arioch = Arioch
+6	sarae	-	=>	Sara, Sarae = of Sara
+6	hus	-	=>	Hus = Hus
+6	bathuel	-	=>	Bathuel = Bathuel
+6	socoth	-	=>	Socoth = Socoth
+6	charan	-	=>	Charan = Charan
+6	bosra	-	=>	Bosra, Bosrae = Bosra (as the subject)
+6	achobor	-	=>	Achobor = Achobor
+6	onan	-	=>	Onan = Onan
+6	iamin	-	=>	Iamin = Jamin
+6	thola	-	=>	Thola = Thola
+6	pherezaei	-	=>	Pherezæus, Pherezæi = the Pherezites (as the subject)
+6	misael	-	=>	Misael = Misael
+6	elisaphan	-	=>	Elisaphan = Elisaphan
+6	cilicia	cilicium, cilicii = the rug garments of goat's hair (as the subject)	=>	Cilicia, Ciliciae = Cilicia (as the subject)
+6	ahiezer	-	=>	Ahiezer = Ahiezer
+6	eliasaph	-	=>	Eliasaph = Eliasaph
+6	horma	-	=>	Horma = Horma
+6	iasa	-	=>	Iasa = Jasa
+6	sephor	-	=>	Sephor = Sephor
+6	noa	-	=>	Noa = Noa
+6	sepher	-	=>	Sepher = Sepher
+6	thahath	-	=>	Thahath = Thahath
+6	asiongaber	-	=>	Asiongaber = Asiongaber
+6	sidonii	-	=>	Sidonius, Sidonii = the Sidonians (as the subject)
+6	hebal	-	=>	Hebal = Hebal
+6	achan	-	=>	Achan = Achan
+6	azeca	-	=>	Azeca = Azeca
+6	othoniel	-	=>	Othoniel = Othoniel
+6	gedor	-	=>	Gedor = Gedor
+6	engaddi	-	=>	Engaddi = Engaddi
+6	ophni	-	=>	Ophni = Ophni
+6	iebus	-	=>	Iebus = Jebus
+6	esthaol	-	=>	Esthaol = Esthaol
+6	ascalonem	-	=>	Ascalon, Ascalonis = Ascalon (as the object)
+6	sisara	-	=>	Sisara, Sisarae = Sisara (as the subject)
+6	haber	-	=>	Haber = Haber
+6	iahel	-	=>	Iahel = Jahel
+6	ephra	-	=>	Ephra = Ephra
+6	sichimam	-	=>	Sichima, Sichimae = Sichem (as the object)
+6	galaadites	-	=>	Galaadites, Galaaditae = Galaadite (as the subject)
+6	lais	-	=>	Lais = Lais
+6	elimelech	-	=>	Elimelech = Elimelech
+6	naioth	-	=>	Naioth = Najoth
+6	amalecitae	Amalechita, Amalechitae = the Amalechites (as the subject)	=>	Amalecites, Amalecitae = the Amalecites (as the subject)
+6	areuna	-	=>	Areuna = Areuna
+6	banaiae	-	=>	Banaias, Banaiae = of Banaias
+6	semeiam	-	=>	Semeias, Semeiae = Semeias (as the object)
+6	abdias	-	=>	Abdias, Abdiae = Abdias (as the subject)
+6	lobna	-	=>	Lobna, Lobnae = Lobna (as the subject)
+6	amasiae	Amasias, Amasiae = to/for Amasias	=>	Amasias, Amasiae = of Amasias
+6	sobna	-	=>	Sobna, Sobnae = Sobna (as the subject)
+6	ioahe	-	=>	Ioahe = Joahe
+6	arphad	-	=>	Arphad = Arphad
+6	iosiam	-	=>	Iosias, Iosiae = Josias (as the object)
+6	melchom	-	=>	Melchom = Melchom
+6	phadaia	-	=>	Phadaia, Phadaiae = Phadaia (as the subject)
+6	saraia	-	=>	Saraia = Saraia
+6	godolias	-	=>	Godolias, Godoliae = Godolias (as the subject)
+6	zamri	-	=>	Zamri = Zamri
+6	elasa	-	=>	Elasa = Elasa
+6	idaia	-	=>	Idaia, Idaiae = Idaia (as the subject)
+6	asel	-	=>	Asel = Asel
+6	ioiarib	-	=>	Ioiarib = Joiarib
+6	semeiae	-	=>	Semeias, Semeiae = of Semeias
+6	hananias	-	=>	Hananias, Hananiae = Hananias (as the subject)
+6	mathathiae	-	=>	Mathathias, Mathathiae = of Mathathias
+6	pharos	-	=>	Pharos = Pharos
+6	bebai	-	=>	Bebai = Bebai
+6	darius	-	=>	Darius, Darii = Darius (as the subject)
+6	nehemiae	-	=>	Nehemias, Nehemiae = of Nehemias
+6	anania	-	=>	Ananias, Ananiae = O Ananias! (speaking to)
+6	bethuliam	-	=>	Bethulia, Bethuliae = Bethulia (as the object)
+6	gomorrha	-	=>	Gomorrha, Gomorrhae = Gomorrha (as the subject)
+6	dedan	-	=>	Dedan = Dedan
+6	abdemelech	-	=>	Abdemelech = Abdemelech
+6	memphis	-	=>	Memphis = Memphis
+6	machabaeo	-	=>	Machabæus, Machabæi = to/for Machabeus
+6	heliodorus	-	=>	Heliodorus, Heliodori = Heliodorus (as the subject)
+6	menelaum	-	=>	Menelaus, Menelai = Menelaus (as the object)
+6	timotheo	-	=>	Timotheus, Timothei = to/for Timothy
+6	alphaei	-	=>	Alphæus, Alphæi = of Alpheus
+6	achaia	-	=>	Achaia, Achaiae = Achaia (as the subject)
+5	magog	-	=>	Magog = Magog
+5	nemrod	-	=>	Nemrod = Nemrod
+5	sarug	-	=>	Sarug = Sarug
+5	chodorlahomor	-	=>	Chodorlahomor = Chodorlahomor
+5	palaestinorum	-	=>	Palæstinus, Palæstini = of the Philistines
+5	epha	-	=>	Epha = Epha
+5	nabaioth	-	=>	Nabaioth = Nabajoth
+5	sichimorum	-	=>	Sichimus, Sichimi = of the Sichemites
+5	nahath	-	=>	Nahath = Nahath
+5	disan	-	=>	Disan = Disan
+5	phallu	-	=>	Phallu = Phallu
+5	phua	-	=>	Phua = Phua
+5	lobni	-	=>	Lobni = Lobni
+5	elim	-	=>	Elim = Elim
+5	raphidim	-	=>	Raphidim = Raphidim
+5	sedeur	-	=>	Sedeur = Sedeur
+5	salamiel	-	=>	Salamiel = Salamiel
+5	surisaddai	-	=>	Surisaddai = Surisaddai
+5	phadassur	-	=>	Phadassur = Phadassur
+5	abidan	-	=>	Abidan = Abidan
+5	ammisaddai	-	=>	Ammisaddai = Ammisaddai
+5	phegiel	-	=>	Phegiel = Phegiel
+5	ochran	-	=>	Ochran = Ochran
+5	duel	-	=>	Duel = Duel
+5	ahira	-	=>	Ahira = Ahira
+5	haseroth	-	=>	Haseroth = Haseroth
+5	ammiel	-	=>	Ammiel = Ammiel
+5	tholmai	-	=>	Tholmai = Tholmai
+5	medaba	-	=>	Medaba = Medaba
+5	recem	-	=>	Recem = Recem
+5	ataroth	-	=>	Ataroth = Ataroth
+5	eleale	-	=>	Eleale = Eleale
+5	sabama	-	=>	Sabama = Sabama
+5	argob	-	=>	Argob = Argob
+5	machati	-	=>	Machati = Machati
+5	saron	-	=>	Saron = Saron
+5	rabba	-	=>	Rabba = Rabba
+5	manaim	-	=>	Manaim = Manaim
+5	asan	-	=>	Asan = Asan
+5	cariatharbe	-	=>	Cariatharbe = Cariath
+5	gabaath	-	=>	Gabaath = Gabaath
+5	gebbethon	-	=>	Gebbethon = Gebbethon
+5	cinaei	-	=>	Cinæus, Cinæi = the Cinites (as the subject)
+5	sisarae	-	=>	Sisara, Sisarae = of Sisara
+5	zebul	-	=>	Zebul = Zebul
+5	ephratha	-	=>	Ephratha, Ephrathae = Ephrata (as the subject)
+5	salmon	-	=>	Salmon = Salmon
+5	ascalon	-	=>	Ascalon, Ascalonis = Ascalon (as the subject)
+5	melchisua	-	=>	Melchisua = Melchisua
+5	ceilae	-	=>	Ceila, Ceilae = of Ceila
+5	bahurim	-	=>	Bahurim = Bahurim
+5	thou	-	=>	Thou = Thou
+5	ahilud	-	=>	Ahilud = Ahilud
+5	samaa	-	=>	Samaa = Samaa
+5	ahohites	-	=>	Ahohites, Ahohitae = Ahohite (as the subject)
+5	abisag	-	=>	Abisag = Abisag
+5	sunamitidem	-	=>	Sunamitis, Sunamitidis = Sunamitess (as the object)
+5	gihon	-	=>	Gihon = Gihon
+5	somer	-	=>	Somer = Somer
+5	namsi	-	=>	Namsi = Namsi
+5	thesbiten	-	=>	Thesbites, Thesbitae = Thesbite (as the object)
+5	salmanasar	-	=>	Salmanasar = Salmanasar
+5	rabsacis	-	=>	Rabsaces, Rabsacae = to/for Rabsaces
+5	asaia	-	=>	Asaia, Asaiae = Asaia (as the subject)
+5	cethim	-	=>	Cethim = Cethim
+5	abihail	-	=>	Abihail = Abihail
+5	iesi	-	=>	Iesi = Jesi
+5	ziza	-	=>	Ziza = Ziza
+5	secheniae	-	=>	Sechenias, Secheniae = of Sechenias
+5	hattus	-	=>	Hattus = Hattus
+5	saraiae	-	=>	Saraias, Saraiae = of Saraias
+5	ono	-	=>	Ono = Ono
+5	macelloth	-	=>	Macelloth = Macelloth
+5	azmoth	-	=>	Azmoth = Azmoth
+5	mathania	-	=>	Mathania, Mathaniae = Mathania (as the subject)
+5	telmon	-	=>	Telmon = Telmon
+5	chonenias	-	=>	Chonenias, Choneniae = Chonenias (as the subject)
+5	melchia	-	=>	Melchia = Melchia
+5	mathaniae	-	=>	Mathania, Mathaniae = of Mathania
+5	oziam	-	=>	Ozias, Oziae = Ozias (as the object)
+5	athersatha	-	=>	Athersatha = Athersatha
+5	artaxerxes	-	=>	Artaxerxes, Artaxerxis = Artaxerxes (as the subject)
+5	iozabed	-	=>	Iozabed = Jozabed
+5	miamin	-	=>	Miamin = Miamin
+5	bennui	-	=>	Bennui = Bennui
+5	melchias	-	=>	Melchias, Melchiae = Melchias (as the subject)
+5	ioacim	-	=>	Ioacim = Joacim
+5	gabelum	-	=>	Gabelus, Gabeli = Gabelus (as the object)
+5	holofernem	-	=>	Holofernes, Holofernis = Holofernes (as the object)
+5	bethulia	-	=>	Bethulia, Bethuliae = Bethulia (as the subject)
+5	amadathi	-	=>	Amadathi = Amadathi
+5	themanites	-	=>	Themanites, Themanitae = Themanite (as the subject)
+5	baldad	-	=>	Baldad = Baldad
+5	suhites	-	=>	Suhites, Suhitae = Suhite (as the subject)
+5	ptolemaeum	-	=>	Ptolemæus, Ptolemæi = Ptolemee (as the object)
+5	antiocho	-	=>	Antiochus, Antiochi = to/for Antiochus
+5	apollonius	-	=>	Apollonius, Apollonii = Apollonius (as the subject)
+5	lysiam	-	=>	Lysias, Lysiae = Lysias (as the object)
+5	lysiae	-	=>	Lysias, Lysiae = of Lysias
+5	demetrio	-	=>	Demetrius, Demetrii = to/for Demetrius
+5	ierosolyma	-	=>	Ierosolyma, Ierosolymae = Jerusalem (as the subject)
+5	bethsaida	-	=>	Bethsaida, Bethsaidae = Bethsaida (as the subject)
+5	sadducaei	-	=>	Sadducæus, Sadducæi = the Sadducees (as the subject)
+5	bethaniam	-	=>	Bethania, Bethaniae = Bethania (as the object)
+5	bethania	-	=>	Bethania, Bethaniae = Bethania (as the subject)
+5	melchi	-	=>	Melchi = Melchi
+5	barnaba	-	=>	Barnabas, Barnabae = O Barnabas! (speaking to)
+5	laodiciae	-	=>	Laodicia, Laodiciae = of Laodicea
+5	lium	-	=>	Lia, Liae = of Lia
+4	iauan	-	=>	Iavan = Javan
+4	thogorma	-	=>	Thogorma = Thogorma
+4	mesraim	-	=>	Mesraim = Mesraim
+4	regma	-	=>	Regma = Regma
+4	reu	-	=>	Reu = Reu
+4	pherezaeus	-	=>	Pherezæus, Pherezæi = Pherezite (as the subject)
+4	amalecitarum	Amalechita, Amalechitae = of the Amalechites	=>	Amalecites, Amalecitae = of the Amalecites
+4	iecsan	-	=>	Iecsan = Jecsan
+4	masma	-	=>	Masma = Masma
+4	luza	-	=>	Luza, Luzae = Luza (as the subject)
+4	iaboc	-	=>	Iaboc = Jaboc
+4	idumaeorum	-	=>	Idumæus, Idumæi = of the Edomites
+4	dothain	-	=>	Dothain = Dothain
+4	heliopoleos	-	=>	Heliopoleos = Heliopolis
+4	iesua	-	=>	Iesua = Jesua
+4	iessui	-	=>	Iessui = Jessui
+4	bechor	-	=>	Bechor = Bechor
+4	iasiel	-	=>	Iasiel = Jasiel
+4	guni	-	=>	Guni = Guni
+4	abiasaph	-	=>	Abiasaph = Abiasaph
+4	phihahiroth	-	=>	Phihahiroth = Phihahiroth
+4	ooliab	-	=>	Ooliab = Ooliab
+4	elisur	-	=>	Elisur = Elisur
+4	gersonitarum	-	=>	Gersonites, Gersonitae = of the Gersonites
+4	amalecites	-	=>	Amalecites, Amalecitae = Amalecite (as the subject)
+4	iasub	-	=>	Iasub = Jasub
+4	maala	-	=>	Maala = Maala
+4	hegla	-	=>	Hegla = Hegla
+4	suthala	-	=>	Suthala = Suthala
+4	iemna	-	=>	Iemna = Jemna
+4	abarim	-	=>	Abarim = Abarim
+4	cenereth	-	=>	Cenereth = Cenereth
+4	loth	-	=>	Loth = Lot
+4	sanir	-	=>	Sanir = Sanir
+4	hethaeorum	-	=>	Hethæus, Hethæi = of the Hethites
+4	rubenitis	-	=>	Rubenites, Rubenitae = to/for the Rubenites
+4	zabdi	-	=>	Zabdi = Zabdi
+4	iaphia	-	=>	Iaphia = Japhia
+4	asedoth	-	=>	Asedoth = Asedoth
+4	semeron	-	=>	Semeron = Semeron
+4	taphua	-	=>	Taphua, Taphuae = Taphua (as the subject)
+4	galgal	-	=>	Galgal = Galgal
+4	baala	-	=>	Baala = Baala
+4	cabseel	-	=>	Cabseel = Cabseel
+4	carioth	-	=>	Carioth = Carioth
+4	molada	-	=>	Molada = Molada
+4	zanoe	-	=>	Zanoe = Zanoe
+4	naama	-	=>	Naama = Naama
+4	ceila	-	=>	Ceila, Ceilae = Ceila (as the subject)
+4	samir	-	=>	Samir = Samir
+4	gethremmon	-	=>	Gethremmon = Gethremmon
+4	gaas	-	=>	Gaas = Gaas
+4	abinoem	-	=>	Abinoem = Abinoem
+4	ezri	-	=>	Ezri = Ezri
+4	mahalon	-	=>	Mahalon = Mahalon
+4	philisthaeo	-	=>	Philisthæus, Philisthæi = to/for Philistine
+4	idumaeus	-	=>	Idumæus, Idumæi = Edomite (as the subject)
+4	athach	-	=>	Athach = Athach
+4	haggith	-	=>	Haggith = Haggith
+4	respha	-	=>	Respha = Respha
+4	berothitae	-	=>	Berothites, Berothitae = the Berothites (as the subject)
+4	ozam	-	=>	Oza, Ozae = Oza (as the object)
+4	saraias	-	=>	Saraias, Saraiae = Saraias (as the subject)
+4	chamaam	-	=>	Chamaam = Chamaam
+4	banaia	-	=>	Banaia = Banaia
+4	adoniae	Adonias, Adoniae = to/for Adonias	=>	Adonias, Adoniae = of Adonias
+4	epher	-	=>	Epher = Epher
+4	idumaei	-	=>	Idumæus, Idumæi = the Edomites (as the subject)
+4	taphnes	-	=>	Taphnes = Taphnes
+4	silonitis	-	=>	Silonites, Silonitae = to/for the Silonites
+4	iemla	-	=>	Iemla = Jemla
+4	chanaana	-	=>	Chanaana = Chanaana
+4	amelech	-	=>	Amelech = Amelech
+4	azuba	-	=>	Azuba = Azuba
+4	eliseo	-	=>	Eliseus, Elisei = to/for Eliseus
+4	gozan	-	=>	Gozan = Gozan
+4	rabsacen	-	=>	Rabsaces, Rabsacae = Rabsaces (as the object)
+4	ezechia	-	=>	Ezechias, Ezechiae = O Ezechias! (speaking to)
+4	baladan	-	=>	Baladan = Baladan
+4	thecuae	-	=>	Thecua, Thecuae = of Thecua
+4	saraiam	-	=>	Saraias, Saraiae = Saraias (as the object)
+4	iezonias	-	=>	Iezonias, Iezoniae = Jezonias (as the subject)
+4	helles	-	=>	Helles = Helles
+4	asir	-	=>	Asir = Asir
+4	salomith	-	=>	Salomith = Salomith
+4	raphaia	-	=>	Raphaia, Raphaiae = Raphaia (as the subject)
+4	iahath	-	=>	Iahath = Jahath
+4	ezer	-	=>	Ezer = Ezer
+4	iarib	-	=>	Iarib = Jarib
+4	meraioth	-	=>	Meraioth = Maraioth
+4	uriel	-	=>	Uriel = Uriel
+4	mahath	-	=>	Mahath = Mahath
+4	iadihel	-	=>	Iadihel = Jadihel
+4	aza	-	=>	Aza = Aza
+4	lod	-	=>	Lod = Lod
+4	meribbaal	-	=>	Meribbaal = Meribbaal
+4	ahaz	-	=>	Ahaz = Ahaz
+4	hasebia	-	=>	Hasebia = Hasebia
+4	palaesthinos	-	=>	Palæsthinus, Palæsthini = the Philistines (as the object)
+4	saphatia	-	=>	Saphatia = Saphatia
+4	semiramoth	-	=>	Semiramoth = Semiramoth
+4	maasiam	-	=>	Maasias, Maasiae = Maasias (as the object)
+4	ahimelech	-	=>	Ahimelech = Ahimelech
+4	tyrii	-	=>	Tyrius, Tyrii = the Tyrians (as the subject)
+4	harim	-	=>	Harim = Harim
+4	subael	-	=>	Subael = Subael
+4	hasabias	-	=>	Hasabias, Hasabiae = Hasabias (as the subject)
+4	godoliae	-	=>	Godolias, Godoliae = of Godolias
+4	thecue	-	=>	Thecue = Thecua
+4	ophel	-	=>	Ophel = Ophel
+4	mathanias	-	=>	Mathanias, Mathaniae = Mathanias (as the subject)
+4	sassabasar	-	=>	Sassabasar = Sassabasar
+4	phahath	-	=>	Phahath = Phahath
+4	azgad	-	=>	Azgad = Azgad
+4	besai	-	=>	Besai = Besai
+4	pheshur	-	=>	Pheshur = Pheshur
+4	necoda	-	=>	Necoda = Necoda
+4	beelteem	-	=>	Beelteem = Beelteem
+4	samsai	-	=>	Samsai = Samsai
+4	thathanai	-	=>	Thathanai = Thathanai
+4	stharbuzanai	-	=>	Stharbuzanai = Stharbuzanai
+4	amariae	Amarias, Amariae = to/for Amarias	=>	Amarias, Amariae = of Amarias
+4	nathinaeis	-	=>	Nathinæus, Nathinæi = to/for the Nathinites
+4	esdra	-	=>	Esdras, Esdrae = O Esdras! (speaking to)
+4	melluch	-	=>	Melluch = Melluch
+4	hananeel	-	=>	Hananeel = Hananeel
+4	hasub	-	=>	Hasub = Hasub
+4	ananiae	-	=>	Ananias, Ananiae = of Ananias
+4	zacharia	-	=>	Zacharia = Zacharia
+4	serebia	-	=>	Serebia = Serebia
+4	odaia	-	=>	Odaia, Odaiae = Oduia (as the subject)
+4	eliachim	-	=>	Eliachim = Eliachim
+4	naasson	-	=>	Naasson = Naasson
+4	raguelis	-	=>	Raguel, Raguelis = of Raguel
+4	azaria	-	=>	Azarias, Azariae = O Azarias! (speaking to)
+4	uagao	-	=>	Vagao = Vagao
+4	mardochaei	-	=>	Mardochæus, Mardochæi = of Mardochai
+4	ptolemaeo	-	=>	Ptolemæus, Ptolemæi = to/for Ptolemee
+4	ptolemaei	-	=>	Ptolemæus, Ptolemæi = of Ptolemee
+4	naamathites	-	=>	Naamathites, Naamathitae = Naamathite (as the subject)
+4	taneos	-	=>	Taneos = Tanis
+4	oronaim	-	=>	Oronaim = Oronaim
+4	hanameel	-	=>	Hanameel = Hanameel
+4	rechabitarum	-	=>	Rechabites, Rechabitae = of the Rechabites
+4	ooliba	-	=>	Ooliba, Oolibae = Ooliba (as the subject)
+4	iosephum	-	=>	Iosephus, Iosephi = Joseph (as the object)
+4	iamniam	-	=>	Iamnia, Iamniae = Jamnia (as the object)
+4	apollonium	-	=>	Apollonius, Apollonii = Apollonius (as the object)
+4	coelesyriae	-	=>	Cœlesyria, Cœlesyriae = of Celesyria
+4	spartiatis	-	=>	Spartiates, Spartiatae = to/for the Spartans
+4	iasonis	-	=>	Iason, Iasonis = of Jason
+4	tryphonem	-	=>	Tryphon, Tryphonis = Tryphon (as the object)
+4	eleazarus	-	=>	Eleazarus, Eleazari = Eleazar (as the subject)
+4	nicanore	-	=>	Nicanor, Nicanoris = by/with/from Nicanor
+4	zaram	-	=>	Zara, Zarae = Zara (as the object)
+4	gerasenorum	-	=>	Gerasenus, Geraseni = of the Gerasens
+4	iona	-	=>	Iona = Jona
+4	golgotha	-	=>	Golgotha = Golgotha
+4	arimathaea	-	=>	Arimathæa, Arimathæae = Arimathea (as the subject)
+4	zachaeus	-	=>	Zachæus, Zachæi = Zacheus (as the subject)
+4	barnabae	-	=>	Barnabas, Barnabae = of Barnabas
+4	lystram	-	=>	Lystra, Lystrae = Lystra (as the object)
+4	matthaeo	-	=>	Matthæus, Matthæi = to/for Matthew
+3	mathusala	-	=>	Mathusala, Mathusalae = Mathusala (as the subject)
+3	ascenez	-	=>	Ascenez = Ascenez
+3	gergesaeum	-	=>	Gergesæus, Gergesæi = Gergesite (as the object)
+3	hul	-	=>	Hul = Hull
+3	ebal	-	=>	Ebal = Ebal
+3	melchae	-	=>	Melcha, Melchae = of Melcha
+3	emim	-	=>	Emim = Emims
+3	phicol	-	=>	Phicol = Phicol
+3	buz	-	=>	Buz = Buz
+3	camuel	-	=>	Camuel = Camuel
+3	bathuelis	-	=>	Bathuel, Bathuelis = of Bathuel
+3	opher	-	=>	Opher = Opher
+3	ismaelis	-	=>	Ismael, Ismaelis = of Ismael
+3	duma	-	=>	Duma = Duma
+3	naphis	-	=>	Naphis = Naphis
+3	zelpham	-	=>	Zelpha, Zelphae = Zelpha (as the object)
+3	rachelis	-	=>	Rachel, Rachelis = of Rachel
+3	pherezaeis	-	=>	Pherezæus, Pherezæi = to/for the Pherezites
+3	luzam	-	=>	Luza, Luzae = Luza (as the object)
+3	ephratam	-	=>	Ephrata, Ephratae = Ephrata (as the object)
+3	zelphae	-	=>	Zelpha, Zelphae = of Zelpha
+3	ihelon	-	=>	Ihelon = Ihelon
+3	omar	-	=>	Omar = Omar
+3	meza	-	=>	Meza = Meza
+3	semla	-	=>	Semla = Semla
+3	aseneth	-	=>	Aseneth = Aseneth
+3	putiphare	-	=>	Putiphare = Putiphare
+3	ahod	-	=>	Ahod = Ahod
+3	hamul	-	=>	Hamul = Hamul
+3	sared	-	=>	Sared = Sared
+3	beria	-	=>	Beria = Beria
+3	melchiel	-	=>	Melchiel = Melchiel
+3	asbel	-	=>	Asbel = Asbel
+3	ieser	-	=>	Ieser = Jeser
+3	sephora	-	=>	Sephora, Sephorae = Sephora (as the subject)
+3	gersam	-	=>	Gersam = Gersam
+3	nepheg	-	=>	Nepheg = Nepheg
+3	beelsephon	-	=>	Beelsephon = Beelsephon
+3	achisamech	-	=>	Achisamech = Achisamech
+3	caathitarum	-	=>	Caathites, Caathitae = of the Caathites
+3	oboth	-	=>	Oboth = Oboth
+3	zared	-	=>	Zared = Zared
+3	ieboc	-	=>	Ieboc = Jeboc
+3	namuel	-	=>	Namuel = Namuel
+3	hauoth	-	=>	Havoth = Havoth
+3	ietebatha	-	=>	Ietebatha = Jetebatha
+3	asemona	-	=>	Asemona = Asemona
+3	salomi	-	=>	Salomi = Salomi
+3	idumaeum	-	=>	Idumæus, Idumæi = Edomite (as the object)
+3	sodomae	-	=>	Sodoma, Sodomae = of Sodom
+3	heuaeus	-	=>	Hevæus, Hevæi = Hevite (as the subject)
+3	gabaonitas	-	=>	Gabaonites, Gabaonitae = the Gabaonites (as the object)
+3	gabaonitae	-	=>	Gabaonites, Gabaonitae = the Gabaonites (as the subject)
+3	gosen	-	=>	Gosen = Gosen
+3	baalgad	-	=>	Baalgad = Baalgad
+3	mephaath	-	=>	Mephaath = Mephaath
+3	iaser	-	=>	Iaser = Jaser
+3	arbe	-	=>	Arbe = Arbe
+3	sama	-	=>	Sama = Sama
+3	hasersual	-	=>	Hasersual = Hasersual
+3	aen	-	=>	Aen = Aen
+3	bethdagon	-	=>	Bethdagon = Bethdagon
+3	ruma	-	=>	Ruma = Ruma
+3	ieblaam	-	=>	Ieblaam = Jeblaam
+3	endor	-	=>	Endor = Endor
+3	dabereth	-	=>	Dabereth = Dabereth
+3	naalol	-	=>	Naalol = Naalol
+3	gaulon	-	=>	Gaulon = Gaulon
+3	lobnam	-	=>	Lobna, Lobnae = Lobna (as the object)
+3	thanach	-	=>	Thanach = Thanac
+3	mesopotamiae	-	=>	Mesopotamia, Mesopotamiae = of Mesopotamia
+3	adonibezec	-	=>	Adonibezec = Adonibezec
+3	haroseth	-	=>	Haroseth = Haroseth
+3	azor	-	=>	Azor = Azor
+3	selmon	-	=>	Selmon = Selmon
+3	tob	-	=>	Tob = Tob
+3	galaaditae	-	=>	Galaadites, Galaaditae = the Galaadites (as the subject)
+3	pharathonites	-	=>	Pharathonites, Pharathonitae = Pharathonite (as the subject)
+3	thamnatha	-	=>	Thamnatha = Thamnatha
+3	chelion	-	=>	Chelion = Chelion
+3	suph	-	=>	Suph = Suph
+3	abiel	-	=>	Abiel = Abiel
+3	merob	-	=>	Merob = Merob
+3	hachila	-	=>	Hachila = Hachila
+3	gallim	-	=>	Gallim = Gallim
+3	besor	-	=>	Besor = Besor
+3	esthamo	-	=>	Esthamo = Esthamo
+3	samua	-	=>	Samua = Samua
+3	sobab	-	=>	Sobab = Sobab
+3	lodabar	-	=>	Lodabar = Lodabar
+3	arachites	-	=>	Arachites, Arachitae = Arachite (as the subject)
+3	sobochai	-	=>	Sobochai = Sobochai
+3	adeodatus	-	=>	Adeodatus, Adeodati = Adeodatus (as the subject)
+3	semma	-	=>	Semma = Semma
+3	azmaueth	-	=>	Azmaveth = Azmaveth
+3	arorites	-	=>	Arorites, Aroritae = Arorite (as the subject)
+3	gareb	-	=>	Gareb = Gareb
+3	sunamitis	-	=>	Sunamitis, Sunamitidis = Sunamitess (as the subject)
+3	galaaditis	-	=>	Galaadites, Galaaditae = to/for the Galaadites
+3	ailath	-	=>	Ailath = Ailath
+3	eliada	-	=>	Eliada = Eliada
+3	priapi	-	=>	Priapus, Priapi = of Priapus
+3	thebni	-	=>	Thebni = Thebni
+3	segub	-	=>	Segub = Segub
+3	ochozia	-	=>	Ochozias, Ochoziae = O Ochozias! (speaking to)
+3	ioiadam	-	=>	Ioiada, Ioiadae = Joiada (as the object)
+3	phul	-	=>	Phul = Phul
+3	phaceia	-	=>	Phaceia = Phaceia
+3	theglathphalasar	-	=>	Theglathphalasar = Theglathphalasar
+3	adramelech	-	=>	Adramelech = Adramelech
+3	sobnam	-	=>	Sobna, Sobnae = Sobna (as the object)
+3	reseph	-	=>	Reseph = Reseph
+3	sarasar	-	=>	Sarasar = Sarasar
+3	helciam	-	=>	Helcias, Helciae = Helcias (as the object)
+3	amital	-	=>	Amital = Amital
+3	ragau	-	=>	Ragau = Ragau
+3	eman	-	=>	Eman = Eman
+3	salma	-	=>	Salma = Salma
+3	sesan	-	=>	Sesan = Sesan
+3	sammai	-	=>	Sammai = Sammai
+3	bethsur	-	=>	Bethsur = Bethsur
+3	hananiam	-	=>	Hananias, Hananiae = Hananias (as the object)
+3	sechenias	-	=>	Sechenias, Secheniae = Sechenias (as the subject)
+3	dalaia	-	=>	Dalaia = Dalaia
+3	naara	-	=>	Naara = Naara
+3	hir	-	=>	Hir = Hir
+3	adiel	-	=>	Adiel = Adiel
+3	enoch	-	=>	Enoch = Enoch
+3	thelgathphalnasar	-	=>	Thelgathphalnasar = Thelgathphalnasar
+3	iara	-	=>	Iara = Jara
+3	ioah	-	=>	Ioah = Joah
+3	sophoniae	-	=>	Sophonias, Sophoniae = of Sophonias
+3	hasabiae	-	=>	Hasabia, Hasabiae = of Hasabia
+3	iephlat	-	=>	Iephlat = Jephlat
+3	abiud	-	=>	Abiud = Abiud
+3	elphaal	-	=>	Elphaal = Elphaal
+3	zabadia	-	=>	Zabadia = Zabadia
+3	ioha	-	=>	Ioha = Joha
+3	eliphalet	-	=>	Eliphalet = Eliphalet
+3	saphatiae	-	=>	Saphatias, Saphatiae = of Saphatias
+3	maraioth	-	=>	Maraioth = Maraioth
+3	galal	-	=>	Galal = Galal
+3	husathites	-	=>	Husathites, Husathitae = Husathite (as the subject)
+3	iaziel	-	=>	Iaziel = Jaziel
+3	ierimuth	-	=>	Ierimuth = Jerimuth
+3	azareel	-	=>	Azareel = Azareel
+3	ednas	-	=>	Ednas = Ednas
+3	leedan	-	=>	Leedan = Leedan
+3	iahaziel	-	=>	Iahaziel = Jahaziel
+3	zabadias	-	=>	Zabadias, Zabadiae = Zabadias (as the subject)
+3	ledan	-	=>	Ledan = Ledan
+3	selemith	-	=>	Selemith = Selemith
+3	zabdiel	-	=>	Zabdiel = Zabdiel
+3	oded	-	=>	Oded = Oded
+3	charcamis	-	=>	Charcamis = Charcamis
+3	beguai	-	=>	Beguai = Beguai
+3	zethua	-	=>	Zethua = Zethua
+3	zachai	-	=>	Zachai = Zachai
+3	adin	-	=>	Adin = Adin
+3	hadid	-	=>	Hadid = Hadid
+3	phasea	-	=>	Phasea = Phasea
+3	henadad	-	=>	Henadad = Henadad
+3	darium	-	=>	Darius, Darii = Darius (as the object)
+3	dario	-	=>	Darius, Darii = to/for Darius
+3	ecbatanis	-	=>	Ecbatanum, Ecbatani = to/for Ecbatana
+3	ahaua	-	=>	Ahava = Ahava
+3	godolia	-	=>	Godolias, Godoliae = O Godolias! (speaking to)
+3	mathanai	-	=>	Mathanai = Mathanai
+3	horonites	-	=>	Horonites, Horonitae = Horonite (as the subject)
+3	merimuth	-	=>	Merimuth = Merimuth
+3	gossem	-	=>	Gossem = Gossem
+3	geba	-	=>	Geba = Geba
+3	genthon	-	=>	Genthon = Genthon
+3	azur	-	=>	Azur = Azur
+3	isaia	-	=>	Isaia = Isaia
+3	becbecia	-	=>	Becbecia = Becbecia
+3	azzi	-	=>	Azzi = Azzi
+3	gabelo	-	=>	Gabelus, Gabeli = to/for Gabelus
+3	esdrelon	-	=>	Esdrelon = Esdrelon
+3	holoferni	-	=>	Holofernes, Holofernis = to/for Holofernes
+3	holoferne	-	=>	Holofernes, Holofernis = by/with/from Holofernes
+3	mamuchan	-	=>	Mamuchan = Mamuchan
+3	zares	-	=>	Zares = Zares
+3	lysimachum	-	=>	Lysimachus, Lysimachi = Lysimachus (as the object)
+3	ephrata	-	=>	Ephrata, Ephratae = Ephrata (as the subject)
+3	gamariae	-	=>	Gamarias, Gamariae = of Gamarias
+3	semeian	-	=>	Semeias, Semeiae = Semeias (as the object)
+3	nehelamiten	-	=>	Nehelamites, Nehelamitae = Nehelamite (as the object)
+3	iechonia	-	=>	Iechonias, Iechoniae = O Jechonias! (speaking to)
+3	neregel	-	=>	Neregel = Neregel
+3	sereser	-	=>	Sereser = Serezer
+3	oolla	-	=>	Oolla, Oollae = Oolla (as the subject)
+3	susannam	-	=>	Susanna, Susannae = Susanna (as the object)
+3	apollonii	-	=>	Apollonius, Apollonii = of Apollonius
+3	gorgiam	-	=>	Gorgias, Gorgiae = Gorgias (as the object)
+3	emmaum	-	=>	Emmaus, Emmai = Emmaus (as the object)
+3	ptolemaida	-	=>	Ptolemaida = Ptolemais
+3	carnaim	-	=>	Carnaim = Carnaim
+3	iosephus	-	=>	Iosephus, Iosephi = Joseph (as the subject)
+3	seleuci	-	=>	Seleucus, Seleuci = of Seleucus
+3	bethsurae	-	=>	Bethsura, Bethsurae = of Bethsura
+3	pamphyliam	-	=>	Pamphylia, Pamphyliae = Pamphylia (as the object)
+3	cendebaeus	-	=>	Cendebæus, Cendebæi = Cendebeus (as the subject)
+3	eupatorem	-	=>	Eupator, Eupatoris = Eupator (as the object)
+3	iasone	-	=>	Iason, Iasonis = by/with/from Jason
+3	heliodoro	-	=>	Heliodorus, Heliodori = to/for Heliodorus
+3	machabaeum	-	=>	Machabæus, Machabæi = Machabeus (as the object)
+3	xanthici	-	=>	Xanthicus, Xanthici = of Xanthicus
+3	nicanori	-	=>	Nicanor, Nicanoris = to/for Nicanor
+3	barabbas	-	=>	Barabbas, Barabbae = Barabbas (as the subject)
+3	iscariotem	-	=>	Iscariotem = Iscariot
+3	caipha	-	=>	Caiphas, Caiphae = O Caiphas! (speaking to)
+3	ioanna	-	=>	Ioanna = Joanna
+3	emmaus	-	=>	Emmaus, Emmai = Emmaus (as the subject)
+3	tiberiadis	-	=>	Tiberias, Tiberiadis = of Tiberias
+3	stephanum	-	=>	Stephanus, Stephani = Stephen (as the object)
+3	cornelio	-	=>	Cornelius, Cornelii = to/for Cornelius
+3	derben	-	=>	Derben = Derbe
+3	lystris	-	=>	Lystra, Lystrae = to/for Lystra
+3	silae	Silas, Silae = to/for Silas	=>	Silas, Silae = of Silas
+3	troadem	-	=>	Troas, Troadis = Troas (as the object)
+3	troade	-	=>	Troas, Troadis = at/in Troas
+3	achaiae	-	=>	Achaia, Achaiae = of Achaia
+3	aristarchus	-	=>	Aristarchus, Aristarchi = Aristarchus (as the subject)
+3	tychicus	-	=>	Tychicus, Tychici = Tychicus (as the subject)
+3	stephanae	-	=>	Stephanas, Stephanae = of Stephanus
+3	galatae	-	=>	Galates, Galatae = the Galatians (as the subject)
+3	archippo	-	=>	Archippus, Archippi = to/for Archippus
+3	thyatirae	-	=>	Thyatira, Thyatirae = of Thyatira
+3	matthaei	-	=>	Matthæus, Matthæi = of Matthew
+2	phison	-	=>	Phison = Phison
+2	gehon	-	=>	Gehon = Gehon
+2	mauiael	-	=>	Maviael = Maviael
+2	mathusael	-	=>	Mathusael = Mathusael
+2	tubalcain	-	=>	Tubalcain = Tubalcain
+2	mathusalam	-	=>	Mathusala, Mathusalae = Mathusala (as the object)
+2	madai	-	=>	Madai = Madai
+2	thiras	-	=>	Thiras, Thirae = Thiras (as the subject)
+2	riphath	-	=>	Riphath = Riphath
+2	dodanim	-	=>	Dodanim = Dodanim
+2	sabatha	-	=>	Sabatha = Sabatha
+2	ludim	-	=>	Ludim = Ludim
+2	anamim	-	=>	Anamim = Anamim
+2	laabim	-	=>	Laabim = Laabim
+2	phetrusim	-	=>	Phetrusim = Phetrusim
+2	aracaeum	-	=>	Aracæus, Aracæi = Aracite (as the object)
+2	sinaeum	-	=>	Sinæus, Sinæi = Sinite (as the object)
+2	samaraeum	-	=>	Samaræus, Samaræi = Samarite (as the object)
+2	gether	-	=>	Gether = Gether
+2	elmodad	-	=>	Elmodad = Elmodad
+2	saleph	-	=>	Saleph = Saleph
+2	asarmoth	-	=>	Asarmoth = Asarmoth
+2	decla	-	=>	Decla = Decla
+2	abimael	-	=>	Abimael = Abimael
+2	amraphel	-	=>	Amraphel = Amraphel
+2	elamitarum	-	=>	Elamites, Elamitae = of the Elamites
+2	thadal	-	=>	Thadal = Thadal
+2	saue	-	=>	Save = Save
+2	asasonthamar	-	=>	Asasonthamar = Asasonthamar
+2	eschol	-	=>	Eschol = Escol
+2	amorrhaeos	-	=>	Amorrhæus, Amorrhæi = the Amorrhites (as the object)
+2	ismaelem	-	=>	Ismael, Ismaelis = Ismael (as the object)
+2	arbee	-	=>	Arbee = Arbee
+2	seor	-	=>	Seor = Seor
+2	zamran	-	=>	Zamran = Zamram
+2	madan	-	=>	Madan = Madan
+2	iesboc	-	=>	Iesboc = Jesboc
+2	assurim	-	=>	Assurim = Assurim
+2	eldaa	-	=>	Eldaa = Eldaa
+2	adbeel	-	=>	Adbeel = Adbeel
+2	mabsam	-	=>	Mabsam = Mabsam
+2	cedma	-	=>	Cedma = Cedma
+2	palaestini	-	=>	Palæstinus, Palæstini = the Philistines (as the subject)
+2	beeri	-	=>	Beeri = Beeri
+2	amalech	-	=>	Amalech = Amalech
+2	eseban	-	=>	Eseban = Eseban
+2	balaan	-	=>	Balaan = Balaan
+2	zauan	-	=>	Zavan = Zavan
+2	denaba	-	=>	Denaba = Denaba
+2	zarae	-	=>	Zara, Zarae = of Zara
+2	themanorum	-	=>	Themanus, Themani = of the Themanites
+2	badad	-	=>	Badad = Badad
+2	auith	-	=>	Avith = Avith
+2	masreca	-	=>	Masreca = Masreca
+2	rohoboth	-	=>	Rohoboth = Rohoboth
+2	balanan	-	=>	Balanan = Balanan
+2	phau	-	=>	Phau = Phau
+2	meetabel	-	=>	Meetabel = Meetabel
+2	matred	-	=>	Matred = Matred
+2	mezaab	-	=>	Mezaab = Mezaab
+2	alua	-	=>	Alva = Alva
+2	ietheth	-	=>	Ietheth = Jetheth
+2	phinon	-	=>	Phinon = Phinon
+2	mabsar	-	=>	Mabsar = Mabsar
+2	magdiel	-	=>	Magdiel = Magdiel
+2	sichimis	-	=>	Sichimus, Sichimi = to/for the Sichemites
+2	ismaelitis	-	=>	Ismaelites, Ismaelitae = to/for the Ismaelites
+2	thamnas	-	=>	Thamnas = Thamnas
+2	iamuel	-	=>	Iamuel = Jamuel
+2	suni	-	=>	Suni = Suni
+2	husim	-	=>	Husim = Husim
+2	ramesses	-	=>	Ramesses = Ramesses
+2	hethaeo	-	=>	Hethæus, Hethæi = to/for Hethite
+2	sephoram	-	=>	Sephora, Sephorae = Sephora (as the object)
+2	iochabed	-	=>	Iochabed = Jochabed
+2	ramesse	-	=>	Ramesse = Ramesse
+2	magdalum	-	=>	Magdalum, Magdali = Magdal (as the subject)
+2	meraritarum	-	=>	Merarites, Meraritae = of the Merarites
+2	hobab	-	=>	Hobab = Hobab
+2	eldad	-	=>	Eldad = Eldad
+2	sammua	-	=>	Sammua = Sammua
+2	zechur	-	=>	Zechur = Zechur
+2	sisai	-	=>	Sisai = Sisai
+2	matthana	-	=>	Matthana = Mathana
+2	nahaliel	-	=>	Nahaliel = Nahaliel
+2	bamoth	-	=>	Bamoth = Bamoth
+2	amorrhaeo	-	=>	Amorrhæus, Amorrhæi = to/for Amorrhite
+2	cozbi	-	=>	Cozbi = Cozbi
+2	galaaditarum	-	=>	Galaadites, Galaaditae = of the Galaadites
+2	iezer	-	=>	Iezer = Jezer
+2	helec	-	=>	Helec = Helec
+2	noeman	-	=>	Noeman = Noeman
+2	iegbaa	-	=>	Iegbaa = Jegbaa
+2	bethnemra	-	=>	Bethnemra = Bethnemra
+2	betharan	-	=>	Betharan = Betharan
+2	daphca	-	=>	Daphca = Daphca
+2	rethma	-	=>	Rethma = Rethma
+2	ressa	-	=>	Ressa = Ressa
+2	maceloth	-	=>	Maceloth = Maceloth
+2	methca	-	=>	Methca = Methca
+2	hesmona	-	=>	Hesmona = Hesmona
+2	moseroth	-	=>	Moseroth = Moseroth
+2	beneiaacan	-	=>	Beneiaacan = Benejaacan
+2	gadgad	-	=>	Gadgad = Gadgad
+2	hebrona	-	=>	Hebrona = Hebrona
+2	phunon	-	=>	Phunon = Phunon
+2	iieabarim	-	=>	Iieabarim = Ijeabarim
+2	helmondeblathaim	-	=>	Helmondeblathaim = Helmondeblathaim
+2	bethsimoth	-	=>	Bethsimoth = Bethsimoth
+2	sephama	-	=>	Sephama = Sephama
+2	phaltiel	-	=>	Phaltiel = Phaltiel
+2	ahiud	-	=>	Ahiud = Ahiud
+2	cappadocia	-	=>	Cappadocia, Cappadociae = Cappadocia (as the subject)
+2	cademoth	-	=>	Cademoth = Cademoth
+2	selcha	-	=>	Selcha = Selcha
+2	iacan	-	=>	Iacan = Jacan
+2	sarthan	-	=>	Sarthan = Sarthan
+2	sabarim	-	=>	Sabarim = Sabarim
+2	galgalae	-	=>	Galgala, Galgalae = of Galgal
+2	adonisedec	-	=>	Adonisedec = Adonisedec
+2	madon	-	=>	Madon = Madon
+2	achsaph	-	=>	Achsaph = Achsaph
+2	ceneroth	-	=>	Ceneroth = Ceneroth
+2	maserephoth	-	=>	Maserephoth = Maserephoth
+2	masphe	-	=>	Masphe = Masphe
+2	anab	-	=>	Anab = Anab
+2	salecha	-	=>	Salecha = Salecha
+2	thenac	-	=>	Thenac = Thenac
+2	apheca	-	=>	Apheca = Apheca
+2	iassa	-	=>	Iassa = Jassa
+2	bethiesimoth	-	=>	Bethiesimoth = Bethiesimoth
+2	rubenitarum	-	=>	Rubenites, Rubenitae = of the Rubenites
+2	araba	-	=>	Araba = Araba
+2	boen	-	=>	Boen = Boen
+2	geennom	-	=>	Geennom = Geennom
+2	nephtoa	-	=>	Nephtoa = Nephtoa
+2	sesai	-	=>	Sesai = Sesai
+2	ahiman	-	=>	Ahiman = Ahiman
+2	baloth	-	=>	Baloth = Baloth
+2	eltholad	-	=>	Eltholad = Eltholad
+2	medemena	-	=>	Medemena = Medemena
+2	saraim	-	=>	Saraim = Saraim
+2	gilo	-	=>	Gilo = Gilo
+2	machmethath	-	=>	Machmethath = Machmethath
+2	esriel	-	=>	Esriel = Esriel
+2	taphuae	-	=>	Taphua, Taphuae = of Taphua
+2	gabee	-	=>	Gabee = Gabee
+2	bethmarchaboth	-	=>	Bethmarchaboth = Bethmarchaboth
+2	baalath	-	=>	Baalath = Baalath
+2	seon	-	=>	Seon = Seon
+2	cesion	-	=>	Cesion = Cesion
+2	engannim	-	=>	Engannim = Engannim
+2	sihor	-	=>	Sihor = Sihor
+2	hamon	-	=>	Hamon = Hamon
+2	arama	-	=>	Arama = Arama
+2	bethanath	-	=>	Bethanath = Bethanath
+2	balaath	-	=>	Balaath = Balaath
+2	lesem	-	=>	Lesem = Lesem
+2	masal	-	=>	Masal = Masal
+2	thamnathsare	-	=>	Thamnathsare = Thamnathsare
+2	bezec	-	=>	Bezec = Bezec
+2	thanac	-	=>	Thanac = Thanac
+2	salebim	-	=>	Salebim = Salebim
+2	chusan	-	=>	Chusan = Chusan
+2	rasathaim	-	=>	Rasathaim = Rasathaim
+2	samgar	-	=>	Samgar = Samgar
+2	anath	-	=>	Anath = Anath
+2	cinaeus	-	=>	Cinæus, Cinæi = Cinite (as the subject)
+2	gedeoni	-	=>	Gedeon, Gedeonis = to/for Gedeon
+2	abelmehula	-	=>	Abelmehula = Abelmahula
+2	bethbera	-	=>	Bethbera = Bethbera
+2	thebes	-	=>	Thebes = Thebes
+2	orpha	-	=>	Orpha = Orpha
+2	thohu	-	=>	Thohu = Thohu
+2	phenennae	-	=>	Phenenna, Phenennae = of Phenenna
+2	elcanae	-	=>	Elcana, Elcanae = of Elcana
+2	samueli	-	=>	Samuel, Samuelis = to/for Samuel
+2	philisthaeis	-	=>	Philisthæus, Philisthæi = to/for the Philistines
+2	ichabod	-	=>	Ichabod = Ichabod
+2	salim	-	=>	Salim = Salim
+2	badan	-	=>	Badan = Badan
+2	sual	-	=>	Sual = Sual
+2	magron	-	=>	Magron = Magron
+2	sunam	-	=>	Sunam = Sunam
+2	iezrahelites	-	=>	Iezrahelites, Iezrahelitae = Jezrahelite (as the subject)
+2	ascalonis	-	=>	Ascalon, Ascalonis = of Ascalon
+2	abital	-	=>	Abital = Abital
+2	egla	-	=>	Egla = Egla
+2	gethaim	-	=>	Gethaim = Gethaim
+2	iebahar	-	=>	Iebahar = Jebahar
+2	elisua	-	=>	Elisua = Elisua
+2	eliphaleth	-	=>	Eliphaleth = Eliphaleth
+2	ozae	-	=>	Oza, Ozae = of Oza
+2	istob	-	=>	Istob = Istob
+2	sobach	-	=>	Sobach = Sobach
+2	semmaa	-	=>	Semmaa = Semmaa
+2	gethaeum	-	=>	Gethæus, Gethæi = Gethite (as the object)
+2	rogelim	-	=>	Rogelim = Rogelim
+2	bethmaacha	-	=>	Bethmaacha = Bethmaacha
+2	gob	-	=>	Gob = Gob
+2	husati	-	=>	Husati = Husathi
+2	bethlehemites	Bethleemites, Bethleemitae = inhabitant of Bethlehem (as the subject)	=>	Bethlehemites, Bethlehemitae = Bethlehemite (as the subject)
+2	harodi	-	=>	Harodi = Harodi
+2	thecua	-	=>	Thecua, Thecuae = Thecua (as the subject)
+2	maharai	-	=>	Maharai = Maharai
+2	heled	-	=>	Heled = Heled
+2	arbathites	-	=>	Arbathites, Arbathitae = Arbathite (as the subject)
+2	eliaba	-	=>	Eliaba = Eliaba
+2	eliphelet	-	=>	Eliphelet = Eliphelet
+2	selec	-	=>	Selec = Selec
+2	berothites	-	=>	Berothites, Berothitae = Berothite (as the subject)
+2	iethrites	-	=>	Iethrites, Iethritae = Jethrite (as the subject)
+2	adoniram	-	=>	Adoniram = Adoniram
+2	abda	-	=>	Abda = Abda
+2	iecmaan	-	=>	Iecmaan = Jecmaan
+2	tyrio	-	=>	Tyrius, Tyrii = to/for Tyrian
+2	amorrhaeis	-	=>	Amorrhæus, Amorrhæi = to/for the Amorrhites
+2	hethaeis	-	=>	Hethæus, Hethæi = to/for the Hethites
+2	heuaeis	-	=>	Hevæus, Hevæi = to/for the Hevites
+2	iebusaeis	-	=>	Iebusæus, Iebusæi = to/for the Jebusites
+2	genubath	-	=>	Genubath = Genubath
+2	abessalom	-	=>	Abessalom = Abessalom
+2	maacham	-	=>	Maacha, Maachae = Maacha (as the object)
+2	ahion	-	=>	Ahion = Ahion
+2	gineth	-	=>	Gineth = Gineth
+2	thesbites	-	=>	Thesbites, Thesbitae = Thesbite (as the subject)
+2	sarephta	-	=>	Sarephta = Sarephta
+2	abdiam	-	=>	Abdias, Abdiae = Abdias (as the object)
+2	michaea	-	=>	Michæas, Michæae = O Micheas! (speaking to)
+2	idumaeos	-	=>	Idumæus, Idumæi = the Edomites (as the object)
+2	athaliae	-	=>	Athalias, Athaliae = of Athalias
+2	iechelia	-	=>	Iechelia = Jechelia
+2	ierusa	-	=>	Ierusa = Jerusa
+2	ailam	-	=>	Aila, Ailae = Aila (as the object)
+2	tharthan	-	=>	Tharthan = Tharthan
+2	tharaca	-	=>	Tharaca = Tharaca
+2	nesroch	-	=>	Nesroch = Nesroch
+2	asarhaddon	-	=>	Asarhaddon = Asarhaddon
+2	iosia	-	=>	Iosias, Iosiae = O Josias! (speaking to)
+2	thanehumeth	-	=>	Thanehumeth = Thanehumeth
+2	maachathi	-	=>	Maachathi = Maachathi
+2	euilmerodach	-	=>	Evilmerodach = Evilmerodach
+2	mathusale	-	=>	Mathusale = Mathusale
+2	ismahelis	-	=>	Ismahel, Ismahelis = of Ismahel
+2	manahath	-	=>	Manahath = Manahath
+2	iethran	-	=>	Iethran = Jethran
+2	simmaa	-	=>	Simmaa = Simmaa
+2	ismahelites	-	=>	Ismahelites, Ismahelitae = Ismahelite (as the subject)
+2	iada	-	=>	Iada = Jada
+2	abisur	-	=>	Abisur = Abisur
+2	apphaim	-	=>	Apphaim = Apphaim
+2	ethei	-	=>	Ethei = Ethei
+2	ophlal	-	=>	Ophlal = Ophlal
+2	sisamoi	-	=>	Sisamoi = Sisamoi
+2	gezez	-	=>	Gezez = Gezez
+2	saaph	-	=>	Saaph = Saaph
+2	netophathi	-	=>	Netophathi = Netophathi
+2	saphatiam	-	=>	Saphatias, Saphatiae = Saphatias (as the object)
+2	elipheleth	-	=>	Elipheleth = Elipheleth
+2	halaa	-	=>	Halaa = Halaa
+2	esthon	-	=>	Esthon = Esthon
+2	maonathi	-	=>	Maonathi = Maonathi
+2	naham	-	=>	Naham = Naham
+2	semri	-	=>	Semri = Semri
+2	beelmeon	-	=>	Beelmeon = Beelmeon
+2	agareos	-	=>	Agareus, Agarei = the Agarites (as the object)
+2	ezriel	-	=>	Ezriel = Esriel
+2	zamma	-	=>	Zamma = Zamma
+2	almath	-	=>	Almath = Almath
+2	balan	-	=>	Balan = Balan
+2	zethan	-	=>	Zethan = Zethan
+2	hotham	-	=>	Hotham = Hotham
+2	helem	-	=>	Helem = Helem
+2	iacim	-	=>	Iacim = Jacim
+2	esbaal	-	=>	Esbaal = Esbaal
+2	phithon	-	=>	Phithon = Phithon
+2	melech	-	=>	Melech = Melech
+2	tharaa	-	=>	Tharaa = Tharaa
+2	ioada	-	=>	Ioada = Joada
+2	alamath	-	=>	Alamath = Alamath
+2	banaa	-	=>	Banaa = Banaa
+2	bocru	-	=>	Bocru = Bochru
+2	iedaia	-	=>	Iedaia = Jedaia
+2	iesbaam	-	=>	Iesbaam = Jesbaam
+2	hachamoni	-	=>	Hachamoni = Hachamoni
+2	asahel	-	=>	Asahel = Asahel
+2	anathothites	-	=>	Anathothites, Anathothitae = Anathothite (as the subject)
+2	ararites	-	=>	Ararites, Araritae = Ararite (as the subject)
+2	sachar	-	=>	Sachar = Sachar
+2	naarai	-	=>	Naarai = Naarai
+2	iethraeus	-	=>	Iethræus, Iethræi = Jethrite (as the subject)
+2	ozia	-	=>	Ozia = Ozia
+2	iedihel	-	=>	Iedihel = Jedihel
+2	samri	-	=>	Samri = Zamri
+2	samaias	-	=>	Samaias, Samaiae = Samaias (as the subject)
+2	gabaonites	-	=>	Gabaonites, Gabaonitae = Gabaonite (as the subject)
+2	obdias	-	=>	Obdias, Obdiae = Obdias (as the subject)
+2	baalpharasim	-	=>	Baalpharasim = Baalpharasim
+2	mathathiam	-	=>	Mathathias, Mathathiae = Mathathias (as the object)
+2	eliphalu	-	=>	Eliphalu = Eliphalu
+2	maasias	-	=>	Maasias, Maasiae = Maasias (as the subject)
+2	ozaziu	-	=>	Ozaziu = Ozaziu
+2	barachias	-	=>	Barachias, Barachiae = Barachias (as the subject)
+2	sebenias	-	=>	Sebenias, Sebeniae = Sebenias (as the subject)
+2	hemath	-	=>	Hemath = Hemath
+2	sophach	-	=>	Sophach = Sophach
+2	leheth	-	=>	Leheth = Leheth
+2	iaus	-	=>	Iaus = Jaus
+2	subuel	-	=>	Subuel = Subuel
+2	rohobia	-	=>	Rohobia, Rohobiae = Rohobia (as the subject)
+2	ieriau	-	=>	Ieriau = Jeriau
+2	salemoth	-	=>	Salemoth = Salemoth
+2	oziau	-	=>	Oziau = Oziau
+2	bocciau	-	=>	Bocciau = Bocciau
+2	eliatha	-	=>	Eliatha = Eliatha
+2	geddelthi	-	=>	Geddelthi = Geddelthi
+2	romemthiezer	-	=>	Romemthiezer = Romemthiezer
+2	mellothi	-	=>	Mellothi = Mellothi
+2	othir	-	=>	Othir = Othir
+2	mahazioth	-	=>	Mahazioth = Mahazioth
+2	meselemiae	-	=>	Meselemia, Meselemiae = of Meselemia
+2	gersonni	-	=>	Gersonni = Gersonni
+2	iehieli	-	=>	Iehieli = Jehieli
+2	isaaritis	-	=>	Isaarites, Isaaritae = to/for the Isaarites
+2	hebronitis	-	=>	Hebronites, Hebronitae = to/for the Hebronites
+2	zarahi	-	=>	Zarahi = Zarahi
+2	holdai	-	=>	Holdai = Holdai
+2	gothoniel	-	=>	Gothoniel = Gothoniel
+2	saphatias	-	=>	Saphatias, Saphatiae = Saphatias (as the subject)
+2	abdiae	-	=>	Abdias, Abdiae = of Abdias
+2	meronathites	-	=>	Meronathites, Meronathitae = Meronathite (as the subject)
+2	iosabeth	-	=>	Iosabeth = Josabeth
+2	adaiae	Adaias, Adaiae = to/for Adaias	=>	Adaias, Adaiae = of Adaias
+2	mosollamoth	-	=>	Mosollamoth = Mosollamoth
+2	eliakim	-	=>	Eliakim = Eliakim
+2	netupha	-	=>	Netupha = Netupha
+2	cephira	-	=>	Cephira = Cephira
+2	senaa	-	=>	Senaa = Senaa
+2	hatita	-	=>	Hatita = Hatita
+2	sobai	-	=>	Sobai = Sobai
+2	hasupha	-	=>	Hasupha = Hasupha
+2	siaa	-	=>	Siaa = Sia
+2	phadon	-	=>	Phadon = Phadon
+2	lebana	-	=>	Lebana = Lebana
+2	hagaba	-	=>	Hagaba = Hegaba
+2	gaher	-	=>	Gaher = Gaher
+2	raaia	-	=>	Raaia = Raaia
+2	munim	-	=>	Munim = Munim
+2	bacbuc	-	=>	Bacbuc = Bacbuc
+2	hacupha	-	=>	Hacupha = Hacupha
+2	harhur	-	=>	Harhur = Harhur
+2	mahida	-	=>	Mahida = Mahida
+2	bercos	-	=>	Bercos = Bercos
+2	hatipha	-	=>	Hatipha = Hatipha
+2	sophereth	-	=>	Sophereth = Sopheret
+2	geddel	-	=>	Geddel = Geddel
+2	hatil	-	=>	Hatil = Hatil
+2	phochereth	-	=>	Phochereth = Phochereth
+2	thelharsa	-	=>	Thelharsa = Thelharsa
+2	sidoniis	-	=>	Sidonius, Sidonii = to/for the Sidonians
+2	artaxerxem	-	=>	Artaxerxes, Artaxerxis = Artaxerxes (as the object)
+2	artaxerxi	-	=>	Artaxerxes, Artaxerxis = to/for Artaxerxes
+2	aelamitae	-	=>	Ælamites, Ælamitae = the Elamites (as the subject)
+2	artaxerxe	-	=>	Artaxerxes, Artaxerxis = by/with/from Artaxerxes
+2	zebedia	-	=>	Zebedia = Zebodia
+2	chasphiae	-	=>	Chasphia, Chasphiae = of Chasphia
+2	nathinaeos	-	=>	Nathinæus, Nathinæi = the Nathinites (as the object)
+2	sarabiam	-	=>	Sarabias, Sarabiae = Sarabias (as the object)
+2	hasabiam	-	=>	Hasabia, Hasabiae = Hasabia (as the object)
+2	edna	-	=>	Edna = Edna
+2	mathatha	-	=>	Mathatha = Mathatha
+2	marimuth	-	=>	Marimuth = Marimuth
+2	mesezebel	-	=>	Mesezebel = Mesezebel
+2	hanun	-	=>	Hanun = Hanun
+2	cholhoza	-	=>	Cholhoza = Cholhoza
+2	semaiae	-	=>	Semaia, Semaiae = of Samaia
+2	begoai	-	=>	Begoai = Begoia
+2	hareph	-	=>	Hareph = Hareph
+2	sabaim	-	=>	Sabaim = Sabaim
+2	phalaia	-	=>	Phalaia = Phalaia
+2	sabania	-	=>	Sabania = Sabania
+2	phathahia	-	=>	Phathahia = Phathahia
+2	sebenia	-	=>	Sebenia, Sebeniae = Sebenia (as the subject)
+2	ioarib	-	=>	Ioarib = Joarib
+2	amoc	-	=>	Amoc = Amoc
+2	ieddoa	-	=>	Ieddoa = Jeddoa
+2	abiae	Abias, Abiae = to/for Abia	=>	Abias, Abiae = of Abia
+2	idaiae	-	=>	Idaia, Idaiae = of Idaia
+2	raguelem	-	=>	Raguel, Raguelis = Raguel (as the object)
+2	gabelus	-	=>	Gabelus, Gabeli = Gabelus (as the subject)
+2	harbona	-	=>	Harbona = Harbona
+2	bagatha	-	=>	Bagatha = Bagatha
+2	bagathan	-	=>	Bagathan = Bagathan
+2	thares	-	=>	Thares = Thares
+2	barachel	-	=>	Barachel = Barachel
+2	buzites	-	=>	Buzites, Buzitae = Buzite (as the subject)
+2	ezrahitae	-	=>	Ezrahites, Ezrahitae = the Ezrahites (as the subject)
+2	sirach	-	=>	Sirach = Sirach
+2	laisa	-	=>	Laisa = Laisa
+2	nemrim	-	=>	Nemrim = Nemrim
+2	mempheos	-	=>	Mempheos = Memphis
+2	merodach	-	=>	Merodach = Merodach
+2	lydiam	-	=>	Lydia, Lydiae = Lydia (as the object)
+2	sesach	-	=>	Sesach = Sesac
+2	sedecia	-	=>	Sedecias, Sedeciae = O Sedecias! (speaking to)
+2	iezoniam	-	=>	Iezonias, Iezoniae = Jezonias (as the object)
+2	dalaias	-	=>	Dalaias, Dalaiae = Dalaias (as the subject)
+2	gamarias	-	=>	Gamarias, Gamariae = Gamarias (as the subject)
+2	elisamae	-	=>	Elisama, Elisamae = of Elisama
+2	iuchal	-	=>	Iuchal = Juchal
+2	ierias	-	=>	Ierias, Ieriae = Jerias (as the subject)
+2	rabsares	-	=>	Rabsares = Rabsares
+2	rebmag	-	=>	Rebmag = Rebmag
+2	osaiae	-	=>	Osaias, Osaiae = of Osaias
+2	magdalo	-	=>	Magdalum, Magdali = to/for Magdal
+2	phatures	-	=>	Phatures = Phatures
+2	lydii	-	=>	Lydius, Lydii = the Lydians (as the subject)
+2	cappadociae	-	=>	Cappadocia, Cappadociae = of Cappadocia
+2	balthasar	-	=>	Balthasar = Balthasar
+2	oollam	-	=>	Oolla, Oollae = Oolla (as the object)
+2	oolibam	-	=>	Ooliba, Oolibae = Ooliba (as the object)
+2	palaestinos	-	=>	Palæstinus, Palæstini = the Philistines (as the object)
+2	phathures	-	=>	Phathures = Phatures
+2	hethalon	-	=>	Hethalon = Hethalon
+2	auran	-	=>	Auran = Auran
+2	misaeli	-	=>	Misael, Misaelis = to/for Misael
+2	malasar	-	=>	Malasar = Malasar
+2	ulai	-	=>	Ulai = Ulai
+2	maozim	-	=>	Maozim = Maozim
+2	palaesthinorum	-	=>	Palæsthinus, Palæsthini = of the Philistines
+2	seron	-	=>	Seron = Seron
+2	iamniae	-	=>	Iamnia, Iamniae = of Jamnia
+2	ptolemaidis	-	=>	Ptolemais, Ptolemaidis = of Ptolemais
+2	mageth	-	=>	Mageth = Mageth
+2	bethzacharam	-	=>	Bethzacharam = Bethzacharam
+2	bethsura	-	=>	Bethsura, Bethsurae = Bethsura (as the subject)
+2	assidaei	-	=>	Assidæus, Assidæi = the Assideans (as the subject)
+2	iasonem	-	=>	Iason, Iasonis = Jason (as the object)
+2	bacchidis	bacchidus = celebrating rites of Bacchus	=>	Bacchides, Bacchidis = of Bacchides
+2	iambri	-	=>	Iambri = Jambri
+2	madaba	-	=>	Madaba = Madaba
+2	bethbessen	-	=>	Bethbessen = Bethbessen
+2	seleuciam	-	=>	Seleucia, Seleuciae = Seleucia (as the object)
+2	spartiatas	-	=>	Spartiates, Spartiatae = the Spartans (as the object)
+2	numenium	-	=>	Numenius, Numenii = Numenius (as the object)
+2	spartiatarum	-	=>	Spartiates, Spartiatae = of the Spartans
+2	numenius	-	=>	Numenius, Numenii = Numenius (as the subject)
+2	samum	-	=>	Samus, Sami = Samos (as the object)
+2	rhodum	-	=>	Rhodus, Rhodi = Rhodes (as the object)
+2	gnidum	-	=>	Gnidus, Gnidi = Gnidus (as the object)
+2	athenobius	-	=>	Athenobius, Athenobii = Athenobius (as the subject)
+2	cendebaeum	-	=>	Cendebæus, Cendebæi = Cendebeus (as the object)
+2	gedorem	-	=>	Gedor, Gedoris = Gedor (as the object)
+2	sostratus	-	=>	Sostratus, Sostrati = Sostratus (as the subject)
+2	lysimacho	-	=>	Lysimachus, Lysimachi = to/for Lysimachus
+2	ierosolymorum	-	=>	Ierosolymum, Ierosolymi = of Jerusalem
+2	galatas	-	=>	Galates, Galatae = the Galatians (as the object)
+2	lysia	-	=>	Lysias, Lysiae = O Lysias! (speaking to)
+2	dositheus	-	=>	Dositheus, Dosithei = Dositheus (as the subject)
+2	sosipater	-	=>	Sosipater, Sosipatris = Sosipater (as the subject)
+2	carnion	-	=>	Carnion = Carnion
+2	matthiam	-	=>	Matthias, Matthiae = Matthias (as the object)
+2	achim	-	=>	Achim = Achim
+2	eliud	-	=>	Eliud = Eliud
+2	nephthalim	-	=>	Nephthalim = Nephthalim
+2	zebedaeo	-	=>	Zebedæus, Zebedæi = to/for Zebedee
+2	decapoli	-	=>	Decapoli = Decapolis
+2	bartholomaeus	-	=>	Bartholomæus, Bartholomæi = Bartholomew (as the subject)
+2	corozain	-	=>	Corozain = Corozain
+2	herodiadem	-	=>	Herodias, Herodiadis = Herodias (as the object)
+2	herodiadis	-	=>	Herodias, Herodiadis = of Herodias
+2	bar	-	=>	Bar = Bar
+2	bethphage	-	=>	Bethphage = Bethphage
+2	gethsemani	-	=>	Gethsemani = Gethsemani
+2	caipham	-	=>	Caiphas, Caiphae = Caiphas (as the object)
+2	bartholomaeum	-	=>	Bartholomæus, Bartholomæi = Bartholomew (as the object)
+2	thomam	-	=>	Thomas, Thomae = Thomas (as the object)
+2	iairus	-	=>	Iairus, Iairi = Jairus (as the subject)
+2	bethsaidam	-	=>	Bethsaida, Bethsaidae = Bethsaida (as the object)
+2	genesareth	-	=>	Genesareth = Genezareth
+2	bethaniae	-	=>	Bethania, Bethaniae = of Bethania
+2	salome	-	=>	Salome = Salome
+2	theophile	-	=>	Theophilus, Theophili = O Theophilus! (speaking to)
+2	mathat	-	=>	Mathat = Matthat
+2	iscariotae	-	=>	Iscariotes, Iscariotae = of Iscariot
+2	thoma	-	=>	Thomas, Thomae = O Thomas! (speaking to)
+2	barsabas	-	=>	Barsabas, Barsabae = Barsabas (as the subject)
+2	mathiam	-	=>	Mathias, Mathiae = Matthias (as the object)
+2	stephano	-	=>	Stephanus, Stephani = to/for Stephen
+2	tarsum	-	=>	Tarsus, Tarsi = Tarsus (as the object)
+2	lyddae	-	=>	Lydda, Lyddae = of Lydda
+2	tabitha	-	=>	Tabitha = Tabitha
+2	agabus	-	=>	Agabus, Agabi = Agabus (as the subject)
+2	pamphyliae	-	=>	Pamphylia, Pamphyliae = of Pamphylia
+2	mysiam	-	=>	Mysia, Mysiae = Mysia (as the object)
+2	aristarcho	-	=>	Aristarchus, Aristarchi = to/for Aristarchus
+2	trophimum	-	=>	Trophimus, Trophimi = Trophimus (as the object)
+2	tarso	-	=>	Tarsus, Tarsi = to/for Tarsus
+2	stephani	-	=>	Stephanus, Stephani = of Stephen
+2	sadducaeos	-	=>	Sadducæus, Sadducæi = the Sadducees (as the object)
+2	erastus	-	=>	Erastus, Erasti = Erastus (as the subject)
+2	epaphroditum	-	=>	Epaphroditus, Epaphroditi = Epaphroditus (as the object)
+2	onesimo	-	=>	Onesimus, Onesimi = to/for Onesimus
+2	epaphras	-	=>	Epaphras, Epaphrae = Epaphras (as the subject)
+2	timothee	-	=>	Timotheus, Timothei = O Timothy! (speaking to)
+2	onesiphori	-	=>	Onesiphorus, Onesiphori = of Onesiphorus
+2	tychicum	-	=>	Tychicus, Tychici = Tychicus (as the object)
+2	philadelphiae	-	=>	Philadelphia, Philadelphiae = of Philadelphia
+2	nicolaitarum	-	=>	Nicolaites, Nicolaitae = of the Nicolaites
+2	matthias	-	=>	Matthias, Matthiae = Matthias (as the subject)
+2	rachelem	-	=>	Rachel, Rachelis = Rachel (as the object)
+2	nicodemo	-	=>	Nicodemus, Nicodemi = to/for Nicodemus
+2	lazaro	-	=>	Lazarus, Lazari = to/for Lazarus
+1	cinaeos	-	=>	Cinæus, Cinæi = the Cinites (as the object)
+1	cenezaeos	-	=>	Cenezæus, Cenezæi = the Cenezites (as the object)
+1	hethaeos	-	=>	Hethæus, Hethæi = the Hethites (as the object)
+1	pherezaeos	-	=>	Pherezæus, Pherezæi = the Pherezites (as the object)
+1	gergesaeos	-	=>	Gergesæus, Gergesæi = the Gergesites (as the object)
+1	iebusaeos	-	=>	Iebusæus, Iebusæi = the Jebusites (as the object)
+1	ephronis	-	=>	Ephron, Ephronis = of Ephron
+1	rebeccam	-	=>	Rebecca, Rebeccae = Rebecca (as the object)
+1	zelpha	-	=>	Zelpha, Zelphae = Zelpha (as the subject)
+1	ismaelitas	-	=>	Ismaelites, Ismaelitae = the Ismaelites (as the object)
+1	putiphari	-	=>	Putiphar, Putipharis = to/for Putiphar
+1	putiphar	-	=>	Putiphar = Putiphar
+1	ismaelitarum	-	=>	Ismaelites, Ismaelitae = of the Ismaelites
+1	racheli	-	=>	Rachel, Rachelis = to/for Rachel
+1	ephratae	-	=>	Ephrata, Ephratae = of Ephrata
+1	misaele	-	=>	Misael, Misaelis = by/with/from Misael
+1	hebronitas	-	=>	Hebronites, Hebronitae = the Hebronites (as the object)
+1	caathitae	-	=>	Caathites, Caathitae = the Caathites (as the subject)
+1	cinaeum	-	=>	Cinæus, Cinæi = Cinite (as the object)
+1	ozni	-	=>	Ozni = Ozni
+1	semran	-	=>	Semran = Semran
+1	ialel	-	=>	Ialel = Jalel
+1	asriel	-	=>	Asriel = Asriel
+1	becher	-	=>	Becher = Becher
+1	thehen	-	=>	Thehen = Thehen
+1	heran	-	=>	Heran = Heran
+1	ahiram	-	=>	Ahiram = Ahiram
+1	supham	-	=>	Supham = Supham
+1	hupham	-	=>	Hupham = Hupham
+1	iesiel	-	=>	Iesiel = Jesiel
+1	sellem	-	=>	Sellem = Sellem
+1	cenezaeum	-	=>	Cenezæus, Cenezæi = Cenezite (as the object)
+1	horrhaei	-	=>	Horrhæus, Horrhæi = the Horrhites (as the subject)
+1	horrhaeos	-	=>	Horrhæus, Horrhæi = the Horrhites (as the object)
+1	heuaeos	-	=>	Hevæus, Hevæi = the Hevites (as the object)
+1	phasgae	-	=>	Phasga, Phasgae = of Phasga
+1	macedam	-	=>	Maceda, Macedae = Maceda (as the object)
+1	gethaeos	-	=>	Gethæus, Gethæi = the Gethites (as the object)
+1	cenezaeus	-	=>	Cenezæus, Cenezæi = Cenezite (as the subject)
+1	cenezaeo	-	=>	Cenezæus, Cenezæi = to/for Cenezite
+1	bosram	-	=>	Bosra, Bosrae = Bosra (as the object)
+1	rubenitas	-	=>	Rubenites, Rubenitae = the Rubenites (as the object)
+1	gergesaeus	-	=>	Gergesæus, Gergesæi = Gergesite (as the subject)
+1	sidonium	Sidon, Sidonis = of Sidon	=>	Sidonius, Sidonii = Sidonian (as the object)
+1	debboram	-	=>	Debbora, Debborae = Debbora (as the object)
+1	cinaeis	-	=>	Cinæus, Cinæi = to/for the Cinites
+1	ismaelitae	-	=>	Ismaelites, Ismaelitae = the Ismaelites (as the subject)
+1	iebusaeorum	-	=>	Iebusæus, Iebusæi = of the Jebusites
+1	phenenna	-	=>	Phenenna, Phenennae = Phenenna (as the subject)
+1	cinaeo	-	=>	Cinæus, Cinæi = to/for Cinite
+1	bethlehemitae	Bethleemites, Bethleemitae = the inhabitants of Bethlehem (as the subject)	=>	Bethlehemites, Bethlehemitae = the Bethlehemites (as the subject)
+1	iezrahelitis	-	=>	Iezrahelitis, Iezrahelitidis = Jezrahelitess (as the subject)
+1	amalecitis	Amalechita, Amalechitae = to/for the Amalechites	=>	Amalecites, Amalecitae = to/for the Amalecites
+1	asaele	-	=>	Asael, Asaelis = by/with/from Asael
+1	thecuam	-	=>	Thecua, Thecuae = Thecua (as the object)
+1	gethaeus	-	=>	Gethæus, Gethæi = Gethite (as the subject)
+1	arachiten	-	=>	Arachites, Arachitae = Arachite (as the object)
+1	arachitae	-	=>	Arachites, Arachitae = the Arachites (as the subject)
+1	gabaonitis	-	=>	Gabaonites, Gabaonitae = to/for the Gabaonites
+1	gabaonitarum	-	=>	Gabaonites, Gabaonitae = of the Gabaonites
+1	ezrahita	-	=>	Ezrahites, Ezrahitae = O Ezrahite! (speaking to)
+1	idumaeas	-	=>	Idumæa, Idumæae = Idumea (as the object)
+1	silonites	-	=>	Silonites, Silonitae = Silonite (as the subject)
+1	silonitae	-	=>	Silonites, Silonitae = the Silonites (as the subject)
+1	hazaeli	-	=>	Hazael, Hazaelis = to/for Hazael
+1	ioadan	-	=>	Ioadan = Joadan
+1	aila	-	=>	Aila, Ailae = Aila (as the subject)
+1	asaiae	-	=>	Asaia, Asaiae = of Asaia
+1	heuaeumque	-	=>	Hevæus, Hevæi = and Hevite (as the object)
+1	hamathaeum	-	=>	Hamathæus, Hamathæi = Hamathite (as the object)
+1	saruia	-	=>	Sarvia, Sarviae = Sarvia (as the subject)
+1	icamiam	-	=>	Icamia, Icamiae = Icamia (as the object)
+1	icamia	-	=>	Icamia, Icamiae = Icamia (as the subject)
+1	iezrahelitide	-	=>	Iezrahelitis, Iezrahelitidis = by/with/from Jezrahelitess
+1	barachian	-	=>	Barachias, Barachiae = Barachias (as the object)
+1	phaltias	-	=>	Phaltias, Phaltiae = Phaltias (as the subject)
+1	ieseiae	-	=>	Ieseias, Ieseiae = of Jeseias
+1	naaria	-	=>	Naaria, Naariae = Naaria (as the subject)
+1	naariae	-	=>	Naaria, Naariae = of Naaria
+1	themani	-	=>	Themanus, Themani = the Themanites (as the subject)
+1	odaiae	-	=>	Odaia, Odaiae = of Oduia
+1	samaia	-	=>	Samaias, Samaiae = O Samaias! (speaking to)
+1	phaltiam	-	=>	Phaltias, Phaltiae = Phaltias (as the object)
+1	naariam	-	=>	Naaria, Naariae = Naaria (as the object)
+1	raphaiam	-	=>	Raphaia, Raphaiae = Raphaia (as the object)
+1	agarei	-	=>	Agareus, Agarei = the Agarites (as the subject)
+1	zaraiam	-	=>	Zaraias, Zaraiae = Zaraias (as the object)
+1	zaraias	-	=>	Zaraias, Zaraiae = Zaraias (as the subject)
+1	barachia	-	=>	Barachias, Barachiae = O Barachias! (speaking to)
+1	rubenites	-	=>	Rubenites, Rubenitae = Rubenite (as the subject)
+1	asaiam	-	=>	Asaia, Asaiae = Asaia (as the object)
+1	maceniam	-	=>	Macenias, Maceniae = Macenias (as the object)
+1	macenias	-	=>	Macenias, Maceniae = Macenias (as the subject)
+1	sechenia	-	=>	Sechenias, Secheniae = O Sechenias! (speaking to)
+1	rohobiae	-	=>	Rohobia, Rohobiae = of Rohobia
+1	isaari	-	=>	Isaar, Isaaris = to/for Isaar
+1	nathania	-	=>	Nathanias, Nathaniae = O Nathanias! (speaking to)
+1	ieseias	-	=>	Ieseias, Ieseiae = Jeseias (as the subject)
+1	iesbacassa	-	=>	Iesbacassa, Iesbacassae = Jesbacassa (as the subject)
+1	iesbacassae	-	=>	Iesbacassa, Iesbacassae = of Jesbacassa
+1	meselemia	-	=>	Meselemia, Meselemiae = Meselemia (as the subject)
+1	hebronitarum	-	=>	Hebronites, Hebronitae = of the Hebronites
+1	ieria	-	=>	Ierias, Ieriae = O Jerias! (speaking to)
+1	phadaiae	-	=>	Phadaia, Phadaiae = of Phadaia
+1	agareus	-	=>	Agareus, Agarei = Agarite (as the subject)
+1	gersonitis	-	=>	Gersonites, Gersonitae = to/for the Gersonites
+1	tyrius	-	=>	Tyrius, Tyrii = Tyrian (as the subject)
+1	zoom	-	=>	Zoom = Zoom
+1	michaia	-	=>	Michaia, Michaiae = Michaia (as the subject)
+1	obdiam	-	=>	Obdias, Obdiae = Obdias (as the object)
+1	nathaniam	-	=>	Nathanias, Nathaniae = Nathanias (as the object)
+1	zabadiam	-	=>	Zabadias, Zabadiae = Zabadias (as the object)
+1	michaeae	-	=>	Michæas, Michæae = of Micheas
+1	maasiaeque	-	=>	Maasias, Maasiae = and of Maasias
+1	elcanam	-	=>	Elcana, Elcanae = Elcana (as the object)
+1	gaderoth	-	=>	Gaderoth = Gaderoth
+1	choneniae	-	=>	Chonenias, Choneniae = of Chonenias
+1	nehemia	-	=>	Nehemias, Nehemiae = O Nehemias! (speaking to)
+1	tyriisque	-	=>	Tyrius, Tyrii = and to/for the Tyrians
+1	semaia	-	=>	Semaia, Semaiae = Samaia (as the subject)
+1	nathinaeorum	-	=>	Nathinæus, Nathinæi = of the Nathinites
+1	dalaiae	-	=>	Dalaias, Dalaiae = of Dalaias
+1	helcia	-	=>	Helcias, Helciae = O Helcias! (speaking to)
+1	esdram	-	=>	Esdras, Esdrae = Esdras (as the object)
+1	gergesaei	-	=>	Gergesæus, Gergesæi = the Gergesites (as the subject)
+1	azaniae	Azanias, Azaniae = to/for Azanias	=>	Azanias, Azaniae = of Azanias
+1	pheltia	-	=>	Pheltias, Pheltiae = O Pheltias! (speaking to)
+1	hasabia	-	=>	Hasabia, Hasabiae = Hasabia (as the subject)
+1	sebeniae	-	=>	Sebenia, Sebeniae = of Sebenia
+1	osaias	-	=>	Osaias, Osaiae = Osaias (as the subject)
+1	michaiae	-	=>	Michaia, Michaiae = of Michaia
+1	selemiam	-	=>	Selemias, Selemiae = Selemias (as the object)
+1	phadaiam	-	=>	Phadaia, Phadaiae = Phadaia (as the object)
+1	bethuliae	-	=>	Bethulia, Bethuliae = of Bethulia
+1	dosithaeus	-	=>	Dosithæus, Dosithæi = Dositheus (as the subject)
+1	iairi	-	=>	Iairus, Iairi = of Jairus
+1	sabaei	-	=>	Sabæus, Sabæi = the Sabeans (as the subject)
+1	ismahelitae	-	=>	Ismahelites, Ismahelitae = the Ismahelites (as the subject)
+1	lamuelis	-	=>	Lamuel, Lamuelis = of Lamuel
+1	lamuel	-	=>	Lamuel = Lamuel
+1	tyriorum	-	=>	Tyrius, Tyrii = of the Tyrians
+1	tani	-	=>	Tanis, Tanis = to/for Tanis
+1	ascaloni	-	=>	Ascalon, Ascalonis = to/for Ascalon
+1	elam	-	=>	Elam = Elam
+1	coliae	Colias, Coliae = to/for Colias	=>	Colias, Coliae = of Colias
+1	anathothiten	-	=>	Anathothites, Anathothitae = Anathothite (as the object)
+1	sophonias	-	=>	Sophonias, Sophoniae = Sophonias (as the subject)
+1	pheltiam	-	=>	Pheltias, Pheltiae = Pheltias (as the object)
+1	pheltias	-	=>	Pheltias, Pheltiae = Pheltias (as the subject)
+1	lydi	-	=>	Lydus, Lydi = the Lydians (as the subject)
+1	misaelem	-	=>	Misael, Misaelis = Misael (as the object)
+1	ananiaeque	-	=>	Ananias, Ananiae = and of Ananias
+1	sabaeis	-	=>	Sabæus, Sabæi = to/for the Sabeans
+1	ascalone	-	=>	Ascalon, Ascalonis = at/in Ascalon
+1	bosrae	-	=>	Bosra, Bosrae = of Bosra
+1	sareptam	-	=>	Sarepta, Sareptae = Sarepta (as the object)
+1	malachiae	Malachias, Malachiae = to/for Malachias	=>	Malachias, Malachiae = of Malachias
+1	assidaeorum	-	=>	Assidæus, Assidæi = of the Assideans
+1	timothei	-	=>	Timotheus, Timothei = of Timothy
+1	eupator	-	=>	Eupator, Eupatoris = Eupator (as the subject)
+1	lydos	-	=>	Lydus, Lydi = the Lydians (as the object)
+1	eupolemum	-	=>	Eupolemus, Eupolemi = Eupolemus (as the object)
+1	bacchidi	bacchidus = celebrating rites of Bacchus	=>	Bacchides, Bacchidis = to/for Bacchides
+1	eleutherus	-	=>	Eleutherus, Eleutheri = Eleutherus (as the subject)
+1	eleutherum	-	=>	Eleutherus, Eleutheri = Eleutherus (as the object)
+1	tryphonis	-	=>	Tryphon, Tryphonis = of Tryphon
+1	spartiatae	-	=>	Spartiates, Spartiatae = the Spartans (as the subject)
+1	tryphone	-	=>	Tryphon, Tryphonis = by/with/from Tryphon
+1	lyciam	-	=>	Lycia, Lyciae = Lycia (as the object)
+1	athenobium	-	=>	Athenobius, Athenobii = Athenobius (as the object)
+1	cedronem	-	=>	Cedron, Cedronis = Cedron (as the object)
+1	seleucus	-	=>	Seleucus, Seleuci = Seleucus (as the subject)
+1	coelesyriam	-	=>	Cœlesyria, Cœlesyriae = Celesyria (as the object)
+1	heliodori	-	=>	Heliodorus, Heliodori = of Heliodorus
+1	eupolemi	-	=>	Eupolemus, Eupolemi = of Eupolemus
+1	apollonio	-	=>	Apollonius, Apollonii = to/for Apollonius
+1	iasoni	-	=>	Iason, Iasonis = to/for Jason
+1	menelai	-	=>	Menelaus, Menelai = of Menelaus
+1	lysimachus	-	=>	Lysimachus, Lysimachi = Lysimachus (as the subject)
+1	lysimachi	-	=>	Lysimachus, Lysimachi = of Lysimachus
+1	menelao	-	=>	Menelaus, Menelai = to/for Menelaus
+1	seleuco	-	=>	Seleucus, Seleuci = to/for Seleucus
+1	ptolemaeis	-	=>	Ptolemæus, Ptolemæi = to/for Ptolemee
+1	gorgia	-	=>	Gorgias, Gorgiae = O Gorgias! (speaking to)
+1	bacchide	bacchidus = celebrating rites of Bacchus	=>	Bacchides, Bacchidis = by/with/from Bacchides
+1	eupatore	-	=>	Eupator, Eupatoris = by/with/from Eupator
+1	iosepho	-	=>	Iosephus, Iosephi = to/for Joseph
+1	zachaeo	-	=>	Zachæus, Zachæi = to/for Zacheus
+1	chaereas	-	=>	Chæreas, Chæreae = Chereas (as the subject)
+1	chaeream	-	=>	Chæreas, Chæreae = Chereas (as the object)
+1	dosithei	-	=>	Dositheus, Dosithei = of Dositheus
+1	sosipatris	-	=>	Sosipater, Sosipatris = of Sosipater
+1	gorgiae	-	=>	Gorgias, Gorgiae = of Gorgias
+1	bethsuris	-	=>	Bethsura, Bethsurae = to/for Bethsura
+1	ptolemaide	-	=>	Ptolemais, Ptolemaidis = at/in Ptolemais
+1	thaddaeus	-	=>	Thaddæus, Thaddæi = Thaddeus (as the subject)
+1	sadducaeis	-	=>	Sadducæus, Sadducæi = to/for the Sadducees
+1	pharisaee	-	=>	Pharisæus, Pharisæi = O Pharisee! (speaking to)
+1	thaddaeum	-	=>	Thaddæus, Thaddæi = Thaddeus (as the object)
+1	herodias	Herodia = Herod (as the object)	=>	Herodias, Herodiadis = Herodias (as the subject)
+1	decapoleos	-	=>	Decapoleos = Decapolis
+1	ierosolymae	-	=>	Ierosolyma, Ierosolymae = of Jerusalem
+1	herodiade	-	=>	Herodias, Herodiadis = by/with/from Herodias
+1	sarepta	-	=>	Sarepta, Sareptae = Sarepta (as the subject)
+1	bethsaidae	-	=>	Bethsaida, Bethsaidae = of Bethsaida
+1	zachaee	-	=>	Zachæus, Zachæi = O Zacheus! (speaking to)
+1	cleophas	-	=>	Cleophas, Cleophae = Cleophas (as the subject)
+1	tiberiade	-	=>	Tiberias, Tiberiadis = at/in Tiberias
+1	lazare	-	=>	Lazarus, Lazari = O Lazarus! (speaking to)
+1	caiphae	-	=>	Caiphas, Caiphae = of Caiphas
+1	cleophae	-	=>	Cleophas, Cleophae = of Cleophas
+1	cappadociam	-	=>	Cappadocia, Cappadociae = Cappadocia (as the object)
+1	lydda	-	=>	Lydda, Lyddae = Lydda (as the subject)
+1	tyriis	Tyria = to/for Tyre	=>	Tyrius, Tyrii = to/for the Tyrians
+1	pisidiae	-	=>	Pisidia, Pisidiae = of Pisidia
+1	pisidiam	-	=>	Pisidia, Pisidiae = Pisidia (as the object)
+1	pamphylia	-	=>	Pamphylia, Pamphyliae = Pamphylia (as the subject)
+1	ciliciam	-	=>	Cilicia, Ciliciae = Cilicia (as the object)
+1	bithyniam	-	=>	Bithynia, Bithyniae = Bithynia (as the object)
+1	lydia	-	=>	Lydia, Lydiae = Lydia (as the subject)
+1	areopagum	-	=>	Areopagus, Areopagi = Areopagus (as the object)
+1	areopagi	-	=>	Areopagus, Areopagi = of Areopagus
+1	gallione	-	=>	Gallio, Gallionis = by/with/from Gallio
+1	gallio	-	=>	Gallio, Gallionis = Gallio (as the subject)
+1	gallioni	-	=>	Gallio, Gallionis = to/for Gallio
+1	achaiam	-	=>	Achaia, Achaiae = Achaia (as the object)
+1	erastum	-	=>	Erastus, Erasti = Erastus (as the object)
+1	trophimus	-	=>	Trophimus, Trophimi = Trophimus (as the subject)
+1	miletum	-	=>	Miletus, Mileti = Miletus (as the object)
+1	mileto	-	=>	Miletus, Mileti = to/for Miletus
+1	tertullo	-	=>	Tertullus, Tertulli = to/for Tertullus
+1	tertullus	-	=>	Tertullus, Tertulli = Tertullus (as the subject)
+1	lyciae	-	=>	Lycia, Lyciae = of Lycia
+1	sosthenes	-	=>	Sosthenes = Sosthenes
+1	aretae	Aretas, Aretae = to/for Aretas	=>	Aretas, Aretae = of Aretas
+1	epaphrodito	-	=>	Epaphroditus, Epaphroditi = to/for Epaphroditus
+1	epaphra	-	=>	Epaphras, Epaphrae = O Epaphras! (speaking to)
+1	mileti	-	=>	Miletus, Mileti = of Miletus
+1	bithyniae	-	=>	Bithynia, Bithyniae = of Bithynia
+1	pergamo	-	=>	Pergamus, Pergami = to/for Pergamus
+1	pergami	-	=>	Pergamus, Pergami = of Pergamus
+1	adeodatum	-	=>	Adeodatus, Adeodati = Adeodatus (as the object)
+1	onesiphorus	-	=>	Onesiphorus, Onesiphori = Onesiphorus (as the subject)
+1	idumaeis	-	=>	Idumæus, Idumæi = to/for the Edomites
+1	lias	-	=>	Lia, Liae = Lia (as the object)
+1	liis	-	=>	Lia, Liae = to/for Lia
+1	pharisaeo	-	=>	Pharisæus, Pharisæi = to/for Pharisee
+1	machabaei	-	=>	Machabæus, Machabæi = of Machabeus
+1	susannae	-	=>	Susanna, Susannae = of Susanna
+1	agabum	agape, agapes = of the Christian loves	=>	Agabus, Agabi = Agabus (as the object)
+1	tyrios	-	=>	Tyrius, Tyrii = the Tyrians (as the object)
+1	sidonios	-	=>	Sidonius, Sidonii = the Sidonians (as the object)
+1	theophili	-	=>	Theophilus, Theophili = of Theophilus
+1	bartholomaeo	-	=>	Bartholomæus, Bartholomæi = to/for Bartholomew
+1	cornelium	-	=>	Cornelius, Cornelii = Cornelius (as the object)
+1	machabaeis	-	=>	Machabæus, Machabæi = to/for Machabeus
+1	iscariotis	-	=>	Iscariotes, Iscariotae = to/for Iscariot
+1	theophilum	-	=>	Theophilus, Theophili = Theophilus (as the object)

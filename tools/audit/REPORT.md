@@ -543,3 +543,11 @@ Left as they are: e "out of" (22 of 78 uses are the idiom e regione, "over again
 quidnam "what?" (right in 16 of 22). Eli "My God" is right in Mt 27:46, its only real verse: the other 17 uses are the name
 Eliab, printed as two words ("Eli ab") in the site's Bible text, so the text needs the fix, not the dictionary. Heli
 (31 uses) read "My God" too, but is the priest Heli: added to the Bible names, with Eliab.
+
+## Bible names the dictionary did not know (Dec 2026)
+
+3,395 capitalized Vulgate forms (16,635 uses) had no reading, so the popup said only "Probably a proper name". Each was
+matched to the capitalized word most like it in the Douay-Rheims English of its verses. About 1,400 names used twice or
+more are now in `tools/corrections.json` ("names"), with their endings where they take them (Ieremiæ "of Jeremias").
+English spellings are the Douay's. 1919 of 91514 distinct words changed (17062 uses); see `before-after-names.txt`. About 1,500 forms, nearly all used once, are left.
+Marked names stay out of the 500-word list (`tools/wordlist.js`), apart from the four already on it.
