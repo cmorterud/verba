@@ -43,7 +43,7 @@ function serve() {
 const results = [];
 let browser, BASE;
 // what a popup or panel must never show
-const BROKEN = /\bundefined\b|\bNaN\b|\[object|“”|\bnull\b/;
+const BROKEN = /\bundefined\b|\bNaN\b|\[object|“”|\bnull(?!\p{L})/u;
 
 // a browser's complaint about something this run itself blocked (an address on the internet)
 const blocked = (m) => { const u = m.location().url || ""; return /net::ERR_FAILED/.test(m.text()) || (/^https?:/.test(u) && !u.startsWith(BASE)); };
@@ -272,7 +272,7 @@ async function main() {
     const bad = await pg.evaluate(() => [...document.querySelectorAll("#rText .w")].map((s) => {
       openPop(s);
       const t = document.querySelector("#pop").innerText;
-      return /\bundefined\b|\bNaN\b|\[object|“”|\bnull\b/.test(t) ? s.textContent + ": " + t.slice(0, 200) : "";
+      return /\bundefined\b|\bNaN\b|\[object|“”|\bnull(?!\p{L})/u.test(t) ? s.textContent + ": " + t.slice(0, 200) : "";
     }).filter(Boolean));
     assert(!bad.length, bad.slice(0, 5).join("\n    "));
     await pg.keyboard.press("Escape");

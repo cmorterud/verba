@@ -547,7 +547,13 @@
     const plain = res.filter((r) => !r.enclitic && !r.trick && !(r.x && r.x.pos === "SUPINE"));
     const has = new Set(plain.filter((r) => r.e).map((r) => r.e.id));
     const start = new Map(res.map((r) => [r, r.score]));
-    const best = (ids) => Math.max(...plain.filter((r) => r.e && ids.includes(r.e.id)).map((r) => start.get(r)));
+    // (measured against the likely word in the same case where it has one, so that cælum "chisel" stays out of reach
+    // of "heaven" as an object too, not only as a subject, which scores higher)
+    const best = (ids, x) => {
+      const likely = plain.filter((r) => r.e && ids.includes(r.e.id));
+      const same = x && x.a.case ? likely.filter((r) => r.x && r.x.a.case === x.a.case) : [];
+      return Math.max(...(same.length ? same : likely).map((r) => start.get(r)));
+    };
     const own = plain.some((r) => r.score >= 62);
     for (const r of res) {
       if (r.enclitic) { if (own && ["que", "ne", "ue", "cumque"].includes(r.enclitic.text)) r.score -= 20; continue; }
@@ -556,7 +562,7 @@
         if (forms.length && !forms.includes(w)) continue;
         if (to.length && !to.some((id) => has.has(id))) continue;
         r.back = true; // tools/tags/refresh.js drops a context tag that names it
-        r.score = by ? r.score - by : to.length ? Math.min(r.score, best(to) - 30) : r.score - 40;
+        r.score = by ? r.score - by : to.length ? Math.min(r.score, best(to, r.x) - 30) : r.score - 40;
       }
     }
   };
@@ -624,6 +630,8 @@
     if (r.x && r.x.pos === "N" && r.e && r.e.a.kind === "G" && r.x.a.num === "P") s += 1;
     // qua: the relative ("by which") before the indefinite of si qua ("any")
     if (r.x && r.x.pos === "PRON" && r.x.end === "a" && r.x.a.num === "S" && r.e && r.e.stems[0] === "qu" && r.e.pos === "PRON" && !r.pack && r.e.a.kind !== "REL") s -= 6;
+    // quae, neuter plural: the relative (mandata quae præcipio, "which") before the indefinite of si quae ("any things")
+    if (r.x && r.x.pos === "PRON" && r.x.end === "ae" && r.x.a.gender === "N" && r.x.a.num === "P" && r.e && r.e.stems[0] === "qu" && !r.pack && r.e.a.kind !== "REL") s -= 3;
     // Ieremiæ, Tobiæ: "of Jeremias" far more than "to/for Jeremias"
     if (r.x && r.x.pos === "N" && r.x.a.case === "DAT" && r.x.a.num === "S" && r.x.end === "ae" && this.names.has(r.e.id)) s -= 0.5;
     // and one person has no plural: Ionæ is "of Jonas", not a nominative plural
