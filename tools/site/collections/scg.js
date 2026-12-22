@@ -74,7 +74,7 @@ module.exports = {
         h1: "Summa contra Gentiles in Latin",
         body: `<p class="lead">St. Thomas Aquinas's <i>Summa contra Gentiles</i> in the Leonine edition (Rome, 1918 to 1930), read from scans of the printed tomes. The text hasn't yet been checked word by word, so expect some OCR mistakes. In each chapter, tap any word to look it up.</p>` +
           idx.books.map((book) => `<h2 class="lh">${esc(book.la)} <span>(Book ${S.ROMAN4[book.n]})</span></h2><ul class="lbooks">${book.chs.map((c) =>
-            `<li><a href="${S.routeURL(`scg-${book.n}-${c[0]}`)}">Cap. ${S.scgChLabel(c)}</a>${c[1] ? ` <span>${esc(c[1])}</span>` : ""}</li>`).join("")}</ul>`).join(""),
+            `<li><a href="${S.routeURL(`scg-${book.n}-${c[0]}`)}">Cap. ${S.scgChLabel(c)}${c[1] ? ` <span>${esc(c[1])}</span>` : ""}</a></li>`).join("")}</ul>`).join(""),
         jsonld: [Object.assign({ "@context": "https://schema.org" }, work), breadcrumb([["Verba", "./"], ["Summa contra Gentiles", "scg/"]])],
       }),
     };

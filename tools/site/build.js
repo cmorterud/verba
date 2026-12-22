@@ -252,7 +252,7 @@ function writeSitemaps(maps) {
 // addresses go to the main page, which draws what they name (or the dictionary lookup of the last part).
 function notFound() {
   return `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Not found | Verba</title><meta name="robots" content="noindex">
 <script>
 (function () {
