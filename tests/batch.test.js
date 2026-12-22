@@ -218,7 +218,7 @@ test("greek items: verses numbered differently are paired by length and order", 
 test("greek items: every form gets a verse, unknown words are items, names and function words are not", () => {
   const G = require(path.join(ROOT, "tools/batch/items/greek.js"));
   const rd = { a1: 1, a2: 1, a3: 1, et: 2 };
-  const read = (w) => (rd[w] === 1 ? { id: "7", h: "a", pos: "V", mean: "one; two", english: "shown " + w } : rd[w] === 2 ? { id: "8", h: "et", pos: "CONJ", mean: "and" } : null);
+  const read = (ws) => ws.map((w) => rd[w] === 1 ? { id: "7", h: "a", pos: "V", mean: "one; two", english: "shown " + w } : rd[w] === 2 ? { id: "8", h: "et", pos: "CONJ", mean: "and" } : null);
   const verses = [{ ref: "Mt 1:1", words: ["a1", "et", "Abias"], gr: "α", en: "e" }, { ref: "Mt 1:2", words: ["a2", "a3", "apprehesumn"], gr: "β", en: null }, { ref: "Mt 1:3", words: ["a1"], gr: null }];
   const items = G.build(verses, read, (w) => w.toLowerCase(), { verses: 2 });
   assert.deepStrictEqual(items.map((x) => x.id).sort(), ["7/1", "7/2", "?apprehesumn/1"]);
@@ -226,8 +226,8 @@ test("greek items: every form gets a verse, unknown words are items, names and f
   assert.ok(items[0].verses[0].la.includes("[["));
   assert.deepStrictEqual(G.sample(items, 2), G.sample(items, 2));
   const real = G.reader(path.join(ROOT, "data.json"));
-  assert.match(real("vult").english, /willing/, "a form listed whole is an entry too");
-  assert.strictEqual(real("intentator").h, "intentator, intentatoris");
+  assert.match(real(["vult"])[0].english, /willing/, "a form listed whole is an entry too");
+  assert.strictEqual(real(["intentator"])[0].h, "intentator, intentatoris");
 });
 
 test("greek job: findings are written, not left over; the audit still reads some confident items", () => {

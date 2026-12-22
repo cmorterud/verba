@@ -68,16 +68,15 @@ function romansOrder(gr) {
   return gr.filter((v) => !dox.includes(v)).concat(dox.map((v) => ({ ...v, k: "16:" + (Number(v.k.slice(3)) + 1) })));
 }
 
-// The popup's first reading of a word taken alone: {id, h, pos, mean, english}, or null
+// The popup's first readings of a verse's words: each {id, h, pos, mean, english}, or null. As in the popup
+// (app.js sentencePick), the verse's parse (bible/parse) helps to choose where it has one.
 function reader(dataFile) {
   const Engine = require(path.join(ROOT, "engine.js")), L = require(path.join(ROOT, "lookup.js")), EN = require(path.join(ROOT, "english.js"));
+  const CC = require(path.join(ROOT, "casectx.js")), B = require(path.join(ROOT, "breakdown.js"));
   const en = new Engine(JSON.parse(fs.readFileSync(dataFile, "utf8")));
   L.setEngine(en);
-  const cache = new Map();
-  return (w) => {
-    const n = Engine.norm(w);
-    if (cache.has(n)) return cache.get(n);
-    const g = L.groupResults(en.analyze(w))[0];
+  const first = (res) => {
+    const g = L.groupResults(res)[0];
     let r = null;
     if (g) {
       const it = g.items.slice().sort((a, b) => b.score - a.score)[0], e = g.fam || it.e || it.u;     // it.u: a whole form listed by itself (vult, memento)
@@ -86,19 +85,29 @@ function reader(dataFile) {
         r = { id: e === it.u ? "u" + e.id : e.id !== undefined ? String(e.id) : "h:" + h, h, pos: e.pos, mean: L.cleanMean(e.mean), english: EN.describe(it, en).english };
       }
     }
-    cache.set(n, r);
     return r;
+  };
+  return (words, pieces) => {
+    const res = words.map((w) => en.analyze(w)), out = res.slice();
+    for (const p of pieces || []) {
+      const [lo, hi] = p.w;
+      if (p.t.length !== hi - lo + 1 || hi >= words.length) continue;
+      const ws = words.slice(lo, hi + 1), rs = res.slice(lo, hi + 1).map((x) => B.readings(en, L, x)), wants = CC.resolveParse(p.t, ws, rs);
+      p.t.forEach((t, k) => { out[lo + k] = CC.rescore(res[lo + k], t[2], CC.prepWant(p.t, ws, rs, wants, k) || wants[k]); });
+    }
+    return out.map(first);
   };
 }
 
-// verses: [{ref, words, gr, en}] -> items
+// verses: [{ref, words, gr, en, parse}] -> items
 function build(verses, read, norm, o = {}) {
   const per = o.verses ?? 5, seed = o.seed || "verba", refs = o.refs ? new Set(o.refs) : null;
-  const by = new Map();
+  const by = new Map(), reads = [];
   verses.forEach((v, vi) => {
     if (!v.gr || (refs && !refs.has(v.ref))) return;
+    const rs = (reads[vi] = read(v.words, v.parse));
     v.words.forEach((w, wi) => {
-      const r = read(w), f = norm(w);
+      const r = rs[wi], f = norm(w);
       if (!r && (!/^\p{Ll}/u.test(w) || f.length < 2)) return;
       if (r && !POS.has(r.pos)) return;
       const id = r ? r.id : "?" + f;
@@ -115,7 +124,7 @@ function build(verses, read, norm, o = {}) {
     for (let c = 0; c * per < forms.length; c++) {
       const shown = forms.slice(c * per, c * per + per).map(([f, occ]) => {
         const at = (x) => hash01(`${seed}|${e.id}|${f}|${verses[x[0]].ref}|${x[1]}`);
-        const [vi, wi] = occ.slice().sort((a, b) => at(a) - at(b))[0], v = verses[vi], r = read(v.words[wi]);
+        const [vi, wi] = occ.slice().sort((a, b) => at(a) - at(b))[0], v = verses[vi], r = reads[vi][wi];
         return { ref: v.ref, form: f, shows: r ? r.english : null, la: v.words.map((w, j) => (j === wi ? `[[${w}]]` : w)).join(" "), gr: v.gr, en: v.en || null };
       });
       items.push({ id: `${e.id}/${c + 1}`, entry: e.id, h: e.r ? e.r.h : null, pos: e.r ? e.r.pos : null, senses: e.r ? splitSenses(e.r.mean, 8) : [], uses: e.n, verses: shown, baseline: e.r ? 1 : null });
@@ -135,7 +144,8 @@ function loadVerses(byz, douay) {
     let gr = parseCsv(fs.readFileSync(path.join(byz, CSV_DIR, BOOKS[code] + ".csv"), "utf8"));
     if (code === "Rom") gr = romansOrder(gr);
     const greek = align(b.paras, gr);
-    b.paras.forEach((p, i) => out.push({ ref: `${code} ${p.k}`, words: T.words(p.t), gr: greek[i], en: (dr.b[dr.order[bi]] || {})[p.ch]?.[p.v] || null }));
+    const pf = path.join(ROOT, "bible/parse", b.id + ".json"), parses = fs.existsSync(pf) ? JSON.parse(fs.readFileSync(pf, "utf8")) : {};
+    b.paras.forEach((p, i) => out.push({ parse: parses[p.k] || null, ref: `${code} ${p.k}`, words: T.words(p.t), gr: greek[i], en: (dr.b[dr.order[bi]] || {})[p.ch]?.[p.v] || null }));
   });
   return out;
 }

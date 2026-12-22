@@ -155,12 +155,12 @@ node tools/batch/batch.js finish /tmp/gr300 --out /tmp/gr300/review.json     # r
 ```
 
 - **Items.** An entry's forms are split into groups of five with one verse each, so every form in the New
-  Testament is looked at once: 4,401 entries, 5,625 items. 45 of them are words with no reading at all, many of
-  them scan errors (Mt 21:39 *apprehesumn*). Prepositions, conjunctions, pronouns and numerals are left out.
+  Testament is looked at once: 4,508 entries, 5,738 items. Words with no reading at all are items too.
+  Prepositions, conjunctions, pronouns and numerals are left out.
 - **Verses are paired by length and order**, not by number alone, because the Vulgate divides some chapters
   differently (Mt 17, Mc 9, Jo 6). A few pairs still take in a neighboring verse, and the prompt says so.
-- **The word is read alone**, without the popup's help from the sentence, so the prompt says to ignore a wrong
-  case or person and report only a wrong word or meaning.
+- **Words are read as the popup reads them**, with the verse's parse (`bible/parse`) helping to choose. The prompt
+  says to ignore a wrong case or person and report only a wrong word or meaning.
 - **Cost estimate:** the whole New Testament is about $0.85 for Haiku; Sonnet is about half a cent for each item it
   rereads (about $30 if it read all of them).
 
