@@ -329,8 +329,10 @@ for (const [form, english] of [
 
 // Words with two common senses show both ("by / from"): the shared words stay, the differing ones are joined.
 for (const [form, english] of [
-  ["a", "by / from"], ["ab", "by / from"], ["ante", "in front of / before"], ["usque", "all the way / until"],
-  ["imperare", "to order / rule over"], ["permanere", "to last / remain"], ["disciplinae", "of the teaching / discipline"],
+  ["a", "from / by"], ["ab", "from / by"], ["ante", "before"], ["usque", "all the way / until"],
+  ["imperare", "to order / rule over"], ["permanere", "to continue / remain"], ["virga", "the rod (as the subject)"], ["tabulae", "of the tablet / board"],
+  // spelling and "be" phrases
+  ["committi", "to be committed / joined"], ["vacandum", "(needing) to be free / attended to"], ["disciplinae", "of the teaching / discipline"],
 ]) {
   test(`lookup: two senses ${form} reads "${english}"`, () => {
     assert.strictEqual(first(form).english, english);

@@ -12,7 +12,10 @@
       IRR[b] = [p, pp];
     });
   const isV = (c) => "aeiou".includes(c);
+  // longer words stressed on the last syllable double it too: "committed", "referring"
+  const DOUBLES = /^(com|per|ad|sub|o|e|re|trans)mit$|^(com|ex|re|im|dis|pro)pel$|^(re|pre|de|in|con|trans)fer$|^(oc|re|in|con)cur$|^(rebel|abhor|deter|regret|control|begin|forget|beget)$/;
   function doubles(w) {
+    if (DOUBLES.test(w)) return true;
     // short one-syllable CVC words double their final consonant (stop -> stopped)
     if (w.length < 3 || w.length > 4) return false;
     const [a, b, c] = w.slice(-3);
@@ -151,9 +154,9 @@
     const { verb, rest } = splitVerb(gloss);
     const R = rest ? " " + rest : "";
     if (a.tense === "PRES") return ing(verb) + R;
-    if (a.tense === "PERF") return deponent ? "having " + pp(verb) + R : "(having been) " + pp(verb) + R;
+    if (a.tense === "PERF") return deponent ? "having " + pp(verb) + R : verb === "be" ? "having been" + R : "(having been) " + pp(verb) + R;
     if (a.tense === "FUT" && a.voice === "ACTIVE") return "about to " + verb + R;
-    if (a.tense === "FUT") return "(needing) to be " + pp(verb) + R;
+    if (a.tense === "FUT") return "(needing) to be" + (verb === "be" ? "" : " " + pp(verb)) + R;
     return "";
   }
 
