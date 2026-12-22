@@ -68,12 +68,14 @@ def line_of(words, block):
             "words": words, "block": block}
 
 
-def reorder(page, gutter=None, is_full=None):
+def reorder(page, gutter=None, is_full=None, bands=True):
     """Put the page's lines in reading order (in place). gutter: the x between the columns,
     when the caller knows it better than find_gutter (which wants a clear valley, and
     finds none on some pages where a wide heading or an initial crosses the gutter).
     is_full(words): whether a line that runs across the gutter really is set across the
-    page (a heading); if it says no, the line is split at the gutter like any other."""
+    page (a heading); if it says no, the line is split at the gutter like any other.
+    bands: whether a blank band across the page ends the section above it (not so in a book
+    whose headings are set within the columns: there two gaps only happen to be level)."""
     g = gutter if gutter is not None else find_gutter(page)
     if g is None:
         page["layout"] = {"gutter": None, "by": "tools/ocr/reorder_columns.py"}
@@ -134,7 +136,7 @@ def reorder(page, gutter=None, is_full=None):
     bottom = None
     for block, words in out:
         top = min(w[2] for w in words)
-        if bottom is not None and top - bottom > blank:
+        if bands and bottom is not None and top - bottom > blank:
             flush()  # a blank band across the page
         bottom = max(bottom or 0, max(w[4] for w in words))
         if block == "full":

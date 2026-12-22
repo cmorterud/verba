@@ -504,7 +504,7 @@ distinct words change (9,259 uses in the four texts); `before-after-wrong-word.t
 Both readers had found that none of the listed meanings fits 84 entries (28 and 56, listed above); 82 of them change and
 2 stay. The 14 where a reader was unsure and the frequent ones left from the first pass are done with them. Each was checked against all its verses in the Douay-Rheims, against the Lewis & Short entry
 (Perseus text, for the sense only) and against its uses in Aquinas and Augustine, which outnumber the Vulgate for many.
-635 of 91621 distinct words (10896 uses) change; `before-after-no-meaning-fits.txt`.
+635 of 91,495 distinct words (10,904 uses) change; `before-after-no-meaning-fits.txt`.
 
 - New first meaning: unio "union" (was "large single pearl", 619 uses), contineo "contain", intendo "attend to / intend",
   contritio "destruction / contrition", luminare "light", exigo "require", planta "plant / sole of the foot", vitrum "glass".

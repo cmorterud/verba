@@ -1,6 +1,6 @@
-635 of 91621 distinct words changed (10896 uses)
+635 of 91495 distinct words changed (10904 uses)
 628	maior	major, majoris = the ancestors (as the subject)	=>	magnus, magna, magnum = greater / rather great
-539	maius	magnus, magna, magnum = larger / rather large	=>	magnus, magna, magnum = greater / rather great
+540	maius	magnus, magna, magnum = larger / rather large	=>	magnus, magna, magnum = greater / rather great
 525	commune	commune, communis = the joint property (as the subject)	=>	communis, commune = common
 499	magna	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
 350	intendit	intendo, intendere, intendi, intentus = he/she/it held out (or: he/she/it has held out)	=>	intendo, intendere, intendi, intentus = he/she/it attended to / intended (or: he/she/it has attended to / intended)
@@ -10,10 +10,10 @@
 233	gratis	gratus, grata, gratum = pleasing	=>	gratis = freely / without cause
 228	unio	unio, unionis = the large single pearl (as the subject)	=>	unio, unionis = the union (as the subject)
 187	unionem	unio, unionis = the large single pearl (as the object)	=>	unio, unionis = the union (as the object)
-174	maiori	major, majoris = to/for the ancestors	=>	magnus, magna, magnum = greater / rather great
-173	contritio	contritio, contritionis = the grief (as the subject)	=>	contritio, contritionis = the destruction / contrition (as the subject)
+175	maiori	major, majoris = to/for the ancestors	=>	magnus, magna, magnum = greater / rather great
+174	contritio	contritio, contritionis = the grief (as the subject)	=>	contritio, contritionis = the destruction / contrition (as the subject)
 171	maxima	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
-169	continentur	contineo, continere, continui, contentus = they are (being) secured	=>	contineo, continere, continui, contentus = they are (being) contained
+170	continentur	contineo, continere, continui, contentus = they are (being) secured	=>	contineo, continere, continui, contentus = they are (being) contained
 167	magnus	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
 156	maximum	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
 146	quippe	quippe = of course	=>	quippe = for
@@ -25,7 +25,7 @@
 120	continentia	continens, continentis = bordering	=>	continentia, continentiae = the continence (as the subject)
 116	continentiae	continentia, continentiae = of the restraint back	=>	continentia, continentiae = of the continence
 114	penitus	penitus, penita, penitum = inner	=>	penitus = utterly
-111	unione	unio, unionis = by/with/from the large single pearl	=>	unio, unionis = by/with/from the union
+112	unione	unio, unionis = by/with/from the large single pearl	=>	unio, unionis = by/with/from the union
 110	maiora	magnus, magna, magnum = larger / rather large	=>	magnus, magna, magnum = greater / rather great
 95	continentiam	continentia, continentiae = the restraint back (as the object)	=>	continentia, continentiae = the continence (as the object)
 85	plantae	planta, plantae = of the cutting	=>	planta, plantae = of the plant / sole of the foot
@@ -39,13 +39,13 @@
 62	magnis	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
 62	susceptionem	susceptio, susceptionis = the undertaking (as the object)	=>	susceptio, susceptionis = the receiving / protection (as the object)
 61	sustentationem	sustentation = the upholding (as the object)	=>	sustentatio, sustentationis = the support / patience (as the object)
+60	luminaria	luminare, luminaris = the window-shutters (as the subject)	=>	luminare, luminaris = the lights (as the subject)
 60	intendere	intendo, intendere, intendi, intentus = to hold out	=>	intendo, intendere, intendi, intentus = to attend to / intend
-59	luminaria	luminare, luminaris = the window-shutters (as the subject)	=>	luminare, luminaris = the lights (as the subject)
 59	continens	continens, continentis = bordering	=>	continens, continentis = continent
 57	maioribus	major, majoris = to/for the ancestors	=>	magnus, magna, magnum = greater / rather great
 57	contritionem	contritio, contritionis = the grief (as the object)	=>	contritio, contritionis = the destruction / contrition (as the object)
 56	extremum	extremus, extremi = the rear (as the object)	=>	extremum, extremi = the end (as the subject)
-55	intenditur	intendo, intendere, intendi, intentus = he/she/it is (being) held out	=>	intendo, intendere, intendi, intentus = he/she/it is (being) attended to / intended
+56	intenditur	intendo, intendere, intendi, intentus = he/she/it is (being) held out	=>	intendo, intendere, intendi, intentus = he/she/it is (being) attended to / intended
 54	intentum	intendo, intendere, intendi, intentus = (having been) held out	=>	intendo, intendere, intendi, intentus = (having been) attended to / intended
 52	plantis	planta, plantae = to/for the cuttings	=>	planta, plantae = to/for the plants / soles of the foot
 51	maximam	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
@@ -83,9 +83,9 @@
 26	magnas	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
 26	auersionem	aversio, aversionis = the loathing (as the object)	=>	aversio, aversionis = the turning away (as the object)
 24	maritus	maritus, marita, maritum = nuptial	=>	maritus, mariti = the husband (as the subject)
+24	priuatiue	privatus, privata, privatum = or private	=>	privatus, privata, privatum = or private / deprived
 23	maximis	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
 23	otiosum	otiosus, otiosi = the private citizen (as the object)	=>	otiosus, otiosa, otiosum = idle
-23	priuatiue	privatus, privata, privatum = or private	=>	privatus, privata, privatum = or private / deprived
 23	subtractio	subtractio, subtractionis = the subtraction (as the subject)	=>	subtractio, subtractionis = the withdrawal (as the subject)
 22	continui	contineo, continere, continui, contentus = I secured (or: I have secured)	=>	contineo, continere, continui, contentus = I contained (or: I have contained)
 20	intenta	intendo, intendere, intendi, intentus = (having been) held out	=>	intendo, intendere, intendi, intentus = (having been) attended to / intended
