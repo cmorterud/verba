@@ -75,7 +75,7 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       sources: ${{ steps.plan.outputs.sources }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -138,7 +138,7 @@ jobs:
             python3 tools/ocr/tune_ocr.py "$sample" "scans/$src" "/tmp/plan/$src/settings"
           done
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: plan
           path: /tmp/plan
@@ -155,8 +155,8 @@ jobs:
       SOURCE: ${{ matrix.source }}
       SHARD: ${{ matrix.shard }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: plan
           path: /tmp/plan
@@ -177,7 +177,7 @@ jobs:
       # an older cache of its source; fetch_scans.py keeps every page whose hash matches.
       - name: Restore downloaded scans
         id: restore-scans
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: scans/${{ env.SOURCE }}
           key: scans-${{ env.SOURCE }}-${{ env.SHARD }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -190,7 +190,7 @@ jobs:
 
       - name: Save downloaded scans (also after a failed download)
         if: always() && steps.restore-scans.outcome == 'success'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: scans/${{ env.SOURCE }}
           key: scans-${{ env.SOURCE }}-${{ env.SHARD }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -219,7 +219,7 @@ jobs:
           python3 tools/mirror/mirror_scans.py restore /tmp/out/mirror.json /tmp/mirror /tmp/restored
           rm -rf /tmp/restored
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ocr-${{ env.SOURCE }}-${{ env.SHARD }}
           path: /tmp/out
@@ -259,15 +259,15 @@ jobs:
       # two-column Aquinas pages: reading order and plain text; no Archive OCR or grammar check
       AQUINAS: ${{ startsWith(matrix.source, 'aquinas-') }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # this run's jobs, or with collect_run, an earlier run's (a token is needed only for that)
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: plan
           path: /tmp/plan
           run-id: ${{ inputs.collect_run || github.run_id }}
           github-token: ${{ inputs.collect_run != '' && github.token || '' }}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: ocr-${{ matrix.source }}-*
           path: /tmp/art
@@ -349,7 +349,7 @@ jobs:
       - name: Restore the parser and its Latin models
         if: env.MIRROR_ONLY != 'true' && env.AQUINAS != 'true'
         id: parser-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             ~/.cache/pip
@@ -367,7 +367,7 @@ jobs:
 
       - name: Save the parser cache
         if: always() && steps.parser-cache.outcome == 'success' && steps.parser-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             ~/.cache/pip

@@ -49,7 +49,7 @@ jobs:
       PYTHONUNBUFFERED: "1"
       INPUT_SOURCE: ${{ inputs.source }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -73,7 +73,7 @@ jobs:
           pip install -q -r tools/ocr/requirements.txt
 
       - name: Restore downloaded scans
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: scans/${{ env.SOURCE }}
           key: scans-${{ env.SOURCE }}-${{ hashFiles(env.MANIFEST) }}
@@ -86,7 +86,7 @@ jobs:
 
       - name: Save downloaded scans, so the next run skips the download
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: scans/${{ env.SOURCE }}
           key: scans-${{ env.SOURCE }}-${{ hashFiles(env.MANIFEST) }}-${{ github.run_id }}
@@ -103,7 +103,7 @@ jobs:
         if: ${{ !inputs.web_only }}
         run: cp "sources/$SOURCE/mirror.json" /tmp/mirror/mirror.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !inputs.web_only }}
         with:
           name: mirror-${{ env.SOURCE }}
@@ -114,7 +114,7 @@ jobs:
       - name: Make web copies of the pages for the reader
         run: python3 tools/mirror/web_pages.py "$MANIFEST" scans/$SOURCE /tmp/web
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: web-${{ env.SOURCE }}
           path: /tmp/web
@@ -128,13 +128,13 @@ jobs:
     env:
       SOURCE: ${{ needs.pack.outputs.source }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         if: ${{ !inputs.web_only }}
         with:
           name: mirror-${{ env.SOURCE }}
           path: /tmp/art
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: web-${{ env.SOURCE }}
           path: /tmp/web

@@ -70,7 +70,7 @@ jobs:
       TESSTRAIN_COMMIT: 405346a3a67d8e4e049341d1da6a4b752e0b8351
       LAT_BEST_SHA256: 60054dd32ac03ebd9b4f87d0665bd491a7ffe0d3ee99ceb91aefaf348b65e94f
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Check the inputs
         env:
@@ -141,7 +141,7 @@ jobs:
           EOF
 
       - name: Restore downloaded scans
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: scans
           key: scans-train-${{ inputs.source }}-${{ github.run_id }}
@@ -154,7 +154,7 @@ jobs:
 
       - name: Save downloaded scans
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: scans
           key: scans-train-${{ inputs.source }}-${{ github.run_id }}
@@ -239,7 +239,7 @@ jobs:
           grep -E "At iteration" /tmp/train.log | tail -3 > $out/train-log-tail.txt || true
 
       - name: Keep the model as a run artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lat_verba-${{ inputs.source }}
           path: /tmp/model/lat_verba.traineddata
