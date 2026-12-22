@@ -164,7 +164,46 @@ function resolveAuto(sentence, words, readings, out) {
   return res;
 }
 
-const api = { resolveParse, resolveAuto };
+// The dictionary ranks a word's readings by how common they are; the parse says what the word is here. Its part
+// of speech and its case (from resolveParse) count against the readings they rule out: "vero" with Deo is "true",
+// not "but"; "reges eos" is "you will rule them", not "the kings". A word of a near class (a noun the dictionary
+// has only as an adjective) loses less than one of a wrong class. Scores only go down, so a reading the sentence
+// leaves open stays beside the best one and the popup still offers both.
+const FITS = {
+  NOUN: ["N", "ADJ VPAR PRON PACK NUM"], PROPN: ["N", "ADJ"], VERB: ["V VPAR SUPINE", ""], AUX: ["V VPAR", ""],
+  ADJ: ["ADJ NUM", "VPAR N PRON PACK"], DET: ["PRON PACK ADJ NUM", ""], PRON: ["PRON PACK", "ADJ NUM"], NUM: ["NUM", "ADJ"],
+  ADV: ["ADV", "CONJ"], PART: ["ADV", "CONJ"], ADP: ["PREP", "ADV"], CCONJ: ["CONJ", "ADV"], SCONJ: ["CONJ", "ADV PRON"], INTJ: ["INTERJ", "ADV"],
+};
+for (const k in FITS) FITS[k] = FITS[k].map((x) => new Set(x.split(" ")));
+// "in" with the ablative is "in", with the accusative "into": the cases the word it goes with can have here
+function prepWant(tokens, words, readings, wants, i) {
+  const [h, rel, pos] = tokens[i];
+  if (pos !== "ADP" || base(rel) !== "case" || h < 0 || h >= tokens.length) return null;
+  const cs = wants[h] ? wants[h].c : [...(PC.cases(readings[h] || [], words[h]) || [])];
+  return cs.length ? { c: cs, n: null } : null;
+}
+const NEAR = 25, WRONG = 60, CASE = 40, NUMBER = 20;
+//   res: Engine.prototype.analyze's readings; upos: the parse's part of speech; want: resolveParse's answer (for a
+//   preposition, prepWant's) or null
+//   -> the readings with their new scores, best first (res itself when the parse has nothing to say)
+function rescore(res, upos, want) {
+  const fit = FITS[upos];
+  if (!fit || res.length < 2) return res;
+  const out = res.map((r) => {
+    const pos = (r.u || r.x || r.e).pos, a = r.x ? r.x.a : r.u ? r.u.a : pos === "PREP" ? r.e.a : r.direct || {};
+    let off = fit[0].has(pos) ? 0 : fit[1].has(pos) ? NEAR : WRONG;
+    if (want) {
+      if (a.case && a.case !== "X" && !want.c.some((c) => cOk(c, a.case))) off += CASE;
+      if (want.n && a.num && !want.n.some((n) => nOk(n, a.num))) off += NUMBER;
+    }
+    return Object.assign({}, r, { score: r.score - off });
+  });
+  // nothing fits (a name, a word the dictionary has as something else): the dictionary's own order stands
+  if (Math.max(...out.map((r) => r.score)) <= Math.max(...res.map((r) => r.score)) - WRONG) return res;
+  return out.sort((x, y) => y.score - x.score);
+}
+
+const api = { resolveParse, resolveAuto, prepWant, rescore };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else root.VerbaCaseCtx = api;
 })(typeof window !== "undefined" ? window : this);

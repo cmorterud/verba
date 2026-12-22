@@ -8,6 +8,8 @@
 //   agens          the agent (noun), not "doing", unless an accusative follows it (agens aliquid)
 //   esse           the noun "being": after a preposition (in esse), after ipsum / suum / divinum / habet, after et / sed
 //   modo           an ablative of modus after a word that describes it (hoc modo, alio modo)
+//   contra         "on the contrary" in Sed contra est, the Summa's heading (elsewhere the preposition)
+//   secundum       "the second" after ad (Ad secundum dicendum), not the preposition "according to"
 // Run again after remaking tags: `node tools/tags/fixups.js scg [summa ...] [--dry]`. It is
 // idempotent, and prints how many tags each rule changed.
 "use strict";
@@ -78,11 +80,13 @@ for (const text of args.filter((a) => !a.startsWith("--"))) {
           if (noun && !nx) { t[i] = Tags.sig(en, noun); bump("agens"); changed = true; }
         }
         else if (w === "esse" && i > 0 && (!tg || /\|V\|/.test(tg)) && esseNoun(ws, i)) { t[i] = ESSE_SIG; bump("esse"); changed = true; }
+        else if (w === "contra" && !tg && i > 0 && /^se[dp]$/.test(low(ws[i - 1]))) { t[i] = "contra|ADV|POS"; bump("contra"); changed = true; }
+        else if (w === "secundum" && !tg && i > 0 && low(ws[i - 1]) === "ad") { t[i] = "secundus, secunda, secundum|ADJ|ACC S N POS"; bump("secundum"); changed = true; }
         else if (w === "quasi" && tg === "quasi|CONJ|") { delete t[i]; bump("quasi"); changed = true; }
         else if (w === "cum" && tg === "cum|PREP|") {
           const nx = ws[i + 1] ? first(ws[i + 1], t[i + 1]) : null;
           if (!abl(nx)) { delete t[i]; bump("cum"); changed = true; }
-        } else if (w === "modo" && i > 0 && tg === "modo|ADV|POS") {
+        } else if (w === "modo" && i > 0 && (!tg || tg === "modo|ADV|POS")) {
           // the adverb "only": after a word that describes it (hoc modo, alio modo, uno modo) it is modus
           const noun = en.analyze(ws[i]).find((r) => r.x && r.x.pos === "N" && r.x.a.case === "ABL" && r.x.a.num === "S" && /^modus/.test(en.dictionaryForm(r.e).text));
           const desc = en.analyze(ws[i - 1]).some((r) => r.x && r.x.a.case === "ABL" && r.x.a.num === "S" && /^(ADJ|PRON|NUM)$/.test(r.x.pos) && !/^(REL|INTERR)$/.test(r.e && r.e.a ? r.e.a.kind || "" : ""));

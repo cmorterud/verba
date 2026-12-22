@@ -24,11 +24,11 @@ Verba is a free website for learning and reading Latin. There is no server and n
 | Feature | In one line |
 | --- | --- |
 | **Dictionary** | Type any form (`estis`, `amavit`, `senatusque`). Get the entry, what form it is, and a literal translation of that exact form. Typos get "did you mean". English-to-Latin works too. |
-| **Read the Bible** | The whole Latin Vulgate. Tap any word to see what it means. |
+| **Read the Bible** | The whole Latin Vulgate. Tap any word to see what it means and what it is doing in its sentence. "English" under a verse checks your reading. |
 | **Read other texts** | Augustine's *Confessions*, Aquinas's *Summa Theologiae* and *Summa contra Gentiles*. Same tap-to-look-up. |
 | **Sentence breakdown** | Walk through a sentence step by step. Tap a grammar term to see it explained in plain English. |
 | **Case colors** | An optional switch that colors words by case, with a small hint under each (like *abl sg · f · 1st*). |
-| **Word list** | Flashcards of the 500 most common Vulgate words. |
+| **Word list** | Flashcards of the 500 most common Vulgate words, and of the words you save from the popup. |
 | **Declension charts** | All five noun declensions and the adjective patterns. |
 | **Ending finder** | Type `-ibus` to see every case, number and declension it can be. |
 | **Bible check** | A report on how much of the Vulgate the dictionary recognizes (96.9% of words; nearly all the rest are proper names). |
@@ -110,7 +110,9 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | `marks.js` | Optional case colors and hints |
 | `breakdown.js` | Sentence breakdowns and tap-to-explain grammar terms |
 | `tags.js` | Picks a word's reading from its sentence |
-| `cards.js`, `wordlist.json` | The Word list and flashcards |
+| `cards.js`, `wordlist.json` | The Word list and flashcards, and the words a reader saves |
+| `job.js` | The popup's line on what a word is doing in its sentence |
+| `bible/en/`, `tools/english/` | The English (Douay-Rheims) beside each Bible verse, and how it was made |
 
 **The data:**
 
@@ -197,8 +199,8 @@ Checks run on every pull request (`tests.yml` and `pages.yml`). The unit tests n
 ```sh
 node --test "tests/*.test.js"                                    # about 40 seconds
 node tools/site/build.js /tmp/site && node tests/check-site.js /tmp/site
-npm install --no-save playwright && npx playwright install chromium
-node tests/browser.js /tmp/site                                  # about 15 seconds
+npm install --no-save playwright && npx playwright install chromium firefox webkit
+node tests/browser.js /tmp/site                                  # about 15 seconds; add --browser=firefox or --browser=webkit
 node tests/reading-report.js reading-report.md                   # every broken word, to fix from
 ```
 
@@ -211,7 +213,7 @@ What they catch:
 - **`scan-maps.test.js`**: every word points to a real spot on a scan page.
 - **`site.test.js`**: every chapter's address leads back to it, and every script the page loads is in the build.
 - **`check-site.js`**: the built site has every page, the sitemap matches, and no internal link is dead. A failure stops the deploy.
-- **`browser.js`**: the built site in Chromium, with no internet: each reader draws its text, tapped words open a popup that fits the screen, case colors, hints, gender and the sentence breakdown work, as do the dictionary, the word list and the grammar tab. Phone screens don't scroll sideways, and no page throws an error or asks for a missing file. A failure stops the deploy.
+- **`browser.js`**: the built site in Chromium, Firefox and WebKit (Safari's engine), with no internet: each reader draws its text, tapped words open a popup that fits the screen, case colors, hints, gender and the sentence breakdown work, as do the dictionary, the word list and the grammar tab. Phone screens don't scroll sideways, and no page throws an error or asks for a missing file. A failure stops the deploy.
 - Also `breakdown`, `casectx`, `cards`, `parsecheck` and `tags` tests for those features.
 
 **Known OCR problems** are counted in `tests/known-issues.json`. A change only fails if it makes them worse. After fixing some, run `node tests/known-issues.js --update` to lower the counts.

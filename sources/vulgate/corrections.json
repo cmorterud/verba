@@ -18940,9 +18940,9 @@
    1446
   ],
   "ocr": "et",
-  "reading": "aet",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the word on the page",
   "dispute": "Lv 6:5",
   "rekeyed_from": {
    "bbox": [
@@ -19340,9 +19340,9 @@
    292
   ],
   "ocr": "cutus",
-  "reading": "cutus",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
   "dispute": "Lv 8:36"
  },
  {
@@ -19729,9 +19729,9 @@
    1975
   ],
   "ocr": "supel.",
-  "reading": "supel.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "supellectilis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
   "dispute": "Lv 13:59"
  },
  {
@@ -22251,10 +22251,10 @@
    179
   ],
   "ocr": "tinas",
-  "reading": "tinas",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Nm 3:26",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 134,
@@ -23853,10 +23853,10 @@
    220
   ],
   "ocr": "nael",
-  "reading": "nael",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Nm 10:15",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 142,
@@ -33699,10 +33699,10 @@
    293
   ],
   "ocr": "iurando",
-  "reading": "iurando",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Dt 29:12",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 193,
@@ -35898,10 +35898,10 @@
    3025
   ],
   "ocr": "mini,",
-  "reading": "mini,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jos 8:33",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 207,
@@ -46208,9 +46208,10 @@
    813
   ],
   "ocr": "lebahar,",
-  "reading": "lebahar.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "2Rg 5:15"
+  "reading": "Iebahar.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "2Rg 5:15",
+  "note": "the word on the page"
  },
  {
   "leaf": 284,
@@ -47340,10 +47341,10 @@
    2085
   ],
   "ocr": "gnatione",
-  "reading": "gnatione",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "2Rg 16:5",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 294,
@@ -47368,10 +47369,10 @@
    3324
   ],
   "ocr": "phel",
-  "reading": "phel",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "2Rg 16:15",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 294,
@@ -56973,9 +56974,9 @@
    2715
   ],
   "ocr": "ditque",
-  "reading": "ditque",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: printed in the text",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
   "dispute": "4Rg 23:2",
   "rekeyed_from": {
    "bbox": [
@@ -57700,10 +57701,10 @@
    1875
   ],
   "ocr": "lonis:",
-  "reading": "lonis:",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "4Rg 25:8",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 363,
@@ -62000,10 +62001,10 @@
    3026
   ],
   "ocr": "msiiliter",
-  "reading": "msiiliter",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "similiter",
+  "by": "Claude Opus 5.6 (at the project owner's request)",
   "dispute": "2Par 1:17",
-  "note": "checked"
+  "note": "a misprint in the 1914 book itself, corrected at the reader's request; the page prints 'msiiliter'"
  },
  {
   "leaf": 393,
@@ -63773,9 +63774,9 @@
    1159
   ],
   "ocr": "1",
-  "reading": "ditur,",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "box 2 is margin 'ditur,' (continuation of reprehen-, whose box is not in this item)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "not Scripture text: read from the margin note beside the line",
   "dispute": "2Par 16:7",
   "rekeyed_from": {
    "bbox": [
@@ -64210,10 +64211,10 @@
    3310
   ],
   "ocr": "monitis",
-  "reading": "monitis",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "2Par 20:1",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 406,
@@ -73933,10 +73934,10 @@
    2551
   ],
   "ocr": "dens",
-  "reading": "dens",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jdt 10:2",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 464,
@@ -84682,10 +84683,10 @@
    1133
   ],
   "ocr": "cordiam",
-  "reading": "cordiam",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ps 6:5",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 512,
@@ -89680,10 +89681,10 @@
    2700
   ],
   "ocr": "mino",
-  "reading": "mino",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ps 25:1",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 522,
@@ -107069,10 +107070,10 @@
    891
   ],
   "ocr": "tationes",
-  "reading": "tationes",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ps 138:3",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 584,
@@ -114274,10 +114275,10 @@
    1269
   ],
   "ocr": "verti",
-  "reading": "verti",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ecl 4:4",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 616,
@@ -129617,9 +129618,10 @@
    426
   ],
   "ocr": "tentiam.",
-  "reading": "tentiam",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Sir 44:16"
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Sir 44:16",
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 686,
@@ -144613,10 +144615,10 @@
    3011
   ],
   "ocr": "sierunt",
-  "reading": "sierunt",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Is 65:1",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 746,
@@ -145180,10 +145182,10 @@
    3494
   ],
   "ocr": "annun66,",
-  "reading": "annun-",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "annunciabunt",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Is 66:19",
-  "note": "the printed word; the OCR split it or read a margin note into the line"
+  "note": "the word on the page"
  },
  {
   "leaf": 749,
@@ -147638,9 +147640,9 @@
    2191
   ],
   "ocr": "0",
-  "reading": "tur.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "not Scripture text: read from the margin note beside the line",
   "dispute": "Jr 24:8",
   "rekeyed_from": {
    "bbox": [
@@ -148087,10 +148089,10 @@
    2893
   ],
   "ocr": "thiarim:",
-  "reading": "Caria-thiarim:",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "Cariathiarim:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jr 26:20",
-  "note": "the printed word; the OCR split it or read a margin note into the line"
+  "note": "one word on the page"
  },
  {
   "leaf": 772,
@@ -149063,10 +149065,10 @@
    1785
   ],
   "ocr": "forma-",
-  "reading": "forma-turus",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "formaturus",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jr 33:2",
-  "note": "the printed word; the OCR split it or read a margin note into the line"
+  "note": "one word on the page"
  },
  {
   "leaf": 779,
@@ -149225,10 +149227,10 @@
    1748
   ],
   "ocr": "donosor",
-  "reading": "Nabucho-donosor",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "Nabuchodonosor",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jr 34:1",
-  "note": "the printed word; the OCR split it or read a margin note into the line"
+  "note": "one word on the page"
  },
  {
   "leaf": 780,
@@ -149456,9 +149458,10 @@
    2226
   ],
   "ocr": "Gamariæ",
-  "reading": "Ga-mariæ",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Jr 36:10"
+  "reading": "Gamariæ",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Jr 36:10",
+  "note": "one word on the page"
  },
  {
   "leaf": 782,
@@ -149533,10 +149536,10 @@
    866
   ],
   "ocr": "cens:",
-  "reading": "di-cens:",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "dicens:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jr 36:27",
-  "note": "the printed word; the OCR split it or read a margin note into the line"
+  "note": "one word on the page"
  },
  {
   "leaf": 783,
@@ -155324,10 +155327,10 @@
    362
   ],
   "ocr": "pheta,",
-  "reading": "pheta,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ez 7:26",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 820,
@@ -172234,10 +172237,10 @@
    1947
   ],
   "ocr": "fuor",
-  "reading": "fuor",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "furor",
+  "by": "Claude Opus 5.6 (at the project owner's request)",
   "dispute": "Zach 10:3",
-  "note": "checked"
+  "note": "a misprint in the 1914 book itself, corrected at the reader's request; the page prints 'fuor'"
  },
  {
   "leaf": 920,
@@ -173869,10 +173872,10 @@
    2262
   ],
   "ocr": "gregationem",
-  "reading": "gregationem",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "1Mcc 3:13",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 930,
@@ -173883,10 +173886,10 @@
    2308
   ],
   "ocr": "ficabor",
-  "reading": "ficabor",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "1Mcc 3:14",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 931,
@@ -175620,10 +175623,10 @@
    1686
   ],
   "ocr": "maidam",
-  "reading": "maidam",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "1Mcc 10:57",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 944,
@@ -175657,10 +175660,10 @@
    2040
   ],
   "ocr": "venerunt",
-  "reading": "venerunt",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "1Mcc 10:61",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 944,
@@ -179188,10 +179191,10 @@
    573
   ],
   "ocr": "reptionem",
-  "reading": "reptionem",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "2Mcc 6:12",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 963,
@@ -179951,10 +179954,10 @@
    2752
   ],
   "ocr": "bant.",
-  "reading": "bant.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "2Mcc 10:28",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 969,
@@ -185427,9 +185430,9 @@
    1716
   ],
   "ocr": "lymam,",
-  "reading": "lymam,",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "box holds only the continuation (Ieroso-/lymam,); first part not boxed in this item, so printed text",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
   "dispute": "Mt 16:21"
  },
  {
@@ -187016,9 +187019,10 @@
    2526
   ],
   "ocr": "apprehesumn",
-  "reading": "apprehesumn",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Mt 21:39"
+  "reading": "apprehensum",
+  "by": "Claude Opus 5.6 (at the project owner's request)",
+  "dispute": "Mt 21:39",
+  "note": "a misprint in the 1914 book itself, corrected at the reader's request; the page prints 'apprehesumn'"
  },
  {
   "leaf": 998,
@@ -220888,10 +220892,10 @@
    259
   ],
   "ocr": "dite",
-  "reading": "dite",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Rom 13:7",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 1132,
@@ -221761,10 +221765,10 @@
    246
   ],
   "ocr": "bitur:",
-  "reading": "bitur:",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "1Cor 3:13",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 1137,
@@ -236246,10 +236250,10 @@
    1701
   ],
   "ocr": "finis,",
-  "reading": "finis, ad",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "finis,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Hbr 6:16",
-  "note": "the OCR missed the next word(s): ad"
+  "note": "only 'finis,' stands here; 'ad' starts the next line and is read there"
  },
  {
   "leaf": 1191,
@@ -240536,10 +240540,10 @@
    1459
   ],
   "ocr": "dereliquentes",
-  "reading": "dereliquentes",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "derelinquentes",
+  "by": "Claude Opus 5.6 (at the project owner's request)",
   "dispute": "2Ptr 2:15",
-  "note": "checked"
+  "note": "a misprint in the 1914 book itself, corrected at the reader's request; the page prints 'dereliquentes'"
  },
  {
   "leaf": 1207,
@@ -246305,10 +246309,10 @@
    1069
   ],
   "ocr": "thusael",
-  "reading": "thusael",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Gn 4:18",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 28,
@@ -248087,10 +248091,10 @@
    3402
   ],
   "ocr": "Syir22",
-  "reading": "Sur-",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "Surrexit",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "2Rg 17:22",
-  "note": "the printed word; the OCR split it or read a margin note into the line"
+  "note": "the word on the page"
  },
  {
   "leaf": 296,
@@ -248235,10 +248239,10 @@
    2457
   ],
   "ocr": "tus",
-  "reading": "tus",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "3Rg 3:1",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 309,
@@ -249244,10 +249248,10 @@
    2587
   ],
   "ocr": "quisque",
-  "reading": "quisque",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Neh 12:9",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 446,
@@ -253121,10 +253125,10 @@
    2570
   ],
   "ocr": "lem,",
-  "reading": "lem,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Zach 1:12",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 916,
@@ -253569,10 +253573,10 @@
    2848
   ],
   "ocr": "torem",
-  "reading": "torem",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "2Mcc 13:1",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 977,
@@ -254529,10 +254533,10 @@
    1808
   ],
   "ocr": "los",
-  "reading": "los",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jo 4:1",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 1068,
@@ -254599,10 +254603,10 @@
    2757
   ],
   "ocr": "dum",
-  "reading": "dum",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jo 11:30",
-  "note": "checked: printed in the text"
+  "note": "the second half of the word before, across a line end"
  },
  {
   "leaf": 1079,
@@ -257120,5 +257124,2385 @@
   "reading": "esto",
   "by": "Claude Sonnet 5.5 (read from the page image)",
   "dispute": "sir 37:15"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   1972,
+   2633,
+   2059,
+   2674
+  ],
+  "ocr": "uni-",
+  "reading": "unigenitum,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Gn 22:2"
+ },
+ {
+  "leaf": 41,
+  "bbox": [
+   148,
+   2691,
+   344,
+   2745
+  ],
+  "ocr": "genitum,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Gn 22:2"
+ },
+ {
+  "leaf": 60,
+  "bbox": [
+   1348,
+   3227,
+   1612,
+   3281
+  ],
+  "ocr": "quælocutus",
+  "reading": "quæ locutus",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "Gn 41:39"
+ },
+ {
+  "leaf": 89,
+  "bbox": [
+   1824,
+   1215,
+   2018,
+   1256
+  ],
+  "ocr": "vocifera-",
+  "reading": "vociferabuntur",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Ex 22:23"
+ },
+ {
+  "leaf": 89,
+  "bbox": [
+   113,
+   1282,
+   266,
+   1322
+  ],
+  "ocr": "buntur",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Ex 22:23"
+ },
+ {
+  "leaf": 98,
+  "bbox": [
+   467,
+   871,
+   622,
+   954
+  ],
+  "ocr": "áaron:",
+  "reading": "Aaron:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the word on the page",
+  "dispute": "Ex 32:21"
+ },
+ {
+  "leaf": 112,
+  "bbox": [
+   2154,
+   193,
+   2190,
+   233
+  ],
+  "ocr": "lo",
+  "reading": "locutus",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Lv 8:36"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   1917,
+   2843,
+   2040,
+   2891
+  ],
+  "ocr": "Quid-",
+  "reading": "Quidquid",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Lv 11:10"
+ },
+ {
+  "leaf": 113,
+  "bbox": [
+   137,
+   2902,
+   235,
+   2956
+  ],
+  "ocr": "quid",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Lv 11:10"
+ },
+ {
+  "leaf": 116,
+  "bbox": [
+   307,
+   1979,
+   449,
+   2020
+  ],
+  "ocr": "lectilis",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Lv 13:59"
+ },
+ {
+  "leaf": 161,
+  "bbox": [
+   1941,
+   2477,
+   2058,
+   2517
+  ],
+  "ocr": "expe",
+  "reading": "expetere",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Nm 31:3"
+ },
+ {
+  "leaf": 161,
+  "bbox": [
+   156,
+   2538,
+   239,
+   2574
+  ],
+  "ocr": "tere",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Nm 31:3"
+ },
+ {
+  "leaf": 171,
+  "bbox": [
+   1964,
+   2690,
+   2032,
+   2732
+  ],
+  "ocr": "ali-",
+  "reading": "aliquando",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Dt 4:32"
+ },
+ {
+  "leaf": 171,
+  "bbox": [
+   132,
+   2756,
+   295,
+   2811
+  ],
+  "ocr": "quando",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Dt 4:32"
+ },
+ {
+  "leaf": 252,
+  "bbox": [
+   2134,
+   3361,
+   2212,
+   3402
+  ],
+  "ocr": "Re9,",
+  "reading": "Responderuntque",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "1Rg 6:4"
+ },
+ {
+  "leaf": 253,
+  "bbox": [
+   125,
+   229,
+   459,
+   282
+  ],
+  "ocr": "sponderuntque",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "1Rg 6:4"
+ },
+ {
+  "leaf": 254,
+  "bbox": [
+   1214,
+   2314,
+   1546,
+   2369
+  ],
+  "ocr": "quæloquuntur",
+  "reading": "quæ loquuntur",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "1Rg 8:7"
+ },
+ {
+  "leaf": 269,
+  "bbox": [
+   1830,
+   2249,
+   2027,
+   2277
+  ],
+  "ocr": "convene-",
+  "reading": "convenerunt",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "1Rg 22:2"
+ },
+ {
+  "leaf": 269,
+  "bbox": [
+   122,
+   2309,
+   218,
+   2346
+  ],
+  "ocr": "runt",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "1Rg 22:2"
+ },
+ {
+  "leaf": 269,
+  "bbox": [
+   1972,
+   2472,
+   2030,
+   2512
+  ],
+  "ocr": "fa-",
+  "reading": "faciat",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "1Rg 22:3"
+ },
+ {
+  "leaf": 269,
+  "bbox": [
+   126,
+   2540,
+   207,
+   2582
+  ],
+  "ocr": "ciat",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "1Rg 22:3"
+ },
+ {
+  "leaf": 276,
+  "bbox": [
+   2121,
+   3384,
+   2201,
+   3424
+  ],
+  "ocr": "Iez:",
+  "reading": "Iezrahelites,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "1Rg 30:5"
+ },
+ {
+  "leaf": 277,
+  "bbox": [
+   98,
+   261,
+   298,
+   304
+  ],
+  "ocr": "rahelites,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "1Rg 30:5"
+ },
+ {
+  "leaf": 288,
+  "bbox": [
+   2125,
+   3416,
+   2220,
+   3457
+  ],
+  "ocr": "Abi11,",
+  "reading": "Abimelech",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "2Rg 11:21"
+ },
+ {
+  "leaf": 289,
+  "bbox": [
+   106,
+   250,
+   260,
+   291
+  ],
+  "ocr": "melech",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "2Rg 11:21"
+ },
+ {
+  "leaf": 295,
+  "bbox": [
+   1601,
+   515,
+   1817,
+   604
+  ],
+  "ocr": "fædaveris",
+  "reading": "fœdaveris",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the word on the page",
+  "dispute": "2Rg 16:21"
+ },
+ {
+  "leaf": 315,
+  "bbox": [
+   1858,
+   1667,
+   1995,
+   1716
+  ],
+  "ocr": "porta-",
+  "reading": "portaverunt",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "3Rg 8:4"
+ },
+ {
+  "leaf": 315,
+  "bbox": [
+   93,
+   1725,
+   241,
+   1761
+  ],
+  "ocr": "verunt",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "3Rg 8:4"
+ },
+ {
+  "leaf": 334,
+  "bbox": [
+   2048,
+   3404,
+   2204,
+   3446
+  ],
+  "ocr": "pugna22,",
+  "reading": "pugnabitis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "3Rg 22:31"
+ },
+ {
+  "leaf": 335,
+  "bbox": [
+   115,
+   272,
+   209,
+   313
+  ],
+  "ocr": "bitis",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "3Rg 22:31"
+ },
+ {
+  "leaf": 343,
+  "bbox": [
+   147,
+   1765,
+   377,
+   1814
+  ],
+  "ocr": "veruntque",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "4Rg 8:7"
+ },
+ {
+  "leaf": 351,
+  "bbox": [
+   1819,
+   2762,
+   2018,
+   2816
+  ],
+  "ocr": "quinqua-",
+  "reading": "quinquaginta",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "4Rg 15:25"
+ },
+ {
+  "leaf": 351,
+  "bbox": [
+   115,
+   2829,
+   230,
+   2882
+  ],
+  "ocr": "ginta",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "4Rg 15:25"
+ },
+ {
+  "leaf": 360,
+  "bbox": [
+   1313,
+   3134,
+   1524,
+   3188
+  ],
+  "ocr": "quæfacta",
+  "reading": "quæ facta",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "4Rg 23:4"
+ },
+ {
+  "leaf": 361,
+  "bbox": [
+   1827,
+   2471,
+   2034,
+   2512
+  ],
+  "ocr": "abomina-",
+  "reading": "abominationes,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "4Rg 23:24"
+ },
+ {
+  "leaf": 361,
+  "bbox": [
+   131,
+   2534,
+   274,
+   2582
+  ],
+  "ocr": "tiones,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "4Rg 23:24"
+ },
+ {
+  "leaf": 381,
+  "bbox": [
+   1904,
+   482,
+   2016,
+   523
+  ],
+  "ocr": "habi-",
+  "reading": "habitandum.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "1Par 17:4"
+ },
+ {
+  "leaf": 381,
+  "bbox": [
+   115,
+   540,
+   301,
+   582
+  ],
+  "ocr": "tandum.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "1Par 17:4"
+ },
+ {
+  "leaf": 401,
+  "bbox": [
+   1885,
+   433,
+   2012,
+   469
+  ],
+  "ocr": "trans-",
+  "reading": "transeuntes",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "2Par 11:14"
+ },
+ {
+  "leaf": 401,
+  "bbox": [
+   111,
+   493,
+   254,
+   530
+  ],
+  "ocr": "euntes",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "2Par 11:14"
+ },
+ {
+  "leaf": 403,
+  "bbox": [
+   1514,
+   2114,
+   1668,
+   2155
+  ],
+  "ocr": "Azari:æ",
+  "reading": "Azariæ",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "one word on the page",
+  "dispute": "2Par 15:8"
+ },
+ {
+  "leaf": 406,
+  "bbox": [
+   2075,
+   3267,
+   2227,
+   3308
+  ],
+  "ocr": "indica77",
+  "reading": "indicaverunt",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "2Par 20:2"
+ },
+ {
+  "leaf": 406,
+  "bbox": [
+   309,
+   3334,
+   458,
+   3369
+  ],
+  "ocr": "verunt",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "2Par 20:2"
+ },
+ {
+  "leaf": 407,
+  "bbox": [
+   375,
+   2466,
+   594,
+   2520
+  ],
+  "ocr": "ccæpissent",
+  "reading": "cœpissent",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the word on the page",
+  "dispute": "2Par 20:22"
+ },
+ {
+  "leaf": 431,
+  "bbox": [
+   1531,
+   734,
+   1745,
+   779
+  ],
+  "ocr": "Secheni:æ,",
+  "reading": "Secheniæ,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "one word on the page",
+  "dispute": "Esr 8:3"
+ },
+ {
+  "leaf": 443,
+  "bbox": [
+   116,
+   358,
+   212,
+   403
+  ],
+  "ocr": "cæ*li,",
+  "reading": "cæli,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "one word on the page",
+  "dispute": "Neh 9:23"
+ },
+ {
+  "leaf": 449,
+  "bbox": [
+   1951,
+   2423,
+   2018,
+   2451
+  ],
+  "ocr": "ve-",
+  "reading": "veritas,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Tob 3:2"
+ },
+ {
+  "leaf": 449,
+  "bbox": [
+   118,
+   2468,
+   230,
+   2517
+  ],
+  "ocr": "ritas,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Tob 3:2"
+ },
+ {
+  "leaf": 460,
+  "bbox": [
+   1272,
+   1464,
+   1624,
+   1506
+  ],
+  "ocr": "militiæillorum:",
+  "reading": "militiæ illorum:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "Jdt 5:3"
+ },
+ {
+  "leaf": 477,
+  "bbox": [
+   1874,
+   556,
+   2000,
+   596
+  ],
+  "ocr": "tribu-",
+  "reading": "tributarias:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Est 10:1"
+ },
+ {
+  "leaf": 477,
+  "bbox": [
+   96,
+   615,
+   238,
+   656
+  ],
+  "ocr": "tarias:",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Est 10:1"
+ },
+ {
+  "leaf": 477,
+  "bbox": [
+   1909,
+   3329,
+   2006,
+   3370
+  ],
+  "ocr": "præ11,",
+  "reading": "præparata",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Est 11:9"
+ },
+ {
+  "leaf": 478,
+  "bbox": [
+   305,
+   281,
+   451,
+   331
+  ],
+  "ocr": "parata",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Est 11:9"
+ },
+ {
+  "leaf": 493,
+  "bbox": [
+   1564,
+   3411,
+   1918,
+   3483
+  ],
+  "ocr": "meærespondebit",
+  "reading": "meæ respondebit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "Job 20:3"
+ },
+ {
+  "leaf": 539,
+  "bbox": [
+   1881,
+   935,
+   2007,
+   976
+  ],
+  "ocr": "tribu-",
+  "reading": "tribulavit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Ps 55:2"
+ },
+ {
+  "leaf": 539,
+  "bbox": [
+   370,
+   999,
+   474,
+   1041
+  ],
+  "ocr": "lavit",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Ps 55:2"
+ },
+ {
+  "leaf": 548,
+  "bbox": [
+   873,
+   1296,
+   1170,
+   1338
+  ],
+  "ocr": "iustificavicor",
+  "reading": "iustificavi cor",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "Ps 72:13"
+ },
+ {
+  "leaf": 599,
+  "bbox": [
+   1771,
+   2002,
+   2039,
+   2057
+  ],
+  "ocr": "graditurvia.",
+  "reading": "graditur via.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "Pr 14:2"
+ },
+ {
+  "leaf": 602,
+  "bbox": [
+   578,
+   673,
+   811,
+   714
+  ],
+  "ocr": "fæderatos.",
+  "reading": "fœderatos.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the word on the page",
+  "dispute": "Pr 17:9"
+ },
+ {
+  "leaf": 612,
+  "bbox": [
+   1180,
+   2696,
+   1273,
+   2724
+  ],
+  "ocr": "sug.",
+  "reading": "suæ.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the word on the page",
+  "dispute": "Pr 30:23"
+ },
+ {
+  "leaf": 612,
+  "bbox": [
+   122,
+   2750,
+   255,
+   2806
+  ],
+  "ocr": "quattuo",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "not Scripture text: read from the margin note beside the line",
+  "dispute": "Pr 30:23"
+ },
+ {
+  "leaf": 617,
+  "bbox": [
+   1948,
+   2566,
+   2051,
+   2607
+  ],
+  "ocr": "nati-",
+  "reading": "nativitatis.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Ecl 7:2"
+ },
+ {
+  "leaf": 617,
+  "bbox": [
+   155,
+   2636,
+   309,
+   2677
+  ],
+  "ocr": "vitatis.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Ecl 7:2"
+ },
+ {
+  "leaf": 639,
+  "bbox": [
+   538,
+   419,
+   722,
+   460
+  ],
+  "ocr": "mæchiæ",
+  "reading": "mœchiæ",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the word on the page",
+  "dispute": "Sap 14:26"
+ },
+ {
+  "leaf": 692,
+  "bbox": [
+   2080,
+   418,
+   2181,
+   459
+  ],
+  "ocr": "Con.",
+  "reading": "Confitebor",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Sir 51:2"
+ },
+ {
+  "leaf": 692,
+  "bbox": [
+   534,
+   476,
+   679,
+   515
+  ],
+  "ocr": "fitebor",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Sir 51:2"
+ },
+ {
+  "leaf": 698,
+  "bbox": [
+   272,
+   2707,
+   439,
+   2754
+  ],
+  "ocr": "tuidies,",
+  "reading": "tui dies,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "Is 7:17"
+ },
+ {
+  "leaf": 699,
+  "bbox": [
+   1934,
+   1241,
+   2062,
+   1295
+  ],
+  "ocr": "loqui-",
+  "reading": "loquitur",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Is 8:12"
+ },
+ {
+  "leaf": 699,
+  "bbox": [
+   170,
+   1305,
+   238,
+   1340
+  ],
+  "ocr": "tur",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Is 8:12"
+ },
+ {
+  "leaf": 713,
+  "bbox": [
+   1915,
+   2176,
+   2232,
+   2241
+  ],
+  "ocr": "inter...",
+  "reading": "interfectos",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Is 27:7"
+ },
+ {
+  "leaf": 713,
+  "bbox": [
+   397,
+   2240,
+   525,
+   2280
+  ],
+  "ocr": "fectos",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Is 27:7"
+ },
+ {
+  "leaf": 742,
+  "bbox": [
+   2033,
+   1478,
+   2165,
+   1520
+  ],
+  "ocr": "aggra.",
+  "reading": "aggravata",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Is 59:1"
+ },
+ {
+  "leaf": 742,
+  "bbox": [
+   523,
+   1531,
+   619,
+   1565
+  ],
+  "ocr": "vata",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Is 59:1"
+ },
+ {
+  "leaf": 754,
+  "bbox": [
+   623,
+   1123,
+   817,
+   1164
+  ],
+  "ocr": "mæchati",
+  "reading": "mœchati",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the word on the page",
+  "dispute": "Jr 5:7"
+ },
+ {
+  "leaf": 765,
+  "bbox": [
+   1963,
+   2575,
+   2038,
+   2616
+  ],
+  "ocr": "At.",
+  "reading": "Attende",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Jr 18:19"
+ },
+ {
+  "leaf": 765,
+  "bbox": [
+   132,
+   2634,
+   254,
+   2674
+  ],
+  "ocr": "tende",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Jr 18:19"
+ },
+ {
+  "leaf": 775,
+  "bbox": [
+   1929,
+   2773,
+   2057,
+   2813
+  ],
+  "ocr": "Inter-",
+  "reading": "Interrogate,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Jr 30:6"
+ },
+ {
+  "leaf": 775,
+  "bbox": [
+   151,
+   2838,
+   303,
+   2886
+  ],
+  "ocr": "rogate,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Jr 30:6"
+ },
+ {
+  "leaf": 791,
+  "bbox": [
+   1336,
+   3198,
+   1651,
+   3247
+  ],
+  "ocr": "desertæerunt,",
+  "reading": "desertæ erunt,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "Jr 48:9"
+ },
+ {
+  "leaf": 824,
+  "bbox": [
+   2116,
+   2892,
+   2205,
+   2932
+  ],
+  "ocr": "pec.caverit",
+  "reading": "peccaverit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "one word on the page",
+  "dispute": "Ez 14:13"
+ },
+ {
+  "leaf": 836,
+  "bbox": [
+   2078,
+   2832,
+   2171,
+   2859
+  ],
+  "ocr": "con.",
+  "reading": "confractæ",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Ez 26:2"
+ },
+ {
+  "leaf": 836,
+  "bbox": [
+   254,
+   2879,
+   393,
+   2919
+  ],
+  "ocr": "fractæ",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Ez 26:2"
+ },
+ {
+  "leaf": 837,
+  "bbox": [
+   1939,
+   3314,
+   2029,
+   3355
+  ],
+  "ocr": "pro26,",
+  "reading": "proposuerunt",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Ez 27:19"
+ },
+ {
+  "leaf": 838,
+  "bbox": [
+   267,
+   289,
+   494,
+   339
+  ],
+  "ocr": "posuerunt",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Ez 27:19"
+ },
+ {
+  "leaf": 851,
+  "bbox": [
+   1866,
+   2156,
+   2007,
+   2198
+  ],
+  "ocr": "latitu-",
+  "reading": "latitudinis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Ez 41:1"
+ },
+ {
+  "leaf": 851,
+  "bbox": [
+   101,
+   2218,
+   206,
+   2260
+  ],
+  "ocr": "dinis",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Ez 41:1"
+ },
+ {
+  "leaf": 851,
+  "bbox": [
+   1884,
+   2507,
+   2032,
+   2560
+  ],
+  "ocr": "longi-",
+  "reading": "longitudinem",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Ez 41:4"
+ },
+ {
+  "leaf": 851,
+  "bbox": [
+   101,
+   2569,
+   289,
+   2611
+  ],
+  "ocr": "tudinem",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Ez 41:4"
+ },
+ {
+  "leaf": 859,
+  "bbox": [
+   1977,
+   2519,
+   2215,
+   2580
+  ],
+  "ocr": "etintæentia",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the word on the page",
+  "dispute": "Dn 1:17"
+ },
+ {
+  "leaf": 913,
+  "bbox": [
+   1945,
+   3360,
+   2026,
+   3413
+  ],
+  "ocr": "glo",
+  "reading": "gloria,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Agg 2:8"
+ },
+ {
+  "leaf": 914,
+  "bbox": [
+   283,
+   303,
+   354,
+   347
+  ],
+  "ocr": "ria,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Agg 2:8"
+ },
+ {
+  "leaf": 918,
+  "bbox": [
+   2039,
+   3442,
+   2167,
+   3483
+  ],
+  "ocr": "tribu6,",
+  "reading": "tribulatione:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Zach 8:10"
+ },
+ {
+  "leaf": 919,
+  "bbox": [
+   175,
+   214,
+   345,
+   256
+  ],
+  "ocr": "latione:",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Zach 8:10"
+ },
+ {
+  "leaf": 930,
+  "bbox": [
+   857,
+   1279,
+   1153,
+   1332
+  ],
+  "ocr": "operibussuis,",
+  "reading": "operibus suis,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "1Mcc 3:4"
+ },
+ {
+  "leaf": 931,
+  "bbox": [
+   1889,
+   3377,
+   2051,
+   3420
+  ],
+  "ocr": "sponsa2,",
+  "reading": "sponsabant",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "1Mcc 3:56"
+ },
+ {
+  "leaf": 932,
+  "bbox": [
+   267,
+   342,
+   369,
+   382
+  ],
+  "ocr": "bant",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "1Mcc 3:56"
+ },
+ {
+  "leaf": 939,
+  "bbox": [
+   1943,
+   3349,
+   2029,
+   3390
+  ],
+  "ocr": "pre.",
+  "reading": "premerent",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "1Mcc 8:18"
+ },
+ {
+  "leaf": 939,
+  "bbox": [
+   129,
+   3408,
+   287,
+   3443
+  ],
+  "ocr": "merent",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "1Mcc 8:18"
+ },
+ {
+  "leaf": 951,
+  "bbox": [
+   317,
+   978,
+   472,
+   1019
+  ],
+  "ocr": "leætitia.",
+  "reading": "lætitia.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the word on the page",
+  "dispute": "1Mcc 13:52"
+ },
+ {
+  "leaf": 951,
+  "bbox": [
+   1701,
+   3316,
+   2029,
+   3381
+  ],
+  "ocr": "SPARTIANO-",
+  "reading": "SPARTIANORUM",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "1Mcc 14:20"
+ },
+ {
+  "leaf": 951,
+  "bbox": [
+   131,
+   3385,
+   251,
+   3426
+  ],
+  "ocr": "RUM",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "1Mcc 14:20"
+ },
+ {
+  "leaf": 959,
+  "bbox": [
+   1866,
+   2213,
+   2003,
+   2253
+  ],
+  "ocr": "Testa-",
+  "reading": "Testabatur",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "2Mcc 3:36"
+ },
+ {
+  "leaf": 959,
+  "bbox": [
+   107,
+   2278,
+   229,
+   2317
+  ],
+  "ocr": "batur",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "2Mcc 3:36"
+ },
+ {
+  "leaf": 962,
+  "bbox": [
+   1212,
+   783,
+   1450,
+   837
+  ],
+  "ocr": "patriæfuit",
+  "reading": "patriæ fuit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "2Mcc 5:15"
+ },
+ {
+  "leaf": 962,
+  "bbox": [
+   2025,
+   3423,
+   2204,
+   3477
+  ],
+  "ocr": "præcipi,",
+  "reading": "præcipitaverunt.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "2Mcc 6:10"
+ },
+ {
+  "leaf": 963,
+  "bbox": [
+   132,
+   232,
+   338,
+   268
+  ],
+  "ocr": "taverunt.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "2Mcc 6:10"
+ },
+ {
+  "leaf": 963,
+  "bbox": [
+   1802,
+   1865,
+   2029,
+   1906
+  ],
+  "ocr": "adolescen-",
+  "reading": "adolescentium,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "2Mcc 6:24"
+ },
+ {
+  "leaf": 963,
+  "bbox": [
+   130,
+   1926,
+   247,
+   1973
+  ],
+  "ocr": "tium,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "2Mcc 6:24"
+ },
+ {
+  "leaf": 964,
+  "bbox": [
+   740,
+   3183,
+   1061,
+   3224
+  ],
+  "ocr": "malitiæfactus",
+  "reading": "malitiæ factus",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "2Mcc 7:31"
+ },
+ {
+  "leaf": 964,
+  "bbox": [
+   2071,
+   3415,
+   2197,
+   3456
+  ],
+  "ocr": "omni4,",
+  "reading": "omnipotentis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "2Mcc 7:35"
+ },
+ {
+  "leaf": 965,
+  "bbox": [
+   133,
+   212,
+   313,
+   264
+  ],
+  "ocr": "potentis",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "2Mcc 7:35"
+ },
+ {
+  "leaf": 971,
+  "bbox": [
+   925,
+   2213,
+   1144,
+   2267
+  ],
+  "ocr": "quæfacta",
+  "reading": "quæ facta",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "2Mcc 12:42"
+ },
+ {
+  "leaf": 974,
+  "bbox": [
+   1222,
+   1758,
+   1513,
+   1812
+  ],
+  "ocr": "quæfecerant",
+  "reading": "quæ fecerant",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "2Mcc 15:9"
+ },
+ {
+  "leaf": 988,
+  "bbox": [
+   626,
+   3271,
+   872,
+   3324
+  ],
+  "ocr": "eoloquente",
+  "reading": "eo loquente",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "Mt 12:46"
+ },
+ {
+  "leaf": 989,
+  "bbox": [
+   1923,
+   2015,
+   2039,
+   2056
+  ],
+  "ocr": "para-",
+  "reading": "parabolam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Mt 13:18"
+ },
+ {
+  "leaf": 989,
+  "bbox": [
+   144,
+   2068,
+   280,
+   2110
+  ],
+  "ocr": "bolam",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Mt 13:18"
+ },
+ {
+  "leaf": 993,
+  "bbox": [
+   1894,
+   1597,
+   2045,
+   1639
+  ],
+  "ocr": "Ieroso-",
+  "reading": "Ierosolymam,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Mt 16:21"
+ },
+ {
+  "leaf": 996,
+  "bbox": [
+   2071,
+   3446,
+   2171,
+   3487
+  ],
+  "ocr": "bibi6",
+  "reading": "bibiturus",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Mt 20:22"
+ },
+ {
+  "leaf": 997,
+  "bbox": [
+   151,
+   276,
+   266,
+   311
+  ],
+  "ocr": "turus",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Mt 20:22"
+ },
+ {
+  "leaf": 1009,
+  "bbox": [
+   1923,
+   1992,
+   2013,
+   2033
+  ],
+  "ocr": "pro-",
+  "reading": "procumbens",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Mc 1:7"
+ },
+ {
+  "leaf": 1009,
+  "bbox": [
+   116,
+   2035,
+   310,
+   2075
+  ],
+  "ocr": "cumbens",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Mc 1:7"
+ },
+ {
+  "leaf": 1009,
+  "bbox": [
+   1799,
+   3051,
+   2014,
+   3092
+  ],
+  "ocr": "appropin-",
+  "reading": "appropinquavit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Mc 1:15"
+ },
+ {
+  "leaf": 1009,
+  "bbox": [
+   121,
+   3107,
+   265,
+   3161
+  ],
+  "ocr": "quavit",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Mc 1:15"
+ },
+ {
+  "leaf": 1016,
+  "bbox": [
+   401,
+   999,
+   514,
+   1040
+  ],
+  "ocr": "aforo",
+  "reading": "a foro",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "Mc 7:4"
+ },
+ {
+  "leaf": 1033,
+  "bbox": [
+   1929,
+   3353,
+   2045,
+   3393
+  ],
+  "ocr": "Ioan34",
+  "reading": "Ioannem,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Lc 3:2"
+ },
+ {
+  "leaf": 1034,
+  "bbox": [
+   2134,
+   141,
+   2154,
+   172
+  ],
+  "ocr": "-—nem,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Lc 3:2"
+ },
+ {
+  "leaf": 1045,
+  "bbox": [
+   139,
+   517,
+   223,
+   558
+  ],
+  "ocr": "cæ:li",
+  "reading": "cæli",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "one word on the page",
+  "dispute": "Lc 10:21"
+ },
+ {
+  "leaf": 1047,
+  "bbox": [
+   2044,
+   2698,
+   2078,
+   2721
+  ],
+  "ocr": "ae",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "not Scripture text: read from the margin note beside the line",
+  "dispute": "Lc 12:13"
+ },
+ {
+  "leaf": 1051,
+  "bbox": [
+   1325,
+   2794,
+   1540,
+   2848
+  ],
+  "ocr": "preæterivi,",
+  "reading": "præterivi,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the word on the page",
+  "dispute": "Lc 15:29"
+ },
+ {
+  "leaf": 1053,
+  "bbox": [
+   1859,
+   2901,
+   2047,
+   2941
+  ],
+  "ocr": "asperna-",
+  "reading": "aspernabantur",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Lc 18:9"
+ },
+ {
+  "leaf": 1053,
+  "bbox": [
+   148,
+   2943,
+   300,
+   2983
+  ],
+  "ocr": "bantur",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Lc 18:9"
+ },
+ {
+  "leaf": 1057,
+  "bbox": [
+   1964,
+   3266,
+   2063,
+   3307
+  ],
+  "ocr": "præ37",
+  "reading": "prægnantibus,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Lc 21:23"
+ },
+ {
+  "leaf": 1058,
+  "bbox": [
+   261,
+   267,
+   496,
+   321
+  ],
+  "ocr": "gnantibus,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Lc 21:23"
+ },
+ {
+  "leaf": 1068,
+  "bbox": [
+   1922,
+   1793,
+   2181,
+   1846
+  ],
+  "ocr": "quæfecerat",
+  "reading": "quæ fecerat",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "Jo 4:45"
+ },
+ {
+  "leaf": 1092,
+  "bbox": [
+   2059,
+   3372,
+   2162,
+   3401
+  ],
+  "ocr": "mor.",
+  "reading": "mortuis,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Act 4:10"
+ },
+ {
+  "leaf": 1092,
+  "bbox": [
+   260,
+   3421,
+   352,
+   3471
+  ],
+  "ocr": "tuis,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Act 4:10"
+ },
+ {
+  "leaf": 1103,
+  "bbox": [
+   1890,
+   1900,
+   2020,
+   1940
+  ],
+  "ocr": "inqui-",
+  "reading": "inquisitione",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Act 12:19"
+ },
+ {
+  "leaf": 1103,
+  "bbox": [
+   118,
+   1943,
+   263,
+   1984
+  ],
+  "ocr": "sitione",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Act 12:19"
+ },
+ {
+  "leaf": 1109,
+  "bbox": [
+   1845,
+   3353,
+   2001,
+   3395
+  ],
+  "ocr": "Priscil-",
+  "reading": "Priscillam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Act 18:2"
+ },
+ {
+  "leaf": 1109,
+  "bbox": [
+   107,
+   3418,
+   187,
+   3459
+  ],
+  "ocr": "lam",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Act 18:2"
+ },
+ {
+  "leaf": 1111,
+  "bbox": [
+   1832,
+   1616,
+   2016,
+   1657
+  ],
+  "ocr": "combus-",
+  "reading": "combusserunt",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Act 19:19"
+ },
+ {
+  "leaf": 1111,
+  "bbox": [
+   119,
+   1676,
+   260,
+   1712
+  ],
+  "ocr": "serunt",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Act 19:19"
+ },
+ {
+  "leaf": 1117,
+  "bbox": [
+   1920,
+   2024,
+   2006,
+   2064
+  ],
+  "ocr": "per-",
+  "reading": "perductus",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Act 25:7"
+ },
+ {
+  "leaf": 1117,
+  "bbox": [
+   105,
+   2071,
+   253,
+   2112
+  ],
+  "ocr": "ductus",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Act 25:7"
+ },
+ {
+  "leaf": 1119,
+  "bbox": [
+   1930,
+   1843,
+   2013,
+   1884
+  ],
+  "ocr": "ani-",
+  "reading": "animarum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Act 27:10"
+ },
+ {
+  "leaf": 1119,
+  "bbox": [
+   117,
+   1924,
+   275,
+   1951
+  ],
+  "ocr": "marum",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Act 27:10"
+ },
+ {
+  "leaf": 1125,
+  "bbox": [
+   1973,
+   775,
+   2073,
+   814
+  ],
+  "ocr": "præ-",
+  "reading": "prævaricatio.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Rom 4:15"
+ },
+ {
+  "leaf": 1125,
+  "bbox": [
+   161,
+   824,
+   370,
+   865
+  ],
+  "ocr": "varicatio.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Rom 4:15"
+ },
+ {
+  "leaf": 1125,
+  "bbox": [
+   1908,
+   1521,
+   2076,
+   1562
+  ],
+  "ocr": "suscita",
+  "reading": "suscitavit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Rom 4:24"
+ },
+ {
+  "leaf": 1125,
+  "bbox": [
+   163,
+   1586,
+   224,
+   1627
+  ],
+  "ocr": "vit",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Rom 4:24"
+ },
+ {
+  "leaf": 1133,
+  "bbox": [
+   1999,
+   798,
+   2071,
+   839
+  ],
+  "ocr": "cir-",
+  "reading": "circumcisionis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Rom 15:8"
+ },
+ {
+  "leaf": 1133,
+  "bbox": [
+   169,
+   853,
+   423,
+   895
+  ],
+  "ocr": "cumcisionis",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Rom 15:8"
+ },
+ {
+  "leaf": 1143,
+  "bbox": [
+   1915,
+   1975,
+   2051,
+   2024
+  ],
+  "ocr": "Quon-",
+  "reading": "Quoniam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "1Cor 12:15"
+ },
+ {
+  "leaf": 1143,
+  "bbox": [
+   151,
+   2043,
+   232,
+   2083
+  ],
+  "ocr": "iam",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "1Cor 12:15"
+ },
+ {
+  "leaf": 1145,
+  "bbox": [
+   1924,
+   1085,
+   2047,
+   1127
+  ],
+  "ocr": "inter-",
+  "reading": "interrogent.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "1Cor 14:35"
+ },
+ {
+  "leaf": 1145,
+  "bbox": [
+   149,
+   1151,
+   305,
+   1201
+  ],
+  "ocr": "rogent.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "1Cor 14:35"
+ },
+ {
+  "leaf": 1157,
+  "bbox": [
+   1903,
+   1305,
+   2035,
+   1345
+  ],
+  "ocr": "repre-",
+  "reading": "reprehensibilis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Gal 2:11"
+ },
+ {
+  "leaf": 1157,
+  "bbox": [
+   134,
+   1353,
+   341,
+   1394
+  ],
+  "ocr": "hensibilis",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Gal 2:11"
+ },
+ {
+  "leaf": 1167,
+  "bbox": [
+   1792,
+   1068,
+   2024,
+   1115
+  ],
+  "ocr": "cæ:lestium,",
+  "reading": "cælestium,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "one word on the page",
+  "dispute": "Phlp 2:10"
+ },
+ {
+  "leaf": 1202,
+  "bbox": [
+   1607,
+   3115,
+   1823,
+   3151
+  ],
+  "ocr": "æ)ternum:",
+  "reading": "æternum:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "one word on the page",
+  "dispute": "1Ptr 1:23"
+ },
+ {
+  "leaf": 1211,
+  "bbox": [
+   1918,
+   2254,
+   2056,
+   2282
+  ],
+  "ocr": "mane-",
+  "reading": "manemus,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "1Jo 4:13"
+ },
+ {
+  "leaf": 1211,
+  "bbox": [
+   155,
+   2312,
+   257,
+   2348
+  ],
+  "ocr": "mus,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "1Jo 4:13"
+ },
+ {
+  "leaf": 1211,
+  "bbox": [
+   1993,
+   3245,
+   2055,
+   3273
+  ],
+  "ocr": "co:",
+  "reading": "cognoscimus",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "1Jo 5:2"
+ },
+ {
+  "leaf": 1211,
+  "bbox": [
+   155,
+   3289,
+   383,
+   3368
+  ],
+  "ocr": "gnoscimus",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "1Jo 5:2"
+ },
+ {
+  "leaf": 1215,
+  "bbox": [
+   1953,
+   1821,
+   2089,
+   1875
+  ],
+  "ocr": "dispu-",
+  "reading": "disputans",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Jud 1:9"
+ },
+ {
+  "leaf": 1215,
+  "bbox": [
+   187,
+   1886,
+   279,
+   1921
+  ],
+  "ocr": "tans",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Jud 1:9"
+ },
+ {
+  "leaf": 1215,
+  "bbox": [
+   1180,
+   2525,
+   1413,
+   2579
+  ],
+  "ocr": "quælocuti",
+  "reading": "quæ locuti",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "Jud 1:15"
+ },
+ {
+  "leaf": 1111,
+  "bbox": [
+   1871,
+   2084,
+   2016,
+   2124
+  ],
+  "ocr": "Deme-",
+  "reading": "Demetrius",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "joined with its other half across the line end",
+  "dispute": "Act 19:24"
+ },
+ {
+  "leaf": 1111,
+  "bbox": [
+   118,
+   2139,
+   220,
+   2180
+  ],
+  "ocr": "trius",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the second half of the word before, across a line end",
+  "dispute": "Act 19:24"
+ },
+ {
+  "leaf": 599,
+  "bbox": [
+   1401,
+   2008,
+   1520,
+   2051
+  ],
+  "ocr": "abeo,",
+  "reading": "ab eo,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "two words set close together",
+  "dispute": "Pr 14:2"
  }
 ]

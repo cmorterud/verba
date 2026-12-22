@@ -468,7 +468,9 @@
         const NEMO = { GEN: "of no one", DAT: "to/for no one", ABL: "by/with/from no one" };
         english = NEMO[a.case] || "no one";
       } else if (pos === "N") {
-        const proper = e ? /^[A-Z]/.test(e.stems[0]) : /^[A-Z]/.test(r.u.orig);
+        // a people in the plural reads as a common noun: Iudaeorum = "of the Jews"
+        const people = e && e.a.kind === "G" && a.num === "P" && !/[si]$/.test(gloss);
+        const proper = !people && (e ? /^[A-Z]/.test(e.stems[0]) : /^[A-Z]/.test(r.u.orig));
         english = nounPhrase(gloss, a, proper);
       } else if (pos === "ADJ") {
         const adj = gloss;

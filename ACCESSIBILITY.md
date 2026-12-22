@@ -13,7 +13,7 @@ Verba aims to be usable by everyone, including people who use a keyboard instead
 
 ## How it is checked
 
-Every change to the site is checked automatically by [axe-core](https://github.com/dequelabs/axe-core) over the dictionary, each reader and each tab, in the light and dark themes and at phone width, plus keyboard-only checks (`tests/a11y.js`). Automatic checks find only part of the problems, so some things are checked by hand and some are known to be incomplete (below).
+Every change to the site is checked automatically by [axe-core](https://github.com/dequelabs/axe-core) over the dictionary, each reader and each tab, in the light and dark themes and at phone width, plus keyboard, zoom and touch checks in Chromium, Firefox and WebKit, the engine Safari uses (`tests/a11y.js`). Automatic checks find only part of the problems, so some things are checked by hand and some are known to be incomplete (below).
 
 ## Known gaps
 

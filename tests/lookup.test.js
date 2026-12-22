@@ -33,6 +33,26 @@ const FORMS = [
   ["sum", "sum, esse, fui, futurus", "I am"],
   // James 1:13 intentator (Greek apeirastos): missing from Whitaker, read as an imperative of intento "point"
   ["intentator", "intentator, intentatoris", "the one who cannot be tempted (as the subject)"],
+  // vero "but, however" (Matthew 16:26), not the dative/ablative of verus "true", nor Whitaker's first meaning "yes"
+  ["vero", "vero", "but"],
+  ["Vero", "vero", "but"],
+  // the word meant, not a rare one of the same form ("yields" in tools/corrections.json)
+  ["mane", "mane", "in the morning"],
+  ["opera", "opus, operis", "the works (as the subject)"],
+  ["pedes", "pes, pedis", "the feet (as the subject)"],
+  ["secundum", "secundum", "according to"],
+  ["contra", "contra", "against"],
+  ["magis", "magis", "more"],
+  ["tantum", "tantum", "only"],
+  ["quoque", "quoque", "also"],
+  ["mi", "mi", "my"],
+  // the plural in -os is the object, not an archaic nominative singular
+  ["discipulos", "discipulus, discipuli", "the disciples (as the object)"],
+  ["Iudaeorum", "Judaeus, Judaei", "of the Jews"],
+  // the participle or the noun, not the rare supine ("to make", "to observe")
+  ["factum", "facio, facere, feci, factus", "(having been) made"],
+  ["conspectu", "conspectus, conspectus", null, "ablative"],
+  ["Absalom", "Absalom", "Absalom"],
   // canere "to sing" (2 Chronicles 5:13), not caneo "to be white"; canentes "singing", not the adjective "gray"
   ["canere", "cano, canere, cani, canitus", "to sing"],
   ["canentes", "cano, canere, cani, canitus", "singing"],
@@ -316,3 +336,26 @@ for (const [form, english] of [
     assert.strictEqual(first(form).english, english);
   });
 }
+
+// The popup's first line offers every word within 22 points of the best (app.js couldBe). These forms
+// have a second word only a dictionary would think of; it must stay out of that line, and stay findable.
+const close = (word) => {
+  const g = L.groupResults(en.analyze(word));
+  return g.filter((x) => x.best >= g[0].best - 22).map((x) => (x.fam ? en.dictionaryForm(x.fam) : L.headword(x.items[0])).text);
+};
+for (const [word, not] of [["sum", "sumo, sumere, sumpsi, sumptus"], ["populus", null], ["domine", "domus, domus"], ["filium", "filia, filiae"],
+  ["mea", "meo, meare, meavi, meatus"], ["omnia", "omne, omnis"], ["atque", "at"], ["venit", "veneo, venire, venivi(ii), venitus"], ["iam", "eo, ire, ivi, itus"]])
+  test(`lookup: ${word} is offered as one word, the other left for later`, () => {
+    const c = close(word);
+    assert.strictEqual(c.length, 1, word + ": " + c.join(" | "));
+    if (not) assert.ok(L.groupResults(en.analyze(word)).some((x) => L.headword(x.items[0]).text.split(",")[0] === not.split(",")[0]), `${word} can still be found as ${not}`);
+  });
+test("lookup: a form that really is two words still offers both", () => {
+  for (const w of ["vestrum", "cum", "os", "facies", "tribus"]) assert.ok(close(w).length > 1, w);
+});
+// Vulgate words Whitaker's dictionary lacks (tools/corrections.json "add"), and Clementine spellings
+// the spelling rules reach (quu for cu, y for i).
+for (const [form, english] of [["quendam", "certain"], ["superscriptio", "the inscription (as the subject)"], ["usquedum", "until"], ["abintus", "from within"],
+  ["nequissimi", "most wicked"], ["sequutæ", "having followed"], ["hyeme", "by/with/from the winter"], ["annunciasti", "you announced (or: you have announced)"],
+  ["Cyrino", "to/for Quirinius"], ["Elymas", "Elymas"]])
+  test(`lookup: ${form} is in the dictionary and reads "${english}"`, () => assert.strictEqual(first(form).english, english));

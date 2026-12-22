@@ -5,20 +5,19 @@
 // shown), in the light and the dark theme and at a phone's width, and axe reports what breaks
 // WCAG 2.0 and 2.1 level A and AA. Any report fails the run, so a change that brings one back
 // cannot be merged unseen. Nothing is fetched from the internet.
+// axe reads the page's code and colors, which are the same in every browser, so it runs in Chromium
+// only; the keyboard, zoom and touch checks depend on the browser and run in Firefox and WebKit too.
 //
-// usage: node tools/site/build.js _site && node tests/a11y.js [_site]
-//   needs: npm install --no-save playwright axe-core && npx playwright install chromium
+// usage: node tools/site/build.js _site && node tests/a11y.js [_site] [--browser=firefox|webkit]
+//   needs: npm install --no-save playwright axe-core && npx playwright install chromium firefox webkit
 "use strict";
 const fs = require("fs"), path = require("path"), http = require("http");
 
-const DIR = path.resolve(process.argv[2] || path.join(__dirname, "..", "_site"));
-let chromium, axeSource;
-try {
-  ({ chromium } = require("playwright"));
-  axeSource = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-} catch (e) {
-  console.error("Playwright or axe-core is not installed: npm install --no-save playwright axe-core && npx playwright install chromium");
-  process.exit(2);
+const { NAME, launch, siteDir } = require("./lib/browsers");
+const DIR = path.resolve(siteDir(path.join(__dirname, "..", "_site")));
+let axeSource;
+try { axeSource = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"); } catch (e) {
+  if (NAME === "chromium") { console.error("axe-core is not installed: npm install --no-save axe-core"); process.exit(2); }
 }
 if (!fs.existsSync(path.join(DIR, "index.html"))) { console.error(`no built site in ${DIR} (node tools/site/build.js ${DIR})`); process.exit(2); }
 
@@ -198,9 +197,9 @@ async function reflow(browser, BASE) {
 async function main() {
   const server = await serve();
   const BASE = `http://127.0.0.1:${server.address().port}/`;
-  const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+  const browser = await launch();
   let bad = 0, runs = 0;
-  for (const [screen, width, scheme] of SCREENS) {
+  for (const [screen, width, scheme] of NAME === "chromium" ? SCREENS : []) {
     for (const [name, url, setup] of STATES) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme });
       const pg = await ctx.newPage();
@@ -233,7 +232,7 @@ async function main() {
   bad += await reflow(browser, BASE);
   await browser.close();
   server.close();
-  console.log(`${runs} page states checked with axe-core, ${bad ? bad + " problem(s)" : "no problems"}`);
+  console.log(`${NAME}: ${runs ? `${runs} page states checked with axe-core, ` : ""}keyboard, zoom and touch checked, ${bad ? bad + " problem(s)" : "no problems"}`);
   process.exit(bad ? 1 : 0);
 }
 main();
