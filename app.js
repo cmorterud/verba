@@ -83,6 +83,7 @@ function showView(v, sub) {
   $("vBible").hidden = v !== "bible";
   readers.forEach((r) => { $("v" + r.view[0].toUpperCase() + r.view.slice(1)).hidden = v !== r.view; });
   $("vCards").hidden = v !== "cards";
+  $("vStart").hidden = v !== "start";
   if ($("vPage")) $("vPage").hidden = v !== "page";
   const reader = readerOf(v);
   if (!reader) closePop();
@@ -95,6 +96,7 @@ function showView(v, sub) {
   // the readers need no dictionary until a word is tapped
   if (reader) return reader.draw(sub);
   if (v === "cards") return VerbaCardsView();
+  if (v === "start") { document.title = "Start here: the Latin Bible from easiest to hardest | Verba"; return VerbaStartView(); }
   if (!en) return;
   if (v === "decl") {
     renderDecl();
@@ -370,7 +372,7 @@ const readers = VerbaReader.TEXTS.map((t) => VerbaReader.create(t, {
   drawn: (r) => {
     if (ENGLISH[r.text] && r.b !== "suppl") addEnglishButtons(r); // (the Summa's Supplement has no English yet)
     if (r.text !== "bible") loadTags(r.text, r.key()); // (the Bible's wait for the list of parses: loadBreakdowns)
-    if (r.text === "bible") loadBreakdowns("bible", r.b);
+    if (r.text === "bible") { loadBreakdowns("bible", r.b); VerbaStart.foot(r.key()); }
     if (r.text === "scg") loadBreakdowns("scg", r.key());
   },
 }));
@@ -957,6 +959,7 @@ document.addEventListener("click", (ev) => {
     else if (v === "decl") setHash("declensions", true);
     else if (v === "bible") setHash("bible-check", true);
     else if (v === "cards") setHash("flashcards", true);
+    else if (v === "start") setHash("start", true);
     else if (v === "end") setHash($("eq").value ? "endings-" + slugWord($("eq").value) : "endings", true);
     const back = (reader && reader.sec) || undefined;
     Promise.resolve(showView(v, back)).then(() => { if (back === undefined) window.scrollTo({ top: 0 }); });
@@ -1020,6 +1023,7 @@ document.addEventListener("click", (ev) => {
       saveScroll();
       history.pushState({}, "", u.href);
       fromHash();
+      if (!u.hash) window.scrollTo({ top: 0 }); // a new chapter opens at its top
       countView(0);
       return;
     }
@@ -1055,6 +1059,7 @@ function fromHash(force) {
   if (h === "declensions" || h.startsWith("declensions-")) { restore(showView("decl", y === null ? h.slice(12) : "")); return true; }
   if (h === "endings" || h.startsWith("endings-")) { restore(showView("end", h.slice(8))); return true; }
   if (h === "flashcards") { restore(showView("cards")); return true; }
+  if (h === "start") { restore(showView("start")); return true; }
   if (h === "bible-check") { restore(showView("bible")); return true; }
   const reader = readers.find((r) => VerbaReader.placeOf(r.t, h));
   if (reader) {
@@ -1074,7 +1079,8 @@ window.addEventListener("popstate", () => fromHash());
 window.addEventListener("hashchange", () => { fromHash(); countView(0); });
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
-const isReading = () => !!readerOf(view) || view === "page";
+// views that need no dictionary to be drawn
+const isReading = () => !!readerOf(view) || view === "page" || view === "start";
 async function load() {
   try {
     const resp = await fetch("data.json");
@@ -1120,7 +1126,7 @@ async function load() {
 let loading = null;
 const ensureLoaded = () => loading || (loading = load());
 const wordPage = /^word\//.test(location.pathname.slice(ROOT.pathname.length));
-if (/^(bible|conf|summa|scg)(-|$)|^confessions$/.test(lastRoute) || lastRoute === null || wordPage) {
+if (/^(bible|conf|summa|scg)(-|$)|^confessions$|^start$/.test(lastRoute) || lastRoute === null || wordPage) {
   fromHash(true);
   const soon = () => ("requestIdleCallback" in window ? requestIdleCallback(ensureLoaded, { timeout: 3000 }) : setTimeout(ensureLoaded, 1500));
   if (document.readyState === "complete") soon(); else window.addEventListener("load", soon, { once: true });

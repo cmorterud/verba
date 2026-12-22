@@ -3,6 +3,7 @@
 // on each other, so none is left behind when one of those changes:
 //   data.json           Whitaker's WORDS (pinned below) + tools/corrections.json
 //   wordlist.json       the flashcards: the Vulgate's most frequent words (tools/wordlist.js)
+//   readpath.json       the reading path: Bible chapters from easiest to hardest (tools/readpath.js)
 //   vulgate-check.json  the Bible check: Vulgate words the dictionary lacks (tools/check_vulgate.js)
 // and checks examples.json, whose verses were picked by hand (tools/examples.js): each verse must
 // still read as it does in bible/, and its headword must be in the word list.
@@ -51,8 +52,11 @@ if (CHECK && stale.length) {
 }
 
 // (required only now: they read data.json, which may just have been written)
-const list = JSON.stringify(require("./wordlist.js").build());
+const counted = require("./wordlist.js").count();
+const list = JSON.stringify(require("./wordlist.js").build(counted));
 settle("wordlist.json", list, list === read("wordlist.json"));
+const readpath = JSON.stringify(require("./readpath.js").build(counted, JSON.parse(list)));
+settle("readpath.json", readpath, readpath === read("readpath.json"));
 
 const checkFile = path.join(tmp, "check.json");
 run("node", ["tools/check_vulgate.js", "bible", checkFile]);

@@ -134,6 +134,16 @@ command of *intento*, "point (at)".
 Everything below in one command, which stops before the trial if the known mistake is not found:
 `sh tools/batch/greek_trial.sh` (about $0.80; it can be run again if interrupted).
 Then the rest of the New Testament: `sh tools/batch/greek_full.sh` (about $15, in four parts, also safe to run again).
+Then the wisdom books: `sh tools/batch/greek_wisdom.sh` (about $12, in four parts, also safe to run again).
+
+The full New Testament run (2026-12-22) flagged 799 of its 5,669 items.
+
+**The wisdom books** are checked against H. B. Swete's Septuagint (his 1909-1930 Cambridge printings, out of copyright), taken
+at run time from https://github.com/eliranwong/LXX-Swete-1930 and not kept here. Psalms, Wisdom and Sirach were put into
+Latin from the Greek. Job, Proverbs, Ecclesiastes and the Song of Songs came from the Hebrew, so there each item says that
+the Greek is only a second witness. `--seen` leaves out the word forms the New Testament run already showed under the
+same headword, which takes the seven books to about 5,100 items. Sirach's Latin has many verses the Greek lacks, so its verses
+come with the Greek of their neighbors.
 
 The trial (2026-12-22, Sonnet 5.6, 300 items, $0.753, none failed) flagged 40 items and was unsure of 2. Nearly all
 of the 40 look like real mistakes, such as Lc 8:17 *palam* "the spade" and 1Ptr 2:9 *genus* "of the knee".

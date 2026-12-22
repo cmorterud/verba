@@ -406,6 +406,33 @@ async function main() {
     assert(/None yet/.test(await pg.innerText("#cardSaved")), "the word isn't removed");
   });
 
+  for (const phone of [false, true]) await check(`start here: the path opens a chapter, and its foot leads on to the next${phone ? " (phone)" : ""}`, async (pg) => {
+    await pg.goto(BASE + "#start");
+    await pg.waitForSelector("#startSteps li");
+    assert(await pg.locator("#startSteps li").count() === 40, "the path isn't forty chapters");
+    assert(/^0 of 40/.test(await pg.innerText("#startNext .note")), await pg.innerText("#startNext"));
+    await noSideScroll(pg, "Start here");
+    const first = (await pg.innerText("#startNext a")).replace("Start with ", "");
+    await pg.click("#startNext a");
+    await pg.waitForSelector("#rText .w");
+    assert((await pg.innerText("#rTitle")) === first, "the button opens another chapter");
+    await pg.waitForSelector("#rPath [data-done]");
+    await noSideScroll(pg, "a chapter on the path");
+    await pg.click("#rPath [data-done]");
+    await pg.waitForFunction((t) => document.getElementById("rTitle").textContent !== t, first);
+    await pg.waitForSelector("#rText .w");
+    assert(await pg.evaluate(() => window.scrollY) === 0, "the next chapter doesn't open at its top");
+    await pg.goto(BASE + "bible/gn/5/"); // not on the path
+    await pg.waitForSelector("#rText .w");
+    await ready(pg);
+    assert(await pg.isHidden("#rPath"), "the path's line shows under a chapter that isn't on it");
+    await pg.goto(BASE + "#start"); // remembered
+    await pg.waitForSelector("#startSteps li");
+    assert(/^1 of 40/.test(await pg.innerText("#startNext .note")), "the chapter read isn't counted");
+    await pg.locator("#startSteps [data-read]").first().uncheck();
+    assert(/^0 of 40/.test(await pg.innerText("#startNext .note")), "unticking doesn't count");
+  }, { phone });
+
   await check("breakdown: a sentence breaks down from the popup, with no gaps, and grammar terms open", async (pg) => {
     await pg.goto(BASE + "bible/jo/1/");
     await pg.waitForSelector("#rText .w");
