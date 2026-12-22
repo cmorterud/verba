@@ -344,6 +344,58 @@
         }
       ]
     },
+    "189": {
+      "drop": [
+        [
+          223,
+          861,
+          1384,
+          1091
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            516,
+            889,
+            1364,
+            937
+          ],
+          "text": "AD QUARTUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            516,
+            942,
+            1364,
+            990
+          ],
+          "text": "ipsum intelligere Dei non sit eius sub-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            516,
+            995,
+            1364,
+            1043
+          ],
+          "text": "stantia. Intelligere enim est quaedam"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            516,
+            1047,
+            1364,
+            1095
+          ],
+          "text": "operatio. Operatio autem aliquid signi-"
+        }
+      ]
+    },
     "202": {
       "read": [
         {
@@ -1555,6 +1607,68 @@
             946
           ],
           "text": "dictum est, dilectio naturalis fundatur"
+        }
+      ]
+    },
+    "10162": {
+      "drop": [
+        [
+          470,
+          873,
+          1810,
+          1190
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            805,
+            901,
+            1790,
+            949
+          ],
+          "text": "AD QUARTUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            805,
+            962,
+            1790,
+            1010
+          ],
+          "text": "formae corporum sint ab angelis. Dicit"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            805,
+            1024,
+            1790,
+            1072
+          ],
+          "text": "enim Boetius, in libro de Trin., quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            805,
+            1085,
+            1790,
+            1133
+          ],
+          "text": "a formis quae sunt sine materia, veniunt"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            560,
+            1146,
+            1790,
+            1194
+          ],
+          "text": "formae quae sunt in materia. Formae autem quae"
         }
       ]
     },
@@ -2829,6 +2943,30 @@
             2250
           ],
           "text": "rationes omnium rerum naturalium. Sed"
+        }
+      ]
+    },
+    "10396": {
+      "read": [
+        {
+          "block": "right",
+          "bbox": [
+            1834,
+            651,
+            3068,
+            699
+          ],
+          "text": "tia, de quibus non est dicere quod ulterius aliis"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1834,
+            711,
+            2350,
+            759
+          ],
+          "text": "differentiis differant."
         }
       ]
     },
@@ -4459,6 +4597,26 @@
             2049
           ],
           "text": "quam speciem boni vel mali actus. Spe-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            524,
+            1893,
+            1374,
+            1941
+          ],
+          "text": "AD DECIMUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            526,
+            2051,
+            1374,
+            2099
+          ],
+          "text": "cies enim actus est ex obiecto. Sed"
         }
       ]
     },
@@ -4503,6 +4661,68 @@
             1663
           ],
           "text": "tivo quam in appetitu intellectivo. Dicit"
+        }
+      ]
+    },
+    "20185": {
+      "drop": [
+        [
+          256,
+          1473,
+          1417,
+          1756
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            549,
+            1501,
+            1397,
+            1549
+          ],
+          "text": "AD PRIMUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            549,
+            1554,
+            1397,
+            1602
+          ],
+          "text": "passiones eaedem sint in irascibili et in"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            549,
+            1607,
+            1397,
+            1655
+          ],
+          "text": "concupiscibili. Dicit enim Philosophus,"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            549,
+            1659,
+            1397,
+            1707
+          ],
+          "text": "in II Ethic., quod passiones animae"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            346,
+            1712,
+            1397,
+            1760
+          ],
+          "text": "sunt quas sequitur gaudium et tristitia. Sed gau-"
         }
       ]
     },
@@ -4602,6 +4822,16 @@
           ],
           "text": "Ethic., quod aliqui amantur propter de-"
         }
+      ]
+    },
+    "20224": {
+      "drop": [
+        [
+          1480,
+          3440,
+          2560,
+          3525
+        ]
       ]
     },
     "20253": {
@@ -4821,6 +5051,78 @@
             1955
           ],
           "text": "ponit cupiditatem loco spei, ut patet in XIV de"
+        }
+      ]
+    },
+    "20291": {
+      "drop": [
+        [
+          253,
+          970,
+          1414,
+          1306
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            546,
+            998,
+            1394,
+            1046
+          ],
+          "text": "AD QUINTUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            546,
+            1051,
+            1394,
+            1099
+          ],
+          "text": "insolita et repentina non sint magis ter-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            546,
+            1104,
+            1394,
+            1152
+          ],
+          "text": "ribilia. Sicut enim spes est de bono, ita"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            546,
+            1156,
+            1394,
+            1204
+          ],
+          "text": "timor est de malo. Sed experientia facit"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            343,
+            1209,
+            1394,
+            1257
+          ],
+          "text": "ad augmentum spei in bonis. Ergo etiam facit"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            343,
+            1262,
+            973,
+            1310
+          ],
+          "text": "ad augmentum timoris in malis."
         }
       ]
     },
@@ -5147,6 +5449,68 @@
             1355
           ],
           "text": "ratio est prior appetitu sensitivo, et movens ipsum."
+        }
+      ]
+    },
+    "20401": {
+      "drop": [
+        [
+          239,
+          1244,
+          1400,
+          1527
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            532,
+            1272,
+            1380,
+            1320
+          ],
+          "text": "AD TERTIUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            532,
+            1325,
+            1380,
+            1373
+          ],
+          "text": "sit una tantum virtus moralis circa ope-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            532,
+            1378,
+            1380,
+            1426
+          ],
+          "text": "rationes. Rectitudo enim omnium ope-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            532,
+            1430,
+            1380,
+            1478
+          ],
+          "text": "rationum exteriorum videtur ad iusti-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            329,
+            1483,
+            1380,
+            1531
+          ],
+          "text": "tiam pertinere. Sed iustitia est una virtus. Ergo"
         }
       ]
     },
@@ -5593,6 +5957,90 @@
             796
           ],
           "text": "bus peccati. Et primo, ex parte Dei; secun-"
+        }
+      ]
+    },
+    "30092": {
+      "drop": [
+        [
+          291,
+          2675,
+          1452,
+          2958
+        ],
+        [
+          1400,
+          3480,
+          2560,
+          3560
+        ],
+        [
+          420,
+          3480,
+          1420,
+          3560
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            584,
+            2703,
+            1432,
+            2751
+          ],
+          "text": "AD TERTIUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            584,
+            2756,
+            1432,
+            2804
+          ],
+          "text": "diabolus possit necessitatem inferre ad"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            584,
+            2809,
+            1432,
+            2857
+          ],
+          "text": "peccandum. Potestas enim maior potest"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            584,
+            2861,
+            1432,
+            2909
+          ],
+          "text": "necessitatem inferre minori. Sed de dia-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            381,
+            2914,
+            1432,
+            2962
+          ],
+          "text": "bolo dicitur Iob xli: Non est potestas super ter-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1549,
+            3381,
+            2550,
+            3429
+          ],
+          "text": "SED CONTRA EST quod dicitur I Petr. ult.: Ad-"
         }
       ]
     },
@@ -6044,6 +6492,78 @@
           2510,
           2885
         ]
+      ]
+    },
+    "30262": {
+      "drop": [
+        [
+          1450,
+          2000,
+          2540,
+          2085
+        ]
+      ]
+    },
+    "30267": {
+      "drop": [
+        [
+          236,
+          965,
+          1397,
+          1248
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            529,
+            993,
+            1377,
+            1041
+          ],
+          "text": "AD SECUNDUM SIC PROCEDITUR. Videtur"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            529,
+            1046,
+            1377,
+            1094
+          ],
+          "text": "quod praecepta iudicialia non figurent"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            529,
+            1099,
+            1377,
+            1147
+          ],
+          "text": "aliquid. Hoc enim videtur esse pro-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            529,
+            1151,
+            1377,
+            1199
+          ],
+          "text": "prium caeremonialium praeceptorum,"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            326,
+            1204,
+            1377,
+            1252
+          ],
+          "text": "quod sint in figuram alicuius rei instituta. Si igitur"
+        }
       ]
     },
     "30290": {
@@ -6583,6 +7103,78 @@
             1704
           ],
           "text": "tibus se remunerator est. Sed hoc potest credi"
+        }
+      ]
+    },
+    "40102": {
+      "drop": [
+        [
+          430,
+          1280,
+          1510,
+          1520
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            650,
+            1281,
+            1497,
+            1329
+          ],
+          "text": "AD PRIMUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            650,
+            1333,
+            1497,
+            1381
+          ],
+          "text": "angelus aut homo in sua prima con-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            650,
+            1385,
+            1497,
+            1433
+          ],
+          "text": "ditione fidem non habuerit. Dicit enim"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            650,
+            1438,
+            1497,
+            1486
+          ],
+          "text": "Hugo de Sancto Victore: Quia homo"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            437,
+            1491,
+            1497,
+            1539
+          ],
+          "text": "oculum contemplationis non habet, Deum et quae"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1553,
+            1283,
+            2560,
+            1331
+          ],
+          "text": "Heb. xi: Accedentem ad Deum oportet credere."
         }
       ]
     },
@@ -7208,6 +7800,16 @@
         }
       ]
     },
+    "40319": {
+      "drop": [
+        [
+          1400,
+          3430,
+          1620,
+          3490
+        ]
+      ]
+    },
     "40344": {
       "read": [
         {
@@ -7249,6 +7851,112 @@
             2892
           ],
           "text": "appetitus sensitivi. Sed in sensualitate"
+        }
+      ]
+    },
+    "40354": {
+      "drop": [
+        [
+          307,
+          1211,
+          1468,
+          1494
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            600,
+            1239,
+            1448,
+            1287
+          ],
+          "text": "AD PRIMUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            600,
+            1292,
+            1448,
+            1340
+          ],
+          "text": "schisma non sit peccatum speciale. Schi-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            600,
+            1345,
+            1448,
+            1393
+          ],
+          "text": "sma enim, ut Pelagius Papa dicit,"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            600,
+            1397,
+            1448,
+            1445
+          ],
+          "text": "scissuram sonat. Sed omne peccatum"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            397,
+            1450,
+            1448,
+            1498
+          ],
+          "text": "scissuram quandam facit: secundum illud Isaiae"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            452,
+            2133,
+            1460,
+            2181
+          ],
+          "text": "SED CONTRA EST quod Augustinus, contra Fau-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            397,
+            2187,
+            1460,
+            2235
+          ],
+          "text": "stum, distinguit inter schisma et haeresim, di-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            397,
+            2240,
+            1460,
+            2288
+          ],
+          "text": "cens quod schisma est eadem opinantem atque"
+        }
+      ]
+    },
+    "40379": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            363,
+            2848,
+            1380,
+            2896
+          ],
+          "text": "RESPONDEO DICENDUM quod, sicut supra di-"
         }
       ]
     },
@@ -7487,6 +8195,150 @@
             3407
           ],
           "text": "sapientiam speculativam. Sed eorum quae sunt"
+        }
+      ]
+    },
+    "40413": {
+      "drop": [
+        [
+          246,
+          1014,
+          1407,
+          1297
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            539,
+            1042,
+            1387,
+            1090
+          ],
+          "text": "AD PRIMUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            539,
+            1095,
+            1387,
+            1143
+          ],
+          "text": "inconvenienter assignentur partes pru-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            539,
+            1148,
+            1387,
+            1196
+          ],
+          "text": "dentiae. Tullius enim, in II Rhet., po-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            539,
+            1200,
+            1387,
+            1248
+          ],
+          "text": "nit tres partes prudentiae: scilicet memo-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            336,
+            1253,
+            1387,
+            1301
+          ],
+          "text": "riam, intelligentiam et providentiam. - Macrobius"
+        }
+      ]
+    },
+    "40420": {
+      "drop": [
+        [
+          308,
+          1002,
+          1469,
+          1285
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            601,
+            1030,
+            1449,
+            1078
+          ],
+          "text": "AD SEPTIMUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            601,
+            1083,
+            1449,
+            1131
+          ],
+          "text": "circumspectio non possit esse pars pru-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            601,
+            1136,
+            1449,
+            1184
+          ],
+          "text": "dentiae. Circumspectio enim videtur"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            601,
+            1188,
+            1449,
+            1236
+          ],
+          "text": "esse consideratio quaedam eorum quae"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            398,
+            1241,
+            1449,
+            1289
+          ],
+          "text": "circumstant. Huiusmodi autem sunt infinita, quae"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            391,
+            1929,
+            1460,
+            1977
+          ],
+          "text": "quae procul sunt. Ergo ipsa sufficit ad consi-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            391,
+            1982,
+            1460,
+            2030
+          ],
+          "text": "derandum ea quae circumstant. Non ergo opor-"
         }
       ]
     },
@@ -8182,6 +9034,68 @@
         }
       ]
     },
+    "50172": {
+      "drop": [
+        [
+          276,
+          463,
+          1437,
+          746
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            569,
+            491,
+            1417,
+            539
+          ],
+          "text": "AD SECUNDUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            569,
+            544,
+            1417,
+            592
+          ],
+          "text": "detractio sit gravius peccatum quam su-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            569,
+            597,
+            1417,
+            645
+          ],
+          "text": "surratio. Peccata enim oris consistunt"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            569,
+            649,
+            1417,
+            697
+          ],
+          "text": "in hoc quod aliquis mala dicit. Sed"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            366,
+            702,
+            1417,
+            750
+          ],
+          "text": "detractor dicit de proximo ea quae sunt mala"
+        }
+      ]
+    },
     "50213": {
       "read": [
         {
@@ -8555,6 +9469,20 @@
             2394
           ],
           "text": "mento firmavit, periurus esse videtur."
+        }
+      ]
+    },
+    "50377": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            392,
+            481,
+            1330,
+            529
+          ],
+          "text": "PRAETEREA, sicut Chrysostomus dicit, ma-"
         }
       ]
     },
@@ -9012,6 +9940,68 @@
         }
       ]
     },
+    "50494": {
+      "drop": [
+        [
+          382,
+          537,
+          1543,
+          820
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            675,
+            565,
+            1523,
+            613
+          ],
+          "text": "AD SEPTIMUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            675,
+            618,
+            1523,
+            666
+          ],
+          "text": "avaritia non sit vitium capitale. Ava-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            675,
+            671,
+            1523,
+            719
+          ],
+          "text": "ritia enim opponitur liberalitati sicut"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            675,
+            723,
+            1523,
+            771
+          ],
+          "text": "medio, et prodigalitati sicut extremo."
+        },
+        {
+          "block": "left",
+          "bbox": [
+            472,
+            776,
+            1523,
+            824
+          ],
+          "text": "Sed neque liberalitas est principalis virtus, ne-"
+        }
+      ]
+    },
     "60045": {
       "drop": [
         [
@@ -9315,6 +10305,84 @@
             2555
           ],
           "text": "dependet. Sed temperantia est circa ea"
+        }
+      ]
+    },
+    "60175": {
+      "drop": [
+        [
+          300,
+          1470,
+          1400,
+          1730
+        ],
+        [
+          1400,
+          1440,
+          1560,
+          1505
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            530,
+            1474,
+            1390,
+            1522
+          ],
+          "text": "AD PRIMUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            530,
+            1527,
+            1390,
+            1575
+          ],
+          "text": "insensibilitas non sit vitium. Dicuntur"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            530,
+            1580,
+            1390,
+            1628
+          ],
+          "text": "enim insensibiles qui deficiunt circa"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            530,
+            1633,
+            1390,
+            1681
+          ],
+          "text": "delectationes tactus. Sed in his penitus"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            316,
+            1686,
+            1390,
+            1734
+          ],
+          "text": "deficere videtur esse laudabile et virtuosum: di-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1446,
+            1475,
+            2475,
+            1523
+          ],
+          "text": "vel quantum ad conservationem speciei. Si quis"
         }
       ]
     },
@@ -9763,6 +10831,94 @@
             1972
           ],
           "text": "super Ezech., quod viri perfecti bona"
+        }
+      ]
+    },
+    "60482": {
+      "drop": [
+        [
+          223,
+          1350,
+          1384,
+          1739
+        ],
+        [
+          80,
+          3530,
+          2520,
+          3620
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            516,
+            1378,
+            1364,
+            1426
+          ],
+          "text": "AD PRIMUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            516,
+            1431,
+            1364,
+            1479
+          ],
+          "text": "vita activa sit potior quam contempla-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            516,
+            1484,
+            1364,
+            1532
+          ],
+          "text": "tiva. Quod enim est meliorum, videtur"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            516,
+            1536,
+            1364,
+            1584
+          ],
+          "text": "esse melius, ut Philosophus dicit, in III"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            313,
+            1589,
+            1364,
+            1637
+          ],
+          "text": "Topic. Sed vita activa pertinet ad maiores, sci-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            313,
+            1642,
+            1364,
+            1690
+          ],
+          "text": "licet ad praelatos, qui sunt in honore et pote-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            313,
+            1695,
+            1364,
+            1743
+          ],
+          "text": "state constituti: unde Augustinus dicit, XIX de"
         }
       ]
     },
@@ -10579,6 +11735,26 @@
             1650
           ],
           "text": "tas enim est causa filiationis. Sed in"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            716,
+            1498,
+            1565,
+            1546
+          ],
+          "text": "AD QUINTUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            720,
+            1658,
+            1565,
+            1706
+          ],
+          "text": "Christo sunt duae nativitates. Ergo etiam"
         }
       ]
     },
@@ -10613,6 +11789,34 @@
             1813
           ],
           "text": "sioni respondere. Sed de promissione"
+        }
+      ]
+    },
+    "70429": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1628,
+            290,
+            1676
+          ],
+          "text": "dum."
+        }
+      ]
+    },
+    "70433": {
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            2202,
+            305,
+            2250
+          ],
+          "text": "sione."
         }
       ]
     },
@@ -10789,6 +11993,408 @@
             3525
           ],
           "text": "bae; tum etiam testimonio paternae vocis. Ergo"
+        }
+      ]
+    },
+    "70461": {
+      "drop": [
+        [
+          160,
+          340,
+          1268,
+          2650
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            346,
+            1243,
+            394
+          ],
+          "text": "rem tentavit sine viro eam inveniens. Et sic vi-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            398,
+            1243,
+            446
+          ],
+          "text": "detur, per hoc quod in desertum ivit ut tenta-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            450,
+            1243,
+            498
+          ],
+          "text": "retur, quod tentationi se exposuit. Cum ergo eius"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            502,
+            1243,
+            550
+          ],
+          "text": "tentatio sit nostrum exemplum, videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            554,
+            1243,
+            602
+          ],
+          "text": "etiam alii debeant se ingerere ad tentationes sus-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            606,
+            1243,
+            654
+          ],
+          "text": "cipiendas. Quod tamen videtur esse periculosum:"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            658,
+            1243,
+            706
+          ],
+          "text": "cum magis tentationum occasiones vitare de-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            710,
+            344,
+            758
+          ],
+          "text": "beamus."
+        },
+        {
+          "block": "left",
+          "bbox": [
+            245,
+            762,
+            1243,
+            810
+          ],
+          "text": "PRAETEREA, Matth. iv ponitur secunda Chri-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            814,
+            1243,
+            862
+          ],
+          "text": "sti tentatio qua diabolus Christum assumpsit in"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            866,
+            1243,
+            914
+          ],
+          "text": "sanctam Civitatem, et statuit eum super pinnacu-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            918,
+            1243,
+            966
+          ],
+          "text": "lum Templi: quod quidem non erat in deserto."
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            970,
+            1243,
+            1018
+          ],
+          "text": "Non ergo tentatus est solum in deserto."
+        },
+        {
+          "block": "left",
+          "bbox": [
+            245,
+            1022,
+            1243,
+            1070
+          ],
+          "text": "SED CONTRA EST quod dicitur Marc. i, quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1074,
+            1243,
+            1122
+          ],
+          "text": "erat Iesus in deserto quadraginta diebus et qua-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1126,
+            1243,
+            1174
+          ],
+          "text": "draginta noctibus, et tentabatur a Satana."
+        },
+        {
+          "block": "left",
+          "bbox": [
+            245,
+            1178,
+            1243,
+            1226
+          ],
+          "text": "RESPONDEO DICENDUM quod, sicut dictum est,"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1230,
+            1243,
+            1278
+          ],
+          "text": "Christus propria voluntate se diabolo exhibuit ad"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1282,
+            1243,
+            1330
+          ],
+          "text": "tentandum, sicut etiam propria voluntate se mem-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1334,
+            1243,
+            1382
+          ],
+          "text": "bris eius exhibuit ad occidendum: alioquin dia-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1386,
+            1243,
+            1434
+          ],
+          "text": "bolus eum advenire non auderet. Diabolus au-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1438,
+            1243,
+            1486
+          ],
+          "text": "tem magis attentat aliquem cum est solitarius:"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1490,
+            1243,
+            1538
+          ],
+          "text": "quia, ut dicitur Eccle. iv, si quispiam praevalue-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1542,
+            1243,
+            1590
+          ],
+          "text": "rit contra unum, duo resistunt ei. Et inde est quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1594,
+            1243,
+            1642
+          ],
+          "text": "Christus in desertum exivit, quasi ad campum"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1646,
+            1243,
+            1694
+          ],
+          "text": "certaminis, ut ibi a diabolo tentaretur. Unde Am-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1698,
+            1243,
+            1746
+          ],
+          "text": "brosius dicit, super Luc., quod Christus age-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1750,
+            1243,
+            1798
+          ],
+          "text": "batur in desertum consilio, ut diabolum provoca-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1802,
+            1243,
+            1850
+          ],
+          "text": "ret. Nam nisi ille certasset, scilicet diabolus, non"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1854,
+            1243,
+            1902
+          ],
+          "text": "iste vicisset, idest Christus. - Addit autem et alias"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1906,
+            1243,
+            1954
+          ],
+          "text": "rationes: dicens hoc Christum fecisse mysterio, ut"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            1958,
+            1243,
+            2006
+          ],
+          "text": "Adam de exilio liberaret, qui scilicet de paradiso"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            2010,
+            1243,
+            2058
+          ],
+          "text": "in desertum eiectus est; exemplo, ut ostenderet"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            2062,
+            1243,
+            2110
+          ],
+          "text": "nobis diabolum ad meliora tendentibus invidere."
+        },
+        {
+          "block": "left",
+          "bbox": [
+            245,
+            2114,
+            1243,
+            2162
+          ],
+          "text": "AD PRIMUM ERGO DICENDUM quod Christus pro-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            2166,
+            1243,
+            2214
+          ],
+          "text": "ponitur omnibus in exemplum per fidem: secun-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            2218,
+            1243,
+            2266
+          ],
+          "text": "dum illud Heb. xii: Aspicientes in auctorem fidei"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            2270,
+            1243,
+            2318
+          ],
+          "text": "et consummatorem, Iesum. Fides autem, ut dicitur"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            190,
+            2322,
+            1243,
+            2370
+          ],
+          "text": "Rom. x, est ex auditu, non autem ex visu:"
         }
       ]
     },
@@ -11090,6 +12696,20 @@
         }
       ]
     },
+    "70468": {
+      "read": [
+        {
+          "block": "right",
+          "bbox": [
+            1673,
+            3430,
+            2590,
+            3480
+          ],
+          "text": "RESPONDEO DICENDUM quod doctrina alicuius"
+        }
+      ]
+    },
     "70472": {
       "read": [
         {
@@ -11149,6 +12769,264 @@
             2088
           ],
           "text": "UTRUM CONVENIENTER FUERINT A CHRISTO FACTA MIRACULA CIRCA CAELESTIA CORPORA"
+        }
+      ]
+    },
+    "70498": {
+      "drop": [
+        [
+          480,
+          2600,
+          2720,
+          2790
+        ],
+        [
+          480,
+          2885,
+          2720,
+          3495
+        ]
+      ],
+      "read": [
+        {
+          "block": "full",
+          "bbox": [
+            1332,
+            2633,
+            1975,
+            2680
+          ],
+          "text": "ARTICULUS SEXTUS"
+        },
+        {
+          "block": "full",
+          "bbox": [
+            745,
+            2735,
+            2480,
+            2775
+          ],
+          "text": "UTRUM DOLOR PASSIONIS CHRISTI FUERIT MAIOR OMNIBUS ALIIS DOLORIBUS"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1638,
+            2909,
+            2700,
+            2957
+          ],
+          "text": "loris: in tantum quod Stoici posuerunt tristitiam"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1638,
+            2962,
+            2700,
+            3010
+          ],
+          "text": "in animo sapientis non cadere. Et Aristoteles"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1638,
+            3015,
+            2700,
+            3063
+          ],
+          "text": "posuit quod virtus moralis medium tenet in"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1638,
+            3068,
+            2700,
+            3116
+          ],
+          "text": "passionibus. Sed in Christo fuit perfectissima vir-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1638,
+            3121,
+            2700,
+            3169
+          ],
+          "text": "tus mentis. Ergo videtur quod in Christo fuerit"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1638,
+            3174,
+            1898,
+            3222
+          ],
+          "text": "minimus dolor."
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1696,
+            3227,
+            2700,
+            3275
+          ],
+          "text": "PRAETEREA, quanto aliquod patiens est ma-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1638,
+            3280,
+            2700,
+            3328
+          ],
+          "text": "gis sensibile, tanto maior sequitur dolor passio-"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1638,
+            3333,
+            2700,
+            3381
+          ],
+          "text": "nis. Sed anima est sensibilior quam corpus: cum"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1638,
+            3386,
+            2700,
+            3434
+          ],
+          "text": "corpus sentiat ex anima. Adam etiam in statu"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1638,
+            3439,
+            2700,
+            3487
+          ],
+          "text": "innocentiae videtur corpus sensibilius habuisse"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            730,
+            2909,
+            1587,
+            2957
+          ],
+          "text": "AD SEXTUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            730,
+            2962,
+            1587,
+            3010
+          ],
+          "text": "dolor passionis Christi non fuerit maior"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            730,
+            3015,
+            1587,
+            3063
+          ],
+          "text": "omnibus aliis doloribus. Dolor enim"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            730,
+            3068,
+            1587,
+            3116
+          ],
+          "text": "patientis augetur secundum gravitatem"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            523,
+            3121,
+            1587,
+            3169
+          ],
+          "text": "et diuturnitatem passionis. Sed quidam martyres"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            523,
+            3174,
+            1587,
+            3222
+          ],
+          "text": "graviores passiones et diuturniores sustinuerunt"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            523,
+            3227,
+            1587,
+            3275
+          ],
+          "text": "quam Christus: sicut patet de Laurentio, qui est"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            523,
+            3280,
+            1587,
+            3328
+          ],
+          "text": "assatus in craticula; et de Vincentio, cuius carnes"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            523,
+            3333,
+            1587,
+            3381
+          ],
+          "text": "sunt ungulis ferreis laceratae. Ergo videtur"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            523,
+            3386,
+            1587,
+            3434
+          ],
+          "text": "quod dolor Christi patientis non fuerit maximus."
+        },
+        {
+          "block": "left",
+          "bbox": [
+            581,
+            3439,
+            1587,
+            3487
+          ],
+          "text": "PRAETEREA, virtus mentis est mitigativa do-"
         }
       ]
     },
@@ -11881,6 +13759,16 @@
             3006
           ],
           "text": "propter distantiam temporis et loci. Similiter"
+        },
+        {
+          "block": "right",
+          "bbox": [
+            1661,
+            1941,
+            2700,
+            1989
+          ],
+          "text": "RESPONDEO DICENDUM quod illud quod est pri-"
         }
       ]
     },
@@ -11929,6 +13817,68 @@
             1795
           ],
           "text": "est, sacramenta sunt necessaria homini"
+        }
+      ]
+    },
+    "80041": {
+      "drop": [
+        [
+          213,
+          2181,
+          1374,
+          2464
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            506,
+            2209,
+            1354,
+            2257
+          ],
+          "text": "AD QUARTUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            506,
+            2262,
+            1354,
+            2310
+          ],
+          "text": "post Christum non debuerint esse ali-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            506,
+            2315,
+            1354,
+            2363
+          ],
+          "text": "qua sacramenta. Veniente enim veritate,"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            506,
+            2367,
+            1354,
+            2415
+          ],
+          "text": "debet cessare figura. Sed gratia et ve-"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            303,
+            2420,
+            1354,
+            2468
+          ],
+          "text": "ritas per Iesum Christum facta est, ut dicitur"
         }
       ]
     },
@@ -12004,6 +13954,16 @@
           ],
           "text": "SED CONTRA EST quod pueri salvantur per so-"
         }
+      ]
+    },
+    "80134": {
+      "drop": [
+        [
+          430,
+          1070,
+          2640,
+          1150
+        ]
       ]
     },
     "80157": {
@@ -12155,6 +14115,68 @@
             1898
           ],
           "text": "fectius debet repraesentare passionem"
+        }
+      ]
+    },
+    "80173": {
+      "drop": [
+        [
+          186,
+          2559,
+          1347,
+          2842
+        ]
+      ],
+      "read": [
+        {
+          "block": "left",
+          "bbox": [
+            479,
+            2587,
+            1327,
+            2635
+          ],
+          "text": "AD QUARTUM SIC PROCEDITUR. Videtur quod"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            479,
+            2640,
+            1327,
+            2688
+          ],
+          "text": "hoc sacramentum non debeat confici"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            479,
+            2693,
+            1327,
+            2741
+          ],
+          "text": "ex pane azymo. Debemus enim in hoc"
+        },
+        {
+          "block": "left",
+          "bbox": [
+            479,
+            2745,
+            1327,
+            2793
+          ],
+          "text": "sacramento imitari institutionem Christi."
+        },
+        {
+          "block": "left",
+          "bbox": [
+            276,
+            2798,
+            1327,
+            2846
+          ],
+          "text": "Sed Christus videtur hoc sacramentum instituisse"
         }
       ]
     },
