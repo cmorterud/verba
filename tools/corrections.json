@@ -23296,6 +23296,43 @@
       "forms": [
         "sancte"
       ]
+    },
+    {
+      "word": {
+        "stem": "caus",
+        "pos": "V",
+        "mean_starts": "accuse, plead a cause"
+      },
+      "to": [
+        {
+          "stem": "caus",
+          "pos": "V",
+          "mean_starts": "cause;"
+        }
+      ],
+      "forms": [
+        "causatur",
+        "causantur",
+        "causari",
+        "causetur",
+        "causentur",
+        "causaretur",
+        "causarentur",
+        "causabitur",
+        "causabuntur",
+        "causabatur",
+        "causatum",
+        "causata",
+        "causatus",
+        "causatam",
+        "causato",
+        "causatis",
+        "causatae",
+        "causatas",
+        "causatos",
+        "causatorum",
+        "causatarum"
+      ]
     }
   ]
 }

@@ -23,7 +23,7 @@
 407	respicit	respicio, respicere, respexi, respectus = he/she/it looks back at	=>	respicio, respicere, respexi, respectus = he/she/it looks at
 362	personam	persona, personae = the mask (as the object)	=>	persona, personae = the person (as the object)
 348	religionis	religio, religionis = of the supernatural constraint	=>	religio, religionis = of the religion
-343	causatur	causor, causari, causatus sum = he/she/it alleges an excuse	=>	causor, causari, causatus sum = he/she/it accuses
+343	causatur	causor, causari, causatus sum = he/she/it alleges an excuse	=>	causo, causare, causavi, causatus = he/she/it is (being) caused
 342	intentio	intentio, intentionis = the stretch (as the subject)	=>	intentio, intentionis = the intention (as the subject)
 338	separata	separo, separare, separavi, separatus = (having been) divided	=>	separo, separare, separavi, separatus = (having been) separated
 329	cultum	cultus, cultus = the habitation (as the object)	=>	cultus, cultus = the worship (as the object)
@@ -146,7 +146,7 @@
 83	confertur	confero, conferre, contuli, collatus = he/she/it is (being) brought together	=>	confero, conferre, contuli, collatus = he/she/it is (being) conferred
 82	pietatis	pietas, pietatis = of the responsibility	=>	pietas, pietatis = of the piety
 82	gubernationis	gubernatio, gubernationis = of the steering	=>	gubernatio, gubernationis = of the governance
-81	causantur	causor, causari, causatus sum = they allege an excuse	=>	causor, causari, causatus sum = they accuse
+81	causantur	causor, causari, causatus sum = they allege an excuse	=>	causo, causare, causavi, causatus = they are (being) caused
 80	uniuersam	universus, universa, universum = whole	=>	universus, universa, universum = all
 80	conferre	confero, conferre, contuli, collatus = to bring together	=>	confero, conferre, contuli, collatus = to confer
 80	lucis	lucus, luci = to/for the groves	=>	lux, lucis = of the light
@@ -171,7 +171,7 @@
 71	solitudine	solitudo, solitudinis = by/with/from the solitude	=>	solitudo, solitudinis = by/with/from the wilderness
 71	ascenderunt	ascendo, ascendere, ascendi, ascensus = they climbed (or: they have climbed)	=>	ascendo, ascendere, ascendi, ascensus = they went up (or: they have gone up)
 71	orbis	orbis, orbis = the circle (as the subject)	=>	orbis, orbis = the world (as the subject)
-71	causari	causor, causari, causatus sum = to allege an excuse	=>	causor, causari, causatus sum = to accuse
+71	causari	causor, causari, causatus sum = to allege an excuse	=>	causo, causare, causavi, causatus = to be caused
 70	errore	error, erroris = by/with/from the wandering	=>	error, erroris = by/with/from the error
 70	separatum	separo, separare, separavi, separatus = (having been) divided	=>	separo, separare, separavi, separatus = (having been) separated
 70	satisfactionem	satisfactio, satisfactionis = the penalty (as the object)	=>	satisfactio, satisfactionis = the satisfaction (as the object)
@@ -246,17 +246,17 @@
 50	paucioribus	paucus, pauca, paucum = less / rather little	=>	paucus, pauca, paucum = fewer / rather few
 50	altitudinem	altitudo, altitudinis = the height (as the object)	=>	altitudo, altitudinis = the height / depth (as the object)
 50	claritatis	claritas, claritatis = of the clarity	=>	claritas, claritatis = of the brightness
-50	causetur	causor, causari, causatus sum = he/she/it may allege an excuse	=>	causor, causari, causatus sum = he/she/it may accuse
+50	causetur	causor, causari, causatus sum = he/she/it may allege an excuse	=>	causo, causare, causavi, causatus = he/she/it may be caused
 49	impleuit	impleo, implere, implevi, impletus = he/she/it filled up (or: he/she/it has filled up)	=>	impleo, implere, implevi, impletus = he/she/it filled up / fulfilled (or: he/she/it has filled up / fulfilled)
 49	separatur	separo, separare, separavi, separatus = he/she/it is (being) divided	=>	separo, separare, separavi, separatus = he/she/it is (being) separated
 49	errores	error, erroris = the wanderings (as the subject)	=>	error, erroris = the errors (as the subject)
-49	causatum	causor, causari, causatus sum = having alleged an excuse	=>	causor, causari, causatus sum = having accused
+49	causatum	causor, causari, causatus sum = having alleged an excuse	=>	causo, causare, causavi, causatus = (having been) caused
 49	satisfactionis	satisfactio, satisfactionis = of the penalty	=>	satisfactio, satisfactionis = of the satisfaction
 48	consecutus	consequor, consequi, consecutus sum = having followed	=>	consequor, consequi, consecutus sum = having followed / obtained
 48	offensa	offendo, offendere, offendi, offensus = (having been) offended	=>	offendo, offendere, offendi, offensus = (having been) offended / stumbled
 48	corrumpuntur	corrumpo, corrumpere, corrupi, corruptus = they are (being) spoiled	=>	corrumpo, corrumpere, corrupi, corruptus = they are (being) corrupted
 48	temporalem	temporalis, temporale = of time	=>	temporalis, temporale = temporal
-48	causata	causor, causari, causatus sum = having alleged an excuse	=>	causor, causari, causatus sum = having accused
+48	causata	causor, causari, causatus sum = having alleged an excuse	=>	causo, causare, causavi, causatus = (having been) caused
 47	digna	dignus, digna, dignum = appropriate	=>	dignus, digna, dignum = worthy
 47	exinde	exinde = thence	=>	exinde = then
 47	impleat	impleo, implere, implevi, impletus = he/she/it may fill up	=>	impleo, implere, implevi, impletus = he/she/it may fill up / fulfill
@@ -752,7 +752,7 @@
 14	immobilitatem	immobilitas, immobilitatis = the insensibility (as the object)	=>	immobilitas, immobilitatis = the immovability (as the object)
 14	tantus	tantus, tanta, tantum = of such size	=>	tantus, tanta, tantum = so great
 14	instrui	instruo, instruere, instruxi, instructus = to be constructed	=>	instruo, instruere, instruxi, instructus = to be instructed
-14	causato	causor, causari, causatus sum = having alleged an excuse	=>	causor, causari, causatus sum = having accused
+14	causato	causor, causari, causatus sum = having alleged an excuse	=>	causo, causare, causavi, causatus = (you) cause! (in future / as a rule)
 14	subtrahuntur	subtraho, subtrahere, subtraxi, subtractus = they are (being) carried off	=>	subtraho, subtrahere, subtraxi, subtractus = they are (being) withdrawn
 14	corruptis	corrumpo, corrumpere, corrupi, corruptus = (having been) spoiled	=>	corrumpo, corrumpere, corrupi, corruptus = (having been) corrupted
 14	simplicior	simplex, simplicis = more single / rather single	=>	simplex, simplicis = more simple / rather simple
@@ -904,7 +904,7 @@
 11	consequimur	consequor, consequi, consecutus sum = we follow	=>	consequor, consequi, consecutus sum = we follow / obtain
 11	causandum	causor, causari, causatus sum = (needing) to be alleged an excuse	=>	causor, causari, causatus sum = (needing) to be accused
 11	consentitur	consentio, consentire, consensi, consensus = he/she/it is (being) joined in sensation	=>	consentio, consentire, consensi, consensus = he/she/it is (being) agreed
-11	causatis	causor, causari, causatus sum = having alleged an excuse	=>	causor, causari, causatus sum = having accused
+11	causatis	causor, causari, causatus sum = having alleged an excuse	=>	causo, causare, causavi, causatus = you all cause
 11	alterari	alterar = to/for the oneness	=>	alterar = to/for the otherness
 11	curatione	curatio, curationis = by/with/from the treatment	=>	curatio, curationis = by/with/from the healing
 11	daemone	daemon, daemonis = by/with/from the spirit	=>	daemon, daemonis = by/with/from the demon
@@ -978,7 +978,7 @@
 10	conformare	conformo, conformare, conformavi, conformatus = to shape skillfully	=>	conformo, conformare, conformavi, conformatus = to conform
 10	pietati	pietas, pietatis = to/for the responsibility	=>	pietas, pietatis = to/for the piety
 10	deletur	deleo, delere, delevi, deletus = he/she/it is (being) destroyed completely	=>	deleo, delere, delevi, deletus = he/she/it is (being) blotted out
-10	causatae	causor, causari, causatus sum = having alleged an excuse	=>	causor, causari, causatus sum = having accused
+10	causatae	causor, causari, causatus sum = having alleged an excuse	=>	causo, causare, causavi, causatus = (having been) caused
 10	conformiter	conformit = I may be shaped skillfully	=>	conformit = I may be conformed
 10	usurae	utor, uti, usus sum = about to use	=>	usura, usurae = of the interest
 10	conceduntur	concedo, concedere, concessi, concessus = they are (being) relinquished up	=>	concedo, concedere, concessi, concessus = they are (being) granted
@@ -1256,7 +1256,7 @@
 7	concedatur	concedo, concedere, concessi, concessus = he/she/it may be relinquished up	=>	concedo, concedere, concessi, concessus = he/she/it may be granted
 7	coacti	cogo, cogere, coegi, coactus = (having been) collected	=>	cogo, cogere, coegi, coactus = (having been) forced
 7	quantacumque	quantus, quanta, quantum = how great	=>	quantus, quanta, quantum = how much
-7	causaretur	causor, causari, causatus sum = he/she/it would allege an excuse	=>	causor, causari, causatus sum = he/she/it would accuse
+7	causaretur	causor, causari, causatus sum = he/she/it would allege an excuse	=>	causo, causare, causavi, causatus = he/she/it would be caused
 7	traditio	traditio, traditionis = the giving up (as the subject)	=>	traditio, traditionis = the tradition (as the subject)
 7	donatur	dono, donare, donavi, donatus = he/she/it is (being) presented	=>	dono, donare, donavi, donatus = he/she/it is (being) presented / forgiven
 7	contingerent	contingo, contingere, contigi, contactus = they would touch	=>	contingo, contingere, contigi, contactus = they would happen / touch
@@ -1398,7 +1398,7 @@
 6	reprobatur	reprobo, reprobare, reprobavi, reprobatus = he/she/it is (being) condemned	=>	reprobo, reprobare, reprobavi, reprobatus = he/she/it is (being) rejected
 6	praeordinatus	ordino, ordinare, ordinavi, ordinatus = (having been) set in order	=>	praeordino, praeordinare, praeordinavi, praeordinatus = (having been) appointed beforehand
 6	zgnis	dignus, digna, dignum = appropriate	=>	dignus, digna, dignum = worthy
-6	causatus	causor, causari, causatus sum = having alleged an excuse	=>	causor, causari, causatus sum = having accused
+6	causatus	causor, causari, causatus sum = having alleged an excuse	=>	causo, causare, causavi, causatus = (having been) caused
 6	redigi	redigo, redigere, redegi, redactus = to be driven back	=>	redigo, redigere, redegi, redactus = to be reduced
 6	inquisitiua	inquisitiuus = examining	=>	inquisitiuus = seeking
 6	nutritiuum	nutritiuus = suckle.ing breast feed	=>	nutritiuus = nourishing
@@ -1536,7 +1536,7 @@
 5	testamenta	testamentum, testamenti = the wills (as the subject)	=>	testamentum, testamenti = the covenants (as the subject)
 5	plantatio	plantatio, plantationis = the propagation from cuttings (as the subject)	=>	plantatio, plantationis = the planting (as the subject)
 5	uindicari	vindico, vindicare, vindicavi, vindicatus = to be claimed	=>	vindico, vindicare, vindicavi, vindicatus = to be avenged
-5	causabitur	causor, causari, causatus sum = he/she/it will allege an excuse	=>	causor, causari, causatus sum = he/she/it will accuse
+5	causabitur	causor, causari, causatus sum = he/she/it will allege an excuse	=>	causo, causare, causavi, causatus = he/she/it will be caused
 5	hospes	hospes, hospitis = the host (as the subject)	=>	hospes, hospitis = the guest (as the subject)
 5	curans	curo, curare, curavi, curatus = taking care of	=>	curo, curare, curavi, curatus = taking care of / healing
 5	praesidis	praeses, praesidis = of the protector	=>	praeses, praesidis = of the governor
@@ -1603,7 +1603,7 @@
 5	tractata	tracto, tractare, tractavi, tractatus = (having been) drawn	=>	tracto, tractare, tractavi, tractatus = (having been) handled
 5	perspici	perspicio, perspicere, perspexi, perspectus = to be seen through	=>	perspicio, perspicere, perspexi, perspectus = to be looked at
 5	repeti	repeto, repetere, repetivi, repetitus = to be returned to	=>	repeto, repetere, repetivi, repetitus = to be repeated
-5	causentur	causor, causari, causatus sum = they may allege an excuse	=>	causor, causari, causatus sum = they may accuse
+5	causentur	causor, causari, causatus sum = they may allege an excuse	=>	causo, causare, causavi, causatus = they may be caused
 5	subtraherentur	subtraho, subtrahere, subtraxi, subtractus = they would be carried off	=>	subtraho, subtrahere, subtraxi, subtractus = they would be withdrawn
 5	corrumpens	corrumpo, corrumpere, corrupi, corruptus = spoiling	=>	corrumpo, corrumpere, corrupi, corruptus = corrupting
 5	disponentia	dispono, disponere, disposui, dispositus = disposing	=>	dispono, disponere, disposui, dispositus = arranging
@@ -1620,7 +1620,7 @@
 5	reficiunt	reficio, reficere, refeci, refectus = they rebuild	=>	reficio, reficere, refeci, refectus = they refresh
 5	diuertat	diverto, divertere, diverti, diversus = he/she/it may separate	=>	diverto, divertere, diverti, diversus = he/she/it may turn aside
 5	mediata	medio, mediare, mediavi, mediatus = (having been) halved	=>	medio, mediare, mediavi, mediatus = having been in the middle
-5	causatam	causor, causari, causatus sum = having alleged an excuse	=>	causor, causari, causatus sum = having accused
+5	causatam	causor, causari, causatus sum = having alleged an excuse	=>	causo, causare, causavi, causatus = (having been) caused
 5	immobilitate	immobilitas, immobilitatis = by/with/from the insensibility	=>	immobilitas, immobilitatis = by/with/from the immovability
 5	diiudicanda	dijudico, dijudicare, dijudicavi, dijudicatus = (needing) to be decided	=>	dijudico, dijudicare, dijudicavi, dijudicatus = (needing) to be judged
 5	rationabilia	rationabilis, rationabile = rational	=>	rationabilis, rationabile = reasonable
@@ -2212,7 +2212,7 @@
 3	expeditam	expedio, expedire, expedivi, expeditus = (having been) disengaged	=>	expedio, expedire, expedivi, expeditus = having been expedient
 3	separabiles	separabilis = dividing	=>	separabilis = separating
 3	nutritione	nutrition = at/in suckle.ing breast feed	=>	nutrition = at/in nourishing
-3	causabatur	causor, causari, causatus sum = he/she/it was alleging an excuse	=>	causor, causari, causatus sum = he/she/it was accusing
+3	causabatur	causor, causari, causatus sum = he/she/it was alleging an excuse	=>	causo, causare, causavi, causatus = he/she/it was being caused
 3	corrumperet	corrumpo, corrumpere, corrupi, corruptus = he/she/it would spoil	=>	corrumpo, corrumpere, corrupi, corruptus = he/she/it would corrupt
 3	corrumpentis	corrumpo, corrumpere, corrupi, corruptus = spoiling	=>	corrumpo, corrumpere, corrupi, corruptus = corrupting
 3	admiratur	admiror, admirari, admiratus sum = he/she/it admires	=>	admiror, admirari, admiratus sum = he/she/it wonders at
@@ -2296,7 +2296,7 @@
 3	refectioni	refectio, refectionis = to/for the restoration	=>	refectio, refectionis = to/for the refreshment
 3	reficitur	reficio, reficere, refeci, refectus = he/she/it is (being) rebuilded	=>	reficio, reficere, refeci, refectus = he/she/it is (being) refreshed
 3	persistendum	sisto, sistere, stiti, status = (needing) to be stopped	=>	persisto, persistere, perstiti = (needing) to be persisted
-3	causatas	causor, causari, causatus sum = having alleged an excuse	=>	causor, causari, causatus sum = having accused
+3	causatas	causor, causari, causatus sum = having alleged an excuse	=>	causo, causare, causavi, causatus = (having been) caused
 3	nutriendi	nutrio, nutrire, nutrivi, nutritus = of suckle.ing breast feed	=>	nutrio, nutrire, nutrivi, nutritus = of nourishing
 3	occupata	occupo, occupare, occupavi, occupatus = (having been) seized	=>	occupo, occupare, occupavi, occupatus = (having been) captured
 3	abusu	abutor, abuti, abusus sum = to waste	=>	abutor, abuti, abusus sum = to misuse
@@ -3019,7 +3019,7 @@
 2	peragendum	perago, peragere, peregi, peractus = (needing) to be disturbed	=>	perago, peragere, peregi, peractus = (needing) to be finished
 2	laesiuo	laesiuus = striking	=>	laesiuus = hurting
 2	reconciliandum	reconcilio, reconciliare, reconciliavi, reconciliatus = (needing) to be restored	=>	reconcilio, reconciliare, reconciliavi, reconciliatus = (needing) to be reconciled
-2	causatos	causor, causari, causatus sum = having alleged an excuse	=>	causor, causari, causatus sum = having accused
+2	causatos	causor, causari, causatus sum = having alleged an excuse	=>	causo, causare, causavi, causatus = (having been) caused
 2	contulisset	confero, conferre, contuli, collatus = he/she/it would have brought together	=>	confero, conferre, contuli, collatus = he/she/it would have conferred
 2	cessisse	cedo, cedere, cessi, cessus = to have gone	=>	cedo, cedere, cessi, cessus = to have yielded
 2	adimpleret	adimpleo, adimplere, adimplevi, adimpletus = he/she/it would fill up	=>	adimpleo, adimplere, adimplevi, adimpletus = he/she/it would fulfill
@@ -3062,7 +3062,7 @@
 2	denudatam	denudo, denudare, denudavi, denudatus = (having been) striped	=>	denudo, denudare, denudavi, denudatus = (having been) stripped
 2	studeamus	studeo, studere, studui = we may desire	=>	studeo, studere, studui = we may strive
 2	potatione	potation = at/in drinking	=>	potation = at/in giving to drink
-2	causatarum	causor, causari, causatus sum = having alleged an excuse	=>	causor, causari, causatus sum = having accused
+2	causatarum	causor, causari, causatus sum = having alleged an excuse	=>	causo, causare, causavi, causatus = (having been) caused
 2	admiramur	admiror, admirari, admiratus sum = we admire	=>	admiror, admirari, admiratus sum = we wonder at
 2	subtrahendi	subtraho, subtrahere, subtraxi, subtractus = of carrying off	=>	subtraho, subtrahere, subtraxi, subtractus = of withdrawing
 2	consequemur	consequor, consequi, consecutus sum = we will follow	=>	consequor, consequi, consecutus sum = we will follow / obtain
@@ -4850,7 +4850,7 @@
 1	concedentibus	concedo, concedere, concessi, concessus = relinquishing up	=>	concedo, concedere, concessi, concessus = granting
 1	tractatores	tractator = the drawers (as the subject)	=>	tractator = the handlers (as the subject)
 1	similetur	similo, similare, similavi, similatus = he/she/it may be imitated	=>	similo, similare, similavi, similatus = he/she/it may be made like
-1	causatorum	causor, causari, causatus sum = having alleged an excuse	=>	causor, causari, causatus sum = having accused
+1	causatorum	causor, causari, causatus sum = having alleged an excuse	=>	causo, causare, causavi, causatus = (having been) caused
 1	instruendam	instruo, instruere, instruxi, instructus = (needing) to be constructed	=>	instruo, instruere, instruxi, instructus = (needing) to be instructed
 1	iluminatio	illuminatio, illuminationis = the glory (as the subject)	=>	illuminatio, illuminationis = the illumination (as the subject)
 1	pronunciat	nuncio, nunciare, nunciavi, nunciatus = he/she/it announces	=>	pronuncio, pronunciare, pronunciavi, pronunciatus = he/she/it proclaims
@@ -4915,7 +4915,7 @@
 1	sortiebatur	sortior, sortiri, sortitus sum = he/she/it was casting or draw lots	=>	sortior, sortiri, sortitus sum = he/she/it was obtaining by lot
 1	potandus	poto, potare, potavi, potus = (needing) to be drunk	=>	poto, potare, potavi, potus = (needing) to be given to drink
 1	doleatis	doleo, dolere, dolui, dolitus = you all may hurt	=>	doleo, dolere, dolui, dolitus = you all may grieve
-1	causarentur	causor, causari, causatus sum = they would allege an excuse	=>	causor, causari, causatus sum = they would accuse
+1	causarentur	causor, causari, causatus sum = they would allege an excuse	=>	causo, causare, causavi, causatus = they would be caused
 1	detrimentis	detrimentum, detrimenti = to/for the diminishments	=>	detrimentum, detrimenti = to/for the losses
 1	regenerat	genero, generare, generavi, generatus = he/she/it begets	=>	regenero, regenerare, regeneravi, regeneratus = he/she/it begets again
 1	curandae	curo, curare, curavi, curatus = (needing) to be taken care of	=>	curo, curare, curavi, curatus = (needing) to be taken care of / healed
