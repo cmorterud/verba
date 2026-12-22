@@ -308,6 +308,24 @@ async function main() {
     await noSideScroll(pg, "Psalm 23");
   }, { phone: true });
 
+  await check("reader: the Confessions show a section's English the same way", async (pg) => {
+    await pg.goto(BASE + "confessions/10/");
+    await pg.waitForSelector("#cText .enb");
+    assert(!(await pg.locator("#cText .entr").count()), "English shows before it is asked for");
+    const btn = pg.locator("#cText #s38 .enb");
+    assert(await btn.getAttribute("aria-label") === "English for section 38", "the button doesn't name its section");
+    await btn.click();
+    await pg.waitForFunction(() => /^Too late loved I Thee/.test((document.querySelector("#cText #s38 + .entr") || {}).textContent || ""));
+    assert(await pg.locator("#cText .entr").count() === 1, "more than one section opened");
+    await btn.click();
+    assert(!(await pg.locator("#cText .entr").count()), "the English doesn't hide");
+    await pg.click("#cNext");
+    await pg.waitForFunction(() => document.getElementById("cText").dataset.book === "11" && document.querySelector("#cText #s1 .enb"));
+    await pg.click("#cText #s1 .enb");
+    await pg.waitForFunction(() => /^Lord, since eternity is Thine/.test((document.querySelector("#cText #s1 + .entr") || {}).textContent || ""));
+    await noSideScroll(pg, "Confessions, book 11");
+  }, { phone: true });
+
   await check("flashcards: a word saved from the popup comes up in the deck with its verse, and can be removed", async (pg) => {
     await pg.goto(BASE + "bible/ps/22/");
     await pg.waitForSelector("#rText .w");

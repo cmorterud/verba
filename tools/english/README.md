@@ -34,3 +34,44 @@ The scans' text is raw OCR, so its misreadings count against the match. Everythi
 - **`corrections.json`**: typing slips in 751 verses, such as "cursh" for "crush" (Genesis 3:15) and "Sabbath" for "Sabaoth" (Romans 9:29). Most are places where all four printings agree on another word (`compare_scan.py --fixes`). The rest are plain misspellings, and slips that three printings show, picked by hand.
 
 Challoner's notes, the chapter summaries and the book introductions are left out. Smaller slips may remain where the scans don't agree.
+
+# The English beside the Confessions
+
+`confessions/en/<book>.json` holds E. B. Pusey's translation (1838), one piece of English for each of the 453 numbered sections of the Latin. It keeps close to the Latin's wording. The reader shows it only when asked.
+
+```sh
+python3 -I tools/english/build_confessions.py      # confessions/en/, from the source below
+python3 -I tools/english/compare_confessions.py    # against six scanned printings, and their section numbers
+```
+
+## Where the text comes from
+
+- File: <https://archive.org/download/theconfessionsof03296gut/tcosa10.txt>, SHA-256 `d2eaa086a13ebbfe06688646ce6c755c5787195579424b9dafc255f2bdf61ba5`. The build stops if the file changes.
+- It is Project Gutenberg's etext 3296 (2001), a volunteer's transcription. It names Pusey as the translator and says it was made from the Chatto & Windus edition of 1921.
+- The site's pages don't use Project Gutenberg's name, and none of the file's own header, notes or licence text is copied.
+
+## Why it is in the public domain
+
+Pusey's translation was published at Oxford in 1838, and he died in 1882. The transcription's own source, of 1921, is also older than 1931, before which everything published in the United States is out of copyright there. `compare_confessions.py` checks that the text is Pusey's, against scans at the Internet Archive:
+
+| Printing | Words in the same place |
+|---|---|
+| [J. H. Parker, Oxford, 1838](https://archive.org/details/confessionsofsau00auguuoft), the first edition | 98.7% |
+| [the same](https://archive.org/details/ofsau00auguconfessionsrich), a second scan (it has title pages of 1838 and 1842) | 98.4% |
+| [the same](https://archive.org/details/confessionsofsau01augu), a third scan | 97.3% |
+| [J. H. Parker, Oxford, 1853](https://archive.org/details/confessionssaug02augugoog) | 95.2% |
+| [James Parker, Oxford, 1876](https://archive.org/details/confessionsrevfr00auguuoft) | 97.8% |
+| [J. M. Dent, London, 1907](https://archive.org/details/confessionsofsta02augu) (a later reprint) | 98.7% |
+
+The scans' text is raw OCR, so its misreadings count against the match.
+
+## How it is lined up with the Latin
+
+- The printed copies number the sections as the Latin on the site does. The transcription leaves the numbers out, but starts a new paragraph at each section. `build_confessions.py` counts the paragraphs and lists the exceptions (`GOES_ON`, `STARTS`).
+- `compare_confessions.py` looks for each section's number in the scans: 446 of the 453 stand at the section's first words in at least two printings. The other seven (3.11, 8.1, 8.12, 10.1, 11.11, 12.19 and 13.23) are misprinted, misread or missing there, and were placed by the Latin.
+- The first and last words of every section were then read beside the Latin's. At seven places Pusey begins a section a sentence or more away from where the Latin does. The English is divided there as the Latin is (`MOVED`).
+- No section is without its English.
+
+## What is changed
+
+`confessions-corrections.json` holds 170 corrections in 140 sections. They are typing slips, such as "malicious birth" for "malicious mirth" (3.6), "often" for "ten" and "to" for "lo", mostly where at least four of the six scans agree on another word. The transcription's modern spellings ("show" for "shew") are kept. Pusey's notes and Scripture references are not in it. Smaller slips may remain.

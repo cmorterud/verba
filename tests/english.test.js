@@ -1,5 +1,5 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-// bible/en/: the English beside each Latin verse (tools/english/build_douay.py).
+// bible/en/ and confessions/en/: the English beside each Latin verse and section (tools/english/).
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
@@ -40,4 +40,29 @@ test("english: verses beside the Latin they translate, also where the two number
   assert.match(at("ps", "113:9"), /^Not to us, O Lord/);                    // Non nobis Domine
   assert.match(at("job", "25:2"), /^Power and terror are with him/);         // from the 1914 printing
   assert.match(at("gn", "3:15"), /she shall crush thy head/);               // a typing slip put right
+});
+
+const confEn = Array.from({ length: 13 }, (_, i) => read(`confessions/en/${i + 1}.json`));
+test("english: every section of the Confessions has its English, and nothing else is there", () => {
+  let n = 0;
+  confEn.forEach((en, i) => {
+    const latin = read(`confessions/${i + 1}.json`).caps.flatMap((cap) => cap.secs.map(([s]) => String(s)));
+    assert.deepEqual(Object.keys(en), latin, `book ${i + 1}`);
+    n += latin.length;
+    for (const k in en) assert.ok(en[k].length > 100 && !/\d|\.\.\.|[[\]<>]|\s\s|^\s|\s$|Gutenberg/.test(en[k]), `${i + 1}.${k}: ${en[k]}`);
+  });
+  assert.equal(n, read("confessions/en/index.json").sections);
+});
+test("english: sections of the Confessions beside the Latin they translate", () => {
+  const at = (b, s) => confEn[b - 1][s];
+  assert.match(at(1, 1), /^Great art Thou, O Lord, and greatly to be praised/);
+  assert.match(at(1, 27), /^Bear with me, my God/);                         // after the verse quoted in 26
+  assert.match(at(2, 4), /^but I, poor wretch, foamed/);                    // Sed efferbui miser
+  assert.match(at(7, 17), /^And I beheld the other things below Thee/);     // Et inspexi caetera infra te
+  assert.match(at(8, 12), /^Thus with the baggage of this present world/);  // Ita sarcina saeculi
+  assert.match(at(8, 29), /Take up and read/);                              // Tolle, lege
+  assert.match(at(10, 38), /^Too late loved I Thee/);                       // Sero te amavi
+  assert.match(at(10, 59), /^To wish, namely, to be feared and loved/);     // timeri et amari velle
+  assert.match(at(13, 53), /so shall it be opened\. Amen\.$/);
+  assert.match(at(3, 6), /malicious mirth/);                                // a typing slip put right
 });
