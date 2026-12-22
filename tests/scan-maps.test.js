@@ -36,3 +36,17 @@ test("scan maps: John 1:1 is placed word by word on one line of the 1914 Vulgate
   // left to right along the first line
   assert.ok(boxes[0][1] < boxes[1][1] && boxes[1][1] < boxes[2][1]);
 });
+
+test("scan maps: packed for the published site (scanmap.js) and unpacked, every map is the same", () => {
+  const { pack, unpack } = require("../scanmap.js"), fs = require("fs"), path = require("path");
+  let n = 0;
+  for (const text of T.NAMES) for (const { id } of T.readJSON(`${text}/scan/index.json`).scans) {
+    for (const f of fs.readdirSync(path.join(T.ROOT, text, "scan", id))) {
+      const map = T.readJSON(`${text}/scan/${id}/${f}`);
+      // through JSON, as the page gets it
+      if (JSON.stringify(unpack(JSON.parse(JSON.stringify(pack(map))))) !== JSON.stringify(map)) assert.fail(`${text}/scan/${id}/${f} doesn't come back the same`);
+      n++;
+    }
+  }
+  assert.ok(n > 1900, `${n} maps`);
+});
