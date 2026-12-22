@@ -145,14 +145,14 @@ Two things to know:
 Every change to the transcription's words is written down:
 
 - **[`summa-corrections.json`](summa-corrections.json)**: 4,458 corrections in 3,436 paragraphs, each with the words before and after. They are the places where the scans of the dated printing agree on other words than the transcription: at least three scans of a volume that has five, or two where there are fewer. About a fifth are "It seems" for "It would seem". Where a whole passage was reworded, it is replaced as one piece.
-- **[`summa-by-hand.json`](summa-by-hand.json)**: 420 more, read from the scans' text one at a time: every other place where the text had words that no dated scan has.
+- **[`summa-by-hand.json`](summa-by-hand.json)**: 436 more, read from the scans' text one at a time: every other place where the text had words that no dated scan has.
 - **Added** (`ADDED` in [`build_summa.py`](build_summa.py)): the third objection of I, 76, 3 and the prologue of II-II, which the printings have and the transcription lacks.
 - **Left out** (`LEFT_OUT`): the reply to the third objection in III, 22, 2 and in II-II, 184, 5, which the printings of 1913 and 1922 don't have.
 - Footnotes and marks of italics are left out. A few words in square brackets, such as "[not]", are the transcriber's or the translators' own additions.
 
 ## What still differs from the old printings
 
-After the corrections, every word of the text was looked for in all the dated scans of its volume. In 3,650 places, out of about 2 million words, no scan has the word there. **[`summa-not-in-scans.json`](summa-not-in-scans.json)** lists them all. They were sorted, and those that are not plainly references were read against the scans' text. What is left is of these kinds, and none is a rewording:
+After the corrections, every word of the text was looked for in all the dated scans of its volume. In 3,635 places, out of about 2 million words, no scan has the word there. **[`summa-not-in-scans.json`](summa-not-in-scans.json)** lists them all. They were sorted, and those that are not plainly references were read against the scans' text. What is left is of these kinds, and none is a rewording:
 
 - **References**, about 3,200 places: "Isa." for "Isaias", "Phys." for "Physic.", and the book, letter or canon by name where the old printings have "loc. cit." or give it in a footnote. The numbers in the references also follow the later printing. They were not checked one by one.
 - **Greek and Latin words**, about 215: the old printings have the Greek in Greek letters, which the scans' OCR can't read.
@@ -238,7 +238,7 @@ Two things to know:
 Every change to the transcription's words is written down:
 
 - **[`summa-corrections.json`](summa-corrections.json)**: 4,458 corrections in 3,436 paragraphs, each with the words before and after. They are the places where the scans of the dated printing agree on other words than the transcription: at least three scans of a volume that has five, or two where there are fewer. About a fifth are "It seems" for "It would seem". Where a whole passage was reworded, it is replaced as one piece.
-- **[`summa-by-hand.json`](summa-by-hand.json)**: 420 more, read from the scans' text one at a time: every other place where the text had words that no dated scan has.
+- **[`summa-by-hand.json`](summa-by-hand.json)**: 436 more, read from the scans' text one at a time: every other place where the text had words that no dated scan has.
 - **Added** (`ADDED` in [`build_summa.py`](build_summa.py)): the third objection of I, 76, 3 and the prologue of II-II, which the printings have and the transcription lacks.
 - **Left out** (`LEFT_OUT`): the reply to the third objection in III, 22, 2 and in II-II, 184, 5, which the printings of 1913 and 1922 don't have.
 - Footnotes and marks of italics are left out. A few words in square brackets, such as "[not]", are the transcriber's or the translators' own additions.
