@@ -45936,9 +45936,9 @@
    2889
   ],
   "ocr": "cæpisset,",
-  "reading": "cæpisset,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "cœpisset,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "printed with œ",
   "dispute": "2Rg 5:4"
  },
  {
@@ -51501,9 +51501,9 @@
    3484
   ],
   "ocr": "cæpisset:",
-  "reading": "cæpisset:",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "cœpisset:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "printed with œ",
   "dispute": "3Rg 14:21"
  },
  {
@@ -66130,9 +66130,9 @@
    2703
   ],
   "ocr": "Cæperunt",
-  "reading": "Cæperunt",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "Cœperunt",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "printed with œ",
   "dispute": "2Par 29:17"
  },
  {
@@ -66144,9 +66144,9 @@
    2879
   ],
   "ocr": "cæperant",
-  "reading": "cæperant",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "cœperant",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "printed with œ",
   "dispute": "2Par 29:17"
  },
  {
@@ -66171,9 +66171,9 @@
    901
   ],
   "ocr": "cæperunt",
-  "reading": "cæperunt",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "cœperunt",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "printed with œ",
   "dispute": "2Par 29:27"
  },
  {
@@ -72400,9 +72400,9 @@
    1884
   ],
   "ocr": "Cæpit",
-  "reading": "Cæpit",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "Cœpit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "printed with œ",
   "dispute": "Tob 10:3"
  },
  {
@@ -174363,9 +174363,9 @@
    2899
   ],
   "ocr": "cæpit",
-  "reading": "cæpit",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "cœpit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "printed with œ",
   "dispute": "1Mcc 5:31"
  },
  {
@@ -189704,9 +189704,9 @@
    2706
   ],
   "ocr": "cæpit",
-  "reading": "cæpit",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "cœpit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "printed with œ",
   "dispute": "Mt 26:74"
  },
  {
@@ -214126,9 +214126,9 @@
    1467
   ],
   "ocr": "cæpissem",
-  "reading": "cæpissem",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "cœpissem",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "printed with œ",
   "dispute": "Act 11:15"
  },
  {
@@ -224909,9 +224909,9 @@
    1603
   ],
   "ocr": "n",
-  "reading": "pondus",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "second A box covers margin con-(templans,) and main-text homo",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "a margin note (pondus contemplans), not part of the verse",
   "dispute": "2Cor 4:16",
   "rekeyed_from": {
    "bbox": [
@@ -241319,9 +241319,9 @@
    834
   ],
   "ocr": "Christo",
-  "reading": "formata",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "box 1 spans margin 'formata / Christo'; ad-/hæreamus, carries a comma",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "a margin note (Fide formata Christo adhæreamus), not part of the verse",
   "dispute": "1Jo 3:24",
   "rekeyed_from": {
    "bbox": [
@@ -259573,5 +259573,88 @@
   "by": "Claude Opus 5.6 (read from the page image)",
   "note": "the letter-swap rule had made it insulis",
   "dispute": "Act 15:21"
+ },
+ {
+  "leaf": 1133,
+  "bbox": [
+   648,
+   2561,
+   818,
+   2602
+  ],
+  "ocr": "cæpero,",
+  "reading": "cœpero,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "printed with œ",
+  "dispute": "Rom 15:24"
+ },
+ {
+  "leaf": 1094,
+  "bbox": [
+   243,
+   2711,
+   395,
+   2793
+  ],
+  "ocr": "resi",
+  "reading": "reversi",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Act 5:22"
+ },
+ {
+  "leaf": 1146,
+  "bbox": [
+   391,
+   3199,
+   447,
+   3240
+  ],
+  "ocr": "I6.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the number of chapter 16",
+  "dispute": "1Cor 15:58"
+ },
+ {
+  "leaf": 242,
+  "bbox": [
+   809,
+   1371,
+   987,
+   1419
+  ],
+  "ocr": "cæptam",
+  "reading": "cœptam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "printed with œ",
+  "dispute": "Jdc 19:27"
+ },
+ {
+  "leaf": 244,
+  "bbox": [
+   1391,
+   3000,
+   1600,
+   3054
+  ],
+  "ocr": "cæperint,",
+  "reading": "cœperint,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "printed with œ",
+  "dispute": "Jdc 21:22"
+ },
+ {
+  "leaf": 276,
+  "bbox": [
+   1561,
+   2029,
+   1820,
+   2083
+  ],
+  "ocr": "cæperimus:",
+  "reading": "cœperimus:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "printed with œ",
+  "dispute": "1rg 29:4"
  }
 ]
