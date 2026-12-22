@@ -365,6 +365,20 @@ async function main() {
     await noSideScroll(pg, "Psalm 23");
   }, { phone: true });
 
+  await check("reader: the Summa shows a paragraph's English, and the Supplement offers none", async (pg) => {
+    await pg.goto(BASE + "summa/ia/2/");
+    await pg.waitForSelector("#sText .enb");
+    const btn = pg.locator('#sText [data-k="a3.r"] .enb');
+    assert(/^English for article 3, Resp\./.test(await btn.getAttribute("aria-label")), "the button doesn't name its paragraph");
+    await btn.click();
+    await pg.waitForFunction(() => /can be proved in five ways/.test((document.querySelector('#sText [data-k="a3.r"] + .entr') || {}).textContent || ""));
+    await btn.click();
+    assert(!(await pg.locator("#sText .entr").count()), "the English doesn't hide");
+    await pg.goto(BASE + "summa/suppl/1/");
+    await pg.waitForSelector("#sText .w");
+    assert(!(await pg.locator("#sText .enb").count()), "the Supplement has buttons but no English");
+  });
+
   await check("reader: the Confessions show a section's English the same way", async (pg) => {
     await pg.goto(BASE + "confessions/10/");
     await pg.waitForSelector("#cText .enb");

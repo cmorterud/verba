@@ -1,5 +1,5 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-// bible/en/ and confessions/en/: the English beside each Latin verse and section (tools/english/).
+// bible/en/, confessions/en/ and summa/en/: the English beside each Latin verse, section and paragraph (tools/english/).
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
@@ -65,4 +65,48 @@ test("english: sections of the Confessions beside the Latin they translate", () 
   assert.match(at(10, 59), /^To wish, namely, to be feared and loved/);     // timeri et amari velle
   assert.match(at(13, 53), /so shall it be opened\. Amen\.$/);
   assert.match(at(3, 6), /malicious mirth/);                                // a typing slip put right
+});
+
+const summaIndex = read("summa/en/index.json");
+const summaParts = ["ia", "iaiiae", "iiaiiae", "iiia"];
+test("english: the Summa's paragraphs have their English, but for those listed, and nothing else is there", () => {
+  let have = 0, latin = 0;
+  for (const part of read("summa/index.json").parts.filter((p) => summaParts.includes(p.id))) for (const [q] of part.qs) {
+    const la = read(`summa/${part.id}/${q}.json`), en = read(`summa/en/${part.id}-${q}.json`);
+    const keys = [...(la.intro ? ["i"] : []), ...la.arts.flatMap((a) => a.secs.map(([k]) => `a${a.n}.${k}`))];
+    const listed = keys.filter((k) => { const [a, s] = k === "i" ? ["", "i"] : k.slice(1).split(/\.(.*)/); return (summaIndex.missing[`${part.id}-${q}${a && "-" + a}`] || []).includes(s); });
+    assert.deepEqual(keys.filter((k) => !en[k]), listed, `${part.id} ${q}`);
+    for (const k in en) {
+      assert.ok(keys.includes(k), `${part.id} ${q} ${k} is no paragraph of the Latin`);
+      assert.ok(!/[<>_*]|\[\*|  |^\s|\s$|Gutenberg/.test(en[k]), `${part.id} ${q} ${k}: ${en[k]}`);
+    }
+    have += keys.length - listed.length; latin += keys.length;
+  }
+  assert.equal(have, summaIndex.sections);
+  assert.equal(latin, summaIndex.latin);
+  assert.ok(latin - have < 40, "paragraphs without English");
+});
+test("english: a reply of the Summa answers the same objection in both languages", () => {
+  // where one of the two misprints the number, or leaves out a reply: read by hand
+  const misprints = ["iaiiae-81-3-ad2", "iiaiiae-41-1-ad2", "iiaiiae-79-3-ad1", "iiia-50-3-ad3", "iiia-79-4-ad2"];
+  const nth = ["primum", "secundum", "tertium", "quartum", "quintum"];
+  for (const part of summaParts) for (const [q] of read("summa/index.json").parts.find((p) => p.id === part).qs) {
+    const en = read(`summa/en/${part}-${q}.json`);
+    for (const a of read(`summa/${part}/${q}.json`).arts) for (const [k, t] of a.secs) {
+      const la = /^Ad (\w+)(?: ergo)? dicendum/.exec(t), e = /^Reply Obj\. (\d)\b/.exec(en[`a${a.n}.${k}`] || "");
+      if (la && e && nth.includes(la[1]) && !misprints.includes(`${part}-${q}-${a.n}-${k}`)) assert.equal(+e[1], nth.indexOf(la[1]) + 1, `${part} ${q}, ${a.n}, ${k}`);
+    }
+  }
+});
+test("english: paragraphs of the Summa beside the Latin they translate, in the old printings' words", () => {
+  const at = (q, k) => read(`summa/en/${q}.json`)[k];
+  assert.match(at("ia-0", "i"), /^Because the doctor of Catholic Truth/);     // Quia catholicae veritatis doctor
+  assert.match(at("ia-2", "a3.r"), /^I answer that, The existence of God can be proved in five ways/);
+  assert.match(at("ia-76", "a3.o2"), /the embryo is an animal before it is a man/);   // left out of the transcription
+  assert.match(at("iaiiae-94", "a2.r"), /good is to be done and ensued/);
+  assert.match(at("iiaiiae-0", "i"), /^After the general treatise of virtues and vices/);   // the same
+  assert.match(at("iiaiiae-184", "a5.ad2"), /intention of reaching perfection\.$/);
+  assert.ok(!at("iiaiiae-184", "a5.ad3"));                                    // added in 1934
+  assert.match(at("iiaiiae-187", "a1.r"), /The opinion of these persons is confuted/);   // reworded in 1934
+  assert.match(at("iiia-1", "a1.sc"), /^On the contrary, It would seem most fitting/);
 });
