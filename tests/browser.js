@@ -289,7 +289,7 @@ async function main() {
     await pg.waitForTimeout(700);
     const [bottom, top] = await pg.evaluate(() => [document.querySelector('#rText [data-k="1:5"]').getBoundingClientRect().bottom, document.getElementById("pop").getBoundingClientRect().top]);
     assert(bottom <= top, `the verse ends at ${bottom}, the popup starts at ${top}`);
-  }, { width: 390, height: 844 });
+  }, { phone: true });
 
   await check("reader: English shows a verse's translation under it, and hides it again", async (pg) => {
     await pg.goto(BASE + "bible/ps/22/");
@@ -306,7 +306,7 @@ async function main() {
     await pg.click("#rNext");
     await pg.waitForSelector('#rText [data-k="23:1"] .enb');
     await noSideScroll(pg, "Psalm 23");
-  }, { width: 390, height: 844 });
+  }, { phone: true });
 
   await check("flashcards: a word saved from the popup comes up in the deck with its verse, and can be removed", async (pg) => {
     await pg.goto(BASE + "bible/ps/22/");
