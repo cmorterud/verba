@@ -495,9 +495,25 @@
     return [];
   };
 
+  // A Roman numeral printed in capitals (Psalmus David. XLVI., in III Metaphysicae): its value, or 0.
+  // D and M begin too few numbers in these texts to outweigh the abbreviations (D. T., M. Augustinus).
+  const ROMAN = /^(?:C{1,4}|CD)?(?:XC|XL|IL|L?X{0,4})(?:IX|IV|V?I{0,4})$/;
+  const DIGIT = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500 };
+  function romanValue(input) {
+    const t = String(input).replace(/[^\p{L}]+$/u, "");
+    if (!t || !ROMAN.test(t)) return 0;
+    return [...t].reduce((n, c, i) => n + (DIGIT[c] < (DIGIT[t[i + 1]] || 0) ? -DIGIT[c] : DIGIT[c]), 0);
+  }
+
   Engine.prototype.analyze = function (input) {
     const w = norm(input);
     if (!w) return [];
+    const value = romanValue(input);
+    if (value) {
+      const orig = String(input).replace(/[^\p{L}]+$/u, "");
+      const u = { id: "roman" + value, form: w, orig, pos: "NUM", a: { case: "X", num: "X", gender: "X", sort: "CARD" }, f: flagsObj("XXXAX"), mean: `${value}; the number ${value} in Roman numerals;` };
+      return [{ u, score: 100 }];
+    }
     let res = this.analyzeCore(w);
     // a Bible name is only itself: no misspelling, prefix or suffix of one (Ahicam is not from Ahias)
     if (!res.length) {
@@ -556,10 +572,13 @@
     };
     const own = plain.some((r) => r.score >= 62);
     for (const r of res) {
-      if (r.enclitic) { if (own && ["que", "ne", "ue", "cumque"].includes(r.enclitic.text)) r.score -= 20; continue; }
+      if (r.enclitic) {
+        if (own && ["que", "ne", "ue", "cumque"].includes(r.enclitic.text)) r.score -= 20;
+      }
       if (!r.e) continue;
       for (const [to, forms, by] of this.yields[r.e.id] || []) {
-        if (forms.length && !forms.includes(w)) continue;
+        // a reading with an ending split off (sua + -ve) steps back only where the whole word is named: suavis, undecumque
+        if ((forms.length || r.enclitic) && !forms.includes(w)) continue;
         if (to.length && !to.some((id) => has.has(id))) continue;
         r.back = true; // tools/tags/refresh.js drops a context tag that names it
         r.score = by ? r.score - by : to.length ? Math.min(r.score, best(to, r.x) - 30) : r.score - 40;

@@ -1,0 +1,1593 @@
+1592 of 89693 distinct words changed (27088 uses)
+2120	i	eo, ire, ivi, itus = (you) go!	=>	I = 1
+1811	materia	materia, materiae = the wood (as the subject)	=>	materia, materiae = the matter (as the subject)
+1386	ii	is, ea, id = they	=>	II = 2
+984	iii	-	=>	III = 3
+980	iu	-	=>	IV = 4
+729	materiam	materia, materiae = the wood (as the object)	=>	materia, materiae = the matter (as the object)
+650	materiae	materia, materiae = of the wood	=>	materia, materiae = of the matter
+500	diuersa	diversus, diversa, diversum = opposite	=>	diversus, diversa, diversum = different
+432	generis	gener, generi = to/for the son-in-laws	=>	genus, generis = of the kind
+408	uii	-	=>	VII = 7
+404	uiii	viium = at/in plaiting	=>	VIII = 8
+399	diuersis	diversus, diversa, diversum = opposite	=>	diversus, diversa, diversum = different
+354	ueniale	venialis = favor	=>	venialis, veniale = venial
+317	diuersas	diversus, diversa, diversum = opposite	=>	diversus, diversa, diversum = different
+299	meritum	mereo, merere, merui, meritus = (having been) earned	=>	meritum, meriti = the merit (as the subject)
+266	diuersae	diversus, diversa, diversum = opposite	=>	diversus, diversa, diversum = different
+247	confessio	confessio, confessionis = the confession (as the subject)	=>	confessio, confessionis = the confession / praise (as the subject)
+246	xii	-	=>	XII = 12
+246	intelligibiles	intelligibilis = understanding	=>	intelligibilis, intelligibile = intelligible
+232	comparationem	comparatio, comparationis = the construction (as the object)	=>	comparatio, comparationis = the comparison (as the object)
+218	responsio	sponsio, sponsionis = the solemn promise (as the subject)	=>	responsio, responsionis = the answer (as the subject)
+206	intelligibilia	intelligibilis = understanding	=>	intelligibilis, intelligibile = intelligible
+202	subsistens	subsisto, subsistere, substiti = halting	=>	subsisto, subsistere, substiti = remaining / subsisting
+195	determinata	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+192	determinatum	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+165	intelligibilis	intelligibilis = understanding	=>	intelligibilis, intelligibile = intelligible
+164	ingressus	ingredior, ingredi, ingressus sum = having entered	=>	ingressus, ingressus = the entry (as the subject)
+163	comparatione	comparatio, comparationis = by/with/from the construction	=>	comparatio, comparationis = by/with/from the comparison
+160	diuersos	diversus, diversa, diversum = opposite	=>	diversus, diversa, diversum = different
+159	lignum	lignum, ligni = the wood (as the subject)	=>	lignum, ligni = the wood / tree (as the subject)
+152	uenialia	venialis = favor	=>	venialis, veniale = venial
+150	innocentiae	innocentia, innocentiae = of the harmlessness	=>	innocentia, innocentiae = of the innocence
+149	confessionem	confessio, confessionis = the confession (as the object)	=>	confessio, confessionis = the confession / praise (as the object)
+142	ligna	lignum, ligni = the woods (as the subject)	=>	lignum, ligni = the woods / trees (as the subject)
+138	transit	transeo, transire, transivi, transitus = he/she/it goes over	=>	transeo, transire, transivi, transitus = he/she/it passes
+136	intelligibile	intelligibilis = understanding	=>	intelligibilis, intelligibile = intelligible
+132	diuersi	diversus, diversa, diversum = opposite	=>	diversus, diversa, diversum = different
+129	intelligibilem	intelligibilis = understanding	=>	intelligibilis, intelligibile = intelligible
+128	foederis	foedus, foederis = of the treaty	=>	foedus, foederis = of the covenant
+127	processio	cessio, cessionis = the surrendering (as the subject)	=>	processio, processionis = the going forth (as the subject)
+125	transire	transeo, transire, transivi, transitus = to go over	=>	transeo, transire, transivi, transitus = to pass
+124	firmamentum	firmamentum, firmamenti = the support (as the subject)	=>	firmamentum, firmamenti = the firmament / support (as the subject)
+124	determinatur	determino, determinare, determinavi, determinatus = he/she/it is (being) delimited	=>	determino, determinare, determinavi, determinatus = he/she/it is (being) settled
+122	meriti	mereo, merere, merui, meritus = (having been) earned	=>	meritum, meriti = of the merit
+118	xiii	-	=>	XIII = 13
+114	medicina	medicina, medicinae = the art of medicine (as the subject)	=>	medicina, medicinae = the remedy (as the subject)
+112	confessionis	confessio, confessionis = of the confession	=>	confessio, confessionis = of the confession / praise
+106	xxxi	-	=>	XXXI = 31
+104	parum	par, paris = equal	=>	parum, minus, minime = too little
+100	ubicumque	ubi = where	=>	ubicumque = wherever
+100	confessione	confessio, confessionis = by/with/from the confession	=>	confessio, confessionis = by/with/from the confession / praise
+97	foedus	foedus, foederis = the treaty (as the subject)	=>	foedus, foederis = the covenant (as the subject)
+93	diuersorum	diversus, diversa, diversum = opposite	=>	diversus, diversa, diversum = different
+92	fundatur	fundo, fundere, fudi, fusus = he/she/it may be poured	=>	fundo, fundare, fundavi, fundatus = he/she/it is (being) established
+90	obiectio	objectio = the throwing before (as the subject)	=>	objectio, objectionis = the objection (as the subject)
+85	ligno	lignum, ligni = to/for the wood	=>	lignum, ligni = to/for the wood / tree
+85	determinatam	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+83	codices	codex, codicis = the trunks of tree (as the subject)	=>	codex, codicis = the books (as the subject)
+82	intelligibilium	intelligibilis = understanding	=>	intelligibilis, intelligibile = intelligible
+82	successiue	succedo, succedere, successi, successus = or I climbed (or: I have climbed)	=>	successive = one after another
+80	organum	organum, organi = the organ (as the subject)	=>	organum, organi = the instrument (as the subject)
+77	medicinae	medicina, medicinae = of the art of medicine	=>	medicina, medicinae = of the remedy
+75	lignis	lignum, ligni = to/for the woods	=>	lignum, ligni = to/for the woods / trees
+75	diuersum	diversus, diversa, diversum = opposite	=>	diversus, diversa, diversum = different
+73	organo	organum, organi = to/for the organ	=>	organum, organi = to/for the instrument
+72	intelligibili	intelligibilis = understanding	=>	intelligibilis, intelligibile = intelligible
+72	subsistentes	subsisto, subsistere, substiti = halting	=>	subsisto, subsistere, substiti = remaining / subsisting
+71	l	L = Lucius	=>	L = 50
+69	transeat	transeo, transire, transivi, transitus = he/she/it may go over	=>	transeo, transire, transivi, transitus = he/she/it may pass
+68	diuersarum	diversus, diversa, diversum = opposite	=>	diversus, diversa, diversum = different
+67	diuersam	diversus, diversa, diversum = opposite	=>	diversus, diversa, diversum = different
+67	c	C = Gaius	=>	C = 100
+65	praelati	praefero, praeferre, praetuli, praelatus = (having been) carried in front	=>	praefero, praeferre, praetuli, praelatus = (having been) preferred
+64	organi	organum, organi = of the organ	=>	organum, organi = of the instrument
+64	xxii	-	=>	XXII = 22
+64	ueniali	venialis = favor	=>	venialis, veniale = venial
+62	xuiii	-	=>	XVIII = 18
+62	uenialiter	venialiter = favorly	=>	venialiter = venially
+60	determinate	determino, determinare, determinavi, determinatus = (you all) delimit!	=>	determino, determinare, determinavi, determinatus = (you all) settle!
+59	organa	organum, organi = the organs (as the subject)	=>	organum, organi = the instruments (as the subject)
+57	praelatus	praefero, praeferre, praetuli, praelatus = (having been) carried in front	=>	praefero, praeferre, praetuli, praelatus = (having been) preferred
+57	xuii	-	=>	XVII = 17
+55	comparatio	comparatio, comparationis = the construction (as the subject)	=>	comparatio, comparationis = the comparison (as the subject)
+54	transierunt	transeo, transire, transivi, transitus = they went over (or: they have gone over)	=>	transeo, transire, transivi, transitus = they passed (or: they have passed)
+54	determinat	determino, determinare, determinavi, determinatus = he/she/it delimits	=>	determino, determinare, determinavi, determinatus = he/she/it settles
+54	processionem	cessio, cessionis = the surrendering (as the object)	=>	processio, processionis = the going forth (as the object)
+53	transeunt	transeo, transire, transivi, transitus = they go over	=>	transeo, transire, transivi, transitus = they pass
+53	praefertur	praefero, praeferre, praetuli, praelatus = he/she/it is (being) carried in front	=>	praefero, praeferre, praetuli, praelatus = he/she/it is (being) preferred
+51	ingressum	ingredior, ingredi, ingressus sum = having entered	=>	ingressus, ingressus = the entry (as the object)
+49	secreta	secretus, secreta, secretum = separate	=>	secretus, secreta, secretum = secret
+49	subsistit	subsisto, subsistere, substiti = he/she/it halts	=>	subsisto, subsistere, substiti = he/she/it remains / subsists
+47	firmamento	firmamentum, firmamenti = to/for the support	=>	firmamentum, firmamenti = to/for the firmament / support
+46	salutare	saluto, salutare, salutavi, salutatus = to greet	=>	salutare, salutaris = the salvation (as the subject)
+46	determinatae	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+44	tactum	tango, tangere, tetigi, tactus = (having been) touched	=>	tactus, tactus = the touch (as the object)
+42	abominationes	abominatio, abominationis = the aversions (as the subject)	=>	abominatio, abominationis = the abominations (as the subject)
+42	determinato	determino, determinare, determinavi, determinatus = (you) delimit! (in future / as a rule)	=>	determino, determinare, determinavi, determinatus = (you) settle! (in future / as a rule)
+41	decorem	decor, decoris = the beauty looks (as the object)	=>	decor, decoris = the beauty (as the object)
+41	subsistere	subsisto, subsistere, substiti = to halt	=>	subsisto, subsistere, substiti = to remain / subsist
+41	medicinam	medicina, medicinae = the art of medicine (as the object)	=>	medicina, medicinae = the remedy (as the object)
+40	transiens	transeo, transire, transivi, transitus = going over	=>	transeo, transire, transivi, transitus = passing
+40	transibit	transeo, transire, transivi, transitus = he/she/it will go over	=>	transeo, transire, transivi, transitus = he/she/it will pass
+39	determinetur	determino, determinare, determinavi, determinatus = he/she/it may be delimited	=>	determino, determinare, determinavi, determinatus = he/she/it may be settled
+39	uenialis	venialis = favor	=>	venialis, veniale = venial
+38	organis	organum, organi = to/for the organs	=>	organum, organi = to/for the instruments
+37	nutum	nutus, nutus = the command (as the object)	=>	nutus, nutus = the nod (as the object)
+37	praelatis	praefero, praeferre, praetuli, praelatus = (having been) carried in front	=>	praefero, praeferre, praetuli, praelatus = (having been) preferred
+36	moderatur	moderor, moderari, moderatus sum = he/she/it guides	=>	moderor, moderari, moderatus sum = he/she/it controls
+36	intuitu	intueor, intueri, intuitus sum = to look	=>	intuitus, intuitus = by/with/from the look
+36	organorum	organum, organi = of the organs	=>	organum, organi = of the instruments
+36	uenialium	venialis = favor	=>	venialis, veniale = venial
+35	congregatio	congregatio, congregationis = the act of forming social group (as the subject)	=>	congregatio, congregationis = the congregation (as the subject)
+35	moderate	moderor, moderari, moderatus sum = having guided	=>	moderate = moderately
+35	processiones	cessio, cessionis = the surrenderings (as the subject)	=>	processio, processionis = the goings forth (as the subject)
+33	transiuit	transeo, transire, transivi, transitus = he/she/it went over (or: he/she/it has gone over)	=>	transeo, transire, transivi, transitus = he/she/it passed (or: he/she/it has passed)
+33	expertus	experior, experiri, expertus sum = having tested	=>	experior, experiri, expertus sum = having experienced
+33	succedit	succedo, succedere, successi, successus = he/she/it climbs	=>	succedo, succedere, successi, successus = he/she/it follows
+33	intelligibilibus	intelligibilis = understanding	=>	intelligibilis, intelligibile = intelligible
+32	ligni	lignum, ligni = of the wood	=>	lignum, ligni = of the wood / tree
+32	uariat	vario, variare, variavi, variatus = he/she/it marks with contrasting colors	=>	vario, variare, variavi, variatus = he/she/it varies
+31	decor	decor, decoris = the beauty looks (as the subject)	=>	decor, decoris = the beauty (as the subject)
+31	uariatur	vario, variare, variavi, variatus = he/she/it is (being) marked with contrasting colors	=>	vario, variare, variavi, variatus = he/she/it is (being) varied
+30	diuersus	diversus, diversa, diversum = opposite	=>	diversus, diversa, diversum = different
+30	immunis	immunis, immune = free from taxes	=>	immunis, immune = free
+29	secreto	secretus, secreta, secretum = separate	=>	secretus, secreta, secretum = secret
+29	materias	materia, materiae = the woods (as the object)	=>	materia, materiae = the matters (as the object)
+29	determinatas	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+29	determinatus	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+29	liberalis	liberalis, liberale = honorable	=>	liberalis, liberale = generous
+28	uertice	vertex, verticis = by/with/from the peak	=>	vertex, verticis = by/with/from the peak / crown of the head
+28	determinari	determino, determinare, determinavi, determinatus = to be delimited	=>	determino, determinare, determinavi, determinatus = to be settled
+27	lignorum	lignum, ligni = of the woods	=>	lignum, ligni = of the woods / trees
+27	transiret	transeo, transire, transivi, transitus = he/she/it would go over	=>	transeo, transire, transivi, transitus = he/she/it would pass
+27	euadere	evado, evadere, evasi, evasus = to evade	=>	evado, evadere, evasi, evasus = to evade / turn out
+27	innocentia	innocentia, innocentiae = the harmlessness (as the subject)	=>	innocentia, innocentiae = the innocence (as the subject)
+26	abominatio	abominatio, abominationis = the aversion (as the subject)	=>	abominatio, abominationis = the abomination (as the subject)
+26	decore	decus, decoris = by/with/from the glory	=>	decor, decoris = by/with/from the beauty
+26	subsistunt	subsisto, subsistere, substiti = they halt	=>	subsisto, subsistere, substiti = they remain / subsist
+26	determinare	determino, determinare, determinavi, determinatus = to delimit	=>	determino, determinare, determinavi, determinatus = to settle
+26	processionis	cessio, cessionis = of the surrendering	=>	processio, processionis = of the going forth
+26	determinatos	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+26	xxiii	-	=>	XXIII = 23
+25	uerticem	vertex, verticis = the peak (as the object)	=>	vertex, verticis = the peak / crown of the head (as the object)
+25	prorsus	prorsus = forwards	=>	prorsus = utterly
+25	determinatis	determino, determinare, determinavi, determinatus = you all delimit	=>	determino, determinare, determinavi, determinatus = you all settle
+24	lapsum	lapsus, lapsus = the gliding (as the object)	=>	lapsus, lapsus = the slip (as the object)
+24	transeuntes	transeo, transire, transivi, transitus = going over	=>	transeo, transire, transivi, transitus = passing
+24	transibunt	transeo, transire, transivi, transitus = they will go over	=>	transeo, transire, transivi, transitus = they will pass
+24	determinantur	determino, determinare, determinavi, determinatus = they are (being) delimited	=>	determino, determinare, determinavi, determinatus = they are (being) settled
+24	subsistat	subsisto, subsistere, substiti = he/she/it may halt	=>	subsisto, subsistere, substiti = he/she/it may remain / subsist
+24	ueniae	venia, veniae = of the favor	=>	venia, veniae = of the pardon
+24	praelatos	praefero, praeferre, praetuli, praelatus = (having been) carried in front	=>	praefero, praeferre, praetuli, praelatus = (having been) preferred
+23	secretum	secretus, secreta, secretum = separate	=>	secretus, secreta, secretum = secret
+23	praesumit	praesumo, praesumere, praesumpsi, praesumptus = he/she/it consumes beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = he/she/it presumes
+23	subsistentiam	subsistentia = the halting (as the object)	=>	subsistentia, subsistentiae = the subsistence (as the object)
+23	praelato	praefero, praeferre, praetuli, praelatus = (having been) carried in front	=>	praefero, praeferre, praetuli, praelatus = (having been) preferred
+22	suauis	suus, sua, suum = his	=>	suavis, suave = agreeable
+22	processione	cessio, cessionis = by/with/from the surrendering	=>	processio, processionis = by/with/from the going forth
+22	praelatorum	praefero, praeferre, praetuli, praelatus = (having been) carried in front	=>	praefero, praeferre, praetuli, praelatus = (having been) preferred
+21	uersa	verso, versare, versavi, versatus = (you) keep turning round!	=>	verto, vertere, verti, versus = (having been) turned
+21	pacifice	pacificus, pacifica, pacificum = making or tending to make peace	=>	pacifice = peaceably
+21	conscius	conscius, conscia, conscium = conscious	=>	conscius, conscia, conscium = aware
+21	uariari	vario, variare, variavi, variatus = to be marked with contrasting colors	=>	vario, variare, variavi, variatus = to be varied
+21	immunes	immunis, immune = free from taxes	=>	immunis, immune = free
+20	diuerso	diversus, diversa, diversum = opposite	=>	diversus, diversa, diversum = different
+20	abominationem	abominatio, abominationis = the aversion (as the object)	=>	abominatio, abominationis = the abomination (as the object)
+20	uersatur	verso, versare, versavi, versatus = he/she/it is (being) kept turning round	=>	versor, versari, versatus sum = he/she/it moves about
+20	innocentiam	innocentia, innocentiae = the harmlessness (as the object)	=>	innocentia, innocentiae = the innocence (as the object)
+20	subsistentia	subsisto, subsistere, substiti = halting	=>	subsisto, subsistere, substiti = remaining / subsisting
+20	subsistentem	subsisto, subsistere, substiti = halting	=>	subsisto, subsistere, substiti = remaining / subsisting
+20	praeferuntur	praefero, praeferre, praetuli, praelatus = they are (being) carried in front	=>	praefero, praeferre, praetuli, praelatus = they are (being) preferred
+20	moderari	moderor, moderari, moderatus sum = to guide	=>	moderor, moderari, moderatus sum = to control
+20	uenialibus	venialis = favor	=>	venialis, veniale = venial
+19	transitus	transeo, transire, transivi, transitus = (having been) gone over	=>	transeo, transire, transivi, transitus = (having been) passed
+19	caligine	caligo, caliginis = by/with/from the mist	=>	caligo, caliginis = by/with/from the darkness
+19	laqueo	laqueus, laquei = to/for the noose	=>	laqueus, laquei = to/for the snare
+19	congregatione	congregatio, congregationis = by/with/from the act of forming social group	=>	congregatio, congregationis = by/with/from the congregation
+19	praefert	praefero, praeferre, praetuli, praelatus = he/she/it carries in front	=>	praefero, praeferre, praetuli, praelatus = he/she/it prefers
+19	determinant	determino, determinare, determinavi, determinatus = they delimit	=>	determino, determinare, determinavi, determinatus = they settle
+19	describitur	describo, describere, descripsi, descriptus = he/she/it is (being) described	=>	describo, describere, descripsi, descriptus = he/she/it is (being) described / written down
+18	sacco	saccus, sacci = to/for the sack	=>	saccus, sacci = to/for the sack / sackcloth
+18	cohibere	cohibeo, cohibere, cohibui, cohibitus = to hold together	=>	cohibeo, cohibere, cohibui, cohibitus = to hold back
+18	praeferre	praefero, praeferre, praetuli, praelatus = to carry in front	=>	praefero, praeferre, praetuli, praelatus = to prefer
+18	susceptor	susceptor, susceptoris = the contractor undertakes (as the subject)	=>	susceptor, susceptoris = the helper (as the subject)
+18	xxxii	-	=>	XXXII = 32
+18	subsistentis	subsisto, subsistere, substiti = halting	=>	subsisto, subsistere, substiti = remaining / subsisting
+17	laqueus	laqueus, laquei = the noose (as the subject)	=>	laqueus, laquei = the snare (as the subject)
+17	materies	materies, materiei = the wood (as the subject)	=>	materies, materiei = the matter (as the subject)
+17	uariantur	vario, variare, variavi, variatus = they are (being) marked with contrasting colors	=>	vario, variare, variavi, variatus = they are (being) varied
+17	liberalem	liberalis, liberale = honorable	=>	liberalis, liberale = generous
+17	materiis	materia, materiae = to/for the woods	=>	materia, materiae = to/for the matters
+16	suaue	suus, sua, suum = or his	=>	suavis, suave = agreeable
+16	condita	condo, condere, condidi, conditus = (having been) put	=>	condo, condere, condidi, conditus = (having been) built
+16	transeunte	transeo, transire, transivi, transitus = going over	=>	transeo, transire, transivi, transitus = passing
+16	monstra	monstrum, monstri = the monsters (as the subject)	=>	monstrum, monstri = the monsters / wonders (as the subject)
+16	transitum	transeo, transire, transivi, transitus = (having been) gone over	=>	transitus, transitus = the passage (as the object)
+16	lapsus	lapsus, lapsus = the gliding (as the subject)	=>	lapsus, lapsus = the slip (as the subject)
+16	humiliter	humiliter, humilius, humillime = abjectly	=>	humiliter, humilius, humillime = humbly
+16	incommunicabile	communicabilis, communicabile = communicable	=>	incommunicabilis, incommunicabile = that cannot be shared
+16	liberales	liberalis, liberale = honorable	=>	liberalis, liberale = generous
+16	cohibet	cohibeo, cohibere, cohibui, cohibitus = he/she/it holds together	=>	cohibeo, cohibere, cohibui, cohibitus = he/she/it holds back
+16	determinati	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+15	caligo	caligo, caliginis = the mist (as the subject)	=>	caligo, caliginis = the darkness (as the subject)
+15	abominationibus	abominatio, abominationis = to/for the aversions	=>	abominatio, abominationis = to/for the abominations
+15	transiit	transeo, transire, transivi, transitus = he/she/it went over (or: he/she/it has gone over)	=>	transeo, transire, transivi, transitus = he/she/it passed (or: he/she/it has passed)
+15	decoris	decus, decoris = of the glory	=>	decor, decoris = of the beauty
+15	confessiones	confessio, confessionis = the confessions (as the subject)	=>	confessio, confessionis = the confessions / praises (as the subject)
+15	determinet	determino, determinare, determinavi, determinatus = he/she/it may delimit	=>	determino, determinare, determinavi, determinatus = he/she/it may settle
+15	moderatiua	moderatiuus = guiding	=>	moderativus, moderativa, moderativum = moderating
+14	transibo	transeo, transire, transivi, transitus = I will go over	=>	transeo, transire, transivi, transitus = I will pass
+14	medietate	medietas, medietatis = by/with/from the half	=>	medietas, medietatis = by/with/from the half / middle
+14	succedunt	succedo, succedere, successi, successus = they climb	=>	succedo, succedere, successi, successus = they follow
+14	transite	transeo, transire, transivi, transitus = (you all) go over!	=>	transeo, transire, transivi, transitus = (you all) pass!
+14	transi	transeo, transire, transivi, transitus = (you) go over!	=>	transeo, transire, transivi, transitus = (you) pass!
+14	transisset	transeo, transire, transivi, transitus = he/she/it would have gone over	=>	transeo, transire, transivi, transitus = he/she/it would have passed
+14	xxxiii	-	=>	XXXIII = 33
+14	liii	-	=>	LIII = 53
+14	firmamenti	firmamentum, firmamenti = of the support	=>	firmamentum, firmamenti = of the firmament / support
+14	condere	condo, condere, condidi, conditus = to put	=>	condo, condere, condidi, conditus = to build
+14	successiua	successiuus = climbing	=>	successivus, successiva, successivum = successive
+14	reuereri	revereor, revereri, reveritus sum = to respect	=>	revereor, revereri, reveritus sum = to respect / be ashamed
+14	uenia	venia, veniae = the favor (as the subject)	=>	venia, veniae = the pardon (as the subject)
+13	conditus	condo, condere, condidi, conditus = (having been) put	=>	condo, condere, condidi, conditus = (having been) built
+13	congregationis	congregatio, congregationis = of the act of forming social group	=>	congregatio, congregationis = of the congregation
+13	nutu	nutus, nutus = by/with/from the command	=>	nutus, nutus = by/with/from the nod
+13	prodit	prodeo, prodire, prodivi, proditus = he/she/it goes forth	=>	prodo, prodere, prodidi, proditus = he/she/it betrays
+13	condidit	condo, condere, condidi, conditus = he/she/it put (or: he/she/it has put)	=>	condo, condere, condidi, conditus = he/she/it built (or: he/she/it has built)
+13	experiri	experior, experiri, expertus sum = to test	=>	experior, experiri, expertus sum = to experience
+13	indeterminate	determino, determinare, determinavi, determinatus = (you all) delimit!	=>	determino, determinare, determinavi, determinatus = (you all) settle!
+13	moderata	moderor, moderari, moderatus sum = having guided	=>	moderor, moderari, moderatus sum = having controlled
+12	risum	rideo, ridere, risi, risus = (having been) laughed at	=>	risus, risus = the laughter (as the object)
+12	successit	succedo, succedere, successi, successus = he/she/it climbed (or: he/she/it has climbed)	=>	succedo, succedere, successi, successus = he/she/it followed (or: he/she/it has followed)
+12	gemmas	gemma, gemmae = the buds (as the object)	=>	gemma, gemmae = the jewels (as the object)
+12	morticinum	morticinus, morticina, morticinum = not slaughtered	=>	morticinus, morticina, morticinum = dead
+12	ornamenta	ornamentum, ornamenti = the equipments (as the subject)	=>	ornamentum, ornamenti = the ornaments (as the subject)
+12	amictus	amictus, amictus = the cloak (as the subject)	=>	amictus, amictus = the clothing (as the subject)
+12	euadat	evado, evadere, evasi, evasus = he/she/it may evade	=>	evado, evadere, evasi, evasus = he/she/it may evade / turn out
+12	reprehendit	reprehendo, reprehendere, reprehendi, reprehensus = he/she/it held back (or: he/she/it has held back)	=>	reprehendo, reprehendere, reprehendi, reprehensus = he/she/it blamed (or: he/she/it has blamed)
+12	congregationem	congregatio, congregationis = the act of forming social group (as the object)	=>	congregatio, congregationis = the congregation (as the object)
+12	imprudens	imprudens, imprudentis = ignorant	=>	imprudens, imprudentis = foolish
+12	flatus	flatus, flatus = the blowing (as the subject)	=>	flatus, flatus = the breath (as the subject)
+12	redditio	reditio, reditionis = the returning (as the subject)	=>	redditio, redditionis = the repayment (as the subject)
+12	minorationem	minoration = the reducing (as the object)	=>	minoratio, minorationis = the lessening (as the object)
+12	praesumat	praesumo, praesumere, praesumpsi, praesumptus = he/she/it may consume beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = he/she/it may presume
+12	confessioni	confessio, confessionis = to/for the confession	=>	confessio, confessionis = to/for the confession / praise
+11	famis	fama, famae = to/for the reports	=>	fames, famis = of the hunger / famine
+11	saccis	saccus, sacci = to/for the sacks	=>	saccus, sacci = to/for the sacks / sackcloths
+11	catulus	catulus, catuli = the young dog (as the subject)	=>	catulus, catuli = the cub (as the subject)
+11	caliginem	caligo, caliginis = the mist (as the object)	=>	caligo, caliginis = the darkness (as the object)
+11	transeamus	transeo, transire, transivi, transitus = we may go over	=>	transeo, transire, transivi, transitus = we may pass
+11	tabescet	tabesco, tabescere, tabui = he/she/it will melt	=>	tabesco, tabescere, tabui = he/she/it will waste away
+11	uolet	volo, volare, volavi, volatus = he/she/it may fly	=>	volo, velle, volui = he/she/it will wish
+11	xxuiii	-	=>	XXVIII = 28
+11	xlu	-	=>	XLV = 45
+11	beneplacitum	beneplacitum, beneplaciti = the pleasure (as the subject)	=>	beneplacitum, beneplaciti = the good pleasure (as the subject)
+11	praesumere	praesumo, praesumere, praesumpsi, praesumptus = to consume beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = to presume
+11	ornamentum	ornamentum, ornamenti = the equipment (as the subject)	=>	ornamentum, ornamenti = the ornament (as the subject)
+11	euadit	evado, evadere, evasi, evasus = he/she/it evades	=>	evado, evadere, evasi, evasus = he/she/it evades / turns out
+11	experimur	experior, experiri, expertus sum = we test	=>	experior, experiri, expertus sum = we experience
+11	describuntur	describo, describere, descripsi, descriptus = they are (being) described	=>	describo, describere, descripsi, descriptus = they are (being) described / written down
+11	praeferenda	praefero, praeferre, praetuli, praelatus = (needing) to be carried in front	=>	praefero, praeferre, praetuli, praelatus = (needing) to be preferred
+10	transeant	transeo, transire, transivi, transitus = they may go over	=>	transeo, transire, transivi, transitus = they may pass
+10	chusi	cudo, cudere, cudi, cusus = (having been) beaten	=>	Chusi = Hushai
+10	ornatu	orno, ornare, ornavi, ornatus = to furnish	=>	ornatus, ornatus = by/with/from the adornment
+10	prauitatem	pravitas, pravitatis = the bad condition (as the object)	=>	pravitas, pravitatis = the wickedness (as the object)
+10	innouabitur	innovo, innovare, innovavi, innovatus = he/she/it will be altered	=>	innovo, innovare, innovavi, innovatus = he/she/it will be renewed
+10	xliii	-	=>	XLIII = 43
+10	lapsu	lapsus, lapsus = by/with/from the gliding	=>	lapsus, lapsus = by/with/from the slip
+10	comitatur	comitor, comitari, comitatus sum = he/she/it joins as an attendant	=>	comitor, comitari, comitatus sum = he/she/it accompanies
+10	subsistant	subsisto, subsistere, substiti = they may halt	=>	subsisto, subsistere, substiti = they may remain / subsist
+10	xli	-	=>	XLI = 41
+10	moderatus	moderor, moderari, moderatus sum = having guided	=>	moderor, moderari, moderatus sum = having controlled
+9	uenatione	venatio, venationis = by/with/from the hunting	=>	venatio, venationis = by/with/from the hunting / game
+9	transiui	transeo, transire, transivi, transitus = I went over (or: I have gone over)	=>	transeo, transire, transivi, transitus = I passed (or: I have passed)
+9	congregationi	congregatio, congregationis = to/for the act of forming social group	=>	congregatio, congregationis = to/for the congregation
+9	inebriare	inebrio, inebriare, inebriavi, inebriatus = to intoxicate	=>	inebrio, inebriare, inebriavi, inebriatus = to intoxicate / drench
+9	transierit	transeo, transire, transivi, transitus = he/she/it will have gone over	=>	transeo, transire, transivi, transitus = he/she/it will have passed
+9	transirent	transeo, transire, transivi, transitus = they would go over	=>	transeo, transire, transivi, transitus = they would pass
+9	tumulos	tumulus, tumuli = the mounds (as the object)	=>	tumulus, tumuli = the tombs (as the object)
+9	transeuntibus	transeo, transire, transivi, transitus = going over	=>	transeo, transire, transivi, transitus = passing
+9	laqueos	laqueus, laquei = the nooses (as the object)	=>	laqueus, laquei = the snares (as the object)
+9	lxx	-	=>	LXX = 70
+9	immunem	immunis, immune = free from taxes	=>	immunis, immune = free
+9	secretius	secretus, secreta, secretum = more separate / rather separate	=>	secretus, secreta, secretum = more secret / rather secret
+9	moderatum	moderor, moderari, moderatus sum = having guided	=>	moderor, moderari, moderatus sum = having controlled
+9	reprehenditur	reprehendo, reprehendere, reprehendi, reprehensus = he/she/it is (being) held back	=>	reprehendo, reprehendere, reprehendi, reprehensus = he/she/it is (being) blamed
+9	determinatiua	determinatiuus = delimiting	=>	determinativus, determinativa, determinativum = determining
+9	moderatas	moderor, moderari, moderatus sum = having guided	=>	moderor, moderari, moderatus sum = having controlled
+9	experiuntur	experior, experiri, expertus sum = they test	=>	experior, experiri, expertus sum = they experience
+9	reprehenduntur	reprehendo, reprehendere, reprehendi, reprehensus = they are (being) held back	=>	reprehendo, reprehendere, reprehendi, reprehensus = they are (being) blamed
+8	foedere	foedus, foederis = by/with/from the treaty	=>	foedus, foederis = by/with/from the covenant
+8	tumulum	tumulus, tumuli = the mound (as the object)	=>	tumulus, tumuli = the tomb (as the object)
+8	agnis	agna, agnae = to/for the ewe lambs	=>	agnus, agni = to/for the lambs
+8	assumet	assus, assa, assum = roasted	=>	assumet = he/she/it will take up
+8	transitu	transeo, transire, transivi, transitus = to go	=>	transeo, transire, transivi, transitus = to pass
+8	quietum	quietus, quieta, quietum = at rest	=>	quietus, quieta, quietum = quiet
+8	stimulum	stimulus, stimuli = the prick of torment instrument (as the object)	=>	stimulus, stimuli = the goad (as the object)
+8	uane	vanus, vana, vanum = empty	=>	vane = in vain
+8	succedere	succedo, succedere, successi, successus = to climb	=>	succedo, succedere, successi, successus = to follow
+8	xluiii	-	=>	XLVIII = 48
+8	beneplacito	beneplacitum, beneplaciti = to/for the pleasure	=>	beneplacitum, beneplaciti = to/for the good pleasure
+8	minoratio	minoratio = the reducing (as the subject)	=>	minoratio, minorationis = the lessening (as the subject)
+8	inebriari	inebrio, inebriare, inebriavi, inebriatus = to be intoxicated	=>	inebrio, inebriare, inebriavi, inebriatus = to be intoxicated / drenched
+8	experiendi	experior, experiri, expertus sum = of testing	=>	experior, experiri, expertus sum = of experiencing
+8	uarietur	vario, variare, variavi, variatus = he/she/it may be marked with contrasting colors	=>	vario, variare, variavi, variatus = he/she/it may be varied
+8	subsistenti	subsisto, subsistere, substiti = halting	=>	subsisto, subsistere, substiti = remaining / subsisting
+8	transeuntis	transeo, transire, transivi, transitus = going over	=>	transeo, transire, transivi, transitus = passing
+8	condendis	condo, condere, condidi, conditus = (needing) to be put	=>	condo, condere, condidi, conditus = (needing) to be built
+8	determinando	determino, determinare, determinavi, determinatus = by delimiting	=>	determino, determinare, determinavi, determinatus = by settling
+8	moderatae	moderor, moderari, moderatus sum = having guided	=>	moderor, moderari, moderatus sum = having controlled
+8	praeferatur	praefero, praeferre, praetuli, praelatus = he/she/it may be carried in front	=>	praefero, praeferre, praetuli, praelatus = he/she/it may be preferred
+8	medicinales	medicinalis = art of medicine	=>	medicinalis, medicinale = healing
+8	praelatum	praefero, praeferre, praetuli, praelatus = (having been) carried in front	=>	praefero, praeferre, praetuli, praelatus = (having been) preferred
+7	uirgultum	virgultum, virgulti = the brushwood (as the subject)	=>	virgultum, virgulti = the shrub (as the subject)
+7	transissent	transeo, transire, transivi, transitus = they would have gone over	=>	transeo, transire, transivi, transitus = they would have passed
+7	transibitis	transeo, transire, transivi, transitus = you all will go over	=>	transeo, transire, transivi, transitus = you all will pass
+7	manipulos	manipulus, manipuli = the maniples (as the object)	=>	manipulus, manipuli = the bundles (as the object)
+7	egressionis	egressio, egressionis = of the digression	=>	egressio, egressionis = of the going out
+7	transeam	transeo, transire, transivi, transitus = I may go over	=>	transeo, transire, transivi, transitus = I may pass
+7	liba	libo, libare, libavi, libatus = (you) nibble!	=>	libo, libare, libavi, libatus = (you) pour out!
+7	tabescent	tabesco, tabescere, tabui = they will melt	=>	tabesco, tabescere, tabui = they will waste away
+7	factura	facio, facere, feci, factus = about to make	=>	factura, facturae = the creation (as the subject)
+7	transibis	transeo, transire, transivi, transitus = you will go over	=>	transeo, transire, transivi, transitus = you will pass
+7	succedant	succedo, succedere, successi, successus = they may climb	=>	succedo, succedere, successi, successus = they may follow
+7	luxuriosus	luxuriosus, luxuriosa, luxuriosum = luxuriant	=>	luxuriosus, luxuriosa, luxuriosum = self-indulgent
+7	prauitate	pravitas, pravitatis = by/with/from the bad condition	=>	pravitas, pravitatis = by/with/from the wickedness
+7	conscripta	conscribo, conscribere, conscripsi, conscriptus = (having been) enrolled	=>	conscribo, conscribere, conscripsi, conscriptus = (having been) written
+7	transibat	transeo, transire, transivi, transitus = he/she/it was going over	=>	transeo, transire, transivi, transitus = he/she/it was passing
+7	incredibili	incredibilis, incredibile = incredible	=>	incredibilis, incredibile = incredible / unbelieving
+7	euasit	evado, evadere, evasi, evasus = he/she/it evaded (or: he/she/it has evaded)	=>	evado, evadere, evasi, evasus = he/she/it evaded / turned out (or: he/she/it has evaded / turned out)
+7	strato	sterno, sternere, stravi, stratus = (having been) spread	=>	stratum, strati = to/for the coverlet
+7	medietatem	medietas, medietatis = the half (as the object)	=>	medietas, medietatis = the half / middle (as the object)
+7	rugitus	rugio, rugire, rugivi, rugitus = (having been) bellowed	=>	rugitus, rugitus = the roaring (as the subject)
+7	saccum	saccus, sacci = the sack (as the object)	=>	saccus, sacci = the sack / sackcloth (as the object)
+7	subita	subeo, subire, subivi, subitus = (having been) gone underneath	=>	subitus, subita, subitum = sudden
+7	inebrians	inebrio, inebriare, inebriavi, inebriatus = intoxicating	=>	inebrio, inebriare, inebriavi, inebriatus = intoxicating / drenching
+7	dilata	differo, differre, distuli, dilatus = (having been) differed	=>	dilato, dilatare, dilatavi, dilatatus = (you) widen!
+7	cxluiii	-	=>	CXLVIII = 148
+7	tracta	traho, trahere, traxi, tractus = (having been) drawn	=>	tracto, tractare, tractavi, tractatus = (you) handle!
+7	genitrix	genitrix = the begetter (as the subject)	=>	genitrix, genitricis = the mother (as the subject)
+7	incredibilis	incredibilis, incredibile = incredible	=>	incredibilis, incredibile = incredible / unbelieving
+7	conditae	condo, condere, condidi, conditus = (having been) put	=>	condo, condere, condidi, conditus = (having been) built
+7	praeferendum	praefero, praeferre, praetuli, praelatus = (needing) to be carried in front	=>	praefero, praeferre, praetuli, praelatus = (needing) to be preferred
+7	indeterminatum	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+7	describit	describo, describere, descripsi, descriptus = he/she/it describes	=>	describo, describere, descripsi, descriptus = he/she/it describes / writes down
+7	incommunicabilis	communicabilis, communicabile = communicable	=>	incommunicabilis, incommunicabile = that cannot be shared
+7	subsistente	subsisto, subsistere, substiti = halting	=>	subsisto, subsistere, substiti = remaining / subsisting
+7	determinans	determino, determinare, determinavi, determinatus = delimiting	=>	determino, determinare, determinavi, determinatus = settling
+7	tueri	tueor, tueri, tuitus sum = to see	=>	tueor, tueri, tuitus sum = to protect
+7	determinentur	determino, determinare, determinavi, determinatus = they may be delimited	=>	determino, determinare, determinavi, determinatus = they may be settled
+7	determinabit	determino, determinare, determinavi, determinatus = he/she/it will delimit	=>	determino, determinare, determinavi, determinatus = he/she/it will settle
+7	redditionem	reditio, reditionis = the returning (as the object)	=>	redditio, redditionis = the repayment (as the object)
+7	reueretur	revereor, revereri, reveritus sum = he/she/it respects	=>	revereor, revereri, reveritus sum = he/she/it respects / is ashamed
+7	praeferat	praefero, praeferre, praetuli, praelatus = he/she/it may carry in front	=>	praefero, praeferre, praetuli, praelatus = he/she/it may prefer
+6	saccos	saccus, sacci = the sacks (as the object)	=>	saccus, sacci = the sacks / sackcloths (as the object)
+6	inebriati	inebrio, inebriare, inebriavi, inebriatus = (having been) intoxicated	=>	inebrio, inebriare, inebriavi, inebriatus = (having been) intoxicated / drenched
+6	caliginis	caligo, caliginis = of the mist	=>	caligo, caliginis = of the darkness
+6	mitra	mitra, mitrae = the mitre (as the subject)	=>	mitra, mitrae = the turban (as the subject)
+6	morticina	morticinus, morticina, morticinum = not slaughtered	=>	morticinus, morticina, morticinum = dead
+6	uersantur	verso, versare, versavi, versatus = they are (being) kept turning round	=>	versor, versari, versatus sum = they move about
+6	inebriabo	inebrio, inebriare, inebriavi, inebriatus = I will intoxicate	=>	inebrio, inebriare, inebriavi, inebriatus = I will intoxicate / drench
+6	ualide	validus, valida, validum = strong	=>	valide = greatly
+6	ornamentis	ornamentum, ornamenti = to/for the equipments	=>	ornamentum, ornamenti = to/for the ornaments
+6	quietam	quietus, quieta, quietum = at rest	=>	quietus, quieta, quietum = quiet
+6	abominationum	abominatio, abominationis = of the aversions	=>	abominatio, abominationis = of the abominations
+6	praesumentes	praesumo, praesumere, praesumpsi, praesumptus = consuming beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = presuming
+6	catuli	catulus, catuli = of the young dog	=>	catulus, catuli = of the cub
+6	atteratur	attero, atterere, attrivi, attritus = he/she/it may be rubbed	=>	attero, atterere, attrivi, attritus = he/she/it may be worn down
+6	laqueis	laqueus, laquei = to/for the nooses	=>	laqueus, laquei = to/for the snares
+6	flatum	flatus, flatus = the blowing (as the object)	=>	flatus, flatus = the breath (as the object)
+6	educet	educo, educare, educavi, educatus = he/she/it may bring up	=>	educo, educere, eduxi, eductus = he/she/it will lead out
+6	xxxuii	-	=>	XXXVII = 37
+6	xl	-	=>	XL = 40
+6	xlii	-	=>	XLII = 42
+6	innoua	innovo, innovare, innovavi, innovatus = (you) alter!	=>	innovo, innovare, innovavi, innovatus = (you) renew!
+6	lxiii	-	=>	LXIII = 63
+6	beneplaciti	beneplacitum, beneplaciti = of the pleasure	=>	beneplacitum, beneplaciti = of the good pleasure
+6	tacite	tacitus, tacita, tacitum = silent	=>	tacite = silently
+6	amictum	amictus, amictus = the cloak (as the object)	=>	amictus, amictus = the clothing (as the object)
+6	uentilabo	ventilo, ventilare, ventilavi, ventilatus = I will expose to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = I will toss
+6	transeuntem	transeo, transire, transivi, transitus = going over	=>	transeo, transire, transivi, transitus = passing
+6	descripta	describo, describere, descripsi, descriptus = (having been) described	=>	describo, describere, descripsi, descriptus = (having been) described / written down
+6	reprehendere	reprehendo, reprehendere, reprehendi, reprehensus = to hold back	=>	reprehendo, reprehendere, reprehendi, reprehensus = to blame
+6	stimulus	stimulus, stimuli = the prick of torment instrument (as the subject)	=>	stimulus, stimuli = the goad (as the subject)
+6	transeundi	transeo, transire, transivi, transitus = of going over	=>	transeo, transire, transivi, transitus = of passing
+6	secreti	secretus, secreta, secretum = separate	=>	secretus, secreta, secretum = secret
+6	confessionum	confessio, confessionis = of the confessions	=>	confessio, confessionis = of the confessions / praises
+6	subsistentibus	subsisto, subsistere, substiti = halting	=>	subsisto, subsistere, substiti = remaining / subsisting
+6	lxxxiii	-	=>	LXXXIII = 83
+6	subsistentiae	subsistentia = of the halting	=>	subsistentia, subsistentiae = of the subsistence
+6	subsistentium	subsisto, subsistere, substiti = halting	=>	subsisto, subsistere, substiti = remaining / subsisting
+6	innouabuntur	innovo, innovare, innovavi, innovatus = they will be altered	=>	innovo, innovare, innovavi, innovatus = they will be renewed
+6	experitur	experior, experiri, expertus sum = he/she/it tests	=>	experior, experiri, expertus sum = he/she/it experiences
+6	immoderantia	moderor, moderari, moderatus sum = guiding	=>	moderor, moderari, moderatus sum = controlling
+6	medicinis	medicina, medicinae = to/for the arts of medicine	=>	medicina, medicinae = to/for the remedies
+6	responsione	sponsio, sponsionis = by/with/from the solemn promise	=>	responsio, responsionis = by/with/from the answer
+6	moderatam	moderor, moderari, moderatus sum = having guided	=>	moderor, moderari, moderatus sum = having controlled
+6	determinauit	determino, determinare, determinavi, determinatus = he/she/it delimited (or: he/she/it has delimited)	=>	determino, determinare, determinavi, determinatus = he/she/it settled (or: he/she/it has settled)
+6	xluii	-	=>	XLVII = 47
+6	secretam	secretus, secreta, secretum = separate	=>	secretus, secreta, secretum = secret
+6	iuratio	juratio = the swearing (as the subject)	=>	juratio, jurationis = the oath (as the subject)
+6	redditione	reditio, reditionis = by/with/from the returning	=>	redditio, redditionis = by/with/from the repayment
+5	euigilans	evigilo, evigilare, evigilavi, evigilatus = being wakeful	=>	evigilo, evigilare, evigilavi, evigilatus = awaking
+5	libet	libo, libare, libavi, libatus = he/she/it may nibble	=>	libet, libere, libuit, libitus = he/she/it its pleases
+5	tumulus	tumulus, tumuli = the mound (as the subject)	=>	tumulus, tumuli = the tomb (as the subject)
+5	propitiabitur	propitio, propitiare, propitiavi, propitiatus = he/she/it will be propitiated	=>	propitio, propitiare, propitiavi, propitiatus = he/she/it will be made merciful
+5	manipulum	manipulus, manipuli = the maniple (as the object)	=>	manipulus, manipuli = the bundle (as the object)
+5	mitras	mitra, mitrae = the mitres (as the object)	=>	mitra, mitrae = the turbans (as the object)
+5	gemmis	gemma, gemmae = to/for the buds	=>	gemma, gemmae = to/for the jewels
+5	attenuatus	attenuo, attenuare, attenuavi, attenuatus = (having been) thinned	=>	attenuo, attenuare, attenuavi, attenuatus = (having been) weakened
+5	educere	educo, educare, educavi, educatus = you may be brought up	=>	educo, educere, eduxi, eductus = to lead out
+5	attrita	attero, atterere, attrivi, attritus = (having been) rubbed	=>	attero, atterere, attrivi, attritus = (having been) worn down
+5	feras	ferus, fera, ferum = wild	=>	fero, ferre, tuli, latus = you may bring
+5	transibant	transeo, transire, transivi, transitus = they were going over	=>	transeo, transire, transivi, transitus = they were passing
+5	inebriauit	inebrio, inebriare, inebriavi, inebriatus = he/she/it intoxicated (or: he/she/it has intoxicated)	=>	inebrio, inebriare, inebriavi, inebriatus = he/she/it intoxicated / drenched (or: he/she/it has intoxicated / drenched)
+5	subsisterent	subsisto, subsistere, substiti = they would halt	=>	subsisto, subsistere, substiti = they would remain / subsist
+5	aerugo	aerugo, aeruginis = the rust of copper (as the subject)	=>	aerugo, aeruginis = the rust (as the subject)
+5	calumniari	calumnior, calumniari, calumniatus sum = to accuse falsely	=>	calumnior, calumniari, calumniatus sum = to accuse falsely / oppress
+5	quietus	quietus, quieta, quietum = at rest	=>	quietus, quieta, quietum = quiet
+5	mitram	mitra, mitrae = the mitre (as the object)	=>	mitra, mitrae = the turban (as the object)
+5	furtiue	furtum, furti = or of the theft	=>	furtive = secretly
+5	responsionem	sponsio, sponsionis = the solemn promise (as the object)	=>	responsio, responsionis = the answer (as the object)
+5	fistulae	fistula, fistulae = of the shepherd's pipe	=>	fistula, fistulae = of the pipe
+5	reuereantur	revereor, revereri, reveritus sum = they may respect	=>	revereor, revereri, reveritus sum = they may respect / be ashamed
+5	tabescere	tabesco, tabescere, tabui = to melt	=>	tabesco, tabescere, tabui = to waste away
+5	ferae	ferus, fera, ferum = wild	=>	fera, ferae = of the wild beast
+5	lii	-	=>	LII = 52
+5	lxxxuiii	-	=>	LXXXVIII = 88
+5	cxuiii	-	=>	CXVIII = 118
+5	supersperaui	spero, sperare, speravi, speratus = I hoped for (or: I have hoped for)	=>	superspero, supersperare, supersperavi, supersperatus = I hoped greatly in (or: I have hoped greatly in)
+5	imprudentes	imprudens, imprudentis = ignorant	=>	imprudens, imprudentis = foolish
+5	nutibus	nutus, nutus = to/for the commands	=>	nutus, nutus = to/for the nods
+5	calumniatur	calumnior, calumniari, calumniatus sum = he/she/it accuses falsely	=>	calumnior, calumniari, calumniatus sum = he/she/it accuses falsely / oppresses
+5	luxuriosa	luxuriosus, luxuriosa, luxuriosum = luxuriant	=>	luxuriosus, luxuriosa, luxuriosum = self-indulgent
+5	praeoccupat	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = he/she/it seizes upon beforehand	=>	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = he/she/it anticipates
+5	muscipulam	muscipula, muscipulae = the mouse trap (as the object)	=>	muscipula, muscipulae = the snare (as the object)
+5	undecumque	unde = from where	=>	undecumque = from whatever direction
+5	inuisus	invideo, invidere, invidi, invisus = (having been) envied	=>	invisus, invisa, invisum = hated
+5	femoralia	femoralis = thigh	=>	femoral, femoralis = the breeches (as the subject)
+5	condunt	condo, condere, condidi, conditus = they put	=>	condo, condere, condidi, conditus = they build
+5	secretorum	secretus, secreta, secretum = separate	=>	secretus, secreta, secretum = secret
+5	atteretur	attero, atterere, attrivi, attritus = he/she/it will be rubbed	=>	attero, atterere, attrivi, attritus = he/she/it will be worn down
+5	uexationem	vexatio, vexationis = the shaking (as the object)	=>	vexatio, vexationis = the affliction (as the object)
+5	transeunti	transeo, transire, transivi, transitus = going over	=>	transeo, transire, transivi, transitus = passing
+5	monstrum	monstrum, monstri = the monster (as the subject)	=>	monstrum, monstri = the monster / wonder (as the subject)
+5	succedat	succedo, succedere, successi, successus = he/she/it may climb	=>	succedo, succedere, successi, successus = he/she/it may follow
+5	stimulis	stimulus, stimuli = to/for the pricks of torment instrument	=>	stimulus, stimuli = to/for the goads
+5	codicem	codex, codicis = the trunk of tree (as the object)	=>	codex, codicis = the book (as the object)
+5	nutus	nutus, nutus = the command (as the subject)	=>	nutus, nutus = the nod (as the subject)
+5	materiem	materies, materiei = the wood (as the object)	=>	materies, materiei = the matter (as the object)
+5	determinaretur	determino, determinare, determinavi, determinatus = he/she/it would be delimited	=>	determino, determinare, determinavi, determinatus = he/she/it would be settled
+5	subsistendi	subsisto, subsistere, substiti = of halting	=>	subsisto, subsistere, substiti = of remaining / subsisting
+5	subsistentias	subsistentia = the haltings (as the object)	=>	subsistentia, subsistentiae = the subsistences (as the object)
+5	xxxuiii	-	=>	XXXVIII = 38
+5	transeuntium	transeo, transire, transivi, transitus = going over	=>	transeo, transire, transivi, transitus = passing
+5	praesumpserit	praesumo, praesumere, praesumpsi, praesumptus = he/she/it will have consumed beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = he/she/it will have presumed
+5	secretis	secretus, secreta, secretum = separate	=>	secretus, secreta, secretum = secret
+5	obiectionem	objection = the throwing before (as the object)	=>	objectio, objectionis = the objection (as the object)
+5	comparationis	comparatio, comparationis = of the construction	=>	comparatio, comparationis = of the comparison
+5	medicinalis	medicinalis = art of medicine	=>	medicinalis, medicinale = healing
+5	inebriatur	inebrio, inebriare, inebriavi, inebriatus = he/she/it is (being) intoxicated	=>	inebrio, inebriare, inebriavi, inebriatus = he/she/it is (being) intoxicated / drenched
+5	cohibentur	cohibeo, cohibere, cohibui, cohibitus = they are (being) held together	=>	cohibeo, cohibere, cohibui, cohibitus = they are (being) held back
+5	innouato	innovo, innovare, innovavi, innovatus = (you) alter! (in future / as a rule)	=>	innovo, innovare, innovavi, innovatus = (you) renew! (in future / as a rule)
+5	cohibendo	cohibeo, cohibere, cohibui, cohibitus = by holding together	=>	cohibeo, cohibere, cohibui, cohibitus = by holding back
+5	reueremur	revereor, revereri, reveritus sum = we respect	=>	revereor, revereri, reveritus sum = we respect / are ashamed
+5	determinandum	determino, determinare, determinavi, determinatus = (needing) to be delimited	=>	determino, determinare, determinavi, determinatus = (needing) to be settled
+5	moderetur	moderor, moderari, moderatus sum = he/she/it may guide	=>	moderor, moderari, moderatus sum = he/she/it may control
+4	inebriatus	inebrio, inebriare, inebriavi, inebriatus = (having been) intoxicated	=>	inebrio, inebriare, inebriavi, inebriatus = (having been) intoxicated / drenched
+4	transeas	transeo, transire, transivi, transitus = you may go over	=>	transeo, transire, transivi, transitus = you may pass
+4	praetulit	praefero, praeferre, praetuli, praelatus = he/she/it carried in front (or: he/she/it has carried in front)	=>	praefero, praeferre, praetuli, praelatus = he/she/it preferred (or: he/she/it has preferred)
+4	succedentibus	succedo, succedere, successi, successus = climbing	=>	succedo, succedere, successi, successus = following
+4	morticinis	morticinus, morticina, morticinum = not slaughtered	=>	morticinus, morticina, morticinum = dead
+4	transieris	transeo, transire, transivi, transitus = you will be gone over	=>	transeo, transire, transivi, transitus = you will be passed
+4	educes	educo, educare, educavi, educatus = you may bring up	=>	educo, educere, eduxi, eductus = you will lead out
+4	transitque	transeo, transire, transivi, transitus = and he/she/it goes over	=>	transeo, transire, transivi, transitus = and he/she/it passes
+4	calumniatus	calumnior, calumniari, calumniatus sum = having accused falsely	=>	calumnior, calumniari, calumniatus sum = having accused falsely / oppressed
+4	illucescat	illucesco, illucescere, illuxi = he/she/it may begin to dawn	=>	illucesco, illucescere, illuxi = he/she/it may shine forth
+4	subsisteret	subsisto, subsistere, substiti = he/she/it would halt	=>	subsisto, subsistere, substiti = he/she/it would remain / subsist
+4	laquei	laqueus, laquei = of the noose	=>	laqueus, laquei = of the snare
+4	libauit	libo, libare, libavi, libatus = he/she/it nibbled (or: he/she/it has nibbled)	=>	libo, libare, libavi, libatus = he/she/it poured out (or: he/she/it has poured out)
+4	agrestes	agrestis, agreste = rude	=>	agrestis, agreste = wild
+4	catulorum	catulus, catuli = of the young dogs	=>	catulus, catuli = of the cubs
+4	euigilabit	evigilo, evigilare, evigilavi, evigilatus = he/she/it will be wakeful	=>	evigilo, evigilare, evigilavi, evigilatus = he/she/it will awake
+4	conflatur	conflo, conflare, conflavi, conflatus = he/she/it is (being) kindled	=>	conflo, conflare, conflavi, conflatus = he/she/it is (being) melted
+4	auditionem	auditio, auditionis = the hearing (as the object)	=>	auditio, auditionis = the hearing / report (as the object)
+4	superuacue	supervacuus, supervacua, supervacuum = superfluous	=>	supervacue = in vain
+4	tenta	teneo, tenere, tenui, tentus = (having been) held	=>	tento, tentare, tentavi, tentatus = (you) tempt!
+4	xlui	lues, luis = to/for the plague	=>	XLVI = 46
+4	luiii	-	=>	LVIII = 58
+4	confige	configo, configere, confixi, confixus = (you) fasten together!	=>	configo, configere, confixi, confixus = (you) pierce!
+4	calumniantibus	calumnior, calumniari, calumniatus sum = accusing falsely	=>	calumnior, calumniari, calumniatus sum = accusing falsely / oppressing
+4	cxluii	-	=>	CXLVII = 147
+4	describe	describo, describere, descripsi, descriptus = (you) describe!	=>	describo, describere, descripsi, descriptus = (you) describe! / write down!
+4	inebriat	inebrio, inebriare, inebriavi, inebriatus = he/she/it intoxicates	=>	inebrio, inebriare, inebriavi, inebriatus = he/she/it intoxicates / drenches
+4	inspector	inspecto, inspectare, inspectavi, inspectatus = I am (being) looked at	=>	inspector, inspectoris = the one who looks into (as the subject)
+4	scrutator	scruto, scrutare, scrutavi, scrutatus = (you) be searched carefully! (in future / as a rule)	=>	scrutator, scrutatoris = the searcher (as the subject)
+4	imprudentium	imprudens, imprudentis = ignorant	=>	imprudens, imprudentis = foolish
+4	euigilare	evigilo, evigilare, evigilavi, evigilatus = to be wakeful	=>	evigilo, evigilare, evigilavi, evigilatus = to awake
+4	inebriamini	inebrio, inebriare, inebriavi, inebriatus = you all are (being) intoxicated	=>	inebrio, inebriare, inebriavi, inebriatus = you all are (being) intoxicated / drenched
+4	auditio	auditio, auditionis = the hearing (as the subject)	=>	auditio, auditionis = the hearing / report (as the subject)
+4	execratio	execratio, execrationis = the imprecation (as the subject)	=>	execratio, execrationis = the curse (as the subject)
+4	honestare	honesto, honestare, honestavi, honestatus = to honor	=>	honesto, honestare, honestavi, honestatus = to honor / enrich
+4	uenatio	venatio, venationis = the hunting (as the subject)	=>	venatio, venationis = the hunting / game (as the subject)
+4	exardebit	ardeo, ardere, arsi, arsus = he/she/it will be on fire	=>	exardeo, exardere, exarsi = he/she/it will blaze up
+4	execrationem	execratio, execrationis = the imprecation (as the object)	=>	execratio, execrationis = the curse (as the object)
+4	quieto	quietus, quieta, quietum = at rest	=>	quietus, quieta, quietum = quiet
+4	ornamento	ornamentum, ornamenti = to/for the equipment	=>	ornamentum, ornamenti = to/for the ornament
+4	euigilaui	evigilo, evigilare, evigilavi, evigilatus = I was wakeful	=>	evigilo, evigilare, evigilavi, evigilatus = I awoke (or: I have awoken)
+4	stimulo	stimulus, stimuli = to/for the prick of torment instrument	=>	stimulus, stimuli = to/for the goad
+4	euaserit	evado, evadere, evasi, evasus = he/she/it will have evaded	=>	evado, evadere, evasi, evasus = he/she/it will have evaded / turned out
+4	codice	codex, codicis = by/with/from the trunk of tree	=>	codex, codicis = by/with/from the book
+4	conflauit	conflo, conflare, conflavi, conflatus = he/she/it kindled (or: he/she/it has kindled)	=>	conflo, conflare, conflavi, conflatus = he/she/it melted (or: he/she/it has melted)
+4	libauerunt	libo, libare, libavi, libatus = they nibbled (or: they have nibbled)	=>	libo, libare, libavi, libatus = they poured out (or: they have poured out)
+4	conflata	conflo, conflare, conflavi, conflatus = (having been) kindled	=>	conflo, conflare, conflavi, conflatus = (having been) melted
+4	euaserunt	evado, evadere, evasi, evasus = they evaded (or: they have evaded)	=>	evado, evadere, evasi, evasus = they evaded / turned out (or: they have evaded / turned out)
+4	medietas	medietas, medietatis = the half (as the subject)	=>	medietas, medietatis = the half / middle (as the subject)
+4	calumniantur	calumnior, calumniari, calumniatus sum = they accuse falsely	=>	calumnior, calumniari, calumniatus sum = they accuse falsely / oppress
+4	euaderent	evado, evadere, evasi, evasus = they would evade	=>	evado, evadere, evasi, evasus = they would evade / turn out
+4	structura	struo, struere, struxi, structus = about to build	=>	structura, structurae = the building (as the subject)
+4	reuerebatur	revereor, revereri, reveritus sum = he/she/it was respecting	=>	revereor, revereri, reveritus sum = he/she/it was respecting / ashamed
+4	crapula	crapula, crapulae = the drunkenness (as the subject)	=>	crapula, crapulae = the surfeit (as the subject)
+4	incredibile	incredibilis, incredibile = incredible	=>	incredibilis, incredibile = incredible / unbelieving
+4	moderaretur	moderor, moderari, moderatus sum = he/she/it would guide	=>	moderor, moderari, moderatus sum = he/she/it would control
+4	animositate	animositas, animositatis = by/with/from the boldness	=>	animositas, animositatis = by/with/from the boldness / wrath
+4	transeundo	transeo, transire, transivi, transitus = by going over	=>	transeo, transire, transivi, transitus = by passing
+4	cohibetur	cohibeo, cohibere, cohibui, cohibitus = he/she/it is (being) held together	=>	cohibeo, cohibere, cohibui, cohibitus = he/she/it is (being) held back
+4	successiuum	successiuus = climbing	=>	successivus, successiva, successivum = successive
+4	successiuis	successiuus = climbing	=>	successivus, successiva, successivum = successive
+4	describatur	describo, describere, descripsi, descriptus = he/she/it may be described	=>	describo, describere, descripsi, descriptus = he/she/it may be described / written down
+4	successiuus	successiuus = climbing	=>	successivus, successiva, successivum = successive
+4	euadendi	evado, evadere, evasi, evasus = of evading	=>	evado, evadere, evasi, evasus = of evading / turning out
+4	cohibeat	cohibeo, cohibere, cohibui, cohibitus = he/she/it may hold together	=>	cohibeo, cohibere, cohibui, cohibitus = he/she/it may hold back
+4	obiectiones	objection = the throwings before (as the subject)	=>	objectio, objectionis = the objections (as the subject)
+4	medicinaliter	medicinaliter = art of medicinely	=>	medicinaliter = as a remedy
+4	cohibendum	cohibeo, cohibere, cohibui, cohibitus = (needing) to be held together	=>	cohibeo, cohibere, cohibui, cohibitus = (needing) to be held back
+4	xlix	-	=>	XLIX = 49
+4	reuereatur	revereor, revereri, reveritus sum = he/she/it may respect	=>	revereor, revereri, reveritus sum = he/she/it may respect / be ashamed
+4	xliu	-	=>	XLIV = 44
+4	determinaret	determino, determinare, determinavi, determinatus = he/she/it would delimit	=>	determino, determinare, determinavi, determinatus = he/she/it would settle
+4	succedet	succedo, succedere, successi, successus = he/she/it will climb	=>	succedo, succedere, successi, successus = he/she/it will follow
+4	indeterminata	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+4	reuerentur	revereor, revereri, reveritus sum = they respect	=>	revereor, revereri, reveritus sum = they respect / are ashamed
+4	praesumitur	praesumo, praesumere, praesumpsi, praesumptus = he/she/it is (being) consumed beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = he/she/it is (being) presumed
+4	responsionum	sponsio, sponsionis = of the solemn promises	=>	responsio, responsionis = of the answers
+4	praesumendum	praesumo, praesumere, praesumpsi, praesumptus = (needing) to be consumed beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = (needing) to be presumed
+4	experiendo	experior, experiri, expertus sum = by testing	=>	experior, experiri, expertus sum = by experiencing
+4	liberalius	liberalis, liberale = more honorable / rather honorable	=>	liberalis, liberale = more generous / rather generous
+4	iurationem	juration = the swearing (as the object)	=>	juratio, jurationis = the oath (as the object)
+4	moderantur	moderor, moderari, moderatus sum = they guide	=>	moderor, moderari, moderatus sum = they control
+4	uenialem	venialis = favor	=>	venialis, veniale = venial
+4	immune	immunis, immune = free from taxes	=>	immunis, immune = free
+3	lignumque	lignum, ligni = and the wood (as the subject)	=>	lignum, ligni = and the wood / tree (as the subject)
+3	elisa	elido, elidere, elisi, elisus = (having been) struck or dash out	=>	elido, elidere, elisi, elisus = (having been) dashed down
+3	transiuitque	transeo, transire, transivi, transitus = and he/she/it went over (or: he/she/it has gone over)	=>	transeo, transire, transivi, transitus = and he/she/it passed (or: he/she/it has passed)
+3	saccorum	saccus, sacci = of the sacks	=>	saccus, sacci = of the sacks / sackcloths
+3	sacci	saccus, sacci = of the sack	=>	saccus, sacci = of the sack / sackcloth
+3	libandum	libo, libare, libavi, libatus = (needing) to be nibbled	=>	libo, libare, libavi, libatus = (needing) to be poured out
+3	opertorium	opertorium, opertori = the blanket. covering for a bed (as the subject)	=>	opertorium, opertori = the covering (as the subject)
+3	conflans	conflo, conflare, conflavi, conflatus = kindling	=>	conflo, conflare, conflavi, conflatus = melting
+3	gemmarum	gemma, gemmae = of the buds	=>	gemma, gemmae = of the jewels
+3	successerit	succedo, succedere, successi, successus = he/she/it will have climbed	=>	succedo, succedere, successi, successus = he/she/it will have followed
+3	execratione	execratio, execrationis = by/with/from the imprecation	=>	execratio, execrationis = by/with/from the curse
+3	descripti	describo, describere, descripsi, descriptus = (having been) described	=>	describo, describere, descripsi, descriptus = (having been) described / written down
+3	attriuit	attero, atterere, attrivi, attritus = he/she/it rubbed (or: he/she/it has rubbed)	=>	attero, atterere, attrivi, attritus = he/she/it wore down (or: he/she/it has worn down)
+3	transierint	transeo, transire, transivi, transitus = they will have gone over	=>	transeo, transire, transivi, transitus = they will have passed
+3	descripsit	describo, describere, descripsi, descriptus = he/she/it described (or: he/she/it has described)	=>	describo, describere, descripsi, descriptus = he/she/it described / wrote down (or: he/she/it has described / written down)
+3	transieritis	transeo, transire, transivi, transitus = you all will have gone over	=>	transeo, transire, transivi, transitus = you all will have passed
+3	transiuimus	transeo, transire, transivi, transitus = we went over (or: we have gone over)	=>	transeo, transire, transivi, transitus = we passed (or: we have passed)
+3	transiturus	transeo, transire, transivi, transitus = about to go over	=>	transeo, transire, transivi, transitus = about to pass
+3	abominationi	abominatio, abominationis = to/for the aversion	=>	abominatio, abominationis = to/for the abomination
+3	tumulis	tumulus, tumuli = to/for the mounds	=>	tumulus, tumuli = to/for the tombs
+3	defixit	defigo, defigere, defixi, defixus = he/she/it sank (or: he/she/it has sunk)	=>	defigo, defigere, defixi, defixus = he/she/it fixed (or: he/she/it has fixed)
+3	praeoccupauit	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = he/she/it seized upon beforehand (or: he/she/it has seized upon beforehand)	=>	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = he/she/it anticipated (or: he/she/it has anticipated)
+3	foenore	foenus, foenoris = by/with/from the interest	=>	foenus, foenoris = by/with/from the loan at interest
+3	transimus	transeo, transire, transivi, transitus = we go over	=>	transeo, transire, transivi, transitus = we pass
+3	illuxisset	illucesco, illucescere, illuxi = he/she/it would have begun to dawn	=>	illucesco, illucescere, illuxi = he/she/it would have shone forth
+3	pateris	pateo, patere, patui = you are (being) stood open	=>	patior, pati, passus sum = you suffer
+3	substiterunt	subsisto, subsistere, substiti = they halted (or: they have halted)	=>	subsisto, subsistere, substiti = they remained / subsisted (or: they have remained / subsisted)
+3	catulis	catulus, catuli = to/for the young dogs	=>	catulus, catuli = to/for the cubs
+3	transierat	transeo, transire, transivi, transitus = he/she/it had gone over	=>	transeo, transire, transivi, transitus = he/she/it had passed
+3	propitiaberis	propitio, propitiare, propitiavi, propitiatus = you will be propitiated	=>	propitio, propitiare, propitiavi, propitiatus = you will be made merciful
+3	minae	mina, minae = of the Greek weight unit	=>	mina, minae = of the threats
+3	uentilabis	ventilo, ventilare, ventilavi, ventilatus = you will expose to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = you will toss
+3	propitiare	propitio, propitiare, propitiavi, propitiatus = to propitiate	=>	propitio, propitiare, propitiavi, propitiatus = to make merciful
+3	succederet	succedo, succedere, successi, successus = he/she/it would climb	=>	succedo, succedere, successi, successus = he/she/it would follow
+3	reueritus	revereor, revereri, reveritus sum = having respected	=>	revereor, revereri, reveritus sum = having respected / been ashamed
+3	praeoccupauerunt	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = they seized upon beforehand (or: they have seized upon beforehand)	=>	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = they anticipated (or: they have anticipated)
+3	transiet	transeo, transire, transivi, transitus = he/she/it will go over	=>	transeo, transire, transivi, transitus = he/she/it will pass
+3	confixus	configo, configere, confixi, confixus = (having been) fastened together	=>	configo, configere, confixi, confixus = (having been) pierced
+3	euasi	evado, evadere, evasi, evasus = I evaded (or: I have evaded)	=>	evado, evadere, evasi, evasus = I evaded / turned out (or: I have evaded / turned out)
+3	subsistam	subsisto, subsistere, substiti = I will halt	=>	subsisto, subsistere, substiti = I will remain / subsist
+3	subsistet	subsisto, subsistere, substiti = he/she/it will halt	=>	subsisto, subsistere, substiti = he/she/it will remain / subsist
+3	supergaudeant	gaudeo, gaudere, gavisus = they may be glad	=>	supergaudeo, supergaudere, supergavisus = they may rejoice over
+3	inebriabuntur	inebrio, inebriare, inebriavi, inebriatus = they will be intoxicated	=>	inebrio, inebriare, inebriavi, inebriatus = they will be intoxicated / drenched
+3	luii	luium = at/in paying	=>	LVII = 57
+3	lxui	-	=>	LXVI = 66
+3	canum	canus, cana, canum = white	=>	canes, canis = of the dogs
+3	benefactorum	benefactor, benefactoris = of the benefactors	=>	benefactum, benefacti = of the benefits
+3	tabescebat	tabesco, tabescere, tabui = he/she/it was melting	=>	tabesco, tabescere, tabui = he/she/it was wasting away
+3	tabescebam	tabesco, tabescere, tabui = I was melting	=>	tabesco, tabescere, tabui = I was wasting away
+3	cxxxi	-	=>	CXXXI = 131
+3	elisos	elido, elidere, elisi, elisus = (having been) struck or dash out	=>	elido, elidere, elisi, elisus = (having been) dashed down
+3	conscriptum	conscribo, conscribere, conscripsi, conscriptus = (having been) enrolled	=>	conscribo, conscribere, conscripsi, conscriptus = (having been) written
+3	cl	-	=>	CL = 150
+3	defixisti	defigo, defigere, defixi, defixus = you sank (or: you have sunk)	=>	defigo, defigere, defixi, defixus = you fixed (or: you have fixed)
+3	inebriabitur	inebrio, inebriare, inebriavi, inebriatus = he/she/it will be intoxicated	=>	inebrio, inebriare, inebriavi, inebriatus = he/she/it will be intoxicated / drenched
+3	ponderator	pondero, ponderare, ponderavi, ponderatus = (you) be weighed! (in future / as a rule)	=>	ponderator, ponderatoris = the weigher (as the subject)
+3	gubernaculis	gubernaculum, gubernaculi = to/for the helms	=>	gubernaculum, gubernaculi = to/for the helms / guidances
+3	lectis	lego, legere, legi, lectus = (having been) read	=>	lectus, lecti = to/for the beds
+3	conscripsit	conscribo, conscribere, conscripsi, conscriptus = he/she/it enrolled (or: he/she/it has enrolled)	=>	conscribo, conscribere, conscripsi, conscriptus = he/she/it wrote (or: he/she/it has written)
+3	resident	resido, residere, residi = they will sit down	=>	resideo, residere, resedi, resessus = they sit down
+3	praeoccupatus	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = (having been) seized upon beforehand	=>	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = (having been) anticipated
+3	decidi	decido, decidere, decidi, decisus = to be detached	=>	decido, decidere, decidi = to be fallen down
+3	innouat	innovo, innovare, innovavi, innovatus = he/she/it alters	=>	innovo, innovare, innovavi, innovatus = he/she/it renews
+3	defectione	defectio, defectionis = by/with/from the desertion	=>	defectio, defectionis = by/with/from the failure
+3	obductionis	obductio, obductionis = of the act of covering	=>	obductio, obductionis = of the affliction
+3	receptibiles	receptibilis = recovering	=>	receptibilis, receptibile = acceptable
+3	incredibiles	incredibilis, incredibile = incredible	=>	incredibilis, incredibile = incredible / unbelieving
+3	successus	succedo, succedere, successi, successus = (having been) climbed	=>	succedo, succedere, successi, successus = (having been) followed
+3	imprudentis	imprudens, imprudentis = ignorant	=>	imprudens, imprudentis = foolish
+3	enunciabit	nuncio, nunciare, nunciavi, nunciatus = he/she/it will announce	=>	enuncio, enunciare, enunciavi, enunciatus = he/she/it will declare
+3	tortura	torqueo, torquere, torsi, tortus = about to torture	=>	tortura, torturae = the torture (as the subject)
+3	moderato	moderor, moderari, moderatus sum = having guided	=>	moderor, moderari, moderatus sum = having controlled
+3	otiositas	otiositas = the idleness (as the subject)	=>	otiositas, otiositatis = the idleness (as the subject)
+3	luxuriosam	luxuriosus, luxuriosa, luxuriosum = luxuriant	=>	luxuriosus, luxuriosa, luxuriosum = self-indulgent
+3	obiectione	objection = at/in throwing before	=>	objectio, objectionis = by/with/from the objection
+3	conderet	condo, condere, condidi, conditus = he/she/it would put	=>	condo, condere, condidi, conditus = he/she/it would build
+3	comparationibus	comparatio, comparationis = to/for the constructions	=>	comparatio, comparationis = to/for the comparisons
+3	catulos	catulus, catuli = the young dogs (as the object)	=>	catulus, catuli = the cubs (as the object)
+3	calumniabantur	calumnior, calumniari, calumniatus sum = they were accusing falsely	=>	calumnior, calumniari, calumniatus sum = they were accusing falsely / oppressing
+3	amictu	amictus, amictus = by/with/from the cloak	=>	amictus, amictus = by/with/from the clothing
+3	propitio	propitio, propitiare, propitiavi, propitiatus = I propitiate	=>	propitio, propitiare, propitiavi, propitiatus = I make merciful
+3	succedente	succedo, succedere, successi, successus = climbing	=>	succedo, succedere, successi, successus = following
+3	confessionibus	confessio, confessionis = to/for the confessions	=>	confessio, confessionis = to/for the confessions / praises
+3	describeretur	describo, describere, descripsi, descriptus = he/she/it would be described	=>	describo, describere, descripsi, descriptus = he/she/it would be described / written down
+3	conscripti	conscribo, conscribere, conscripsi, conscriptus = (having been) enrolled	=>	conscribo, conscribere, conscripsi, conscriptus = (having been) written
+3	liberalibus	liberalis, liberale = honorable	=>	liberalis, liberale = generous
+3	medicinale	medicinalis = art of medicine	=>	medicinalis, medicinale = healing
+3	tuetur	tueor, tueri, tuitus sum = he/she/it sees	=>	tueor, tueri, tuitus sum = he/she/it protects
+3	responsionibus	sponsio, sponsionis = to/for the solemn promises	=>	responsio, responsionis = to/for the answers
+3	experta	experior, experiri, expertus sum = having tested	=>	experior, experiri, expertus sum = having experienced
+3	condidisse	condo, condere, condidi, conditus = to have put	=>	condo, condere, condidi, conditus = to have built
+3	conditam	condo, condere, condidi, conditus = (having been) put	=>	condo, condere, condidi, conditus = (having been) built
+3	processionum	cessio, cessionis = of the surrenderings	=>	processio, processionis = of the goings forth
+3	transiri	transeo, transire, transivi, transitus = to be gone over	=>	transeo, transire, transivi, transitus = to be passed
+3	lxuiii	-	=>	LXVIII = 68
+3	conscribitur	conscribo, conscribere, conscripsi, conscriptus = he/she/it is (being) enrolled	=>	conscribo, conscribere, conscripsi, conscriptus = he/she/it is (being) written
+3	processionibus	cessio, cessionis = to/for the surrenderings	=>	processio, processionis = to/for the goings forth
+3	determinatarum	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+3	praesumens	praesumo, praesumere, praesumpsi, praesumptus = consuming beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = presuming
+3	intelligibilitati	-	=>	intelligibilitat = to/for the intelligibleness
+3	lxuii	-	=>	LXVII = 67
+3	cohibent	cohibeo, cohibere, cohibui, cohibitus = they hold together	=>	cohibeo, cohibere, cohibui, cohibitus = they hold back
+3	determinante	determino, determinare, determinavi, determinatus = delimiting	=>	determino, determinare, determinavi, determinatus = settling
+3	medicinas	medicina, medicinae = the arts of medicine (as the object)	=>	medicina, medicinae = the remedies (as the object)
+3	describens	describo, describere, descripsi, descriptus = describing	=>	describo, describere, descripsi, descriptus = describing / writing down
+3	euasisse	evado, evadere, evasi, evasus = to have evaded	=>	evado, evadere, evasi, evasus = to have evaded / turned out
+3	moderantia	moderor, moderari, moderatus sum = guiding	=>	moderor, moderari, moderatus sum = controlling
+3	praeferendae	praefero, praeferre, praetuli, praelatus = (needing) to be carried in front	=>	praefero, praeferre, praetuli, praelatus = (needing) to be preferred
+3	cohibeantur	cohibeo, cohibere, cohibui, cohibitus = they may be held together	=>	cohibeo, cohibere, cohibui, cohibitus = they may be held back
+3	uariet	vario, variare, variavi, variatus = he/she/it may mark with contrasting colors	=>	vario, variare, variavi, variatus = he/she/it may vary
+3	cohiberentur	cohibeo, cohibere, cohibui, cohibitus = they would be held together	=>	cohibeo, cohibere, cohibui, cohibitus = they would be held back
+3	expertorum	experior, experiri, expertus sum = having tested	=>	experior, experiri, expertus sum = having experienced
+3	condendi	condo, condere, condidi, conditus = of putting	=>	condo, condere, condidi, conditus = of building
+3	praesumunt	praesumo, praesumere, praesumpsi, praesumptus = they consume beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = they presume
+3	transitur	transeo, transire, transivi, transitus = he/she/it is (being) gone over	=>	transeo, transire, transivi, transitus = he/she/it is (being) passed
+3	moderanda	moderor, moderari, moderatus sum = (needing) to be guided	=>	moderor, moderari, moderatus sum = (needing) to be controlled
+3	uariant	vario, variare, variavi, variatus = they mark with contrasting colors	=>	vario, variare, variavi, variatus = they vary
+3	praesumpsit	praesumo, praesumere, praesumpsi, praesumptus = he/she/it consumed beforehand (or: he/she/it has consumed beforehand)	=>	praesumo, praesumere, praesumpsi, praesumptus = he/she/it presumed (or: he/she/it has presumed)
+3	reprehendunt	reprehendo, reprehendere, reprehendi, reprehensus = they hold back	=>	reprehendo, reprehendere, reprehendi, reprehensus = they blame
+3	conscripserunt	conscribo, conscribere, conscripsi, conscriptus = they enrolled (or: they have enrolled)	=>	conscribo, conscribere, conscripsi, conscriptus = they wrote (or: they have written)
+3	intelligibillum	-	=>	intelligibilis, intelligibile = intelligible
+3	transeundum	transeo, transire, transivi, transitus = (needing) to be gone over	=>	transeo, transire, transivi, transitus = (needing) to be passed
+3	innouari	innovo, innovare, innovavi, innovatus = to be altered	=>	innovo, innovare, innovavi, innovatus = to be renewed
+3	oberrans	erro, errare, erravi, erratus = wandering	=>	oberro, oberrare, oberravi, oberratus = wandering about
+3	honestetur	honesto, honestare, honestavi, honestatus = he/she/it may be honored	=>	honesto, honestare, honestavi, honestatus = he/she/it may be honored / enriched
+3	honestandum	honesto, honestare, honestavi, honestatus = (needing) to be honored	=>	honesto, honestare, honestavi, honestatus = (needing) to be honored / enriched
+2	euaserat	evado, evadere, evasi, evasus = he/she/it had evaded	=>	evado, evadere, evasi, evasus = he/she/it had evaded / turned out
+2	lenirent	lenio, lenire, lenivi, lenitus = they would mitigate	=>	lenio, lenire, lenivi, lenitus = they would soothe
+2	agrestibus	agrestis, agreste = rude	=>	agrestis, agreste = wild
+2	libabitis	libo, libare, libavi, libatus = you all will nibble	=>	libo, libare, libavi, libatus = you all will pour out
+2	propitietur	propitio, propitiare, propitiavi, propitiatus = he/she/it may be propitiated	=>	propitio, propitiare, propitiavi, propitiatus = he/she/it may be made merciful
+2	conduntur	condo, condere, condidi, conditus = they are (being) put	=>	condo, condere, condidi, conditus = they are (being) built
+2	manipulus	manipulus, manipuli = the maniple (as the subject)	=>	manipulus, manipuli = the bundle (as the subject)
+2	transiremus	transeo, transire, transivi, transitus = we would go over	=>	transeo, transire, transivi, transitus = we would pass
+2	transibimus	transeo, transire, transivi, transitus = we will go over	=>	transeo, transire, transivi, transitus = we will pass
+2	transirem	transeo, transire, transivi, transitus = I would go over	=>	transeo, transire, transivi, transitus = I would pass
+2	agrestia	agrestis, agreste = rude	=>	agrestis, agreste = wild
+2	foenus	foenus, foenoris = the interest (as the subject)	=>	foenus, foenoris = the loan at interest (as the subject)
+2	morere	moror, morari, moratus sum = you may stay	=>	morior, mori, mortuus sum = (you) die!
+2	uentilabit	ventilo, ventilare, ventilavi, ventilatus = he/she/it will expose to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = he/she/it will toss
+2	successerunt	succedo, succedere, successi, successus = they climbed (or: they have climbed)	=>	succedo, succedere, successi, successus = they followed (or: they have followed)
+2	describant	describo, describere, descripsi, descriptus = they may describe	=>	describo, describere, descripsi, descriptus = they may describe / write down
+2	describite	describo, describere, descripsi, descriptus = (you all) describe!	=>	describo, describere, descripsi, descriptus = (you all) describe! / write down!
+2	experiretur	experior, experiri, expertus sum = he/she/it would test	=>	experior, experiri, expertus sum = he/she/it would experience
+2	uentilat	ventilo, ventilare, ventilavi, ventilatus = he/she/it exposes to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = he/she/it tosses
+2	secretiori	secretus, secreta, secretum = more separate / rather separate	=>	secretus, secreta, secretum = more secret / rather secret
+2	configere	configo, configere, confixi, confixus = to fasten together	=>	configo, configere, confixi, confixus = to pierce
+2	euadens	evado, evadere, evasi, evasus = evading	=>	evado, evadere, evasi, evasus = evading / turning out
+2	euigilaret	evigilo, evigilare, evigilavi, evigilatus = he/she/it would be wakeful	=>	evigilo, evigilare, evigilavi, evigilatus = he/she/it would awake
+2	substiterant	subsisto, subsistere, substiti = they had halted	=>	subsisto, subsistere, substiti = they had remained / subsisted
+2	tumuli	tumulus, tumuli = of the mound	=>	tumulus, tumuli = of the tomb
+2	fistulas	fistula, fistulae = the shepherd's pipes (as the object)	=>	fistula, fistulae = the pipes (as the object)
+2	exosam	exosus, exosa, exosum = hating	=>	exosus, exosa, exosum = hated
+2	propitiatus	propitio, propitiare, propitiavi, propitiatus = (having been) propitiated	=>	propitio, propitiare, propitiavi, propitiatus = (having been) made merciful
+2	cohibita	cohibeo, cohibere, cohibui, cohibitus = (having been) held together	=>	cohibeo, cohibere, cohibui, cohibitus = (having been) held back
+2	euigilauit	evigilo, evigilare, evigilavi, evigilatus = he/she/it was wakeful	=>	evigilo, evigilare, evigilavi, evigilatus = he/she/it awoke (or: he/she/it has awoken)
+2	feriatur	ferio, ferire = he/she/it may be struck a bargain	=>	ferio, ferire = he/she/it may be struck
+2	condiderunt	condo, condere, condidi, conditus = they put (or: they have put)	=>	condo, condere, condidi, conditus = they built (or: they have built)
+2	confletur	conflo, conflare, conflavi, conflatus = he/she/it may be kindled	=>	conflo, conflare, conflavi, conflatus = he/she/it may be melted
+2	conflauerunt	conflo, conflare, conflavi, conflatus = they kindled (or: they have kindled)	=>	conflo, conflare, conflavi, conflatus = they melted (or: they have melted)
+2	lignorumque	lignum, ligni = and of the woods	=>	lignum, ligni = and of the woods / trees
+2	luxi	luceo, lucere, luxi = I shone (or: I have shone)	=>	lugeo, lugere, luxi, luctus = I mourned (or: I have mourned)
+2	alohes	aloe, aloes = of the aloe plant	=>	aloe, aloes = of the aloes
+2	inueterauerunt	invetero, inveterare, inveteravi, inveteratus = they made old (or: they have made old)	=>	invetero, inveterare, inveteravi, inveteratus = they grew old (or: they have grown old)
+2	attriti	attero, atterere, attrivi, attritus = (having been) rubbed	=>	attero, atterere, attrivi, attritus = (having been) worn down
+2	exosos	exosus, exosa, exosum = hating	=>	exosus, exosa, exosum = hated
+2	comitetur	comitor, comitari, comitatus sum = he/she/it may join as an attendant	=>	comitor, comitari, comitatus sum = he/she/it may accompany
+2	praesumentem	praesumo, praesumere, praesumpsi, praesumptus = consuming beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = presuming
+2	luteas	luteus, lutea, luteum = yellow	=>	luteus, lutea, luteum = of clay
+2	uolatum	volo, volare, volavi, volatus = (having been) flown	=>	volatus, volatus = the flight (as the object)
+2	conditum	condo, condere, condidi, conditus = (having been) put	=>	condo, condere, condidi, conditus = (having been) built
+2	mulsisti	mulceo, mulcere, mulsi, mulsus = you stroked (or: you have stroked)	=>	mulgeo, mulgere, mulsi, mulctus = you milked (or: you have milked)
+2	attenuabitur	attenuo, attenuare, attenuavi, attenuatus = he/she/it will be thinned	=>	attenuo, attenuare, attenuavi, attenuatus = he/she/it will be weakened
+2	atteritis	attero, atterere, attrivi, attritus = you all rub	=>	attero, atterere, attrivi, attritus = you all wear down
+2	subsistent	subsisto, subsistere, substiti = they will halt	=>	subsisto, subsistere, substiti = they will remain / subsist
+2	sustentas	sustineo, sustinere, sustinui, sustentus = (having been) put up with	=>	sustento, sustentare, sustentavi, sustentatus = you uphold
+2	operatorem	operator = the worker (as the object)	=>	operator, operatoris = the maker (as the object)
+2	latissime	latus, lata, latum = most wide / very wide	=>	latissime = very widely
+2	reprehendo	reprehendo, reprehendere, reprehendi, reprehensus = I hold back	=>	reprehendo, reprehendere, reprehendi, reprehensus = I blame
+2	egressio	egressio, egressionis = the digression (as the subject)	=>	egressio, egressionis = the going out (as the subject)
+2	tueatur	tueor, tueri, tuitus sum = he/she/it may see	=>	tueor, tueri, tuitus sum = he/she/it may protect
+2	honorificati	honorificatus, honorificata, honorificatum = honorable	=>	honorifico, honorificare, honorificavi, honorificatus = (having been) honored
+2	incantantium	incanto, incantare, incantavi, incantatus = singing	=>	incanto, incantare, incantavi, incantatus = chanting spells
+2	incantantis	incanto, incantare, incantavi, incantatus = singing	=>	incanto, incantare, incantavi, incantatus = chanting spells
+2	supercecidit	cado, cadere, cecidi, casus = he/she/it fell (or: he/she/it has fallen)	=>	supercado, supercadere, supercecidi = he/she/it fell upon (or: he/she/it has fallen upon)
+2	lxii	-	=>	LXII = 62
+2	inebriasti	inebrio, inebriare, inebriavi, inebriatus = you intoxicated (or: you have intoxicated)	=>	inebrio, inebriare, inebriavi, inebriatus = you intoxicated / drenched (or: you have intoxicated / drenched)
+2	lxix	-	=>	LXIX = 69
+2	reueriti	revereor, revereri, reveritus sum = having respected	=>	revereor, revereri, reveritus sum = having respected / been ashamed
+2	lxxi	-	=>	LXXI = 71
+2	intrem	intremo, intremere = (you) tremble!	=>	intro, intrare, intravi, intratus = I may enter
+2	illuxerunt	illucesco, illucescere, illuxi = they began to dawn (or: they have begun to dawn)	=>	illucesco, illucescere, illuxi = they shone forth (or: they have shone forth)
+2	lxxuii	-	=>	LXXVII = 77
+2	lxxx	-	=>	LXXX = 80
+2	lxxxi	-	=>	LXXXI = 81
+2	xcii	scius, scia, scium = cognizant	=>	XCII = 92
+2	xcui	-	=>	XCVI = 96
+2	efflorebit	floreo, florere, florui = he/she/it will flourish	=>	effloreo, efflorere, efflorui = he/she/it will blossom
+2	ciii	ciium = at/in moving	=>	CIII = 103
+2	cx	-	=>	CX = 110
+2	auditione	auditio, auditionis = by/with/from the hearing	=>	auditio, auditionis = by/with/from the hearing / report
+2	illuxit	illucesco, illucescere, illuxi = he/she/it began to dawn (or: he/she/it has begun to dawn)	=>	illucesco, illucescere, illuxi = he/she/it shone forth (or: he/she/it has shone forth)
+2	defectio	defectio, defectionis = the desertion (as the subject)	=>	defectio, defectionis = the failure (as the subject)
+2	beneplacita	beneplacitum, beneplaciti = the pleasures (as the subject)	=>	beneplacitum, beneplaciti = the good pleasures (as the subject)
+2	calumnientur	calumnior, calumniari, calumniatus sum = they may accuse falsely	=>	calumnior, calumniari, calumniatus sum = they may accuse falsely / oppress
+2	cxli	-	=>	CXLI = 141
+2	aloe	aloe, aloes = the aloe plant (as the subject)	=>	aloe, aloes = the aloes (as the subject)
+2	inuestigator	investigo, investigare, investigavi, investigatus = (you) be investigated! (in future / as a rule)	=>	investigator, investigatoris = the one who searches out (as the subject)
+2	lactat	lacto, lactare, lactavi, lactatus = he/she/it gives suck	=>	lacto, lactare, lactavi, lactatus = he/she/it gives suck / entices
+2	perstillantia	stillo, stillare, stillavi, stillatus = falling in drops	=>	perstillo, perstillare, perstillavi, perstillatus = dripping
+2	descripsi	describo, describere, descripsi, descriptus = I described (or: I have described)	=>	describo, describere, descripsi, descriptus = I described / wrote down (or: I have described / written down)
+2	confixerunt	configo, configere, confixi, confixus = they fastened together (or: they have fastened together)	=>	configo, configere, confixi, confixus = they pierced (or: they have pierced)
+2	liberali	liberalis, liberale = honorable	=>	liberalis, liberale = generous
+2	experietur	experior, experiri, expertus sum = he/she/it will test	=>	experior, experiri, expertus sum = he/she/it will experience
+2	murenulas	murenula = the kinds of eel (as the object)	=>	murenula, murenulae = the small chains (as the object)
+2	cypri	cyprus, cypra, cyprum = good	=>	cyprus, cypri = of the henna-tree
+2	fistula	fistula, fistulae = the shepherd's pipe (as the subject)	=>	fistula, fistulae = the pipe (as the subject)
+2	horrende	horreo, horrere, horrui = (needing) to be dreaded	=>	horrende = horribly
+2	uirgultorum	virgultum, virgulti = of the brushwoods	=>	virgultum, virgulti = of the shrubs
+2	inuisa	invideo, invidere, invidi, invisus = (having been) envied	=>	invisus, invisa, invisum = hated
+2	commista	mistus, mista, mistum = mixed	=>	commisceo, commiscere, commiscui, commistus = (having been) mingled
+2	moechiae	moechia = of the adulteress	=>	moechia, moechiae = of the adultery
+2	tabescebant	tabesco, tabescere, tabui = they were melting	=>	tabesco, tabescere, tabui = they were wasting away
+2	monstris	monstrum, monstri = to/for the monsters	=>	monstrum, monstri = to/for the monsters / wonders
+2	prospector	prospecto, prospectare, prospectavi, prospectatus = I am (being) gazed out	=>	prospector, prospectoris = the one who looks out (as the subject)
+2	strues	struo, struere, struxi, structus = you will build	=>	struo, struere, struxi, structus = you will build / pile up
+2	labaris	labo, labare, labavi, labatus = you are (being) tottered	=>	labor, labi, lapsus sum = you may slip
+2	palum	palum, pali = the stake wood (as the subject)	=>	palum, pali = the stake (as the subject)
+2	xenia	xenium, xenii = the presents from host to guest (as the subject)	=>	xenium, xenii = the gifts (as the subject)
+2	elucidant	elucido, elucidare, elucidavi, elucidatus = they light	=>	elucido, elucidare, elucidavi, elucidatus = they make clear
+2	delaturam	defero, deferre, detuli, delatus = about to carry down	=>	delatura, delaturae = the slander (as the object)
+2	redditionis	reditio, reditionis = of the returning	=>	redditio, redditionis = of the repayment
+2	animositas	animositas, animositatis = the boldness (as the subject)	=>	animositas, animositatis = the boldness / wrath (as the subject)
+2	inebriantem	inebrio, inebriare, inebriavi, inebriatus = intoxicating	=>	inebrio, inebriare, inebriavi, inebriatus = intoxicating / drenching
+2	similaginem	similago, similaginis = the normal flour produced from triticum (as the object)	=>	similago, similaginis = the fine wheat flour (as the object)
+2	crapulam	crapula, crapulae = the drunkenness (as the object)	=>	crapula, crapulae = the surfeit (as the object)
+2	sagina	sagino, saginare, saginavi, saginatus = (you) fatten for eating!	=>	sagina, saginae = the rich food (as the subject)
+2	superualebit	valeo, valere, valui, valitus = he/she/it will be strong	=>	supervaleo, supervalere, supervalui = he/she/it will surpass
+2	modice	modicus, modica, modicum = little	=>	modice = little
+2	attenuabuntur	attenuo, attenuare, attenuavi, attenuatus = they will be thinned	=>	attenuo, attenuare, attenuavi, attenuatus = they will be weakened
+2	attenuati	attenuo, attenuare, attenuavi, attenuatus = (having been) thinned	=>	attenuo, attenuare, attenuavi, attenuatus = (having been) weakened
+2	amantissima	amans, amantis = most beloved to / very beloved to	=>	amans, amantis = most loving / very loving
+2	incantatorum	incanto, incantare, incantavi, incantatus = (having been) sung	=>	incanto, incantare, incantavi, incantatus = (having been) chanted spells
+2	attritus	attero, atterere, attrivi, attritus = (having been) rubbed	=>	attero, atterere, attrivi, attritus = (having been) worn down
+2	inebriaui	inebrio, inebriare, inebriavi, inebriatus = I intoxicated (or: I have intoxicated)	=>	inebrio, inebriare, inebriavi, inebriatus = I intoxicated / drenched (or: I have intoxicated / drenched)
+2	conflator	conflo, conflare, conflavi, conflatus = (you) be kindled! (in future / as a rule)	=>	conflo, conflare, conflavi, conflatus = (you) be melted! (in future / as a rule)
+2	libare	libo, libare, libavi, libatus = to nibble	=>	libo, libare, libavi, libatus = to pour out
+2	conflabo	conflo, conflare, conflavi, conflatus = I will kindle	=>	conflo, conflare, conflavi, conflatus = I will melt
+2	libantes	libo, libare, libavi, libatus = nibbling	=>	libo, libare, libavi, libatus = pouring out
+2	libemus	libo, libare, libavi, libatus = we may nibble	=>	libo, libare, libavi, libatus = we may pour out
+2	lactauerunt	lacto, lactare, lactavi, lactatus = they gave suck (or: they have given suck)	=>	lacto, lactare, lactavi, lactatus = they gave suck / enticed (or: they have given suck / enticed)
+2	inebriaberis	inebrio, inebriare, inebriavi, inebriatus = you will be intoxicated	=>	inebrio, inebriare, inebriavi, inebriatus = you will be intoxicated / drenched
+2	aeruginem	aerugo, aeruginis = the rust of copper (as the object)	=>	aerugo, aeruginis = the rust (as the object)
+2	euigilabunt	evigilo, evigilare, evigilavi, evigilatus = they will be wakeful	=>	evigilo, evigilare, evigilavi, evigilatus = they will awake
+2	tabescens	tabesco, tabescere, tabui = melting	=>	tabesco, tabescere, tabui = wasting away
+2	elisi	elido, elidere, elisi, elisus = I struck or dash out (or: I have struck or dash out)	=>	elido, elidere, elisi, elisus = I dashed down (or: I have dashed down)
+2	defixos	defigo, defigere, defixi, defixus = (having been) sunk	=>	defigo, defigere, defixi, defixus = (having been) fixed
+2	inhabitator	inhabito, inhabitare, inhabitavi, inhabitatus = (you) be dwelt in! (in future / as a rule)	=>	inhabitator, inhabitatoris = the inhabitant (as the subject)
+2	uentilauerunt	ventilo, ventilare, ventilavi, ventilatus = they exposed to a draught (or: they have exposed to a draught)	=>	ventilo, ventilare, ventilavi, ventilatus = they tossed (or: they have tossed)
+2	crapulae	crapula, crapulae = of the drunkenness	=>	crapula, crapulae = of the surfeit
+2	configitis	configo, configere, confixi, confixus = you all fasten together	=>	configo, configere, confixi, confixus = you all pierce
+2	conscribere	conscribo, conscribere, conscripsi, conscriptus = to enroll	=>	conscribo, conscribere, conscripsi, conscriptus = to write
+2	enunciauit	nuncio, nunciare, nunciavi, nunciatus = he/she/it announced (or: he/she/it has announced)	=>	enuncio, enunciare, enunciavi, enunciatus = he/she/it declared (or: he/she/it has declared)
+2	conscribi	conscribo, conscribere, conscripsi, conscriptus = to be enrolled	=>	conscribo, conscribere, conscripsi, conscriptus = to be written
+2	descripserunt	describo, describere, descripsi, descriptus = they described (or: they have described)	=>	describo, describere, descripsi, descriptus = they described / wrote down (or: they have described / written down)
+2	elisit	elido, elidere, elisi, elisus = he/she/it struck or dash out (or: he/she/it has struck or dash out)	=>	elido, elidere, elisi, elisus = he/she/it dashed down (or: he/she/it has dashed down)
+2	transisse	transeo, transire, transivi, transitus = to have gone over	=>	transeo, transire, transivi, transitus = to have passed
+2	illucescente	illucesco, illucescere, illuxi = beginning to dawn	=>	illucesco, illucescere, illuxi = shining forth
+2	euigilantes	evigilo, evigilare, evigilavi, evigilatus = being wakeful	=>	evigilo, evigilare, evigilavi, evigilatus = awaking
+2	aloes	aloe, aloes = of the aloe plant	=>	aloe, aloes = of the aloes
+2	conscia	conscius, conscia, conscium = conscious	=>	conscius, conscia, conscium = aware
+2	animositates	animositas, animositatis = the boldnesses (as the subject)	=>	animositas, animositatis = the boldnesses / wraths (as the subject)
+2	reuerebamur	revereor, revereri, reveritus sum = we were respecting	=>	revereor, revereri, reveritus sum = we were respecting / ashamed
+2	gubernaculo	gubernaculum, gubernaculi = to/for the helm	=>	gubernaculum, gubernaculi = to/for the helm / guidance
+2	transient	transeo, transire, transivi, transitus = they will go over	=>	transeo, transire, transivi, transitus = they will pass
+2	reprehenderit	reprehendo, reprehendere, reprehendi, reprehensus = he/she/it will have held back	=>	reprehendo, reprehendere, reprehendi, reprehensus = he/she/it will have blamed
+2	abominatione	abominatio, abominationis = by/with/from the aversion	=>	abominatio, abominationis = by/with/from the abomination
+2	secretissime	secretus, secreta, secretum = most separate / very separate	=>	secretus, secreta, secretum = most secret / very secret
+2	inimicando	inimico, inimicare, inimicavi, inimicatus = by making enemies	=>	inimicor, inimicari, inimicatus sum = by being hostile
+2	reprehendebam	reprehendo, reprehendere, reprehendi, reprehensus = I was holding back	=>	reprehendo, reprehendere, reprehendi, reprehensus = I was blaming
+2	experirer	experior, experiri, expertus sum = I would test	=>	experior, experiri, expertus sum = I would experience
+2	honestari	honesto, honestare, honestavi, honestatus = to be honored	=>	honesto, honestare, honestavi, honestatus = to be honored / enriched
+2	secretas	secretus, secreta, secretum = separate	=>	secretus, secreta, secretum = secret
+2	liberalium	liberalis, liberale = honorable	=>	liberalis, liberale = generous
+2	feriretur	ferio, ferire = he/she/it would be struck a bargain	=>	ferio, ferire = he/she/it would be struck
+2	praeferant	praefero, praeferre, praetuli, praelatus = they may carry in front	=>	praefero, praeferre, praetuli, praelatus = they may prefer
+2	transiturum	transeo, transire, transivi, transitus = about to go over	=>	transeo, transire, transivi, transitus = about to pass
+2	praesumebat	praesumo, praesumere, praesumpsi, praesumptus = he/she/it was consuming beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = he/she/it was presuming
+2	condiderat	condo, condere, condidi, conditus = he/she/it had put	=>	condo, condere, condidi, conditus = he/she/it had built
+2	praeferri	praefero, praeferre, praetuli, praelatus = to be carried in front	=>	praefero, praeferre, praetuli, praelatus = to be preferred
+2	euigilet	evigilo, evigilare, evigilavi, evigilatus = he/she/it may be wakeful	=>	evigilo, evigilare, evigilavi, evigilatus = he/she/it may awake
+2	transeo	transeo, transire, transivi, transitus = I go over	=>	transeo, transire, transivi, transitus = I pass
+2	cohiberi	cohibeo, cohibere, cohibui, cohibitus = to be held together	=>	cohibeo, cohibere, cohibui, cohibitus = to be held back
+2	operatores	operator = the workers (as the subject)	=>	operator, operatoris = the makers (as the subject)
+2	experiamur	experior, experiri, expertus sum = we may test	=>	experior, experiri, expertus sum = we may experience
+2	uariantem	vario, variare, variavi, variatus = marking with contrasting colors	=>	vario, variare, variavi, variatus = varying
+2	transeuntia	transeo, transire, transivi, transitus = going over	=>	transeo, transire, transivi, transitus = passing
+2	conditarum	condo, condere, condidi, conditus = (having been) put	=>	condo, condere, condidi, conditus = (having been) built
+2	cohibens	cohibeo, cohibere, cohibui, cohibitus = holding together	=>	cohibeo, cohibere, cohibui, cohibitus = holding back
+2	receptibilis	receptibilis = recovering	=>	receptibilis, receptibile = acceptable
+2	uariatum	vario, variare, variavi, variatus = (having been) marked with contrasting colors	=>	vario, variare, variavi, variatus = (having been) varied
+2	uariabiliter	variabiliter = mark with contrasting colorsly	=>	variabiliter = variably
+2	conditis	condo, condere, condidi, conditus = you all put	=>	condo, condere, condidi, conditus = you all build
+2	indeterminato	determino, determinare, determinavi, determinatus = (you) delimit! (in future / as a rule)	=>	determino, determinare, determinavi, determinatus = (you) settle! (in future / as a rule)
+2	succedentia	succedo, succedere, successi, successus = climbing	=>	succedo, succedere, successi, successus = following
+2	conditur	condo, condere, condidi, conditus = he/she/it is (being) put	=>	condo, condere, condidi, conditus = he/she/it is (being) built
+2	condens	condo, condere, condidi, conditus = putting	=>	condo, condere, condidi, conditus = building
+2	condendo	condo, condere, condidi, conditus = by putting	=>	condo, condere, condidi, conditus = by building
+2	ornatui	ornatus = to/for the ash-tree	=>	ornatus, ornatus = to/for the adornment
+2	determinent	determino, determinare, determinavi, determinatus = they may delimit	=>	determino, determinare, determinavi, determinatus = they may settle
+2	conditi	condo, condere, condidi, conditus = (having been) put	=>	condo, condere, condidi, conditus = (having been) built
+2	indeterminatae	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+2	xciii	-	=>	XCIII = 93
+2	transiuerit	transeo, transire, transivi, transitus = he/she/it will have gone over	=>	transeo, transire, transivi, transitus = he/she/it will have passed
+2	cohibendi	cohibeo, cohibere, cohibui, cohibitus = of holding together	=>	cohibeo, cohibere, cohibui, cohibitus = of holding back
+2	determinantis	determino, determinare, determinavi, determinatus = delimiting	=>	determino, determinare, determinavi, determinatus = settling
+2	quietae	quietus, quieta, quietum = at rest	=>	quietus, quieta, quietum = quiet
+2	successiuo	successiuus = climbing	=>	successivus, successiva, successivum = successive
+2	moderandas	moderor, moderari, moderatus sum = (needing) to be guided	=>	moderor, moderari, moderatus sum = (needing) to be controlled
+2	medicinali	medicinalis = art of medicine	=>	medicinalis, medicinale = healing
+2	tuentur	tueor, tueri, tuitus sum = they see	=>	tueor, tueri, tuitus sum = they protect
+2	luxurioso	luxuriosus, luxuriosa, luxuriosum = luxuriant	=>	luxuriosus, luxuriosa, luxuriosum = self-indulgent
+2	tuemur	tueor, tueri, tuitus sum = we see	=>	tueor, tueri, tuitus sum = we protect
+2	determinabatur	determino, determinare, determinavi, determinatus = he/she/it was being delimited	=>	determino, determinare, determinavi, determinatus = he/she/it was being settled
+2	ornamentorum	ornamentum, ornamenti = of the equipments	=>	ornamentum, ornamenti = of the ornaments
+2	gemmae	gemma, gemmae = of the bud	=>	gemma, gemmae = of the jewel
+2	luxuriosi	luxuriosus, luxuriosa, luxuriosum = luxuriant	=>	luxuriosus, luxuriosa, luxuriosum = self-indulgent
+2	succedentes	succedo, succedere, successi, successus = climbing	=>	succedo, succedere, successi, successus = following
+2	determinabat	determino, determinare, determinavi, determinatus = he/she/it was delimiting	=>	determino, determinare, determinavi, determinatus = he/she/it was settling
+2	cxliu	-	=>	CXLIV = 144
+2	praeferunt	praefero, praeferre, praetuli, praelatus = they carry in front	=>	praefero, praeferre, praetuli, praelatus = they prefer
+2	moechia	moechia = the adulteress (as the subject)	=>	moechia, moechiae = the adultery (as the subject)
+2	condo	condo, condere, condidi, conditus = I put	=>	condo, condere, condidi, conditus = I build
+2	comitantur	comitor, comitari, comitatus sum = they join as an attendant	=>	comitor, comitari, comitatus sum = they accompany
+2	praeoccuparet	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = he/she/it would seize upon beforehand	=>	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = he/she/it would anticipate
+2	praeferantur	praefero, praeferre, praetuli, praelatus = they may be carried in front	=>	praefero, praeferre, praetuli, praelatus = they may be preferred
+2	praesumeret	praesumo, praesumere, praesumpsi, praesumptus = he/she/it would consume beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = he/she/it would presume
+2	praeoccupet	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = he/she/it may seize upon beforehand	=>	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = he/she/it may anticipate
+2	moderatos	moderor, moderari, moderatus sum = having guided	=>	moderor, moderari, moderatus sum = having controlled
+2	moderando	moderor, moderari, moderatus sum = by guiding	=>	moderor, moderari, moderatus sum = by controlling
+2	moderantiam	moderantia = the guiding (as the object)	=>	moderantia = the controlling (as the object)
+2	moderandi	moderor, moderari, moderatus sum = of guiding	=>	moderor, moderari, moderatus sum = of controlling
+2	atteritur	attero, atterere, attrivi, attritus = he/she/it is (being) rubbed	=>	attero, atterere, attrivi, attritus = he/she/it is (being) worn down
+2	subsistimus	subsisto, subsistere, substiti = we halt	=>	subsisto, subsistere, substiti = we remain / subsist
+2	inebrietur	inebrio, inebriare, inebriavi, inebriatus = he/she/it may be intoxicated	=>	inebrio, inebriare, inebriavi, inebriatus = he/she/it may be intoxicated / drenched
+2	experiatur	experior, experiri, expertus sum = he/she/it may test	=>	experior, experiri, expertus sum = he/she/it may experience
+2	praeferretur	praefero, praeferre, praetuli, praelatus = he/she/it would be carried in front	=>	praefero, praeferre, praetuli, praelatus = he/she/it would be preferred
+2	luxuriosis	luxuriosus, luxuriosa, luxuriosum = luxuriant	=>	luxuriosus, luxuriosa, luxuriosum = self-indulgent
+2	defixis	defigo, defigere, defixi, defixus = (having been) sunk	=>	defigo, defigere, defixi, defixus = (having been) fixed
+2	uarientur	vario, variare, variavi, variatus = they may be marked with contrasting colors	=>	vario, variare, variavi, variatus = they may be varied
+2	condebatur	condo, condere, condidi, conditus = he/she/it was being put	=>	condo, condere, condidi, conditus = he/she/it was being built
+2	liu	-	=>	LIV = 54
+2	intelligibilitatem	-	=>	intelligibilitat = the intelligibleness (as the object)
+2	describere	describo, describere, descripsi, descriptus = to describe	=>	describo, describere, descripsi, descriptus = to describe / write down
+2	calumniandi	calumnior, calumniari, calumniatus sum = of accusing falsely	=>	calumnior, calumniari, calumniatus sum = of accusing falsely / oppressing
+2	indeterminatus	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+2	propitiatu	propitio, propitiare, propitiavi, propitiatus = to propitiate	=>	propitio, propitiare, propitiavi, propitiatus = to make
+2	euadendum	evado, evadere, evasi, evasus = (needing) to be evaded	=>	evado, evadere, evasi, evasus = (needing) to be evaded / turned out
+2	uariandae	vario, variare, variavi, variatus = (needing) to be marked with contrasting colors	=>	vario, variare, variavi, variatus = (needing) to be varied
+2	honestant	honesto, honestare, honestavi, honestatus = they honor	=>	honesto, honestare, honestavi, honestatus = they honor / enrich
+2	honestatur	honesto, honestare, honestavi, honestatus = he/she/it is (being) honored	=>	honesto, honestare, honestavi, honestatus = he/she/it is (being) honored / enriched
+2	conscii	conscius, conscia, conscium = conscious	=>	conscius, conscia, conscium = aware
+2	uariabitur	vario, variare, variavi, variatus = he/she/it will be marked with contrasting colors	=>	vario, variare, variavi, variatus = he/she/it will be varied
+2	innouentur	innovo, innovare, innovavi, innovatus = they may be altered	=>	innovo, innovare, innovavi, innovatus = they may be renewed
+2	innouanda	innovo, innovare, innovavi, innovatus = (needing) to be altered	=>	innovo, innovare, innovavi, innovatus = (needing) to be renewed
+2	innouarentur	innovo, innovare, innovavi, innovatus = they would be altered	=>	innovo, innovare, innovavi, innovatus = they would be renewed
+2	obiectionibus	objection = to/for the throwings before	=>	objectio, objectionis = to/for the objections
+2	receptibilitate	-	=>	receptibilitat = at/in acceptableness
+2	determinatorum	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+1	congregationesque	congregatio, congregationis = and the acts of forming social group (as the subject)	=>	congregatio, congregationis = and the congregations (as the subject)
+1	inebriemus	inebrio, inebriare, inebriavi, inebriatus = we may intoxicate	=>	inebrio, inebriare, inebriavi, inebriatus = we may intoxicate / drench
+1	lactaret	lacto, lactare, lactavi, lactatus = he/she/it would give suck	=>	lacto, lactare, lactavi, lactatus = he/she/it would give suck / entice
+1	uenationibus	venatio, venationis = to/for the huntings	=>	venatio, venationis = to/for the huntings / games
+1	uenationem	venatio, venationis = the hunting (as the object)	=>	venatio, venationis = the hunting / game (as the object)
+1	euigilasset	evigilo, evigilare, evigilavi, evigilatus = he/she/it would have been wakeful	=>	evigilo, evigilare, evigilavi, evigilatus = he/she/it would have awoken
+1	transiero	transeo, transire, transivi, transitus = I will have gone over	=>	transeo, transire, transivi, transitus = I will have passed
+1	libans	libo, libare, libavi, libatus = nibbling	=>	libo, libare, libavi, libatus = pouring out
+1	condatur	condo, condere, condidi, conditus = he/she/it may be put	=>	condo, condere, condidi, conditus = he/she/it may be built
+1	condasque	condo, condere, condidi, conditus = and you may put	=>	condo, condere, condidi, conditus = and you may build
+1	conditorum	condo, condere, condidi, conditus = (having been) put	=>	condo, condere, condidi, conditus = (having been) built
+1	productiles	productilis = prolonging	=>	productilis, productile = beaten out
+1	uariatas	vario, variare, variavi, variatus = (having been) marked with contrasting colors	=>	vario, variare, variavi, variatus = (having been) varied
+1	concisas	concido, concidere, concidi, concisus = (having been) cut up pieces	=>	concido, concidere, concidi, concisus = (having been) cut to pieces
+1	lignaque	lignum, ligni = and the woods (as the subject)	=>	lignum, ligni = and the woods / trees (as the subject)
+1	conflatae	conflo, conflare, conflavi, conflatus = (having been) kindled	=>	conflo, conflare, conflavi, conflatus = (having been) melted
+1	strue	struo, struere, struxi, structus = (you) build!	=>	struo, struere, struxi, structus = (you) build! / pile up!
+1	morticini	morticinus, morticina, morticinum = not slaughtered	=>	morticinus, morticina, morticinum = dead
+1	concisam	concido, concidere, concidi, concisus = (having been) cut up pieces	=>	concido, concidere, concidi, concisus = (having been) cut to pieces
+1	lignoque	lignum, ligni = and to/for the wood	=>	lignum, ligni = and to/for the wood / tree
+1	execrationes	execratio, execrationis = the imprecations (as the subject)	=>	execratio, execrationis = the curses (as the subject)
+1	assumetque	assus, assa, assum = and roasted	=>	assumet = and he/she/it will take up
+1	acinum	acinum, acini = the pip (as the subject)	=>	acinum, acini = the grape (as the subject)
+1	concisus	concido, concidere, concidi, concisus = (having been) cut up pieces	=>	concido, concidere, concidi, concisus = (having been) cut to pieces
+1	cohibebo	cohibeo, cohibere, cohibui, cohibitus = I will hold together	=>	cohibeo, cohibere, cohibui, cohibitus = I will hold back
+1	uentilata	ventilo, ventilare, ventilavi, ventilatus = (having been) exposed to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = (having been) tossed
+1	transissemus	transeo, transire, transivi, transitus = we would have gone over	=>	transeo, transire, transivi, transitus = we would have passed
+1	transito	transeo, transire, transivi, transitus = (you) go over! (in future / as a rule)	=>	transeo, transire, transivi, transitus = (you) pass! (in future / as a rule)
+1	flatu	flatus, flatus = by/with/from the blowing	=>	flatus, flatus = by/with/from the breath
+1	describet	describo, describere, descripsi, descriptus = he/she/it will describe	=>	describo, describere, descripsi, descriptus = he/she/it will describe / write down
+1	attritis	attero, atterere, attrivi, attritus = (having been) rubbed	=>	attero, atterere, attrivi, attritus = (having been) worn down
+1	feriret	ferio, ferire = he/she/it would strike a bargain	=>	ferio, ferire = he/she/it would strike
+1	ferio	ferio, ferire = I strike a bargain	=>	ferio, ferire = I strike
+1	amantissimus	amans, amantis = most beloved to / very beloved to	=>	amans, amantis = most loving / very loving
+1	transiretis	transeo, transire, transivi, transitus = you all would go over	=>	transeo, transire, transivi, transitus = you all would pass
+1	ferire	ferio, ferire = to strike a bargain	=>	ferio, ferire = to strike
+1	descripserint	describo, describere, descripsi, descriptus = they will have described	=>	describo, describere, descripsi, descriptus = they will have described / written down
+1	describendam	describo, describere, descripsi, descriptus = (needing) to be described	=>	describo, describere, descripsi, descriptus = (needing) to be described / written down
+1	transistisque	transeo, transire, transivi, transitus = and you all went over (or: you all have gone over)	=>	transeo, transire, transivi, transitus = and you all passed (or: you all have passed)
+1	feriretis	ferio, ferire = you all would strike a bargain	=>	ferio, ferire = you all would strike
+1	experiar	experior, experiri, expertus sum = I will test	=>	experior, experiri, expertus sum = I will experience
+1	transires	transeo, transire, transivi, transitus = you would go over	=>	transeo, transire, transivi, transitus = you would pass
+1	transiuique	transeo, transire, transivi, transitus = and I went over (or: I have gone over)	=>	transeo, transire, transivi, transitus = and I passed (or: I have passed)
+1	manipulis	manipulus, manipuli = to/for the maniples	=>	manipulus, manipuli = to/for the bundles
+1	conderentur	condo, condere, condidi, conditus = they would be put	=>	condo, condere, condidi, conditus = they would be built
+1	manipulorum	manipulus, manipuli = of the maniples	=>	manipulus, manipuli = of the bundles
+1	lactauit	lacto, lactare, lactavi, lactatus = he/she/it gave suck (or: he/she/it has given suck)	=>	lacto, lactare, lactavi, lactatus = he/she/it gave suck / enticed (or: he/she/it has given suck / enticed)
+1	tabescat	tabesco, tabescere, tabui = he/she/it may melt	=>	tabesco, tabescere, tabui = he/she/it may waste away
+1	lactabant	lacto, lactare, lactavi, lactatus = they were giving suck	=>	lacto, lactare, lactavi, lactatus = they were giving suck / enticing
+1	subsiste	subsisto, subsistere, substiti = (you) halt!	=>	subsisto, subsistere, substiti = (you) remain! / subsist!
+1	innouemus	innovo, innovare, innovavi, innovatus = we may alter	=>	innovo, innovare, innovavi, innovatus = we may renew
+1	subsistebant	subsisto, subsistere, substiti = they were halting	=>	subsisto, subsistere, substiti = they were remaining / subsisting
+1	attenuaris	attenuo, attenuare, attenuavi, attenuatus = you are (being) thinned	=>	attenuo, attenuare, attenuavi, attenuatus = you are (being) weakened
+1	tuitus	tueor, tueri, tuitus sum = having seen	=>	tueor, tueri, tuitus sum = having protected
+1	conscium	conscius, conscia, conscium = conscious	=>	conscius, conscia, conscium = aware
+1	elides	elido, elidere, elisi, elisus = you will strike or dash out	=>	elido, elidere, elisi, elisus = you will dash down
+1	subsistes	subsisto, subsistere, substiti = you will halt	=>	subsisto, subsistere, substiti = you will remain / subsist
+1	attriuerat	attero, atterere, attrivi, attritus = he/she/it had rubbed	=>	attero, atterere, attrivi, attritus = he/she/it had worn down
+1	transieruntque	transeo, transire, transivi, transitus = and they went over (or: they have gone over)	=>	transeo, transire, transivi, transitus = and they passed (or: they have passed)
+1	propitiari	propitio, propitiare, propitiavi, propitiatus = to be propitiated	=>	propitio, propitiare, propitiavi, propitiatus = to be made merciful
+1	descripsimus	describo, describere, descripsi, descriptus = we described (or: we have described)	=>	describo, describere, descripsi, descriptus = we described / wrote down (or: we have described / written down)
+1	atterent	attero, atterere, attrivi, attritus = they will rub	=>	attero, atterere, attrivi, attritus = they will wear down
+1	quietissimus	quietus, quieta, quietum = most at rest / very at rest	=>	quietus, quieta, quietum = most quiet / very quiet
+1	descripsitque	describo, describere, descripsi, descriptus = and he/she/it described (or: he/she/it has described)	=>	describo, describere, descripsi, descriptus = and he/she/it described / wrote down (or: he/she/it has described / written down)
+1	gemmasque	gemma, gemmae = and the buds (as the object)	=>	gemma, gemmae = and the jewels (as the object)
+1	leniueris	lenio, lenire, lenivi, lenitus = you will have mitigated	=>	lenio, lenire, lenivi, lenitus = you will have soothed
+1	quieta	quietus, quieta, quietum = at rest	=>	quietus, quieta, quietum = quiet
+1	transireque	transeo, transire, transivi, transitus = and to go over	=>	transeo, transire, transivi, transitus = and to pass
+1	reueritusque	revereor, revereri, reveritus sum = and having respected	=>	revereor, revereri, reveritus sum = and having respected / been ashamed
+1	configatur	configo, configere, confixi, confixus = he/she/it may be fastened together	=>	configo, configere, confixi, confixus = he/she/it may be pierced
+1	descriptumque	describo, describere, descripsi, descriptus = and (having been) described	=>	describo, describere, descripsi, descriptus = and (having been) described / written down
+1	aceruis	acer, acris, acre = sharp	=>	acervus, acervi = to/for the masses
+1	insultabant	insulto, insultare, insultavi, insultatus = they were leaping	=>	insulto, insultare, insultavi, insultatus = they were insulting
+1	uertices	vertex, verticis = the peaks (as the subject)	=>	vertex, verticis = the peaks / crowns of the head (as the subject)
+1	insultaret	insulto, insultare, insultavi, insultatus = he/she/it would leap	=>	insulto, insultare, insultavi, insultatus = he/she/it would insult
+1	experieris	experior, experiri, expertus sum = you will test	=>	experior, experiri, expertus sum = you will experience
+1	diuersarumque	diversus, diversa, diversum = and opposite	=>	diversus, diversa, diversum = and different
+1	lactatus	lacto, lactare, lactavi, lactatus = (having been) given suck	=>	lacto, lactare, lactavi, lactatus = (having been) given suck / enticed
+1	subsisterem	subsisto, subsistere, substiti = I would halt	=>	subsisto, subsistere, substiti = I would remain / subsist
+1	uecordia	vecordia, vecordiae = the frenzy (as the subject)	=>	vecordia, vecordiae = the folly (as the subject)
+1	fulserint	fulcio, fulcire, fulsi, fultus = they will have propped up	=>	fulgeo, fulgere, fulsi = they will have flashed
+1	calumnieris	calumnior, calumniari, calumniatus sum = you may accuse falsely	=>	calumnior, calumniari, calumniatus sum = you may accuse falsely / oppress
+1	attenuetur	attenuo, attenuare, attenuavi, attenuatus = he/she/it may be thinned	=>	attenuo, attenuare, attenuavi, attenuatus = he/she/it may be weakened
+1	atterentur	attero, atterere, attrivi, attritus = they will be rubbed	=>	attero, atterere, attrivi, attritus = they will be worn down
+1	abortiuit	-	=>	abortio, abortiire, abortivi, abortitus = he/she/it miscarried (or: he/she/it has miscarried)
+1	lusibus	luxus, luxus = to/for the luxuries	=>	lusus, lusus = to/for the plays
+1	cohibebant	cohibeo, cohibere, cohibui, cohibitus = they were holding together	=>	cohibeo, cohibere, cohibui, cohibitus = they were holding back
+1	elisisti	elido, elidere, elisi, elisus = you struck or dash out (or: you have struck or dash out)	=>	elido, elidere, elisi, elisus = you dashed down (or: you have dashed down)
+1	propitier	propitio, propitiare, propitiavi, propitiatus = I may be propitiated	=>	propitio, propitiare, propitiavi, propitiatus = I may be made merciful
+1	calumniatorum	calumnior, calumniari, calumniatus sum = having accused falsely	=>	calumnior, calumniari, calumniatus sum = having accused falsely / oppressed
+1	feriet	ferio, ferire = he/she/it will strike a bargain	=>	ferio, ferire = he/she/it will strike
+1	cassiam	Cassius, Cassia, Cassium = Cassius	=>	Cassia, Cassiae = Cassia (as the object)
+1	inueteraui	invetero, inveterare, inveteravi, inveteratus = I made old (or: I have made old)	=>	invetero, inveterare, inveteravi, inveteratus = I grew old (or: I have grown old)
+1	parturiit	-	=>	parturio, parturire, parturivi = he/she/it was in labor
+1	xiiii	-	=>	XIIII = 14
+1	xxiiii	-	=>	XXIIII = 24
+1	abusione	abusio, abusionis = by/with/from the use of wrong synonym	=>	abusio, abusionis = by/with/from the contempt
+1	configitur	configo, configere, confixi, confixus = he/she/it is (being) fastened together	=>	configo, configere, confixi, confixus = he/she/it is (being) pierced
+1	mensurabiles	mensurabilis = measure	=>	mensurabilis, mensurabile = measurable
+1	uentilabimus	ventilo, ventilare, ventilavi, ventilatus = we will expose to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = we will toss
+1	liiii	-	=>	LIIII = 54
+1	lui	luo, luere, lui, lutus = to be paid	=>	LVI = 56
+1	lxiiii	-	=>	LXIIII = 64
+1	inebria	inebrio, inebriare, inebriavi, inebriatus = (you) intoxicate!	=>	inebrio, inebriare, inebriavi, inebriatus = (you) intoxicate! / drench!
+1	deargentatae	deargento, deargentare, deargentavi, deargentatus = (having been) taken of silver	=>	deargento, deargentare, deargentavi, deargentatus = (having been) plated with silver
+1	superextolletur	extollo, extollere = he/she/it will be raised	=>	superextollo, superextollere = he/she/it will be raised above
+1	lxxiiii	-	=>	LXXIIII = 74
+1	aerugini	aerugo, aeruginis = to/for the rust of copper	=>	aerugo, aeruginis = to/for the rust
+1	sanctificium	sanctificium = the sanctifying (as the subject)	=>	sanctificium, sanctifici = the sanctuary (as the subject)
+1	lxxxui	-	=>	LXXXVI = 86
+1	lxxxuii	-	=>	LXXXVII = 87
+1	concidam	concido, concidere, concidi = I will fall down earth	=>	concido, concidere, concidi, concisus = I will cut to pieces
+1	lxxxix	-	=>	LXXXIX = 89
+1	xci	-	=>	XCI = 91
+1	effabuntur	effor, effari, effatus sum = they will utter	=>	effor, effari, effatus sum = they will speak
+1	xciiii	-	=>	XCIIII = 94
+1	praeoccupemus	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = we may seize upon beforehand	=>	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = we may anticipate
+1	xcuii	-	=>	XCVII = 97
+1	xcuiii	-	=>	XCVIII = 98
+1	propitiatur	propitio, propitiare, propitiavi, propitiatus = he/she/it is (being) propitiated	=>	propitio, propitiare, propitiavi, propitiatus = he/she/it is (being) made merciful
+1	commisti	committo, committere, commisi, commissus = you committed / joined (or: you have committed / joined)	=>	commisceo, commiscere, commiscui, commistus = (having been) mingled
+1	interitionibus	interition = to/for the perishings	=>	interitio, interitionis = to/for the destructions
+1	foenerator	fenero, fenerare, feneravi, feneratus = (you) be lent money at interest! (in future / as a rule)	=>	foenerator, foeneratoris = the moneylender (as the subject)
+1	cxi	-	=>	CXI = 111
+1	cxii	-	=>	CXII = 112
+1	cxiii	-	=>	CXIII = 113
+1	odorabunt	odoro, odorare, odoravi, odoratus = they will perfume	=>	odoro, odorare, odoravi, odoratus = they will smell
+1	cxu	-	=>	CXV = 115
+1	enunciaui	nuncio, nunciare, nunciavi, nunciatus = I announced (or: I have announced)	=>	enuncio, enunciare, enunciavi, enunciatus = I declared (or: I have declared)
+1	cxix	-	=>	CXIX = 119
+1	cxxi	-	=>	CXXI = 121
+1	cxxii	-	=>	CXXII = 122
+1	cxxiii	-	=>	CXXIII = 123
+1	cxxiiii	-	=>	CXXIIII = 124
+1	cxxu	-	=>	CXXV = 125
+1	cxxui	-	=>	CXXVI = 126
+1	cxxuii	-	=>	CXXVII = 127
+1	cxxx	-	=>	CXXX = 130
+1	strati	sterno, sternere, stravi, stratus = (having been) spread	=>	stratum, strati = of the coverlet
+1	cxxxii	-	=>	CXXXII = 132
+1	cxxxiii	-	=>	CXXXIII = 133
+1	cxxxu	-	=>	CXXXV = 135
+1	cxxxui	-	=>	CXXXVI = 136
+1	cxxxuii	-	=>	CXXXVII = 137
+1	cxxxix	-	=>	CXXXIX = 139
+1	cxl	-	=>	CXL = 140
+1	beneplacitis	beneplacitum, beneplaciti = to/for the pleasures	=>	beneplacitum, beneplaciti = to/for the good pleasures
+1	promptuaria	promptuarium, promptuarii = the cupboards (as the subject)	=>	promptuarium, promptuarii = the storerooms (as the subject)
+1	egressibus	egressus, egressus = to/for the landing places	=>	egressus, egressus = to/for the goings out
+1	cxliiii	-	=>	CXLIIII = 144
+1	cxlui	-	=>	CXLVI = 146
+1	cxlix	-	=>	CXLIX = 149
+1	gubernacula	gubernaculum, gubernaculi = the helms (as the subject)	=>	gubernaculum, gubernaculi = the helms / guidances (as the subject)
+1	lactauerint	lacto, lactare, lactavi, lactatus = they will have given suck	=>	lacto, lactare, lactavi, lactatus = they will have given suck / enticed
+1	biceps	biceps, bicipitis = two-headed	=>	biceps, bicipitis = two-edged
+1	inebrient	inebrio, inebriare, inebriavi, inebriatus = they may intoxicate	=>	inebrio, inebriare, inebriavi, inebriatus = they may intoxicate / drench
+1	inebriemur	inebrio, inebriare, inebriavi, inebriatus = we may be intoxicated	=>	inebrio, inebriare, inebriavi, inebriatus = we may be intoxicated / drenched
+1	uerticibus	vertex, verticis = to/for the peaks	=>	vertex, verticis = to/for the peaks / crowns of the head
+1	gemma	gemma, gemmae = the bud (as the subject)	=>	gemma, gemmae = the jewel (as the subject)
+1	effabitur	effor, effari, effatus sum = he/she/it will utter	=>	effor, effari, effatus sum = he/she/it will speak
+1	rigide	rigidus, rigida, rigidum = stiff	=>	rigide = harshly
+1	secretioribus	secretus, secreta, secretum = more separate / rather separate	=>	secretus, secreta, secretum = more secret / rather secret
+1	configet	configo, configere, confixi, confixus = he/she/it will fasten together	=>	configo, configere, confixi, confixus = he/she/it will pierce
+1	defigunt	defigo, defigere, defixi, defixus = they sink	=>	defigo, defigere, defixi, defixus = they fix
+1	potatorum	poto, potare, potavi, potatus = (having been) given to drink	=>	potator, potatoris = of the drinkers
+1	euigilabo	evigilo, evigilare, evigilavi, evigilatus = I will be wakeful	=>	evigilo, evigilare, evigilavi, evigilatus = I will awake
+1	lactes	lacto, lactare, lactavi, lactatus = you may give suck	=>	lacto, lactare, lactavi, lactatus = you may give suck / entice
+1	insultet	insulto, insultare, insultavi, insultatus = he/she/it may leap	=>	insulto, insultare, insultavi, insultatus = he/she/it may insult
+1	lenietur	lenio, lenire, lenivi, lenitus = he/she/it will be mitigated	=>	lenio, lenire, lenivi, lenitus = he/she/it will be soothed
+1	feriente	ferio, ferire = striking a bargain	=>	ferio, ferire = striking
+1	calumnians	calumnior, calumniari, calumniatus sum = accusing falsely	=>	calumnior, calumniari, calumniatus sum = accusing falsely / oppressing
+1	perfruitus	fruor, fruari, fruitus sum = having enjoyed	=>	perfruor, perfrui, perfruitus sum = having enjoyed fully
+1	perstillabit	stillo, stillare, stillavi, stillatus = he/she/it will fall in drops	=>	perstillo, perstillare, perstillavi, perstillatus = he/she/it will drip
+1	stimuli	stimulus, stimuli = of the prick of torment instrument	=>	stimulus, stimuli = of the goad
+1	defixi	defigo, defigere, defixi, defixus = I sank (or: I have sunk)	=>	defigo, defigere, defixi, defixus = I fixed (or: I have fixed)
+1	uermiculatas	vermiculatus = scarlet	=>	vermiculatus, vermiculata, vermiculatum = inlaid
+1	genitricis	genitric = of the begetter	=>	genitrix, genitricis = of the mother
+1	elatae	elatus, elata, elatum = head high	=>	elata, elatae = of the flower-sheath of the palm
+1	genitrici	genitric = to/for the begetter	=>	genitrix, genitricis = to/for the mother
+1	condito	condo, condere, condidi, conditus = (you) put! (in future / as a rule)	=>	condo, condere, condidi, conditus = (you) build! (in future / as a rule)
+1	reuereamur	revereor, revereri, reveritus sum = we may respect	=>	revereor, revereri, reveritus sum = we may respect / be ashamed
+1	nugaces	nugac = trifles	=>	nugax, nugacis = trifling
+1	incoinquinata	coinquino, coinquinare, coinquinavi, coinquinatus = (having been) befouled wholly	=>	incoinquinatus, incoinquinata, incoinquinatum = undefiled
+1	respectione	spectio, spectionis = by/with/from the right of auspices	=>	respectio, respectionis = by/with/from the regard
+1	inconsummatione	inconsummatio, inconsummationis = by/with/from the nonconsumation	=>	inconsummatio, inconsummationis = by/with/from the incompleteness
+1	incoinquinatorum	coinquino, coinquinare, coinquinavi, coinquinatus = (having been) befouled wholly	=>	incoinquinatus, incoinquinata, incoinquinatum = undefiled
+1	nugacitatis	nugacitas, nugacitatis = of the drollery	=>	nugacitas, nugacitatis = of the worthlessness
+1	duriter	duriter = hardly	=>	duriter = harshly
+1	hilariter	hilarit = I may be cheered	=>	hilariter = cheerfully
+1	tabescente	tabesco, tabescere, tabui = melting	=>	tabesco, tabescere, tabui = wasting away
+1	inuolumentis	involvmentum = to/for the wrappings	=>	involumentum, involumenti = to/for the wrappings
+1	incoinquinatus	coinquino, coinquinare, coinquinavi, coinquinatus = (having been) befouled wholly	=>	incoinquinatus, incoinquinata, incoinquinatum = undefiled
+1	electrix	electrix = the chooser (as the subject)	=>	electrix, electricis = the chooser (as the subject)
+1	praeclaritas	claritas, claritatis = the brightness (as the subject)	=>	praeclaritas, praeclaritatis = the great renown (as the subject)
+1	incoinquinatum	coinquino, coinquinare, coinquinavi, coinquinatus = (having been) befouled wholly	=>	incoinquinatus, incoinquinata, incoinquinatum = undefiled
+1	pentapolim	-	=>	Pentapolim = Pentapolis
+1	honestauit	honesto, honestare, honestavi, honestatus = he/she/it honored (or: he/she/it has honored)	=>	honesto, honestare, honestavi, honestatus = he/she/it honored / enriched (or: he/she/it has honored / enriched)
+1	insperate	insperatus, insperata, insperatum = unhoped for	=>	insperate = unexpectedly
+1	inhabitatores	inhabitator = the dwellers in (as the subject)	=>	inhabitator, inhabitatoris = the inhabitants (as the subject)
+1	necatores	necator = the killers (as the subject)	=>	necator, necatoris = the killers (as the subject)
+1	inauxiliatarum	auxilio, auxiliare, auxiliavi, auxiliatus = (having been) helped	=>	inauxiliatus, inauxiliata, inauxiliatum = helpless
+1	insensate	insensatus, insensata, insensatum = irrational	=>	insensate = foolishly
+1	docte	doceo, docere, docui, doctus = (having been) taught	=>	docte = skillfully
+1	superuacuitas	vacuitas, vacuitatis = the vacancy (as the subject)	=>	supervacuitas, supervacuitatis = the vanity (as the subject)
+1	eximia	eximius, eximia, eximium = select	=>	eximius, eximia, eximium = outstanding
+1	argentariis	argentaria, argentariae = to/for the banks	=>	argentarius, argentari = to/for the silversmiths
+1	monstrorum	monstrum, monstri = of the monsters	=>	monstrum, monstri = of the monsters / wonders
+1	exterminatio	exterminatio = the destroying (as the subject)	=>	exterminatio, exterminationis = the destruction (as the subject)
+1	interstitit	sisto, sistere, stiti, status = he/she/it set (or: he/she/it has set)	=>	intersto, interstare, interstiti = he/she/it stood between (or: he/she/it has stood between)
+1	poderis	possum, posse, potui = you will be able	=>	poder, poderis = of the long robe reaching to the feet
+1	refigurabatur	figuro, figurare, figuravi, figuratus = he/she/it was being formed	=>	refiguro, refigurare, refiguravi, refiguratus = he/she/it was being formed again
+1	uexationes	vexatio, vexationis = the shakings (as the subject)	=>	vexatio, vexationis = the afflictions (as the subject)
+1	euergetis	vergo, vergere = you all will incline	=>	Evergetis = Euergetes
+1	animositatis	animositas, animositatis = of the boldness	=>	animositas, animositatis = of the boldness / wrath
+1	elidat	elido, elidere, elisi, elisus = he/she/it may strike or dash out	=>	elido, elidere, elisi, elisus = he/she/it may dash down
+1	maligne	malignus, maligna, malignum = wicked	=>	maligne = wickedly
+1	placorem	placor = the pleasing (as the object)	=>	placor, placoris = the good pleasure (as the object)
+1	oberrauerit	erro, errare, erravi, erratus = he/she/it will have wandered	=>	oberro, oberrare, oberravi, oberratus = he/she/it will have wandered about
+1	reuerearis	revereor, revereri, reveritus sum = you may respect	=>	revereor, revereri, reveritus sum = you may respect / be ashamed
+1	propitiato	propitio, propitiare, propitiavi, propitiatus = (you) propitiate! (in future / as a rule)	=>	propitio, propitiare, propitiavi, propitiatus = (you) make merciful! (in future / as a rule)
+1	uentiles	ventilo, ventilare, ventilavi, ventilatus = you may expose to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = you may toss
+1	elidatur	elido, elidere, elisi, elisus = he/she/it may be struck or dash out	=>	elido, elidere, elisi, elisus = he/she/it may be dashed down
+1	edes	edo, edare, edidi, editus = you may eject	=>	edo, edere, edi, esus = you will eat
+1	euigila	evigilo, evigilare, evigilavi, evigilatus = (you) be wakeful!	=>	evigilo, evigilare, evigilavi, evigilatus = (you) awake!
+1	exterat	tero, terere, trivi, tritus = he/she/it may tread	=>	extero, exterere, extrivi, extritus = he/she/it may wear away
+1	propurga	purgo, purgare, purgavi, purgatus = (you) make clean!	=>	propurgo, propurgare, propurgavi, propurgatus = (you) cleanse!
+1	elidet	elido, elidere, elisi, elisus = he/she/it will strike or dash out	=>	elido, elidere, elisi, elisus = he/she/it will dash down
+1	multiuolam	-	=>	multivolus, multivola, multivolum = desiring many
+1	oberraueris	erro, errare, erravi, erratus = you will have wandered	=>	oberro, oberrare, oberravi, oberratus = you will have wandered about
+1	laqueorum	laqueus, laquei = of the nooses	=>	laqueus, laquei = of the snares
+1	indulcat	dulco, dulcare, dulcavi, dulcatus = he/she/it sweetens	=>	indulco, indulcare, indulcavi, indulcatus = he/she/it sweetens
+1	sensate	sensatus, sensata, sensatum = intelligent	=>	sensate = wisely
+1	successum	succedo, succedere, successi, successus = (having been) climbed	=>	succedo, succedere, successi, successus = (having been) followed
+1	enuncio	nuncio, nunciare, nunciavi, nunciatus = I announce	=>	enuncio, enunciare, enunciavi, enunciatus = I declare
+1	enunciant	nuncio, nunciare, nunciavi, nunciatus = they announce	=>	enuncio, enunciare, enunciavi, enunciatus = they declare
+1	imprudenti	imprudens, imprudentis = ignorant	=>	imprudens, imprudentis = foolish
+1	inaltabit	alto, altare, altavi, altatus = he/she/it will raise	=>	inalto, inaltare, inaltavi, inaltatus = he/she/it will raise
+1	luteo	luteus, lutea, luteum = yellow	=>	luteus, lutea, luteum = of clay
+1	imprudentem	imprudens, imprudentis = ignorant	=>	imprudens, imprudentis = foolish
+1	loramentum	loramentum, loramenti = the strap (as the subject)	=>	loramentum, loramenti = the tie-beam (as the subject)
+1	pali	palus, pali = of the stake wood	=>	palus, pali = of the stake
+1	inaltatur	alto, altare, altavi, altatus = he/she/it is (being) raised	=>	inalto, inaltare, inaltavi, inaltatus = he/she/it is (being) raised
+1	iurationi	juration = to/for the swearing	=>	juratio, jurationis = to/for the oath
+1	galbanus	galbanus, galbana, galbanum = galbaneous	=>	galbanus, galbani = the galbanum (as the subject)
+1	palus	palus, paludis = the swamp (as the subject)	=>	palus, pali = the stake (as the subject)
+1	poderem	pudeo, pudere, pudui, puditus = I would be ashamed	=>	poder, poderis = the long robe reaching to the feet (as the object)
+1	uenationi	venatio, venationis = to/for the hunting	=>	venatio, venationis = to/for the hunting / game
+1	obturatio	obturatio = the stopping up (as the subject)	=>	obturatio, obturationis = the stopping up (as the subject)
+1	colligare	colligo, colligere, collegi, collectus = you may be collected	=>	colligo, colligare, colligavi, colligatus = to bind together
+1	inimicari	inimico, inimicare, inimicavi, inimicatus = to be made enemies	=>	inimicor, inimicari, inimicatus sum = to be hostile
+1	sufflaueris	sufflo, sufflare, sufflavi, sufflatus = you will have blown up	=>	sufflo, sufflare, sufflavi, sufflatus = you will have blown
+1	uiratas	viratus = man	=>	viratus, virata, viratum = manly
+1	confla	conflo, conflare, conflavi, conflatus = (you) kindle!	=>	conflo, conflare, conflavi, conflatus = (you) melt!
+1	repromissorem	promissor, promissoris = the one who promises (as the object)	=>	repromissor, repromissoris = the surety (as the object)
+1	repromissoris	promissor, promissoris = of the one who promises	=>	repromissor, repromissoris = of the surety
+1	euadet	evado, evadere, evasi, evasus = he/she/it will evade	=>	evado, evadere, evasi, evasus = he/she/it will evade / turn out
+1	odorabit	odoro, odorare, odoravi, odoratus = he/she/it will perfume	=>	odoro, odorare, odoravi, odoratus = he/she/it will smell
+1	praesumas	praesumo, praesumere, praesumpsi, praesumptus = you may consume beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = you may presume
+1	suprasedente	sedeo, sedere, sedi, sessus = sitting	=>	suprasedeo, suprasedere, suprasedi, suprasessus = sitting upon
+1	acinos	acinus, acini = the pips (as the object)	=>	acinus, acini = the grapes (as the object)
+1	annuali	annualis, annuale = one year old	=>	annualis, annuale = yearly
+1	enunciat	nuncio, nunciare, nunciavi, nunciatus = he/she/it announces	=>	enuncio, enunciare, enunciavi, enunciatus = he/she/it declares
+1	indulcata	dulco, dulcare, dulcavi, dulcatus = (having been) sweetened	=>	indulco, indulcare, indulcavi, indulcatus = (having been) sweetened
+1	similaginis	similago, similaginis = of the normal flour produced from triticum	=>	similago, similaginis = of the fine wheat flour
+1	proderis	prodo, prodere, prodidi, proditus = you are (being) betrayed	=>	prosum, prodesse, profui, profutus = you will be useful
+1	residente	resido, residere, residi = sitting down	=>	resideo, residere, resedi, resessus = sitting down
+1	reueremini	revereor, revereri, reveritus sum = you all respect	=>	revereor, revereri, reveritus sum = you all respect / are ashamed
+1	sanguinare	sanguinar = at/in blood	=>	sanguino, sanguinare, sanguinavi, sanguinatus = to make bleed
+1	ligatura	ligo, ligare, ligavi, ligatus = about to bind	=>	ligatura, ligaturae = the binding (as the subject)
+1	perfringere	perfringo, perfringere, perfregi, perfractus = to break through	=>	perfringo, perfringere, perfregi, perfractus = to break
+1	retexit	retexo, retexere, retexui, retextus = he/she/it undoes	=>	retego, retegere, retexi, retectus = he/she/it uncovered (or: he/she/it has uncovered)
+1	lenire	lenio, lenire, lenivi, lenitus = to mitigate	=>	lenio, lenire, lenivi, lenitus = to soothe
+1	indulcabitur	dulco, dulcare, dulcavi, dulcatus = he/she/it will be sweetened	=>	indulco, indulcare, indulcavi, indulcatus = he/she/it will be sweetened
+1	productilibus	productilis = prolonging	=>	productilis, productile = beaten out
+1	oberrarem	erro, errare, erravi, erratus = I would wander	=>	oberro, oberrare, oberravi, oberratus = I would wander about
+1	colluctata	colluctor, colluctari, colluctatus sum = having struggled physically	=>	colluctor, colluctari, colluctatus sum = having wrestled
+1	conflabunt	conflo, conflare, conflavi, conflatus = they will kindle	=>	conflo, conflare, conflavi, conflatus = they will melt
+1	condentur	condo, condere, condidi, conditus = they will be put	=>	condo, condere, condidi, conditus = they will be built
+1	uexatio	vexatio, vexationis = the shaking (as the subject)	=>	vexatio, vexationis = the affliction (as the subject)
+1	uentilantium	ventilo, ventilare, ventilavi, ventilatus = exposing to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = tossing
+1	commistum	mistus, mista, mistum = mixed	=>	commisceo, commiscere, commiscui, commistus = (having been) mingled
+1	uentilatum	ventilo, ventilare, ventilavi, ventilatus = (having been) exposed to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = (having been) tossed
+1	sufflauit	sufflo, sufflare, sufflavi, sufflatus = he/she/it blew up (or: he/she/it has blown up)	=>	sufflo, sufflare, sufflavi, sufflatus = he/she/it blew (or: he/she/it has blown)
+1	scrutatores	scrutator = the searchers carefully (as the subject)	=>	scrutator, scrutatoris = the searchers (as the subject)
+1	attritum	attero, atterere, attrivi, attritus = (having been) rubbed	=>	attero, atterere, attrivi, attritus = (having been) worn down
+1	sufflantem	sufflo, sufflare, sufflavi, sufflatus = blowing up	=>	sufflo, sufflare, sufflavi, sufflatus = blowing
+1	lactaberis	lacto, lactare, lactavi, lactatus = you will be given suck	=>	lacto, lactare, lactavi, lactatus = you will be given suck / enticed
+1	tabescerent	tabesco, tabescere, tabui = they would melt	=>	tabesco, tabescere, tabui = they would waste away
+1	libatis	libo, libare, libavi, libatus = you all nibble	=>	libo, libare, libavi, libatus = you all pour out
+1	inueterabunt	invetero, inveterare, inveteravi, inveteratus = they will make old	=>	invetero, inveterare, inveteravi, inveteratus = they will grow old
+1	ornamenti	ornamentum, ornamenti = of the equipment	=>	ornamentum, ornamenti = of the ornament
+1	uentilandum	ventilo, ventilare, ventilavi, ventilatus = (needing) to be exposed to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = (needing) to be tossed
+1	attriuisti	attero, atterere, attrivi, attritus = you rubbed (or: you have rubbed)	=>	attero, atterere, attrivi, attritus = you wore down (or: you have worn down)
+1	sufflatorium	sufflatorius = blowing up	=>	sufflatorius = blowing
+1	libent	libo, libare, libavi, libatus = they may nibble	=>	libo, libare, libavi, libatus = they may pour out
+1	exteris	exto, extare, extiti = you may be stood out or forth	=>	extera, exterae = to/for the foreigners
+1	auditionis	auditio, auditionis = of the hearing	=>	auditio, auditionis = of the hearing / report
+1	libant	libo, libare, libavi, libatus = they nibble	=>	libo, libare, libavi, libatus = they pour out
+1	tuere	tueor, tueri, tuitus sum = you see	=>	tueor, tueri, tuitus sum = you protect
+1	propitieris	propitio, propitiare, propitiavi, propitiatus = you may be propitiated	=>	propitio, propitiare, propitiavi, propitiatus = you may be made merciful
+1	calumniantis	calumnior, calumniari, calumniatus sum = accusing falsely	=>	calumnior, calumniari, calumniatus sum = accusing falsely / oppressing
+1	propitiabor	propitio, propitiare, propitiavi, propitiatus = I will be propitiated	=>	propitio, propitiare, propitiavi, propitiatus = I will be made merciful
+1	libabant	libo, libare, libavi, libatus = they were nibbling	=>	libo, libare, libavi, libatus = they were pouring out
+1	condite	condo, condere, condidi, conditus = (you all) put!	=>	condo, condere, condidi, conditus = (you all) build!
+1	conflatus	conflo, conflare, conflavi, conflatus = (having been) kindled	=>	conflo, conflare, conflavi, conflatus = (having been) melted
+1	conflabitur	conflo, conflare, conflavi, conflatus = he/she/it will be kindled	=>	conflo, conflare, conflavi, conflatus = he/she/it will be melted
+1	abominationis	abominatio, abominationis = of the aversion	=>	abominatio, abominationis = of the abomination
+1	libamus	libo, libare, libavi, libatus = we nibble	=>	libo, libare, libavi, libatus = we pour out
+1	inebriate	inebrio, inebriare, inebriavi, inebriatus = (you all) intoxicate!	=>	inebrio, inebriare, inebriavi, inebriatus = (you all) intoxicate! / drench!
+1	uentilatores	ventilator = the exposers to a draught (as the subject)	=>	ventilator = the tossers (as the subject)
+1	uentilabunt	ventilo, ventilare, ventilavi, ventilatus = they will expose to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = they will toss
+1	praeoccupata	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = (having been) seized upon beforehand	=>	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = (having been) anticipated
+1	transitis	transeo, transire, transivi, transitus = you all go over	=>	transeo, transire, transivi, transitus = you all pass
+1	defixae	defigo, defigere, defixi, defixus = (having been) sunk	=>	defigo, defigere, defixi, defixus = (having been) fixed
+1	extabuerunt	tabesco, tabescere, tabui = they melted (or: they have melted)	=>	tabesco, tabescere, tabui = they wasted away (or: they have wasted away)
+1	subsisteremus	subsisto, subsistere, substiti = we would halt	=>	subsisto, subsistere, substiti = we would remain / subsist
+1	defectionem	defectio, defectionis = the desertion (as the object)	=>	defectio, defectionis = the failure (as the object)
+1	inueterasti	invetero, inveterare, inveteravi, inveteratus = you made old (or: you have made old)	=>	invetero, inveterare, inveteravi, inveteratus = you grew old (or: you have grown old)
+1	uexationis	vexatio, vexationis = of the shaking	=>	vexatio, vexationis = of the affliction
+1	aerugine	aerugo, aeruginis = by/with/from the rust of copper	=>	aerugo, aeruginis = by/with/from the rust
+1	conflarentur	conflo, conflare, conflavi, conflatus = they would be kindled	=>	conflo, conflare, conflavi, conflatus = they would be melted
+1	describes	describo, describere, descripsi, descriptus = you will describe	=>	describo, describere, descripsi, descriptus = you will describe / write down
+1	ferietque	ferio, ferire = and he/she/it will strike a bargain	=>	ferio, ferire = and he/she/it will strike
+1	uentilarem	ventilo, ventilare, ventilavi, ventilatus = I would expose to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = I would toss
+1	sufflabo	sufflo, sufflare, sufflavi, sufflatus = I will blow up	=>	sufflo, sufflare, sufflavi, sufflatus = I will blow
+1	calumniati	calumnior, calumniari, calumniatus sum = having accused falsely	=>	calumnior, calumniari, calumniatus sum = having accused falsely / oppressed
+1	calumniabaris	calumnior, calumniari, calumniatus sum = you were accusing falsely	=>	calumnior, calumniari, calumniatus sum = you were accusing falsely / oppressing
+1	conflandum	conflo, conflare, conflavi, conflatus = (needing) to be kindled	=>	conflo, conflare, conflavi, conflatus = (needing) to be melted
+1	conflabimini	conflo, conflare, conflavi, conflatus = you all will be kindled	=>	conflo, conflare, conflavi, conflatus = you all will be melted
+1	tabescetis	tabesco, tabescere, tabui = you all will melt	=>	tabesco, tabescere, tabui = you all will waste away
+1	gemmam	gemma, gemmae = the bud (as the object)	=>	gemma, gemmae = the jewel (as the object)
+1	uentilabas	ventilo, ventilare, ventilavi, ventilatus = you were exposing to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = you were tossing
+1	tabescimus	tabesco, tabescere, tabui = we melt	=>	tabesco, tabescere, tabui = we waste away
+1	uentilabatis	ventilo, ventilare, ventilavi, ventilatus = you all were exposing to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = you all were tossing
+1	uentilati	ventilo, ventilare, ventilavi, ventilatus = (having been) exposed to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = (having been) tossed
+1	decoremque	decor, decoris = and the beauty looks (as the object)	=>	decor, decoris = and the beauty (as the object)
+1	uentilantem	ventilo, ventilare, ventilavi, ventilatus = exposing to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = tossing
+1	conflentur	conflo, conflare, conflavi, conflatus = they may be kindled	=>	conflo, conflare, conflavi, conflatus = they may be melted
+1	luteus	luteus, lutea, luteum = yellow	=>	luteus, lutea, luteum = of clay
+1	lactabo	lacto, lactare, lactavi, lactatus = I will give suck	=>	lacto, lactare, lactavi, lactatus = I will give suck / entice
+1	libabunt	libo, libare, libavi, libatus = they will nibble	=>	libo, libare, libavi, libatus = they will pour out
+1	ferietis	ferio, ferire = you all will strike a bargain	=>	ferio, ferire = you all will strike
+1	innouate	innovo, innovare, innovavi, innovatus = (you all) alter!	=>	innovo, innovare, innovavi, innovatus = (you all) renew!
+1	elidantur	elido, elidere, elisi, elisus = they may be struck or dash out	=>	elido, elidere, elisi, elisus = they may be dashed down
+1	uertex	vertex, verticis = the peak (as the subject)	=>	vertex, verticis = the peak / crown of the head (as the subject)
+1	amantissimas	amans, amantis = most beloved to / very beloved to	=>	amans, amantis = most loving / very loving
+1	praeoccupaui	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = I seized upon beforehand (or: I have seized upon beforehand)	=>	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = I anticipated (or: I have anticipated)
+1	transis	transeo, transire, transivi, transitus = you go over	=>	transeo, transire, transivi, transitus = you pass
+1	confixi	configo, configere, confixi, confixus = I fastened together (or: I have fastened together)	=>	configo, configere, confixi, confixus = I pierced (or: I have pierced)
+1	attenuabit	attenuo, attenuare, attenuavi, attenuatus = he/she/it will thin	=>	attenuo, attenuare, attenuavi, attenuatus = he/she/it will weaken
+1	attenuabo	attenuo, attenuare, attenuavi, attenuatus = I will thin	=>	attenuo, attenuare, attenuavi, attenuatus = I will weaken
+1	uariauit	vario, variare, variavi, variatus = he/she/it marked with contrasting colors (or: he/she/it has marked with contrasting colors)	=>	vario, variare, variavi, variatus = he/she/it varied (or: he/she/it has varied)
+1	configent	configo, configere, confixi, confixus = they will fasten together	=>	configo, configere, confixi, confixus = they will pierce
+1	configimus	configo, configere, confixi, confixus = we fasten together	=>	configo, configere, confixi, confixus = we pierce
+1	libatoria	libatorius = nibbling	=>	libatorius = pouring out
+1	uirgulta	virgultum, virgulti = the brushwoods (as the subject)	=>	virgultum, virgulti = the shrubs (as the subject)
+1	uentilabant	ventilo, ventilare, ventilavi, ventilatus = they were exposing to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = they were tossing
+1	innouare	innovo, innovare, innovavi, innovatus = to alter	=>	innovo, innovare, innovavi, innovatus = to renew
+1	transierant	transeo, transire, transivi, transitus = they had gone over	=>	transeo, transire, transivi, transitus = they had passed
+1	attereret	attero, atterere, attrivi, attritus = he/she/it would rub	=>	attero, atterere, attrivi, attritus = he/she/it would wear down
+1	conscribantur	conscribo, conscribere, conscripsi, conscriptus = they may be enrolled	=>	conscribo, conscribere, conscripsi, conscriptus = they may be written
+1	atterere	attero, atterere, attrivi, attritus = to rub	=>	attero, atterere, attrivi, attritus = to wear down
+1	comitari	comitor, comitari, comitatus sum = to join as an attendant	=>	comitor, comitari, comitatus sum = to accompany
+1	commistae	mistus, mista, mistum = mixed	=>	commisceo, commiscere, commiscui, commistus = (having been) mingled
+1	liberalissimi	liberalis, liberale = most honorable / very honorable	=>	liberalis, liberale = most generous / very generous
+1	feriatis	ferio, ferire = you all may strike a bargain	=>	ferio, ferire = you all may strike
+1	praeferebant	praefero, praeferre, praetuli, praelatus = they were carrying in front	=>	praefero, praeferre, praetuli, praelatus = they were preferring
+1	illucesceret	illucesco, illucescere, illuxi = he/she/it would begin to dawn	=>	illucesco, illucescere, illuxi = he/she/it would shine forth
+1	elisus	elido, elidere, elisi, elisus = (having been) struck or dash out	=>	elido, elidere, elisi, elisus = (having been) dashed down
+1	reuerebuntur	revereor, revereri, reveritus sum = they will respect	=>	revereor, revereri, reveritus sum = they will respect / be ashamed
+1	structurae	struo, struere, struxi, structus = about to build	=>	struo, struere, struxi, structus = about to build / pile up
+1	elidit	elido, elidere, elisi, elisus = he/she/it strikes or dash out	=>	elido, elidere, elisi, elisus = he/she/it dashes down
+1	reuereor	revereor, revereri, reveritus sum = I respect	=>	revereor, revereri, reveritus sum = I respect / am ashamed
+1	illucescebat	illucesco, illucescere, illuxi = he/she/it was beginning to dawn	=>	illucesco, illucescere, illuxi = he/she/it was shining forth
+1	benefacto	benefactum, benefacti = to/for the good deed	=>	benefactum, benefacti = to/for the benefit
+1	comitabantur	comitor, comitari, comitatus sum = they were joining as an attendant	=>	comitor, comitari, comitatus sum = they were accompanying
+1	comitati	comitor, comitari, comitatus sum = having joined as an attendant	=>	comitor, comitari, comitatus sum = having accompanied
+1	transeuntesque	transeo, transire, transivi, transitus = and going over	=>	transeo, transire, transivi, transitus = and passing
+1	transita	transeo, transire, transivi, transitus = (having been) gone over	=>	transeo, transire, transivi, transitus = (having been) passed
+1	exteras	extera, exterae = the foreigners (as the object)	=>	exterus, extera, exterum = outer
+1	flatibus	flatus, flatus = to/for the blowings	=>	flatus, flatus = to/for the breaths
+1	gubernaculorum	gubernaculum, gubernaculi = of the helms	=>	gubernaculum, gubernaculi = of the helms / guidances
+1	euasissemus	evado, evadere, evasi, evasus = we would have evaded	=>	evado, evadere, evasi, evasus = we would have evaded / turned out
+1	euigilate	evigilo, evigilare, evigilavi, evigilatus = (you all) be wakeful!	=>	evigilo, evigilare, evigilavi, evigilatus = (you all) awake!
+1	condat	condo, condere, condidi, conditus = he/she/it may put	=>	condo, condere, condidi, conditus = he/she/it may build
+1	animositatem	animositas, animositatis = the boldness (as the object)	=>	animositas, animositatis = the boldness / wrath (as the object)
+1	benefactis	benefactum, benefacti = to/for the goods deed	=>	benefactum, benefacti = to/for the benefits
+1	saccus	saccus, sacci = the sack (as the subject)	=>	saccus, sacci = the sack / sackcloth (as the subject)
+1	innouans	innovo, innovare, innovavi, innovatus = altering	=>	innovo, innovare, innovavi, innovatus = renewing
+1	inebries	inebrio, inebriare, inebriavi, inebriatus = you may intoxicate	=>	inebrio, inebriare, inebriavi, inebriatus = you may intoxicate / drench
+1	reprehendar	reprehendo, reprehendere, reprehendi, reprehensus = I will be held back	=>	reprehendo, reprehendere, reprehendi, reprehensus = I will be blamed
+1	reprehendenda	reprehendo, reprehendere, reprehendi, reprehensus = (needing) to be held back	=>	reprehendo, reprehendere, reprehendi, reprehensus = (needing) to be blamed
+1	reprehendentem	reprehendo, reprehendere, reprehendi, reprehensus = holding back	=>	reprehendo, reprehendere, reprehendi, reprehensus = blaming
+1	reprehendi	reprehendo, reprehendere, reprehendi, reprehensus = to be held back	=>	reprehendo, reprehendere, reprehendi, reprehensus = to be blamed
+1	feriendo	ferio, ferire = by striking a bargain	=>	ferio, ferire = by striking
+1	enunciabam	nuncio, nunciare, nunciavi, nunciatus = I was announcing	=>	enuncio, enunciare, enunciavi, enunciatus = I was declaring
+1	enunciandarum	nuncio, nunciare, nunciavi, nunciatus = (needing) to be announced	=>	enuncio, enunciare, enunciavi, enunciatus = (needing) to be declared
+1	nutuque	nutus, nutus = and by/with/from the command	=>	nutus, nutus = and by/with/from the nod
+1	euadendis	evado, evadere, evasi, evasus = (needing) to be evaded	=>	evado, evadere, evasi, evasus = (needing) to be evaded / turned out
+1	tusc	tusc = (you) see!	=>	tusc = (you) protect!
+1	reprehensi	reprehendo, reprehendere, reprehendi, reprehensus = (having been) held back	=>	reprehendo, reprehendere, reprehendi, reprehensus = (having been) blamed
+1	secretus	secretus, secreta, secretum = separate	=>	secretus, secreta, secretum = secret
+1	secretissimae	secretus, secreta, secretum = most separate / very separate	=>	secretus, secreta, secretum = most secret / very secret
+1	consciorum	conscius, conscia, conscium = conscious	=>	conscius, conscia, conscium = aware
+1	secretiore	secretus, secreta, secretum = more separate / rather separate	=>	secretus, secreta, secretum = more secret / rather secret
+1	muscipulis	muscipula, muscipulae = to/for the mouse traps	=>	muscipula, muscipulae = to/for the snares
+1	reprehendens	reprehendo, reprehendere, reprehendi, reprehensus = holding back	=>	reprehendo, reprehendere, reprehendi, reprehensus = blaming
+1	condidisti	condo, condere, condidi, conditus = you put (or: you have put)	=>	condo, condere, condidi, conditus = you built (or: you have built)
+1	feriebant	ferio, ferire = they were striking a bargain	=>	ferio, ferire = they were striking
+1	praesumente	praesumo, praesumere, praesumpsi, praesumptus = consuming beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = presuming
+1	successerat	succedo, succedere, successi, successus = he/she/it had climbed	=>	succedo, succedere, successi, successus = he/she/it had followed
+1	lenitum	lenio, lenire, lenivi, lenitus = (having been) mitigated	=>	lenio, lenire, lenivi, lenitus = (having been) soothed
+1	succedebant	succedo, succedere, successi, successus = they were climbing	=>	succedo, succedere, successi, successus = they were following
+1	conflare	conflo, conflare, conflavi, conflatus = to kindle	=>	conflo, conflare, conflavi, conflatus = to melt
+1	succedendo	succedo, succedere, successi, successus = by climbing	=>	succedo, succedere, successi, successus = by following
+1	succeditur	succedo, succedere, successi, successus = he/she/it is (being) climbed	=>	succedo, succedere, successi, successus = he/she/it is (being) followed
+1	firmamenta	firmamentum, firmamenti = the supports (as the subject)	=>	firmamentum, firmamenti = the firmaments / supports (as the subject)
+1	quietius	quietus, quieta, quietum = more at rest / rather at rest	=>	quietus, quieta, quietum = more quiet / rather quiet
+1	stimulos	stimulus, stimuli = the pricks of torment instrument (as the object)	=>	stimulus, stimuli = the goads (as the object)
+1	reprehenderant	reprehendo, reprehendere, reprehendi, reprehensus = they had held back	=>	reprehendo, reprehendere, reprehendi, reprehensus = they had blamed
+1	luteum	luteus, lutea, luteum = yellow	=>	luteus, lutea, luteum = of clay
+1	insultans	insulto, insultare, insultavi, insultatus = leaping	=>	insulto, insultare, insultavi, insultatus = insulting
+1	tabescentem	tabesco, tabescere, tabui = melting	=>	tabesco, tabescere, tabui = wasting away
+1	incantatam	incanto, incantare, incantavi, incantatus = (having been) sung	=>	incanto, incantare, incantavi, incantatus = (having been) chanted spells
+1	praesumserat	praesumo, praesumere, praesumsi, praesumptus = he/she/it had consumed beforehand	=>	praesumo, praesumere, praesumsi, praesumptus = he/she/it had presumed
+1	inebriabatur	inebrio, inebriare, inebriavi, inebriatus = he/she/it was being intoxicated	=>	inebrio, inebriare, inebriavi, inebriatus = he/she/it was being intoxicated / drenched
+1	conflaremus	conflo, conflare, conflavi, conflatus = we would kindle	=>	conflo, conflare, conflavi, conflatus = we would melt
+1	concisum	concido, concidere, concidi, concisus = (having been) cut up pieces	=>	concido, concidere, concidi, concisus = (having been) cut to pieces
+1	liberalesque	liberalis, liberale = and honorable	=>	liberalis, liberale = and generous
+1	moderator	moderor, moderari, moderatus sum = (you) guide! (in future / as a rule)	=>	moderor, moderari, moderatus sum = (you) control! (in future / as a rule)
+1	eximium	eximius, eximia, eximium = select	=>	eximius, eximia, eximium = outstanding
+1	lenieris	lenio, lenire, lenivi, lenitus = you will be mitigated	=>	lenio, lenire, lenivi, lenitus = you will be soothed
+1	expertae	experior, experiri, expertus sum = having tested	=>	experior, experiri, expertus sum = having experienced
+1	innouanti	innovo, innovare, innovavi, innovatus = altering	=>	innovo, innovare, innovavi, innovatus = renewing
+1	cohibito	cohibeo, cohibere, cohibui, cohibitus = (having been) held together	=>	cohibeo, cohibere, cohibui, cohibitus = (having been) held back
+1	uariando	vario, variare, variavi, variatus = by marking with contrasting colors	=>	vario, variare, variavi, variatus = by varying
+1	expertarum	experior, experiri, expertus sum = having tested	=>	experior, experiri, expertus sum = having experienced
+1	transiisse	transeo, transire, transivi, transitus = to have gone over	=>	transeo, transire, transivi, transitus = to have passed
+1	caueis	cavea, caveae = to/for the hollows	=>	cavea, caveae = to/for the cages
+1	conscribebat	conscribo, conscribere, conscripsi, conscriptus = he/she/it was enrolling	=>	conscribo, conscribere, conscripsi, conscriptus = he/she/it was writing
+1	retranseo	transeo, transire, transivi, transitus = I go over	=>	transeo, transire, transivi, transitus = I pass
+1	reprehensum	reprehendo, reprehendere, reprehendi, reprehensus = (having been) held back	=>	reprehendo, reprehendere, reprehendi, reprehensus = (having been) blamed
+1	condit	condo, condere, condidi, conditus = he/she/it puts	=>	condo, condere, condidi, conditus = he/she/it builds
+1	diuersisque	diversus, diversa, diversum = and opposite	=>	diversus, diversa, diversum = and different
+1	cohibeamus	cohibeo, cohibere, cohibui, cohibitus = we may hold together	=>	cohibeo, cohibere, cohibui, cohibitus = we may hold back
+1	transitura	transeo, transire, transivi, transitus = about to go over	=>	transeo, transire, transivi, transitus = about to pass
+1	inhabitatore	inhabitator = at/in dweller in	=>	inhabitator, inhabitatoris = by/with/from the inhabitant
+1	reprehensores	reprehensor = the holders back (as the subject)	=>	reprehensor = the blamers (as the subject)
+1	materiamue	materia, materiae = or the wood (as the object)	=>	materia, materiae = or the matter (as the object)
+1	sufflantes	sufflo, sufflare, sufflavi, sufflatus = blowing up	=>	sufflo, sufflare, sufflavi, sufflatus = blowing
+1	conditarumque	condo, condere, condidi, conditus = and (having been) put	=>	condo, condere, condidi, conditus = and (having been) built
+1	secretae	secretus, secreta, secretum = separate	=>	secretus, secreta, secretum = secret
+1	codex	codex, codicis = the trunk of tree (as the subject)	=>	codex, codicis = the book (as the subject)
+1	cohibitae	cohibeo, cohibere, cohibui, cohibitus = (having been) held together	=>	cohibeo, cohibere, cohibui, cohibitus = (having been) held back
+1	praelata	praefero, praeferre, praetuli, praelatus = (having been) carried in front	=>	praefero, praeferre, praetuli, praelatus = (having been) preferred
+1	describerentur	describo, describere, descripsi, descriptus = they would be described	=>	describo, describere, descripsi, descriptus = they would be described / written down
+1	mensurabile	mensurabilis = measure	=>	mensurabilis, mensurabile = measurable
+1	inueteratur	invetero, inveterare, inveteravi, inveteratus = he/she/it is (being) made old	=>	invetero, inveterare, inveteravi, inveteratus = he/she/it is (being) grown old
+1	inueterabile	inveterabilis = making old	=>	inveterabilis = growing old
+1	innouabile	innovabilis = altering	=>	innovabilis = renewing
+1	innouatis	innovo, innovare, innovavi, innovatus = you all alter	=>	innovo, innovare, innovavi, innovatus = you all renew
+1	incommunicabilem	communicabilis, communicabile = communicable	=>	incommunicabilis, incommunicabile = that cannot be shared
+1	mensurabilia	mensurabilis = measure	=>	mensurabilis, mensurabile = measurable
+1	determinatiuae	determino, determinare, determinavi, determinatus = or (having been) delimited	=>	determinativus, determinativa, determinativum = determining
+1	intelligibilitas	-	=>	intelligibilitas = the intelligibleness (as the subject)
+1	conscribuntur	conscribo, conscribere, conscripsi, conscriptus = they are (being) enrolled	=>	conscribo, conscribere, conscripsi, conscriptus = they are (being) written
+1	subsistendo	subsisto, subsistere, substiti = by halting	=>	subsisto, subsistere, substiti = by remaining / subsisting
+1	incommunicabilitatem	-	=>	incommunicabilitas, incommunicabilitatis = the being unable to be shared (as the object)
+1	incommunicabili	communicabilis, communicabile = communicable	=>	incommunicabilis, incommunicabile = that cannot be shared
+1	incommunicabiliter	-	=>	incommunicabiliter = in a way that cannot be shared
+1	processionali	-	=>	processionalis = going forth
+1	transitiuae	transeo, transire, transivi, transitus = or (having been) gone over	=>	transeo, transire, transivi, transitus = or (having been) passed
+1	uariantes	vario, variare, variavi, variatus = marking with contrasting colors	=>	vario, variare, variavi, variatus = varying
+1	expertos	experior, experiri, expertus sum = having tested	=>	experior, experiri, expertus sum = having experienced
+1	lxxiii	-	=>	LXXIII = 73
+1	cohibente	cohibeo, cohibere, cohibui, cohibitus = holding together	=>	cohibeo, cohibere, cohibui, cohibitus = holding back
+1	innouando	innovo, innovare, innovavi, innovatus = by altering	=>	innovo, innovare, innovavi, innovatus = by renewing
+1	describebatur	describo, describere, descripsi, descriptus = he/she/it was being described	=>	describo, describere, descripsi, descriptus = he/she/it was being described / written down
+1	imprudentissimi	imprudens, imprudentis = most ignorant / very ignorant	=>	imprudens, imprudentis = most foolish / very foolish
+1	odorant	odoro, odorare, odoravi, odoratus = they perfume	=>	odoro, odorare, odoravi, odoratus = they smell
+1	tuebatur	tueor, tueri, tuitus sum = he/she/it was seeing	=>	tueor, tueri, tuitus sum = he/she/it was protecting
+1	residentem	resido, residere, residi = sitting down	=>	resideo, residere, resedi, resessus = sitting down
+1	defigit	defigo, defigere, defixi, defixus = he/she/it sinks	=>	defigo, defigere, defixi, defixus = he/she/it fixes
+1	cxliii	-	=>	CXLIII = 143
+1	successiuorum	successiuus = climbing	=>	successivus, successiva, successivum = successive
+1	lxxui	-	=>	LXXVI = 76
+1	reprehendendo	reprehendo, reprehendere, reprehendi, reprehensus = by holding back	=>	reprehendo, reprehendere, reprehendi, reprehensus = by blaming
+1	minoratione	minoration = at/in reducing	=>	minoratio, minorationis = by/with/from the lessening
+1	cdil	-	=>	CDIL = 449
+1	medicinalia	medicinalis = art of medicine	=>	medicinalis, medicinale = healing
+1	uariaret	vario, variare, variavi, variatus = he/she/it would mark with contrasting colors	=>	vario, variare, variavi, variatus = he/she/it would vary
+1	cxlii	-	=>	CXLII = 142
+1	oberret	erro, errare, erravi, erratus = he/she/it may wander	=>	oberro, oberrare, oberravi, oberratus = he/she/it may wander about
+1	cohibentis	cohibeo, cohibere, cohibui, cohibitus = holding together	=>	cohibeo, cohibere, cohibui, cohibitus = holding back
+1	cohibebat	cohibeo, cohibere, cohibui, cohibitus = he/she/it was holding together	=>	cohibeo, cohibere, cohibui, cohibitus = he/she/it was holding back
+1	lxxii	-	=>	LXXII = 72
+1	enunciatio	enuntiatio, enuntiationis = the assertion (as the subject)	=>	enunciatio, enunciationis = the statement (as the subject)
+1	describat	describo, describere, descripsi, descriptus = he/she/it may describe	=>	describo, describere, descripsi, descriptus = he/she/it may describe / write down
+1	oberrabat	erro, errare, erravi, erratus = he/she/it was wandering	=>	oberro, oberrare, oberravi, oberratus = he/she/it was wandering about
+1	defixum	defigo, defigere, defixi, defixus = (having been) sunk	=>	defigo, defigere, defixi, defixus = (having been) fixed
+1	determinatiuum	determinatiuus = delimiting	=>	determinativus, determinativa, determinativum = determining
+1	attenuare	attenuo, attenuare, attenuavi, attenuatus = to thin	=>	attenuo, attenuare, attenuavi, attenuatus = to weaken
+1	similagine	similago, similaginis = by/with/from the normal flour produced from triticum	=>	similago, similaginis = by/with/from the fine wheat flour
+1	quietissimum	quietus, quieta, quietum = most at rest / very at rest	=>	quietus, quieta, quietum = most quiet / very quiet
+1	propitiaretur	propitio, propitiare, propitiavi, propitiatus = he/she/it would be propitiated	=>	propitio, propitiare, propitiavi, propitiatus = he/she/it would be made merciful
+1	uariatis	vario, variare, variavi, variatus = you all mark with contrasting colors	=>	vario, variare, variavi, variatus = you all vary
+1	attenuauit	attenuo, attenuare, attenuavi, attenuatus = he/she/it thinned (or: he/she/it has thinned)	=>	attenuo, attenuare, attenuavi, attenuatus = he/she/it weakened (or: he/she/it has weakened)
+1	descriptus	describo, describere, descripsi, descriptus = (having been) described	=>	describo, describere, descripsi, descriptus = (having been) described / written down
+1	manipuli	manipulus, manipuli = of the maniple	=>	manipulus, manipuli = of the bundle
+1	succederent	succedo, succedere, successi, successus = they would climb	=>	succedo, succedere, successi, successus = they would follow
+1	determinandi	determino, determinare, determinavi, determinatus = of delimiting	=>	determino, determinare, determinavi, determinatus = of settling
+1	descriptum	describo, describere, descripsi, descriptus = (having been) described	=>	describo, describere, descripsi, descriptus = (having been) described / written down
+1	determinanda	determino, determinare, determinavi, determinatus = (needing) to be delimited	=>	determino, determinare, determinavi, determinatus = (needing) to be settled
+1	clu	cluo, cluere = (you) be called!	=>	CLV = 155
+1	liberalior	liberalis, liberale = more honorable / rather honorable	=>	liberalis, liberale = more generous / rather generous
+1	determinaremus	determino, determinare, determinavi, determinatus = we would delimit	=>	determino, determinare, determinavi, determinatus = we would settle
+1	reprehendant	reprehendo, reprehendere, reprehendi, reprehensus = they may hold back	=>	reprehendo, reprehendere, reprehendi, reprehensus = they may blame
+1	uentilatur	ventilo, ventilare, ventilavi, ventilatus = he/she/it is (being) exposed to a draught	=>	ventilo, ventilare, ventilavi, ventilatus = he/she/it is (being) tossed
+1	superextollit	extollo, extollere = he/she/it raises	=>	superextollo, superextollere = he/she/it raises above
+1	congregationes	congregatio, congregationis = the acts of forming social group (as the subject)	=>	congregatio, congregationis = the congregations (as the subject)
+1	praeferimus	praefero, praeferre, praetuli, praelatus = we carry in front	=>	praefero, praeferre, praetuli, praelatus = we prefer
+1	medietatum	medietas, medietatis = of the halves	=>	medietas, medietatis = of the halves / middles
+1	medietates	medietas, medietatis = the halves (as the subject)	=>	medietas, medietatis = the halves / middles (as the subject)
+1	praeferendi	praefero, praeferre, praetuli, praelatus = of carrying in front	=>	praefero, praeferre, praetuli, praelatus = of preferring
+1	succedis	succedo, succedere, successi, successus = you climb	=>	succedo, succedere, successi, successus = you follow
+1	praesumpta	praesumo, praesumere, praesumpsi, praesumptus = (having been) consumed beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = (having been) presumed
+1	praesumpto	praesumo, praesumere, praesumpsi, praesumptus = (having been) consumed beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = (having been) presumed
+1	reprehendas	reprehendo, reprehendere, reprehendi, reprehensus = you may hold back	=>	reprehendo, reprehendere, reprehendi, reprehensus = you may blame
+1	reprehendisset	reprehendo, reprehendere, reprehendi, reprehensus = he/she/it would have held back	=>	reprehendo, reprehendere, reprehendi, reprehensus = he/she/it would have blamed
+1	tabescit	tabesco, tabescere, tabui = he/she/it melts	=>	tabesco, tabescere, tabui = he/she/it wastes away
+1	abusionis	abusio, abusionis = of the use of wrong synonym	=>	abusio, abusionis = of the contempt
+1	foedera	foedus, foederis = the treaties (as the subject)	=>	foedus, foederis = the covenants (as the subject)
+1	imprudentior	imprudens, imprudentis = more ignorant / rather ignorant	=>	imprudens, imprudentis = more foolish / rather foolish
+1	praeoccupantur	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = they are (being) seized upon beforehand	=>	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = they are (being) anticipated
+1	determinasset	determino, determinare, determinavi, determinatus = he/she/it would have delimited	=>	determino, determinare, determinavi, determinatus = he/she/it would have settled
+1	condi	condo, condere, condidi, conditus = to be put	=>	condo, condere, condidi, conditus = to be built
+1	euadendas	evado, evadere, evasi, evasus = (needing) to be evaded	=>	evado, evadere, evasi, evasus = (needing) to be evaded / turned out
+1	cohibendus	cohibeo, cohibere, cohibui, cohibitus = (needing) to be held together	=>	cohibeo, cohibere, cohibui, cohibitus = (needing) to be held back
+1	cohiberetur	cohibeo, cohibere, cohibui, cohibitus = he/she/it would be held together	=>	cohibeo, cohibere, cohibui, cohibitus = he/she/it would be held back
+1	feriat	ferio, ferire = he/she/it may strike a bargain	=>	ferio, ferire = he/she/it may strike
+1	praeoccupans	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = seizing upon beforehand	=>	praeoccupo, praeoccupare, praeoccupavi, praeoccupatus = anticipating
+1	calumniatum	calumnior, calumniari, calumniatus sum = having accused falsely	=>	calumnior, calumniari, calumniatus sum = having accused falsely / oppressed
+1	minorationis	minoration = of the reducing	=>	minoratio, minorationis = of the lessening
+1	struas	struo, struere, struxi, structus = you may build	=>	struo, struere, struxi, structus = you may build / pile up
+1	sufflant	sufflo, sufflare, sufflavi, sufflatus = they blow up	=>	sufflo, sufflare, sufflavi, sufflatus = they blow
+1	liberalissimus	liberalis, liberale = most honorable / very honorable	=>	liberalis, liberale = most generous / very generous
+1	cohibeas	cohibeo, cohibere, cohibui, cohibitus = you may hold together	=>	cohibeo, cohibere, cohibui, cohibitus = you may hold back
+1	redditores	redditor = the handers over (as the subject)	=>	redditor, redditoris = the ones who repays (as the subject)
+1	clxxx	-	=>	CLXXX = 180
+1	iuratione	juration = at/in swearing	=>	juratio, jurationis = by/with/from the oath
+1	execrationis	execratio, execrationis = of the imprecation	=>	execratio, execrationis = of the curse
+1	prauitatis	pravitas, pravitatis = of the bad condition	=>	pravitas, pravitatis = of the wickedness
+1	moderentur	moderor, moderari, moderatus sum = they may guide	=>	moderor, moderari, moderatus sum = they may control
+1	euadenda	evado, evadere, evasi, evasus = (needing) to be evaded	=>	evado, evadere, evasi, evasus = (needing) to be evaded / turned out
+1	tuendum	tueor, tueri, tuitus sum = (needing) to be seen	=>	tueor, tueri, tuitus sum = (needing) to be protected
+1	tabesceret	tabesco, tabescere, tabui = he/she/it would melt	=>	tabesco, tabescere, tabui = he/she/it would waste away
+1	praeferret	praefero, praeferre, praetuli, praelatus = he/she/it would carry in front	=>	praefero, praeferre, praetuli, praelatus = he/she/it would prefer
+1	praeferendo	praefero, praeferre, praetuli, praelatus = by carrying in front	=>	praefero, praeferre, praetuli, praelatus = by preferring
+1	cohibitiua	cohibitiuus = holding together	=>	cohibitiuus = holding back
+1	feriunt	ferio, ferire = they strike a bargain	=>	ferio, ferire = they strike
+1	praesumentis	praesumo, praesumere, praesumpsi, praesumptus = consuming beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = presuming
+1	perfruitionem	-	=>	perfruition = the enjoying fully (as the object)
+1	medicinarum	medicina, medicinae = of the arts of medicine	=>	medicina, medicinae = of the remedies
+1	inebriantur	inebrio, inebriare, inebriavi, inebriatus = they are (being) intoxicated	=>	inebrio, inebriare, inebriavi, inebriatus = they are (being) intoxicated / drenched
+1	moderandus	moderor, moderari, moderatus sum = (needing) to be guided	=>	moderor, moderari, moderatus sum = (needing) to be controlled
+1	inebriatum	inebrio, inebriare, inebriavi, inebriatus = (having been) intoxicated	=>	inebrio, inebriare, inebriavi, inebriatus = (having been) intoxicated / drenched
+1	agrestis	agrestis, agreste = rude	=>	agrestis, agreste = wild
+1	praeferendam	praefero, praeferre, praetuli, praelatus = (needing) to be carried in front	=>	praefero, praeferre, praetuli, praelatus = (needing) to be preferred
+1	codicibus	codex, codicis = to/for the trunks of tree	=>	codex, codicis = to/for the books
+1	moderantem	moderor, moderari, moderatus sum = guiding	=>	moderor, moderari, moderatus sum = controlling
+1	praeferamus	praefero, praeferre, praetuli, praelatus = we may carry in front	=>	praefero, praeferre, praetuli, praelatus = we may prefer
+1	moderantes	moderor, moderari, moderatus sum = guiding	=>	moderor, moderari, moderatus sum = controlling
+1	insultare	insulto, insultare, insultavi, insultatus = to leap	=>	insulto, insultare, insultavi, insultatus = to insult
+1	insultasse	insulto, insultare, insultavi, insultatus = to have leapt	=>	insulto, insultare, insultavi, insultatus = to have insulted
+1	insultantis	insulto, insultare, insultavi, insultatus = leaping	=>	insulto, insultare, insultavi, insultatus = insulting
+1	agrestem	agrestis, agreste = rude	=>	agrestis, agreste = wild
+1	comparationes	comparatio, comparationis = the constructions (as the subject)	=>	comparatio, comparationis = the comparisons (as the subject)
+1	rugitui	-	=>	rugitus, rugitus = to/for the roaring
+1	eximius	eximius, eximia, eximium = select	=>	eximius, eximia, eximium = outstanding
+1	abusionem	abusio, abusionis = the use of wrong synonym (as the object)	=>	abusio, abusionis = the contempt (as the object)
+1	moderatis	moderor, moderari, moderatus sum = having guided	=>	moderor, moderari, moderatus sum = having controlled
+1	insultetur	insulto, insultare, insultavi, insultatus = he/she/it may be leapt	=>	insulto, insultare, insultavi, insultatus = he/she/it may be insulted
+1	materiebus	materies, materiei = to/for the woods	=>	materies, materiei = to/for the matters
+1	tumulo	tumulus, tumuli = to/for the mound	=>	tumulus, tumuli = to/for the tomb
+1	determinabitur	determino, determinare, determinavi, determinatus = he/she/it will be delimited	=>	determino, determinare, determinavi, determinatus = he/she/it will be settled
+1	succedens	succedo, succedere, successi, successus = climbing	=>	succedo, succedere, successi, successus = following
+1	cohibuisse	cohibeo, cohibere, cohibui, cohibitus = to have held together	=>	cohibeo, cohibere, cohibui, cohibitus = to have held back
+1	describi	describo, describere, descripsi, descriptus = to be described	=>	describo, describere, descripsi, descriptus = to be described / written down
+1	tueor	tueor, tueri, tuitus sum = I see	=>	tueor, tueri, tuitus sum = I protect
+1	obiectioni	objection = to/for the throwing before	=>	objectio, objectionis = to/for the objection
+1	descripsisse	describo, describere, descripsi, descriptus = to have described	=>	describo, describere, descripsi, descriptus = to have described / written down
+1	innouabat	innovo, innovare, innovavi, innovatus = he/she/it was altering	=>	innovo, innovare, innovavi, innovatus = he/she/it was renewing
+1	conditiue	condo, condere, condidi, conditus = or (having been) put	=>	condo, condere, condidi, conditus = or (having been) built
+1	genitricem	genitric = the begetter (as the object)	=>	genitrix, genitricis = the mother (as the object)
+1	inuolumenta	involvmentum = the wrappings (as the subject)	=>	involumentum, involumenti = the wrappings (as the subject)
+1	euadant	evado, evadere, evasi, evasus = they may evade	=>	evado, evadere, evasi, evasus = they may evade / turn out
+1	reprehenderet	reprehendo, reprehendere, reprehendi, reprehensus = he/she/it would hold back	=>	reprehendo, reprehendere, reprehendi, reprehensus = he/she/it would blame
+1	uexationesque	vexatio, vexationis = and the shakings (as the subject)	=>	vexatio, vexationis = and the afflictions (as the subject)
+1	innouati	innovo, innovare, innovavi, innovatus = (having been) altered	=>	innovo, innovare, innovavi, innovatus = (having been) renewed
+1	confixorum	configo, configere, confixi, confixus = (having been) fastened together	=>	configo, configere, confixi, confixus = (having been) pierced
+1	configuntur	configo, configere, confixi, confixus = they are (being) fastened together	=>	configo, configere, confixi, confixus = they are (being) pierced
+1	tuendi	tueor, tueri, tuitus sum = of seeing	=>	tueor, tueri, tuitus sum = of protecting
+1	innouamur	innovo, innovare, innovavi, innovatus = we are (being) altered	=>	innovo, innovare, innovavi, innovatus = we are (being) renewed
+1	structa	struo, struere, struxi, structus = (having been) built	=>	struo, struere, struxi, structus = (having been) built / piled up
+1	illucescentis	illucesco, illucescere, illuxi = beginning to dawn	=>	illucesco, illucescere, illuxi = shining forth
+1	transitiua	transitiuus = going over	=>	transitiuus = passing
+1	determinarentur	determino, determinare, determinavi, determinatus = they would be delimited	=>	determino, determinare, determinavi, determinatus = they would be settled
+1	determinatior	determinatior = more delimiting / rather delimiting	=>	determinatior = more settling / rather settling
+1	obiectionum	objection = of the throwings before	=>	objectio, objectionis = of the objections
+1	materierum	materies, materiei = of the woods	=>	materies, materiei = of the matters
+1	describantur	describo, describere, descripsi, descriptus = they may be described	=>	describo, describere, descripsi, descriptus = they may be described / written down
+1	indeterminatam	determino, determinare, determinavi, determinatus = (having been) delimited	=>	determino, determinare, determinavi, determinatus = (having been) settled
+1	susceptori	susceptor, susceptoris = to/for the contractor undertakes	=>	susceptor, susceptoris = to/for the helper
+1	susceptore	susceptor, susceptoris = by/with/from the contractor undertakes	=>	susceptor, susceptoris = by/with/from the helper
+1	praesumendo	praesumo, praesumere, praesumpsi, praesumptus = by consuming beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = by presuming
+1	succedentem	succedo, succedere, successi, successus = climbing	=>	succedo, succedere, successi, successus = following
+1	intelligibilum	intelligibilis = understanding	=>	intelligibilis, intelligibile = intelligible
+1	praesumant	praesumo, praesumere, praesumpsi, praesumptus = they may consume beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = they may presume
+1	transituris	transeo, transire, transivi, transitus = about to go over	=>	transeo, transire, transivi, transitus = about to pass
+1	praesumptum	praesumo, praesumere, praesumpsi, praesumptus = (having been) consumed beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = (having been) presumed
+1	uariantia	vario, variare, variavi, variatus = marking with contrasting colors	=>	vario, variare, variavi, variatus = varying
+1	atere	attero, atterere, attrivi, attritus = (you) rub!	=>	attero, atterere, attrivi, attritus = (you) wear down!
+1	inebriarentur	inebrio, inebriare, inebriavi, inebriatus = they would be intoxicated	=>	inebrio, inebriare, inebriavi, inebriatus = they would be intoxicated / drenched
+1	conde	condo, condere, condidi, conditus = (you) put!	=>	condo, condere, condidi, conditus = (you) build!
+1	determinatiue	determino, determinare, determinavi, determinatus = or (having been) delimited	=>	determinativus, determinativa, determinativum = determining
+1	determinandam	determino, determinare, determinavi, determinatus = (needing) to be delimited	=>	determino, determinare, determinavi, determinatus = (needing) to be settled
+1	experire	experior, experiri, expertus sum = (you) test!	=>	experior, experiri, expertus sum = (you) experience!
+1	secrete	secretus, secreta, secretum = separate	=>	secretus, secreta, secretum = secret
+1	condetur	condo, condere, condidi, conditus = he/she/it will be put	=>	condo, condere, condidi, conditus = he/she/it will be built
+1	euaderet	evado, evadere, evasi, evasus = he/she/it would evade	=>	evado, evadere, evasi, evasus = he/she/it would evade / turn out
+1	uexatione	vexatio, vexationis = by/with/from the shaking	=>	vexatio, vexationis = by/with/from the affliction
+1	sace	saccus, sacci = O sack! (speaking to)	=>	saccus, sacci = O sack! / sackcloth! (speaking to)
+1	lenitiuum	lenitiuus = mitigating	=>	lenitiuus = soothing
+1	leniendo	lenio, lenire, lenivi, lenitus = by mitigating	=>	lenio, lenire, lenivi, lenitus = by soothing
+1	extersio	extersio = the wiping (as the subject)	=>	extersio, extersionis = the wiping (as the subject)
+1	praesumi	praesumo, praesumere, praesumpsi, praesumptus = to be consumed beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = to be presumed
+1	honestantia	honesto, honestare, honestavi, honestatus = honoring	=>	honesto, honestare, honestavi, honestatus = honoring / enriching
+1	experiendum	experior, experiri, expertus sum = (needing) to be tested	=>	experior, experiri, expertus sum = (needing) to be experienced
+1	attenuando	attenuo, attenuare, attenuavi, attenuatus = by thinning	=>	attenuo, attenuare, attenuavi, attenuatus = by weakening
+1	reprehendebantur	reprehendo, reprehendere, reprehendi, reprehensus = they were being held back	=>	reprehendo, reprehendere, reprehendi, reprehensus = they were being blamed
+1	uariaretur	vario, variare, variavi, variatus = he/she/it would be marked with contrasting colors	=>	vario, variare, variavi, variatus = he/she/it would be varied
+1	uariatus	vario, variare, variavi, variatus = (having been) marked with contrasting colors	=>	vario, variare, variavi, variatus = (having been) varied
+1	receptibilia	receptibilis = recovering	=>	receptibilis, receptibile = acceptable
+1	nutui	nutus, nutus = to/for the command	=>	nutus, nutus = to/for the nod
+1	innouetur	innovo, innovare, innovavi, innovatus = he/she/it may be altered	=>	innovo, innovare, innovavi, innovatus = he/she/it may be renewed
+1	innouatur	innovo, innovare, innovavi, innovatus = he/she/it is (being) altered	=>	innovo, innovare, innovavi, innovatus = he/she/it is (being) renewed
+1	innouatus	innovo, innovare, innovavi, innovatus = (having been) altered	=>	innovo, innovare, innovavi, innovatus = (having been) renewed
+1	receptibili	receptibilis = recovering	=>	receptibilis, receptibile = acceptable
+1	intelligibilitatis	-	=>	intelligibilitat = of the intelligibleness
+1	ueniales	venialis = favor	=>	venialis, veniale = venial
+1	innouatore	innovator = at/in alterer	=>	innovator = at/in renewer
+1	lendo	lendo = the mitigating (as the subject)	=>	lendo = the soothing (as the subject)
+1	successiuam	successiuus = climbing	=>	successivus, successiva, successivum = successive
+1	praesumpserunt	praesumo, praesumere, praesumpsi, praesumptus = they consumed beforehand (or: they have consumed beforehand)	=>	praesumo, praesumere, praesumpsi, praesumptus = they presumed (or: they have presumed)
+1	experiremur	experior, experiri, expertus sum = we would test	=>	experior, experiri, expertus sum = we would experience
+1	euadunt	evado, evadere, evasi, evasus = they evade	=>	evado, evadere, evasi, evasus = they evade / turn out
+1	moderante	moderor, moderari, moderatus sum = guiding	=>	moderor, moderari, moderatus sum = controlling
+1	describunt	describo, describere, descripsi, descriptus = they describe	=>	describo, describere, descripsi, descriptus = they describe / write down
+1	obiectionis	objection = of the throwing before	=>	objectio, objectionis = of the objection
+1	structuram	struo, struere, struxi, structus = about to build	=>	structura, structurae = the building (as the object)
+1	determinantes	determino, determinare, determinavi, determinatus = delimiting	=>	determino, determinare, determinavi, determinatus = settling
+1	determinantibus	determino, determinare, determinavi, determinatus = delimiting	=>	determino, determinare, determinavi, determinatus = settling
+1	materiarum	materia, materiae = of the woods	=>	materia, materiae = of the matters
+1	condiderit	condo, condere, condidi, conditus = he/she/it will have put	=>	condo, condere, condidi, conditus = he/she/it will have built
+1	praesumpsisset	praesumo, praesumere, praesumpsi, praesumptus = he/she/it would have consumed beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = he/she/it would have presumed
+1	fistulam	fistula, fistulae = the shepherd's pipe (as the object)	=>	fistula, fistulae = the pipe (as the object)
+1	lactet	lacto, lactare, lactavi, lactatus = he/she/it may give suck	=>	lacto, lactare, lactavi, lactatus = he/she/it may give suck / entice
+1	praesumenti	praesumo, praesumere, praesumpsi, praesumptus = consuming beforehand	=>	praesumo, praesumere, praesumpsi, praesumptus = presuming
+1	eximiam	eximius, eximia, eximium = select	=>	eximius, eximia, eximium = outstanding
+1	inebriaret	inebrio, inebriare, inebriavi, inebriatus = he/she/it would intoxicate	=>	inebrio, inebriare, inebriavi, inebriatus = he/she/it would intoxicate / drench
+1	uariato	vario, variare, variavi, variatus = (you) mark with contrasting colors! (in future / as a rule)	=>	vario, variare, variavi, variatus = (you) vary! (in future / as a rule)
+1	uariata	vario, variare, variavi, variatus = (having been) marked with contrasting colors	=>	vario, variare, variavi, variatus = (having been) varied

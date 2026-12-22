@@ -79868,10 +79868,10 @@
    647
   ],
   "ocr": "genimina.",
-  "reading": "genimina. Si",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Job 31:13",
-  "note": "the OCR missed the next word(s): Si"
+  "reading": "genimina.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Job 31:12",
+  "note": "the word after it stands at the start of the next verse, where it is printed"
  },
  {
   "leaf": 501,
@@ -83293,10 +83293,10 @@
    1848
   ],
   "ocr": "cati",
-  "reading": "cati",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Ps 4:8",
-  "note": "checked"
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 509), where the page is whole",
+  "dispute": "Ps 4:8"
  },
  {
   "leaf": 511,
@@ -85324,10 +85324,10 @@
    2690
   ],
   "ocr": "meum.",
-  "reading": "meorum. Et exsurge",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Ps 7:7",
-  "note": "the OCR missed the next word(s): Et exsurge"
+  "reading": "meorum. Et exurge",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:7"
  },
  {
   "leaf": 512,
@@ -85442,19 +85442,10 @@
    2812
   ],
   "ocr": "alturregre",
-  "reading": "altum",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "A torn with shifted strips: box 1 'altu(m)'+'regre-', box 2 'dere:' same word; box 3 spans 'et' and 'Do-', box 4 spans 'sy-' (synagoga) and '-us' (Dominus), so split is a judgement call",
-  "dispute": "Ps 7:8",
-  "rekeyed_from": {
-   "bbox": [
-    1846,
-    2766,
-    2079,
-    2812
-   ],
-   "ocr": "alturregre."
-  }
+  "reading": "altum regredere:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:8"
  },
  {
   "leaf": 512,
@@ -85479,19 +85470,10 @@
    2781
   ],
   "ocr": ":",
-  "reading": "regredere:",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "A torn with shifted strips: box 1 'altu(m)'+'regre-', box 2 'dere:' same word; box 3 spans 'et' and 'Do-', box 4 spans 'sy-' (synagoga) and '-us' (Dominus), so split is a judgement call",
-  "dispute": "Ps 7:8",
-  "rekeyed_from": {
-   "bbox": [
-    1846,
-    2766,
-    2079,
-    2812
-   ],
-   "ocr": "alturregre."
-  }
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:7"
  },
  {
   "leaf": 512,
@@ -85528,19 +85510,10 @@
    2903
   ],
   "ocr": "dis",
-  "reading": "synagoga",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "A torn with shifted strips: box 1 'altu(m)'+'regre-', box 2 'dere:' same word; box 3 spans 'et' and 'Do-', box 4 spans 'sy-' (synagoga) and '-us' (Dominus), so split is a judgement call",
-  "dispute": "Ps 7:8",
-  "rekeyed_from": {
-   "bbox": [
-    498,
-    2814,
-    583,
-    2902
-   ],
-   "ocr": "shs"
-  }
+  "reading": "Dominus",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:9"
  },
  {
   "leaf": 512,
@@ -85835,10 +85808,10 @@
    3104
   ],
   "ocr": "recto",
-  "reading": "recto",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Ps 7:11",
-  "note": "checked"
+  "reading": "rectos",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:11"
  },
  {
   "leaf": 512,
@@ -85863,19 +85836,10 @@
    3172
   ],
   "ocr": "sngulos",
-  "reading": "singulos",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "5 A boxes; boxes 4-5 are tear edge / verse numeral 12 pieces; 'dies?' is hidden by the tear in A",
-  "dispute": "Ps 7:12",
-  "rekeyed_from": {
-   "bbox": [
-    1910,
-    3110,
-    2065,
-    3176
-   ],
-   "ocr": "sngulos"
-  }
+  "reading": "singulos dies?",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:12"
  },
  {
   "leaf": 512,
@@ -86050,10 +86014,10 @@
    3275
   ],
   "ocr": "onversi",
-  "reading": "conversi",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "box 1 is a fragment in far right margin; box 2 is margin 'quos ex(itu)' (torn/displaced, B 'quos exitu'); box 3 conversi",
-  "dispute": "Ps 7:12"
+  "reading": "Nisi conversi",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:13"
  },
  {
   "leaf": 512,
@@ -86161,10 +86125,10 @@
    3342
   ],
   "ocr": "Nisi",
-  "reading": "Nisi",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Ps 7:13",
-  "note": "checked"
+  "reading": "arcum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:13"
  },
  {
   "leaf": 512,
@@ -86272,19 +86236,10 @@
    3469
   ],
   "ocr": "eoit",
-  "reading": "eo",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "box 1 far-right fragment; box 4 holds 'eo' plus displaced '-riit' (of parturiit from the next line), given 'eo'",
-  "dispute": "Ps 7:14",
-  "rekeyed_from": {
-   "bbox": [
-    597,
-    3410,
-    725,
-    3469
-   ],
-   "ocr": "eovjit"
-  }
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:15"
  },
  {
   "leaf": 512,
@@ -86295,10 +86250,10 @@
    3459
   ],
   "ocr": "in",
-  "reading": "in",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "box 1 far-right fragment; box 4 holds 'eo' plus displaced '-riit' (of parturiit from the next line), given 'eo'",
-  "dispute": "Ps 7:14"
+  "reading": "parturiit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:15"
  },
  {
   "leaf": 512,
@@ -86309,10 +86264,10 @@
    3461
   ],
   "ocr": "Et",
-  "reading": "Et",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "box 1 far-right fragment; box 4 holds 'eo' plus displaced '-riit' (of parturiit from the next line), given 'eo'",
-  "dispute": "Ps 7:14"
+  "reading": "Ecce",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:15"
  },
  {
   "leaf": 512,
@@ -87607,9 +87562,9 @@
    2851
   ],
   "ocr": "mea",
-  "reading": "corde",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "corde suo",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
   "dispute": "Ps 13:1"
  },
  {
@@ -87649,19 +87604,10 @@
    3302
   ],
   "ocr": "venenum",
-  "reading": "venenum",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: \"aspidum sub labiis eorum\" is not printed here",
-  "dispute": "Ps 13:3",
-  "rekeyed_from": {
-   "bbox": [
-    1819,
-    3273,
-    2016,
-    3302
-   ],
-   "ocr": "wvenenum"
-  }
+  "reading": "venenum aspidum sub labiis eorum.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:3"
  },
  {
   "leaf": 516,
@@ -89761,10 +89707,10 @@
    1291
   ],
   "ocr": "me.",
-  "reading": "me. Tibi",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Ps 26:8",
-  "note": "the OCR missed the next word(s): Tibi"
+  "reading": "me.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Ps 26:7",
+  "note": "the word after it stands at the start of the next verse, where it is printed"
  },
  {
   "leaf": 523,
@@ -123847,18 +123793,10 @@
    666
   ],
   "ocr": "creatur?",
-  "reading": "creatur",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Sir 16:17",
-  "rekeyed_from": {
-   "bbox": [
-    392,
-    623,
-    601,
-    666
-   ],
-   "ocr": "creatur-?"
-  }
+  "reading": "creatura?",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the last letter is worn but its trace is there, in both copies",
+  "dispute": "Sir 16:17"
  },
  {
   "leaf": 659,
@@ -152323,10 +152261,10 @@
    910
   ],
   "ocr": "vilis.",
-  "reading": "vilis. O",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Lam 1:12",
-  "note": "the OCR missed the next word(s): O"
+  "reading": "vilis.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Lam 1:11",
+  "note": "the word after it stands at the start of the next verse, where it is printed"
  },
  {
   "leaf": 801,
@@ -160816,10 +160754,10 @@
    624
   ],
   "ocr": "millibus.",
-  "reading": "millibus. Hæ",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Ez 48:10",
-  "note": "the OCR missed the next word(s): Hæ"
+  "reading": "millibus.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Ez 48:9",
+  "note": "the word after it stands at the start of the next verse, where it is printed"
  },
  {
   "leaf": 858,
@@ -198165,10 +198103,10 @@
    3097
   ],
   "ocr": "4",
-  "reading": "A",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "two A boxes: margin 'A' and 'parenti-/bus'; main-text Et not boxed in A",
-  "dispute": "Lc 2:22",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "not Scripture text: the first letter of a margin note",
+  "dispute": "Lc 2:21",
   "rekeyed_from": {
    "bbox": [
     78,
@@ -249762,10 +249700,10 @@
    2336
   ],
   "ocr": "Quoniam",
-  "reading": "Quoniam",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Ps 5:4",
-  "note": "checked: \"ad te orabo\" is not printed here"
+  "reading": "Quoniam ad te orabo:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 509), where the page is whole",
+  "dispute": "Ps 5:4"
  },
  {
   "leaf": 511,
@@ -259656,5 +259594,547 @@
   "by": "Claude Opus 5.6 (read from the page image)",
   "note": "printed with œ",
   "dispute": "1rg 29:4"
+ },
+ {
+  "leaf": 511,
+  "bbox": [
+   1698,
+   1742,
+   1759,
+   1783
+  ],
+  "ocr": "sui",
+  "reading": "sui multiplicati",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 509), where the page is whole",
+  "dispute": "Ps 4:8"
+ },
+ {
+  "leaf": 511,
+  "bbox": [
+   1711,
+   2303,
+   1718,
+   2328
+  ],
+  "ocr": ";",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 509), where the page is whole",
+  "dispute": "Ps 5:4"
+ },
+ {
+  "leaf": 511,
+  "bbox": [
+   1179,
+   2462,
+   1229,
+   2490
+  ],
+  "ocr": "es:.",
+  "reading": "es.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 509), where the page is whole",
+  "dispute": "Ps 5:5"
+ },
+ {
+  "leaf": 511,
+  "bbox": [
+   177,
+   3078,
+   377,
+   3148
+  ],
+  "ocr": "(Quoniam",
+  "reading": "Quoniam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 509), where the page is whole",
+  "dispute": "Ps 5:10"
+ },
+ {
+  "leaf": 511,
+  "bbox": [
+   1715,
+   3250,
+   2016,
+   3306
+  ],
+  "ocr": "sconderunt,",
+  "reading": "irritaverunt",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 509), where the page is whole",
+  "dispute": "Ps 5:11"
+ },
+ {
+  "leaf": 512,
+  "bbox": [
+   1759,
+   2425,
+   1930,
+   2465
+  ],
+  "ocr": "inimicis",
+  "reading": "inimicis meis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:5"
+ },
+ {
+  "leaf": 512,
+  "bbox": [
+   758,
+   2556,
+   879,
+   2592
+  ],
+  "ocr": "terra!",
+  "reading": "terra",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:6"
+ },
+ {
+  "leaf": 512,
+  "bbox": [
+   185,
+   2760,
+   418,
+   2827
+  ],
+  "ocr": "di.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:7"
+ },
+ {
+  "leaf": 512,
+  "bbox": [
+   364,
+   3132,
+   492,
+   3182
+  ],
+  "ocr": "(Deus",
+  "reading": "Deus",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:12"
+ },
+ {
+  "leaf": 512,
+  "bbox": [
+   446,
+   3373,
+   582,
+   3402
+  ],
+  "ocr": "arcum",
+  "reading": "Et in eo",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:14"
+ },
+ {
+  "leaf": 512,
+  "bbox": [
+   606,
+   3358,
+   777,
+   3399
+  ],
+  "ocr": "garavit",
+  "reading": "paravit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:14"
+ },
+ {
+  "leaf": 512,
+  "bbox": [
+   932,
+   3345,
+   1093,
+   3394
+  ],
+  "ocr": "mor(is,",
+  "reading": "mortis,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:14"
+ },
+ {
+  "leaf": 512,
+  "bbox": [
+   1499,
+   3347,
+   1748,
+   3404
+  ],
+  "ocr": "ardentibus-",
+  "reading": "ardentibus",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:14"
+ },
+ {
+  "leaf": 512,
+  "bbox": [
+   389,
+   3620,
+   429,
+   3654
+  ],
+  "ocr": "I5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 510), where the page is whole",
+  "dispute": "Ps 7:15"
+ },
+ {
+  "leaf": 513,
+  "bbox": [
+   1335,
+   3274,
+   1414,
+   3300
+  ],
+  "ocr": "u",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 511), where the page is whole",
+  "dispute": "Ps 9:16"
+ },
+ {
+  "leaf": 513,
+  "bbox": [
+   1510,
+   3265,
+   1559,
+   3298
+  ],
+  "ocr": "t0,",
+  "reading": "In laqueo isto,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 511), where the page is whole",
+  "dispute": "Ps 9:16"
+ },
+ {
+  "leaf": 513,
+  "bbox": [
+   1576,
+   3270,
+   1694,
+   3305
+  ],
+  "ocr": "quera",
+  "reading": "quem",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 511), where the page is whole",
+  "dispute": "Ps 9:16"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   492,
+   2927,
+   713,
+   2981
+  ],
+  "ocr": "erintroiva",
+  "reading": "est usque",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:1"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   849,
+   2945,
+   959,
+   2972
+  ],
+  "ocr": "num.",
+  "reading": "ad unum.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:1"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   469,
+   3006,
+   515,
+   3034
+  ],
+  "ocr": "ca",
+  "reading": "cælo prospexit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:2"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   842,
+   3003,
+   954,
+   3051
+  ],
+  "ocr": "uper",
+  "reading": "super",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:2"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   1114,
+   2988,
+   1337,
+   3030
+  ],
+  "ocr": "hominum.",
+  "reading": "hominum,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:2"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   460,
+   3048,
+   526,
+   3093
+  ],
+  "ocr": "es",
+  "reading": "est intelligens,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:2"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   557,
+   3038,
+   599,
+   3074
+  ],
+  "ocr": "et",
+  "reading": "aut",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:2"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   631,
+   3046,
+   752,
+   3097
+  ],
+  "ocr": "con,.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:2"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   341,
+   3111,
+   484,
+   3152
+  ],
+  "ocr": "declin:",
+  "reading": "declinaverunt,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:3"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   511,
+   3096,
+   618,
+   3158
+  ],
+  "ocr": "Sunt,",
+  "reading": "simul",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:3"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   652,
+   3104,
+   721,
+   3150
+  ],
+  "ocr": "qui",
+  "reading": "inutiles",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:3"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   838,
+   3107,
+   1013,
+   3175
+  ],
+  "ocr": "qutiles",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:3"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   384,
+   3184,
+   434,
+   3211
+  ],
+  "ocr": "no",
+  "reading": "non est usque ad unum.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:3"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   601,
+   3209,
+   608,
+   3216
+  ],
+  "ocr": ":",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:3"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   453,
+   3265,
+   584,
+   3344
+  ],
+  "ocr": "palos,",
+  "reading": "patens",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:3"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   617,
+   3272,
+   658,
+   3309
+  ],
+  "ocr": "et",
+  "reading": "est",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:3"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   686,
+   3267,
+   750,
+   3320
+  ],
+  "ocr": "dei",
+  "reading": "guttur",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:3"
+ },
+ {
+  "leaf": 515,
+  "bbox": [
+   938,
+   3283,
+   1047,
+   3310
+  ],
+  "ocr": "rum:",
+  "reading": "eorum:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the first scan's page is torn and patched here; read from the second copy of the same 1914 printing (vulgate-1914b, leaf 513), where the page is whole",
+  "dispute": "Ps 13:3"
+ },
+ {
+  "leaf": 532,
+  "bbox": [
+   502,
+   2886,
+   565,
+   2913
+  ],
+  "ocr": "me",
+  "reading": "Iudica me",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Ps 42:1"
+ },
+ {
+  "leaf": 532,
+  "bbox": [
+   1693,
+   2882,
+   1845,
+   2918
+  ],
+  "ocr": "sanctaa",
+  "reading": "sancta,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Ps 42:1"
+ },
+ {
+  "leaf": 537,
+  "bbox": [
+   1368,
+   1746,
+   1583,
+   1793
+  ],
+  "ocr": "Idumævus,",
+  "reading": "Idumæus,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Ps 51:2"
+ },
+ {
+  "leaf": 538,
+  "bbox": [
+   2073,
+   936,
+   2188,
+   978
+  ],
+  "ocr": "LIHI.",
+  "reading": "LIII.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Ps 53:2"
  }
 ]
