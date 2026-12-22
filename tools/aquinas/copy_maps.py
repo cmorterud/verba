@@ -224,7 +224,7 @@ def build(text):
             "title": ed["title"], "library": manifest["scan"]["repository"],
             "volumes": vols, "leaf_base": 10000,
             "page_url": "https://archive.org/details/{item}/page/n{n}/mode/1up",
-            "image": f"{copy}/{{leaf}}.webp",
+            "image": f"{copy}/{{leaf}}.avif",
             "pages": {str(leaf): page_info(os.path.join(ROOT, "ocr", copy), leaf) for leaf in used}})
     save_json(index_path, index, indent=None)
 

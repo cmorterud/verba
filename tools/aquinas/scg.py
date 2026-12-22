@@ -895,7 +895,7 @@ def cmd_build():
             "title": ed["title"], "library": manifest["scan"]["repository"],
             "volumes": vols, "leaf_base": 10000,
             "page_url": "https://archive.org/details/{item}/page/n{n}/mode/1up",
-            "image": f"{SCAN_ID}/{{leaf}}.webp", "pages": pages}]})
+            "image": f"{SCAN_ID}/{{leaf}}.avif", "pages": pages}]})
     write_report(bk, cfg)
     print(f"{len(seen)} chapters written to {SITE}")
 

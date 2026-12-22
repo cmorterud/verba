@@ -48,13 +48,12 @@ IMAGE_BASE = "https://scans.verbalatin.org/web/"
 
 # Each text: its folder on the site, and its scans, primary (the printing the site's text
 # is checked against) first. "manifest" is relative to sources/<id>/.
-# "web" is the format of the scan's web copies in the bucket (webp if not given).
 TEXTS = {
     "confessions": {
         "dir": "confessions",
         "scans": [
-            {"id": "confessions-1837", "role": "primary", "manifest": "manifest.json", "exact": True, "web": "avif"},
-            {"id": "confessions", "role": "cross-check", "manifest": "manifest.json", "web": "avif"},
+            {"id": "confessions-1837", "role": "primary", "manifest": "manifest.json", "exact": True},
+            {"id": "confessions", "role": "cross-check", "manifest": "manifest.json"},
         ],
     },
     # the Vulgate's text is built from the first scan (tools/ocr/bible_text.py); the second
@@ -206,7 +205,7 @@ def build(text_id):
             # like the page image files
             "page_url": sc["item_url"] + "/page/n{leaf}/mode/1up",
             # web copies of the page images in the R2 bucket (tools/mirror/web_pages.py)
-            "image": f"{sid}/{{leaf}}.{scan.get('web', 'webp')}",
+            "image": f"{sid}/{{leaf}}.avif",
             "placed": stats,
             "pages": {str(leaf): page_info(ocr_dir, leaf) for leaf in sorted(used) if leaf in files},
         })

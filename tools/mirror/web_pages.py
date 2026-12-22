@@ -3,17 +3,17 @@
 """Make web copies of the scan pages, for the reader to show where a word was read.
 
 Browsers can't show the Archive's JPEG 2000 pages (and the mirror's byte-exact copies
-are zstd-packed), so each text page the manifest names also gets a grayscale WebP or AVIF
-copy at the scan's full size, the size the OCR word positions are measured in. The reader loads a
+are zstd-packed), so each text page the manifest names also gets a grayscale AVIF (or
+WebP) copy at the scan's full size, the size the OCR word positions are measured in. The reader loads a
 page once and shows a crop of it around the word. These copies are for reading only; the
 evidence is still the original page, whose sha256 is in the manifest.
 
-  python3 tools/mirror/web_pages.py <manifest.json> <scan-dir> <out-dir> [webp|avif] [quality]
+  python3 tools/mirror/web_pages.py <manifest.json> <scan-dir> <out-dir> [avif|webp] [quality]
 
 AVIF at quality 25 takes about a third of the space of WebP at quality 55 and looks as
 sharp around a word (measured on Leonine pages, 2026-12).
 
-Writes <out-dir>/<leaf>.webp (or .avif) for every page (title page included) and
+Writes <out-dir>/<leaf>.avif (or .webp) for every page (title page included) and
 <out-dir>/web-pages.json listing each page's source file, its sha256 and the copy's size.
 Upload <out-dir> to <bucket>/web/<source>/ (see mirror.yml).
 """
@@ -42,7 +42,7 @@ def web_copy(src, dest, fmt, quality):
         return im.size
 
 
-def main(manifest_path, scan_dir, out_dir, fmt="webp", quality=None):
+def main(manifest_path, scan_dir, out_dir, fmt="avif", quality=None):
     if fmt not in FORMATS:
         sys.exit(f"unknown format {fmt}: use one of {', '.join(FORMATS)}")
     quality = int(quality or FORMATS[fmt][1])

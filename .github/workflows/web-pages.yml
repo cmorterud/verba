@@ -22,10 +22,10 @@ on:
         description: "Only the pages this text's popup uses (summa, scg, bible, confessions); empty: every page"
         default: ""
       format:
-        description: "Image format. AVIF copies go beside the WebP ones; a text shows them once its scan/index.json names .avif"
+        description: "Image format. The site's popup shows the AVIF copies"
         type: choice
-        options: [webp, avif]
-        default: webp
+        options: [avif, webp]
+        default: avif
       shards:
         description: "Parallel jobs"
         default: "12"
