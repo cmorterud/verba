@@ -21,7 +21,7 @@ if (!fs.existsSync(path.join(DIR, "index.html"))) { console.error(`no built site
 
 // ---------- a static server for the build folder, as GitHub Pages serves it ----------
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".json": "application/json", ".xml": "application/xml",
-  ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".txt": "text/plain" };
+  ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".avif": "image/avif", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".txt": "text/plain" };
 function serve() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
