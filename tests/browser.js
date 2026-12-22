@@ -252,9 +252,9 @@ async function main() {
   });
 
   await check("reader: the Confessions and an Old Testament book with no parse pick a meaning by their tags (aliud genus: \"the kind\", not \"of the knee\")", async (pg) => {
-    for (const [url, file, box, form, want, not] of [
-      ["confessions/5/", "confessions/tags/5.json", "#cText", "genus", /“the kind/, /knee/],
-      ["bible/jdc/2/", "bible/tags/jdc.json", "#rText", "dii", /“the gods/, /day/],
+    for (const [url, file, box, form, want] of [
+      ["confessions/5/", "confessions/tags/5.json", "#cText", "genus", "the kind"],
+      ["bible/jdc/2/", "bible/tags/jdc.json", "#rText", "dii", "the gods"],
     ]) {
       const tags = pg.waitForResponse((r) => r.url().endsWith("/" + file));
       await pg.goto(BASE + url);
@@ -262,8 +262,8 @@ async function main() {
       await ready(pg);
       await (await tags).finished();
       await pg.waitForFunction(([b, f]) => { const w = [...document.querySelectorAll(b + " .w")].find((x) => x.textContent === f); return w && tagAt(wordPlace(w)); }, [box, form]);
-      const text = (await popupOf(pg, word(pg, box, form))).split("More")[0];
-      assert(want.test(text) && !not.test(text), `${form}: the popup says ${JSON.stringify(text.slice(0, 300))}`);
+      const text = await popupOf(pg, word(pg, box, form));
+      assert(text.split("“")[1].startsWith(want), `${form}: the popup says ${JSON.stringify(text.slice(0, 300))}`);
     }
   });
 
