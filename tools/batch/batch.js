@@ -21,6 +21,7 @@ const cmd = argv[0], pos = [], opt = {};
 for (let i = 1; i < argv.length; i++) {
   if (argv[i].startsWith("--")) { const k = argv[i].slice(2); const v = argv[i + 1]; if (v === undefined || v.startsWith("--")) opt[k] = true; else { opt[k] = v; i++; } } else pos.push(argv[i]);
 }
+if (opt.model) opt.model = L.modelArg(opt.model);   // --model opus is Opus 5.6
 const J = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const W = (f, o) => fs.writeFileSync(f, JSON.stringify(o, null, 1) + "\n");
 const P = (dir, name) => path.join(dir, name);

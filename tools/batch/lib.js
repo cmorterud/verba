@@ -13,13 +13,17 @@ const MODELS = {
 };
 // The first read can be Sonnet instead of Haiku (`plan --model sonnet`, recorded in run.json as firstModel): pass 1 then
 // uses pass 2's model and settings, and a second read, if any, is a second independent Sonnet read.
-// `opus` is for small comparison runs: the batch price is $2 in / $10 out per million tokens, twice Sonnet's (checked 2026-12).
+// `opus-5.6` is for re-reading failures and small comparison runs: the batch price is $2 in / $10 out per million tokens,
+// twice Sonnet's (checked 2026-12-22). On the command line `--model opus` means it (modelArg). A stored "opus" is a run or
+// retry made when that meant Opus 5.5 (same price), and keeps that model.
+const modelArg = (name) => (name === "opus" ? "opus-5.6" : name);
 // `sonnet-5.6` is the newer Sonnet at the same price and effort (checked 2026-12-22); `sonnet` stays 5.5, so runs already made keep their model.
 const SONNET_56 = { id: "claude-sonnet-5-6", in: 2.00, out: 10.00, effort: "medium" };
 function useFirstModel(name) {
   if (!name || name === "haiku") return;
   if (name === "sonnet") MODELS[1] = { ...MODELS[2] };
   else if (name === "opus") MODELS[1] = { id: "claude-opus-5-5", in: 4.00, out: 20.00, effort: "medium" };
+  else if (name === "opus-5.6") MODELS[1] = { id: "claude-opus-5-6", in: 4.00, out: 20.00, effort: "medium" };
   else if (name === "sonnet-5.6") { MODELS[1] = { ...SONNET_56 }; MODELS[2] = { ...SONNET_56 }; }   // a second read, if any, is by the same Sonnet
   else throw new Error("--model must be haiku, sonnet, sonnet-5.6 or opus");
 }
@@ -218,4 +222,4 @@ function mockClient(items, policy, stateFile) {
   };
 }
 
-module.exports = { useFirstModel, friendlyError, hash01, MODELS, MAX_TOKENS, SCHEMA, KEY_VAR, redact, liveClient, estimate, actualCost, fmtUsd, printEstimate, customId, buildRequests, writeJsonl, readJsonl, checkLimits, parseAnswer, selectSecond, finalize, mockClient };
+module.exports = { useFirstModel, modelArg, friendlyError, hash01, MODELS, MAX_TOKENS, SCHEMA, KEY_VAR, redact, liveClient, estimate, actualCost, fmtUsd, printEstimate, customId, buildRequests, writeJsonl, readJsonl, checkLimits, parseAnswer, selectSecond, finalize, mockClient };
