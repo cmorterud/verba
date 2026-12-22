@@ -425,10 +425,12 @@ def heading_like(words):
     return False
 
 
-def in_columns(page):
+def in_columns(page, headings_in_columns=False):
     """The page with its lines in reading order and a block on every line, re-read from
     the OCR's words with the gutter found by reorder_columns.py (or guessed, where it found
-    none), and with only headings set across the page."""
+    none), and with only headings set across the page. headings_in_columns: the Supplement's
+    pages, whose questions and articles are headed inside the columns; each column is read
+    from top to bottom, and only a title above the text runs across the page."""
     import copy
     import os
     import sys
@@ -440,4 +442,12 @@ def in_columns(page):
     if g is None:
         return page
     p = copy.deepcopy(page)
-    return reorder(p, gutter=g, is_full=heading_like)
+    if not headings_in_columns:
+        return reorder(p, gutter=g, is_full=heading_like)
+    body = [l["bbox"][1] for l in p["lines"] if len(l["words"]) >= 5 and not heading_like(l["words"])
+            and l["bbox"][2] - l["bbox"][0] < 0.45 * p["size"][0]]
+    top = min(body, default=0)  # where the columns begin
+
+    def title(words):
+        return min(w[2] for w in words) < top and heading_like(words)
+    return reorder(p, gutter=g, is_full=title, bands=False)
