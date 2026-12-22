@@ -303,6 +303,7 @@ def tokens_of_print(words, left_out_lines=()):
         if k in starts:
             drop_lines.add((k[0], starts[k][0]))
     toks = []
+    emptied = None  # (line, indent) of a line whose first word went to the line before
     for i in reading_order(words):
         w = words[i]
         if w.get("heading"):
@@ -323,6 +324,14 @@ def tokens_of_print(words, left_out_lines=()):
             if half and prev.endswith(half) and prev != half and norm_token(words[toks[-1]["r"]]["ocr"]) != prev:
                 layout[k] = "hyphen half read with the word before"
                 continue
+        # a line's first word that a reviewer joined to the line before (Quon-/ iam): its own
+        # reading is empty, and the line of verse starts at the next word
+        if indent is not None and not reading(w).strip():
+            half = norm_token(w["ocr"])
+            if toks and half and norm_token(toks[-1]["t"]).endswith(half):
+                emptied = (ln, indent)
+        elif indent is None and emptied and emptied[0] == ln:
+            indent = emptied[1]
         for n, part in enumerate(reading(w).split()):
             part = NOT_PRINTED.sub("", part)
             # marks from the facing page and caesura dashes the OCR read before a word
@@ -346,6 +355,7 @@ def tokens_of_print(words, left_out_lines=()):
             elif part.isupper() and norm_token(part) in LABELS:
                 t["label"] = part.strip(".,:;").capitalize()
             toks.append(t)
+            emptied = None
     # the editor's references in parentheses, "(2 Reg. 15, 14.)" in a Psalm's title: left out
     out, i = [], 0
     while i < len(toks):

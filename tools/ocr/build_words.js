@@ -15,7 +15,16 @@
 // Archive's OCR reads differently, or that Tesseract was unsure of, is flagged for review.
 //
 // Writes <ocr-dir>/words.json and <ocr-dir>/word-check.md (also the Actions job summary).
+// The automatic fixes (every rule but "review") are kept in sources/<id>/auto-fixes.json, and
+// a build applies that list and no other. The rules ask the dictionary which words are Latin, so
+// without the list a word added to the dictionary could change the text of a book: "econtrario",
+// once it parsed, turned "e contrario" into "e econtrario". A source with no list yet has its
+// fixes worked out as before; --new-fixes works them out afresh and writes the list (after the
+// OCR is rerun, or to take up a better dictionary: read the list's diff before committing it).
+//
 // usage: node tools/ocr/build_words.js <manifest.json> <ocr-dir> [--raw]
+//   --text-only: just the readings, none of the flags for review (ten times faster; tools/rebuild.py)
+//   --new-fixes: work the automatic fixes out again and write auto-fixes.json
 //   --raw: no automatic fixes (used by tune_ocr.py to score raw OCR)
 //   --no-review: leave out corrections.json
 const fs = require("fs"), path = require("path");
@@ -215,16 +224,18 @@ const capLike = (src, out) => (/^\p{Lu}/u.test(src) ? out[0].toUpperCase() + out
 // sits in the same place that covers about the same box.
 const assigned = new Map(); // word index -> correction index
 {
-  const free = new Set(corrections.map((_, j) => j));
-  const same = (k, w) => k.leaf === w.leaf && overlap(k.bbox, w.bbox) > 0.5;
+  const free = new Map(); // leaf -> the corrections there that no word has taken
+  corrections.forEach((k, j) => { if (!free.has(k.leaf)) free.set(k.leaf, new Set()); free.get(k.leaf).add(j); });
   for (const exact of [true, false])
     words.forEach((w, i) => {
       if (w.merged || w.heading || assigned.has(i)) return;
-      for (const j of free) {
+      const here = free.get(w.leaf);
+      if (!here) return;
+      for (const j of here) {
         const k = corrections[j];
-        if (!same(k, w)) continue;
+        if (overlap(k.bbox, w.bbox) <= 0.5) continue;
         if (exact ? k.ocr !== w.ocr : iou(k.bbox, w.bbox) < 0.6) continue;
-        assigned.set(i, j); free.delete(j); return;
+        assigned.set(i, j); here.delete(j); return;
       }
     });
 }
@@ -237,33 +248,18 @@ function resolved(k) {
   return inside.length > 0 && norm(inside.map((w) => w.text ?? w.ocr).join("")) === norm(k.reading);
 }
 
-// ---- decide each word ----------------------------------------------------------------
-for (let i = 0; i < words.length; i++) {
-  const w = words[i];
-  if (w.merged) continue;
-  w.text = w.ocr;
-  if (w.heading) continue;
-  const c = assigned.has(i) ? assigned.get(i) : -1;
-  if (c !== -1) {
-    const k = corrections[c];
-    w.text = k.reading; w.rule = "review"; unusedCorrections.delete(c);
-    w.review = { by: k.by || "unknown", ...(k.note ? { note: k.note } : {}), ...(k.ocr !== w.ocr ? { read_when_ocr_was: k.ocr } : {}) };
-    continue;
-  }
-  if (isAbbrev(w.ocr)) { w.abbrev = true; continue; }
-  const lw = core(w.ocr);
-  if (!letters(lw)) continue; // numbers, marks
-  w.ia = secondOpinion(w);
-  if (RAW) continue;
+// ---- the automatic fixes --------------------------------------------------------------
+// What the rules say of the word at i: { rule, text } for a fix ("joined" also takes the next
+// word), { candidates } where several readings are possible, or null. Changes nothing itself.
+function autoFix(i) {
+  const w = words[i], lw = core(w.ocr);
   // a name the OCR broke in two after a capital that is itself a word ("Is maelis")
   {
     const nx = words[i + 1];
     if (nx && !nx.merged && nx.leaf === w.leaf && !assigned.has(i + 1) && /^\p{Lu}\p{Ll}*$/u.test(w.ocr)) {
       const b = core(nx.ocr);
       if (/^\p{Ll}{2,}$/u.test(b) && !isWord(b) && common(w.ocr + b, 5)) {
-        w.text = reword(w.ocr + nx.ocr, w.ocr + b); w.rule = "joined";
-        nx.text = ""; nx.merged = true; nx.rule = "joined";
-        continue;
+        return { rule: "joined", text: reword(w.ocr + nx.ocr, w.ocr + b) };
       }
     }
   }
@@ -273,11 +269,10 @@ for (let i = 0; i < words.length; i++) {
   if (manifest.note_marks) {
     const nm = w.ocr.match(/^([a-z])([A-ZÆŒ](?:[a-zæœ]+|[A-ZÆŒ]+))([^\p{L}]*)$/u);
     if (nm && (isWord(nm[2]) || common(nm[2], 1) || /^\p{Lu}+$/u.test(nm[2]) && isWord(nm[2].toLowerCase()))) {
-      w.text = nm[2] + nm[3]; w.rule = "note-mark";
-      continue;
+      return { rule: "note-mark", text: nm[2] + nm[3] };
     }
   }
-  if (lw.length > 1 && parse(lw) === "ok") continue;
+  if (lw.length > 1 && parse(lw) === "ok") return null;
   const looseForm = parse(lw) === "loose"; // maybe a real derived word: only flag it
 
   // joined: this word and the next make one word
@@ -287,9 +282,7 @@ for (let i = 0; i < words.length; i++) {
     const joined = a + b;
     if (/^\p{L}+$/u.test(joined) && a.length > 1 && b.length > 1 && /^\p{Ll}+$/u.test(b) && !/[.;:!?]$/.test(w.ocr) &&
         (isWord(joined) || /^\p{Lu}/u.test(a)) && common(joined) && !(isWord(a) && isWord(b))) {
-      w.text = reword(w.ocr + next.ocr, joined); w.rule = "joined";
-      next.text = ""; next.merged = true; next.rule = "joined";
-      continue;
+      return { rule: "joined", text: reword(w.ocr + next.ocr, joined) };
     }
   }
   const lt = letters(lw);
@@ -298,8 +291,7 @@ for (let i = 0; i < words.length; i++) {
   const iaw = w.ia ? core(w.ia.trim()) : "";
   if (RULES.second_opinion_fixes !== false && iaw && !/\s/.test(iaw) && norm(iaw) !== norm(lw) && letters(iaw).length >= lt.length && letters(iaw).length <= lt.length + 1 &&
       isWord(iaw) && common(iaw) && editDistance(norm(iaw), norm(lw)) <= 2) {
-    w.text = reword(w.ocr, capLike(lt, letters(core(w.ia)))); w.rule = "second-opinion";
-    continue;
+    return { rule: "second-opinion", text: reword(w.ocr, capLike(lt, letters(core(w.ia)))) };
   }
   // a footnote letter or a mark from the facing page glued to the front of a word
   // ("bFiat", "daridam", "wquem"): only for printings whose manifest says they have them,
@@ -313,8 +305,7 @@ for (let i = 0; i < words.length; i++) {
     const lowerRest = nm && nm[2].length >= 3 && /^\p{Ll}/u.test(nm[2]) && isWord(nm[2]) &&
       common(nm[2], nm[2].length >= 6 ? 2 : 10);
     if (nm && !common(lw, 1) && (upperRest || lowerRest || nm[2] === "et" || (!/\p{L}/u.test(nm[1]) && isWord(nm[2]) && common(nm[2])))) {
-      w.text = nm[2] + nm[3]; w.rule = "note-mark";
-      continue;
+      return { rule: "note-mark", text: nm[2] + nm[3] };
     }
   }
   // Every Latin reading within one OCR slip, and whether each is safe to apply alone:
@@ -361,8 +352,55 @@ for (let i = 0; i < words.length; i++) {
   }
   // fix only when exactly one reading is safe; otherwise offer the options
   const strong = [...found.values()].filter((f) => f.strong);
-  if (strong.length === 1) { w.text = strong[0].text; w.rule = strong[0].rule; continue; }
-  if (found.size) w.candidates = [...found.keys()].slice(0, 6);
+  if (strong.length === 1) return { rule: strong[0].rule, text: strong[0].text };
+  return found.size ? { candidates: [...found.keys()].slice(0, 6) } : null;
+}
+
+const fixPath = path.join(path.dirname(manifestPath), "auto-fixes.json");
+const KEPT = !RAW && !process.argv.includes("--new-fixes") && fs.existsSync(fixPath)
+  ? new Map(JSON.parse(fs.readFileSync(fixPath, "utf8")).fixes.map(([leaf, x, y, ocr, rule, text]) => [`${leaf} ${x} ${y} ${ocr}`, { rule, text }])) : null;
+const TEXT_ONLY = process.argv.includes("--text-only");
+if (TEXT_ONLY && !KEPT) { console.error(`--text-only needs ${fixPath}`); process.exit(2); }
+const place = (w) => `${w.leaf} ${w.bbox[0]} ${w.bbox[1]} ${w.ocr}`;
+const notKept = []; // fixes the rules would make today that the list doesn't have
+const usedFixes = new Set();
+function applyFix(i, fix) {
+  const w = words[i];
+  w.text = fix.text; w.rule = fix.rule;
+  if (fix.rule === "joined") Object.assign(words[i + 1], { text: "", merged: true, rule: "joined" });
+}
+
+// ---- decide each word ----------------------------------------------------------------
+for (let i = 0; i < words.length; i++) {
+  const w = words[i];
+  if (w.merged) continue;
+  w.text = w.ocr;
+  if (w.heading) continue;
+  const c = assigned.has(i) ? assigned.get(i) : -1;
+  if (c !== -1) {
+    const k = corrections[c];
+    w.text = k.reading; w.rule = "review"; unusedCorrections.delete(c);
+    w.review = { by: k.by || "unknown", ...(k.note ? { note: k.note } : {}), ...(k.ocr !== w.ocr ? { read_when_ocr_was: k.ocr } : {}) };
+    continue;
+  }
+  const kept = KEPT && KEPT.get(place(w));
+  if (kept && kept.rule !== "ligature") {
+    usedFixes.add(place(w));
+    if (letters(core(w.ocr))) w.ia = secondOpinion(w);
+    applyFix(i, kept);
+    continue;
+  }
+  if (TEXT_ONLY) continue;
+  if (isAbbrev(w.ocr)) { w.abbrev = true; continue; }
+  const lw = core(w.ocr);
+  if (!letters(lw)) continue; // numbers, marks
+  w.ia = secondOpinion(w);
+  if (RAW) continue;
+  const fix = autoFix(i);
+  if (!fix) continue;
+  if (fix.candidates) w.candidates = fix.candidates;
+  else if (KEPT) { w.candidates = [core(fix.text)]; notKept.push([w, fix]); }
+  else applyFix(i, fix);
 }
 
 // ---- the œ ligature, which the OCR reads as æ ----------------------------------------------
@@ -371,6 +409,11 @@ for (let i = 0; i < words.length; i++) {
 // occurs in the Vulgate and the form with æ (almost) never does, the word gets œ.
 if (!RAW) for (const w of words) {
   if (w.merged || w.heading || w.rule || !/[æÆ]/.test(w.text || "")) continue;
+  if (KEPT) {
+    const kept = KEPT.get(place(w));
+    if (kept) { usedFixes.add(place(w)); w.text = kept.text; w.rule = kept.rule; }
+    continue;
+  }
   const t = w.text, pos = [...t].map((c, i) => (/[æÆ]/.test(c) ? i : -1)).filter((i) => i >= 0);
   const count = (s) => attested.get(norm(s)) || 0;
   let best = null;
@@ -381,6 +424,23 @@ if (!RAW) for (const w of words) {
     if (count(c) >= 3 && count(t) * 5 < count(c) && (!best || count(c) > count(best))) best = c;
   }
   if (best) { w.text = best; w.rule = "ligature"; }
+}
+
+if (!RAW && !NO_REVIEW && process.argv.includes("--new-fixes")) {
+  const fixes = words.filter((w) => w.rule && w.rule !== "review" && !w.merged).map((w) => [w.leaf, w.bbox[0], w.bbox[1], w.ocr, w.rule, w.text]);
+  const note = "The automatic fixes tools/ocr/build_words.js makes to this source, one per line: leaf, left and top of the word on the page, what the OCR read, the rule, the reading. A build applies these and no others; --new-fixes writes the list again.";
+  fs.writeFileSync(fixPath, `{\n"note": ${JSON.stringify(note)},\n"fixes": [\n${fixes.map((f) => JSON.stringify(f)).join(",\n")}\n]\n}\n`);
+  console.log(`${fixes.length} automatic fixes -> ${path.relative(process.cwd(), fixPath)}`);
+}
+if (KEPT) {
+  // a fix whose place has since been read by a person is only out of date; one whose word is gone means the OCR changed
+  const reviewed = new Set(words.filter((w) => w.rule === "review").map(place));
+  const lost = [...KEPT.keys()].filter((k) => !usedFixes.has(k) && !reviewed.has(k));
+  if (lost.length) {
+    console.error(`${lost.length} fixes in ${fixPath} match no word (was the OCR rerun? then use --new-fixes): ${lost.slice(0, 5).join("; ")}`);
+    process.exitCode = 1;
+  }
+  if (notKept.length) console.log(`${notKept.length} words the rules would now fix but the list doesn't have, left as read (e.g. ${notKept.slice(0, 5).map(([w, f]) => `${w.ocr} -> ${f.text}`).join(", ")})`);
 }
 
 // ---- flag what a person should look at --------------------------------------------------
@@ -394,7 +454,7 @@ const grammar = new Map(); // from grammar_check.py, if it has run
 }
 for (let i = 0; i < words.length; i++) {
   const w = words[i];
-  if (w.merged || w.abbrev || w.heading || w.rule === "review") { delete w.ia; continue; }
+  if (TEXT_ONLY || w.merged || w.abbrev || w.heading || w.rule === "review") { delete w.ia; continue; }
   const parts = w.text.split(/\s+/).map(core).filter((p) => letters(p));
   if (!parts.length) { delete w.ia; continue; }
   total += parts.length;
@@ -475,7 +535,7 @@ const out = {
   fs.closeSync(fd);
 }
 
-if (!RAW) {
+if (!RAW && !TEXT_ONLY) {
   const s = out.summary;
   const pct = (n) => (total ? ((100 * n) / total).toFixed(1) + "%" : "-");
   const esc = (t) => String(t ?? "").replace(/\|/g, "\\|");
