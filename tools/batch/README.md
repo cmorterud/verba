@@ -155,7 +155,7 @@ node tools/batch/batch.js finish /tmp/gr300 --out /tmp/gr300/review.json     # r
 ```
 
 - **Items.** An entry's forms are split into groups of five with one verse each, so every form in the New
-  Testament is looked at once: 4,508 entries, 5,738 items. Words with no reading at all are items too.
+  Testament is looked at once: 4,736 entries, 5,968 items. Words with no reading at all are items too.
   Prepositions, conjunctions, pronouns and numerals are left out.
 - **Verses are paired by length and order**, not by number alone, because the Vulgate divides some chapters
   differently (Mt 17, Mc 9, Jo 6). A few pairs still take in a neighboring verse, and the prompt says so.
