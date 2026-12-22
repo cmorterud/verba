@@ -9,6 +9,7 @@
 (function (root) {
   const V = root.VerbaLookup || require("./lookup.js");
   const TG = root.VerbaTags || require("./tags.js");
+  const CC = root.VerbaCaseCtx || require("./casectx.js");
   const norm = (root.LatinEngine || require("./engine.js")).norm;
   const ORDER = ["NOM", "GEN", "DAT", "ACC", "ABL", "VOC", "LOC"];
   const NOMINAL = new Set(["N", "ADJ", "PRON", "VPAR", "NUM"]);
@@ -26,12 +27,21 @@
   // (a nominative or genitive reading is out), and stays striped if it can be both.
   const TWO = new Set(["in", "sub", "super", "subter"]);
   const twoOf = (w) => !!w && TWO.has(norm(w));
-  function twoCase(ctx, E) {
+  function twoCase(word, ctx, E) {
     const nb = ctx && ctx.nb;
     if (!nb) return false;
     if (twoOf(nb[1])) return true;
-    if (!nb[1] || !twoOf(nb.before)) return false;
-    return (E || en).analyze(nb[1]).map(reading).filter(Boolean).some((r) => r.c === "ACC" || r.c === "ABL");
+    // (ctx.parsed: the sentence's parse has said what the word further on goes with)
+    if (!nb[1] || !twoOf(nb.before) || ctx.parsed) return false;
+    return goesWith(word, nb[1], ["ACC", "ABL"], E || en);
+  }
+  const usual = (it) => !it.x || !it.x.freq || it.x.freq <= "B"; // not a rare ending
+  // Can the word and the one before it stand together in one of these cases, as a noun and its adjective do
+  // ("cum amico meo", not "propter bonum totius")? Same case, number and gender in some reading of each.
+  function goesWith(word, before, cs, E) {
+    const of = (w) => E.analyze(w).filter(usual).map(reading).filter((r) => r && cs.includes(r.c));
+    const a = of(word), b = of(before);
+    return a.some((x) => b.some((y) => x.c === y.c && (!x.n || !y.n || x.n === y.n) && (!x.g || !y.g || x.g.some((g) => y.g.includes(g)))));
   }
   // The case the preposition just before a word fixes: "post me" (acc), "a me" (abl), and the word
   // after an adjective or noun that follows the preposition ("cum amico meo": meo is ablative too).
@@ -41,16 +51,14 @@
     if (!nb) return "";
     if (prepOf(nb[1])) return prepOf(nb[1]);
     const c = prepOf(nb.before);
-    if (!c || !nb[1]) return "";
-    // only when the word between can itself stand in that case (it is the preposition's noun or adjective)
-    const E2 = E || en;
-    const mid = E2.analyze(nb[1]).map(reading).filter(Boolean);
-    return mid.some((r) => r.c === c) ? c : "";
+    if (!c || !nb[1] || ctx.parsed) return "";
+    return goesWith(word, nb[1], [c], E || en) ? c : "";
   }
 
   // one reading -> { c: case, n: "sg"|"pl"|"", g: ["m","f","n"] or null for any, d: declension label }
   function reading(it) {
-    const x = it.x, e = it.e;
+    // a form the dictionary lists on its own ("dii") carries its grammar itself
+    const x = it.x || it.u, e = it.e || (it.u && { pos: it.u.pos, a: it.u.a });
     if (!x || !e || !NOMINAL.has(x.pos)) return null;
     const a = x.a || {};
     if (!a.case) return null;
@@ -103,14 +111,16 @@
   // { cases: [], hint: "indecl" } for an indeclinable noun, { cases: [], verb: true, hint: "verb · 3sg perf" }
   // for a verb, or null for an adverb, unknown word...
   // ctx (optional): { nb: the words just after and before it, tag: its context tag (tags.js),
-  // want: what the sentence says it is, { c: [cases], n: ["S"|"P"] } (casectx.js) }
+  // want: what the sentence says it is, { c: [cases], n: ["S"|"P"] } (casectx.js), parsed: a parse covers the word, and pos: the part of speech it gives }
   function describe(word, engine, ctx) {
     const E = engine || en;
-    const res = E.analyze(word);
+    let res = E.analyze(word);
     if (!res.length) return null;
+    // the parse says "Scribis" is a noun here ("the scribes"), not "you write": the same order as the popup's
+    if (ctx && ctx.pos) res = CC.rescore(res, ctx.pos, null);
     // "facta sunt", "locutus est": a participle with a form of esse is a verb, with no case
     const cmp = ctx && ctx.nb && V.compound(res, ctx.nb);
-    if (cmp) return { cases: [], verb: true, hint: "verb\u00a0· " + cmp.label.replace("indicative", "").replace("perfect", "perf").replace("passive", "pass").replace("subjunctive", "subj").replace("infinitive", "inf").replace(/ ,/, ",").replace(/(\d)\w\w person (s|p)\w+/, "$1$2").trim() };
+    if (cmp) return { cases: [], verb: true, compound: true, hint: "verb\u00a0· " + cmp.label.replace("indicative", "").replace("perfect", "perf").replace("passive", "pass").replace("subjunctive", "subj").replace("infinitive", "inf").replace(/ ,/, ",").replace(/(\d)\w\w person (s|p)\w+/, "$1$2").trim() };
     // the reading the sentence calls for, where a tag names it: just its case
     if (ctx && ctx.tag) {
       const hit = res.filter((r) => TG.sig(E, r) === ctx.tag);
@@ -143,7 +153,7 @@
       rs.push(...mine);
     }
     // rare endings (Deum as "of the gods", caelum as a genitive plural) only when nothing common fits
-    const common = rs.filter(([it]) => !it.x.freq || it.x.freq <= "B");
+    const common = rs.filter(([it]) => usual(it));
     rs = (common.length ? common : rs).map(([, r]) => r);
     // the sentence settles it, where a parse or the subject/object rules say what the word is here
     if (ctx && ctx.want) {
@@ -151,7 +161,7 @@
       if (!n) {
         // not the word the popup puts first (pedes "feet", not "foot soldier"): any word that fits what the sentence says
         const every = groups.flatMap((g) => g.items.map((it) => [it, reading(it)]).filter(([, r]) => r));
-        const okc = every.filter(([it]) => !it.x.freq || it.x.freq <= "B").map(([, r]) => r);
+        const okc = every.filter(([it]) => usual(it)).map(([, r]) => r);
         n = narrow(okc, ctx.want);
       }
       rs = n || rs;
@@ -161,7 +171,7 @@
     if (pc) {
       const fit = rs.filter((r) => r.c === pc);
       if (fit.length) rs = fit;
-    } else if (twoCase(ctx, E)) {
+    } else if (twoCase(word, ctx, E)) {
       const fit = rs.filter((r) => r.c === "ACC" || r.c === "ABL");
       if (fit.length) rs = fit;
     }
@@ -243,7 +253,7 @@
   let context = null;
   const api = {
     describe, prepCase, twoCase, partnerIndex, needText, setEngine(e) { en = e; if (typeof document !== "undefined") apply(); },
-    // fn(el) -> { nb, tag }: the page tells the marks where a word stands (app.js)
+    // fn(el) -> describe()'s answer for the word where it stands, or undefined (app.js, by sentence.js)
     setContext(fn) { context = fn; },
     // redraw the marks (a tags file arrived)
     refresh() { if (typeof document === "undefined") return; document.querySelectorAll(".rtext .w[data-mk]").forEach(unmark); apply(); },
@@ -278,13 +288,12 @@
   function markOne(el) {
     el.dataset.mk = "1";
     const w = el.textContent;
-    const ctx = context ? context(el) : null;
-    // the context changes the marks only for a tagged word or one next to a form of esse
-    const k = norm(w) + (ctx ? "|" + (ctx.tag || "") + "|" + ctx.nb.map((x, i) => (V.isEsse(x) ? i + norm(x) : "")).join(",") + (ctx.nb[1] ? "|" + (prepOf(ctx.nb[1]) || (twoOf(ctx.nb[1]) ? "T" : "") || (twoOf(ctx.nb.before) ? "T" + norm(ctx.nb[1]) : "") || (prepOf(ctx.nb.before) ? "2" + norm(ctx.nb[1]) + prepOf(ctx.nb.before) : "")) : "") + (ctx.nb.before && V.isEsse(ctx.nb[1]) ? "|" + norm(ctx.nb.before) : "") + (ctx.want ? "|" + ctx.want.c.join("") + (ctx.want.n || "") : "") : "");
-    let d = cache.get(k);
+    // what the sentence says it is (sentence.js); a word in no paragraph goes by the dictionary alone
+    let d = context ? context(el) : undefined;
+    if (d === undefined) d = cache.get(w);
     if (d === undefined) {
-      try { d = describe(w, null, ctx); } catch (e) { d = null; }
-      cache.set(k, d);
+      try { d = describe(w); } catch (e) { d = null; }
+      cache.set(w, d);
     }
     if (!d) return;
     if (d.verb) el.dataset.k = "VERB";

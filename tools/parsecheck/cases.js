@@ -8,13 +8,13 @@
 // what a text with tags and no parse shows.
 // For each word the treebank gives a case, four ways of marking are compared: the dictionary alone (with the
 // preposition rule), the model's parse (casectx.js resolveParse), the verb/subject/object rules (resolveAuto), and
-// the parse where there is one, else the rules (what the page does). Per way: how many words show ONE case (and
+// what the page shows (sentence.js: the parse where there is one, else the rules). Per way: how many words show ONE case (and
 // how often it is the right one), how many stay striped (and how often the right case is among the stripes).
 "use strict";
 const path = require("path");
 const L = require("./lib.js"), P = require("./proiel.js");
 const H = require("../breakdown/harness.js");
-const M = require(path.join(H.ROOT, "marks.js")), CC = require(path.join(H.ROOT, "casectx.js")), B = L.B, E = require(path.join(H.ROOT, "english.js"));
+const SN = require(path.join(H.ROOT, "sentence.js")), M = require(path.join(H.ROOT, "marks.js")), CC = require(path.join(H.ROOT, "casectx.js")), B = L.B, E = require(path.join(H.ROOT, "english.js"));
 M.setEngine(H.en);
 const CASE = { Nom: "NOM", Gen: "GEN", Dat: "DAT", Acc: "ACC", Abl: "ABL", Voc: "VOC", Loc: "LOC" };
 const a = process.argv.slice(2), opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
@@ -52,6 +52,7 @@ for (const [key, g0] of gold) {
     CC.resolveAuto(B.auto(words, tagged, punct, lo, hi), words, rds, fromAuto);
     i = hi + 1;
   }
+  const page = SN.read(H.en, { words, punct, pieces: parses[key] });
   const wants = { dictionary: () => null, parse: (i) => fromParse[i] || null, rules: (i) => fromAuto[i] || null, page: (i) => fromParse[i] || fromAuto[i] || null, tags: (i) => fromAuto[i] || null };
   for (const [i, j] of map) {
     const f = /Case=(\w+)/.exec(g0[j].feats || "");
@@ -60,7 +61,8 @@ for (const [key, g0] of gold) {
     let d0 = null;
     for (const w of WAYS) {
       let d;
-      try { d = M.describe(words[i], H.en, { nb: nb(i), want: wants[w](i), tag: w === "tags" ? tags.get(`${key} ${i}`) || null : null }); } catch (e) { d = null; }
+      if (w === "page") d = page.mark(i);
+      else try { d = M.describe(words[i], H.en, { nb: nb(i), want: wants[w](i), tag: w === "tags" ? tags.get(`${key} ${i}`) || null : null }); } catch (e) { d = null; }
       if (w === "dictionary") d0 = d;
       if (!d || !d.cases.length) continue;
       const t = tot[w];

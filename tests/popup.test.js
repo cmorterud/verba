@@ -89,7 +89,7 @@ test("popup: every word's popup draws whole (popup.js popHTML)", () => {
   for (const w of forms) {
     if (!en.analyze(w).length && missing++ % 50) continue;
     let h;
-    try { h = P.popHTML(w, null, null, true); } catch (e) { bad.push(`${w}: throws ${e.message}`); continue; }
+    try { h = P.popHTML(w, null, true); } catch (e) { bad.push(`${w}: throws ${e.message}`); continue; }
     const t = h.replace(/<[^>]*>/g, "");
     if (/\bundefined\b|\bNaN\b|\[object|“”/.test(t)) bad.push(`${w}: ${t.slice(0, 120)}`);
     for (const tag of ["p", "div", "details", "button", "a", "b", "span"]) {

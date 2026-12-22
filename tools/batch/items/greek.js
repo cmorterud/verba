@@ -102,7 +102,7 @@ function romansOrder(gr) {
 }
 
 // The popup's first readings of a verse's words: each {id, h, pos, mean, english}, or null. As in the popup
-// (app.js sentencePick), the verse's parse (bible/parse) helps to choose where it has one.
+// (sentence.js), the verse's parse (bible/parse) helps to choose where it has one.
 function reader(dataFile) {
   const Engine = require(path.join(ROOT, "engine.js")), L = require(path.join(ROOT, "lookup.js")), EN = require(path.join(ROOT, "english.js"));
   const CC = require(path.join(ROOT, "casectx.js")), B = require(path.join(ROOT, "breakdown.js"));

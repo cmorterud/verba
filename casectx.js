@@ -203,7 +203,23 @@ function rescore(res, upos, want) {
   return out.sort((x, y) => y.score - x.score);
 }
 
-const api = { resolveParse, resolveAuto, prepWant, rescore };
+// The popup's first reading takes a case the marks show for the word here (sentence.js): "a me" is the ablative though
+// the accusative is commoner. If the best reading has none of these cases, the best one that has is put first.
+// Where the marks show a verb ("laudate", praise!), it is a verb here too, not a participle in the vocative.
+//   res: the readings, scored; cases: ["ABL"], or "verb" (sentence.js, from marks.js describe) -> the readings, best first (res itself if it agrees)
+function settle(res, cases) {
+  if (!cases || !cases.length || !res.length) return res;
+  const caseOf = (r) => (r.x ? r.x.a : r.u ? r.u.a : r.direct || {}).case;
+  const fits = cases === "verb" ? (r) => !!r.x && r.x.pos === "V" : (r) => { const c = caseOf(r); return !!c && (cases.includes(c) || (c === "NOM" && cases.includes("VOC"))); };
+  const top = res.reduce((a, b) => (b.score > a.score ? b : a));
+  if (fits(top) || !caseOf(top) || caseOf(top) === "X") return res;
+  const hits = res.filter(fits);
+  if (!hits.length) return res;
+  const lift = top.score + 1 - Math.max(...hits.map((r) => r.score));
+  return res.map((r) => (hits.includes(r) ? Object.assign({}, r, { score: r.score + lift }) : r)).sort((x, y) => y.score - x.score);
+}
+
+const api = { resolveParse, resolveAuto, prepWant, rescore, settle };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else root.VerbaCaseCtx = api;
 })(typeof window !== "undefined" ? window : this);
