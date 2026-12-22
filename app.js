@@ -3,11 +3,11 @@
 {
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const norm = LatinEngine.norm;
 const L = LatinEnglish;
 const G = LatinGrammar;
-const { routeURL, parseRoute, slugWord, chapterTitle } = VerbaSite;
-const { displayForm, headword, cleanMean, groupResults, shownGroups, entryById, wordHTML, englishHTML, tableHTML, tipHTML, wordHref } = VerbaLookup;
+const { routeURL, parseRoute, slugWord } = VerbaSite;
+const { popHTML, saveLabel } = VerbaPopup;
+const { entryById, wordHTML, englishHTML, tableHTML, tipHTML, wordHref } = VerbaLookup;
 let view = "dict", declDone = false;
 const splitHTML = (vs) => (vs && vs.length ? vs.map((v) => esc(v.s) + (v.e ? `<span class="end">${esc(v.e)}</span>` : "") + esc(v.t || "")).join(" / ") : "—");
 let en = null, mode = "la", pending = null, timer = null;
@@ -79,13 +79,11 @@ function showView(v, sub) {
   $("vDecl").hidden = v !== "decl";
   $("vEnd").hidden = v !== "end";
   $("vBible").hidden = v !== "bible";
-  $("vRead").hidden = v !== "read";
-  $("vConf").hidden = v !== "conf";
-  $("vSumma").hidden = v !== "summa";
-  $("vScg").hidden = v !== "scg";
+  readers.forEach((r) => { $("v" + r.view[0].toUpperCase() + r.view.slice(1)).hidden = v !== r.view; });
   $("vCards").hidden = v !== "cards";
   if ($("vPage")) $("vPage").hidden = v !== "page";
-  if (v !== "read" && v !== "conf" && v !== "summa" && v !== "scg") closePop();
+  const reader = readerOf(v);
+  if (!reader) closePop();
   if (v === "page") document.title = firstTitle;
   else if (v !== "read" && v !== "conf" && v !== "dict") document.title = VerbaSite.title.home;
   $("dictCtl").hidden = v !== "dict";
@@ -93,10 +91,7 @@ function showView(v, sub) {
   document.querySelectorAll(".tabs button").forEach((b) => (b.dataset.view === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
   showTab();
   // the readers need no dictionary until a word is tapped
-  if (v === "read") return renderRead(sub);
-  if (v === "conf") return renderConf(sub);
-  if (v === "summa") return renderSumma(sub);
-  if (v === "scg") return renderScg(sub);
+  if (reader) return reader.draw(sub);
   if (v === "cards") return VerbaCardsView();
   if (!en) return;
   if (v === "decl") {
@@ -335,7 +330,7 @@ async function renderBible() {
       <input id="bq" type="search" placeholder="Filter the list" aria-label="Filter the list">
     </div>
     <div id="blist"></div>
-    <p class="note" style="margin-top:18px">Text: the site's Bible text (Hetzenauer's 1914 edition, read from its scan). To rerun after the dictionary or the text changes: <code>node tools/check_vulgate.js</code>, which writes this page's <code>vulgate-check.json</code>.</p>`;
+    <p class="note" style="margin-top:18px">Text: the site's Bible text (Hetzenauer's 1914 edition, read from its scan). To rerun after the dictionary or the text changes: <code>node tools/generate.js</code>, which writes this page's <code>vulgate-check.json</code>.</p>`;
   renderBList();
 }
 function renderBList() {
@@ -349,81 +344,36 @@ function renderBList() {
     : `<p class="note">Nothing matches.</p>`;
 }
 
-// ---------- Bible reader ----------
-// A generated chapter page (tools/site/build.js) arrives with its text already drawn, marked
-// data-ch="<book>-<chapter>" (data-book in the Confessions): the reader keeps it rather than
-// loading the book and drawing it again.
-let books = null, rBook = "gn", rCh = 1, readReturn = null;
-const bookCache = new Map();
-let unknownSet = null, nameSet = null;
-try { const saved = JSON.parse(localStorage.getItem("verba-read") || "null"); if (saved && saved.b) { rBook = saved.b; rCh = saved.c; } } catch (e) {}
+// ---------- the readers ----------
+// One for each text, all the same (reader.js); a page tools/site/build.js generated arrives with its
+// chapter drawn and is kept as it is.
+let readReturn = null; // where a lookup was opened from, for "Back to ..."
 async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
-async function loadBooks() {
-  if (books) return books;
-  books = await getJSON("bible/books.json");
-  if (!$("rBook").options.length) $("rBook").innerHTML = VerbaSite.bookOptions(books);
-  return books;
-}
+getJSON("examples.json").then(VerbaPopup.setExamples).catch(() => {});
 // Words the dictionary does not know (dotted in the text) and proper names, from the Bible check
+let unknownSet = null;
 async function loadUnknown() {
-  if (unknownSet) return;
+  if (unknownSet) return unknownSet;
   try {
     if (!bible) bible = await getJSON("vulgate-check.json");
     unknownSet = new Set(bible.missing.filter((x) => x.cat !== "name").map((x) => x.n));
-    nameSet = new Set(bible.missing.filter((x) => x.cat === "name").map((x) => x.n));
-  } catch (e) { unknownSet = new Set(); nameSet = new Set(); }
+    VerbaPopup.setNames(new Set(bible.missing.filter((x) => x.cat === "name").map((x) => x.n)));
+  } catch (e) { unknownSet = new Set(); }
+  return unknownSet;
 }
-async function getBook(id) {
-  if (!bookCache.has(id)) bookCache.set(id, await getJSON("bible/" + id + ".json"));
-  return bookCache.get(id);
-}
-// Previous and next: the buttons at the top, and links at the foot (real links, so they can be followed and shared)
-function setNav(ids, name) {
-  const [btn, link] = ids.map($);
-  btn.disabled = !name;
-  if (name) { link.href = routeURL(name); link.removeAttribute("aria-disabled"); }
-  else { link.removeAttribute("href"); link.setAttribute("aria-disabled", "true"); }
-}
-function chapterAt(delta) {
-  const i = books.findIndex((x) => x.id === rBook);
-  let c = rCh + delta;
-  if (c < 1) return i === 0 ? null : { b: books[i - 1].id, c: books[i - 1].chapters };
-  if (c > books[i].chapters) return i === books.length - 1 ? null : { b: books[i + 1].id, c: 1 };
-  return { b: rBook, c };
-}
-async function renderRead(verse) {
-  const bs = await loadBooks();
-  let b = bs.find((x) => x.id === rBook) || bs[0];
-  rBook = b.id;
-  rCh = Math.min(Math.max(1, rCh), b.chapters);
-  const c = rCh, key = b.id + "-" + c;
-  $("rBook").value = b.id;
-  if ($("rCh").options.length !== b.chapters || $("rCh").dataset.b !== b.id) { $("rCh").innerHTML = VerbaSite.chapterOptions(b); $("rCh").dataset.b = b.id; }
-  $("rCh").value = String(c);
-  $("rTitle").textContent = chapterTitle(b, c);
-  if (view === "read") document.title = VerbaSite.title.bible(b, c);
-  const p = chapterAt(-1), n = chapterAt(1);
-  setNav(["rPrev", "rPrev2"], p && "bible-" + p.b + "-" + p.c);
-  setNav(["rNext", "rNext2"], n && "bible-" + n.b + "-" + n.c);
-  try { localStorage.setItem("verba-read", JSON.stringify({ b: rBook, c: rCh })); } catch (e) {}
-  closePop();
-  if ($("rText").dataset.ch !== key) {
-    $("rText").dataset.ch = "";
-    $("rText").innerHTML = `<p class="note">Loading…</p>`;
-    let data;
-    try { [data] = await Promise.all([getBook(b.id), loadUnknown()]); } catch (e) { $("rText").innerHTML = `<p class="note">This book could not load (${esc(e.message)}).</p>`; return; }
-    if (rBook !== b.id || rCh !== c) return; // moved on meanwhile
-    $("rText").innerHTML = VerbaSite.chapterHTML(norm, b.id, c, data.ch[c - 1], unknownSet);
-    $("rText").dataset.ch = key;
-  }
-  addEnglishButtons();
-  loadBreakdowns("bible", b.id);
-  document.querySelectorAll("#rText .v.hl").forEach((el) => el.classList.remove("hl"));
-  if (verse) {
-    const el = document.getElementById("v" + verse);
-    if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "center" }); }
-  }
-}
+const readers = VerbaReader.TEXTS.map((t) => VerbaReader.create(t, {
+  getJSON, setHash, closePop, closeBreakdown,
+  isOpen: (v) => view === v,
+  prepare: (text) => (text === "bible" ? loadUnknown() : null),
+  drawn: (r) => {
+    if (r.text === "bible") addEnglishButtons();
+    if (r.text === "summa" || r.text === "scg") loadTags(r.text, r.key());
+    if (r.text === "bible") loadBreakdowns("bible", r.b);
+    if (r.text === "scg") loadBreakdowns("scg", r.key());
+  },
+}));
+const readerOf = (v) => readers.find((r) => r.view === v); // undefined for the other views
+const bibleReader = readerOf("read");
 // "English" at the end of each verse shows the Douay-Rheims translation under it (bible/en/<book>.json,
 // tools/english/): hidden until asked for, so a reader can work the Latin out first, then check.
 const enBooks = new Map();
@@ -449,213 +399,9 @@ async function toggleEnglish(btn) {
   p.after(box);
   btn.setAttribute("aria-expanded", "true");
   try {
-    const t = (await englishBook(rBook))[p.dataset.k];
+    const t = (await englishBook(bibleReader.b))[p.dataset.k];
     box.textContent = t || "The English copy used here doesn't have this verse.";
   } catch (e) { box.textContent = "The English could not load. Tap again to retry."; }
-}
-function goChapter(delta) {
-  if (!books) return;
-  const t = chapterAt(delta);
-  if (!t) return;
-  rBook = t.b; rCh = t.c;
-  setHash("bible-" + rBook + "-" + rCh, true);
-  renderRead();
-  window.scrollTo({ top: 0 });
-}
-
-// ---------- Confessions reader ----------
-let confBooks = null, cBook = "1", cSec = ""; // cSec: the section last read in cBook, so the tab returns there
-const confCache = new Map();
-try { const saved = JSON.parse(localStorage.getItem("verba-conf") || "null"); if (saved && saved.b) { cBook = saved.b; cSec = saved.s || ""; } } catch (e) {}
-function saveConf() { try { localStorage.setItem("verba-conf", JSON.stringify({ b: cBook, s: cSec })); } catch (e) {} }
-async function loadConfBooks() {
-  if (confBooks) return confBooks;
-  confBooks = await getJSON("confessions/books.json");
-  if (!$("cBook").options.length) $("cBook").innerHTML = VerbaSite.confBookOptions(confBooks);
-  return confBooks;
-}
-async function getConfBook(id) {
-  if (!confCache.has(id)) confCache.set(id, await getJSON("confessions/" + id + ".json"));
-  return confCache.get(id);
-}
-async function renderConf(section) {
-  const bs = await loadConfBooks();
-  const idx = Math.max(0, bs.findIndex((x) => x.id === cBook));
-  const b = bs[idx];
-  cBook = b.id;
-  $("cBook").value = b.id;
-  $("cTitle").textContent = VerbaSite.confTitle(b);
-  if (view === "conf") document.title = VerbaSite.title.conf(b);
-  setNav(["cPrev", "cPrev2"], idx > 0 && "conf-" + bs[idx - 1].id);
-  setNav(["cNext", "cNext2"], idx < bs.length - 1 && "conf-" + bs[idx + 1].id);
-  if (section) cSec = String(section);
-  saveConf();
-  closePop();
-  if ($("cText").dataset.book !== b.id) {
-    $("cText").dataset.book = "";
-    $("cText").innerHTML = `<p class="note">Loading…</p>`;
-    let data;
-    try { data = await getConfBook(b.id); } catch (e) { $("cText").innerHTML = `<p class="note">This book could not load (${esc(e.message)}).</p>`; return; }
-    if (cBook !== b.id) return;
-    $("cCap").innerHTML = VerbaSite.confCapOptions(data);
-    $("cText").innerHTML = VerbaSite.confHTML(norm, data);
-    $("cText").dataset.book = b.id;
-  }
-  document.querySelectorAll("#cText .v.hl").forEach((el) => el.classList.remove("hl"));
-  if (section) {
-    const el = document.getElementById("s" + section);
-    if (el) {
-      el.classList.add("hl");
-      el.scrollIntoView({ block: "center" });
-      let cap = el;
-      while (cap && !(cap.classList && cap.classList.contains("chhd"))) cap = cap.previousElementSibling;
-      if (cap) $("cCap").value = cap.id.slice(5);
-    }
-  }
-}
-function goConfBook(delta) {
-  if (!confBooks) return;
-  const i = confBooks.findIndex((x) => x.id === cBook);
-  const next = confBooks[i + delta];
-  if (!next) return;
-  cBook = next.id;
-  cSec = "";
-  setHash("conf-" + cBook, true);
-  renderConf();
-  window.scrollTo({ top: 0 });
-}
-// ---------- Summa Theologiae reader ----------
-// One question at a time (summa/<part>/<q>.json; see site.js). A generated question page arrives
-// drawn, marked data-q="<part>-<q>", and is kept as it is.
-let summaIdx = null, sPart = "ia", sQ = 1;
-const summaCache = new Map();
-const SUMMA_AB = VerbaSite.SUMMA_AB;
-try { const saved = JSON.parse(localStorage.getItem("verba-summa") || "null"); if (saved && saved.p) { sPart = saved.p; sQ = saved.q || 0; } } catch (e) {}
-async function loadSumma() {
-  if (summaIdx) return summaIdx;
-  summaIdx = await getJSON("summa/index.json");
-  if (!$("sPart").options.length) $("sPart").innerHTML = VerbaSite.summaPartOptions(summaIdx);
-  return summaIdx;
-}
-async function getSummaQ(p, q) {
-  const k = p + "/" + q;
-  if (!summaCache.has(k)) summaCache.set(k, getJSON("summa/" + k + ".json").catch((e) => { summaCache.delete(k); throw e; }));
-  return summaCache.get(k);
-}
-async function renderSumma(art) {
-  const idx = await loadSumma();
-  const part = idx.parts.find((p) => p.id === sPart) || idx.parts[0];
-  sPart = part.id;
-  if (!part.qs.some((q) => q[0] === sQ)) sQ = part.qs[0][0];
-  const q = sQ, key = part.id + "-" + q;
-  $("sPart").value = part.id;
-  if ($("sQ").dataset.p !== part.id) { $("sQ").innerHTML = VerbaSite.summaQOptions(part); $("sQ").dataset.p = part.id; }
-  $("sQ").value = String(q);
-  const entry = part.qs.find((x) => x[0] === q);
-  if (view === "summa") document.title = VerbaSite.title.summa(part, q, entry[1]);
-  const qi = part.qs.indexOf(entry), pi = idx.parts.indexOf(part);
-  const at = (pj, qj) => `summa-${idx.parts[pj].id}-${idx.parts[pj].qs[qj][0]}`;
-  setNav(["sPrev", "sPrev2"], qi > 0 ? at(pi, qi - 1) : pi > 0 ? at(pi - 1, idx.parts[pi - 1].qs.length - 1) : null);
-  setNav(["sNext", "sNext2"], qi < part.qs.length - 1 ? at(pi, qi + 1) : pi < idx.parts.length - 1 ? at(pi + 1, 0) : null);
-  try { localStorage.setItem("verba-summa", JSON.stringify({ p: sPart, q: sQ })); } catch (e) {}
-  closePop();
-  if ($("sText").dataset.q !== key) {
-    $("sText").dataset.q = "";
-    $("sText").innerHTML = `<p class="note">Loading…</p>`;
-    let d;
-    try { d = await getSummaQ(part.id, q); } catch (e) { $("sText").innerHTML = `<p class="note">This question could not load (${esc(e.message)}).</p>`; return; }
-    if (sPart !== part.id || sQ !== q) return; // moved on meanwhile
-    $("sTitle").textContent = VerbaSite.summaHeading(part, q, d.title);
-    $("sArt").innerHTML = VerbaSite.summaArtOptions(d);
-    $("sArt").hidden = !d.arts.length;
-    $("sText").innerHTML = VerbaSite.summaHTML(norm, part.id, q, d);
-    $("sText").dataset.q = key;
-  }
-  loadTags("summa", key);
-  if (art) {
-    const el = document.getElementById("a" + art);
-    if (el) { el.scrollIntoView({ block: "start" }); $("sArt").value = String(art); }
-  }
-}
-function goSumma(delta) {
-  if (!summaIdx) return;
-  let pi = summaIdx.parts.findIndex((p) => p.id === sPart);
-  let qi = summaIdx.parts[pi].qs.findIndex((q) => q[0] === sQ) + delta;
-  if (qi < 0) { if (pi === 0) return; pi--; qi = summaIdx.parts[pi].qs.length - 1; }
-  else if (qi >= summaIdx.parts[pi].qs.length) { if (pi === summaIdx.parts.length - 1) return; pi++; qi = 0; }
-  sPart = summaIdx.parts[pi].id;
-  sQ = summaIdx.parts[pi].qs[qi][0];
-  setHash("summa-" + sPart + "-" + sQ, true);
-  renderSumma();
-  window.scrollTo({ top: 0 });
-}
-// ---------- Summa contra Gentiles reader ----------
-// One chapter at a time (scg/<book>/<ch>.json; see site.js). A generated chapter page arrives
-// drawn, marked data-g="<book>-<ch>", and is kept as it is.
-let scgIdx = null, gBook = 1, gCh = 1;
-const scgCache = new Map();
-const ROMAN4 = VerbaSite.ROMAN4;
-try { const saved = JSON.parse(localStorage.getItem("verba-scg") || "null"); if (saved && saved.b) { gBook = saved.b; gCh = saved.c || 1; } } catch (e) {}
-async function loadScg() {
-  if (scgIdx) return scgIdx;
-  scgIdx = await getJSON("scg/index.json");
-  if (!$("gBook").options.length) $("gBook").innerHTML = VerbaSite.scgBookOptions(scgIdx);
-  return scgIdx;
-}
-async function getScgCh(b, c) {
-  const k = b + "/" + c;
-  if (!scgCache.has(k)) scgCache.set(k, getJSON("scg/" + k + ".json").catch((e) => { scgCache.delete(k); throw e; }));
-  return scgCache.get(k);
-}
-async function renderScg(para) {
-  const idx = await loadScg();
-  const book = idx.books.find((b) => b.n === gBook) || idx.books[0];
-  gBook = book.n;
-  // the second of two chapters the Leonine prints as one (III 6 -> III 5-6)
-  const merged = book.chs.find((c) => c[3] === gCh);
-  if (merged) { gCh = merged[0]; if (view === "scg") setHash("scg-" + book.n + "-" + gCh + (para ? "-" + para : "")); }
-  if (!book.chs.some((c) => c[0] === gCh)) gCh = book.chs[0][0];
-  const ch = gCh, key = book.n + "-" + ch;
-  $("gBook").value = String(book.n);
-  if ($("gCh").dataset.b !== String(book.n)) { $("gCh").innerHTML = VerbaSite.scgChOptions(book); $("gCh").dataset.b = String(book.n); }
-  $("gCh").value = String(ch);
-  const entry = book.chs.find((c) => c[0] === ch);
-  if (view === "scg") document.title = VerbaSite.title.scg(book, entry, entry[1]);
-  const bi = idx.books.indexOf(book), ci = book.chs.indexOf(entry);
-  const at = (bj, cj) => `scg-${idx.books[bj].n}-${idx.books[bj].chs[cj][0]}`;
-  setNav(["gPrev", "gPrev2"], ci > 0 ? at(bi, ci - 1) : bi > 0 ? at(bi - 1, idx.books[bi - 1].chs.length - 1) : null);
-  setNav(["gNext", "gNext2"], ci < book.chs.length - 1 ? at(bi, ci + 1) : bi < idx.books.length - 1 ? at(bi + 1, 0) : null);
-  try { localStorage.setItem("verba-scg", JSON.stringify({ b: gBook, c: gCh })); } catch (e) {}
-  closePop();
-  closeBreakdown();
-  if ($("gText").dataset.g !== key) {
-    $("gText").dataset.g = "";
-    $("gText").innerHTML = `<p class="note">Loading…</p>`;
-    let d;
-    try { d = await getScgCh(book.n, ch); } catch (e) { $("gText").innerHTML = `<p class="note">This chapter could not load (${esc(e.message)}).</p>`; return; }
-    if (gBook !== book.n || gCh !== ch) return; // moved on meanwhile
-    $("gTitle").textContent = VerbaSite.scgHeading(book, entry, d.title);
-    $("gText").innerHTML = VerbaSite.scgHTML(norm, book.n, ch, d);
-    $("gText").dataset.g = key;
-  }
-  loadTags("scg", key);
-  loadBreakdowns("scg", key);
-  if (para) {
-    const el = document.getElementById("p" + para);
-    if (el) el.scrollIntoView({ block: "start" });
-  }
-}
-function goScg(delta) {
-  if (!scgIdx) return;
-  let bi = scgIdx.books.findIndex((b) => b.n === gBook);
-  let ci = scgIdx.books[bi].chs.findIndex((c) => c[0] === gCh) + delta;
-  if (ci < 0) { if (bi === 0) return; bi--; ci = scgIdx.books[bi].chs.length - 1; }
-  else if (ci >= scgIdx.books[bi].chs.length) { if (bi === scgIdx.books.length - 1) return; bi++; ci = 0; }
-  gBook = scgIdx.books[bi].n;
-  gCh = scgIdx.books[bi].chs[ci][0];
-  setHash("scg-" + gBook + "-" + gCh, true);
-  renderScg();
-  window.scrollTo({ top: 0 });
 }
 let selW = null;
 // Closing the popup while focus is inside it (its Close button, a link, Escape) puts focus back on the text it came from, so a keyboard reader isn't sent to the top of the page.
@@ -675,7 +421,6 @@ function announce(pop) {
 // one the dictionary alone ranks first. Loaded with the chapter; a popup opened before they
 // arrive ranks from the dictionary alone.
 const tagFiles = new Map();
-const TAGS_SOURCE = { url: "https://github.com/cmorterud/verba/blob/main/PROVENANCE.md#which-reading-a-word-has-in-its-sentence-context-tags" };
 function loadTags(text, book) {
   const k = text + "/" + book;
   if (!tagFiles.has(k)) {
@@ -863,23 +608,6 @@ function toggleTerm(btn) {
   line.after(box);
   btn.setAttribute("aria-expanded", "true");
 }
-// grammar words in the popup's top lines that open an explanation
-const TERM_WORDS = { gerundive: "gerundive", gerund: "gerund", participle: "participle", supine: "supine", infinitive: "infinitive", subjunctive: "subjunctive", imperative: "imperative", passive: "passive", deponent: "deponent" };
-const termLinks = (h) => h.replace(/\b(gerundive|gerund|participle|supine|infinitive|subjunctive|imperative|passive|deponent)\b/g, (m) => VerbaBreakdown.termButton(TERM_WORDS[m], m));
-// The popup's first lines: what the word means here and what it is doing, in one glance.
-// Everything else (other readings, all meanings, notes) sits behind "More".
-const shortGram = (d) => d.tags.map((t) => t.label.replace(/ (tense|voice|mood|case)$/, "")).filter((l) => !["positive degree", "participle", "gerund", "gerundive", "supine"].includes(l)).join(" ").replace(/ (\d\w\w person|singular|plural|masculine|feminine|neuter)/g, ", $1").replace(/^(\w+), /, "$1 ").replace("person, ", "person ");
-// "3rd conjugation" and "2nd declension" link to the Grammar page's charts
-const kindLinks = (h) => h.replace(/(\d)(st|nd|rd|th) (conjugation|declension)/, (m, n, x, k) => `<a href="${routeURL(k === "declension" ? "declensions-" + n : "declensions-conj")}">${m}</a>`);
-// "facta sunt": the participle and the form of esse are one verb
-function compoundTopHTML(word, c) {
-  const hw = en.dictionaryForm(c.r.e);
-  const mean = c.r.e.mean.split(/;/).map((x) => x.trim()).filter(Boolean).slice(0, 3).join("; ");
-  return `<p class="pbig">“${esc(c.english)}”</p>` +
-    `<p class="pkind"><b>verb</b>${kindLinks(esc((hw.note || "").split(",").slice(1).map((x) => "," + x).join("")))}</p>` +
-    `<p class="pkind">${esc(c.label)} <span class="pg">(${esc(word)} + ${esc(c.aux)}: ${c.deponent ? "a deponent verb's perfect is made this way" : "Latin makes the perfect passive this way"})</span></p>` +
-    `<p class="pg">from <b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
-}
 // what the word is doing in its sentence (job.js), from the parse: { j, words, sure, line }
 function sentenceJob(span) {
   const at = wordPlace(span);
@@ -901,96 +629,6 @@ function showJob(els) {
   jobEls = els || [];
   jobEls.forEach((el) => el.classList.add("joblink"));
 }
-function popTopHTML(word, g, job) {
-  const it = g.items.slice().sort((a, b) => b.score - a.score)[0];
-  const d = L.describe(it, en);
-  const hw = g.fam ? en.dictionaryForm(g.fam) : headword(it);
-  const labels = d.tags.map((t) => t.label);
-  // what kind of word: "noun, masculine, 3rd declension", "verb, 3rd conjugation"; a participle
-  // etc. names itself first: "participle · verb, 3rd conjugation"
-  const special = it.x && { VPAR: labels.includes("gerund") ? "gerund" : labels.includes("gerundive") ? "gerundive" : "participle", SUPINE: "supine" }[it.x.pos];
-  // a verb form with a case: say what it is doing as a noun or adjective
-  const SPECIAL_W = { participle: "a verb used as an adjective", gerundive: "a verb used as an adjective", gerund: "a verb used as a noun", supine: "a verb used as a noun" };
-  // a noun's gender is in its kind line already
-  const nounGender = it.x && it.x.pos === "N";
-  let gram = shortGram({ tags: d.tags.filter((t) => !(nounGender && /^(masculine|feminine|neuter)$/.test(t.label))) });
-  // the case's job, in plain words: "genitive singular (“of”)"
-  const kase = it.x && it.x.a && it.x.a.case;
-  let cas = kase && G.CASE_SHORT[kase], english = d.english;
-  if (job && !VerbaJob.fits(job.j, kase)) job = null;
-  if (job && kase) {
-    // the line below says what the word is doing here, so the guess from its form alone goes: "the joy (as the
-    // subject)", and after a preposition "by/with/from the place"
-    if (job.j.kind === "speak" && kase === "NOM") { gram = gram.replace("nominative", "vocative"); cas = ""; }
-    if (cas === "subject" || cas === "object" || job.j.kind === "prep") cas = "";
-    english = english.replace(/ \(as the (subject|object)\)$/, "");
-    if (job.j.kind === "prep") english = english.replace(/^(by\/with\/from|to\/for) /, "");
-  }
-  const caseNote = cas ? ` <span class="pg">(${esc({ subject: "the subject", object: "the object" }[cas] || "“" + cas + "”")})</span>` : "";
-  const mean = (g.fam ? g.fam.senses.map((x) => x.mean) : [it.u ? it.u.mean : it.e.mean]).join(";").split(/;/).map((x) => x.trim()).filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 3).join("; ");
-  const from = norm(hw.text.split(/[ ,/]/)[0]) !== norm(word);
-  return `<p class="pbig">“${esc(english)}”</p>` +
-    (job ? job.line : "") +
-    `<p class="pkind"><b>${termLinks(esc(special ? special : (hw.note || "").split(",")[0]))}</b>${special ? ` <span class="pg">(${SPECIAL_W[special]})</span>` : ""}${termLinks(kindLinks(esc(special ? " · from a " + (hw.note || "") : (hw.note || "").split(",").slice(1).map((x) => "," + x).join(""))))}</p>` +
-    (gram ? `<p class="pkind">${termLinks(esc(gram))}${caseNote}</p>` : "") +
-    `<p class="pg">${from ? "from " : ""}<b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
-}
-// One short Vulgate verse per frequent headword (examples.json, tools/examples.js), shown under the
-// meanings so the first sense is seen in use
-let EXAMPLES = {};
-getJSON("examples.json").then((d) => { EXAMPLES = d; }).catch(() => {});
-function exampleHTML(head) {
-  const x = EXAMPLES[head];
-  if (!x) return "";
-  const t = esc(x.t), w = esc(x.w);
-  const i = t.indexOf(w);
-  return `<div class="pg pex"><b>Example:</b> <span lang="la">${i < 0 ? t : t.slice(0, i) + "<b>" + w + "</b>" + t.slice(i + w.length)}</span> <span class="pn">(${esc(x.r)})</span></div>`;
-}
-const CASE_W = { NOM: "nominative", GEN: "genitive", DAT: "dative", ACC: "accusative", ABL: "ablative", VOC: "vocative", LOC: "locative" };
-const GEND_W = { M: "masculine", F: "feminine", N: "neuter", C: "masculine or feminine" };
-// the forms a dictionary word's readings give this spelling: "neuter nominative/accusative singular; masculine accusative singular"
-function formsOf(items) {
-  const by = new Map();
-  for (const it of items) {
-    const a = it.x ? it.x.a : it.direct;
-    if (!a || !a.case || a.case === "X") continue;
-    const k = (GEND_W[a.gender] || "") + "|" + (a.num === "S" ? "singular" : a.num === "P" ? "plural" : "");
-    if (!by.has(k)) by.set(k, []);
-    if (!by.get(k).includes(a.case)) by.get(k).push(a.case);
-  }
-  return [...by].map(([k, cs]) => { const [g, n] = k.split("|"); return [g, cs.map((c) => CASE_W[c] || c).join("/"), n].filter(Boolean).join(" "); }).slice(0, 3).join("; ");
-}
-// Where two different dictionary words tie or nearly tie (vestrum: "your", "of you"), no one reading is
-// picked as the right one: one line lists the meanings, each with the forms it would be.
-function couldBe(groups) {
-  const close = groups.filter((g) => g.best >= groups[0].best - 22);
-  if (close.length < 2) return null;
-  const seen = new Set(), out = [];
-  for (const g of close) {
-    const it = g.items.slice().sort((a, b) => b.score - a.score)[0];
-    const d = L.describe(it, en), e = d.english;
-    if (!e || seen.has(e)) continue;
-    seen.add(e);
-    const ptc = it.x && it.x.pos === "VPAR" ? "a participle (a verb used as an adjective): " : "";
-    out.push({ e, f: ptc + (formsOf(g.items) || shortGram(d)) });
-  }
-  return out.length < 2 ? null : out.slice(0, 4);
-}
-// no reading is picked as the right one: the meanings are the heading, each with the forms it would be
-function couldBeHTML(opts) {
-  return `<p class="pbig">${opts.map((o) => `“${esc(o.e)}”`).join(' <span class="pg">or</span> ')}</p>` +
-    opts.map((o) => `<p class="pkind">“${esc(o.e)}”${o.f ? ` <span class="pg">is ${termLinks(esc(o.f))}</span>` : ""}</p>`).join("");
-}
-// "Save" keeps the dictionary word for the flashcards (cards.js), with the verse it was met in
-const POS_W = { N: "noun", V: "verb", ADJ: "adjective", ADV: "adverb", PREP: "preposition", CONJ: "conjunction", PRON: "pronoun", INTERJ: "interjection", NUM: "number", PACK: "pronoun" };
-const saveLabel = (on) => (on ? "★ Saved" : "☆ Save");
-function saveButton(it, fam) {
-  const hw = fam ? en.dictionaryForm(fam) : headword(it), e = fam || it.u || it.e;
-  if (!hw || !hw.text) return "";
-  const mean = fam ? fam.senses.map((x) => x.mean).join("; ") : cleanMean((it.u || it.e).mean);
-  const on = VerbaCards.isSaved(hw.text);
-  return `<button type="button" class="psave" data-save="${esc(hw.text)}" data-pos="${esc(POS_W[e.pos] || "")}" data-gloss="${esc(VerbaCards.shorten(mean))}" aria-pressed="${on}" aria-label="Save ${esc(hw.text.split(",")[0])} to your flashcards">${saveLabel(on)}</button>`;
-}
 // the text around a word, as it stands on the page: { c: "... Dominus regit me ...", a, b } (the word at c.slice(a, b))
 function contextOf(span) {
   const para = span.closest("[data-k]:not(.w)"), walk = document.createTreeWalker(para, NodeFilter.SHOW_TEXT);
@@ -1010,71 +648,12 @@ function toggleSave(btn) {
   if (!on) VerbaCards.unsave(h);
   else {
     const para = selW.closest("[data-k]:not(.w)"), vn = para.querySelector(".vn"), at = wordPlace(selW);
-    const title = { bible: "rTitle", confessions: "cTitle", summa: "sTitle", scg: "gTitle" }[at.text];
     const n = vn ? vn.textContent.trim() : "";
-    VerbaCards.save({ h, p: btn.dataset.pos, g: btn.dataset.gloss, ...contextOf(selW), r: $(title).textContent + (n ? (at.text === "bible" ? ":" : ", ") + n : ""), u: vn ? vn.getAttribute("href") : "" });
+    VerbaCards.save({ h, p: btn.dataset.pos, g: btn.dataset.gloss, ...contextOf(selW), r: $(readers.find((x) => x.text === at.text).titleId).textContent + (n ? (at.text === "bible" ? ":" : ", ") + n : ""), u: vn ? vn.getAttribute("href") : "" });
   }
   btn.setAttribute("aria-pressed", on);
   btn.textContent = saveLabel(on);
 }
-// tag: the word's context tag (tags.js); pick: what the sentence's parse says it is (sentencePick), where there is no tag
-// job: what it is doing in the sentence (sentenceJob)
-function popHTML(word, tag, nb, canBreak, pick, job) {
-  let res = en.analyze(word);
-  const top0 = res[0];
-  let tagged = tag ? VerbaTags.apply(en, res, tag) : res;
-  if (!tag && pick) { const r = VerbaCaseCtx.rescore(res, pick.pos, pick.want); if (r !== res) tagged = r; }
-  const moved = tagged !== res && !(pick && !tag && VerbaTags.sig(en, tagged[0]) === VerbaTags.sig(en, top0));
-  res = tagged;
-  const n = norm(word);
-  const close = `<button type="button" class="px" data-popclose aria-label="Close">×</button>`;
-  let h = close + `<h3 lang="la">${esc(word)}</h3>`;
-  if (!res.length) {
-    h += nameSet && nameSet.has(n) || /^[A-Z]/.test(word) ? `<p class="pg">Probably a proper name. It is not in the dictionary.</p>` : `<p class="pg">Not in the dictionary.</p>`;
-    const s = en.suggest(word, { max: 3, budgetMs: 150 });
-    if (s.length) h += `<p class="pn">Similar: ${s.map((x) => esc(displayForm(x.best) || x.form)).join(", ")}</p>`;
-  } else {
-    const groups = groupResults(res);
-    const top = groups[0].best;
-    const show = shownGroups(groups).slice(0, 3);
-    const cmp = nb && VerbaLookup.compound(res, nb);
-    if (canBreak) h = close + saveButton(cmp ? { e: cmp.r.e, u: cmp.r.u } : groups[0].items.slice().sort((a, b) => b.score - a.score)[0], !cmp && groups[0].fam) + `<h3 lang="la">${esc(word)}</h3>`;
-    const opts = cmp ? null : couldBe(groups);
-    h += (cmp ? compoundTopHTML(word, cmp) + (job && job.j.kind === "verb" ? job.line : "") : opts ? couldBeHTML(opts) + (job ? job.line : "") : popTopHTML(word, groups[0], job)) + `<details class="pmore"><summary>More</summary>`;
-    h += show.map((g) => {
-      const r = g.items[0];
-      const hw = g.fam ? en.dictionaryForm(g.fam) : headword(r);
-      const mean = g.fam ? g.fam.senses.map((x) => x.mean.split(";")[0]).filter((v, i, a) => a.indexOf(v) === i).join("; ") : cleanMean(r.u ? r.u.mean : r.e.mean);
-      const many = show.length > 1;
-      const items = g.items.slice().sort((a, b) => b.score - a.score).slice(0, many ? 1 : 3);
-      // "from dico, dicere..." when the word clicked is another form of the headword, so the
-      // headword's meanings and the clicked form's translation below aren't read as one thing
-      const from = norm(hw.text.split(/[ ,/]/)[0]) !== n ? `<span class="pg">from</span> ` : "";
-      if (g === groups[0] && !opts) {
-        // the top lines already show this word's best reading: add only what they leave out
-        const all = g.items.slice().sort((a, b) => b.score - a.score);
-        const fullMean = g.fam ? g.fam.senses.map((x) => x.mean).join("; ") : mean;
-        const sm = L.summary(all[0]);
-        const others = all.slice(1, 3);
-        return `<div class="pe">${sm && !opts ? `<div class="pc ps">${esc(sm)}</div>` : ""}<div class="pg"><b>All meanings:</b> ${esc(fullMean.length > 300 ? fullMean.slice(0, 300) + "…" : fullMean)}</div>` + exampleHTML(hw.text) +
-          (opts ? [] : others).map((it) => { const d = L.describe(it, en); return `<div class="pt">or <b>${esc(word)}</b> = “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>`; }).join("") +
-          (all[0].trick || all[0].enclitic ? `<p class="pn">${esc(L.describe(all[0], en).notes[0] || "")}</p>` : "") +
-          (all.length > others.length + 1 ? `<p class="pn">+ ${all.length - others.length - 1} more possible ${all.length - others.length - 1 === 1 ? "form" : "forms"} (see full entry)</p>` : "") +
-          (moved ? `<p class="pn">First reading chosen for this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
-      }
-      return `<div class="pe"><div>${from}<b>${esc(hw.text)}</b>${hw.note ? ` <span class="pg">· ${esc(hw.note)}</span>` : ""}</div><div class="pg">${esc(mean.length > 140 ? mean.slice(0, 140) + "…" : mean)}</div>` +
-        items.map((it) => { const d = L.describe(it, en); const sm = many ? "" : L.summary(it); return `<div class="pt"><b>${esc(word)}</b> = “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>${sm ? `<div class="pc ps">${esc(sm)}</div>` : ""}`; }).join("") +
-        (g.items[0].trick || g.items[0].enclitic ? `<p class="pn">${esc(L.describe(g.items[0], en).notes[0] || "")}</p>` : "") +
-        (g.items.length > items.length ? `<p class="pn">+ ${g.items.length - items.length} more possible ${g.items.length - items.length === 1 ? "form" : "forms"} (see full entry)</p>` : "") +
-        (moved && g === groups[0] ? `<p class="pn">First reading chosen for this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
-    }).join("");
-    if (groups.length > show.length) h += `<p class="pn">${groups.length - show.length} other possible ${groups.length - show.length === 1 ? "word" : "words"}</p>`;
-    h += `</details>`;
-  }
-  h += `<div class="pa">${canBreak ? `<button type="button" class="pbd" data-bdopen>Break down this sentence</button>` : ""}<a class="btnlink" href="${wordHref(word)}" data-full="${esc(word)}">Full entry and tables</a></div>`;
-  return h;
-}
-
 // ---------- Where a word was read: the printed page ----------
 // confessions/scan/ and bible/scan/ (tools/ocr/scan_map.py), summa/scan/ and scg/scan/ (summa.py,
 // scg.py, and tools/aquinas/copy_maps.py for the other copies) place every word of the text on each
@@ -1099,11 +678,8 @@ function wordPlace(span) {
   const p = span.closest("[data-k]:not(.w)");
   if (!p) return null;
   const i = [...p.querySelectorAll(".w")].indexOf(span);
-  if ($("cText").contains(p)) return { text: "confessions", book: cBook, k: p.dataset.k, i, word: span.textContent };
-  if ($("rText").contains(p)) return { text: "bible", book: rBook, k: p.dataset.k, i, word: span.textContent };
-  if ($("sText").contains(p)) return { text: "summa", book: sPart + "-" + sQ, k: p.dataset.k, i, word: span.textContent };
-  if ($("gText").contains(p)) return { text: "scg", book: gBook + "-" + gCh, k: p.dataset.k, i, word: span.textContent };
-  return null;
+  const r = readers.find((x) => x.box.contains(p));
+  return r ? { text: r.text, book: r.text === "bible" ? r.b : r.key(), k: p.dataset.k, i, word: span.textContent } : null;
 }
 function cropHTML(scan, base, e, near, big) {
   const pg = scan.pages[e[0]];
@@ -1221,7 +797,8 @@ function openPop(span) {
   if (selW) selW.classList.remove("sel");
   selW = span;
   span.classList.add("sel");
-  if (view === "conf") { const v = span.closest(".v"); if (v && v.id) { cSec = v.id.slice(1); saveConf(); } }
+  const v = span.closest(".v");
+  if (v && v.id && readerOf(view)) readerOf(view).keepPlace(v.id.slice(1));
   const pop = $("pop");
   const job = sentenceJob(span);
   pop.innerHTML = en ? popHTML(span.textContent, tagAt(wordPlace(span)), neighbors(span), !!wordPlace(span), sentencePick(span), job) + scanSection(span)
@@ -1277,18 +854,7 @@ function run(q, push, noHash) {
     const words = q.split(/[\s,.;:!?]+/).filter(Boolean).slice(0, 10);
     out.innerHTML = words.map((w) => wordHTML(w, words.length > 1)).join("");
   }
-  if (readReturn) {
-    if (readReturn.view === "scg") {
-      out.insertAdjacentHTML("afterbegin", `<div class="backbar"><a class="backlink" data-back href="${esc(routeURL("scg-" + readReturn.b + "-" + readReturn.c))}">‹ Back to Contra Gentiles ${ROMAN4[readReturn.b]}, cap. ${readReturn.c}</a></div>`);
-    } else if (readReturn.view === "summa") {
-      out.insertAdjacentHTML("afterbegin", `<div class="backbar"><a class="backlink" data-back href="${esc(routeURL("summa-" + readReturn.p + "-" + readReturn.q))}">‹ Back to ${esc(SUMMA_AB[readReturn.p] || readReturn.p)}, q. ${readReturn.q}</a></div>`);
-    } else if (readReturn.view === "conf") {
-      out.insertAdjacentHTML("afterbegin", `<div class="backbar"><a class="backlink" data-back href="${esc(routeURL("conf-" + readReturn.b + (readReturn.s ? "-" + readReturn.s : "")))}">‹ Back to Confessions ${esc(readReturn.b)}${readReturn.s ? "." + readReturn.s : ""}</a></div>`);
-    } else if (books) {
-      const b = books.find((x) => x.id === readReturn.b);
-      out.insertAdjacentHTML("afterbegin", `<div class="backbar"><a class="backlink" data-back href="${esc(routeURL("bible-" + readReturn.b + "-" + readReturn.c + (readReturn.v ? "-" + readReturn.v : "")))}">‹ Back to ${esc(b ? (b.id === "ps" ? "Psalm " : b.en + " ") : "")}${readReturn.c}${readReturn.v ? ":" + readReturn.v : ""}</a></div>`);
-    }
-  }
+  if (readReturn) out.insertAdjacentHTML("afterbegin", readReturn.r.backHTML(readReturn));
   if (!noHash) setHash((mode === "en" ? "en-" : "") + slugWord(q), push);
 }
 
@@ -1302,38 +868,11 @@ function lookup(w) {
 }
 
 $("ef").addEventListener("submit", (ev) => { ev.preventDefault(); renderEnd(); });
-$("rBook").addEventListener("change", () => { rBook = $("rBook").value; rCh = 1; setHash("bible-" + rBook + "-1", true); renderRead(); window.scrollTo({ top: 0 }); });
-$("rCh").addEventListener("change", () => { rCh = +$("rCh").value; setHash("bible-" + rBook + "-" + rCh, true); renderRead(); window.scrollTo({ top: 0 }); });
-// the foot's Previous and Next are links: an ordinary click stays in the page, a modified one opens a tab
-const navClick = (go) => (ev) => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button > 0) return; ev.preventDefault(); go(); };
-["rPrev", "rPrev2"].forEach((id) => $(id).addEventListener("click", navClick(() => goChapter(-1))));
-["rNext", "rNext2"].forEach((id) => $(id).addEventListener("click", navClick(() => goChapter(1))));
-$("cBook").addEventListener("change", () => { cBook = $("cBook").value; setHash("conf-" + cBook, true); renderConf(); window.scrollTo({ top: 0 }); });
-$("sPart").addEventListener("change", () => { sPart = $("sPart").value; sQ = -1; renderSumma().then(() => setHash("summa-" + sPart + "-" + sQ, true)); window.scrollTo({ top: 0 }); });
-$("sQ").addEventListener("change", () => { sQ = +$("sQ").value; setHash("summa-" + sPart + "-" + sQ, true); renderSumma(); window.scrollTo({ top: 0 }); });
-$("sArt").addEventListener("change", () => { const el = document.getElementById("a" + $("sArt").value); if (el) el.scrollIntoView({ block: "start" }); });
-["sPrev", "sPrev2"].forEach((id) => $(id).addEventListener("click", navClick(() => goSumma(-1))));
-["sNext", "sNext2"].forEach((id) => $(id).addEventListener("click", navClick(() => goSumma(1))));
-$("gBook").addEventListener("change", () => { gBook = +$("gBook").value; gCh = -1; renderScg().then(() => setHash("scg-" + gBook + "-" + gCh, true)); window.scrollTo({ top: 0 }); });
-$("gCh").addEventListener("change", () => { gCh = +$("gCh").value; setHash("scg-" + gBook + "-" + gCh, true); renderScg(); window.scrollTo({ top: 0 }); });
-["gPrev", "gPrev2"].forEach((id) => $(id).addEventListener("click", navClick(() => goScg(-1))));
-["gNext", "gNext2"].forEach((id) => $(id).addEventListener("click", navClick(() => goScg(1))));
-$("cCap").addEventListener("change", () => {
-  const el = document.getElementById("ccap-" + $("cCap").value);
-  if (!el) return;
-  el.scrollIntoView({ block: "start" });
-  let v = el.nextElementSibling;
-  while (v && !(v.classList.contains("v") && v.id)) v = v.nextElementSibling;
-  if (v) { cSec = v.id.slice(1); saveConf(); }
-});
-["cPrev", "cPrev2"].forEach((id) => $(id).addEventListener("click", navClick(() => goConfBook(-1))));
-["cNext", "cNext2"].forEach((id) => $(id).addEventListener("click", navClick(() => goConfBook(1))));
 // Keyboard: each text is one tab stop. Enter there looks up the first word in sight; while a word
 // is looked up, the arrow keys move word by word and Escape returns to the text.
-const TEXTS = ["rText", "cText", "sText", "gText"];
-TEXTS.forEach((id) => { const t = $(id); t.tabIndex = 0; t.setAttribute("aria-description", "Press Enter to look up words; then the left and right arrow keys move word by word."); });
+readers.forEach(({ box: t }) => { t.tabIndex = 0; t.setAttribute("aria-description", "Press Enter to look up words; then the left and right arrow keys move word by word."); });
 function wordStep(ev) {
-  const t = document.activeElement && TEXTS.includes(document.activeElement.id) ? document.activeElement : null;
+  const t = readers.some((r) => r.box === document.activeElement) ? document.activeElement : null;
   if (!t && !(selW && ($("pop").contains(document.activeElement) || document.activeElement === document.body))) return false;
   if (!selW && t && (ev.key === "Enter" || ev.key === " ")) {
     const first = [...t.querySelectorAll(".w")].find((w) => w.getBoundingClientRect().top >= 0);
@@ -1361,21 +900,10 @@ document.addEventListener("keydown", (ev) => {
   popTab(ev);
   if (ev.key === "Escape") { const box = selW && selW.closest(".rtext"); closePop(); hideTip(true); if (box) box.focus({ preventScroll: true }); }
   if (wordStep(ev)) return;
-  if (view === "read" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
-    if (ev.key === "ArrowLeft") goChapter(-1);
-    if (ev.key === "ArrowRight") goChapter(1);
-  }
-  if (view === "conf" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
-    if (ev.key === "ArrowLeft") goConfBook(-1);
-    if (ev.key === "ArrowRight") goConfBook(1);
-  }
-  if (view === "summa" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
-    if (ev.key === "ArrowLeft") goSumma(-1);
-    if (ev.key === "ArrowRight") goSumma(1);
-  }
-  if (view === "scg" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
-    if (ev.key === "ArrowLeft") goScg(-1);
-    if (ev.key === "ArrowRight") goScg(1);
+  const reader = readerOf(view);
+  if (reader && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
+    if (ev.key === "ArrowLeft") reader.go(-1);
+    if (ev.key === "ArrowRight") reader.go(1);
   }
 });
 $("eq").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(renderEnd, 200); });
@@ -1398,15 +926,13 @@ document.addEventListener("click", (ev) => {
     }
     typingEntry = false;
     saveScroll();
-    if (v === "decl") setHash("declensions", true);
+    const reader = readerOf(v);
+    if (reader) setHash(reader.name(reader.sec), true); // the Confessions return to the section last read
+    else if (v === "decl") setHash("declensions", true);
     else if (v === "bible") setHash("bible-check", true);
-    else if (v === "read") setHash("bible-" + rBook + "-" + rCh, true);
-    else if (v === "conf") setHash("conf-" + cBook + (cSec ? "-" + cSec : ""), true);
-    else if (v === "summa") setHash("summa-" + sPart + "-" + sQ, true);
-    else if (v === "scg") setHash("scg-" + gBook + "-" + gCh, true);
     else if (v === "cards") setHash("flashcards", true);
     else if (v === "end") setHash($("eq").value ? "endings-" + slugWord($("eq").value) : "endings", true);
-    const back = v === "conf" && cSec ? cSec : undefined;
+    const back = (reader && reader.sec) || undefined;
     Promise.resolve(showView(v, back)).then(() => { if (back === undefined) window.scrollTo({ top: 0 }); });
     if (v === "dict") run($("q").value, true);
     if (tv.hasAttribute("data-focus")) { $("q").focus(); $("q").select(); }
@@ -1416,7 +942,7 @@ document.addEventListener("click", (ev) => {
   if (chipB) { if (tipChip === chipB && tipPinned) return hideTip(true); return showTip(chipB, true); }
   if (ev.target.closest("[data-tipclose]")) return hideTip(true);
   if (!$("tip").hidden && !ev.target.closest("#tip")) hideTip(true);
-  const wd = ev.target.closest("#rText .w, #cText .w, #sText .w, #gText .w");
+  const wd = ev.target.closest(".rtext .w");
   if (wd) { ev.stopPropagation(); if (selW === wd) return closePop(); return openPop(wd); }
   const enb = ev.target.closest(".enb");
   if (enb) return toggleEnglish(enb);
@@ -1435,10 +961,7 @@ document.addEventListener("click", (ev) => {
     if (modified) return; // opens in a new tab or window
     ev.preventDefault();
     const v = selW && selW.closest(".v");
-    if (view === "conf") readReturn = { view: "conf", b: cBook, s: v ? v.id.slice(1) : "", y: window.scrollY };
-    else if (view === "summa") readReturn = { view: "summa", p: sPart, q: sQ, y: window.scrollY };
-    else if (view === "scg") readReturn = { view: "scg", b: gBook, c: gCh, y: window.scrollY };
-    else readReturn = { view: "read", b: rBook, c: rCh, v: v ? v.id.slice(1) : "", y: window.scrollY };
+    if (readerOf(view)) readReturn = readerOf(view).here(v);
     closePop();
     return lookup(full.dataset.full);
   }
@@ -1449,24 +972,8 @@ document.addEventListener("click", (ev) => {
     const r = readReturn;
     readReturn = null;
     if (!r) return;
-    if (r.view === "scg") {
-      gBook = r.b; gCh = r.c;
-      setHash("scg-" + r.b + "-" + r.c, true);
-      return Promise.resolve(showView("scg")).then(() => window.scrollTo({ top: r.y || 0 }));
-    }
-    if (r.view === "summa") {
-      sPart = r.p; sQ = r.q;
-      setHash("summa-" + r.p + "-" + r.q, true);
-      return Promise.resolve(showView("summa")).then(() => window.scrollTo({ top: r.y || 0 }));
-    }
-    if (r.view === "conf") {
-      cBook = r.b;
-      setHash("conf-" + r.b, true);
-      return Promise.resolve(showView("conf")).then(() => window.scrollTo({ top: r.y || 0 }));
-    }
-    rBook = r.b; rCh = r.c;
-    setHash("bible-" + r.b + "-" + r.c, true);
-    return Promise.resolve(showView("read")).then(() => window.scrollTo({ top: r.y || 0 }));
+    r.r.back(r);
+    return Promise.resolve(showView(r.r.view)).then(() => window.scrollTo({ top: r.y || 0 }));
   }
   if (!$("pop").hidden && !ev.target.closest("#pop")) closePop();
   const bc = ev.target.closest("[data-bcat]");
@@ -1523,42 +1030,11 @@ function fromHash(force) {
   if (h === "endings" || h.startsWith("endings-")) { restore(showView("end", h.slice(8))); return true; }
   if (h === "flashcards") { restore(showView("cards")); return true; }
   if (h === "bible-check") { restore(showView("bible")); return true; }
-  if (h === "bible" || h.startsWith("bible-")) {
+  const reader = readers.find((r) => VerbaReader.placeOf(r.t, h));
+  if (reader) {
     readReturn = null;
-    const [, b, c, v] = h.split("-");
-    if (b) rBook = b;
-    if (c) rCh = +c || 1;
-    // old one-page links (#bible-lc-1-28) move to the chapter's own address
-    if (books || b) setHash("bible-" + rBook + "-" + rCh + (v ? "-" + v : ""));
-    restore(showView("read", v && y === null ? +v : undefined));
-    return true;
-  }
-  if (h === "confessions" || h === "conf" || h.startsWith("conf-")) {
-    readReturn = null;
-    const [, b, s] = h.split("-");
-    if (b && /^(?:[1-9]|1[0-3])$/.test(b) && b !== cBook) { cBook = b; cSec = ""; }
-    setHash("conf-" + cBook + (s ? "-" + s : ""));
-    restore(showView("conf", s && y === null ? +s : undefined));
-    return true;
-  }
-  if (h === "scg" || h.startsWith("scg-")) {
-    readReturn = null;
-    const [, b, c, k] = h.split("-");
-    if (b && /^[1-4]$/.test(b)) gBook = +b;
-    if (c && /^\d+$/.test(c)) gCh = +c;
-    // the chapter's own address (old links: #scg-1-2-3)
-    if (c) setHash("scg-" + gBook + "-" + gCh + (k ? "-" + k : ""));
-    restore(showView("scg", k && y === null ? +k : undefined));
-    return true;
-  }
-  if (h === "summa" || h.startsWith("summa-")) {
-    readReturn = null;
-    const [, p, q, a] = h.split("-");
-    if (p && /^[a-z]+$/.test(p)) sPart = p;
-    if (q && /^\d+$/.test(q)) sQ = +q;
-    // the question's own address (old links: #summa-ia-2-3)
-    if (q) setHash("summa-" + sPart + "-" + sQ + (a ? "-" + a : ""));
-    restore(showView("summa", a && y === null ? +a : undefined));
+    const mark = reader.openRoute(h);
+    restore(showView(reader.view, y === null ? mark : undefined));
     return true;
   }
   showView("dict");
@@ -1572,7 +1048,7 @@ window.addEventListener("popstate", () => fromHash());
 window.addEventListener("hashchange", () => { fromHash(); countView(0); });
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
-const isReading = () => view === "read" || view === "conf" || view === "summa" || view === "scg" || view === "page";
+const isReading = () => !!readerOf(view) || view === "page";
 async function load() {
   try {
     const resp = await fetch("data.json");
@@ -1592,6 +1068,7 @@ async function load() {
     en = new LatinEngine(JSON.parse(text));
     VerbaLookup.setEngine(en);
     VerbaMarks.setEngine(en);
+    VerbaPopup.setEngine(en);
     $("status").textContent = "Type a word above to begin.";
     if (isReading()) {
       // drawn already; a word tapped while the dictionary loaded gets its lookup now
