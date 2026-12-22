@@ -388,7 +388,7 @@ footer .fsrc dd{margin:0}
 @media (pointer:coarse){.enb{position:relative}.enb::after{content:"";position:absolute;inset:-7px -4px}}
 /* phones: the popup's buttons are a finger tall */
 @media(max-width:600px),(max-height:500px){
-  .pop .px{top:4px;right:4px;width:44px;height:44px}
+  .pop .px{top:4px;right:calc(max(16px,env(safe-area-inset-right)) - 12px);width:44px;height:44px}
   .pop .pa button,.pop .pa a,.pop .psave{min-height:44px}
   .pop .psave{margin-top:-8px}
   .pop .pmore>summary{padding:8px 0;margin-top:0}
