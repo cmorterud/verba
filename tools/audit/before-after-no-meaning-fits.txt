@@ -1,0 +1,636 @@
+635 of 91621 distinct words changed (10896 uses)
+628	maior	major, majoris = the ancestors (as the subject)	=>	magnus, magna, magnum = greater / rather great
+539	maius	magnus, magna, magnum = larger / rather large	=>	magnus, magna, magnum = greater / rather great
+525	commune	commune, communis = the joint property (as the subject)	=>	communis, commune = common
+499	magna	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
+350	intendit	intendo, intendere, intendi, intentus = he/she/it held out (or: he/she/it has held out)	=>	intendo, intendere, intendi, intentus = he/she/it attended to / intended (or: he/she/it has attended to / intended)
+273	magnum	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
+273	continetur	contineo, continere, continui, contentus = he/she/it is (being) secured	=>	contineo, continere, continui, contentus = he/she/it is (being) contained
+251	maiorem	major, majoris = the ancestors (as the object)	=>	magnus, magna, magnum = greater / rather great
+233	gratis	gratus, grata, gratum = pleasing	=>	gratis = freely / without cause
+228	unio	unio, unionis = the large single pearl (as the subject)	=>	unio, unionis = the union (as the subject)
+187	unionem	unio, unionis = the large single pearl (as the object)	=>	unio, unionis = the union (as the object)
+174	maiori	major, majoris = to/for the ancestors	=>	magnus, magna, magnum = greater / rather great
+173	contritio	contritio, contritionis = the grief (as the subject)	=>	contritio, contritionis = the destruction / contrition (as the subject)
+171	maxima	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
+169	continentur	contineo, continere, continui, contentus = they are (being) secured	=>	contineo, continere, continui, contentus = they are (being) contained
+167	magnus	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
+156	maximum	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
+146	quippe	quippe = of course	=>	quippe = for
+140	maiores	major, majoris = the ancestors (as the subject)	=>	magnus, magna, magnum = greater / rather great
+136	continet	contineo, continere, continui, contentus = he/she/it secures	=>	contineo, continere, continui, contentus = he/she/it contains
+131	magnam	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
+130	maioris	major, majoris = of the ancestors	=>	magnus, magna, magnum = greater / rather great
+130	magno	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
+120	continentia	continens, continentis = bordering	=>	continentia, continentiae = the continence (as the subject)
+116	continentiae	continentia, continentiae = of the restraint back	=>	continentia, continentiae = of the continence
+114	penitus	penitus, penita, penitum = inner	=>	penitus = utterly
+111	unione	unio, unionis = by/with/from the large single pearl	=>	unio, unionis = by/with/from the union
+110	maiora	magnus, magna, magnum = larger / rather large	=>	magnus, magna, magnum = greater / rather great
+95	continentiam	continentia, continentiae = the restraint back (as the object)	=>	continentia, continentiae = the continence (as the object)
+85	plantae	planta, plantae = of the cutting	=>	planta, plantae = of the plant / sole of the foot
+83	unionis	unio, unionis = of the large single pearl	=>	unio, unionis = of the union
+81	exigitur	exigo, exigere, exegi, exactus = he/she/it is (being) driven out	=>	exigo, exigere, exegi, exactus = he/she/it is (being) required
+75	intendat	intendo, intendere, intendi, intentus = he/she/it may hold out	=>	intendo, intendere, intendi, intentus = he/she/it may attend to / intend
+73	magni	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
+72	continuo	continuus, continua, continuum = incessant	=>	continuo = immediately
+67	contritionis	contritio, contritionis = of the grief	=>	contritio, contritionis = of the destruction / contrition
+64	exigit	exigo, exigere, exegi, exactus = he/she/it drives out	=>	exigo, exigere, exegi, exactus = he/she/it requires
+62	magnis	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
+62	susceptionem	susceptio, susceptionis = the undertaking (as the object)	=>	susceptio, susceptionis = the receiving / protection (as the object)
+61	sustentationem	sustentation = the upholding (as the object)	=>	sustentatio, sustentationis = the support / patience (as the object)
+60	intendere	intendo, intendere, intendi, intentus = to hold out	=>	intendo, intendere, intendi, intentus = to attend to / intend
+59	luminaria	luminare, luminaris = the window-shutters (as the subject)	=>	luminare, luminaris = the lights (as the subject)
+59	continens	continens, continentis = bordering	=>	continens, continentis = continent
+57	maioribus	major, majoris = to/for the ancestors	=>	magnus, magna, magnum = greater / rather great
+57	contritionem	contritio, contritionis = the grief (as the object)	=>	contritio, contritionis = the destruction / contrition (as the object)
+56	extremum	extremus, extremi = the rear (as the object)	=>	extremum, extremi = the end (as the subject)
+55	intenditur	intendo, intendere, intendi, intentus = he/she/it is (being) held out	=>	intendo, intendere, intendi, intentus = he/she/it is (being) attended to / intended
+54	intentum	intendo, intendere, intendi, intentus = (having been) held out	=>	intendo, intendere, intendi, intentus = (having been) attended to / intended
+52	plantis	planta, plantae = to/for the cuttings	=>	planta, plantae = to/for the plants / soles of the foot
+51	maximam	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
+50	maximus	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
+50	contritione	contritio, contritionis = by/with/from the grief	=>	contritio, contritionis = by/with/from the destruction / contrition
+47	gerit	gero, gerere, gessi, gestus = he/she/it bears	=>	gero, gerere, gessi, gestus = he/she/it does / bears
+46	magnae	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
+45	intendunt	intendo, intendere, intendi, intentus = they hold out	=>	intendo, intendere, intendi, intentus = they attend to / intend
+44	intendens	intendo, intendere, intendi, intentus = holding out	=>	intendo, intendere, intendi, intentus = attending to / intending
+42	suburbanis	suburbanus, suburbani = to/for the people dwelling near the city	=>	suburbanus, suburbani = to/for the suburbs
+39	priuatum	privatus, privata, privatum = private	=>	privatus, privata, privatum = private / deprived
+38	plantarum	planta, plantae = of the cuttings	=>	planta, plantae = of the plants / soles of the foot
+38	subtractionem	subtractio, subtractionis = the subtraction (as the object)	=>	subtractio, subtractionis = the withdrawal (as the object)
+36	contineat	contineo, continere, continui, contentus = he/she/it may secure	=>	contineo, continere, continui, contentus = he/she/it may contain
+35	susceptione	susceptio, susceptionis = by/with/from the undertaking	=>	susceptio, susceptionis = by/with/from the receiving / protection
+34	contineatur	contineo, continere, continui, contentus = he/she/it may be secured	=>	contineo, continere, continui, contentus = he/she/it may be contained
+33	extremis	extremus, extremi = to/for the rears	=>	extremum, extremi = to/for the ends
+33	impendere	impendeo, impendere = to overhang	=>	impendo, impendere, impendi, impensus = to expend
+33	contineri	contineo, continere, continui, contentus = to be secured	=>	contineo, continere, continui, contentus = to be contained
+32	auersione	aversio, aversionis = by/with/from the loathing	=>	aversio, aversionis = by/with/from the turning away
+32	continent	contineo, continere, continui, contentus = they secure	=>	contineo, continere, continui, contentus = they contain
+32	auersionis	aversio, aversionis = of the loathing	=>	aversio, aversionis = of the turning away
+31	auersio	aversio, aversionis = the loathing (as the subject)	=>	aversio, aversionis = the turning away (as the subject)
+29	extremo	extremus, extremi = to/for the rear	=>	extremum, extremi = to/for the end
+29	exigere	exigo, exigere, exegi, exactus = to drive out	=>	exigo, exigere, exegi, exactus = to require
+29	priuata	privatus, privata, privatum = private	=>	privatus, privata, privatum = private / deprived
+29	maximae	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
+28	gessit	gero, gerere, gessi, gestus = he/she/it bore (or: he/she/it has borne)	=>	gero, gerere, gessi, gestus = he/she/it did / bore (or: he/she/it has done / borne)
+28	continere	contineo, continere, continui, contentus = to secure	=>	contineo, continere, continui, contentus = to contain
+27	magnos	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
+27	praeexigitur	exigo, exigere, exegi, exactus = he/she/it is (being) driven out	=>	exigo, exigere, exegi, exactus = he/she/it is (being) required
+27	extremorum	extremus, extremi = of the rears	=>	extremum, extremi = of the ends
+26	gesta	gero, gerere, gessi, gestus = (having been) borne	=>	gero, gerere, gessi, gestus = (having been) done / borne
+26	maiorum	major, majoris = of the ancestors	=>	magnus, magna, magnum = greater / rather great
+26	magnas	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
+26	auersionem	aversio, aversionis = the loathing (as the object)	=>	aversio, aversionis = the turning away (as the object)
+24	maritus	maritus, marita, maritum = nuptial	=>	maritus, mariti = the husband (as the subject)
+23	maximis	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
+23	otiosum	otiosus, otiosi = the private citizen (as the object)	=>	otiosus, otiosa, otiosum = idle
+23	priuatiue	privatus, privata, privatum = or private	=>	privatus, privata, privatum = or private / deprived
+23	subtractio	subtractio, subtractionis = the subtraction (as the subject)	=>	subtractio, subtractionis = the withdrawal (as the subject)
+22	continui	contineo, continere, continui, contentus = I secured (or: I have secured)	=>	contineo, continere, continui, contentus = I contained (or: I have contained)
+20	intenta	intendo, intendere, intendi, intentus = (having been) held out	=>	intendo, intendere, intendi, intentus = (having been) attended to / intended
+20	magnorum	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
+20	plantas	planta, plantae = the cuttings (as the object)	=>	planta, plantae = the plants / soles of the foot (as the object)
+20	intentus	intendo, intendere, intendi, intentus = (having been) held out	=>	intendo, intendere, intendi, intentus = (having been) attended to / intended
+19	pupilla	pupilla, pupillae = the orphan girl (as the subject)	=>	pupilla, pupillae = the pupil of the eye (as the subject)
+19	priuatae	privatus, privata, privatum = private	=>	privatus, privata, privatum = private / deprived
+18	susceptio	susceptio, susceptionis = the undertaking (as the subject)	=>	susceptio, susceptionis = the receiving / protection (as the subject)
+18	continentis	continens, continentis = bordering	=>	continens, continentis = continent
+17	gerunt	gero, gerere, gessi, gestus = they bear	=>	gero, gerere, gessi, gestus = they do / bear
+16	gestis	gero, gerere, gessi, gestus = (having been) borne	=>	gero, gerere, gessi, gestus = (having been) done / borne
+16	planta	planta, plantae = the cutting (as the subject)	=>	planta, plantae = the plant / sole of the foot (as the subject)
+16	maximo	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
+16	intende	intendo, intendere, intendi, intentus = (you) hold out!	=>	intendo, intendere, intendi, intentus = (you) attend to! / intend!
+16	intendentes	intendo, intendere, intendi, intentus = holding out	=>	intendo, intendere, intendi, intentus = attending to / intending
+16	intendebat	intendo, intendere, intendi, intentus = he/she/it was holding out	=>	intendo, intendere, intendi, intentus = he/she/it was attending to / intending
+16	intendimus	intendo, intendere, intendi, intentus = we held out (or: we have held out)	=>	intendo, intendere, intendi, intentus = we attended to / intended (or: we have attended to / intended)
+16	priuatam	privatus, privata, privatum = private	=>	privatus, privata, privatum = private / deprived
+15	maximas	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
+15	priuati	privatus, privata, privatum = private	=>	privatus, privata, privatum = private / deprived
+14	maiore	major, majoris = by/with/from the ancestors	=>	magnus, magna, magnum = greater / rather great
+14	luminarium	luminare, luminaris = of the window-shutters	=>	luminare, luminaris = of the lights
+14	intendi	intendo, intendere, intendi, intentus = to be held out	=>	intendo, intendere, intendi, intentus = to be attended to / intended
+14	priuato	privatus, privata, privatum = private	=>	privatus, privata, privatum = private / deprived
+14	praeexigit	exigo, exigere, exegi, exactus = he/she/it drives out	=>	exigo, exigere, exegi, exactus = he/she/it requires
+13	gerere	gero, gerere, gessi, gestus = to bear	=>	gero, gerere, gessi, gestus = to do / bear
+13	intenti	intendo, intendere, intendi, intentus = (having been) held out	=>	intendo, intendere, intendi, intentus = (having been) attended to / intended
+13	continebantur	contineo, continere, continui, contentus = they were being secured	=>	contineo, continere, continui, contentus = they were being contained
+13	intenduntur	intendo, intendere, intendi, intentus = they are (being) held out	=>	intendo, intendere, intendi, intentus = they are (being) attended to / intended
+13	intendatur	intendo, intendere, intendi, intentus = he/she/it may be held out	=>	intendo, intendere, intendi, intentus = he/she/it may be attended to / intended
+13	fractio	fractio, fractionis = the fraction (as the subject)	=>	fractio, fractionis = the breaking (as the subject)
+12	marito	maritus, marita, maritum = nuptial	=>	maritus, mariti = to/for the husband
+12	continentes	continens, continentis = bordering	=>	contineo, continere, continui, contentus = containing
+12	geruntur	gero, gerere, gessi, gestus = they are (being) borne	=>	gero, gerere, gessi, gestus = they are (being) done / borne
+12	continebat	contineo, continere, continui, contentus = he/she/it was securing	=>	contineo, continere, continui, contentus = he/she/it was containing
+11	maritum	maritus, marita, maritum = nuptial	=>	maritus, mariti = the husband (as the object)
+11	gerens	gero, gerere, gessi, gestus = bearing	=>	gero, gerere, gessi, gestus = doing / bearing
+11	gestum	gero, gerere, gessi, gestus = (having been) borne	=>	gero, gerere, gessi, gestus = (having been) done / borne
+11	magne	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
+11	intenderet	intendo, intendere, intendi, intentus = he/she/it would hold out	=>	intendo, intendere, intendi, intentus = he/she/it would attend to / intend
+11	exigat	exigo, exigere, exegi, exactus = he/she/it may drive out	=>	exigo, exigere, exegi, exactus = he/she/it may require
+11	exiguntur	exigo, exigere, exegi, exactus = they are (being) driven out	=>	exigo, exigere, exegi, exactus = they are (being) required
+11	appositio	appositio, appositionis = the comparison (as the subject)	=>	appositio, appositionis = the adding (as the subject)
+10	extremi	extremus, extremi = of the rear	=>	extremum, extremi = of the end
+10	pupillam	pupilla, pupillae = the orphan girl (as the object)	=>	pupilla, pupillae = the pupil of the eye (as the object)
+10	uitro	vitrum, vitri = to/for the woad	=>	vitrum, vitri = to/for the glass
+10	priuatus	privatus, privata, privatum = private	=>	privatus, privata, privatum = private / deprived
+10	contineantur	contineo, continere, continui, contentus = they may be secured	=>	contineo, continere, continui, contentus = they may be contained
+9	gerebat	gero, gerere, gessi, gestus = he/she/it was bearing	=>	gero, gerere, gessi, gestus = he/she/it was doing / bearing
+9	maximi	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
+9	uitrum	vitrum, vitri = the woad (as the subject)	=>	vitrum, vitri = the glass (as the subject)
+9	geritur	gero, gerere, gessi, gestus = he/she/it is (being) borne	=>	gero, gerere, gessi, gestus = he/she/it is (being) done / borne
+9	continebatur	contineo, continere, continui, contentus = he/she/it was being secured	=>	contineo, continere, continui, contentus = he/she/it was being contained
+9	gesserunt	gero, gerere, gessi, gestus = they bore (or: they have borne)	=>	gero, gerere, gessi, gestus = they did / bore (or: they have done / borne)
+9	intento	intendo, intendere, intendi, intentus = (having been) held out	=>	intendo, intendere, intendi, intentus = (having been) attended to / intended
+9	otiosus	otiosus, otiosi = the private citizen (as the subject)	=>	otiosus, otiosa, otiosum = idle
+9	contineretur	contineo, continere, continui, contentus = he/she/it would be secured	=>	contineo, continere, continui, contentus = he/she/it would be contained
+9	subtractione	subtractio, subtractionis = by/with/from the subtraction	=>	subtractio, subtractionis = by/with/from the withdrawal
+9	commissione	commissio, commissionis = by/with/from the commencement	=>	commissio, commissionis = by/with/from the commission
+8	plantam	planta, plantae = the cutting (as the object)	=>	planta, plantae = the plant / sole of the foot (as the object)
+8	hyacinthinas	hyacinthina, hyacinthinae = the amethysts (as the object)	=>	hyacinthinus, hyacinthina, hyacinthinum = violet
+8	labrum	labrum, labri = the lip (as the subject)	=>	labrum, labri = the basin (as the subject)
+8	praecidit	praecido, praecidere, praecidi, praecisus = he/she/it cut off in front (or: he/she/it has cut off in front)	=>	praecido, praecidere, praecidi, praecisus = he/she/it cut off (or: he/she/it has cut off)
+8	magnarum	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
+8	uindex	vindex, vindicis = the defender (as the subject)	=>	vindex, vindicis = the avenger (as the subject)
+8	praecisi	praecisus, praecisa, praecisum = abrupt	=>	praecido, praecidere, praecidi, praecisus = (having been) cut off
+8	continentem	continens, continentis = bordering	=>	contineo, continere, continui, contentus = containing
+8	continente	continens, continentis = bordering	=>	continens, continentis = continent
+8	commissionis	commissio, commissionis = of the commencement	=>	commissio, commissionis = of the commission
+7	emerent	emereo, emerere, emerui, emeritus = they earn	=>	emo, emere, emi, emptus = they would buy
+7	reticulum	reticulum, reticuli = the small net (as the subject)	=>	reticulum, reticuli = the caul (as the subject)
+7	utensilia	utensilis, utensile = useful	=>	utensile, utensilis = the vessels (as the subject)
+7	recludet	recludo, recludere, reclusi, reclusus = he/she/it will open	=>	recludo, recludere, reclusi, reclusus = he/she/it will shut up
+7	seducta	seductus, seducta, seductum = distant	=>	seduco, seducere, seduxi, seductus = (having been) led astray
+7	sustentatione	sustentation = at/in upholding	=>	sustentatio, sustentationis = by/with/from the support / patience
+7	continerentur	contineo, continere, continui, contentus = they would be secured	=>	contineo, continere, continui, contentus = they would be contained
+7	praeexiguntur	exigo, exigere, exegi, exactus = they are (being) driven out	=>	exigo, exigere, exegi, exactus = they are (being) required
+7	exigebat	exigo, exigere, exegi, exactus = he/she/it was driving out	=>	exigo, exigere, exegi, exactus = he/she/it was requiring
+7	inexperientia	experiens, experientis = active	=>	experiens, experientis = experienced
+7	continebant	contineo, continere, continui, contentus = they were securing	=>	contineo, continere, continui, contentus = they were containing
+7	priuatas	privatus, privata, privatum = private	=>	privatus, privata, privatum = private / deprived
+6	saga	sagum, sagi = the cloaks (as the subject)	=>	sagum, sagi = the curtains (as the subject)
+6	hyacinthina	hyacinthina, hyacinthinae = the amethyst (as the subject)	=>	hyacinthinus, hyacinthina, hyacinthinum = violet
+6	continebit	contineo, continere, continui, contentus = he/she/it will secure	=>	contineo, continere, continui, contentus = he/she/it will contain
+6	contritiones	contritio, contritionis = the griefs (as the subject)	=>	contritio, contritionis = the destructions / contritions (as the subject)
+6	intenderunt	intendo, intendere, intendi, intentus = they held out (or: they have held out)	=>	intendo, intendere, intendi, intentus = they attended to / intended (or: they have attended to / intended)
+6	commissio	commissio, commissionis = the commencement (as the subject)	=>	commissio, commissionis = the commission (as the subject)
+6	otiosi	otiosus, otiosi = of the private citizen	=>	otiosus, otiosa, otiosum = idle
+6	ignobilitate	ignobilitas, ignobilitatis = by/with/from the obscurity	=>	ignobilitas, ignobilitatis = by/with/from the dishonor
+6	subtractionis	subtractio, subtractionis = of the subtraction	=>	subtractio, subtractionis = of the withdrawal
+6	otiose	otiosus, otiosi = O private citizen! (speaking to)	=>	otiosus, otiosa, otiosum = idle
+6	luminaribus	luminare, luminaris = to/for the window-shutters	=>	luminare, luminaris = to/for the lights
+6	ger	gero, gerere, gessi, gestus = (you) bear!	=>	gero, gerere, gessi, gestus = (you) do! / bear!
+6	priuatos	privatus, privata, privatum = private	=>	privatus, privata, privatum = private / deprived
+6	sustentationis	sustentation = of the upholding	=>	sustentatio, sustentationis = of the support / patience
+6	sustentatio	sustentatio = the upholding (as the subject)	=>	sustentatio, sustentationis = the support / patience (as the subject)
+5	obruent	obruo, obruere, obrui, obrutus = they will cover up	=>	obruo, obruere, obrui, obrutus = they will overwhelm
+5	sagi	sagum, sagi = of the cloak	=>	sagum, sagi = of the curtain
+5	contineant	contineo, continere, continui, contentus = they may secure	=>	contineo, continere, continui, contentus = they may contain
+5	exterminabitur	extermino, exterminare, exterminavi, exterminatus = he/she/it will be banished	=>	extermino, exterminare, exterminavi, exterminatus = he/she/it will be destroyed
+5	mariti	maritus, marita, maritum = nuptial	=>	maritus, mariti = of the husband
+5	gerimus	gero, gerere, gessi, gestus = we bear	=>	gero, gerere, gessi, gestus = we do / bear
+5	distentionem	distentio, distentionis = the spasm (as the object)	=>	distentio, distentionis = the stretching out / distraction (as the object)
+5	seductus	seductus, seducta, seductum = distant	=>	seduco, seducere, seduxi, seductus = (having been) led astray
+5	ordinatores	ordinator, ordinatoris = the producers (as the subject)	=>	ordinator, ordinatoris = the arrangers (as the subject)
+5	praecisus	praecisus, praecisa, praecisum = abrupt	=>	praecido, praecidere, praecidi, praecisus = (having been) cut off
+5	renuntiare	renuntio, renuntiare, renuntiavi, renuntiatus = to report	=>	renuntio, renuntiare, renuntiavi, renuntiatus = to report / renounce
+5	fractione	fractio, fractionis = by/with/from the fraction	=>	fractio, fractionis = by/with/from the breaking
+5	fractionis	fractio, fractionis = of the fraction	=>	fractio, fractionis = of the breaking
+5	intenderent	intendo, intendere, intendi, intentus = they would hold out	=>	intendo, intendere, intendi, intentus = they would attend to / intend
+5	prouocationem	provocatio, provocationis = the challenge (as the object)	=>	provocatio, provocationis = the provoking (as the object)
+5	continendo	contineo, continere, continui, contentus = by securing	=>	contineo, continere, continui, contentus = by containing
+5	priuatis	privatus, privata, privatum = private	=>	privatus, privata, privatum = private / deprived
+5	unioni	unio, unionis = to/for the large single pearl	=>	unio, unionis = to/for the union
+5	cholerae	cholera, cholerae = of the European cholera	=>	cholera, cholerae = of the bile
+5	priuatarum	privatus, privata, privatum = private	=>	privatus, privata, privatum = private / deprived
+5	exigatur	exigo, exigere, exegi, exactus = he/she/it may be driven out	=>	exigo, exigere, exegi, exactus = he/she/it may be required
+5	exigeret	exigo, exigere, exegi, exactus = he/she/it would drive out	=>	exigo, exigere, exegi, exactus = he/she/it would require
+5	exigunt	exigo, exigere, exegi, exactus = they drive out	=>	exigo, exigere, exegi, exactus = they require
+4	uerenda	verendus, verenda, verendum = awesome	=>	verendum, verendi = the private parts (as the subject)
+4	gereret	gero, gerere, gessi, gestus = he/she/it would bear	=>	gero, gerere, gessi, gestus = he/she/it would do / bear
+4	continuit	contineo, continere, continui, contentus = he/she/it secured (or: he/she/it has secured)	=>	contineo, continere, continui, contentus = he/she/it contained (or: he/she/it has contained)
+4	obruetur	obruo, obruere, obrui, obrutus = he/she/it will be covered up	=>	obruo, obruere, obrui, obrutus = he/she/it will be overwhelmed
+4	cyathos	cyathus, cyathi = the 1 sextariuses (as the object)	=>	cyathus, cyathi = the cups (as the object)
+4	sagum	sagum, sagi = the cloak (as the subject)	=>	sagum, sagi = the curtain (as the subject)
+4	hyacinthinam	hyacinthina, hyacinthinae = the amethyst (as the object)	=>	hyacinthinus, hyacinthina, hyacinthinum = violet
+4	maritos	maritus, marita, maritum = nuptial	=>	maritus, mariti = the husbands (as the object)
+4	exterminare	extermino, exterminare, exterminavi, exterminatus = to banish	=>	extermino, exterminare, exterminavi, exterminatus = to destroy
+4	seducti	seductus, seducta, seductum = distant	=>	seduco, seducere, seduxi, seductus = (having been) led astray
+4	intentae	intendo, intendere, intendi, intentus = (having been) held out	=>	intendo, intendere, intendi, intentus = (having been) attended to / intended
+4	gestorum	gero, gerere, gessi, gestus = (having been) borne	=>	gero, gerere, gessi, gestus = (having been) done / borne
+4	exterminati	extermino, exterminare, exterminavi, exterminatus = (having been) banished	=>	extermino, exterminare, exterminavi, exterminatus = (having been) destroyed
+4	continendi	contineo, continere, continui, contentus = of securing	=>	contineo, continere, continui, contentus = of containing
+4	cholera	cholera, cholerae = the European cholera (as the subject)	=>	cholera, cholerae = the bile (as the subject)
+4	ignobilitatem	ignobilitas, ignobilitatis = the obscurity (as the object)	=>	ignobilitas, ignobilitatis = the dishonor (as the object)
+4	intendentis	intendo, intendere, intendi, intentus = holding out	=>	intendo, intendere, intendi, intentus = attending to / intending
+4	praecidere	praecido, praecidere, praecidi, praecisus = to cut off in front	=>	praecido, praecidere, praecidi, praecisus = to cut off
+4	ordinatorem	ordinator, ordinatoris = the producer (as the object)	=>	ordinator, ordinatoris = the arranger (as the object)
+4	intendant	intendo, intendere, intendi, intentus = they may hold out	=>	intendo, intendere, intendi, intentus = they may attend to / intend
+4	intentam	intendo, intendere, intendi, intentus = (having been) held out	=>	intendo, intendere, intendi, intentus = (having been) attended to / intended
+4	intentos	intendo, intendere, intendi, intentus = (having been) held out	=>	intendo, intendere, intendi, intentus = (having been) attended to / intended
+4	commissionem	commissio, commissionis = the commencement (as the object)	=>	commissio, commissionis = the commission (as the object)
+4	continentibus	continens, continentis = bordering	=>	continens, continentis = continent
+4	appositionem	appositio, appositionis = the comparison (as the object)	=>	appositio, appositionis = the adding (as the object)
+4	gerat	gero, gerere, gessi, gestus = he/she/it may bear	=>	gero, gerere, gessi, gestus = he/she/it may do / bear
+4	exigeretur	exigo, exigere, exegi, exactus = he/she/it would be driven out	=>	exigo, exigere, exegi, exactus = he/she/it would be required
+4	exigenti	exigo, exigere, exegi, exactus = driving out	=>	exigo, exigere, exegi, exactus = requiring
+3	occumberet	occumbo, occumbere, occumbui, occumbitus = he/she/it would meet with	=>	occumbo, occumbere, occumbui, occumbitus = he/she/it would set
+3	ostenta	ostendo, ostendere, ostendi, ostentus = (having been) shown	=>	ostentum, ostenti = the wonders (as the subject)
+3	sagis	sagum, sagi = to/for the cloaks	=>	sagum, sagi = to/for the curtains
+3	crustulam	crustula, crustulae = the little rind (as the object)	=>	crustula, crustulae = the small cake (as the object)
+3	reticulumque	reticulus, reticuli = and the small net (as the object)	=>	reticulus, reticuli = and the caul (as the object)
+3	exiges	exigo, exigere, exegi, exactus = you will drive out	=>	exigo, exigere, exegi, exactus = you will require
+3	hyacinthino	hyacinthinus, hyacinthina, hyacinthinum = hyacinth-colored	=>	hyacinthinus, hyacinthina, hyacinthinum = violet
+3	lustrationis	lustration = of the reviewing	=>	lustratio, lustrationis = of the purification
+3	maritis	maritus, marita, maritum = nuptial	=>	maritus, mariti = to/for the husbands
+3	gessimus	gero, gerere, gessi, gestus = we bore (or: we have borne)	=>	gero, gerere, gessi, gestus = we did / bore (or: we have done / borne)
+3	impendebant	impendeo, impendere = they were overhanging	=>	impendo, impendere, impendi, impensus = they were expending
+3	hyacinthinis	hyacinthina, hyacinthinae = to/for the amethysts	=>	hyacinthinus, hyacinthina, hyacinthinum = violet
+3	compuncti	compungo, compungere, compunxi, compunctus = (having been) pricked	=>	compungo, compungere, compunxi, compunctus = (having been) pricked with remorse
+3	exterminauit	extermino, exterminare, exterminavi, exterminatus = he/she/it banished (or: he/she/it has banished)	=>	extermino, exterminare, exterminavi, exterminatus = he/she/it destroyed (or: he/she/it has destroyed)
+3	reclusus	recludo, recludere, reclusi, reclusus = (having been) opened	=>	recludo, recludere, reclusi, reclusus = (having been) shut up
+3	exterminari	extermino, exterminare, exterminavi, exterminatus = to be banished	=>	extermino, exterminare, exterminavi, exterminatus = to be destroyed
+3	romphaea	romphea, rompheae = the long spear (as the subject)	=>	romphea, rompheae = the sword (as the subject)
+3	continuerunt	contineo, continere, continui, contentus = they secured (or: they have secured)	=>	contineo, continere, continui, contentus = they contained (or: they have contained)
+3	auersiones	aversio, aversionis = the loathings (as the subject)	=>	aversio, aversionis = the turnings away (as the subject)
+3	continerent	contineo, continere, continui, contentus = they would secure	=>	contineo, continere, continui, contentus = they would contain
+3	pertractans	tracto, tractare, tractavi, tractatus = drawing	=>	pertracto, pertractare, pertractavi, pertractatus = considering thoroughly
+3	gestas	gero, gerere, gessi, gestus = (having been) borne	=>	gero, gerere, gessi, gestus = (having been) done / borne
+3	gerant	gero, gerere, gessi, gestus = they may bear	=>	gero, gerere, gessi, gestus = they may do / bear
+3	circumfulsit	circumfulcio, circumfulcire, circumfulsi, circumfultus = he/she/it supported up around (or: he/she/it has supported up around)	=>	circumfulgeo, circumfulgere, circumfulsi = he/she/it shone round about (or: he/she/it has shone round about)
+3	intendebant	intendo, intendere, intendi, intentus = they were holding out	=>	intendo, intendere, intendi, intentus = they were attending to / intending
+3	intendebam	intendo, intendere, intendi, intentus = I was holding out	=>	intendo, intendere, intendi, intentus = I was attending to / intending
+3	disserere	dissero, disserere, disserui, disseritus = to plant at intervals	=>	dissero, disserere, disserui, dissertus = to discuss
+3	intenderam	intendo, intendere, intendi, intentus = I had held out	=>	intendo, intendere, intendi, intentus = I had attended to / intended
+3	renuntiet	renuntio, renuntiare, renuntiavi, renuntiatus = he/she/it may report	=>	renuntio, renuntiare, renuntiavi, renuntiatus = he/she/it may report / renounce
+3	praecise	praecisus, praecisa, praecisum = abrupt	=>	praecise = precisely
+3	maximorum	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
+3	impendendo	impendeo, impendere = by overhanging	=>	impendo, impendere, impendi, impensus = by expending
+3	continebitur	contineo, continere, continui, contentus = he/she/it will be secured	=>	contineo, continere, continui, contentus = he/she/it will be contained
+3	continenti	continens, continentis = bordering	=>	continens, continentis = continent
+3	maximos	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
+3	exigendis	exigo, exigere, exegi, exactus = (needing) to be driven out	=>	exigo, exigere, exegi, exactus = (needing) to be required
+3	intendendum	intendo, intendere, intendi, intentus = (needing) to be held out	=>	intendo, intendere, intendi, intentus = (needing) to be attended to / intended
+3	importabile	importabilis = bringing in	=>	importabilis, importabile = unbearable
+3	exigi	exigo, exigere, exegi, exactus = to be driven out	=>	exigo, exigere, exegi, exactus = to be required
+3	intendentium	intendo, intendere, intendi, intentus = holding out	=>	intendo, intendere, intendi, intentus = attending to / intending
+3	unionum	unio, unionis = of the large single pearls	=>	unio, unionis = of the unions
+3	exigente	exigo, exigere, exegi, exactus = driving out	=>	exigo, exigere, exegi, exactus = requiring
+3	fractionem	fractio, fractionis = the fraction (as the object)	=>	fractio, fractionis = the breaking (as the object)
+3	contritioni	contritio, contritionis = to/for the grief	=>	contritio, contritionis = to/for the destruction / contrition
+3	intendantur	intendo, intendere, intendi, intentus = they may be held out	=>	intendo, intendere, intendi, intentus = they may be attended to / intended
+2	gesturus	gero, gerere, gessi, gestus = about to bear	=>	gero, gerere, gessi, gestus = about to do / bear
+2	recluserit	recludo, recludere, reclusi, reclusus = he/she/it will have opened	=>	recludo, recludere, reclusi, reclusus = he/she/it will have shut up
+2	sagorum	sagum, sagi = of the cloaks	=>	sagum, sagi = of the curtains
+2	continendas	contineo, continere, continui, contentus = (needing) to be secured	=>	contineo, continere, continui, contentus = (needing) to be contained
+2	praecide	praecido, praecidere, praecidi, praecisus = (you) cut off in front!	=>	praecido, praecidere, praecidi, praecisus = (you) cut off!
+2	hyacinthinum	hyacinthinus, hyacinthina, hyacinthinum = hyacinth-colored	=>	hyacinthinus, hyacinthina, hyacinthinum = violet
+2	obruentur	obruo, obruere, obrui, obrutus = they will be covered up	=>	obruo, obruere, obrui, obrutus = they will be overwhelmed
+2	occumbere	occumbo, occumbere, occumbui, occumbitus = to meet with	=>	occumbo, occumbere, occumbui, occumbitus = to set
+2	gesserit	gero, gerere, gessi, gestus = he/she/it will have borne	=>	gero, gerere, gessi, gestus = he/she/it will have done / borne
+2	maximeque	magnus, magna, magnum = and largest / very large	=>	magnus, magna, magnum = and greatest / very great
+2	contine	contineo, continere, continui, contentus = (you) secure!	=>	contineo, continere, continui, contentus = (you) contain!
+2	disseruit	dissero, disserere, disserui, disseritus = he/she/it planted at intervals (or: he/she/it has planted at intervals)	=>	dissero, disserere, disserui, dissertus = he/she/it discussed (or: he/she/it has discussed)
+2	hamulas	hamula, hamulae = the small hooks (as the object)	=>	hamula, hamulae = the basins (as the object)
+2	scruta	scrutum, scruti = the trashes (as the subject)	=>	scrutum, scruti = the small wares (as the subject)
+2	praecidatur	praecido, praecidere, praecidi, praecisus = he/she/it may be cut off in front	=>	praecido, praecidere, praecidi, praecisus = he/she/it may be cut off
+2	lapicidinis	lapicidinus = stone-cutter	=>	lapicidina, lapicidinae = to/for the quarries
+2	nominatissimus	nominatissimus = most naming / very naming	=>	nominatissimus, nominatissima, nominatissimum = most renowned
+2	exterminaret	extermino, exterminare, exterminavi, exterminatus = he/she/it would banish	=>	extermino, exterminare, exterminavi, exterminatus = he/she/it would destroy
+2	fundibularii	fundibularium = at/in catapult	=>	fundibularius, fundibulari = the slingers (as the subject)
+2	maritorum	maritus, marita, maritum = nuptial	=>	maritus, mariti = of the husbands
+2	impenderet	impendeo, impendere = he/she/it would overhang	=>	impendo, impendere, impendi, impensus = he/she/it would expend
+2	insulsum	insulsus, insulsa, insulsum = boring	=>	insulsus, insulsa, insulsum = unsalted
+2	frameam	framea, frameae = the spear used by the Germani (as the object)	=>	framea, frameae = the sword (as the object)
+2	framea	framea, frameae = the spear used by the Germani (as the subject)	=>	framea, frameae = the sword (as the subject)
+2	exterminabuntur	extermino, exterminare, exterminavi, exterminatus = they will be banished	=>	extermino, exterminare, exterminavi, exterminatus = they will be destroyed
+2	uecordi	vecors, vecordis = mad	=>	vecors, vecordis = foolish
+2	uinariam	vinaria = the wine (as the object)	=>	vinarius, vinaria, vinarium = of wine
+2	exterminabantur	extermino, exterminare, exterminavi, exterminatus = they were being banished	=>	extermino, exterminare, exterminavi, exterminatus = they were being destroyed
+2	exterminabat	extermino, exterminare, exterminavi, exterminatus = he/she/it was banishing	=>	extermino, exterminare, exterminavi, exterminatus = he/she/it was destroying
+2	exterminata	extermino, exterminare, exterminavi, exterminatus = (having been) banished	=>	extermino, exterminare, exterminavi, exterminatus = (having been) destroyed
+2	contineret	contineo, continere, continui, contentus = he/she/it would secure	=>	contineo, continere, continui, contentus = he/she/it would contain
+2	choleram	cholera, cholerae = the European cholera (as the object)	=>	cholera, cholerae = the bile (as the object)
+2	argentarius	argentarius, argentari = the banker (as the subject)	=>	argentarius, argentari = the silversmith (as the subject)
+2	eruca	eruca, erucae = the rocket (as the subject)	=>	eruca, erucae = the caterpillar (as the subject)
+2	trullam	trulla, trullae = the ladle (as the object)	=>	trulla, trullae = the trowel (as the object)
+2	praecidi	praecido, praecidere, praecidi, praecisus = to be cut off in front	=>	praecido, praecidere, praecidi, praecisus = to be cut off
+2	gestarum	gero, gerere, gessi, gestus = (having been) borne	=>	gero, gerere, gessi, gestus = (having been) done / borne
+2	exterminant	extermino, exterminare, exterminavi, exterminatus = they banish	=>	extermino, exterminare, exterminavi, exterminatus = they destroy
+2	importabilia	importabilis = bringing in	=>	importabilis, importabile = unbearable
+2	disserebat	dissero, disserere, disserui, disseritus = he/she/it was planting at intervals	=>	dissero, disserere, disserui, dissertus = he/she/it was discussing
+2	exegissem	exigo, exigere, exegi, exactus = I would have driven out	=>	exigo, exigere, exegi, exactus = I would have required
+2	natatoria	natatorius = swimming	=>	natatoria, natatoriae = the pool (as the subject)
+2	disserebant	dissero, disserere, disserui, disseritus = they were planting at intervals	=>	dissero, disserere, disserui, dissertus = they were discussing
+2	praescriptus	praescribo, praescribere, praescripsi, praescriptus = (having been) ordered	=>	praescribo, praescribere, praescripsi, praescriptus = (having been) ordered / set forth
+2	supportantes	supporto, supportare, supportavi = carrying up	=>	supporto, supportare, supportavi = bearing with
+2	antiquatur	antiquo, antiquare, antiquavi, antiquatus = he/she/it is (being) rejected	=>	antiquo, antiquare, antiquavi, antiquatus = he/she/it is (being) made old
+2	destitutionem	destitutio, destitutionis = the desertion (as the object)	=>	destitutio, destitutionis = the putting away (as the object)
+2	exterminans	extermino, exterminare, exterminavi, exterminatus = banishing	=>	extermino, exterminare, exterminavi, exterminatus = destroying
+2	praescribit	praescribo, praescribere, praescripsi, praescriptus = he/she/it orders	=>	praescribo, praescribere, praescripsi, praescriptus = he/she/it orders / sets forth
+2	gererent	gero, gerere, gessi, gestus = they would bear	=>	gero, gerere, gessi, gestus = they would do / bear
+2	gero	gero, gerere, gessi, gestus = I bear	=>	gero, gerere, gessi, gestus = I do / bear
+2	renuntio	renuntio, renuntiare, renuntiavi, renuntiatus = I report	=>	renuntio, renuntiare, renuntiavi, renuntiatus = I report / renounce
+2	continete	contineo, continere, continui, contentus = (you all) secure!	=>	contineo, continere, continui, contentus = (you all) contain!
+2	intendisse	intendo, intendere, intendi, intentus = to have held out	=>	intendo, intendere, intendi, intentus = to have attended to / intended
+2	repetitio	repetitio, repetitionis = the repetition (as the subject)	=>	repetitio, repetitionis = the repetition / claim (as the subject)
+2	praeexigunt	exigo, exigere, exegi, exactus = they drive out	=>	exigo, exigere, exegi, exactus = they require
+2	cholericam	cholericus = European cholera	=>	cholericus = bile
+2	gerendis	gero, gerere, gessi, gestus = (needing) to be borne	=>	gero, gerere, gessi, gestus = (needing) to be done / borne
+2	destitutio	destitutio, destitutionis = the desertion (as the subject)	=>	destitutio, destitutionis = the putting away (as the subject)
+2	impendendum	impendeo, impendere = (needing) to be overhanged	=>	impendo, impendere, impendi, impensus = (needing) to be expended
+2	impendenda	impendeo, impendere = (needing) to be overhanged	=>	impendo, impendere, impendi, impensus = (needing) to be expended
+2	supportat	supporto, supportare, supportavi = he/she/it carries up	=>	supporto, supportare, supportavi = he/she/it bears with
+2	exigant	exigo, exigere, exegi, exactus = they may drive out	=>	exigo, exigere, exegi, exactus = they may require
+2	exegerit	exigo, exigere, exegi, exactus = he/she/it will have driven out	=>	exigo, exigere, exegi, exactus = he/she/it will have required
+2	continentium	continens, continentis = bordering	=>	continens, continentis = continent
+2	exigantur	exigo, exigere, exegi, exactus = they may be driven out	=>	exigo, exigere, exegi, exactus = they may be required
+2	maximarum	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
+2	gestus	gero, gerere, gessi, gestus = (having been) borne	=>	gero, gerere, gessi, gestus = (having been) done / borne
+2	superintendunt	intendo, intendere, intendi, intentus = they hold out	=>	intendo, intendere, intendi, intentus = they attend to / intend
+2	pertractare	tracto, tractare, tractavi, tractatus = to draw	=>	pertracto, pertractare, pertractavi, pertractatus = to consider thoroughly
+2	uniones	unio, unionis = the large single pearls (as the subject)	=>	unio, unionis = the unions (as the subject)
+2	ignobilitatis	ignobilitas, ignobilitatis = of the obscurity	=>	ignobilitas, ignobilitatis = of the dishonor
+2	susceptionis	susceptio, susceptionis = of the undertaking	=>	susceptio, susceptionis = of the receiving / protection
+2	gestae	gero, gerere, gessi, gestus = (having been) borne	=>	gero, gerere, gessi, gestus = (having been) done / borne
+2	auersioni	aversio, aversionis = to/for the loathing	=>	aversio, aversionis = to/for the turning away
+2	ordinatore	ordinator, ordinatoris = by/with/from the producer	=>	ordinator, ordinatoris = by/with/from the arranger
+2	susceptiones	susceptio, susceptionis = the undertakings (as the subject)	=>	susceptio, susceptionis = the receivings / protections (as the subject)
+2	masime	magnus, magna, magnum = largest / very large	=>	magnus, magna, magnum = greatest / very great
+1	gesserat	gero, gerere, gessi, gestus = he/she/it had borne	=>	gero, gerere, gessi, gestus = he/she/it had done / borne
+1	exigebas	exigo, exigere, exegi, exactus = you were driving out	=>	exigo, exigere, exegi, exactus = you were requiring
+1	emeremus	emereo, emerere, emerui, emeritus = we earn	=>	emo, emere, emi, emptus = we would buy
+1	praecinebat	praecino, praecinere, praecinui, praecentus = he/she/it was predicting	=>	praecino, praecinere, praecinui, praecentus = he/she/it was singing
+1	gemmarii	gemmarius, gemmari = the jewelers (as the subject)	=>	gemmarius, gemmaria, gemmarium = gem-cutter's
+1	gemmaria	gemmaria = the bud (as the subject)	=>	gemmarius, gemmaria, gemmarium = gem-cutter's
+1	gemmario	gemmarius, gemmari = to/for the jeweler	=>	gemmarius, gemmaria, gemmarium = gem-cutter's
+1	reticulo	reticulus, reticuli = to/for the small net	=>	reticulus, reticuli = to/for the caul
+1	recludetque	recludo, recludere, reclusi, reclusus = and he/she/it will open	=>	recludo, recludere, reclusi, reclusus = and he/she/it will shut up
+1	iubileum	jubileus = wild shout	=>	jubileus, jubilei = the jubilee (as the object)
+1	iubilei	jubileus = wild shout	=>	jubileus, jubilei = of the jubilee
+1	recluserunt	recludo, recludere, reclusi, reclusus = they opened (or: they have opened)	=>	recludo, recludere, reclusi, reclusus = they shut up (or: they have shut up)
+1	obruat	obruo, obruere, obrui, obrutus = he/she/it may cover up	=>	obruo, obruere, obrui, obrutus = he/she/it may overwhelm
+1	obruerunt	obruo, obruere, obrui, obrutus = they covered up (or: they have covered up)	=>	obruo, obruere, obrui, obrutus = they overwhelmed (or: they have overwhelmed)
+1	hamulitarum	hamulitus = small hook	=>	hamulitus = basin
+1	muraenulas	muraenula = the kinds of eel (as the object)	=>	muraenula, muraenulae = the necklaces (as the object)
+1	protelentur	protelo, protelare, protelavi, protelatus = they may be driven to retreat before one	=>	protelo, protelare, protelavi, protelatus = they may be prolonged
+1	gessistis	gero, gerere, gessi, gestus = you all bore (or: you all have borne)	=>	gero, gerere, gessi, gestus = you all did / bore (or: you all have done / borne)
+1	obrutus	obruo, obruere, obrui, obrutus = (having been) covered up	=>	obruo, obruere, obrui, obrutus = (having been) overwhelmed
+1	tonsione	tonsion = at/in thundering	=>	tonsio, tonsionis = by/with/from the shearing
+1	obruet	obruo, obruere, obrui, obrutus = he/she/it will cover up	=>	obruo, obruere, obrui, obrutus = he/she/it will overwhelm
+1	magnaque	magnus, magna, magnum = and large	=>	magnus, magna, magnum = and great
+1	iubileorum	jubileus = wild shout	=>	jubileus, jubilei = of the jubilees
+1	uinarios	vinarius, vinari = the vintners (as the object)	=>	vinarius, vinaria, vinarium = of wine
+1	praecidentes	praecido, praecidere, praecidi, praecisus = cutting off in front	=>	praecido, praecidere, praecidi, praecisus = cutting off
+1	repetitione	repetitio, repetitionis = by/with/from the repetition	=>	repetitio, repetitionis = by/with/from the repetition / claim
+1	magnarumque	magnus, magna, magnum = and large	=>	magnus, magna, magnum = and great
+1	praecidam	praecido, praecidere, praecidi, praecisus = I will cut off in front	=>	praecido, praecidere, praecidi, praecisus = I will cut off
+1	recludite	recludo, recludere, reclusi, reclusus = (you all) open!	=>	recludo, recludere, reclusi, reclusus = (you all) shut up!
+1	phalangas	phalanga, phalangae = the rollers to move ships engines (as the object)	=>	phalanga, phalangae = the bands of troops (as the object)
+1	praeciditque	praecido, praecidere, praecidi, praecisus = and he/she/it cut off in front (or: he/she/it has cut off in front)	=>	praecido, praecidere, praecidi, praecisus = and he/she/it cut off (or: he/she/it has cut off)
+1	praecinebant	praecino, praecinere, praecinui, praecentus = they were predicting	=>	praecino, praecinere, praecinui, praecentus = they were singing
+1	continuimus	contineo, continere, continui, contentus = we secured (or: we have secured)	=>	contineo, continere, continui, contentus = we contained (or: we have contained)
+1	praeciderunt	praecido, praecidere, praecidi, praecisus = they cut off in front (or: they have cut off in front)	=>	praecido, praecidere, praecidi, praecisus = they cut off (or: they have cut off)
+1	gestam	gero, gerere, gessi, gestus = (having been) borne	=>	gero, gerere, gessi, gestus = (having been) done / borne
+1	praecidentesque	praecido, praecidere, praecidi, praecisus = and cutting off in front	=>	praecido, praecidere, praecidi, praecisus = and cutting off
+1	praecidant	praecido, praecidere, praecidi, praecisus = they may cut off in front	=>	praecido, praecidere, praecidi, praecisus = they may cut off
+1	utensilibus	utensilis, utensile = useful	=>	utensile, utensilis = to/for the vessels
+1	modioli	modiolus = of the peck	=>	modiolus, modioli = of the hub
+1	fundibulariis	fundibularia = to/for the catapults	=>	fundibularius, fundibulari = to/for the slingers
+1	suffusionem	suffusion = the pouring in (as the object)	=>	suffusio, suffusionis = the blush (as the object)
+1	exegit	exigo, exigere, exegi, exactus = he/she/it drove out (or: he/she/it has driven out)	=>	exigo, exigere, exegi, exactus = he/she/it required (or: he/she/it has required)
+1	clusorem	clusor, clusoris = the one who encloses (as the object)	=>	clusor, clusoris = the smith (as the object)
+1	clusores	clusor, clusoris = the ones who encloses (as the subject)	=>	clusor, clusoris = the smiths (as the subject)
+1	trullas	trulla, trullae = the ladles (as the object)	=>	trulla, trullae = the trowels (as the object)
+1	praecinendam	praecino, praecinere, praecinui, praecentus = (needing) to be predicted	=>	praecino, praecinere, praecinui, praecentus = (needing) to be sung
+1	uinariis	vinarius, vinari = to/for the vintners	=>	vinarius, vinaria, vinarium = of wine
+1	probatissimi	probatissimus = most testing / very testing	=>	probatissimus, probatissima, probatissimum = finest
+1	probatissimum	probatissimus = most testing / very testing	=>	probatissimus, probatissima, probatissimum = finest
+1	magnamque	magnus, magna, magnum = and large	=>	magnus, magna, magnum = and great
+1	supportantia	supporto, supportare, supportavi = carrying up	=>	supporto, supportare, supportavi = bearing with
+1	exigitis	exigo, exigere, exegi, exactus = you all drive out	=>	exigo, exigere, exegi, exactus = you all require
+1	opinatissimam	opinatus, opinata, opinatum = most supposed / very supposed	=>	opinatissimus, opinatissima, opinatissimum = most renowned
+1	extermineris	extermino, exterminare, exterminavi, exterminatus = you may be banished	=>	extermino, exterminare, exterminavi, exterminatus = you may be destroyed
+1	praecipitio	praecipitium = to/for the commanding	=>	praecipitium, praecipiti = to/for the precipice
+1	intendisset	intendo, intendere, intendi, intentus = he/she/it would have held out	=>	intendo, intendere, intendi, intentus = he/she/it would have attended to / intended
+1	compunxerunt	compungo, compungere, compunxi, compunctus = they pricked (or: they have pricked)	=>	compungo, compungere, compunxi, compunctus = they pricked with remorse (or: they have pricked with remorse)
+1	hyacinthini	hyacinthinus, hyacinthina, hyacinthinum = hyacinth-colored	=>	hyacinthinus, hyacinthina, hyacinthinum = violet
+1	exanimata	exanimo, exanimare, exanimavi, exanimatus = (having been) killed	=>	exanimo, exanimare, exanimavi, exanimatus = (having been) made faint
+1	pertracta	pertraho, pertrahere, pertraxi, pertractus = (having been) drawn or drag through or to	=>	pertracto, pertractare, pertractavi, pertractatus = (you) consider thoroughly!
+1	exigaris	exigo, exigere, exegi, exactus = you may be driven out	=>	exigo, exigere, exegi, exactus = you may be required
+1	continuerit	contineo, continere, continui, contentus = he/she/it will have secured	=>	contineo, continere, continui, contentus = he/she/it will have contained
+1	praecisum	praecisus, praecisa, praecisum = abrupt	=>	praecido, praecidere, praecidi, praecisus = (having been) cut off
+1	compungimini	compungo, compungere, compunxi, compunctus = you all are (being) pricked	=>	compungo, compungere, compunxi, compunctus = you all are (being) pricked with remorse
+1	frameae	framea, frameae = of the spear used by the Germani	=>	framea, frameae = of the sword
+1	gessi	gero, gerere, gessi, gestus = I bore (or: I have borne)	=>	gero, gerere, gessi, gestus = I did / bore (or: I have done / borne)
+1	gerentibus	gero, gerere, gessi, gestus = bearing	=>	gero, gerere, gessi, gestus = doing / bearing
+1	compungar	compungo, compungere, compunxi, compunctus = I will be pricked	=>	compungo, compungere, compunxi, compunctus = I will be pricked with remorse
+1	obloquentis	obloquor, obloqui, oblocutus sum = interposing remarks	=>	obloquor, obloqui, oblocutus sum = speaking against
+1	pellicano	pellicanus = mistress	=>	pellicanus, pellicani = to/for the pelican
+1	quassatio	quassatio, quassationis = the violent shaking (as the subject)	=>	quassatio, quassationis = the affliction (as the subject)
+1	compunctum	compungo, compungere, compunxi, compunctus = (having been) pricked	=>	compungo, compungere, compunxi, compunctus = (having been) pricked with remorse
+1	praecinite	praecino, praecinere, praecinui, praecentus = (you all) predict!	=>	praecino, praecinere, praecinui, praecentus = (you all) sing!
+1	uecordem	vecors, vecordis = mad	=>	vecors, vecordis = foolish
+1	suffusio	suffusio = the pouring in (as the subject)	=>	suffusio, suffusionis = the blush (as the subject)
+1	otioso	otiosus, otiosi = to/for the private citizen	=>	otiosus, otiosa, otiosum = idle
+1	probatissima	probatissimus = most testing / very testing	=>	probatissimus, probatissima, probatissimum = finest
+1	spuria	spurium, spurii = the female external genitalias (as the subject)	=>	spurius, spuria, spurium = illegitimate
+1	continetis	contineo, continere, continui, contentus = you all secure	=>	contineo, continere, continui, contentus = you all contain
+1	exterminarent	extermino, exterminare, exterminavi, exterminatus = they would banish	=>	extermino, exterminare, exterminavi, exterminatus = they would destroy
+1	exterminarentur	extermino, exterminare, exterminavi, exterminatus = they would be banished	=>	extermino, exterminare, exterminavi, exterminatus = they would be destroyed
+1	uorticibus	vortex, vorticis = to/for the whirlpools	=>	vortex, vorticis = to/for the whirlpools / knots
+1	exterminatio	exterminatio = the banishing (as the subject)	=>	exterminatio = the destroying (as the subject)
+1	insimulatum	insimulo, insimulare, insimulavi, insimulatus = (having been) accused	=>	insimulatus, insimulata, insimulatum = unfeigned
+1	sustentationes	sustentation = the upholdings (as the subject)	=>	sustentatio, sustentationis = the supports / patiences (as the subject)
+1	rogationem	rogatio, rogationis = the proposed measure (as the object)	=>	rogatio, rogationis = the request (as the object)
+1	rusticationem	rusticatio, rusticationis = the living in the country (as the object)	=>	rusticatio, rusticationis = the farming (as the object)
+1	supportabit	supporto, supportare, supportavi = he/she/it will carry up	=>	supporto, supportare, supportavi = he/she/it will bear with
+1	romphaeam	romphea, rompheae = the long spear (as the object)	=>	romphea, rompheae = the sword (as the object)
+1	rusticatio	rusticatio, rusticationis = the living in the country (as the subject)	=>	rusticatio, rusticationis = the farming (as the subject)
+1	appositiones	appositio, appositionis = the comparisons (as the subject)	=>	appositio, appositionis = the addings (as the subject)
+1	gemmula	gemmula = the bud (as the subject)	=>	gemmula, gemmulae = the small gem (as the subject)
+1	romphaeas	romphea, rompheae = the long spears (as the object)	=>	romphea, rompheae = the swords (as the object)
+1	commolitis	commolior, commoliri, commolitus sum = having set in motion	=>	commolo, commolere, commolui, commolitus = you all grind
+1	praecidentur	praecido, praecidere, praecidi, praecisus = they will be cut off in front	=>	praecido, praecidere, praecidi, praecisus = they will be cut off
+1	praecisa	praecisus, praecisa, praecisum = abrupt	=>	praecido, praecidere, praecidi, praecisus = (having been) cut off
+1	continebunt	contineo, continere, continui, contentus = they will secure	=>	contineo, continere, continui, contentus = they will contain
+1	continebis	contineo, continere, continui, contentus = you will secure	=>	contineo, continere, continui, contentus = you will contain
+1	uecordes	vecors, vecordis = mad	=>	vecors, vecordis = foolish
+1	probatorem	probator, probatoris = the one who approves (as the object)	=>	probator, probatoris = the tester (as the object)
+1	praecisionis	praecision = of the cutting off in front	=>	praecision = of the cutting off
+1	praecident	praecido, praecidere, praecidi, praecisus = they will cut off in front	=>	praecido, praecidere, praecidi, praecisus = they will cut off
+1	praetoriola	praetoriola = the ex-praetor (as the subject)	=>	praetoriolum, praetorioli = the small cabins (as the subject)
+1	supportabant	supporto, supportare, supportavi = they were carrying up	=>	supporto, supportare, supportavi = they were bearing with
+1	praecidite	praecido, praecidere, praecidi, praecisus = (you all) cut off in front!	=>	praecido, praecidere, praecidi, praecisus = (you all) cut off!
+1	impendebantur	impendeo, impendere = they were being overhanged	=>	impendo, impendere, impendi, impensus = they were being expended
+1	erucae	eruca, erucae = of the rocket	=>	eruca, erucae = of the caterpillar
+1	exterminaui	extermino, exterminare, exterminavi, exterminatus = I banished (or: I have banished)	=>	extermino, exterminare, exterminavi, exterminatus = I destroyed (or: I have destroyed)
+1	tonsionem	tonsion = the thundering (as the object)	=>	tonsio, tonsionis = the shearing (as the object)
+1	trulla	trulla, trullae = the ladle (as the subject)	=>	trulla, trullae = the trowel (as the subject)
+1	occumbet	occumbo, occumbere, occumbui, occumbitus = he/she/it will meet with	=>	occumbo, occumbere, occumbui, occumbitus = he/she/it will set
+1	exterminabo	extermino, exterminare, exterminavi, exterminatus = I will banish	=>	extermino, exterminare, exterminavi, exterminatus = I will destroy
+1	intendite	intendo, intendere, intendi, intentus = (you all) hold out!	=>	intendo, intendere, intendi, intentus = (you all) attend to! / intend!
+1	exterminauerunt	extermino, exterminare, exterminavi, exterminatus = they banished (or: they have banished)	=>	extermino, exterminare, exterminavi, exterminatus = they destroyed (or: they have destroyed)
+1	gesti	gero, gerere, gessi, gestus = (having been) borne	=>	gero, gerere, gessi, gestus = (having been) done / borne
+1	exterminastis	extermino, exterminare, exterminavi, exterminatus = you all banished (or: you all have banished)	=>	extermino, exterminare, exterminavi, exterminatus = you all destroyed (or: you all have destroyed)
+1	permistis	permistus, permista, permistum = confused	=>	permistus, permista, permistum = mixed
+1	experientissimo	experiens, experientis = most active / very active	=>	experiens, experientis = most experienced / very experienced
+1	coemptionem	coemptio, coemptionis = the fictitious marriage to free heiress (as the object)	=>	coemptio, coemptionis = the buying up (as the object)
+1	exterminaturum	extermino, exterminare, exterminavi, exterminatus = about to banish	=>	extermino, exterminare, exterminavi, exterminatus = about to destroy
+1	praecisam	praecisus, praecisa, praecisum = abrupt	=>	praecido, praecidere, praecidi, praecisus = (having been) cut off
+1	lunaticos	lunaticus = moon	=>	lunaticus, lunatica, lunaticum = lunatic
+1	lunaticus	lunaticus = moon	=>	lunaticus, lunatica, lunaticum = lunatic
+1	otiosos	otiosus, otiosi = the private citizens (as the object)	=>	otiosus, otiosa, otiosum = idle
+1	spiculatore	spiculator = at/in stabber	=>	spiculator, spiculatoris = by/with/from the executioner
+1	petissent	petisso, petissere = they will long for	=>	petissent = they would have asked
+1	stabulario	stabularium = to/for the stall	=>	stabularius, stabulari = to/for the innkeeper
+1	sugillet	sugillo, sugillare, sugillavi, sugillatus = he/she/it may insult	=>	sugillo, sugillare, sugillavi, sugillatus = he/she/it may wear out
+1	petisses	petisso, petissere = you will long for	=>	petisses = you would have asked
+1	pigriteris	pigrit = you may be hesitated	=>	pigritor, pigritari, pigritatus sum = you may be slow
+1	conquisitio	conquisitio, conquisitionis = the levy (as the subject)	=>	conquisitio, conquisitionis = the dispute (as the subject)
+1	impende	impendeo, impendere = (you) overhang!	=>	impendo, impendere, impendi, impensus = (you) expend!
+1	bolidem	bolis, bolidis = the kind of meteor (as the object)	=>	bolis, bolidis = the sounding lead (as the object)
+1	supportate	supporto, supportare, supportavi = (you all) carry up!	=>	supporto, supportare, supportavi = (you all) bear with!
+1	interminatis	interminor, interminari, interminatus sum = having uttered threats	=>	interminatus, interminata, interminatum = endless
+1	indeclinabilem	declinabilis, declinabile = declinable	=>	indeclinabilis, indeclinabile = unwavering
+1	intendatis	intendo, intendere, intendi, intentus = you all may hold out	=>	intendo, intendere, intendi, intentus = you all may attend to / intend
+1	exterminandi	extermino, exterminare, exterminavi, exterminatus = of banishing	=>	extermino, exterminare, exterminavi, exterminatus = of destroying
+1	continearis	contineo, continere, continui, contentus = you may be secured	=>	contineo, continere, continui, contentus = you may be contained
+1	contines	contineo, continere, continui, contentus = you secure	=>	contineo, continere, continui, contentus = you contain
+1	exigis	exigo, exigere, exegi, exactus = you drive out	=>	exigo, exigere, exegi, exactus = you require
+1	contineres	contineo, continere, continui, contentus = you would secure	=>	contineo, continere, continui, contentus = you would contain
+1	exigebatur	exigo, exigere, exegi, exactus = he/she/it was being driven out	=>	exigo, exigere, exegi, exactus = he/she/it was being required
+1	dissereret	dissero, disserere, disserui, disseritus = he/she/it would plant at intervals	=>	dissero, disserere, disserui, dissertus = he/she/it would discuss
+1	uindicianus	vindicianus = the defender (as the subject)	=>	vindicianus = the avenger (as the subject)
+1	impenderem	impendeo, impendere = I would overhang	=>	impendo, impendere, impendi, impensus = I would expend
+1	disserendi	dissero, disserere, disserui, disseritus = of planting at intervals	=>	dissero, disserere, disserui, dissertus = of discussing
+1	disserentis	dissero, disserere, disserui, disseritus = planting at intervals	=>	dissero, disserere, disserui, dissertus = discussing
+1	disserendum	dissero, disserere, disserui, disseritus = (needing) to be planted at intervals	=>	dissero, disserere, disserui, dissertus = (needing) to be discussed
+1	praecipitium	praeceps, praecipitis = head first	=>	praecipitium, praecipiti = the precipice (as the subject)
+1	gererentur	gero, gerere, gessi, gestus = they would be borne	=>	gero, gerere, gessi, gestus = they would be done / borne
+1	uecors	vecors, vecordis = mad	=>	vecors, vecordis = foolish
+1	experientior	experiens, experientis = more active / rather active	=>	experiens, experientis = more experienced / rather experienced
+1	gerebam	gero, gerere, gessi, gestus = I was bearing	=>	gero, gerere, gessi, gestus = I was doing / bearing
+1	praecidenda	praecido, praecidere, praecidi, praecisus = (needing) to be cut off in front	=>	praecido, praecidere, praecidi, praecisus = (needing) to be cut off
+1	continentissime	continens, continentis = most bordering / very bordering	=>	continens, continentis = most continent / very continent
+1	uindiciano	vindicianus = to/for the defender	=>	vindicianus = to/for the avenger
+1	renuntiat	renuntio, renuntiare, renuntiavi, renuntiatus = he/she/it reports	=>	renuntio, renuntiare, renuntiavi, renuntiatus = he/she/it reports / renounces
+1	compunctus	compungo, compungere, compunxi, compunctus = (having been) pricked	=>	compungo, compungere, compunxi, compunctus = (having been) pricked with remorse
+1	renuntiaui	renuntio, renuntiare, renuntiavi, renuntiatus = I reported (or: I have reported)	=>	renuntio, renuntiare, renuntiavi, renuntiatus = I reported / renounced (or: I have reported / renounced)
+1	praecidisti	praecido, praecidere, praecidi, praecisus = you cut off in front (or: you have cut off in front)	=>	praecido, praecidere, praecidi, praecisus = you cut off (or: you have cut off)
+1	impendente	impendeo, impendere = overhanging	=>	impendo, impendere, impendi, impensus = expending
+1	continebam	contineo, continere, continui, contentus = I was securing	=>	contineo, continere, continui, contentus = I was containing
+1	renuntiabant	renuntio, renuntiare, renuntiavi, renuntiatus = they were reporting	=>	renuntio, renuntiare, renuntiavi, renuntiatus = they were reporting / renouncing
+1	disseritur	dissero, disserere, disserui, disseritus = he/she/it is (being) planted at intervals	=>	dissero, disserere, disserui, dissertus = he/she/it is (being) discussed
+1	obruitur	obruo, obruere, obrui, obrutus = he/she/it is (being) covered up	=>	obruo, obruere, obrui, obrutus = he/she/it is (being) overwhelmed
+1	contineam	contineo, continere, continui, contentus = I may secure	=>	contineo, continere, continui, contentus = I may contain
+1	exterminantes	extermino, exterminare, exterminavi, exterminatus = banishing	=>	extermino, exterminare, exterminavi, exterminatus = destroying
+1	praeciderim	praecido, praecidere, praecidi, praecisus = I may have cut off in front	=>	praecido, praecidere, praecidi, praecisus = I may have cut off
+1	praeciditur	praecido, praecidere, praecidi, praecisus = he/she/it is (being) cut off in front	=>	praecido, praecidere, praecidi, praecisus = he/she/it is (being) cut off
+1	geris	gero, gerere, gessi, gestus = you bear	=>	gero, gerere, gessi, gestus = you do / bear
+1	renuntiamus	renuntio, renuntiare, renuntiavi, renuntiatus = we report	=>	renuntio, renuntiare, renuntiavi, renuntiatus = we report / renounce
+1	distentio	distentio, distentionis = the spasm (as the subject)	=>	distentio, distentionis = the stretching out / distraction (as the subject)
+1	distentione	distentio, distentionis = by/with/from the spasm	=>	distentio, distentionis = by/with/from the stretching out / distraction
+1	disserendo	dissero, disserere, disserui, disseritus = by planting at intervals	=>	dissero, disserere, disserui, dissertus = by discussing
+1	pertractantur	tracto, tractare, tractavi, tractatus = they are (being) drawn	=>	pertracto, pertractare, pertractavi, pertractatus = they are (being) considered thoroughly
+1	intenderemus	intendo, intendere, intendi, intentus = we would hold out	=>	intendo, intendere, intendi, intentus = we would attend to / intend
+1	gere	gero, gerere, gessi, gestus = (you) bear!	=>	gero, gerere, gessi, gestus = (you) do! / bear!
+1	plantace	plantac = cutting	=>	plantac = plant
+1	intenderetur	intendo, intendere, intendi, intentus = he/she/it would be held out	=>	intendo, intendere, intendi, intentus = he/she/it would be attended to / intended
+1	ordinatoris	ordinator, ordinatoris = of the producer	=>	ordinator, ordinatoris = of the arranger
+1	indeclinabiliter	-	=>	indeclinabiliter = unwaveringly
+1	praecentores	praecentor = the predicters (as the subject)	=>	praecentor = the singers (as the subject)
+1	intendenti	intendo, intendere, intendi, intentus = holding out	=>	intendo, intendere, intendi, intentus = attending to / intending
+1	praeintenta	intendo, intendere, intendi, intentus = (having been) held out	=>	intendo, intendere, intendi, intentus = (having been) attended to / intended
+1	continendum	contineo, continere, continui, contentus = (needing) to be secured	=>	contineo, continere, continui, contentus = (needing) to be contained
+1	intendendo	intendo, intendere, intendi, intentus = by holding out	=>	intendo, intendere, intendi, intentus = by attending to / intending
+1	exanimat	exanimo, exanimare, exanimavi, exanimatus = he/she/it kills	=>	exanimo, exanimare, exanimavi, exanimatus = he/she/it makes faint
+1	prouocatio	provocatio, provocationis = the challenge (as the subject)	=>	provocatio, provocationis = the provoking (as the subject)
+1	protelatur	protelo, protelare, protelavi, protelatus = he/she/it is (being) driven to retreat before one	=>	protelo, protelare, protelavi, protelatus = he/she/it is (being) prolonged
+1	protelato	protelo, protelare, protelavi, protelatus = (you) drive to retreat before one! (in future / as a rule)	=>	protelo, protelare, protelavi, protelatus = (you) prolong! (in future / as a rule)
+1	gerentis	gero, gerere, gessi, gestus = bearing	=>	gero, gerere, gessi, gestus = doing / bearing
+1	ordinatorisque	ordinator, ordinatoris = and of the producer	=>	ordinator, ordinatoris = and of the arranger
+1	maiusque	magnus, magna, magnum = and larger / rather large	=>	magnus, magna, magnum = and greater / rather great
+1	gerebantur	gero, gerere, gessi, gestus = they were being borne	=>	gero, gerere, gessi, gestus = they were being done / borne
+1	praecipitii	praecipitium = at/in commanding	=>	praecipitium, praecipiti = of the precipice
+1	impenderent	impendeo, impendere = they would overhang	=>	impendo, impendere, impendi, impensus = they would expend
+1	supportent	supporto, supportare, supportavi = they may carry up	=>	supporto, supportare, supportavi = they may bear with
+1	hyacinthinae	hyacinthina, hyacinthinae = of the amethyst	=>	hyacinthinus, hyacinthina, hyacinthinum = violet
+1	cholerica	cholericus = European cholera	=>	cholericus = bile
+1	exigerent	exigo, exigere, exegi, exactus = they would drive out	=>	exigo, exigere, exegi, exactus = they would require
+1	exterminandum	extermino, exterminare, exterminavi, exterminatus = (needing) to be banished	=>	extermino, exterminare, exterminavi, exterminatus = (needing) to be destroyed
+1	impendens	impendeo, impendere = overhanging	=>	impendo, impendere, impendi, impensus = expending
+1	supportando	supporto, supportare, supportavi = by carrying up	=>	supporto, supportare, supportavi = by bearing with
+1	supportanda	supporto, supportare, supportavi = (needing) to be carried up	=>	supporto, supportare, supportavi = (needing) to be borne with
+1	supportare	supporto, supportare, supportavi = to carry up	=>	supporto, supportare, supportavi = to bear with
+1	gerendum	gero, gerere, gessi, gestus = (needing) to be borne	=>	gero, gerere, gessi, gestus = (needing) to be done / borne
+1	praecidendum	praecido, praecidere, praecidi, praecisus = (needing) to be cut off in front	=>	praecido, praecidere, praecidi, praecisus = (needing) to be cut off
+1	praecisionem	praecision = the cutting off in front (as the object)	=>	praecision = the cutting off (as the object)
+1	sustentationi	sustentation = to/for the upholding	=>	sustentatio, sustentationis = to/for the support / patience
+1	recludis	recludo, recludere, reclusi, reclusus = you open	=>	recludo, recludere, reclusi, reclusus = you shut up
+1	obloquitur	obloquor, obloqui, oblocutus sum = he/she/it interposes remarks	=>	obloquor, obloqui, oblocutus sum = he/she/it speaks against
+1	exigens	exigo, exigere, exegi, exactus = driving out	=>	exigo, exigere, exegi, exactus = requiring
+1	exigendum	exigo, exigere, exegi, exactus = (needing) to be driven out	=>	exigo, exigere, exegi, exactus = (needing) to be required
+1	repetitionem	repetitio, repetitionis = the repetition (as the object)	=>	repetitio, repetitionis = the repetition / claim (as the object)
+1	experiens	experiens, experientis = active	=>	experiens, experientis = experienced
+1	exterminanda	extermino, exterminare, exterminavi, exterminatus = (needing) to be banished	=>	extermino, exterminare, exterminavi, exterminatus = (needing) to be destroyed
+1	intenderit	intendo, intendere, intendi, intentus = he/she/it will have held out	=>	intendo, intendere, intendi, intentus = he/she/it will have attended to / intended
+1	impendendi	impendeo, impendere = of overhanging	=>	impendo, impendere, impendi, impensus = of expending
+1	renuntiauerint	renuntio, renuntiare, renuntiavi, renuntiatus = they will have reported	=>	renuntio, renuntiare, renuntiavi, renuntiatus = they will have reported / renounced
+1	gessisse	gero, gerere, gessi, gestus = to have borne	=>	gero, gerere, gessi, gestus = to have done / borne
+1	gerendas	gero, gerere, gessi, gestus = (needing) to be borne	=>	gero, gerere, gessi, gestus = (needing) to be done / borne
+1	magnaehic	magnus, magna, magnum = large	=>	magnus, magna, magnum = great
+1	obruatur	obruo, obruere, obrui, obrutus = he/she/it may be covered up	=>	obruo, obruere, obrui, obrutus = he/she/it may be overwhelmed
+1	geret	gero, gerere, gessi, gestus = he/she/it will bear	=>	gero, gerere, gessi, gestus = he/she/it will do / bear
+1	supportantur	supporto, supportare, supportavi = they are (being) carried up	=>	supporto, supportare, supportavi = they are (being) borne with
+1	obruuntur	obruo, obruere, obrui, obrutus = they are (being) covered up	=>	obruo, obruere, obrui, obrutus = they are (being) overwhelmed
+1	ordinatori	ordinator, ordinatoris = to/for the producer	=>	ordinator, ordinatoris = to/for the arranger
+1	geras	gero, gerere, gessi, gestus = you may bear	=>	gero, gerere, gessi, gestus = you may do / bear
+1	intendet	intendo, intendere, intendi, intentus = he/she/it will hold out	=>	intendo, intendere, intendi, intentus = he/she/it will attend to / intend
+1	priuate	privatus, privata, privatum = private	=>	privatus, privata, privatum = private / deprived
+1	pertractata	tracto, tractare, tractavi, tractatus = (having been) drawn	=>	pertracto, pertractare, pertractavi, pertractatus = (having been) considered thoroughly
+1	intenderis	intendo, intendere, intendi, intentus = you will have held out	=>	intendo, intendere, intendi, intentus = you will have attended to / intended
+1	supportantis	supporto, supportare, supportavi = carrying up	=>	supporto, supportare, supportavi = bearing with
+1	superintendere	intendo, intendere, intendi, intentus = to hold out	=>	intendo, intendere, intendi, intentus = to attend to / intend
+1	intendendi	intendo, intendere, intendi, intentus = of holding out	=>	intendo, intendere, intendi, intentus = of attending to / intending
+1	praeciduntur	praecido, praecidere, praecidi, praecisus = they are (being) cut off in front	=>	praecido, praecidere, praecidi, praecisus = they are (being) cut off
+1	otiosis	otiosus, otiosi = to/for the private citizens	=>	otiosus, otiosa, otiosum = idle
+1	geri	gero, gerere, gessi, gestus = to be borne	=>	gero, gerere, gessi, gestus = to be done / borne
+1	gerenda	gero, gerere, gessi, gestus = (needing) to be borne	=>	gero, gerere, gessi, gestus = (needing) to be done / borne
+1	exigentes	exigo, exigere, exegi, exactus = driving out	=>	exigo, exigere, exegi, exactus = requiring
+1	coappositionem	appositio, appositionis = the comparison (as the object)	=>	appositio, appositionis = the adding (as the object)
+1	gerebant	gero, gerere, gessi, gestus = they were bearing	=>	gero, gerere, gessi, gestus = they were doing / bearing
+1	exigebant	exigo, exigere, exegi, exactus = they were driving out	=>	exigo, exigere, exegi, exactus = they were requiring
+1	geratur	gero, gerere, gessi, gestus = he/she/it may be borne	=>	gero, gerere, gessi, gestus = he/she/it may be done / borne
+1	priuatorum	privatus, privata, privatum = private	=>	privatus, privata, privatum = private / deprived
+1	praecidantur	praecido, praecidere, praecidi, praecisus = they may be cut off in front	=>	praecido, praecidere, praecidi, praecisus = they may be cut off
+1	gerebatur	gero, gerere, gessi, gestus = he/she/it was being borne	=>	gero, gerere, gessi, gestus = he/she/it was being done / borne
+1	disserenti	dissero, disserere, disserui, disseritus = planting at intervals	=>	dissero, disserere, disserui, dissertus = discussing
+1	recluduntur	recludo, recludere, reclusi, reclusus = they are (being) opened	=>	recludo, recludere, reclusi, reclusus = they are (being) shut up
+1	gesserint	gero, gerere, gessi, gestus = they will have borne	=>	gero, gerere, gessi, gestus = they will have done / borne
+1	exterminabit	extermino, exterminare, exterminavi, exterminatus = he/she/it will banish	=>	extermino, exterminare, exterminavi, exterminatus = he/she/it will destroy
+1	exigetur	exigo, exigere, exegi, exactus = he/she/it will be driven out	=>	exigo, exigere, exegi, exactus = he/she/it will be required
+1	praecisos	praecisus, praecisa, praecisum = abrupt	=>	praecido, praecidere, praecidi, praecisus = (having been) cut off
+1	pertractat	tracto, tractare, tractavi, tractatus = he/she/it draws	=>	pertracto, pertractare, pertractavi, pertractatus = he/she/it considers thoroughly
+1	pertractet	tracto, tractare, tractavi, tractatus = he/she/it may draw	=>	pertracto, pertractare, pertractavi, pertractatus = he/she/it may consider thoroughly
+1	praeciso	praecisus, praecisa, praecisum = abrupt	=>	praecido, praecidere, praecidi, praecisus = (having been) cut off
+1	renuntiant	renuntio, renuntiare, renuntiavi, renuntiatus = they report	=>	renuntio, renuntiare, renuntiavi, renuntiatus = they report / renounce
+1	ignobilitas	ignobilitas, ignobilitatis = the obscurity (as the subject)	=>	ignobilitas, ignobilitatis = the dishonor (as the subject)
+1	exterminantem	extermino, exterminare, exterminavi, exterminatus = banishing	=>	extermino, exterminare, exterminavi, exterminatus = destroying
+1	exigentem	exigo, exigere, exegi, exactus = driving out	=>	exigo, exigere, exegi, exactus = requiring
+1	exigebantur	exigo, exigere, exegi, exactus = they were being driven out	=>	exigo, exigere, exegi, exactus = they were being required
+1	gerentur	gero, gerere, gessi, gestus = they will be borne	=>	gero, gerere, gessi, gestus = they will be done / borne
+1	intendentur	intendo, intendere, intendi, intentus = they will be held out	=>	intendo, intendere, intendi, intentus = they will be attended to / intended
+1	uitri	vitrum, vitri = of the woad	=>	vitrum, vitri = of the glass
+1	continebuntur	contineo, continere, continui, contentus = they will be secured	=>	contineo, continere, continui, contentus = they will be contained
+1	exterminantur	extermino, exterminare, exterminavi, exterminatus = they are (being) banished	=>	extermino, exterminare, exterminavi, exterminatus = they are (being) destroyed
+1	pertractantes	tracto, tractare, tractavi, tractatus = drawing	=>	pertracto, pertractare, pertractavi, pertractatus = considering thoroughly
+1	intendentibus	intendo, intendere, intendi, intentus = holding out	=>	intendo, intendere, intendi, intentus = attending to / intending
+1	praescribitur	praescribo, praescribere, praescripsi, praescriptus = he/she/it is (being) ordered	=>	praescribo, praescribere, praescripsi, praescriptus = he/she/it is (being) ordered / set forth
+1	pertractanda	tracto, tractare, tractavi, tractatus = (needing) to be drawn	=>	pertracto, pertractare, pertractavi, pertractatus = (needing) to be considered thoroughly
+1	gerentes	gero, gerere, gessi, gestus = bearing	=>	gero, gerere, gessi, gestus = doing / bearing
+1	appositione	appositio, appositionis = by/with/from the comparison	=>	appositio, appositionis = by/with/from the adding
+1	continentiar	continentiar = the restraint back (as the subject)	=>	continentiar = the continence (as the subject)
+1	uitra	vitrum, vitri = the woads (as the subject)	=>	vitrum, vitri = the glasses (as the subject)
+1	pertractauimus	tracto, tractare, tractavi, tractatus = we drew (or: we have drawn)	=>	pertracto, pertractare, pertractavi, pertractatus = we considered thoroughly (or: we have considered thoroughly)
+1	intentas	intendo, intendere, intendi, intentus = (having been) held out	=>	intendo, intendere, intendi, intentus = (having been) attended to / intended

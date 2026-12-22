@@ -382,3 +382,23 @@ test("lookup: a lower-case deum is still God, not a form of goddess", () => {
   assert.strictEqual(first("deum").english, "God (as the object)");
   assert.strictEqual(first("deus").english, "God (as the subject)");
 });
+for (const [form, english] of [
+  ["unionem", "the union (as the object)"], // not a pearl
+  ["maiorem", "greater / rather great"], // not the ancestors
+  ["continet", "he/she/it contains"],
+  ["luminaria", "the lights (as the subject)"], // Gn 1:14; not window-shutters
+  ["gratis", "freely / without cause"],
+  ["maritus", "the husband (as the subject)"],
+  ["continentia", "the continence (as the subject)"],
+  ["pupillam", "the pupil of the eye (as the object)"], // Ps 16:8
+  ["lunaticus", "lunatic"],
+  ["fractione", "by/with/from the breaking"], // Lc 24:35
+  ["petisses", "you would have asked"], // Jo 4:10
+  ["plantis", "to/for the plants / soles of the foot"],
+  ["labrum", "the basin (as the subject)"],
+  ["labris", "to/for the lips"],
+]) {
+  test(`lookup: a meaning that fits its verses: ${form} reads "${english}"`, () => {
+    assert.strictEqual(first(form).english, english);
+  });
+}

@@ -108,6 +108,7 @@ if os.path.exists(corr_path):
         if "dictline" in a:
             entries.append(dictline(a["dictline"]))
             if "rank" in a: ranked.append((entries[-1], a["rank"]))  # a rank for an added reading too
+            if "also" in a: entries[-1][5:] = [a["also"]]  # and a second common sense
         if "inflection" in a: infl.append(inflect(a["inflection"]))
         if "unique" in a:
             form, attrs, mean = a["unique"]
