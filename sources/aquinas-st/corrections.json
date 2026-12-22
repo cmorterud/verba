@@ -28751,9 +28751,9 @@
    3218
   ],
   "ocr": "poris",
-  "reading": "rporis",
+  "reading": "",
   "second_scan": "corporis",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Opus 5.6 (from the page image)"
  },
  {
   "leaf": 10398,
@@ -28764,9 +28764,9 @@
    3188
   ],
   "ocr": "co",
-  "reading": "cor",
+  "reading": "corporis",
   "second_scan": "corporis",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)"
  },
  {
   "leaf": 10398,
@@ -31909,10 +31909,20 @@
    3034,
    2358
   ],
-  "ocr": "ri",
+  "ocr": "ri-",
   "reading": "vi",
   "second_scan": "si-",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-100 a2.ad2",
+  "join_next": {
+   "leaf": 10456,
+   "bbox": [
+    1797,
+    2375,
+    1963,
+    2416
+   ]
+  }
  },
  {
   "leaf": 10456,
@@ -35721,7 +35731,16 @@
   "ocr": "intellig",
   "reading": "intelli",
   "second_scan": "intelligenti,",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 10529,
+   "bbox": [
+    1397,
+    3615,
+    1521,
+    3667
+   ]
+  }
  },
  {
   "leaf": 10529,
@@ -57977,7 +57996,16 @@
   "ocr": "agonelusio",
   "reading": "conclusio",
   "second_scan": "canehusio:",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.5, second pass (from the page image)",
+  "join_next": {
+   "leaf": 20346,
+   "bbox": [
+    1501,
+    1026,
+    1611,
+    1062
+   ]
+  }
  },
  {
   "leaf": 20346,
@@ -58341,7 +58369,16 @@
   "ocr": "conseduens",
   "reading": "consequen",
   "second_scan": "consequen-",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 20354,
+   "bbox": [
+    1487,
+    2698,
+    1564,
+    2729
+   ]
+  }
  },
  {
   "leaf": 20355,
@@ -61032,7 +61069,16 @@
   "ocr": "infif",
   "reading": "infir",
   "second_scan": "zfirmum",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.5, second pass (from the page image)",
+  "join_next": {
+   "leaf": 20415,
+   "bbox": [
+    2384,
+    3098,
+    2448,
+    3123
+   ]
+  }
  },
  {
   "leaf": 20416,
@@ -70912,7 +70958,16 @@
   "ocr": "promut",
   "reading": "promul",
   "second_scan": "promul-",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 30160,
+   "bbox": [
+    1468,
+    2249,
+    1541,
+    2290
+   ]
+  }
  },
  {
   "leaf": 30160,
@@ -73525,7 +73580,16 @@
   "ocr": "dispén",
   "reading": "dispen",
   "second_scan": "dispen-",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 30192,
+   "bbox": [
+    1449,
+    2351,
+    1578,
+    2381
+   ]
+  }
  },
  {
   "leaf": 30192,
@@ -81322,10 +81386,20 @@
    1379,
    1512
   ],
-  "ocr": "manfesia",
+  "ocr": "manfesia-",
   "reading": "manifesta",
   "second_scan": "manifesta-",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-105 a2.sc",
+  "join_next": {
+   "leaf": 30273,
+   "bbox": [
+    321,
+    1484,
+    377,
+    1521
+   ]
+  }
  },
  {
   "leaf": 30273,
@@ -84118,9 +84192,9 @@
    1503
   ],
   "ocr": "r",
-  "reading": "h",
+  "reading": "homo est",
   "second_scan": "b.",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)"
  },
  {
   "leaf": 30299,
@@ -87084,7 +87158,16 @@
   "ocr": "epenation",
   "reading": "operatio",
   "second_scan": "operatio",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 30354,
+   "bbox": [
+    1457,
+    1974,
+    1514,
+    2013
+   ]
+  }
  },
  {
   "leaf": 30354,
@@ -88837,9 +88920,9 @@
    3017
   ],
   "ocr": "A0m",
-  "reading": "Rom",
+  "reading": "Rom. i",
   "second_scan": "A07.",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)"
  },
  {
   "leaf": 40080,
@@ -93948,7 +94031,16 @@
   "ocr": "di",
   "reading": "dif",
   "second_scan": "dif-",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 40175,
+   "bbox": [
+    1385,
+    2911,
+    1535,
+    2947
+   ]
+  }
  },
  {
   "leaf": 40175,
@@ -103672,7 +103764,8 @@
   "ocr": "ias",
   "reading": "lias",
   "second_scan": "lias",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-36 a4.o1"
  },
  {
   "leaf": 40346,
@@ -107843,9 +107936,10 @@
    796
   ],
   "ocr": "ro",
-  "reading": "rovi",
+  "reading": "",
   "second_scan": "providentia.",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-49"
  },
  {
   "leaf": 40415,
@@ -114330,9 +114424,10 @@
    1840
   ],
   "ocr": "enosehter",
-  "reading": "cognoscantur",
+  "reading": "cognoscantur.",
   "second_scan": "oscantur.",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-9 a1.o1"
  },
  {
   "leaf": 70194,
@@ -116500,10 +116595,20 @@
    1482,
    1144
   ],
-  "ocr": "prehen",
-  "reading": "pprehen",
+  "ocr": "prehen-",
+  "reading": "apprehen",
   "second_scan": "apprehen-",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-15 a6.r",
+  "join_next": {
+   "leaf": 70248,
+   "bbox": [
+    423,
+    1148,
+    512,
+    1185
+   ]
+  }
  },
  {
   "leaf": 70248,
@@ -117215,10 +117320,19 @@
    2460,
    825
   ],
-  "ocr": "dom",
+  "ocr": "dom;-",
   "reading": "domi",
   "second_scan": "domi",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Opus 5.6 (from the page image)",
+  "join_next": {
+   "leaf": 70259,
+   "bbox": [
+    1404,
+    841,
+    1528,
+    876
+   ]
+  }
  },
  {
   "leaf": 70259,
@@ -123536,7 +123650,16 @@
   "ocr": "masci",
   "reading": "mascu",
   "second_scan": "mascu-",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 70382,
+   "bbox": [
+    1617,
+    2495,
+    1716,
+    2532
+   ]
+  }
  },
  {
   "leaf": 70382,
@@ -125343,7 +125466,16 @@
   "ocr": "na",
   "reading": "nar",
   "second_scan": "nar-",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 70416,
+   "bbox": [
+    1637,
+    2771,
+    1741,
+    2801
+   ]
+  }
  },
  {
   "leaf": 70416,
@@ -125458,9 +125590,9 @@
    699
   ],
   "ocr": "m",
-  "reading": "III",
+  "reading": "iii",
   "second_scan": "u1",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)"
  },
  {
   "leaf": 70417,
@@ -125642,7 +125774,16 @@
   "ocr": "qu",
   "reading": "quo",
   "second_scan": "quo-",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 70418,
+   "bbox": [
+    1623,
+    1091,
+    1715,
+    1128
+   ]
+  }
  },
  {
   "leaf": 70418,
@@ -127254,7 +127395,16 @@
   "ocr": "circ",
   "reading": "circum",
   "second_scan": "circum-",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 70434,
+   "bbox": [
+    1654,
+    3362,
+    1748,
+    3397
+   ]
+  }
  },
  {
   "leaf": 70435,
@@ -127772,9 +127922,18 @@
    2644
   ],
   "ocr": "c",
-  "reading": "co",
+  "reading": "com",
   "second_scan": "com-",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)",
+  "join_next": {
+   "leaf": 70438,
+   "bbox": [
+    1617,
+    2640,
+    1786,
+    2678
+   ]
+  }
  },
  {
   "leaf": 70438,
@@ -128840,7 +128999,7 @@
   "ocr": "mram",
   "reading": "naturam",
   "second_scan": "naturam",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Opus 5.6 (from the page image)"
  },
  {
   "leaf": 70445,
@@ -128996,7 +129155,16 @@
   "ocr": "pa",
   "reading": "bapti",
   "second_scan": "bapti-",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.5, second pass (from the page image)",
+  "join_next": {
+   "leaf": 70445,
+   "bbox": [
+    1303,
+    725,
+    1388,
+    749
+   ]
+  }
  },
  {
   "leaf": 70445,
@@ -129137,9 +129305,9 @@
    1415
   ],
   "ocr": "coi",
-  "reading": "co",
+  "reading": "corporis",
   "second_scan": "corporis",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)"
  },
  {
   "leaf": 70446,
@@ -129153,19 +129321,6 @@
   "reading": "Ad",
   "second_scan": "AD",
   "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
- },
- {
-  "leaf": 70446,
-  "bbox": [
-   2499,
-   1691,
-   2517,
-   1730
-  ],
-  "ocr": "c",
-  "reading": "o",
-  "second_scan": "omnibus",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
  },
  {
   "leaf": 70446,
@@ -129748,9 +129903,9 @@
    3432
   ],
   "ocr": "m",
-  "reading": "um",
+  "reading": "smum",
   "second_scan": "smum,",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)"
  },
  {
   "leaf": 70450,
@@ -134298,9 +134453,9 @@
    2824
   ],
   "ocr": "Quc",
-  "reading": "uo",
+  "reading": "Quod erat",
   "second_scan": "Quod",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)"
  },
  {
   "leaf": 70472,
@@ -135041,7 +135196,16 @@
   "ocr": "instructio",
   "reading": "instruction",
   "second_scan": "instructionem.",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 70478,
+   "bbox": [
+    2616,
+    1040,
+    2679,
+    1083
+   ]
+  }
  },
  {
   "leaf": 70478,
@@ -136430,9 +136594,9 @@
    1781
   ],
   "ocr": "igr",
-  "reading": "ign",
+  "reading": "ignem",
   "second_scan": "ignem,",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)"
  },
  {
   "leaf": 70484,
@@ -136495,9 +136659,18 @@
    2651
   ],
   "ocr": "mu",
-  "reading": "mul",
+  "reading": "multipli",
   "second_scan": "multipli-",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)",
+  "join_next": {
+   "leaf": 70484,
+   "bbox": [
+    1634,
+    2645,
+    1768,
+    2675
+   ]
+  }
  },
  {
   "leaf": 70485,
@@ -136978,7 +137151,16 @@
   "ocr": "Hp",
   "reading": "blasp",
   "second_scan": "blasphemum",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.5, second pass (from the page image)",
+  "join_next": {
+   "leaf": 70488,
+   "bbox": [
+    2557,
+    2138,
+    2664,
+    2194
+   ]
+  }
  },
  {
   "leaf": 70488,
@@ -138265,7 +138447,16 @@
   "ocr": "qu",
   "reading": "quos",
   "second_scan": "quos-",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 70496,
+   "bbox": [
+    1618,
+    1308,
+    1710,
+    1363
+   ]
+  }
  },
  {
   "leaf": 70496,
@@ -139810,9 +140001,18 @@
    3226
   ],
   "ocr": "dar",
-  "reading": "dam",
+  "reading": "damna",
   "second_scan": "damna-",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)",
+  "join_next": {
+   "leaf": 70506,
+   "bbox": [
+    1622,
+    3249,
+    1758,
+    3290
+   ]
+  }
  },
  {
   "leaf": 70507,
@@ -140020,7 +140220,16 @@
   "ocr": "prop",
   "reading": "proprie",
   "second_scan": "proprie-",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 70508,
+   "bbox": [
+    1605,
+    2028,
+    1680,
+    2057
+   ]
+  }
  },
  {
   "leaf": 70508,
@@ -143010,7 +143219,16 @@
   "ocr": "incorpo",
   "reading": "incorpora",
   "second_scan": "incorpora-",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 70530,
+   "bbox": [
+    1599,
+    1053,
+    1688,
+    1078
+   ]
+  }
  },
  {
   "leaf": 70530,
@@ -144204,9 +144422,18 @@
    1302
   ],
   "ocr": "co",
-  "reading": "cor",
+  "reading": "corruptio",
   "second_scan": "corruptio-",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)",
+  "join_next": {
+   "leaf": 70540,
+   "bbox": [
+    1601,
+    1319,
+    1657,
+    1355
+   ]
+  }
  },
  {
   "leaf": 70540,
@@ -144271,7 +144498,16 @@
   "ocr": "mo",
   "reading": "mor",
   "second_scan": "mor-",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)",
+  "join_next": {
+   "leaf": 70540,
+   "bbox": [
+    1605,
+    1903,
+    1718,
+    1932
+   ]
+  }
  },
  {
   "leaf": 70540,
@@ -144360,9 +144596,9 @@
    2818
   ],
   "ocr": "Chi",
-  "reading": "h",
+  "reading": "Christo",
   "second_scan": "Christo",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)"
  },
  {
   "leaf": 70540,
@@ -145779,19 +146015,6 @@
   "ocr": "d",
   "reading": "eo",
   "second_scan": "eo-",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
- },
- {
-  "leaf": 70554,
-  "bbox": [
-   2371,
-   2603,
-   2535,
-   2688
-  ],
-  "ocr": "n",
-  "reading": "dilation",
-  "second_scan": "dilatione",
   "by": "Claude Opus 5.5, second pass (from the page image)"
  },
  {
@@ -148938,7 +149161,8 @@
   "ocr": "undum",
   "reading": "cundum",
   "second_scan": "cundum",
-  "by": "Claude Haiku 5.5 (from the page image; agrees with the second scan)"
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-57 a1.ad1"
  },
  {
   "leaf": 70584,
@@ -150095,7 +150319,17 @@
   "ocr": "n",
   "reading": "intel",
   "second_scan": "intel-",
-  "by": "Claude Opus 5.5, second pass (from the page image)"
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-58 a3.r",
+  "join_next": {
+   "leaf": 70594,
+   "bbox": [
+    1566,
+    2082,
+    1652,
+    2131
+   ]
+  }
  },
  {
   "leaf": 70594,
@@ -198063,5 +198297,6969 @@
   "reading": "",
   "by": "Claude Opus 5.6 (from the page image)",
   "dispute": "iiia-72 a11.ad1"
+ },
+ {
+  "leaf": 66,
+  "bbox": [
+   1317,
+   2207,
+   1362,
+   2244
+  ],
+  "ocr": "ef",
+  "reading": "ef",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "ia-3 a8.r",
+  "join_next": {
+   "leaf": 66,
+   "bbox": [
+    1422,
+    335,
+    1575,
+    383
+   ]
+  }
+ },
+ {
+  "leaf": 84,
+  "bbox": [
+   2396,
+   2185,
+   2513,
+   2223
+  ],
+  "ocr": "quae-",
+  "reading": "quae",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "ia-6 a1.ad2",
+  "join_next": {
+   "leaf": 84,
+   "bbox": [
+    1442,
+    2225,
+    1531,
+    2261
+   ]
+  }
+ },
+ {
+  "leaf": 279,
+  "bbox": [
+   2324,
+   463,
+   2442,
+   502
+  ],
+  "ocr": "dona:",
+  "reading": "dona",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "ia-21 a3.ad2",
+  "join_next": {
+   "leaf": 279,
+   "bbox": [
+    1379,
+    512,
+    1515,
+    550
+   ]
+  }
+ },
+ {
+  "leaf": 10210,
+  "bbox": [
+   2935,
+   476,
+   3087,
+   518
+  ],
+  "ocr": "intel-",
+  "reading": "intel",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "ia-75 a3.ad2",
+  "join_next": {
+   "leaf": 10210,
+   "bbox": [
+    1820,
+    540,
+    1953,
+    594
+   ]
+  }
+ },
+ {
+  "leaf": 10397,
+  "bbox": [
+   2717,
+   3780,
+   2808,
+   3863
+  ],
+  "ocr": "spir",
+  "reading": "spir",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "ia-90 a3.sc",
+  "join_next": {
+   "leaf": 10397,
+   "bbox": [
+    2810,
+    3822,
+    2914,
+    3851
+   ]
+  }
+ },
+ {
+  "leaf": 10456,
+  "bbox": [
+   824,
+   928,
+   1075,
+   1010
+  ],
+  "ocr": "requiescer",
+  "reading": "requiescer",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "ia-100 a2.o1",
+  "join_next": {
+   "leaf": 10456,
+   "bbox": [
+    1080,
+    969,
+    1146,
+    995
+   ]
+  }
+ },
+ {
+  "leaf": 10491,
+  "bbox": [
+   1310,
+   1117,
+   1535,
+   1159
+  ],
+  "ocr": "miracula.",
+  "reading": "miracula",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "ia-105 a7.o1",
+  "join_next": {
+   "leaf": 10491,
+   "bbox": [
+    287,
+    1263,
+    399,
+    1304
+   ]
+  }
+ },
+ {
+  "leaf": 10504,
+  "bbox": [
+   2902,
+   2579,
+   3041,
+   2634
+  ],
+  "ocr": "phan-",
+  "reading": "phan",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "ia-107 a4.r",
+  "join_next": {
+   "leaf": 10504,
+   "bbox": [
+    1801,
+    2646,
+    2055,
+    2691
+   ]
+  }
+ },
+ {
+  "leaf": 10510,
+  "bbox": [
+   1607,
+   1017,
+   1763,
+   1058
+  ],
+  "ocr": "deifor.",
+  "reading": "deifor",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "ia-108 a4.o1",
+  "join_next": {
+   "leaf": 10510,
+   "bbox": [
+    532,
+    1077,
+    658,
+    1119
+   ]
+  }
+ },
+ {
+  "leaf": 10525,
+  "bbox": [
+   2144,
+   3895,
+   2268,
+   3929
+  ],
+  "ocr": "contr",
+  "reading": "contr",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "ia-110 a4.o2",
+  "join_next": {
+   "leaf": 10525,
+   "bbox": [
+    2271,
+    3860,
+    2404,
+    3933
+   ]
+  }
+ },
+ {
+  "leaf": 10530,
+  "bbox": [
+   1598,
+   1574,
+   1780,
+   1630
+  ],
+  "ocr": "impres-",
+  "reading": "impres",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "ia-111 a3.ad1",
+  "join_next": {
+   "leaf": 10530,
+   "bbox": [
+    551,
+    1635,
+    747,
+    1676
+   ]
+  }
+ },
+ {
+  "leaf": 20056,
+  "bbox": [
+   1259,
+   2825,
+   1375,
+   2862
+  ],
+  "ocr": "beati-",
+  "reading": "beati",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iaiiae-4 a6.r",
+  "join_next": {
+   "leaf": 20056,
+   "bbox": [
+    317,
+    2874,
+    486,
+    2911
+   ]
+  }
+ },
+ {
+  "leaf": 20238,
+  "bbox": [
+   1781,
+   2959,
+   1893,
+   3017
+  ],
+  "ocr": "lacry",
+  "reading": "lacry",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iaiiae-32 a4.sc",
+  "join_next": {
+   "leaf": 20238,
+   "bbox": [
+    1911,
+    2975,
+    1974,
+    3000
+   ]
+  }
+ },
+ {
+  "leaf": 20310,
+  "bbox": [
+   444,
+   3063,
+   507,
+   3109
+  ],
+  "ocr": "thy",
+  "reading": "thy",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iaiiae-46 a8.o2",
+  "join_next": {
+   "leaf": 20310,
+   "bbox": [
+    520,
+    3056,
+    616,
+    3113
+   ]
+  }
+ },
+ {
+  "leaf": 20310,
+  "bbox": [
+   545,
+   3115,
+   606,
+   3161
+  ],
+  "ocr": "Thy",
+  "reading": "Thy",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iaiiae-46 a8.o2",
+  "join_next": {
+   "leaf": 20310,
+   "bbox": [
+    624,
+    3114,
+    719,
+    3149
+   ]
+  }
+ },
+ {
+  "leaf": 20317,
+  "bbox": [
+   1339,
+   3275,
+   1394,
+   3311
+  ],
+  "ocr": "in:",
+  "reading": "in",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iaiiae-48 a3.o2",
+  "join_next": {
+   "leaf": 20317,
+   "bbox": [
+    337,
+    3301,
+    502,
+    3381
+   ]
+  }
+ },
+ {
+  "leaf": 20461,
+  "bbox": [
+   1314,
+   3171,
+   1393,
+   3195
+  ],
+  "ocr": "mo-",
+  "reading": "mo",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iaiiae-68 a3.o1",
+  "join_next": {
+   "leaf": 20461,
+   "bbox": [
+    333,
+    3215,
+    427,
+    3259
+   ]
+  }
+ },
+ {
+  "leaf": 30030,
+  "bbox": [
+   1340,
+   2554,
+   1394,
+   2578
+  ],
+  "ocr": "se-",
+  "reading": "se",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iaiiae-72 a9.o1",
+  "join_next": {
+   "leaf": 30030,
+   "bbox": [
+    516,
+    2589,
+    717,
+    2645
+   ]
+  }
+ },
+ {
+  "leaf": 30035,
+  "bbox": [
+   1327,
+   1254,
+   1383,
+   1278
+  ],
+  "ocr": "se-",
+  "reading": "se",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iaiiae-73 a3.o1",
+  "join_next": {
+   "leaf": 30035,
+   "bbox": [
+    526,
+    1296,
+    710,
+    1333
+   ]
+  }
+ },
+ {
+  "leaf": 30105,
+  "bbox": [
+   1175,
+   467,
+   1323,
+   503
+  ],
+  "ocr": "deordi-",
+  "reading": "deordi",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iaiiae-82 a3.o3",
+  "join_next": {
+   "leaf": 30105,
+   "bbox": [
+    265,
+    523,
+    402,
+    554
+   ]
+  }
+ },
+ {
+  "leaf": 30242,
+  "bbox": [
+   1125,
+   1195,
+   1190,
+   1242
+  ],
+  "ocr": "thy",
+  "reading": "thy",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iaiiae-102 a4.o7",
+  "join_next": {
+   "leaf": 30242,
+   "bbox": [
+    1192,
+    1194,
+    1389,
+    1243
+   ]
+  }
+ },
+ {
+  "leaf": 30242,
+  "bbox": [
+   2423,
+   1956,
+   2507,
+   2017
+  ],
+  "ocr": "san.",
+  "reading": "san",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iaiiae-102 a4.ad1",
+  "join_next": {
+   "leaf": 30242,
+   "bbox": [
+    1444,
+    1993,
+    1574,
+    2030
+   ]
+  }
+ },
+ {
+  "leaf": 30292,
+  "bbox": [
+   2362,
+   2158,
+   2518,
+   2240
+  ],
+  "ocr": "praece-",
+  "reading": "praece",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iaiiae-108 a2.o4",
+  "join_next": {
+   "leaf": 30292,
+   "bbox": [
+    1455,
+    2233,
+    1530,
+    2274
+   ]
+  }
+ },
+ {
+  "leaf": 30292,
+  "bbox": [
+   2121,
+   2493,
+   2203,
+   2530
+  ],
+  "ocr": "aedi",
+  "reading": "aedi",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iaiiae-108 a2.sc",
+  "join_next": {
+   "leaf": 30292,
+   "bbox": [
+    2191,
+    2480,
+    2332,
+    2546
+   ]
+  }
+ },
+ {
+  "leaf": 30357,
+  "bbox": [
+   2324,
+   1215,
+   2394,
+   1263
+  ],
+  "ocr": "agg",
+  "reading": "ag",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iaiiae-114 a4.ad2",
+  "join_next": {
+   "leaf": 30357,
+   "bbox": [
+    2373,
+    1204,
+    2474,
+    1241
+   ]
+  }
+ },
+ {
+  "leaf": 40071,
+  "bbox": [
+   2347,
+   367,
+   2448,
+   404
+  ],
+  "ocr": "sym-",
+  "reading": "sym",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiaiiae-1 a9.ad2",
+  "join_next": {
+   "leaf": 40071,
+   "bbox": [
+    1395,
+    410,
+    1491,
+    446
+   ]
+  }
+ },
+ {
+  "leaf": 40118,
+  "bbox": [
+   1389,
+   3000,
+   1505,
+   3037
+  ],
+  "ocr": "pene-",
+  "reading": "pene",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiaiiae-8 a5.sc",
+  "join_next": {
+   "leaf": 40118,
+   "bbox": [
+    442,
+    3043,
+    604,
+    3079
+   ]
+  }
+ },
+ {
+  "leaf": 40163,
+  "bbox": [
+   1249,
+   2935,
+   1374,
+   2982
+  ],
+  "ocr": "despe-",
+  "reading": "despe",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiaiiae-14 a3.o1",
+  "join_next": {
+   "leaf": 40163,
+   "bbox": [
+    313,
+    2986,
+    475,
+    3022
+   ]
+  }
+ },
+ {
+  "leaf": 40211,
+  "bbox": [
+   1327,
+   2166,
+   1384,
+   2190
+  ],
+  "ocr": "se-",
+  "reading": "se",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiaiiae-23 a1.o3",
+  "join_next": {
+   "leaf": 40211,
+   "bbox": [
+    322,
+    2205,
+    492,
+    2252
+   ]
+  }
+ },
+ {
+  "leaf": 40444,
+  "bbox": [
+   630,
+   3000,
+   718,
+   3036
+  ],
+  "ocr": "exag",
+  "reading": "exag",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiaiiae-54 a3.o1",
+  "join_next": {
+   "leaf": 40444,
+   "bbox": [
+    736,
+    2983,
+    863,
+    3041
+   ]
+  }
+ },
+ {
+  "leaf": 50090,
+  "bbox": [
+   2549,
+   2269,
+   2624,
+   2297
+  ],
+  "ocr": "ex-:",
+  "reading": "ex",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-62 a7.ad2",
+  "join_next": {
+   "leaf": 50090,
+   "bbox": [
+    1525,
+    2323,
+    1700,
+    2359
+   ]
+  }
+ },
+ {
+  "leaf": 50145,
+  "bbox": [
+   1267,
+   594,
+   1395,
+   631
+  ],
+  "ocr": "defen-",
+  "reading": "defen",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiaiiae-69 a4.o1",
+  "join_next": {
+   "leaf": 50145,
+   "bbox": [
+    548,
+    645,
+    650,
+    692
+   ]
+  }
+ },
+ {
+  "leaf": 50224,
+  "bbox": [
+   1336,
+   1958,
+   1431,
+   1994
+  ],
+  "ocr": "Ora-",
+  "reading": "Ora",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiaiiae-83 a1.o1",
+  "join_next": {
+   "leaf": 50224,
+   "bbox": [
+    580,
+    2009,
+    697,
+    2070
+   ]
+  }
+ },
+ {
+  "leaf": 50410,
+  "bbox": [
+   2441,
+   1878,
+   2572,
+   1948
+  ],
+  "ocr": "prohi.",
+  "reading": "prohi",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiaiiae-103 a2.ad1",
+  "join_next": {
+   "leaf": 50410,
+   "bbox": [
+    1510,
+    1939,
+    1588,
+    1976
+   ]
+  }
+ },
+ {
+  "leaf": 60149,
+  "bbox": [
+   1312,
+   1859,
+   1364,
+   1895
+  ],
+  "ocr": "la-",
+  "reading": "la",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiaiiae-136 a5.r",
+  "join_next": {
+   "leaf": 60149,
+   "bbox": [
+    292,
+    1914,
+    364,
+    1952
+   ]
+  }
+ },
+ {
+  "leaf": 60172,
+  "bbox": [
+   2443,
+   813,
+   2506,
+   837
+  ],
+  "ocr": "7e-",
+  "reading": "Ne",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiaiiae-141 a6.ad3",
+  "join_next": {
+   "leaf": 60172,
+   "bbox": [
+    1430,
+    849,
+    1636,
+    885
+   ]
+  }
+ },
+ {
+  "leaf": 60189,
+  "bbox": [
+   1443,
+   3162,
+   1498,
+   3199
+  ],
+  "ocr": "per",
+  "reading": "per",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiaiiae-145 a2.ad3",
+  "join_next": {
+   "leaf": 60189,
+   "bbox": [
+    1505,
+    3150,
+    1629,
+    3199
+   ]
+  }
+ },
+ {
+  "leaf": 60296,
+  "bbox": [
+   1199,
+   1533,
+   1377,
+   1582
+  ],
+  "ocr": "concupi-",
+  "reading": "concupi",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiaiiae-155 a2.o1",
+  "join_next": {
+   "leaf": 60296,
+   "bbox": [
+    521,
+    1597,
+    685,
+    1626
+   ]
+  }
+ },
+ {
+  "leaf": 60453,
+  "bbox": [
+   1292,
+   3431,
+   1372,
+   3456
+  ],
+  "ocr": "ma-",
+  "reading": "ma",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiaiiae-176 a2.o1",
+  "join_next": {
+   "leaf": 60453,
+   "bbox": [
+    309,
+    3488,
+    364,
+    3525
+   ]
+  }
+ },
+ {
+  "leaf": 60464,
+  "bbox": [
+   1282,
+   1366,
+   1371,
+   1395
+  ],
+  "ocr": "acti-",
+  "reading": "acti",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiaiiae-179 a2.o1",
+  "join_next": {
+   "leaf": 60464,
+   "bbox": [
+    511,
+    1427,
+    604,
+    1451
+   ]
+  }
+ },
+ {
+  "leaf": 70204,
+  "bbox": [
+   399,
+   1940,
+   437,
+   1996
+  ],
+  "ocr": "T:",
+  "reading": "T",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-10 a1.o1",
+  "join_next": {
+   "leaf": 70204,
+   "bbox": [
+    432,
+    1896,
+    558,
+    1979
+   ]
+  }
+ },
+ {
+  "leaf": 70248,
+  "bbox": [
+   1269,
+   1058,
+   1292,
+   1131
+  ],
+  "ocr": "a",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-15 a6.r",
+  "margin": true
+ },
+ {
+  "leaf": 70310,
+  "bbox": [
+   1018,
+   3231,
+   1128,
+   3290
+  ],
+  "ocr": "lacry",
+  "reading": "lacry",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-21 a4.sc",
+  "join_next": {
+   "leaf": 70310,
+   "bbox": [
+    1141,
+    3238,
+    1193,
+    3273
+   ]
+  }
+ },
+ {
+  "leaf": 70345,
+  "bbox": [
+   2335,
+   3589,
+   2399,
+   3613
+  ],
+  "ocr": "ma",
+  "reading": "ma",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-27 a2.o2",
+  "join_next": {
+   "leaf": 70346,
+   "bbox": [
+    452,
+    356,
+    510,
+    393
+   ]
+  }
+ },
+ {
+  "leaf": 70359,
+  "bbox": [
+   1124,
+   2339,
+   1262,
+   2388
+  ],
+  "ocr": "perdu-",
+  "reading": "perdu",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-28 a1.ad2",
+  "join_next": {
+   "leaf": 70359,
+   "bbox": [
+    203,
+    2393,
+    332,
+    2439
+   ]
+  }
+ },
+ {
+  "leaf": 70364,
+  "bbox": [
+   2587,
+   1294,
+   2684,
+   1367
+  ],
+  "ocr": "si-7",
+  "reading": "si",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-28 a4.r",
+  "join_next": {
+   "leaf": 70364,
+   "bbox": [
+    1582,
+    1370,
+    1666,
+    1406
+   ]
+  }
+ },
+ {
+  "leaf": 70366,
+  "bbox": [
+   1592,
+   1640,
+   1651,
+   1677
+  ],
+  "ocr": "vir",
+  "reading": "vir",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-29 a1.sc",
+  "join_next": {
+   "leaf": 70366,
+   "bbox": [
+    1668,
+    1640,
+    1778,
+    1688
+   ]
+  }
+ },
+ {
+  "leaf": 70374,
+  "bbox": [
+   2571,
+   690,
+   2650,
+   749
+  ],
+  "ocr": "cer",
+  "reading": "cer",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-30 a3.r",
+  "join_next": {
+   "leaf": 70374,
+   "bbox": [
+    1588,
+    756,
+    1662,
+    793
+   ]
+  }
+ },
+ {
+  "leaf": 70404,
+  "bbox": [
+   2547,
+   2604,
+   2574,
+   2677
+  ],
+  "ocr": "e",
+  "reading": "e",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-34 a3.ad3",
+  "join_next": {
+   "leaf": 70404,
+   "bbox": [
+    2619,
+    2636,
+    2683,
+    2668
+   ]
+  }
+ },
+ {
+  "leaf": 70417,
+  "bbox": [
+   2077,
+   1150,
+   2206,
+   1187
+  ],
+  "ocr": "apocry",
+  "reading": "apocry",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-35 a6.ad3",
+  "join_next": {
+   "leaf": 70417,
+   "bbox": [
+    2225,
+    1132,
+    2370,
+    1191
+   ]
+  }
+ },
+ {
+  "leaf": 70421,
+  "bbox": [
+   1470,
+   2773,
+   1706,
+   2821
+  ],
+  "ocr": "Ierosoly",
+  "reading": "Ierosoly",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-36 a2.o3",
+  "join_next": {
+   "leaf": 70421,
+   "bbox": [
+    1666,
+    2768,
+    1710,
+    2825
+   ]
+  }
+ },
+ {
+  "leaf": 70440,
+  "bbox": [
+   2558,
+   1050,
+   2655,
+   1104
+  ],
+  "ocr": "Ioan",
+  "reading": "Ioan",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-38 a4.r",
+  "join_next": {
+   "leaf": 70440,
+   "bbox": [
+    1608,
+    1099,
+    1678,
+    1137
+   ]
+  }
+ },
+ {
+  "leaf": 70442,
+  "bbox": [
+   2563,
+   2312,
+   2668,
+   2362
+  ],
+  "ocr": "Ioan",
+  "reading": "Ioan",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-38 a6.ad4",
+  "join_next": {
+   "leaf": 70442,
+   "bbox": [
+    1621,
+    2365,
+    1699,
+    2412
+   ]
+  }
+ },
+ {
+  "leaf": 70461,
+  "bbox": [
+   2275,
+   847,
+   2351,
+   909
+  ],
+  "ocr": "So.",
+  "reading": "So",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-41 a2.ad2",
+  "join_next": {
+   "leaf": 70461,
+   "bbox": [
+    1295,
+    921,
+    1539,
+    972
+   ]
+  }
+ },
+ {
+  "leaf": 70466,
+  "bbox": [
+   2509,
+   1653,
+   2647,
+   1717
+  ],
+  "ocr": "promis",
+  "reading": "promis",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-42 a1.r",
+  "join_next": {
+   "leaf": 70466,
+   "bbox": [
+    1611,
+    1707,
+    1732,
+    1744
+   ]
+  }
+ },
+ {
+  "leaf": 70477,
+  "bbox": [
+   1172,
+   2556,
+   1241,
+   2593
+  ],
+  "ocr": "po-",
+  "reading": "po",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-44 a1.o3",
+  "join_next": {
+   "leaf": 70477,
+   "bbox": [
+    182,
+    2600,
+    343,
+    2634
+   ]
+  }
+ },
+ {
+  "leaf": 70479,
+  "bbox": [
+   2280,
+   2745,
+   2342,
+   2817
+  ],
+  "ocr": "ho",
+  "reading": "ho",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-44 a2.sc",
+  "join_next": {
+   "leaf": 70479,
+   "bbox": [
+    1285,
+    2810,
+    1368,
+    2836
+   ]
+  }
+ },
+ {
+  "leaf": 70494,
+  "bbox": [
+   2462,
+   982,
+   2484,
+   1012
+  ],
+  "ocr": "s",
+  "reading": "s",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-46 a3.r",
+  "join_next": {
+   "leaf": 70494,
+   "bbox": [
+    2512,
+    964,
+    2578,
+    1036
+   ]
+  }
+ },
+ {
+  "leaf": 70494,
+  "bbox": [
+   1948,
+   1340,
+   2049,
+   1393
+  ],
+  "ocr": "glori",
+  "reading": "glori",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-46 a3.r",
+  "join_next": {
+   "leaf": 70494,
+   "bbox": [
+    2032,
+    1332,
+    2158,
+    1409
+   ]
+  }
+ },
+ {
+  "leaf": 70506,
+  "bbox": [
+   2480,
+   1767,
+   2659,
+   1809
+  ],
+  "ocr": "combure",
+  "reading": "combure",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-46 a10.ad2",
+  "join_next": {
+   "leaf": 70506,
+   "bbox": [
+    1617,
+    1816,
+    1777,
+    1854
+   ]
+  }
+ },
+ {
+  "leaf": 70507,
+  "bbox": [
+   1871,
+   2900,
+   1960,
+   2925
+  ],
+  "ocr": "cruc",
+  "reading": "cruc",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-46 a11.r",
+  "join_next": {
+   "leaf": 70507,
+   "bbox": [
+    1962,
+    2861,
+    2043,
+    2941
+   ]
+  }
+ },
+ {
+  "leaf": 70529,
+  "bbox": [
+   1116,
+   3367,
+   1263,
+   3404
+  ],
+  "ocr": "Praeci-",
+  "reading": "Praeci",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-49 a3.o1",
+  "join_next": {
+   "leaf": 70529,
+   "bbox": [
+    426,
+    3434,
+    496,
+    3459
+   ]
+  }
+ },
+ {
+  "leaf": 70536,
+  "bbox": [
+   2585,
+   1408,
+   2659,
+   1471
+  ],
+  "ocr": "per",
+  "reading": "per",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-50 a2.r",
+  "join_next": {
+   "leaf": 70536,
+   "bbox": [
+    1608,
+    1470,
+    1711,
+    1507
+   ]
+  }
+ },
+ {
+  "leaf": 70550,
+  "bbox": [
+   2500,
+   411,
+   2709,
+   460
+  ],
+  "ocr": "confuta-.",
+  "reading": "confuta",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-52 a2.ad3",
+  "join_next": {
+   "leaf": 70550,
+   "bbox": [
+    1609,
+    469,
+    1674,
+    500
+   ]
+  }
+ },
+ {
+  "leaf": 80071,
+  "bbox": [
+   402,
+   3039,
+   441,
+   3075
+  ],
+  "ocr": "sy",
+  "reading": "sy",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-64 a6.sc",
+  "join_next": {
+   "leaf": 80071,
+   "bbox": [
+    443,
+    3026,
+    587,
+    3075
+   ]
+  }
+ },
+ {
+  "leaf": 80091,
+  "bbox": [
+   2426,
+   2269,
+   2476,
+   2316
+  ],
+  "ocr": "ef",
+  "reading": "ef",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-66 a5.o3",
+  "join_next": {
+   "leaf": 80091,
+   "bbox": [
+    1408,
+    2317,
+    1549,
+    2365
+   ]
+  }
+ },
+ {
+  "leaf": 80115,
+  "bbox": [
+   1318,
+   1101,
+   1378,
+   1125
+  ],
+  "ocr": "su-",
+  "reading": "su",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-67 a8.sc",
+  "join_next": {
+   "leaf": 80115,
+   "bbox": [
+    312,
+    1134,
+    473,
+    1189
+   ]
+  }
+ },
+ {
+  "leaf": 80143,
+  "bbox": [
+   1063,
+   2824,
+   1128,
+   2861
+  ],
+  "ocr": "pur",
+  "reading": "pur",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-70 a4.sc",
+  "join_next": {
+   "leaf": 80143,
+   "bbox": [
+    1141,
+    2809,
+    1290,
+    2868
+   ]
+  }
+ },
+ {
+  "leaf": 80147,
+  "bbox": [
+   1124,
+   2505,
+   1166,
+   2561
+  ],
+  "ocr": "ty",
+  "reading": "ty",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-71 a3.r",
+  "join_next": {
+   "leaf": 80147,
+   "bbox": [
+    1164,
+    2510,
+    1292,
+    2557
+   ]
+  }
+ },
+ {
+  "leaf": 80164,
+  "bbox": [
+   1282,
+   1289,
+   1385,
+   1349
+  ],
+  "ocr": "Ioan.",
+  "reading": "Ioan",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-73 a3.o1",
+  "join_next": {
+   "leaf": 80164,
+   "bbox": [
+    436,
+    1398,
+    492,
+    1433
+   ]
+  }
+ },
+ {
+  "leaf": 80200,
+  "bbox": [
+   1412,
+   2371,
+   1543,
+   2397
+  ],
+  "ocr": "con-4",
+  "reading": "con",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-75 a8.r",
+  "join_next": {
+   "leaf": 80200,
+   "bbox": [
+    440,
+    2408,
+    545,
+    2448
+   ]
+  }
+ },
+ {
+  "leaf": 80200,
+  "bbox": [
+   2550,
+   2567,
+   2663,
+   2637
+  ],
+  "ocr": "po.",
+  "reading": "po",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-75 a8.r",
+  "join_next": {
+   "leaf": 80200,
+   "bbox": [
+    1557,
+    2631,
+    1726,
+    2662
+   ]
+  }
+ },
+ {
+  "leaf": 80200,
+  "bbox": [
+   2544,
+   2778,
+   2641,
+   2825
+  ],
+  "ocr": "for-'",
+  "reading": "for",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-75 a8.r",
+  "join_next": {
+   "leaf": 80200,
+   "bbox": [
+    1556,
+    2838,
+    1760,
+    2875
+   ]
+  }
+ },
+ {
+  "leaf": 80216,
+  "bbox": [
+   1396,
+   922,
+   1531,
+   947
+  ],
+  "ocr": "secun-",
+  "reading": "secun",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "iiia-76 a8.r",
+  "join_next": {
+   "leaf": 80216,
+   "bbox": [
+    468,
+    966,
+    564,
+    1003
+   ]
+  }
+ },
+ {
+  "leaf": 80472,
+  "bbox": [
+   2528,
+   749,
+   2583,
+   770
+  ],
+  "ocr": "co-",
+  "reading": "co",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "suppl-6 a3.r",
+  "join_next": {
+   "leaf": 80472,
+   "bbox": [
+    1517,
+    791,
+    1701,
+    824
+   ]
+  }
+ },
+ {
+  "leaf": 80509,
+  "bbox": [
+   963,
+   2209,
+   1107,
+   2251
+  ],
+  "ocr": "Hierony",
+  "reading": "Hierony",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "suppl-25 a2.r",
+  "join_next": {
+   "leaf": 80509,
+   "bbox": [
+    1119,
+    2203,
+    1180,
+    2255
+   ]
+  }
+ },
+ {
+  "leaf": 80629,
+  "bbox": [
+   1251,
+   1506,
+   1388,
+   1538
+  ],
+  "ocr": "congre.",
+  "reading": "congre",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "suppl-74 a9.r",
+  "join_next": {
+   "leaf": 80629,
+   "bbox": [
+    317,
+    1543,
+    410,
+    1585
+   ]
+  }
+ },
+ {
+  "leaf": 80706,
+  "bbox": [
+   2519,
+   580,
+   2591,
+   601
+  ],
+  "ocr": "mu-",
+  "reading": "ro",
+  "by": "Claude Opus 5.6 (the halves as the OCR read them)",
+  "dispute": "suppl-98 a7.ad3",
+  "join_next": {
+   "leaf": 80706,
+   "bbox": [
+    1525,
+    616,
+    1610,
+    642
+   ]
+  }
+ },
+ {
+  "leaf": 24,
+  "bbox": [
+   1211,
+   2737,
+   1296,
+   2775
+  ],
+  "ocr": "u",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-1 a1.sc"
+ },
+ {
+  "leaf": 43,
+  "bbox": [
+   2238,
+   1430,
+   2286,
+   1455
+  ],
+  "ocr": "vu",
+  "reading": "vii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-1 a10.r"
+ },
+ {
+  "leaf": 155,
+  "bbox": [
+   2407,
+   1893,
+   2428,
+   1917
+  ],
+  "ocr": "u",
+  "reading": "ii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-12 a13.sc"
+ },
+ {
+  "leaf": 229,
+  "bbox": [
+   2199,
+   3043,
+   2297,
+   3079
+  ],
+  "ocr": "7ae",
+  "reading": "vitae",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-16 a4.ad3"
+ },
+ {
+  "leaf": 245,
+  "bbox": [
+   1029,
+   493,
+   1158,
+   530
+  ],
+  "ocr": "vm",
+  "reading": "vivum",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-18 a2.r"
+ },
+ {
+  "leaf": 279,
+  "bbox": [
+   921,
+   2112,
+   944,
+   2137
+  ],
+  "ocr": "u",
+  "reading": "ii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-21 a4.o1"
+ },
+ {
+  "leaf": 289,
+  "bbox": [
+   1097,
+   2989,
+   1119,
+   3013
+  ],
+  "ocr": "u",
+  "reading": "ii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-23 a1.o4"
+ },
+ {
+  "leaf": 294,
+  "bbox": [
+   497,
+   3174,
+   610,
+   3210
+  ],
+  "ocr": "A07.",
+  "reading": "Rom.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-23 a5.o3"
+ },
+ {
+  "leaf": 294,
+  "bbox": [
+   633,
+   3185,
+   667,
+   3210
+  ],
+  "ocr": "rx",
+  "reading": "ix",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-23 a5.o3"
+ },
+ {
+  "leaf": 369,
+  "bbox": [
+   1142,
+   3164,
+   1347,
+   3201
+  ],
+  "ocr": "Damasce",
+  "reading": "Damasce",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-32 a2.sc",
+  "join_next": {
+   "leaf": 369,
+   "bbox": [
+    283,
+    3229,
+    355,
+    3253
+   ]
+  }
+ },
+ {
+  "leaf": 407,
+  "bbox": [
+   1997,
+   1219,
+   2110,
+   1254
+  ],
+  "ocr": "40mo",
+  "reading": "homo",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-37 a2.r"
+ },
+ {
+  "leaf": 420,
+  "bbox": [
+   2080,
+   335,
+   2194,
+   371
+  ],
+  "ocr": "Z5ter",
+  "reading": "Pater",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-39 a4.ad3"
+ },
+ {
+  "leaf": 445,
+  "bbox": [
+   1236,
+   2010,
+   1296,
+   2035
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-41 a3.r"
+ },
+ {
+  "leaf": 488,
+  "bbox": [
+   1167,
+   994,
+   1260,
+   1029
+  ],
+  "ocr": "Aoc",
+  "reading": "hoc",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-45 a5.ad1"
+ },
+ {
+  "leaf": 10122,
+  "bbox": [
+   958,
+   2753,
+   1037,
+   2794
+  ],
+  "ocr": "ux",
+  "reading": "lux",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-62 a3.o1"
+ },
+ {
+  "leaf": 10122,
+  "bbox": [
+   2992,
+   3134,
+   3033,
+   3162
+  ],
+  "ocr": "um",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-62 a3.r"
+ },
+ {
+  "leaf": 10228,
+  "bbox": [
+   998,
+   447,
+   1049,
+   474
+  ],
+  "ocr": "co",
+  "reading": "eo",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-76 a2.ad4"
+ },
+ {
+  "leaf": 10331,
+  "bbox": [
+   2065,
+   3706,
+   2193,
+   3747
+  ],
+  "ocr": "Am",
+  "reading": "Rom. i",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-84 a5.o2"
+ },
+ {
+  "leaf": 10529,
+  "bbox": [
+   2193,
+   3759,
+   2224,
+   3797
+  ],
+  "ocr": "s,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-111 a3.r"
+ },
+ {
+  "leaf": 20282,
+  "bbox": [
+   1216,
+   1883,
+   1400,
+   1920
+  ],
+  "ocr": "certitudi-",
+  "reading": "certitudi",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-40 a6.o1",
+  "join_next": {
+   "leaf": 20282,
+   "bbox": [
+    551,
+    1947,
+    641,
+    1972
+   ]
+  }
+ },
+ {
+  "leaf": 20330,
+  "bbox": [
+   1192,
+   469,
+   1230,
+   498
+  ],
+  "ocr": "u",
+  "reading": "ut",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-50 a1.ad2"
+ },
+ {
+  "leaf": 20392,
+  "bbox": [
+   1592,
+   2343,
+   1626,
+   2369
+  ],
+  "ocr": "s",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-59 a1.ad2"
+ },
+ {
+  "leaf": 20408,
+  "bbox": [
+   353,
+   882,
+   455,
+   970
+  ],
+  "ocr": "h",
+  "reading": "Ergo",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-61 a3.o1"
+ },
+ {
+  "leaf": 30105,
+  "bbox": [
+   520,
+   266,
+   568,
+   292
+  ],
+  "ocr": "vir",
+  "reading": "vii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-82 a3.o2"
+ },
+ {
+  "leaf": 30132,
+  "bbox": [
+   1157,
+   2006,
+   1191,
+   2031
+  ],
+  "ocr": "im",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-87 a3.sc"
+ },
+ {
+  "leaf": 30192,
+  "bbox": [
+   1222,
+   1970,
+   1393,
+   2023
+  ],
+  "ocr": "7im.15",
+  "reading": "Tim. i",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-96 a5.o1"
+ },
+ {
+  "leaf": 30222,
+  "bbox": [
+   2307,
+   2800,
+   2347,
+   2840
+  ],
+  "ocr": "im",
+  "reading": "in",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-100 a8.o2"
+ },
+ {
+  "leaf": 30242,
+  "bbox": [
+   2388,
+   1636,
+   2450,
+   1663
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-102 a4.ad1"
+ },
+ {
+  "leaf": 30252,
+  "bbox": [
+   2390,
+   2355,
+   2524,
+   2424
+  ],
+  "ocr": "purifi",
+  "reading": "purifi",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-102 a5.ad7",
+  "join_next": {
+   "leaf": 30252,
+   "bbox": [
+    1463,
+    2420,
+    1581,
+    2452
+   ]
+  }
+ },
+ {
+  "leaf": 30280,
+  "bbox": [
+   2422,
+   2024,
+   2461,
+   2050
+  ],
+  "ocr": "m",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-105 a4.ad7"
+ },
+ {
+  "leaf": 30280,
+  "bbox": [
+   2506,
+   2024,
+   2526,
+   2068
+  ],
+  "ocr": "s",
+  "reading": "mors",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-105 a4.ad7"
+ },
+ {
+  "leaf": 30282,
+  "bbox": [
+   1019,
+   2228,
+   1080,
+   2253
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-106 a2.o3"
+ },
+ {
+  "leaf": 30284,
+  "bbox": [
+   720,
+   643,
+   780,
+   667
+  ],
+  "ocr": "xui",
+  "reading": "xiii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-106 a4.o1"
+ },
+ {
+  "leaf": 30328,
+  "bbox": [
+   2453,
+   1042,
+   2546,
+   1079
+  ],
+  "ocr": "Nar.",
+  "reading": "Nat.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-111 a3.r"
+ },
+ {
+  "leaf": 40082,
+  "bbox": [
+   1423,
+   778,
+   1478,
+   813
+  ],
+  "ocr": "7u",
+  "reading": "Tu",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-2 a7.o2"
+ },
+ {
+  "leaf": 40082,
+  "bbox": [
+   1782,
+   1943,
+   1838,
+   1979
+  ],
+  "ocr": "Zu",
+  "reading": "Tu",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-2 a7.ad2"
+ },
+ {
+  "leaf": 40094,
+  "bbox": [
+   594,
+   2230,
+   705,
+   2265
+  ],
+  "ocr": "Rom",
+  "reading": "Rom. i",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-4 a3.o3"
+ },
+ {
+  "leaf": 40096,
+  "bbox": [
+   1191,
+   3076,
+   1239,
+   3101
+  ],
+  "ocr": "xu",
+  "reading": "xii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-4 a5.o4"
+ },
+ {
+  "leaf": 40098,
+  "bbox": [
+   1327,
+   1649,
+   1349,
+   1673
+  ],
+  "ocr": "u",
+  "reading": "ii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-4 a6.o1"
+ },
+ {
+  "leaf": 40110,
+  "bbox": [
+   1089,
+   3017,
+   1187,
+   3053
+  ],
+  "ocr": "vm",
+  "reading": "vii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-6 a2.o3"
+ },
+ {
+  "leaf": 40147,
+  "bbox": [
+   1255,
+   1170,
+   1291,
+   1195
+  ],
+  "ocr": "in",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-11 a2.ad3"
+ },
+ {
+  "leaf": 40169,
+  "bbox": [
+   1275,
+   3085,
+   1309,
+   3110
+  ],
+  "ocr": "u",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-16 a1.sc"
+ },
+ {
+  "leaf": 40202,
+  "bbox": [
+   2550,
+   2993,
+   2606,
+   3075
+  ],
+  "ocr": "e",
+  "reading": "ef",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-20 a4.ad2",
+  "join_next": {
+   "leaf": 40202,
+   "bbox": [
+    1542,
+    3071,
+    1720,
+    3109
+   ]
+  }
+ },
+ {
+  "leaf": 40224,
+  "bbox": [
+   1435,
+   725,
+   1469,
+   750
+  ],
+  "ocr": "im",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-24 a3.o3"
+ },
+ {
+  "leaf": 40226,
+  "bbox": [
+   503,
+   1412,
+   538,
+   1435
+  ],
+  "ocr": "1ix",
+  "reading": "ix",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-24 a5.o3"
+ },
+ {
+  "leaf": 40276,
+  "bbox": [
+   412,
+   3265,
+   481,
+   3302
+  ],
+  "ocr": "rib.",
+  "reading": "Morib.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-27 a6.o2"
+ },
+ {
+  "leaf": 40310,
+  "bbox": [
+   2219,
+   2861,
+   2254,
+   2886
+  ],
+  "ocr": "im",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-33 a1.ad1"
+ },
+ {
+  "leaf": 40325,
+  "bbox": [
+   2320,
+   1570,
+   2507,
+   1636
+  ],
+  "ocr": "detractor",
+  "reading": "detracto",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-34 a3.ad2",
+  "join_next": {
+   "leaf": 40325,
+   "bbox": [
+    1439,
+    1639,
+    1542,
+    1690
+   ]
+  }
+ },
+ {
+  "leaf": 40333,
+  "bbox": [
+   2294,
+   2300,
+   2310,
+   2324
+  ],
+  "ocr": "u",
+  "reading": "ii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-35 a1.r"
+ },
+ {
+  "leaf": 40352,
+  "bbox": [
+   2077,
+   2654,
+   2138,
+   2680
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-38 a2.o3"
+ },
+ {
+  "leaf": 40376,
+  "bbox": [
+   2470,
+   2719,
+   2587,
+   2766
+  ],
+  "ocr": "ae",
+  "reading": "vitae",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-43 a7.ad4"
+ },
+ {
+  "leaf": 40383,
+  "bbox": [
+   2134,
+   401,
+   2210,
+   432
+  ],
+  "ocr": "4ota",
+  "reading": "tota",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-44 a5.r"
+ },
+ {
+  "leaf": 40431,
+  "bbox": [
+   1729,
+   1562,
+   1775,
+   1569
+  ],
+  "ocr": "ee",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-52 a1.r"
+ },
+ {
+  "leaf": 40444,
+  "bbox": [
+   717,
+   2936,
+   839,
+   2981
+  ],
+  "ocr": "am",
+  "reading": "illam",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-54 a3.o1"
+ },
+ {
+  "leaf": 40446,
+  "bbox": [
+   935,
+   2427,
+   996,
+   2452
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-55 a1.sc"
+ },
+ {
+  "leaf": 50037,
+  "bbox": [
+   245,
+   2238,
+   321,
+   2290
+  ],
+  "ocr": "dus",
+  "reading": "ius",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-57 a2.r"
+ },
+ {
+  "leaf": 50038,
+  "bbox": [
+   1379,
+   1587,
+   1435,
+   1625
+  ],
+  "ocr": "us",
+  "reading": "ius",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-57 a3.sc"
+ },
+ {
+  "leaf": 50043,
+  "bbox": [
+   2379,
+   2510,
+   2440,
+   2534
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-58 a3.ad1"
+ },
+ {
+  "leaf": 50053,
+  "bbox": [
+   1214,
+   1396,
+   1314,
+   1434
+  ],
+  "ocr": "Dici",
+  "reading": "Dici",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-59 a1.o1",
+  "join_next": {
+   "leaf": 50053,
+   "bbox": [
+    459,
+    1444,
+    533,
+    1493
+   ]
+  }
+ },
+ {
+  "leaf": 50098,
+  "bbox": [
+   1099,
+   1650,
+   1212,
+   1685
+  ],
+  "ocr": "Pror.",
+  "reading": "Prov.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-63 a4.sc"
+ },
+ {
+  "leaf": 50098,
+  "bbox": [
+   1234,
+   1660,
+   1319,
+   1685
+  ],
+  "ocr": "xvm",
+  "reading": "xviii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-63 a4.sc"
+ },
+ {
+  "leaf": 50100,
+  "bbox": [
+   2073,
+   2668,
+   2222,
+   2714
+  ],
+  "ocr": "mo0",
+  "reading": "Homo",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-64 a2.ad3"
+ },
+ {
+  "leaf": 50128,
+  "bbox": [
+   624,
+   1781,
+   675,
+   1806
+  ],
+  "ocr": "um",
+  "reading": "xiii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-67 a1.o1"
+ },
+ {
+  "leaf": 50139,
+  "bbox": [
+   1325,
+   1733,
+   1360,
+   1758
+  ],
+  "ocr": "ur",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-68 a4.o1"
+ },
+ {
+  "leaf": 50141,
+  "bbox": [
+   747,
+   2827,
+   875,
+   2864
+  ],
+  "ocr": "o7nia",
+  "reading": "omnia",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-69 a1.sc"
+ },
+ {
+  "leaf": 50157,
+  "bbox": [
+   830,
+   1116,
+   866,
+   1143
+  ],
+  "ocr": "ur",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-71 a3.o2"
+ },
+ {
+  "leaf": 50161,
+  "bbox": [
+   935,
+   1269,
+   1045,
+   1315
+  ],
+  "ocr": "stuti",
+  "reading": "stulti",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-72 a2.o2"
+ },
+ {
+  "leaf": 50166,
+  "bbox": [
+   2260,
+   524,
+   2295,
+   550
+  ],
+  "ocr": "u",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-73 a2.ad2"
+ },
+ {
+  "leaf": 50171,
+  "bbox": [
+   591,
+   1415,
+   653,
+   1440
+  ],
+  "ocr": "bro",
+  "reading": "libro",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-74 a1.o1"
+ },
+ {
+  "leaf": 50230,
+  "bbox": [
+   1295,
+   3197,
+   1351,
+   3233
+  ],
+  "ocr": "7u",
+  "reading": "Tu",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-83 a7.o3"
+ },
+ {
+  "leaf": 50230,
+  "bbox": [
+   1166,
+   3208,
+   1215,
+   3233
+  ],
+  "ocr": "vir",
+  "reading": "vii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-83 a7.o3"
+ },
+ {
+  "leaf": 50242,
+  "bbox": [
+   2540,
+   3278,
+   2577,
+   3315
+  ],
+  "ocr": "Z",
+  "reading": "in",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-83 a17.r"
+ },
+ {
+  "leaf": 50271,
+  "bbox": [
+   1013,
+   790,
+   1050,
+   826
+  ],
+  "ocr": "im",
+  "reading": "in",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-88 a2.ad2"
+ },
+ {
+  "leaf": 50286,
+  "bbox": [
+   1619,
+   1743,
+   1755,
+   1803
+  ],
+  "ocr": "um",
+  "reading": "votum",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-88 a7.ad3"
+ },
+ {
+  "leaf": 50306,
+  "bbox": [
+   1334,
+   1800,
+   1412,
+   1872
+  ],
+  "ocr": "po",
+  "reading": "Do",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-89 a2.sc",
+  "join_next": {
+   "leaf": 50306,
+   "bbox": [
+    348,
+    1889,
+    493,
+    1925
+   ]
+  }
+ },
+ {
+  "leaf": 50327,
+  "bbox": [
+   969,
+   1925,
+   985,
+   1956
+  ],
+  "ocr": "b",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-91 a2.o3"
+ },
+ {
+  "leaf": 50327,
+  "bbox": [
+   1729,
+   3195,
+   1836,
+   3232
+  ],
+  "ocr": "Po/r.",
+  "reading": "Polit.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-91 a2.ad4"
+ },
+ {
+  "leaf": 50381,
+  "bbox": [
+   1135,
+   2982,
+   1258,
+   3019
+  ],
+  "ocr": "7.ess.",
+  "reading": "Thess.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-99 a4.o3"
+ },
+ {
+  "leaf": 50381,
+  "bbox": [
+   1281,
+   2995,
+   1304,
+   3019
+  ],
+  "ocr": "u",
+  "reading": "ii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-99 a4.o3"
+ },
+ {
+  "leaf": 50387,
+  "bbox": [
+   2337,
+   1373,
+   2461,
+   1408
+  ],
+  "ocr": "7ess.",
+  "reading": "Thess.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-100 a2.ad4"
+ },
+ {
+  "leaf": 50410,
+  "bbox": [
+   2459,
+   1689,
+   2539,
+   1707
+  ],
+  "ocr": "exce",
+  "reading": "excel",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-103 a2.r",
+  "join_next": {
+   "leaf": 50410,
+   "bbox": [
+    1510,
+    1727,
+    1646,
+    1764
+   ]
+  }
+ },
+ {
+  "leaf": 50411,
+  "bbox": [
+   1145,
+   1641,
+   1167,
+   1666
+  ],
+  "ocr": "u",
+  "reading": "ii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-103 a3.o3"
+ },
+ {
+  "leaf": 50421,
+  "bbox": [
+   376,
+   3206,
+   469,
+   3286
+  ],
+  "ocr": "s",
+  "reading": "per",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-104 a5.o1"
+ },
+ {
+  "leaf": 50429,
+  "bbox": [
+   347,
+   1423,
+   416,
+   1459
+  ],
+  "ocr": "Er",
+  "reading": "Et",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-106 a2.o2"
+ },
+ {
+  "leaf": 50440,
+  "bbox": [
+   2527,
+   2607,
+   2608,
+   2696
+  ],
+  "ocr": "du6",
+  "reading": "duo",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-107 a4.r"
+ },
+ {
+  "leaf": 50442,
+  "bbox": [
+   1669,
+   2645,
+   1730,
+   2670
+  ],
+  "ocr": "xiu",
+  "reading": "xiii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-108 a1.ad1"
+ },
+ {
+  "leaf": 50453,
+  "bbox": [
+   305,
+   2014,
+   393,
+   2051
+  ],
+  "ocr": "rita",
+  "reading": "vita",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-110 a1.o2"
+ },
+ {
+  "leaf": 50467,
+  "bbox": [
+   883,
+   359,
+   947,
+   383
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-112 a1.ad3"
+ },
+ {
+  "leaf": 60146,
+  "bbox": [
+   1061,
+   1042,
+   1098,
+   1079
+  ],
+  "ocr": "im",
+  "reading": "in",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-136 a4.o1"
+ },
+ {
+  "leaf": 60198,
+  "bbox": [
+   641,
+   943,
+   675,
+   967
+  ],
+  "ocr": "ir",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-147 a3.ad1"
+ },
+ {
+  "leaf": 60200,
+  "bbox": [
+   932,
+   3404,
+   967,
+   3430
+  ],
+  "ocr": "1ix",
+  "reading": "ix",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-147 a4.o4"
+ },
+ {
+  "leaf": 60254,
+  "bbox": [
+   1400,
+   639,
+   1488,
+   675
+  ],
+  "ocr": "rita",
+  "reading": "vita",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-153 a5.ad2"
+ },
+ {
+  "leaf": 60267,
+  "bbox": [
+   631,
+   1589,
+   748,
+   1629
+  ],
+  "ocr": "stullis",
+  "reading": "stultis",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-154 a4.o1"
+ },
+ {
+  "leaf": 60311,
+  "bbox": [
+   1696,
+   2436,
+   1809,
+   2472
+  ],
+  "ocr": "A0mo",
+  "reading": "homo",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-157 a3.ad3"
+ },
+ {
+  "leaf": 60314,
+  "bbox": [
+   1192,
+   2746,
+   1300,
+   2795
+  ],
+  "ocr": "Aea",
+  "reading": "Mea",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-158 a1.o3"
+ },
+ {
+  "leaf": 60314,
+  "bbox": [
+   1023,
+   2757,
+   1119,
+   2782
+  ],
+  "ocr": "xxxu",
+  "reading": "xxxii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-158 a1.o3"
+ },
+ {
+  "leaf": 60322,
+  "bbox": [
+   2069,
+   543,
+   2106,
+   579
+  ],
+  "ocr": "im",
+  "reading": "in",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-158 a5.ad3"
+ },
+ {
+  "leaf": 60349,
+  "bbox": [
+   807,
+   1010,
+   848,
+   1040
+  ],
+  "ocr": "u",
+  "reading": "ut",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-161 a6.o1"
+ },
+ {
+  "leaf": 60360,
+  "bbox": [
+   2035,
+   1253,
+   2076,
+   1284
+  ],
+  "ocr": "u",
+  "reading": "ut",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-162 a4.ad4"
+ },
+ {
+  "leaf": 60373,
+  "bbox": [
+   1309,
+   3368,
+   1371,
+   3414
+  ],
+  "ocr": "u",
+  "reading": "ii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-163 a4.o1"
+ },
+ {
+  "leaf": 60376,
+  "bbox": [
+   1264,
+   1772,
+   1357,
+   1809
+  ],
+  "ocr": "defi-",
+  "reading": "defi",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-164 a1.o1",
+  "join_next": {
+   "leaf": 60376,
+   "bbox": [
+    286,
+    1832,
+    427,
+    1861
+   ]
+  }
+ },
+ {
+  "leaf": 60376,
+  "bbox": [
+   545,
+   1824,
+   650,
+   1846
+  ],
+  "ocr": "la",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-164 a1.o1",
+  "margin": true
+ },
+ {
+  "leaf": 60383,
+  "bbox": [
+   1178,
+   910,
+   1281,
+   940
+  ],
+  "ocr": "ctore",
+  "reading": "Pectore",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-165 a2.ad4"
+ },
+ {
+  "leaf": 60387,
+  "bbox": [
+   1534,
+   2563,
+   1596,
+   2588
+  ],
+  "ocr": "vit",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-167 a1.r"
+ },
+ {
+  "leaf": 60393,
+  "bbox": [
+   1958,
+   1899,
+   2017,
+   1924
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-168 a2.ad1"
+ },
+ {
+  "leaf": 60393,
+  "bbox": [
+   1822,
+   1889,
+   1935,
+   1924
+  ],
+  "ocr": "Pror.",
+  "reading": "Prov.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-168 a2.ad1"
+ },
+ {
+  "leaf": 60459,
+  "bbox": [
+   1218,
+   2367,
+   1342,
+   2417
+  ],
+  "ocr": "s774",
+  "reading": "signa",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-178 a1.o3"
+ },
+ {
+  "leaf": 60487,
+  "bbox": [
+   372,
+   3311,
+   409,
+   3336
+  ],
+  "ocr": "vr",
+  "reading": "vi",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-183 a1.sc"
+ },
+ {
+  "leaf": 60505,
+  "bbox": [
+   1925,
+   1535,
+   1961,
+   1571
+  ],
+  "ocr": "im",
+  "reading": "in",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-184 a8.ad4"
+ },
+ {
+  "leaf": 60548,
+  "bbox": [
+   448,
+   1662,
+   556,
+   1708
+  ],
+  "ocr": "SVII",
+  "reading": "VII",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-187 a1.o1"
+ },
+ {
+  "leaf": 60548,
+  "bbox": [
+   587,
+   1674,
+   650,
+   1710
+  ],
+  "ocr": "qu",
+  "reading": "qu. i",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-187 a1.o1"
+ },
+ {
+  "leaf": 60551,
+  "bbox": [
+   1186,
+   2734,
+   1310,
+   2770
+  ],
+  "ocr": "7ess.",
+  "reading": "Thess.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-187 a3.o1"
+ },
+ {
+  "leaf": 60553,
+  "bbox": [
+   1089,
+   1809,
+   1213,
+   1845
+  ],
+  "ocr": "77ess.",
+  "reading": "Thess.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-187 a3.ad1"
+ },
+ {
+  "leaf": 60553,
+  "bbox": [
+   1236,
+   1819,
+   1271,
+   1844
+  ],
+  "ocr": "ui",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-187 a3.ad1"
+ },
+ {
+  "leaf": 60553,
+  "bbox": [
+   2004,
+   2725,
+   2026,
+   2750
+  ],
+  "ocr": "u",
+  "reading": "ii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-187 a3.ad3"
+ },
+ {
+  "leaf": 60565,
+  "bbox": [
+   2138,
+   2088,
+   2175,
+   2124
+  ],
+  "ocr": "im",
+  "reading": "in",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-188 a2.ad3"
+ },
+ {
+  "leaf": 60565,
+  "bbox": [
+   2053,
+   2087,
+   2111,
+   2123
+  ],
+  "ocr": "E",
+  "reading": "Hi",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-188 a2.ad3"
+ },
+ {
+  "leaf": 60573,
+  "bbox": [
+   1462,
+   2371,
+   1501,
+   2402
+  ],
+  "ocr": "u",
+  "reading": "ut",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-188 a7.r"
+ },
+ {
+  "leaf": 60582,
+  "bbox": [
+   2170,
+   2043,
+   2205,
+   2078
+  ],
+  "ocr": "s7",
+  "reading": "si",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-189 a3.ad1"
+ },
+ {
+  "leaf": 60592,
+  "bbox": [
+   2077,
+   997,
+   2126,
+   1033
+  ],
+  "ocr": "um",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-189 a8.ad2"
+ },
+ {
+  "leaf": 60592,
+  "bbox": [
+   658,
+   2250,
+   701,
+   2276
+  ],
+  "ocr": "rr",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-189 a8.ad3"
+ },
+ {
+  "leaf": 60595,
+  "bbox": [
+   1071,
+   2114,
+   1196,
+   2150
+  ],
+  "ocr": "77ess.",
+  "reading": "Thess.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-189 a10.ad1"
+ },
+ {
+  "leaf": 70126,
+  "bbox": [
+   1948,
+   495,
+   2005,
+   520
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-3 a8.r"
+ },
+ {
+  "leaf": 70126,
+  "bbox": [
+   2094,
+   484,
+   2183,
+   520
+  ],
+  "ocr": "Fili",
+  "reading": "Filii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-3 a8.r"
+ },
+ {
+  "leaf": 70137,
+  "bbox": [
+   483,
+   1343,
+   515,
+   1375
+  ],
+  "ocr": "el",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-4 a3.o1"
+ },
+ {
+  "leaf": 70166,
+  "bbox": [
+   1237,
+   2385,
+   1292,
+   2410
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-7 a4.sc"
+ },
+ {
+  "leaf": 70182,
+  "bbox": [
+   843,
+   3069,
+   888,
+   3093
+  ],
+  "ocr": "xu",
+  "reading": "xii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-8 a1.r"
+ },
+ {
+  "leaf": 70182,
+  "bbox": [
+   1155,
+   3068,
+   1200,
+   3092
+  ],
+  "ocr": "xu",
+  "reading": "xii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-8 a1.r"
+ },
+ {
+  "leaf": 70241,
+  "bbox": [
+   1253,
+   3244,
+   1310,
+   3269
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-15 a1.sc"
+ },
+ {
+  "leaf": 70242,
+  "bbox": [
+   2454,
+   1266,
+   2514,
+   1292
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-15 a1.ad4"
+ },
+ {
+  "leaf": 70269,
+  "bbox": [
+   1164,
+   469,
+   1337,
+   519
+  ],
+  "ocr": "incoepe",
+  "reading": "incoepe",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-16 a9.r",
+  "join_next": {
+   "leaf": 70269,
+   "bbox": [
+    281,
+    528,
+    347,
+    568
+   ]
+  }
+ },
+ {
+  "leaf": 70310,
+  "bbox": [
+   2345,
+   3092,
+   2403,
+   3119
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-21 a4.r"
+ },
+ {
+  "leaf": 70321,
+  "bbox": [
+   549,
+   3023,
+   606,
+   3048
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-23 a2.sc"
+ },
+ {
+  "leaf": 70322,
+  "bbox": [
+   2153,
+   3215,
+   2211,
+   3240
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-23 a3.r"
+ },
+ {
+  "leaf": 70329,
+  "bbox": [
+   919,
+   2570,
+   975,
+   2595
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-24 a3.o2"
+ },
+ {
+  "leaf": 70341,
+  "bbox": [
+   478,
+   2686,
+   536,
+   2710
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-26 a1.o3"
+ },
+ {
+  "leaf": 70362,
+  "bbox": [
+   1396,
+   2307,
+   1453,
+   2332
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-28 a3.o4"
+ },
+ {
+  "leaf": 70363,
+  "bbox": [
+   581,
+   1684,
+   619,
+   1714
+  ],
+  "ocr": "u",
+  "reading": "ut",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-28 a3.ad3"
+ },
+ {
+  "leaf": 70389,
+  "bbox": [
+   343,
+   3025,
+   363,
+   3051
+  ],
+  "ocr": "s",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-32 a1.sc"
+ },
+ {
+  "leaf": 70410,
+  "bbox": [
+   2570,
+   2230,
+   2598,
+   2295
+  ],
+  "ocr": "h",
+  "reading": "homo",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-35 a3.ad2"
+ },
+ {
+  "leaf": 70416,
+  "bbox": [
+   2651,
+   2770,
+   2654,
+   2813
+  ],
+  "ocr": "o",
+  "reading": "oc",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-35 a6.o3",
+  "join_next": {
+   "leaf": 70416,
+   "bbox": [
+    1636,
+    2825,
+    1853,
+    2854
+   ]
+  }
+ },
+ {
+  "leaf": 70417,
+  "bbox": [
+   301,
+   723,
+   356,
+   762
+  ],
+  "ocr": "s",
+  "reading": "paries",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-35 a6.ad1"
+ },
+ {
+  "leaf": 70420,
+  "bbox": [
+   1628,
+   2782,
+   1718,
+   2821
+  ],
+  "ocr": "tem",
+  "reading": "salutem",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-36 a1.ad2"
+ },
+ {
+  "leaf": 70433,
+  "bbox": [
+   707,
+   1054,
+   764,
+   1079
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-37 a2.o1"
+ },
+ {
+  "leaf": 70433,
+  "bbox": [
+   801,
+   3094,
+   933,
+   3196
+  ],
+  "ocr": "s",
+  "reading": "patris",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-37 a2.r"
+ },
+ {
+  "leaf": 70438,
+  "bbox": [
+   2528,
+   1261,
+   2577,
+   1309
+  ],
+  "ocr": "ba",
+  "reading": "baptizo",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-38 a2.ad1"
+ },
+ {
+  "leaf": 70438,
+  "bbox": [
+   2506,
+   1612,
+   2511,
+   1622
+  ],
+  "ocr": "e",
+  "reading": "emunda",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-38 a2.ad1",
+  "join_next": {
+   "leaf": 70438,
+   "bbox": [
+    1609,
+    1628,
+    1768,
+    1692
+   ]
+  }
+ },
+ {
+  "leaf": 70440,
+  "bbox": [
+   2533,
+   1255,
+   2594,
+   1310
+  ],
+  "ocr": "dig",
+  "reading": "dignio",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-38 a4.r",
+  "join_next": {
+   "leaf": 70440,
+   "bbox": [
+    1609,
+    1323,
+    1688,
+    1349
+   ]
+  }
+ },
+ {
+  "leaf": 70444,
+  "bbox": [
+   2467,
+   1806,
+   2546,
+   1852
+  ],
+  "ocr": "Na7",
+  "reading": "Nazianze",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a1.r",
+  "join_next": {
+   "leaf": 70444,
+   "bbox": [
+    1611,
+    1875,
+    1685,
+    1900
+   ]
+  }
+ },
+ {
+  "leaf": 70444,
+  "bbox": [
+   2424,
+   2392,
+   2519,
+   2459
+  ],
+  "ocr": "ablu",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a1.ad1"
+ },
+ {
+  "leaf": 70444,
+  "bbox": [
+   2520,
+   2397,
+   2574,
+   2423
+  ],
+  "ocr": "ere",
+  "reading": "ablueret, si",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a1.ad1",
+  "join_next": {
+   "leaf": 70444,
+   "bbox": [
+    1612,
+    2451,
+    1676,
+    2481
+   ]
+  }
+ },
+ {
+  "leaf": 70448,
+  "bbox": [
+   2502,
+   708,
+   2570,
+   769
+  ],
+  "ocr": "spi",
+  "reading": "spiritua",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a5.ad2",
+  "join_next": {
+   "leaf": 70448,
+   "bbox": [
+    1611,
+    774,
+    1713,
+    810
+   ]
+  }
+ },
+ {
+  "leaf": 70448,
+  "bbox": [
+   1617,
+   1717,
+   1767,
+   1756
+  ],
+  "ocr": "sionem",
+  "reading": "visionem",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a5.ad2"
+ },
+ {
+  "leaf": 70448,
+  "bbox": [
+   1619,
+   2352,
+   1723,
+   2389
+  ],
+  "ocr": "tione",
+  "reading": "apertione",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a5.ad3"
+ },
+ {
+  "leaf": 70449,
+  "bbox": [
+   1148,
+   3287,
+   1263,
+   3358
+  ],
+  "ocr": "bapti",
+  "reading": "bapti",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a6.ad1",
+  "join_next": {
+   "leaf": 70449,
+   "bbox": [
+    257,
+    3360,
+    346,
+    3432
+   ]
+  }
+ },
+ {
+  "leaf": 70450,
+  "bbox": [
+   1606,
+   1474,
+   1695,
+   1500
+  ],
+  "ocr": "rum",
+  "reading": "eorum",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a6.ad4"
+ },
+ {
+  "leaf": 70450,
+  "bbox": [
+   2484,
+   3473,
+   2531,
+   3506
+  ],
+  "ocr": "co",
+  "reading": "corporali",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a7.o1"
+ },
+ {
+  "leaf": 70452,
+  "bbox": [
+   2515,
+   549,
+   2538,
+   574
+  ],
+  "ocr": "s",
+  "reading": "speciem",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a8.ad2"
+ },
+ {
+  "leaf": 70452,
+  "bbox": [
+   2172,
+   1853,
+   2265,
+   1892
+  ],
+  "ocr": "illud",
+  "reading": "illud Rom.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a8.ad3"
+ },
+ {
+  "leaf": 70452,
+  "bbox": [
+   2422,
+   1853,
+   2519,
+   1899
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a8.ad3"
+ },
+ {
+  "leaf": 70452,
+  "bbox": [
+   2434,
+   2156,
+   2486,
+   2224
+  ],
+  "ocr": "co",
+  "reading": "cognoscere",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a8.ad3",
+  "join_next": {
+   "leaf": 70452,
+   "bbox": [
+    1616,
+    2233,
+    1709,
+    2268
+   ]
+  }
+ },
+ {
+  "leaf": 70452,
+  "bbox": [
+   2353,
+   2223,
+   2435,
+   2261
+  ],
+  "ocr": "cael",
+  "reading": "caelestibus par",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a8.ad3",
+  "join_next": {
+   "leaf": 70452,
+   "bbox": [
+    1615,
+    2276,
+    1710,
+    2312
+   ]
+  }
+ },
+ {
+  "leaf": 70456,
+  "bbox": [
+   1345,
+   2076,
+   1448,
+   2113
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-40 a3.sc"
+ },
+ {
+  "leaf": 70462,
+  "bbox": [
+   1966,
+   1197,
+   2202,
+   1310
+  ],
+  "ocr": "r",
+  "reading": "dicitur, Act. i",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-41 a3.ad1"
+ },
+ {
+  "leaf": 70462,
+  "bbox": [
+   2402,
+   1194,
+   2530,
+   1289
+  ],
+  "ocr": "od",
+  "reading": "quod",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-41 a3.ad1"
+ },
+ {
+  "leaf": 70462,
+  "bbox": [
+   2483,
+   1876,
+   2507,
+   1951
+  ],
+  "ocr": "s",
+  "reading": "sed post",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-41 a3.ad2"
+ },
+ {
+  "leaf": 70462,
+  "bbox": [
+   2474,
+   2740,
+   2524,
+   2765
+  ],
+  "ocr": "Ma",
+  "reading": "Matthaeus",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-41 a3.ad2"
+ },
+ {
+  "leaf": 70464,
+  "bbox": [
+   2423,
+   1407,
+   2516,
+   1445
+  ],
+  "ocr": "ma",
+  "reading": "manifestum",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-41 a4.ad5"
+ },
+ {
+  "leaf": 70464,
+  "bbox": [
+   2242,
+   1363,
+   2322,
+   1471
+  ],
+  "ocr": "fact",
+  "reading": "facta esse",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-41 a4.ad5"
+ },
+ {
+  "leaf": 70464,
+  "bbox": [
+   2442,
+   2048,
+   2467,
+   2075
+  ],
+  "ocr": "a",
+  "reading": "autem iniu",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-41 a4.ad6",
+  "join_next": {
+   "leaf": 70464,
+   "bbox": [
+    1631,
+    2086,
+    1722,
+    2141
+   ]
+  }
+ },
+ {
+  "leaf": 70469,
+  "bbox": [
+   236,
+   1121,
+   291,
+   1155
+  ],
+  "ocr": "ae",
+  "reading": "quae",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-42 a3.r"
+ },
+ {
+  "leaf": 70470,
+  "bbox": [
+   2587,
+   3040,
+   2615,
+   3125
+  ],
+  "ocr": "A",
+  "reading": "Apo",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-42 a4.ad2",
+  "join_next": {
+   "leaf": 70470,
+   "bbox": [
+    1629,
+    3106,
+    1747,
+    3143
+   ]
+  }
+ },
+ {
+  "leaf": 70473,
+  "bbox": [
+   1161,
+   1541,
+   1260,
+   1578
+  ],
+  "ocr": "mul",
+  "reading": "mul",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-43 a2.o2",
+  "join_next": {
+   "leaf": 70473,
+   "bbox": [
+    282,
+    1595,
+    430,
+    1633
+   ]
+  }
+ },
+ {
+  "leaf": 70473,
+  "bbox": [
+   282,
+   1595,
+   430,
+   1633
+  ],
+  "ocr": "catione",
+  "reading": "tiplicatione",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-43 a2.o2"
+ },
+ {
+  "leaf": 70480,
+  "bbox": [
+   2468,
+   1376,
+   2542,
+   1415
+  ],
+  "ocr": "sup",
+  "reading": "supernatu",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-44 a2.ad2",
+  "join_next": {
+   "leaf": 70480,
+   "bbox": [
+    1633,
+    1416,
+    1758,
+    1454
+   ]
+  }
+ },
+ {
+  "leaf": 70480,
+  "bbox": [
+   2568,
+   2570,
+   2618,
+   2634
+  ],
+  "ocr": "or",
+  "reading": "orien",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-44 a2.ad2",
+  "join_next": {
+   "leaf": 70480,
+   "bbox": [
+    1633,
+    2641,
+    1724,
+    2679
+   ]
+  }
+ },
+ {
+  "leaf": 70482,
+  "bbox": [
+   1628,
+   1887,
+   1709,
+   1923
+  ],
+  "ocr": "tatis",
+  "reading": "divinitatis",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-44 a3.ad1"
+ },
+ {
+  "leaf": 70482,
+  "bbox": [
+   2552,
+   2794,
+   2626,
+   2827
+  ],
+  "ocr": "con",
+  "reading": "consti",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-44 a3.ad1",
+  "join_next": {
+   "leaf": 70482,
+   "bbox": [
+    1626,
+    2841,
+    1740,
+    2882
+   ]
+  }
+ },
+ {
+  "leaf": 70486,
+  "bbox": [
+   2490,
+   3048,
+   2545,
+   3087
+  ],
+  "ocr": "qu",
+  "reading": "quantum",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-45 a2.ad1"
+ },
+ {
+  "leaf": 70488,
+  "bbox": [
+   1617,
+   1141,
+   1812,
+   1178
+  ],
+  "ocr": "scendente",
+  "reading": "descendente",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-45 a3.ad2"
+ },
+ {
+  "leaf": 70496,
+  "bbox": [
+   2482,
+   1628,
+   2584,
+   1682
+  ],
+  "ocr": "Dam",
+  "reading": "Damasce",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-46 a4.ad1",
+  "join_next": {
+   "leaf": 70496,
+   "bbox": [
+    1615,
+    1694,
+    1690,
+    1720
+   ]
+  }
+ },
+ {
+  "leaf": 70504,
+  "bbox": [
+   2525,
+   1010,
+   2586,
+   1039
+  ],
+  "ocr": "all",
+  "reading": "alliga",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-46 a9.ad1",
+  "join_next": {
+   "leaf": 70504,
+   "bbox": [
+    1601,
+    1050,
+    1694,
+    1098
+   ]
+  }
+ },
+ {
+  "leaf": 70523,
+  "bbox": [
+   783,
+   422,
+   840,
+   448
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-48 a4.r"
+ },
+ {
+  "leaf": 70528,
+  "bbox": [
+   2436,
+   569,
+   2471,
+   595
+  ],
+  "ocr": "um",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-49 a1.ad5"
+ },
+ {
+  "leaf": 70528,
+  "bbox": [
+   2573,
+   2211,
+   2592,
+   2238
+  ],
+  "ocr": "s",
+  "reading": "sedu",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-49 a2.o3",
+  "join_next": {
+   "leaf": 70528,
+   "bbox": [
+    1613,
+    2250,
+    1733,
+    2286
+   ]
+  }
+ },
+ {
+  "leaf": 70528,
+  "bbox": [
+   2604,
+   3207,
+   2631,
+   3249
+  ],
+  "ocr": "h",
+  "reading": "ho",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-49 a2.r",
+  "join_next": {
+   "leaf": 70528,
+   "bbox": [
+    1611,
+    3257,
+    1758,
+    3294
+   ]
+  }
+ },
+ {
+  "leaf": 70530,
+  "bbox": [
+   2186,
+   1740,
+   2244,
+   1765
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-49 a3.ad3"
+ },
+ {
+  "leaf": 70536,
+  "bbox": [
+   1610,
+   2430,
+   1672,
+   2459
+  ],
+  "ocr": "tur",
+  "reading": "dicitur",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-50 a2.ad2"
+ },
+ {
+  "leaf": 70544,
+  "bbox": [
+   1422,
+   2619,
+   1470,
+   2655
+  ],
+  "ocr": "Ef",
+  "reading": "Et",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-51 a2.sc"
+ },
+ {
+  "leaf": 70544,
+  "bbox": [
+   1598,
+   783,
+   1655,
+   813
+  ],
+  "ocr": "tra",
+  "reading": "contra",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-51 a2.ad1"
+ },
+ {
+  "leaf": 70544,
+  "bbox": [
+   1608,
+   1671,
+   1712,
+   1719
+  ],
+  "ocr": "tiam",
+  "reading": "poenitentiam",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-51 a2.ad2"
+ },
+ {
+  "leaf": 70546,
+  "bbox": [
+   2469,
+   2582,
+   2494,
+   2608
+  ],
+  "ocr": "u",
+  "reading": "usque ad",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-51 a4.ad1"
+ },
+ {
+  "leaf": 70554,
+  "bbox": [
+   2506,
+   1363,
+   2545,
+   1406
+  ],
+  "ocr": "ho",
+  "reading": "hoc est",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-52 a5.r"
+ },
+ {
+  "leaf": 70562,
+  "bbox": [
+   1046,
+   528,
+   1103,
+   559
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-53 a3.r"
+ },
+ {
+  "leaf": 70580,
+  "bbox": [
+   2611,
+   2961,
+   2673,
+   2987
+  ],
+  "ocr": "ae",
+  "reading": "ae",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-56 a1.r",
+  "join_next": {
+   "leaf": 70580,
+   "bbox": [
+    1592,
+    2983,
+    1700,
+    3042
+   ]
+  }
+ },
+ {
+  "leaf": 70588,
+  "bbox": [
+   2535,
+   2369,
+   2571,
+   2430
+  ],
+  "ocr": "h",
+  "reading": "habet",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-57 a4.ad4"
+ },
+ {
+  "leaf": 70592,
+  "bbox": [
+   1469,
+   1580,
+   1516,
+   1618
+  ],
+  "ocr": "si",
+  "reading": "si",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-58 a1.o1",
+  "join_next": {
+   "leaf": 70592,
+   "bbox": [
+    622,
+    1628,
+    783,
+    1674
+   ]
+  }
+ },
+ {
+  "leaf": 70596,
+  "bbox": [
+   704,
+   466,
+   761,
+   491
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-58 a4.ad1"
+ },
+ {
+  "leaf": 70602,
+  "bbox": [
+   1766,
+   1781,
+   1804,
+   1816
+  ],
+  "ocr": "im",
+  "reading": "in",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-59 a5.ad2"
+ },
+ {
+  "leaf": 80030,
+  "bbox": [
+   2152,
+   2823,
+   2210,
+   2848
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-60 a4.r"
+ },
+ {
+  "leaf": 80051,
+  "bbox": [
+   2401,
+   1724,
+   2432,
+   1748
+  ],
+  "ocr": "um",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-62 a5.ad2"
+ },
+ {
+  "leaf": 80124,
+  "bbox": [
+   2144,
+   2177,
+   2177,
+   2202
+  ],
+  "ocr": "um",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-68 a8.r"
+ },
+ {
+  "leaf": 80132,
+  "bbox": [
+   444,
+   1972,
+   502,
+   1997
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-69 a3.r"
+ },
+ {
+  "leaf": 80289,
+  "bbox": [
+   255,
+   3205,
+   299,
+   3264
+  ],
+  "ocr": "u:",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-82 a6.o3"
+ },
+ {
+  "leaf": 80301,
+  "bbox": [
+   2336,
+   2365,
+   2394,
+   2389
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-83 a4.r"
+ },
+ {
+  "leaf": 80343,
+  "bbox": [
+   458,
+   1795,
+   492,
+   1820
+  ],
+  "ocr": "u",
+  "reading": "iii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-87 a3.o3"
+ },
+ {
+  "leaf": 80351,
+  "bbox": [
+   1010,
+   2798,
+   1068,
+   2822
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-89 a1.sc"
+ },
+ {
+  "leaf": 80463,
+  "bbox": [
+   1424,
+   1655,
+   1432,
+   1675
+  ],
+  "ocr": "s",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-1 a1.r"
+ },
+ {
+  "leaf": 80494,
+  "bbox": [
+   264,
+   2562,
+   371,
+   2604
+  ],
+  "ocr": "Ord.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-17 a1.r"
+ },
+ {
+  "leaf": 80494,
+  "bbox": [
+   350,
+   2557,
+   385,
+   2608
+  ],
+  "ocr": "et",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-17 a1.r"
+ },
+ {
+  "leaf": 80521,
+  "bbox": [
+   2359,
+   409,
+   2536,
+   431
+  ],
+  "ocr": "sacramen",
+  "reading": "sacramentum",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-33 a1.o1"
+ },
+ {
+  "leaf": 80521,
+  "bbox": [
+   1475,
+   410,
+   1608,
+   472
+  ],
+  "ocr": "Am",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-33 a1.o1"
+ },
+ {
+  "leaf": 80558,
+  "bbox": [
+   403,
+   2097,
+   705,
+   2159
+  ],
+  "ocr": "Am",
+  "reading": "matrimonium",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-51 a2.o1"
+ },
+ {
+  "leaf": 80575,
+  "bbox": [
+   1342,
+   2010,
+   1397,
+   2030
+  ],
+  "ocr": "an",
+  "reading": "an",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-57 a1.o3",
+  "join_next": {
+   "leaf": 80575,
+   "bbox": [
+    323,
+    2045,
+    374,
+    2075
+   ]
+  }
+ },
+ {
+  "leaf": 80581,
+  "bbox": [
+   2382,
+   2763,
+   2426,
+   2784
+  ],
+  "ocr": "vm",
+  "reading": "vii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-59 a4.sc"
+ },
+ {
+  "leaf": 80608,
+  "bbox": [
+   1485,
+   446,
+   1494,
+   466
+  ],
+  "ocr": "s",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-70 a1.ad6"
+ },
+ {
+  "leaf": 80614,
+  "bbox": [
+   2435,
+   792,
+   2565,
+   824
+  ],
+  "ocr": "confor-",
+  "reading": "confor",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-71 a5.r",
+  "join_next": {
+   "leaf": 80614,
+   "bbox": [
+    1494,
+    844,
+    1612,
+    869
+   ]
+  }
+ },
+ {
+  "leaf": 80615,
+  "bbox": [
+   960,
+   3088,
+   1004,
+   3109
+  ],
+  "ocr": "vrr",
+  "reading": "vii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-71 a6.sc2"
+ },
+ {
+  "leaf": 80626,
+  "bbox": [
+   2281,
+   1800,
+   2335,
+   1826
+  ],
+  "ocr": "vm",
+  "reading": "vii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-74 a5.sc"
+ },
+ {
+  "leaf": 80628,
+  "bbox": [
+   520,
+   1807,
+   576,
+   1828
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-74 a7.r"
+ },
+ {
+  "leaf": 80632,
+  "bbox": [
+   654,
+   2923,
+   708,
+   2943
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-76 a1.r"
+ },
+ {
+  "leaf": 80636,
+  "bbox": [
+   2462,
+   1902,
+   2498,
+   1928
+  ],
+  "ocr": "u",
+  "reading": "ut",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-78 a1.r"
+ },
+ {
+  "leaf": 80650,
+  "bbox": [
+   1375,
+   324,
+   1424,
+   355
+  ],
+  "ocr": "fu",
+  "reading": "fu",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-82 a4.o3",
+  "join_next": {
+   "leaf": 80650,
+   "bbox": [
+    358,
+    372,
+    434,
+    402
+   ]
+  }
+ },
+ {
+  "leaf": 80670,
+  "bbox": [
+   2425,
+   3411,
+   2581,
+   3453
+  ],
+  "ocr": "honorifi-",
+  "reading": "honorifi",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-90 a1.o3",
+  "join_next": {
+   "leaf": 80670,
+   "bbox": [
+    1516,
+    3461,
+    1592,
+    3487
+   ]
+  }
+ },
+ {
+  "leaf": 80676,
+  "bbox": [
+   2058,
+   1554,
+   2113,
+   1575
+  ],
+  "ocr": "vm",
+  "reading": "viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-91 a4.sc2"
+ },
+ {
+  "leaf": 80691,
+  "bbox": [
+   2031,
+   2837,
+   2076,
+   2858
+  ],
+  "ocr": "vu",
+  "reading": "vii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-96 a1.r"
+ },
+ {
+  "leaf": 80698,
+  "bbox": [
+   1480,
+   2428,
+   1505,
+   2449
+  ],
+  "ocr": "so",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-96 a10.o3"
+ },
+ {
+  "leaf": 80711,
+  "bbox": [
+   340,
+   1799,
+   470,
+   1859
+  ],
+  "ocr": "Ao",
+  "reading": "non",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-99 a1.o1~2"
+ },
+ {
+  "leaf": 258,
+  "bbox": [
+   1181,
+   3525,
+   1371,
+   3574
+  ],
+  "ocr": "7im.n*,",
+  "reading": "Tim. ii,",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-19 a6.o1"
+ },
+ {
+  "leaf": 328,
+  "bbox": [
+   1084,
+   675,
+   1335,
+   711
+  ],
+  "ocr": "Proverb.vm",
+  "reading": "Proverb. viii",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-27 a2.ad2"
+ },
+ {
+  "leaf": 50100,
+  "bbox": [
+   2198,
+   2773,
+   2301,
+   2819
+  ],
+  "ocr": "illis;s",
+  "reading": "illis",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-64 a2.ad3"
+ },
+ {
+  "leaf": 50203,
+  "bbox": [
+   50,
+   1117,
+   268,
+   1146
+  ],
+  "ocr": "^Qu.1vm,a.7.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-79 a3.r"
+ },
+ {
+  "leaf": 80685,
+  "bbox": [
+   332,
+   1283,
+   542,
+   1316
+  ],
+  "ocr": "mne-illud",
+  "reading": "omne illud",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-93 a1.r"
+ },
+ {
+  "leaf": 488,
+  "bbox": [
+   1102,
+   994,
+   1138,
+   1030
+  ],
+  "ocr": "i7",
+  "reading": "in",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-67"
+ },
+ {
+  "leaf": 20282,
+  "bbox": [
+   551,
+   1947,
+   641,
+   1972
+  ],
+  "ocr": "N.nem",
+  "reading": "nem",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-40 a6.o1"
+ },
+ {
+  "leaf": 50053,
+  "bbox": [
+   394,
+   1498,
+   399,
+   1505
+  ],
+  "ocr": "a",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-59 a1.o1",
+  "margin": true
+ },
+ {
+  "leaf": 60376,
+  "bbox": [
+   341,
+   1824,
+   346,
+   1830
+  ],
+  "ocr": "s",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-164 a1.o1",
+  "margin": true
+ },
+ {
+  "leaf": 70259,
+  "bbox": [
+   1404,
+   841,
+   1528,
+   876
+  ],
+  "ocr": "nicum",
+  "reading": "nicum",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-16"
+ },
+ {
+  "leaf": 70445,
+  "bbox": [
+   215,
+   1186,
+   369,
+   1243
+  ],
+  "ocr": "aeorum",
+  "reading": "Iudaeorum",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-39 a2.o2"
+ },
+ {
+  "leaf": 80614,
+  "bbox": [
+   1494,
+   844,
+   1612,
+   869
+  ],
+  "ocr": "3taretur",
+  "reading": "taretur",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-71 a5.r"
+ },
+ {
+  "leaf": 80670,
+  "bbox": [
+   1516,
+   3461,
+   1592,
+   3487
+  ],
+  "ocr": "3cant",
+  "reading": "cant",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-90 a1.o3"
+ },
+ {
+  "leaf": 80642,
+  "bbox": [
+   268,
+   3470,
+   368,
+   3503
+  ],
+  "ocr": "cap.u.-",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-80 a3.ad1",
+  "margin": true
+ },
+ {
+  "leaf": 80642,
+  "bbox": [
+   1317,
+   3429,
+   1460,
+   3459
+  ],
+  "ocr": "Consen-",
+  "reading": "Consen",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-80 a3.ad1",
+  "join_next": {
+   "leaf": 80642,
+   "bbox": [
+    395,
+    3475,
+    473,
+    3500
+   ]
+  }
+ },
+ {
+  "leaf": 80521,
+  "bbox": [
+   1441,
+   452,
+   1450,
+   472
+  ],
+  "ocr": "E",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-33 a1.o1",
+  "margin": true
+ },
+ {
+  "leaf": 30105,
+  "bbox": [
+   263,
+   255,
+   499,
+   302
+  ],
+  "ocr": "lum;.Am.",
+  "reading": "lum, Rom.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-82 a3.o2"
+ },
+ {
+  "leaf": 70417,
+  "bbox": [
+   1053,
+   665,
+   1100,
+   700
+  ],
+  "ocr": "Zn",
+  "reading": "In",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-35 a6.ad1"
+ },
+ {
+  "leaf": 30195,
+  "bbox": [
+   321,
+   1225,
+   529,
+   1306
+  ],
+  "ocr": ".goralibus",
+  "reading": "poralibus",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-96 a6.o1"
+ },
+ {
+  "leaf": 30195,
+  "bbox": [
+   1304,
+   1201,
+   1393,
+   1232
+  ],
+  "ocr": "tem-",
+  "reading": "tem",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-96 a6.o1",
+  "join_next": {
+   "leaf": 30195,
+   "bbox": [
+    321,
+    1225,
+    529,
+    1306
+   ]
+  }
+ },
+ {
+  "leaf": 30273,
+  "bbox": [
+   321,
+   1484,
+   377,
+   1521
+  ],
+  "ocr": "»it",
+  "reading": "vit",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-105 a2.sc"
+ },
+ {
+  "leaf": 40183,
+  "bbox": [
+   310,
+   1310,
+   474,
+   1359
+  ],
+  "ocr": "-muatio.",
+  "reading": "nuatio.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-18 a2.o2"
+ },
+ {
+  "leaf": 40183,
+  "bbox": [
+   1274,
+   1269,
+   1390,
+   1305
+  ],
+  "ocr": "conti-",
+  "reading": "conti",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-18 a2.o2",
+  "join_next": {
+   "leaf": 40183,
+   "bbox": [
+    310,
+    1310,
+    474,
+    1359
+   ]
+  }
+ },
+ {
+  "leaf": 40389,
+  "bbox": [
+   551,
+   2677,
+   683,
+   2718
+  ],
+  "ocr": "lativa",
+  "reading": "lativa",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-45 a3.o1"
+ },
+ {
+  "leaf": 40389,
+  "bbox": [
+   1282,
+   2637,
+   1417,
+   2685
+  ],
+  "ocr": "specu-",
+  "reading": "specu",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-45 a3.o1",
+  "join_next": {
+   "leaf": 40389,
+   "bbox": [
+    551,
+    2677,
+    683,
+    2718
+   ]
+  }
+ },
+ {
+  "leaf": 40419,
+  "bbox": [
+   574,
+   904,
+   751,
+   942
+  ],
+  "ocr": "»dentiac.",
+  "reading": "dentiae.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-49 a6.o1"
+ },
+ {
+  "leaf": 40419,
+  "bbox": [
+   1353,
+   863,
+   1440,
+   910
+  ],
+  "ocr": "pru-",
+  "reading": "pru",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-49 a6.o1",
+  "join_next": {
+   "leaf": 40419,
+   "bbox": [
+    574,
+    904,
+    751,
+    942
+   ]
+  }
+ },
+ {
+  "leaf": 50056,
+  "bbox": [
+   377,
+   1773,
+   487,
+   1811
+  ],
+  "ocr": "dum:",
+  "reading": "dum:",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-59 a4.o2"
+ },
+ {
+  "leaf": 50056,
+  "bbox": [
+   1213,
+   1728,
+   1436,
+   1769
+  ],
+  "ocr": "computan-",
+  "reading": "computan",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-59 a4.o2",
+  "join_next": {
+   "leaf": 50056,
+   "bbox": [
+    377,
+    1773,
+    487,
+    1811
+   ]
+  }
+ },
+ {
+  "leaf": 50377,
+  "bbox": [
+   271,
+   1336,
+   359,
+   1367
+  ],
+  "ocr": ".ur",
+  "reading": "tur",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-98 a3.sc"
+ },
+ {
+  "leaf": 50377,
+  "bbox": [
+   1147,
+   1271,
+   1351,
+   1309
+  ],
+  "ocr": "contraria-",
+  "reading": "contraria",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-98 a3.sc",
+  "join_next": {
+   "leaf": 50377,
+   "bbox": [
+    271,
+    1336,
+    359,
+    1367
+   ]
+  }
+ },
+ {
+  "leaf": 50409,
+  "bbox": [
+   1377,
+   2830,
+   1497,
+   2871
+  ],
+  "ocr": "|.munt",
+  "reading": "nunt",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-103 a1.ad2"
+ },
+ {
+  "leaf": 50409,
+  "bbox": [
+   2390,
+   2782,
+   2461,
+   2818
+  ],
+  "ocr": "po-",
+  "reading": "po",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-103 a1.ad2",
+  "join_next": {
+   "leaf": 50409,
+   "bbox": [
+    1377,
+    2830,
+    1497,
+    2871
+   ]
+  }
+ },
+ {
+  "leaf": 60314,
+  "bbox": [
+   313,
+   2647,
+   406,
+   2678
+  ],
+  "ocr": "—frem",
+  "reading": "trem",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-158 a1.o3"
+ },
+ {
+  "leaf": 60314,
+  "bbox": [
+   1290,
+   2585,
+   1380,
+   2632
+  ],
+  "ocr": "fra-",
+  "reading": "fra",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-158 a1.o3",
+  "join_next": {
+   "leaf": 60314,
+   "bbox": [
+    313,
+    2647,
+    406,
+    2678
+   ]
+  }
+ },
+ {
+  "leaf": 60349,
+  "bbox": [
+   297,
+   1321,
+   402,
+   1369
+  ],
+  "ocr": "\"us,",
+  "reading": "vus,",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-161 a6.o1"
+ },
+ {
+  "leaf": 60349,
+  "bbox": [
+   1277,
+   1273,
+   1377,
+   1314
+  ],
+  "ocr": "octa-",
+  "reading": "octa",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-161 a6.o1",
+  "join_next": {
+   "leaf": 60349,
+   "bbox": [
+    297,
+    1321,
+    402,
+    1369
+   ]
+  }
+ },
+ {
+  "leaf": 70248,
+  "bbox": [
+   423,
+   1148,
+   512,
+   1185
+  ],
+  "ocr": "dere",
+  "reading": "dere",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-15 a6.r"
+ },
+ {
+  "leaf": 70349,
+  "bbox": [
+   223,
+   1842,
+   296,
+   1880
+  ],
+  "ocr": "trio",
+  "reading": "trio",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-27 a3.r"
+ },
+ {
+  "leaf": 70349,
+  "bbox": [
+   1187,
+   1789,
+   1284,
+   1826
+  ],
+  "ocr": "arbi-",
+  "reading": "arbi",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-27 a3.r",
+  "join_next": {
+   "leaf": 70349,
+   "bbox": [
+    223,
+    1842,
+    296,
+    1880
+   ]
+  }
+ },
+ {
+  "leaf": 70562,
+  "bbox": [
+   1588,
+   2000,
+   1644,
+   2037
+  ],
+  "ocr": "ria",
+  "reading": "ria",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-53 a3.ad3"
+ },
+ {
+  "leaf": 70562,
+  "bbox": [
+   2409,
+   1958,
+   2436,
+   1996
+  ],
+  "ocr": "p",
+  "reading": "praeparato",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-53 a3.ad3",
+  "join_next": {
+   "leaf": 70562,
+   "bbox": [
+    1588,
+    2000,
+    1644,
+    2037
+   ]
+  }
+ },
+ {
+  "leaf": 70584,
+  "bbox": [
+   2590,
+   2085,
+   2648,
+   2118
+  ],
+  "ocr": "se-",
+  "reading": "se",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-57 a1.ad1",
+  "join_next": {
+   "leaf": 70584,
+   "bbox": [
+    1603,
+    2123,
+    1769,
+    2178
+   ]
+  }
+ },
+ {
+  "leaf": 80127,
+  "bbox": [
+   310,
+   489,
+   415,
+   525
+  ],
+  "ocr": ".ens",
+  "reading": "bens",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-68 a10.r"
+ },
+ {
+  "leaf": 80127,
+  "bbox": [
+   1316,
+   435,
+   1382,
+   471
+  ],
+  "ocr": "ha-",
+  "reading": "ha",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-68 a10.r",
+  "join_next": {
+   "leaf": 80127,
+   "bbox": [
+    310,
+    489,
+    415,
+    525
+   ]
+  }
+ },
+ {
+  "leaf": 80227,
+  "bbox": [
+   277,
+   1334,
+   467,
+   1386
+  ],
+  "ocr": ".dusmodi",
+  "reading": "iusmodi",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-77 a7.r"
+ },
+ {
+  "leaf": 80227,
+  "bbox": [
+   1290,
+   1284,
+   1360,
+   1320
+  ],
+  "ocr": "hu-",
+  "reading": "hu",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-77 a7.r",
+  "join_next": {
+   "leaf": 80227,
+   "bbox": [
+    277,
+    1334,
+    467,
+    1386
+   ]
+  }
+ },
+ {
+  "leaf": 80468,
+  "bbox": [
+   1553,
+   2858,
+   1662,
+   2898
+  ],
+  "ocr": "doque",
+  "reading": "doque",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-4 a1.o3"
+ },
+ {
+  "leaf": 80468,
+  "bbox": [
+   2515,
+   2821,
+   2618,
+   2854
+  ],
+  "ocr": "quan-",
+  "reading": "quan",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-4 a1.o3",
+  "join_next": {
+   "leaf": 80468,
+   "bbox": [
+    1553,
+    2858,
+    1662,
+    2898
+   ]
+  }
+ },
+ {
+  "leaf": 80605,
+  "bbox": [
+   1459,
+   2863,
+   1538,
+   2895
+  ],
+  "ocr": "dum",
+  "reading": "dum",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-69 a5.r"
+ },
+ {
+  "leaf": 80605,
+  "bbox": [
+   2411,
+   2824,
+   2524,
+   2845
+  ],
+  "ocr": "secun-",
+  "reading": "secun",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-69 a5.r",
+  "join_next": {
+   "leaf": 80605,
+   "bbox": [
+    1459,
+    2863,
+    1538,
+    2895
+   ]
+  }
+ },
+ {
+  "leaf": 80613,
+  "bbox": [
+   1466,
+   888,
+   1540,
+   919
+  ],
+  "ocr": "—cet",
+  "reading": "licet",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-71 a4.sc2"
+ },
+ {
+  "leaf": 80613,
+  "bbox": [
+   2475,
+   850,
+   2535,
+   880
+  ],
+  "ocr": "sci-",
+  "reading": "sci",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-71 a4.sc2",
+  "join_next": {
+   "leaf": 80613,
+   "bbox": [
+    1466,
+    888,
+    1540,
+    919
+   ]
+  }
+ },
+ {
+  "leaf": 20043,
+  "bbox": [
+   462,
+   1440,
+   640,
+   1479
+  ],
+  "ocr": "(aectus",
+  "reading": "lectus",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-3 a5.o1"
+ },
+ {
+  "leaf": 20043,
+  "bbox": [
+   1261,
+   1388,
+   1366,
+   1424
+  ],
+  "ocr": "intel-",
+  "reading": "intel",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-3 a5.o1",
+  "join_next": {
+   "leaf": 20043,
+   "bbox": [
+    462,
+    1440,
+    640,
+    1479
+   ]
+  }
+ },
+ {
+  "leaf": 20210,
+  "bbox": [
+   1433,
+   377,
+   1621,
+   418
+  ],
+  "ocr": "—undum",
+  "reading": "cundum",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-28 a1.ad3"
+ },
+ {
+  "leaf": 20210,
+  "bbox": [
+   2453,
+   339,
+   2509,
+   363
+  ],
+  "ocr": "se-",
+  "reading": "se",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-28 a1.ad3",
+  "join_next": {
+   "leaf": 20210,
+   "bbox": [
+    1433,
+    377,
+    1621,
+    418
+   ]
+  }
+ },
+ {
+  "leaf": 10513,
+  "bbox": [
+   452,
+   2089,
+   598,
+   2145
+  ],
+  "ocr": ")Ntur",
+  "reading": "tur",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-108 a6.o1"
+ },
+ {
+  "leaf": 10513,
+  "bbox": [
+   1399,
+   2040,
+   1522,
+   2083
+  ],
+  "ocr": "vide-",
+  "reading": "vide",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-108 a6.o1",
+  "join_next": {
+   "leaf": 10513,
+   "bbox": [
+    452,
+    2089,
+    598,
+    2145
+   ]
+  }
+ },
+ {
+  "leaf": 359,
+  "bbox": [
+   267,
+   3094,
+   385,
+   3119
+  ],
+  "ocr": "sonae",
+  "reading": "sonae",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-30 a4.r"
+ },
+ {
+  "leaf": 359,
+  "bbox": [
+   1243,
+   3040,
+   1327,
+   3077
+  ],
+  "ocr": "per-",
+  "reading": "per",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-30 a4.r",
+  "join_next": {
+   "leaf": 359,
+   "bbox": [
+    267,
+    3094,
+    385,
+    3119
+   ]
+  }
+ },
+ {
+  "leaf": 20193,
+  "bbox": [
+   333,
+   1033,
+   437,
+   1082
+  ],
+  "ocr": "stius,",
+  "reading": "stius,",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-24 a3.o1"
+ },
+ {
+  "leaf": 20193,
+  "bbox": [
+   1269,
+   983,
+   1387,
+   1019
+  ],
+  "ocr": "Sallu-",
+  "reading": "Sallu",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-24 a3.o1",
+  "join_next": {
+   "leaf": 20193,
+   "bbox": [
+    333,
+    1033,
+    437,
+    1082
+   ]
+  }
+ },
+ {
+  "leaf": 30216,
+  "bbox": [
+   1441,
+   3005,
+   1677,
+   3087
+  ],
+  "ocr": "clusionibus",
+  "reading": "clusionibus",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-100 a3.r"
+ },
+ {
+  "leaf": 30216,
+  "bbox": [
+   2406,
+   2980,
+   2507,
+   3035
+  ],
+  "ocr": "con-",
+  "reading": "con",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-100 a3.r",
+  "join_next": {
+   "leaf": 30216,
+   "bbox": [
+    1441,
+    3005,
+    1677,
+    3087
+   ]
+  }
+ },
+ {
+  "leaf": 40389,
+  "bbox": [
+   516,
+   2673,
+   547,
+   2732
+  ],
+  "ocr": "(à",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-45 a3.o1",
+  "margin": true
+ },
+ {
+  "leaf": 50056,
+  "bbox": [
+   139,
+   1781,
+   347,
+   1829
+  ],
+  "ocr": ".p5-",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-59 a4.o2",
+  "margin": true
+ },
+ {
+  "leaf": 70349,
+  "bbox": [
+   106,
+   1844,
+   197,
+   1875
+  ],
+  "ocr": ",at.2.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-27 a3.r",
+  "margin": true
+ },
+ {
+  "leaf": 80468,
+  "bbox": [
+   1512,
+   2869,
+   1539,
+   2889
+  ],
+  "ocr": "«o",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-4 a1.o3",
+  "margin": true
+ },
+ {
+  "leaf": 80605,
+  "bbox": [
+   1418,
+   2872,
+   1445,
+   2893
+  ],
+  "ocr": "«o",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-69 a5.r",
+  "margin": true
+ },
+ {
+  "leaf": 80613,
+  "bbox": [
+   1374,
+   894,
+   1410,
+   918
+  ],
+  "ocr": "ut",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-71 a4.sc2",
+  "margin": true
+ },
+ {
+  "leaf": 359,
+  "bbox": [
+   26,
+   3079,
+   239,
+   3115
+  ],
+  "ocr": "\"Videibid.art..",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-30 a4.r",
+  "margin": true
+ },
+ {
+  "leaf": 20193,
+  "bbox": [
+   96,
+   1044,
+   307,
+   1076
+  ],
+  "ocr": "-Inprincip.ora.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-24 a3.o1",
+  "margin": true
+ },
+ {
+  "leaf": 30216,
+  "bbox": [
+   2498,
+   2969,
+   2747,
+   2994
+  ],
+  "ocr": "..4,.VI.d",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-100 a3.r",
+  "margin": true
+ },
+ {
+  "leaf": 10456,
+  "bbox": [
+   1797,
+   2375,
+   1963,
+   2416
+  ],
+  "ocr": "xsent",
+  "reading": "xissent",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-100 a2.ad2"
+ },
+ {
+  "leaf": 20302,
+  "bbox": [
+   377,
+   2968,
+   477,
+   2993
+  ],
+  "ocr": "1um.",
+  "reading": "vum.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-45 a4.o3"
+ },
+ {
+  "leaf": 20302,
+  "bbox": [
+   1334,
+   2905,
+   1432,
+   2941
+  ],
+  "ocr": "ausi-",
+  "reading": "ausi",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-45 a4.o3",
+  "join_next": {
+   "leaf": 20302,
+   "bbox": [
+    377,
+    2968,
+    477,
+    2993
+   ]
+  }
+ },
+ {
+  "leaf": 50090,
+  "bbox": [
+   1525,
+   2323,
+   1700,
+   2359
+  ],
+  "ocr": ".equens,",
+  "reading": "equens,",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-62 a7.ad2"
+ },
+ {
+  "leaf": 50293,
+  "bbox": [
+   435,
+   1119,
+   559,
+   1170
+  ],
+  "ocr": "Num",
+  "reading": "tum",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-88 a9.o1"
+ },
+ {
+  "leaf": 50293,
+  "bbox": [
+   1250,
+   1074,
+   1318,
+   1098
+  ],
+  "ocr": "vo-",
+  "reading": "vo",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-88 a9.o1",
+  "join_next": {
+   "leaf": 50293,
+   "bbox": [
+    435,
+    1119,
+    559,
+    1170
+   ]
+  }
+ },
+ {
+  "leaf": 70594,
+  "bbox": [
+   1566,
+   2082,
+   1652,
+   2131
+  ],
+  "ocr": "-ligi",
+  "reading": "ligi",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-58 a3.r"
+ },
+ {
+  "leaf": 80122,
+  "bbox": [
+   1584,
+   2203,
+   1672,
+   2244
+  ],
+  "ocr": "4em,",
+  "reading": "tem,",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-68 a7.r"
+ },
+ {
+  "leaf": 80122,
+  "bbox": [
+   2548,
+   2159,
+   2649,
+   2185
+  ],
+  "ocr": "mor-",
+  "reading": "mor",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-68 a7.r",
+  "join_next": {
+   "leaf": 80122,
+   "bbox": [
+    1584,
+    2203,
+    1672,
+    2244
+   ]
+  }
+ },
+ {
+  "leaf": 30211,
+  "bbox": [
+   468,
+   604,
+   629,
+   715
+  ],
+  "ocr": "ia",
+  "reading": "lege",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-99 a5.o1"
+ },
+ {
+  "leaf": 30211,
+  "bbox": [
+   530,
+   726,
+   586,
+   755
+  ],
+  "ocr": "set",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-99 a5.o1"
+ },
+ {
+  "leaf": 40310,
+  "bbox": [
+   565,
+   1578,
+   760,
+   1671
+  ],
+  "ocr": "am",
+  "reading": "illud,",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-33 a1.o1"
+ },
+ {
+  "leaf": 50067,
+  "bbox": [
+   159,
+   3139,
+   240,
+   3168
+  ],
+  "ocr": "ra.",
+  "reading": "in",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-61 a1.r~2"
+ },
+ {
+  "leaf": 50293,
+  "bbox": [
+   373,
+   1011,
+   668,
+   1113
+  ],
+  "ocr": ",.imionis",
+  "reading": "religionis",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-88 a9.o1"
+ },
+ {
+  "leaf": 70249,
+  "bbox": [
+   434,
+   754,
+   669,
+   841
+  ],
+  "ocr": "oe.",
+  "reading": "Proverb.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-15 a7.o1"
+ },
+ {
+  "leaf": 70566,
+  "bbox": [
+   1584,
+   1936,
+   1664,
+   1972
+  ],
+  "ocr": "dius",
+  "reading": "dius",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-54 a2.ad3"
+ },
+ {
+  "leaf": 70566,
+  "bbox": [
+   2583,
+   1852,
+   2649,
+   1950
+  ],
+  "ocr": "a.",
+  "reading": "ra",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-54 a2.ad3",
+  "join_next": {
+   "leaf": 70566,
+   "bbox": [
+    1584,
+    1936,
+    1664,
+    1972
+   ]
+  }
+ },
+ {
+  "leaf": 359,
+  "bbox": [
+   25,
+   2982,
+   238,
+   3038
+  ],
+  "ocr": "uenp.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "ia-30 a4.r",
+  "margin": true
+ },
+ {
+  "leaf": 60570,
+  "bbox": [
+   2299,
+   314,
+   2435,
+   351
+  ],
+  "ocr": "docrri-",
+  "reading": "doctri",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-188 a5.ad3"
+ },
+ {
+  "leaf": 20235,
+  "bbox": [
+   416,
+   981,
+   654,
+   1018
+  ],
+  "ocr": "-Iectationis.",
+  "reading": "lectationis.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-32"
+ },
+ {
+  "leaf": 20235,
+  "bbox": [
+   1322,
+   927,
+   1388,
+   998
+  ],
+  "ocr": "de-",
+  "reading": "de",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-32",
+  "join_next": {
+   "leaf": 20235,
+   "bbox": [
+    416,
+    981,
+    654,
+    1018
+   ]
+  }
+ },
+ {
+  "leaf": 20274,
+  "bbox": [
+   517,
+   1541,
+   705,
+   1653
+  ],
+  "ocr": "brisi",
+  "reading": "nesti.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-39 a2.o1"
+ },
+ {
+  "leaf": 20274,
+  "bbox": [
+   1381,
+   1556,
+   1451,
+   1592
+  ],
+  "ocr": "ho-",
+  "reading": "ho",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-39 a2.o1",
+  "join_next": {
+   "leaf": 20274,
+   "bbox": [
+    517,
+    1541,
+    705,
+    1653
+   ]
+  }
+ },
+ {
+  "leaf": 20274,
+  "bbox": [
+   531,
+   1650,
+   845,
+   1698
+  ],
+  "ocr": ")NScontrariatur",
+  "reading": "contrariatur",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-39 a2.o1"
+ },
+ {
+  "leaf": 20464,
+  "bbox": [
+   507,
+   2659,
+   643,
+   2705
+  ],
+  "ocr": ")Nral.",
+  "reading": "ral.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-68 a6.o1"
+ },
+ {
+  "leaf": 20464,
+  "bbox": [
+   1331,
+   2611,
+   1418,
+   2647
+  ],
+  "ocr": "AZo-",
+  "reading": "Mo",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-68 a6.o1",
+  "join_next": {
+   "leaf": 20464,
+   "bbox": [
+    507,
+    2659,
+    643,
+    2705
+   ]
+  }
+ },
+ {
+  "leaf": 40181,
+  "bbox": [
+   499,
+   1215,
+   636,
+   1263
+  ],
+  "ocr": ")Naritis",
+  "reading": "ritis",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-17 a8.o1"
+ },
+ {
+  "leaf": 40181,
+  "bbox": [
+   1266,
+   1173,
+   1409,
+   1209
+  ],
+  "ocr": "habue-",
+  "reading": "habue",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-17 a8.o1",
+  "join_next": {
+   "leaf": 40181,
+   "bbox": [
+    499,
+    1215,
+    636,
+    1263
+   ]
+  }
+ },
+ {
+  "leaf": 40346,
+  "bbox": [
+   585,
+   2160,
+   644,
+   2204
+  ],
+  "ocr": ")N",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-36 a4.o1",
+  "margin": true
+ },
+ {
+  "leaf": 40346,
+  "bbox": [
+   1464,
+   2117,
+   1508,
+   2154
+  ],
+  "ocr": "fi-",
+  "reading": "fi",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-36 a4.o1",
+  "join_next": {
+   "leaf": 40346,
+   "bbox": [
+    656,
+    2169,
+    722,
+    2206
+   ]
+  }
+ },
+ {
+  "leaf": 80142,
+  "bbox": [
+   1552,
+   2326,
+   1653,
+   2361
+  ],
+  "ocr": ".Ium",
+  "reading": "lum",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-70 a3.ad3"
+ },
+ {
+  "leaf": 80142,
+  "bbox": [
+   2483,
+   2269,
+   2632,
+   2320
+  ],
+  "ocr": "pericu-",
+  "reading": "pericu",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-70 a3.ad3",
+  "join_next": {
+   "leaf": 80142,
+   "bbox": [
+    1552,
+    2326,
+    1653,
+    2361
+   ]
+  }
+ },
+ {
+  "leaf": 80252,
+  "bbox": [
+   584,
+   1918,
+   747,
+   1963
+  ],
+  "ocr": ")NSiter",
+  "reading": "liter",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-80 a1.o1"
+ },
+ {
+  "leaf": 80252,
+  "bbox": [
+   1349,
+   1869,
+   1524,
+   1929
+  ],
+  "ocr": "spiritua-",
+  "reading": "spiritua",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-80 a1.o1",
+  "join_next": {
+   "leaf": 80252,
+   "bbox": [
+    584,
+    1918,
+    747,
+    1963
+   ]
+  }
+ },
+ {
+  "leaf": 80252,
+  "bbox": [
+   1561,
+   2615,
+   1662,
+   2652
+  ],
+  "ocr": "-Ium",
+  "reading": "lum",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-80 a1.r"
+ },
+ {
+  "leaf": 80252,
+  "bbox": [
+   2586,
+   2572,
+   2647,
+   2598
+  ],
+  "ocr": "so-",
+  "reading": "so",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiia-80 a1.r",
+  "join_next": {
+   "leaf": 80252,
+   "bbox": [
+    1561,
+    2615,
+    1662,
+    2652
+   ]
+  }
+ },
+ {
+  "leaf": 80529,
+  "bbox": [
+   328,
+   1328,
+   462,
+   1359
+  ],
+  "ocr": "-Ientes.",
+  "reading": "lentes.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-37 a2.r"
+ },
+ {
+  "leaf": 80529,
+  "bbox": [
+   1351,
+   1292,
+   1411,
+   1313
+  ],
+  "ocr": "no-",
+  "reading": "no",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-37 a2.r",
+  "join_next": {
+   "leaf": 80529,
+   "bbox": [
+    328,
+    1328,
+    462,
+    1359
+   ]
+  }
+ },
+ {
+  "leaf": 80550,
+  "bbox": [
+   1518,
+   893,
+   1630,
+   928
+  ],
+  "ocr": "-Actus",
+  "reading": "ctus",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-47 a3.o1"
+ },
+ {
+  "leaf": 80550,
+  "bbox": [
+   2487,
+   855,
+   2561,
+   876
+  ],
+  "ocr": "coa-",
+  "reading": "coa",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "suppl-47 a3.o1",
+  "join_next": {
+   "leaf": 80550,
+   "bbox": [
+    1518,
+    893,
+    1630,
+    928
+   ]
+  }
+ },
+ {
+  "leaf": 40383,
+  "bbox": [
+   1488,
+   2525,
+   1695,
+   2574
+  ],
+  "ocr": ".ciplinam",
+  "reading": "sciplinam",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-44 a6.r"
+ },
+ {
+  "leaf": 40383,
+  "bbox": [
+   2507,
+   2475,
+   2560,
+   2511
+  ],
+  "ocr": "di-",
+  "reading": "di",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-44 a6.r",
+  "join_next": {
+   "leaf": 40383,
+   "bbox": [
+    1488,
+    2525,
+    1695,
+    2574
+   ]
+  }
+ },
+ {
+  "leaf": 50481,
+  "bbox": [
+   284,
+   1859,
+   406,
+   1919
+  ],
+  "ocr": "viunt,",
+  "reading": "viunt,",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-117 a1.o1"
+ },
+ {
+  "leaf": 50481,
+  "bbox": [
+   1225,
+   1812,
+   1349,
+   1848
+  ],
+  "ocr": "deser-",
+  "reading": "deser",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-117 a1.o1",
+  "join_next": {
+   "leaf": 50481,
+   "bbox": [
+    284,
+    1859,
+    406,
+    1919
+   ]
+  }
+ },
+ {
+  "leaf": 40415,
+  "bbox": [
+   1772,
+   737,
+   1796,
+   772
+  ],
+  "ocr": "p",
+  "reading": "providentia.",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-49"
+ },
+ {
+  "leaf": 40415,
+  "bbox": [
+   1914,
+   733,
+   2024,
+   761
+  ],
+  "ocr": "entia.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-49"
+ },
+ {
+  "leaf": 40415,
+  "bbox": [
+   1873,
+   725,
+   1985,
+   761
+  ],
+  "ocr": "identi",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iiaiiae-49"
+ },
+ {
+  "leaf": 20466,
+  "bbox": [
+   2462,
+   1844,
+   2557,
+   1877
+  ],
+  "ocr": "sd-",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-68 a7.ad4",
+  "margin": true
+ },
+ {
+  "leaf": 20466,
+  "bbox": [
+   2384,
+   1860,
+   2397,
+   1870
+  ],
+  "ocr": "io",
+  "reading": "",
+  "by": "Claude Opus 5.6 (from the page image)",
+  "dispute": "iaiiae-68 a7.ad4",
+  "margin": true
  }
 ]
