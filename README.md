@@ -104,6 +104,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | `app.js`, `app.css` | Interface: views, addresses, keyboard and taps, opening the word popup |
 | `reader.js` | The reader the four texts share: menus, previous and next, drawing a chapter. `TEXTS` describes each text |
 | `popup.js` | What the word popup says |
+| `scanmap.js` | Packs and unpacks the files that place each word on its scan page |
 | `site.js` | Addresses and reader HTML, shared with the page generator |
 | `lookup.js` | Draws a dictionary lookup as HTML |
 | `engine.js` | Splits a word into stem and ending and checks it against the dictionary (ported from Whitaker's WORDS) |
@@ -133,7 +134,8 @@ Scan links and fuller credits are in [Licences](#licences) below.
 
 - The build is `node tools/site/build.js _site` and takes about 15 seconds.
 - It writes one page per Bible chapter, *Confessions* book, Summa question, SCG chapter and common dictionary word, plus index lists, `sitemap.xml` and `404.html`. Each page has its own title, description and structured data, and the text is already drawn, so it shows before any script runs.
-- About 11,550 pages, 575 MB. They are not stored in git (`_site/` is ignored).
+- About 12,000 pages, 480 MB. They are not stored in git (`_site/` is ignored).
+- GitHub Pages publishes at most 1 GB. To save room, the build packs the scan maps (`<text>/scan/`, by `scanmap.js`), and a page carries only its own view: `views.js`, made by the build, fills in the others. `check-site.js` prints the size, warns past 800 MB and fails past 950 MB.
 - To add a new kind of page, add a file to `tools/site/collections/`. `build.js` explains the interface.
 
 ---

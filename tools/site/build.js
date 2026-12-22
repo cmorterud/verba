@@ -6,6 +6,9 @@
 // which takes over the page once its script runs (the text is already there, drawn by the same
 // code the app uses: site.js and lookup.js).
 //
+// The published copy is made smaller than the repository's files: GitHub Pages allows 1 GB (see
+// "the page template" and "the scan maps" below; tests/check-site.js watches the size).
+//
 // The pages are made when the site is deployed (.github/workflows/pages.yml), not kept in git.
 //
 // usage: node tools/site/build.js [out dir] [--site URL] [--only name,name]
@@ -37,10 +40,13 @@ const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8
 // ---------- the app's files ----------
 // Everything the page loads. (bible/ and confessions/ also hold scan/, the maps from each word to
 // its place on the printed page.)
-const APP_FILES = ["app.css", "app.js", "site.js", "lookup.js", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "popup.js", "reader.js", "marks.js", "cards.js", "engine.js", "english.js", "grammar.js",
+const APP_FILES = ["app.css", "app.js", "site.js", "lookup.js", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "popup.js", "scanmap.js", "reader.js", "marks.js", "cards.js", "engine.js", "english.js", "grammar.js",
   "data.json", "vulgate-check.json", "wordlist.json", "examples.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "summa", "scg"];
 
 // ---------- the page template: index.html ----------
+// The front page holds every view (the readers, the word list, the ending finder). A generated page
+// shows one; the others would repeat some 9 KB on each of 12,000 pages, so they are left empty and
+// views.js, loaded once and kept by the browser, fills them before app.js runs.
 // Each script and the stylesheet is named with a hash of its contents (app.js?v=1a2b3c4d), so
 // after a deploy a browser never runs a new page with an old cached script, or the other way
 // round (GitHub Pages lets browsers keep files for 10 minutes).
@@ -50,6 +56,28 @@ const template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8")
   .replace('<base href="./">', `<base href="${BASE}">`)
   .replace(/(<script src="|<link rel="stylesheet" href=")([\w.-]+\.(?:js|css))"/g, (m, pre, f) => `${pre}${f}?v=${version(f)}"`);
 if (!template.includes(`<base href="${BASE}">`)) throw new Error("index.html: no <base href=\"./\">");
+
+const FILLED = ["vRead", "vConf", "vSumma", "vScg", "vCards", "vEnd"];
+const VIEWS = Object.fromEntries(FILLED.map((id) => {
+  // a view ends at the first line that closes a <div> at its own indent
+  const m = new RegExp(`\\n( *)<div id="${id}" hidden>([\\s\\S]*?\\n)\\1</div>`).exec(template);
+  if (!m) throw new Error("index.html: no hidden view " + id);
+  return [id, m[2]];
+}));
+const VIEWS_JS = `// Made by tools/site/build.js from index.html: the views a generated page leaves empty.
+for (const [id, html] of Object.entries(${JSON.stringify(VIEWS)})) {
+  const el = document.getElementById(id);
+  if (el && el.hasAttribute("data-fill")) { el.innerHTML = html; el.removeAttribute("data-fill"); }
+}
+`;
+const VIEWS_TAG = `<script src="views.js?v=${require("crypto").createHash("sha256").update(VIEWS_JS).digest("hex").slice(0, 8)}"></script>\n`;
+function emptyHidden(html) {
+  for (const id of FILLED) {
+    const whole = `<div id="${id}" hidden>${VIEWS[id]}`;
+    if (html.includes(whole)) html = swap(html, whole, `<div id="${id}" hidden data-fill>`);
+  }
+  return swap(html, '<script src="engine.js', (s) => VIEWS_TAG + s);
+}
 
 // replace exactly one occurrence, so a change to index.html can't silently break a page
 function swap(html, find, repl) {
@@ -94,7 +122,7 @@ function showView(html, v) {
   if (tab) html = swap(html, `<button type="button" data-view="${tab}">`, `<button type="button" data-view="${tab}" aria-current="page">`);
   // the page's own heading is its h1; the site's name links home
   html = swap(html, "<h1>Verba</h1>", '<p class="brand"><a href="./">Verba</a></p>');
-  return html;
+  return emptyHidden(html);
 }
 const navLink = (html, id, name) => swap(html, `<a id="${id}" `, name ? `<a id="${id}" href="${esc(S.routeURL(name))}" ` : `<a id="${id}" aria-disabled="true" `);
 
@@ -198,12 +226,32 @@ const ctx = {
   },
 };
 
+// ---------- the scan maps ----------
+// Each word's place on the printed page, packed (scanmap.js): plain, they were a quarter of the site.
+function packMaps() {
+  const { pack } = require(path.join(ROOT, "scanmap.js")), zlib = require("zlib");
+  for (const text of ["bible", "confessions", "summa", "scg"]) {
+    const dir = path.join(OUT, text, "scan"), index = path.join(dir, "index.json");
+    const read = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
+    for (const { id } of read(index).scans) {
+      for (const f of fs.readdirSync(path.join(dir, id)).filter((x) => x.endsWith(".json"))) {
+        const file = path.join(dir, id, f);
+        fs.writeFileSync(file + ".gz", zlib.gzipSync(JSON.stringify(pack(read(file))), { level: 9 }));
+        fs.rmSync(file);
+      }
+    }
+    fs.writeFileSync(index, JSON.stringify({ ...read(index), packed: true }));
+  }
+}
+
 // ---------- build ----------
 function main() {
   const t0 = Date.now();
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   for (const f of APP_FILES) fs.cpSync(path.join(ROOT, f), path.join(OUT, f), { recursive: true });
+  packMaps();
+  fs.writeFileSync(path.join(OUT, "views.js"), VIEWS_JS);
   fs.writeFileSync(path.join(OUT, "index.html"), page.home());
   fs.writeFileSync(path.join(OUT, "404.html"), notFound());
 

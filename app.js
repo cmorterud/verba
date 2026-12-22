@@ -682,7 +682,11 @@ async function scanIndex(text) {
 }
 async function scanBook(text, src, book) {
   const k = text + "/" + src + "/" + book;
-  if (!scanBooks.has(k)) scanBooks.set(k, getJSON(text + "/scan/" + src + "/" + book + ".json").catch(() => null));
+  if (!scanBooks.has(k)) {
+    // the published site keeps the maps packed (scanmap.js); its index says so
+    const idx = await scanIndex(text), url = text + "/scan/" + src + "/" + book + ".json";
+    if (!scanBooks.has(k)) scanBooks.set(k, (idx && idx.packed ? VerbaScanMap.load(url + ".gz") : getJSON(url)).catch(() => null));
+  }
   return scanBooks.get(k);
 }
 function wordPlace(span) {
@@ -746,6 +750,7 @@ async function fillScan(box, at) {
   if (!idx || !idx.scans.length) { box.innerHTML = `<p class="pn">No scan of the printed edition is linked to this text yet.</p>`; return; }
   const base = idx.image_base || "";
   const maps = await Promise.all(idx.scans.map((s) => scanBook(at.text, s.id, at.book)));
+  if (!maps.some(Boolean)) { box.innerHTML = `<p class="pn">The word's place on the page couldn't be loaded.</p>`; return; }
   let h = "", others = false;
   idx.scans.forEach((scan, n) => {
     const words = maps[n] && maps[n].words[at.k];
