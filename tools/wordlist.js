@@ -40,22 +40,31 @@ function headOf(w) {
   return text && e.mean ? { text, e } : null;
 }
 
-function build() {
+// every word form of the Vulgate counted under its headword (also for tools/readpath.js):
+// heads: headword -> { h, n: uses, e: entry, forms }; of: form (norm) -> its headword, NAME for a name, or
+// undefined where the dictionary lacks it; spelled: form -> how often each spelling of it is used
+const NAME = Symbol("name");
+function count() {
   const counts = new Map(), shown = new Map(); // shown: a form as the text spells it (venit, not uenit)
-  const spelled = new Map(); // a form -> how often each spelling of it is used
+  const spelled = new Map();
   for (const b of T.load("bible").books) for (const p of b.paras) for (const w of T.words(p.t)) { const n = Engine.norm(w); if (!spelled.has(n)) spelled.set(n, new Map()); spelled.get(n).set(w, (spelled.get(n).get(w) || 0) + 1); counts.set(n, (counts.get(n) || 0) + 1); if (!shown.has(n) && !/^\p{Lu}/u.test(w)) shown.set(n, w); }
-  const heads = new Map();
+  const heads = new Map(), of = new Map();
   for (const [w, c] of counts) {
     const hd = headOf([...spelled.get(w)].sort((a, b) => b[1] - a[1])[0][0]);
     if (!hd) continue;
     const { text, e } = hd;
-    if (en.names.has(e.id) && !KEEP_NAMES.has(text)) continue; // Ioseph, Moab...: names are not words to learn
+    if (en.names.has(e.id) && !KEEP_NAMES.has(text)) { of.set(w, NAME); continue; } // Ioseph, Moab...: names are not words to learn
     const h = heads.get(text) || { h: text, n: 0, top: 0, e, forms: [] };
     h.n += c;
     if (c > h.top) { h.top = c; h.e = e; }
     h.forms.push([w, c]);
     heads.set(text, h);
+    of.set(w, text);
   }
+  return { heads, of, spelled, counts, shown };
+}
+
+function build({ heads, shown } = count()) {
   return [...heads.values()].sort((a, b) => b.n - a.n || (a.h < b.h ? -1 : 1)).slice(0, COUNT).map((x) => {
     const key = x.h.split(",")[0].trim();
     return { h: x.h, p: POS[x.e.pos] || "", g: GLOSS[key] || shorten(x.e.mean), n: x.n, f: x.forms.sort((a, b) => b[1] - a[1]).slice(0, 3).map((f) => shown.get(f[0]) || f[0]) };
@@ -67,4 +76,4 @@ if (require.main === module) {
   fs.writeFileSync(path.join(ROOT, "wordlist.json"), JSON.stringify(list));
   console.log(`wordlist.json: ${list.length} words, ${list[0].h} (${list[0].n}) to ${list[list.length - 1].h} (${list[list.length - 1].n})`);
 }
-module.exports = { build, headOf };
+module.exports = { build, headOf, count, NAME };

@@ -29,7 +29,7 @@ form{display:flex;gap:8px;flex-wrap:wrap}
 .ex button{background:#ffffff1a;border:0;color:#fff;border-radius:6px;padding:6px 10px;min-height:36px;font-style:italic}
 .ex button:hover{background:#ffffff33}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid #ffffff40}
-.tabs button{background:none;border:0;color:#f6dcd8;padding:10px 14px;min-height:44px;border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:600}
+.tabs button{background:none;border:0;color:#f6dcd8;padding:10px;min-height:44px;border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:600}
 .tabs button[aria-current=page]{color:#fff;border-bottom-color:#fff}
 .tabs button:hover{color:#fff}
 /* away from the dictionary the header is just the name and the tabs; the search button stands in for the box */
@@ -396,3 +396,24 @@ footer .fsrc dd{margin:0}
 }
 /* the page reaches the screen's edges (viewport-fit=cover); keep what is on it clear of a turned phone's notch */
 header,main,footer,.pop{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+/* "Start here": the reading path (start.js) */
+header .intro a{color:#fff;font-weight:600;white-space:nowrap}
+.startnext{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 18px}
+.startgo{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.sstep{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 16px;margin:0 0 10px}
+.sstep>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;min-height:52px}
+.sstep>summary b::before{content:"▸" / "";display:inline-block;width:1.1em;color:var(--mute)}
+.sstep[open]>summary b::before{transform:rotate(90deg);transform-origin:35% 55%}
+.sstep ol{list-style:none;margin:0 0 10px;padding:0}
+.sstep li{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding:8px 0}
+.sstep li label{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-10px;cursor:pointer}
+.sstep li input{width:24px;height:24px;accent-color:var(--red)}
+.sstep li a{color:var(--gold-t);font-weight:700;font-size:18px}
+#vStart p a{color:var(--gold-t)}
+#vStart p a.startgo{color:#fff}
+#startAll h3{font-size:18px;margin:16px 0 6px}
+.slinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0}
+.slinks a{display:inline-flex;align-items:center;min-height:32px}
+.rpath{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:20px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);max-width:40em}
+.rpath[hidden]{display:none}
+.rpath .note a{color:var(--gold-t)}

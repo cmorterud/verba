@@ -57,6 +57,8 @@ const STATES = [
   ["Summa", "summa/ia/2/", null],
   ["Contra Gentiles", "scg/1/1/", null],
   ["Word list: card shown", "#cards", async (pg) => { await pg.click("[data-view=cards]"); await pg.waitForSelector("#cardShow"); await pg.click("#cardShow"); }],
+  ["Start here", "#start", async (pg) => { await pg.waitForSelector("#startSteps li"); await pg.click("#startAllBox summary"); await pg.waitForSelector("#startAll a"); }],
+  ["Bible: a chapter on the path", "bible/jo/9/", async (pg) => { await pg.waitForSelector("#rPath a"); }],
   ["Grammar", "#declensions", async (pg) => { await pg.waitForSelector("#vDecl *"); }],
   ["Ending finder", "#endings", async (pg) => { await pg.fill("#eq", "-ibus"); await pg.waitForSelector("#eout .erow"); }],
   ["Bible check", "#bible-check", async (pg) => { await pg.waitForSelector("#vBible .filters", { timeout: 20000 }); }],
@@ -142,7 +144,7 @@ async function keyboard(browser, BASE) {
 // Zoom and text size: at 320 px wide (what 400% zoom leaves) and with the larger text spacing WCAG 1.4.12 asks
 // pages to survive, nothing scrolls sideways; touch controls are at least 24 px; Latin is marked as Latin.
 async function reflow(browser, BASE) {
-  const PAGES = ["", "bible/jo/1/", "confessions/1/", "summa/ia/2/", "scg/1/1/", "#cards", "#declensions", "#endings", "#bible-check", "word/est/"];
+  const PAGES = ["", "bible/jo/1/", "confessions/1/", "summa/ia/2/", "scg/1/1/", "#cards", "#start", "#declensions", "#endings", "#bible-check", "word/est/"];
   let bad = 0;
   const fail = (m) => { bad++; console.log("FAIL " + m); };
   for (const [label, w, h, spacing] of [["at 320 px wide", 320, 256, false], ["with larger text spacing", 1000, 800, true]]) {
@@ -171,7 +173,7 @@ async function reflow(browser, BASE) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true });
   const pg = await ctx.newPage();
   await pg.route((x) => !x.href.startsWith(BASE), (r) => r.abort());
-  for (const u of ["", "bible/jo/1/", "#cards", "#endings", "#declensions", "#bible-check"]) {
+  for (const u of ["", "bible/jo/1/", "#cards", "#start", "#endings", "#declensions", "#bible-check"]) {
     await pg.goto(BASE + u);
     await pg.waitForTimeout(1000);
     const small = await pg.evaluate(() => [...document.querySelectorAll("button,a[href],summary,input,select")].filter((e) => {
