@@ -1,0 +1,568 @@
+567 of 92216 distinct words changed (28088 uses)
+14425	a	a = by / from	=>	a = from / by
+7156	ab	ab = by / from	=>	ab = from / by
+1628	ante	ante = in front of / before	=>	ante = before
+264	perficitur	perficio, perficere, perfeci, perfectus = he/she/it is (being) completed / accomplished	=>	perficio, perficere, perfeci, perfectus = he/she/it is (being) completed / perfected
+218	instanti	insto, instare, institi = pursuing / pressing hard	=>	insto, instare, institi = being at hand / pressing on
+120	inanis	inanis, inane = void / vain	=>	inanis, inane = vain / empty
+118	perficit	perficio, perficere, perfeci, perfectus = he/she/it completes / accomplishes	=>	perficio, perficere, perfeci, perfectus = he/she/it completes / perfects
+102	committitur	committo, committere, commisi, commissus = he/she/it is (being) brought together / entrusted	=>	committo, committere, commisi, commissus = he/she/it is (being) committed / joined
+88	aetate	aetas, aetatis = by/with/from the lifetime / age	=>	aetas, aetatis = by/with/from the age
+88	demonstrat	demonstro, demonstrare, demonstravi, demonstratus = he/she/it points out / shows	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it shows
+85	immunditia	immunditia, immunditiae = the dirtiness / filth (as the subject)	=>	immunditia, immunditiae = the uncleanness (as the subject)
+85	decretis	decerno, decernere, decrevi, decretus = (having been) decided / decreed	=>	decerno, decernere, decrevi, decretus = (having been) decreed / decided
+80	generans	genero, generare, generavi, generatus = begeting	=>	genero, generare, generavi, generatus = begetting
+71	aetatis	aetas, aetatis = of the lifetime / age	=>	aetas, aetatis = of the age
+70	uirga	virga, virgae = the switch / sprout (as the subject)	=>	virga, virgae = the rod (as the subject)
+66	committit	committo, committere, commisi, commissus = he/she/it brings together / entrusts	=>	committo, committere, commisi, commissus = he/she/it commits / joins
+64	instans	insto, instare, institi = pursuing / pressing hard	=>	insto, instare, institi = being at hand / pressing on
+63	generantis	genero, generare, generavi, generatus = begeting	=>	genero, generare, generavi, generatus = begetting
+54	aetatem	aetas, aetatis = the lifetime / age (as the object)	=>	aetas, aetatis = the age (as the object)
+54	commissa	committo, committere, commisi, commissus = (having been) brought together / entrusted	=>	committo, committere, commisi, commissus = (having been) committed / joined
+53	abs	abs = by / from	=>	abs = from / by
+52	permanet	permaneo, permanere, permansi, permansus = he/she/it lasts / remains	=>	permaneo, permanere, permansi, permansus = he/she/it continues / remains
+52	committere	committo, committere, commisi, commissus = to bring together / entrust	=>	committo, committere, commisi, commissus = to commit / join
+52	commisit	committo, committere, commisi, commissus = he/she/it brought together / entrusted (or: he/she/it has brought together / entrusted)	=>	committo, committere, commisi, commissus = he/she/it committed / joined (or: he/she/it has committed / joined)
+51	perfici	perficio, perficere, perfeci, perfectus = to be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = to be completed / perfected
+49	perficiunt	perficio, perficere, perfeci, perfectus = they complete / accomplish	=>	perficio, perficere, perfeci, perfectus = they complete / perfect
+48	immunditiam	immunditia, immunditiae = the dirtiness / filth (as the object)	=>	immunditia, immunditiae = the uncleanness (as the object)
+46	grauiter	graviter = violently / grievously	=>	graviter = grievously
+44	perficere	perficio, perficere, perfeci, perfectus = to complete / accomplish	=>	perficio, perficere, perfeci, perfectus = to complete / perfect
+44	committuntur	committo, committere, commisi, commissus = they are (being) brought together / entrusted	=>	committo, committere, commisi, commissus = they are (being) committed / joined
+43	tabulas	tabula, tabulae = the metal tablets / boards (as the object)	=>	tabula, tabulae = the tablets / boards (as the object)
+42	uirgam	virga, virgae = the switch / sprout (as the object)	=>	virga, virgae = the rod (as the object)
+41	commissum	committo, committere, commisi, commissus = (having been) brought together / entrusted	=>	committo, committere, commisi, commissus = (having been) committed / joined
+41	perficiatur	perficio, perficere, perfeci, perfectus = he/she/it may be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = he/she/it may be completed / perfected
+40	tabulis	tabula, tabulae = to/for the metal tablets / boards	=>	tabula, tabulae = to/for the tablets / boards
+40	generante	genero, generare, generavi, generatus = begeting	=>	genero, generare, generavi, generatus = begetting
+36	permanens	permaneo, permanere, permansi, permansus = lasting / remaining	=>	permaneo, permanere, permansi, permansus = continuing / remaining
+36	inanem	inanis, inane = void / vain	=>	inanis, inane = vain / empty
+35	aequo	aequus, aequa, aequum = level / just	=>	aequus, aequa, aequum = equal / just
+33	incipiens	incipio, incipere, incepi, inceptus = begining	=>	incipio, incipere, incepi, inceptus = beginning
+33	permanere	permaneo, permanere, permansi, permansus = to last / remain	=>	permaneo, permanere, permansi, permansus = to continue / remain
+32	uanitas	vanitas, vanitatis = the emptiness / vanity (as the subject)	=>	vanitas, vanitatis = the vanity (as the subject)
+32	perficiuntur	perficio, perficere, perfeci, perfectus = they are (being) completed / accomplished	=>	perficio, perficere, perfeci, perfectus = they are (being) completed / perfected
+30	tabulae	tabula, tabulae = of the metal tablet / board	=>	tabula, tabulae = of the tablet / board
+30	aetas	aetas, aetatis = the lifetime / age (as the subject)	=>	aetas, aetatis = the age (as the subject)
+29	tabula	tabula, tabulae = the metal tablet / board (as the subject)	=>	tabula, tabulae = the tablet / board (as the subject)
+29	inani	inanis, inane = void / vain	=>	inanis, inane = vain / empty
+28	uacare	vaco, vacare, vacavi, vacatus = to be empty / idle	=>	vaco, vacare, vacavi, vacatus = to be free / attend to
+27	uanitate	vanitas, vanitatis = by/with/from the emptiness / vanity	=>	vanitas, vanitatis = by/with/from the vanity
+27	uanitatem	vanitas, vanitatis = the emptiness / vanity (as the object)	=>	vanitas, vanitatis = the vanity (as the object)
+26	instantia	insto, instare, institi = pursuing / pressing hard	=>	insto, instare, institi = being at hand / pressing on
+26	generandi	genero, generare, generavi, generatus = of begeting	=>	genero, generare, generavi, generatus = of begetting
+25	inchoatio	inchoatio = the begining (as the subject)	=>	inchoatio = the beginning (as the subject)
+25	commisso	committo, committere, commisi, commissus = (having been) brought together / entrusted	=>	committo, committere, commisi, commissus = (having been) committed / joined
+24	perficiens	perficio, perficere, perfeci, perfectus = completing / accomplishing	=>	perficio, perficere, perfeci, perfectus = completing / perfecting
+23	permansit	permaneo, permanere, permansi, permansus = he/she/it lasted / remained (or: he/she/it has lasted / remained)	=>	permaneo, permanere, permansi, permansus = he/she/it continued / remained (or: he/she/it has continued / remained)
+22	permanebit	permaneo, permanere, permansi, permansus = he/she/it will last / remain	=>	permaneo, permanere, permansi, permansus = he/she/it will continue / remain
+22	uiuendum	vivo, vivere, vixi, victus = (needing) to be been alive	=>	vivo, vivere, vixi, victus = (needing) to be alive
+22	permaneat	permaneo, permanere, permansi, permansus = he/she/it may last / remain	=>	permaneo, permanere, permansi, permansus = he/she/it may continue / remain
+22	uacet	vaco, vacare, vacavi, vacatus = he/she/it may be empty / idle	=>	vaco, vacare, vacavi, vacatus = he/she/it may be free / attend to
+21	commissam	committo, committere, commisi, commissus = (having been) brought together / entrusted	=>	committo, committere, commisi, commissus = (having been) committed / joined
+20	immunditiae	immunditia, immunditiae = of the dirtiness / filth	=>	immunditia, immunditiae = of the uncleanness
+20	demonstrari	demonstro, demonstrare, demonstravi, demonstratus = to be pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = to be shown
+20	demonstratiue	demonstro, demonstrare, demonstravi, demonstratus = or (having been) pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = or (having been) shown
+20	committi	committo, committere, commisi, commissus = to be brought together / entrusted	=>	committo, committere, commisi, commissus = to be committed / joined
+19	inane	inanis, inane = void / vain	=>	inanis, inane = vain / empty
+19	perficiat	perficio, perficere, perfeci, perfectus = he/she/it may complete / accomplish	=>	perficio, perficere, perfeci, perfectus = he/she/it may complete / perfect
+19	inchoationem	inchoation = the begining (as the object)	=>	inchoation = the beginning (as the object)
+19	demonstratur	demonstro, demonstrare, demonstravi, demonstratus = he/she/it is (being) pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it is (being) shown
+18	aequa	aequus, aequa, aequum = level / just	=>	aequus, aequa, aequum = equal / just
+18	commiserunt	committo, committere, commisi, commissus = they brought together / entrusted (or: they have brought together / entrusted)	=>	committo, committere, commisi, commissus = they committed / joined (or: they have committed / joined)
+18	perficiendum	perficio, perficere, perfeci, perfectus = (needing) to be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = (needing) to be completed / perfected
+18	incipientes	incipio, incipere, incepi, inceptus = begining	=>	incipio, incipere, incepi, inceptus = beginning
+16	demonstrare	demonstro, demonstrare, demonstravi, demonstratus = to point out / show	=>	demonstro, demonstrare, demonstravi, demonstratus = to show
+14	gauisus	gaudeo, gaudere, gavisus = (having been) been glad	=>	gaudeo, gaudere, gavisus = having been glad
+14	uirgae	virga, virgae = of the switch / sprout	=>	virga, virgae = of the rod
+14	decreto	decerno, decernere, decrevi, decretus = (having been) decided / decreed	=>	decerno, decernere, decrevi, decretus = (having been) decreed / decided
+14	inania	inanis, inane = void / vain	=>	inanis, inane = vain / empty
+14	uanitatis	vanitas, vanitatis = of the emptiness / vanity	=>	vanitas, vanitatis = of the vanity
+14	committat	committo, committere, commisi, commissus = he/she/it may bring together / entrust	=>	committo, committere, commisi, commissus = he/she/it may commit / join
+14	uacandum	vaco, vacare, vacavi, vacatus = (needing) to be been empty / idle	=>	vaco, vacare, vacavi, vacatus = (needing) to be free / attended to
+13	uirgas	virga, virgae = the switches / sprouts (as the object)	=>	virga, virgae = the rods (as the object)
+13	uacat	vaco, vacare, vacavi, vacatus = he/she/it is empty / idle	=>	vaco, vacare, vacavi, vacatus = he/she/it is free / attends to
+13	uanitates	vanitas, vanitatis = the emptinesses / vanities (as the subject)	=>	vanitas, vanitatis = the vanities (as the subject)
+13	mirati	miro, mirare, miravi, miratus = (having been) been amazed	=>	miro, mirare, miravi, miratus = having been amazed
+13	permanserit	permaneo, permanere, permansi, permansus = he/she/it will have lasted / remained	=>	permaneo, permanere, permansi, permansus = he/she/it will have continued / remained
+12	inuasit	invado, invadere, invasi, invasus = he/she/it entered / invaded (or: he/she/it has entered / invaded)	=>	invado, invadere, invasi, invasus = he/she/it fell upon / seized (or: he/she/it has fallen upon / seized)
+12	gauisi	gaudeo, gaudere, gavisus = (having been) been glad	=>	gaudeo, gaudere, gavisus = having been glad
+12	immunditias	immunditia, immunditiae = the dirtinesses / filths (as the object)	=>	immunditia, immunditiae = the uncleannesses (as the object)
+12	uacent	vaco, vacare, vacavi, vacatus = they may be empty / idle	=>	vaco, vacare, vacavi, vacatus = they may be free / attend to
+12	demonstrandum	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be shown
+11	immunditiis	immunditia, immunditiae = to/for the dirtinesses / filths	=>	immunditia, immunditiae = to/for the uncleannesses
+11	demonstrauit	demonstro, demonstrare, demonstravi, demonstratus = he/she/it pointed out / showed (or: he/she/it has pointed out / shown)	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it showed (or: he/she/it has shown)
+11	generanti	genero, generare, generavi, generatus = begeting	=>	genero, generare, generavi, generatus = begetting
+11	demonstrant	demonstro, demonstrare, demonstravi, demonstratus = they point out / show	=>	demonstro, demonstrare, demonstravi, demonstratus = they show
+11	commissae	committo, committere, commisi, commissus = (having been) brought together / entrusted	=>	committo, committere, commisi, commissus = (having been) committed / joined
+10	permanserunt	permaneo, permanere, permansi, permansus = they lasted / remained (or: they have lasted / remained)	=>	permaneo, permanere, permansi, permansus = they continued / remained (or: they have continued / remained)
+10	perfecit	perficio, perficere, perfeci, perfectus = he/she/it completed / accomplished (or: he/she/it has completed / accomplished)	=>	perficio, perficere, perfeci, perfectus = he/she/it completed / perfected (or: he/she/it has completed / perfected)
+10	committunt	committo, committere, commisi, commissus = they bring together / entrust	=>	committo, committere, commisi, commissus = they commit / join
+10	commissis	committo, committere, commisi, commissus = (having been) brought together / entrusted	=>	committo, committere, commisi, commissus = (having been) committed / joined
+10	perficiantur	perficio, perficere, perfeci, perfectus = they may be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = they may be completed / perfected
+10	generando	genero, generare, generavi, generatus = by begeting	=>	genero, generare, generavi, generatus = by begetting
+10	commissi	committo, committere, commisi, commissus = (having been) brought together / entrusted	=>	committo, committere, commisi, commissus = (having been) committed / joined
+9	permanent	permaneo, permanere, permansi, permansus = they last / remain	=>	permaneo, permanere, permansi, permansus = they continue / remain
+9	perfice	perficio, perficere, perfeci, perfectus = (you) complete! / accomplish!	=>	perficio, perficere, perfeci, perfectus = (you) complete! / perfect!
+9	permaneant	permaneo, permanere, permansi, permansus = they may last / remain	=>	permaneo, permanere, permansi, permansus = they may continue / remain
+9	incipiebat	incipio, incipere, incepi, inceptus = he/she/it was begining	=>	incipio, incipere, incepi, inceptus = he/she/it was beginning
+9	perficiet	perficio, perficere, perfeci, perfectus = he/she/it will complete / accomplish	=>	perficio, perficere, perfeci, perfectus = he/she/it will complete / perfect
+9	solitum	soleo, solere, solitus = (having been) been in the habit of	=>	soleo, solere, solitus = having been in the habit of
+9	aetates	aetas, aetatis = the lifetimes / ages (as the subject)	=>	aetas, aetatis = the ages (as the subject)
+9	permanentis	permaneo, permanere, permansi, permansus = lasting / remaining	=>	permaneo, permanere, permansi, permansus = continuing / remaining
+9	mirandum	miro, mirare, miravi, miratus = (needing) to be been amazed	=>	miro, mirare, miravi, miratus = (needing) to be amazed
+9	permanentes	permaneo, permanere, permansi, permansus = lasting / remaining	=>	permaneo, permanere, permansi, permansus = continuing / remaining
+9	incipientium	incipio, incipere, incepi, inceptus = begining	=>	incipio, incipere, incepi, inceptus = beginning
+9	permanentia	permaneo, permanere, permansi, permansus = lasting / remaining	=>	permaneo, permanere, permansi, permansus = continuing / remaining
+9	demonstrandam	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be shown
+9	perficeretur	perficio, perficere, perfeci, perfectus = he/she/it would be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = he/she/it would be completed / perfected
+8	uacant	vaco, vacare, vacavi, vacatus = they are empty / idle	=>	vaco, vacare, vacavi, vacatus = they are free / attend to
+8	calendis	caleo, calere, calui = (needing) to be been kept warm	=>	caleo, calere, calui = (needing) to be kept warm
+8	caesis	caedo, caedere, caecidi, caesus = (having been) chopped / struck	=>	caedo, caedere, caecidi, caesus = (having been) cut down / struck
+8	decreuerunt	decerno, decernere, decrevi, decretus = they decided / decreed (or: they have decided / decreed)	=>	decerno, decernere, decrevi, decretus = they decreed / decided (or: they have decreed / decided)
+8	uanitati	vanitas, vanitatis = to/for the emptiness / vanity	=>	vanitas, vanitatis = to/for the vanity
+8	immunditiarum	immunditia, immunditiae = of the dirtinesses / filths	=>	immunditia, immunditiae = of the uncleannesses
+8	decreta	decerno, decernere, decrevi, decretus = (having been) decided / decreed	=>	decerno, decernere, decrevi, decretus = (having been) decreed / decided
+8	permanentibus	permaneo, permanere, permansi, permansus = lasting / remaining	=>	permaneo, permanere, permansi, permansus = continuing / remaining
+8	demonstrato	demonstro, demonstrare, demonstravi, demonstratus = (you) point out! / show! (in future / as a rule)	=>	demonstro, demonstrare, demonstravi, demonstratus = (you) show! (in future / as a rule)
+8	permanentiam	permanentia = the lasting (as the object)	=>	permanentia = the continuing (as the object)
+8	demonstret	demonstro, demonstrare, demonstravi, demonstratus = he/she/it may point out / show	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it may show
+8	perficiendo	perficio, perficere, perfeci, perfectus = by completing / accomplishing	=>	perficio, perficere, perfeci, perfectus = by completing / perfecting
+8	committeret	committo, committere, commisi, commissus = he/she/it would bring together / entrust	=>	committo, committere, commisi, commissus = he/she/it would commit / join
+8	perficiant	perficio, perficere, perfeci, perfectus = they may complete / accomplish	=>	perficio, perficere, perfeci, perfectus = they may complete / perfect
+8	perficietur	perficio, perficere, perfeci, perfectus = he/she/it will be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = he/she/it will be completed / perfected
+7	permanente	permaneo, permanere, permansi, permansus = lasting / remaining	=>	permaneo, permanere, permansi, permansus = continuing / remaining
+7	uanitatibus	vanitas, vanitatis = to/for the emptinesses / vanities	=>	vanitas, vanitatis = to/for the vanities
+7	perfecisti	perficio, perficere, perfeci, perfectus = you completed / accomplished (or: you have completed / accomplished)	=>	perficio, perficere, perfeci, perfectus = you completed / perfected (or: you have completed / perfected)
+7	rebellauit	rebello, rebellare, rebellavi, rebellatus = he/she/it rebeled (or: he/she/it has rebeled)	=>	rebello, rebellare, rebellavi, rebellatus = he/she/it rebelled (or: he/she/it has rebelled)
+7	decreuit	decerno, decernere, decrevi, decretus = he/she/it decided / decreed (or: he/she/it has decided / decreed)	=>	decerno, decernere, decrevi, decretus = he/she/it decreed / decided (or: he/she/it has decreed / decided)
+7	genitrix	genitrix = the begeter (as the subject)	=>	genitrix = the begetter (as the subject)
+7	demonstrata	demonstro, demonstrare, demonstravi, demonstratus = (having been) pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = (having been) shown
+7	demonstratum	demonstro, demonstrare, demonstravi, demonstratus = (having been) pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = (having been) shown
+7	miratus	miro, mirare, miravi, miratus = (having been) been amazed	=>	miro, mirare, miravi, miratus = having been amazed
+7	perficientes	perficio, perficere, perfeci, perfectus = completing / accomplishing	=>	perficio, perficere, perfeci, perfectus = completing / perfecting
+7	instantis	insto, instare, institi = pursuing / pressing hard	=>	insto, instare, institi = being at hand / pressing on
+7	demonstrans	demonstro, demonstrare, demonstravi, demonstratus = pointing out / showing	=>	demonstro, demonstrare, demonstravi, demonstratus = showing
+7	commisisse	committo, committere, commisi, commissus = to have brought together / entrusted	=>	committo, committere, commisi, commissus = to have committed / joined
+6	solito	soleo, solere, solitus = (having been) been in the habit of	=>	soleo, solere, solitus = having been in the habit of
+6	commiserit	committo, committere, commisi, commissus = he/she/it will have brought together / entrusted	=>	committo, committere, commisi, commissus = he/she/it will have committed / joined
+6	solitis	soleo, solere, solitus = (having been) been in the habit of	=>	soleo, solere, solitus = having been in the habit of
+6	caedentes	caedo, caedere, caecidi, caesus = chopping / striking	=>	caedo, caedere, caecidi, caesus = cutting down / striking
+6	demonstratus	demonstro, demonstrare, demonstravi, demonstratus = (having been) pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = (having been) shown
+6	permanes	permaneo, permanere, permansi, permansus = you last / remain	=>	permaneo, permanere, permansi, permansus = you continue / remain
+6	decernunt	decerno, decernere, decrevi, decretus = they decide / decree	=>	decerno, decernere, decrevi, decretus = they decree / decide
+6	commiserat	committo, committere, commisi, commissus = he/she/it had brought together / entrusted	=>	committo, committere, commisi, commissus = he/she/it had committed / joined
+6	aetati	aetas, aetatis = to/for the lifetime / age	=>	aetas, aetatis = to/for the age
+6	generantem	genero, generare, generavi, generatus = begeting	=>	genero, generare, generavi, generatus = begetting
+6	permaneret	permaneo, permanere, permansi, permansus = he/she/it would last / remain	=>	permaneo, permanere, permansi, permansus = he/she/it would continue / remain
+6	committens	committo, committere, commisi, commissus = bringing together / entrusting	=>	committo, committere, commisi, commissus = committing / joining
+5	instante	insto, instare, institi = pursuing / pressing hard	=>	insto, instare, institi = being at hand / pressing on
+5	committant	committo, committere, commisi, commissus = they may bring together / entrust	=>	committo, committere, commisi, commissus = they may commit / join
+5	uacabat	vaco, vacare, vacavi, vacatus = he/she/it was empty / idle	=>	vaco, vacare, vacavi, vacatus = he/she/it was free / attending to
+5	instantibus	insto, instare, institi = pursuing / pressing hard	=>	insto, instare, institi = being at hand / pressing on
+5	caedere	caedo, caedere, caecidi, caesus = to chop / strike	=>	caedo, caedere, caecidi, caesus = to cut down / strike
+5	caedam	caedo, caedere, caecidi, caesus = I will chop / strike	=>	caedo, caedere, caecidi, caesus = I will cut down / strike
+5	caedebant	caedo, caedere, caecidi, caesus = they were chopping / striking	=>	caedo, caedere, caecidi, caesus = they were cutting down / striking
+5	instabat	insto, instare, institi = he/she/it was pursuing / pressing hard	=>	insto, instare, institi = he/she/it was at hand / pressing on
+5	solita	soleo, solere, solitus = (having been) been in the habit of	=>	soleo, solere, solitus = having been in the habit of
+5	permanebunt	permaneo, permanere, permansi, permansus = they will last / remain	=>	permaneo, permanere, permansi, permansus = they will continue / remain
+5	annuit	annuo, annuere, annui, annutus = he/she/it designated / consented (or: he/she/it has designated / consented)	=>	annuo, annuere, annui, annutus = he/she/it beckoned / consented (or: he/she/it has beckoned / consented)
+5	instat	insto, instare, institi = he/she/it pursues / presses hard	=>	insto, instare, institi = he/she/it is at hand / presses on
+5	permanerent	permaneo, permanere, permansi, permansus = they would last / remain	=>	permaneo, permanere, permansi, permansus = they would continue / remain
+5	obliuiscens	obliviscor, oblivisci, oblitus sum = forgeting	=>	obliviscor, oblivisci, oblitus sum = forgetting
+5	demonstrantur	demonstro, demonstrare, demonstravi, demonstratus = they are (being) pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = they are (being) shown
+5	demonstraretur	demonstro, demonstrare, demonstravi, demonstratus = he/she/it would be pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it would be shown
+5	demonstraret	demonstro, demonstrare, demonstravi, demonstratus = he/she/it would point out / show	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it would show
+5	perficienda	perficio, perficere, perfeci, perfectus = (needing) to be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = (needing) to be completed / perfected
+5	mancipatur	mancipo, mancipare, mancipavi, mancipatus = he/she/it is (being) transfered	=>	mancipo, mancipare, mancipavi, mancipatus = he/she/it is (being) transferred
+4	tabulam	tabula, tabulae = the metal tablet / board (as the object)	=>	tabula, tabulae = the tablet / board (as the object)
+4	caesa	caedo, caedere, caecidi, caesus = (having been) chopped / struck	=>	caedo, caedere, caecidi, caesus = (having been) cut down / struck
+4	moechatus	moechor, moechari, moechatus sum = having commited adultery	=>	moechor, moechari, moechatus sum = having committed adultery
+4	calendas	caleo, calere, calui = (needing) to be been kept warm	=>	caleo, calere, calui = (needing) to be kept warm
+4	calendarum	caleo, calere, calui = (needing) to be been kept warm	=>	caleo, calere, calui = (needing) to be kept warm
+4	incipientibus	incipio, incipere, incepi, inceptus = begining	=>	incipio, incipere, incepi, inceptus = beginning
+4	calendae	caleo, calere, calui = (needing) to be been kept warm	=>	caleo, calere, calui = (needing) to be kept warm
+4	incipiente	incipio, incipere, incepi, inceptus = begining	=>	incipio, incipere, incepi, inceptus = beginning
+4	inuadat	invado, invadere, invasi, invasus = he/she/it may enter / invade	=>	invado, invadere, invasi, invasus = he/she/it may fall upon / seize
+4	uacate	vaco, vacare, vacavi, vacatus = (you all) be empty! / idle!	=>	vaco, vacare, vacavi, vacatus = (you all) be free! / attend to!
+4	aequi	aequus, aequa, aequum = level / just	=>	aequus, aequa, aequum = equal / just
+4	uacantes	vaco, vacare, vacavi, vacatus = being empty / idle	=>	vaco, vacare, vacavi, vacatus = being free / attending to
+4	uanitatum	vanitas, vanitatis = of the emptinesses / vanities	=>	vanitas, vanitatis = of the vanities
+4	demonstrabat	demonstro, demonstrare, demonstravi, demonstratus = he/she/it was pointing out / showing	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it was showing
+4	adulterantes	adultero, adulterare, adulteravi, adulteratus = commiting adultery	=>	adultero, adulterare, adulteravi, adulteratus = committing adultery
+4	perficeret	perficio, perficere, perfeci, perfectus = he/she/it would complete / accomplish	=>	perficio, perficere, perfeci, perfectus = he/she/it would complete / perfect
+4	perficientur	perficio, perficere, perfeci, perfectus = they will be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = they will be completed / perfected
+4	inaniter	inaniter = voidly	=>	inaniter = vainly
+4	permanentem	permaneo, permanere, permansi, permansus = lasting / remaining	=>	permaneo, permanere, permansi, permansus = continuing / remaining
+4	demonstrabatur	demonstro, demonstrare, demonstravi, demonstratus = he/she/it was being pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it was being shown
+4	perficiendam	perficio, perficere, perfeci, perfectus = (needing) to be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = (needing) to be completed / perfected
+4	committendum	committo, committere, commisi, commissus = (needing) to be brought together / entrusted	=>	committo, committere, commisi, commissus = (needing) to be committed / joined
+4	demonstrando	demonstro, demonstrare, demonstravi, demonstratus = by pointing out / showing	=>	demonstro, demonstrare, demonstravi, demonstratus = by showing
+4	perficerentur	perficio, perficere, perfeci, perfectus = they would be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = they would be completed / perfected
+4	incipiendo	incipio, incipere, incepi, inceptus = by begining	=>	incipio, incipere, incepi, inceptus = by beginning
+4	permanentiores	permanentior = more lasting / rather lasting	=>	permanentior = more continuing / rather continuing
+4	perficimur	perficio, perficere, perfeci, perfectus = we are (being) completed / accomplished	=>	perficio, perficere, perfeci, perfectus = we are (being) completed / perfected
+4	committatur	committo, committere, commisi, commissus = he/she/it may be brought together / entrusted	=>	committo, committere, commisi, commissus = he/she/it may be committed / joined
+4	fasa	fateor, fateri, fassus sum = having admited	=>	fateor, fateri, fassus sum = having admitted
+3	instabant	insto, instare, institi = they were pursuing / pressing hard	=>	insto, instare, institi = they were at hand / pressing on
+3	instarent	insto, instare, institi = they would pursue / press hard	=>	insto, instare, institi = they would be at hand / press on
+3	decreueram	decerno, decernere, decrevi, decretus = I had decided / decreed	=>	decerno, decernere, decrevi, decretus = I had decreed / decided
+3	decernite	decerno, decernere, decrevi, decretus = (you all) decide! / decree!	=>	decerno, decernere, decrevi, decretus = (you all) decree! / decide!
+3	miranda	miro, mirare, miravi, miratus = (needing) to be been amazed	=>	miro, mirare, miravi, miratus = (needing) to be amazed
+3	demonstrasti	demonstro, demonstrare, demonstravi, demonstratus = you pointed out / showed (or: you have pointed out / shown)	=>	demonstro, demonstrare, demonstravi, demonstratus = you showed (or: you have shown)
+3	uacabit	vaco, vacare, vacavi, vacatus = he/she/it will be empty / idle	=>	vaco, vacare, vacavi, vacatus = he/she/it will be free / attend to
+3	caedens	caedo, caedere, caecidi, caesus = chopping / striking	=>	caedo, caedere, caecidi, caesus = cutting down / striking
+3	caederent	caedo, caedere, caecidi, caesus = they would chop / strike	=>	caedo, caedere, caecidi, caesus = they would cut down / strike
+3	caesus	caedo, caedere, caecidi, caesus = (having been) chopped / struck	=>	caedo, caedere, caecidi, caesus = (having been) cut down / struck
+3	caesi	caedo, caedere, caecidi, caesus = (having been) chopped / struck	=>	caedo, caedere, caecidi, caesus = (having been) cut down / struck
+3	solitus	soleo, solere, solitus = (having been) been in the habit of	=>	soleo, solere, solitus = having been in the habit of
+3	instare	insto, instare, institi = to pursue / press hard	=>	insto, instare, institi = to be at hand / press on
+3	inuaserat	invado, invadere, invasi, invasus = he/she/it had entered / invaded	=>	invado, invadere, invasi, invasus = he/she/it had fallen upon / seized
+3	inuadit	invado, invadere, invasi, invasus = he/she/it enters / invades	=>	invado, invadere, invasi, invasus = he/she/it falls upon / seizes
+3	perficiam	perficio, perficere, perfeci, perfectus = I will complete / accomplish	=>	perficio, perficere, perfeci, perfectus = I will complete / perfect
+3	gauisa	gaudeo, gaudere, gavisus = (having been) been glad	=>	gaudeo, gaudere, gavisus = having been glad
+3	caesum	caedo, caedere, caecidi, caesus = (having been) chopped / struck	=>	caedo, caedere, caecidi, caesus = (having been) cut down / struck
+3	decreuimus	decerno, decernere, decrevi, decretus = we decided / decreed (or: we have decided / decreed)	=>	decerno, decernere, decrevi, decretus = we decreed / decided (or: we have decreed / decided)
+3	decreti	decerno, decernere, decrevi, decretus = (having been) decided / decreed	=>	decerno, decernere, decrevi, decretus = (having been) decreed / decided
+3	commissurus	committo, committere, commisi, commissus = about to bring together / entrust	=>	committo, committere, commisi, commissus = about to commit / join
+3	demonstrabit	demonstro, demonstrare, demonstravi, demonstratus = he/she/it will point out / show	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it will show
+3	instantes	insto, instare, institi = pursuing / pressing hard	=>	insto, instare, institi = being at hand / pressing on
+3	uirgis	virga, virgae = to/for the switches / sprouts	=>	virga, virgae = to/for the rods
+3	incipientem	incipio, incipere, incepi, inceptus = begining	=>	incipio, incipere, incepi, inceptus = beginning
+3	demonstro	demonstro, demonstrare, demonstravi, demonstratus = I point out / show	=>	demonstro, demonstrare, demonstravi, demonstratus = I show
+3	perficiendi	perficio, perficere, perfeci, perfectus = of completing / accomplishing	=>	perficio, perficere, perfeci, perfectus = of completing / perfecting
+3	instabatur	insto, instare, institi = he/she/it was being pursued / pressed hard	=>	insto, instare, institi = he/she/it was being been at hand / pressed on
+3	malebam	malo, malle, malui = I was prefering	=>	malo, malle, malui = I was preferring
+3	annui	annuo, annuere, annui, annutus = to be designated / consented	=>	annuo, annuere, annui, annutus = to be beckoned / consented
+3	maluit	malo, malle, malui = he/she/it prefered (or: he/she/it has prefered)	=>	malo, malle, malui = he/she/it preferred (or: he/she/it has preferred)
+3	perficiendos	perficio, perficere, perfeci, perfectus = (needing) to be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = (needing) to be completed / perfected
+3	demonstretur	demonstro, demonstrare, demonstravi, demonstratus = he/she/it may be pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it may be shown
+3	fatendum	fateor, fateri, fassus sum = (needing) to be admited	=>	fateor, fateri, fassus sum = (needing) to be admitted
+3	committendo	committo, committere, commisi, commissus = by bringing together / entrusting	=>	committo, committere, commisi, commissus = by committing / joining
+3	inuadunt	invado, invadere, invasi, invasus = they enter / invade	=>	invado, invadere, invasi, invasus = they fall upon / seize
+3	perficiente	perficio, perficere, perfeci, perfectus = completing / accomplishing	=>	perficio, perficere, perfeci, perfectus = completing / perfecting
+3	perficientis	perficio, perficere, perfeci, perfectus = completing / accomplishing	=>	perficio, perficere, perfeci, perfectus = completing / perfecting
+3	generantibus	genero, generare, generavi, generatus = begeting	=>	genero, generare, generavi, generatus = begetting
+3	carita	careo, carere, carui, caritus = (having been) been without from of from	=>	careo, carere, carui, caritus = having been without from of from
+3	dietas	etas, etatis = the lifetime / age (as the subject)	=>	etas, etatis = the age (as the subject)
+3	committimus	committo, committere, commisi, commissus = we bring together / entrust	=>	committo, committere, commisi, commissus = we commit / join
+3	committantur	committo, committere, commisi, commissus = they may be brought together / entrusted	=>	committo, committere, commisi, commissus = they may be committed / joined
+2	commiserint	committo, committere, commisi, commissus = they will have brought together / entrusted	=>	committo, committere, commisi, commissus = they will have committed / joined
+2	caedimur	caedo, caedere, caecidi, caesus = we are (being) chopped / struck	=>	caedo, caedere, caecidi, caesus = we are (being) cut down / struck
+2	inuaserit	invado, invadere, invasi, invasus = he/she/it will have entered / invaded	=>	invado, invadere, invasi, invasus = he/she/it will have fallen upon / seized
+2	caeditur	caedo, caedere, caecidi, caesus = he/she/it is (being) chopped / struck	=>	caedo, caedere, caecidi, caesus = he/she/it is (being) cut down / struck
+2	caedetur	caedo, caedere, caecidi, caesus = he/she/it will be chopped / struck	=>	caedo, caedere, caecidi, caesus = he/she/it will be cut down / struck
+2	incipientis	incipio, incipere, incepi, inceptus = begining	=>	incipio, incipere, incepi, inceptus = beginning
+2	decreuerat	decerno, decernere, decrevi, decretus = he/she/it had decided / decreed	=>	decerno, decernere, decrevi, decretus = he/she/it had decreed / decided
+2	commisimus	committo, committere, commisi, commissus = we brought together / entrusted (or: we have brought together / entrusted)	=>	committo, committere, commisi, commissus = we committed / joined (or: we have committed / joined)
+2	permaneas	permaneo, permanere, permansi, permansus = you may last / remain	=>	permaneo, permanere, permansi, permansus = you may continue / remain
+2	caedenda	caedo, caedere, caecidi, caesus = (needing) to be chopped / struck	=>	caedo, caedere, caecidi, caesus = (needing) to be cut down / struck
+2	caedent	caedo, caedere, caecidi, caesus = they will chop / strike	=>	caedo, caedere, caecidi, caesus = they will cut down / strike
+2	caederentur	caedo, caedere, caecidi, caesus = they would be chopped / struck	=>	caedo, caedere, caecidi, caesus = they would be cut down / struck
+2	decreuitque	decerno, decernere, decrevi, decretus = and he/she/it decided / decreed (or: he/she/it has decided / decreed)	=>	decerno, decernere, decrevi, decretus = and he/she/it decreed / decided (or: he/she/it has decreed / decided)
+2	caedite	caedo, caedere, caecidi, caesus = (you all) chop! / strike!	=>	caedo, caedere, caecidi, caesus = (you all) cut down! / strike!
+2	soliti	soleo, solere, solitus = (having been) been in the habit of	=>	soleo, solere, solitus = having been in the habit of
+2	instaret	insto, instare, institi = he/she/it would pursue / press hard	=>	insto, instare, institi = he/she/it would be at hand / press on
+2	inuaserunt	invado, invadere, invasi, invasus = they entered / invaded (or: they have entered / invaded)	=>	invado, invadere, invasi, invasus = they fell upon / seized (or: they have fallen upon / seized)
+2	perficiebant	perficio, perficere, perfeci, perfectus = they were completing / accomplishing	=>	perficio, perficere, perfeci, perfectus = they were completing / perfecting
+2	caesorum	caedo, caedere, caecidi, caesus = (having been) chopped / struck	=>	caedo, caedere, caecidi, caesus = (having been) cut down / struck
+2	caedentem	caedo, caedere, caecidi, caesus = chopping / striking	=>	caedo, caedere, caecidi, caesus = cutting down / striking
+2	rebellasse	rebello, rebellare, rebellavi, rebellatus = to have rebeled	=>	rebello, rebellare, rebellavi, rebellatus = to have rebelled
+2	commissuras	committo, committere, commisi, commissus = about to bring together / entrust	=>	committo, committere, commisi, commissus = about to commit / join
+2	harsa	ardeo, ardere, arsi, arsus = (having been) been on fire	=>	ardeo, ardere, arsi, arsus = having been on fire
+2	decreui	decerno, decernere, decrevi, decretus = I decided / decreed (or: I have decided / decreed)	=>	decerno, decernere, decrevi, decretus = I decreed / decided (or: I have decreed / decided)
+2	decerne	decerno, decernere, decrevi, decretus = (you) decide! / decree!	=>	decerno, decernere, decrevi, decretus = (you) decree! / decide!
+2	uacarent	vaco, vacare, vacavi, vacatus = they would be empty / idle	=>	vaco, vacare, vacavi, vacatus = they would be free / attend to
+2	demonstra	demonstro, demonstrare, demonstravi, demonstratus = (you) point out! / show!	=>	demonstro, demonstrare, demonstravi, demonstratus = (you) show!
+2	obliuiscebatur	obliviscor, oblivisci, oblitus sum = he/she/it was forgeting	=>	obliviscor, oblivisci, oblitus sum = he/she/it was forgetting
+2	permane	permaneo, permanere, permansi, permansus = (you) last! / remain!	=>	permaneo, permanere, permansi, permansus = (you) continue! / remain!
+2	annuens	annuo, annuere, annui, annutus = designating / consenting	=>	annuo, annuere, annui, annutus = beckoning / consenting
+2	miratae	miro, mirare, miravi, miratus = (having been) been amazed	=>	miro, mirare, miravi, miratus = having been amazed
+2	perfecerunt	perficio, perficere, perfeci, perfectus = they completed / accomplished (or: they have completed / accomplished)	=>	perficio, perficere, perfeci, perfectus = they completed / perfected (or: they have completed / perfected)
+2	permanebitis	permaneo, permanere, permansi, permansus = you all will last / remain	=>	permaneo, permanere, permansi, permansus = you all will continue / remain
+2	aporiatus	aporio, aporiare, aporiavi, aporiatus = (having been) been uncertain doubt	=>	aporio, aporiare, aporiavi, aporiatus = having been uncertain doubt
+2	moechata	moechor, moechari, moechatus sum = having commited adultery	=>	moechor, moechari, moechatus sum = having committed adultery
+2	moechati	moechor, moechari, moechatus sum = having commited adultery	=>	moechor, moechari, moechatus sum = having committed adultery
+2	caedat	caedo, caedere, caecidi, caesus = he/she/it may chop / strike	=>	caedo, caedere, caecidi, caesus = he/she/it may cut down / strike
+2	caesos	caedo, caedere, caecidi, caesus = (having been) chopped / struck	=>	caedo, caedere, caecidi, caesus = (having been) cut down / struck
+2	permanebis	permaneo, permanere, permansi, permansus = you will last / remain	=>	permaneo, permanere, permansi, permansus = you will continue / remain
+2	aequae	aequus, aequa, aequum = level / just	=>	aequus, aequa, aequum = equal / just
+2	inchoante	inchoo, inchoare, inchoavi, inchoatus = begining	=>	inchoo, inchoare, inchoavi, inchoatus = beginning
+2	perficiebat	perficio, perficere, perfeci, perfectus = he/she/it was completing / accomplishing	=>	perficio, perficere, perfeci, perfectus = he/she/it was completing / perfecting
+2	permanebat	permaneo, permanere, permansi, permansus = he/she/it was lasting / remaining	=>	permaneo, permanere, permansi, permansus = he/she/it was continuing / remaining
+2	illucescente	illucesco, illucescere, illuxi = begining to dawn	=>	illucesco, illucescere, illuxi = beginning to dawn
+2	annuere	annuo, annuere, annui, annutus = to designate / consent	=>	annuo, annuere, annui, annutus = to beckon / consent
+2	commissuram	committo, committere, commisi, commissus = about to bring together / entrust	=>	committo, committere, commisi, commissus = about to commit / join
+2	inanes	inanis, inane = void / vain	=>	inanis, inane = vain / empty
+2	permanetis	permaneo, permanere, permansi, permansus = you all last / remain	=>	permaneo, permanere, permansi, permansus = you all continue / remain
+2	permanserint	permaneo, permanere, permansi, permansus = they will have lasted / remained	=>	permaneo, permanere, permansi, permansus = they will have continued / remained
+2	uacetis	vaco, vacare, vacavi, vacatus = you all may be empty / idle	=>	vaco, vacare, vacavi, vacatus = you all may be free / attend to
+2	instantem	insto, instare, institi = pursuing / pressing hard	=>	insto, instare, institi = being at hand / pressing on
+2	permanebo	permaneo, permanere, permansi, permansus = I will last / remain	=>	permaneo, permanere, permansi, permansus = I will continue / remain
+2	caedit	caedo, caedere, caecidi, caesus = he/she/it chops / strikes	=>	caedo, caedere, caecidi, caesus = he/she/it cuts down / strikes
+2	inanibus	inanis, inane = void / vain	=>	inanis, inane = vain / empty
+2	instet	insto, instare, institi = he/she/it may pursue / press hard	=>	insto, instare, institi = he/she/it may be at hand / press on
+2	insta	insto, instare, institi = (you) pursue! / press hard!	=>	insto, instare, institi = (you) be at hand! / press on!
+2	instabunt	insto, instare, institi = they will pursue / press hard	=>	insto, instare, institi = they will be at hand / press on
+2	inchoationis	inchoation = of the begining	=>	inchoation = of the beginning
+2	aetatibus	aetas, aetatis = to/for the lifetimes / ages	=>	aetas, aetatis = to/for the ages
+2	succensendum	suscenseo, suscensere, suscensui, suscensus = (needing) to be been angry	=>	suscenseo, suscensere, suscensui, suscensus = (needing) to be angry
+2	inuadere	invado, invadere, invasi, invasus = to enter / invade	=>	invado, invadere, invasi, invasus = to fall upon / seize
+2	uacandi	vaco, vacare, vacavi, vacatus = of being empty / idle	=>	vaco, vacare, vacavi, vacatus = of being free / attending to
+2	permanenti	permaneo, permanere, permansi, permansus = lasting / remaining	=>	permaneo, permanere, permansi, permansus = continuing / remaining
+2	traiecta	traicio, traicere, trajeci, trajectus = (having been) transfered	=>	traicio, traicere, trajeci, trajectus = (having been) transferred
+2	demonstrantem	demonstro, demonstrare, demonstravi, demonstratus = pointing out / showing	=>	demonstro, demonstrare, demonstravi, demonstratus = showing
+2	demonstrante	demonstro, demonstrare, demonstravi, demonstratus = pointing out / showing	=>	demonstro, demonstrare, demonstravi, demonstratus = showing
+2	gignendo	gigno, gignere, genui, genitus = by begeting	=>	gigno, gignere, genui, genitus = by begetting
+2	generabat	genero, generare, generavi, generatus = he/she/it was begeting	=>	genero, generare, generavi, generatus = he/she/it was begetting
+2	maluerunt	malo, malle, malui = they prefered (or: they have prefered)	=>	malo, malle, malui = they preferred (or: they have preferred)
+2	genitiui	genitiuus = begeting	=>	genitiuus = begetting
+2	demonstrent	demonstro, demonstrare, demonstravi, demonstratus = they may point out / show	=>	demonstro, demonstrare, demonstravi, demonstratus = they may show
+2	inuasor	invasor = the enterer (as the subject)	=>	invasor = the faller upon (as the subject)
+2	commissus	committo, committere, commisi, commissus = (having been) brought together / entrusted	=>	committo, committere, commisi, commissus = (having been) committed / joined
+2	decerni	decerno, decernere, decrevi, decretus = to be decided / decreed	=>	decerno, decernere, decrevi, decretus = to be decreed / decided
+2	inuadendum	invado, invadere, invasi, invasus = (needing) to be entered / invaded	=>	invado, invadere, invasi, invasus = (needing) to be fallen upon / seized
+2	permanentior	permanentior = more lasting / rather lasting	=>	permanentior = more continuing / rather continuing
+2	permanentiori	permanentior = more lasting / rather lasting	=>	permanentior = more continuing / rather continuing
+2	inchoationes	inchoation = the beginings (as the subject)	=>	inchoation = the beginnings (as the subject)
+2	permanentius	permanentior = more lasting / rather lasting	=>	permanentior = more continuing / rather continuing
+2	decernitur	decerno, decernere, decrevi, decretus = he/she/it is (being) decided / decreed	=>	decerno, decernere, decrevi, decretus = he/she/it is (being) decreed / decided
+2	mancipantur	mancipo, mancipare, mancipavi, mancipatus = they are (being) transfered	=>	mancipo, mancipare, mancipavi, mancipatus = they are (being) transferred
+2	uacaret	vaco, vacare, vacavi, vacatus = he/she/it would be empty / idle	=>	vaco, vacare, vacavi, vacatus = he/she/it would be free / attend to
+2	mancipata	mancipo, mancipare, mancipavi, mancipatus = (having been) transfered	=>	mancipo, mancipare, mancipavi, mancipatus = (having been) transferred
+2	gaudendum	gaudeo, gaudere, gavisus = (needing) to be been glad	=>	gaudeo, gaudere, gavisus = (needing) to be glad
+2	decernit	decerno, decernere, decrevi, decretus = he/she/it decides / decrees	=>	decerno, decernere, decrevi, decretus = he/she/it decrees / decides
+2	decernentis	decerno, decernere, decrevi, decretus = deciding / decreeing	=>	decerno, decernere, decrevi, decretus = decreeing / deciding
+2	permansio	permansio = the lasting (as the subject)	=>	permansio = the continuing (as the subject)
+2	abhorrens	abhorreo, abhorrere, abhorrui = abhoring	=>	abhorreo, abhorrere, abhorrui = abhorring
+2	perfecerit	perficio, perficere, perfeci, perfectus = he/she/it will have completed / accomplished	=>	perficio, perficere, perfeci, perfectus = he/she/it will have completed / perfected
+2	demonstrasse	demonstro, demonstrare, demonstravi, demonstratus = to have pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = to have shown
+2	mancipentur	mancipo, mancipare, mancipavi, mancipatus = they may be transfered	=>	mancipo, mancipare, mancipavi, mancipatus = they may be transferred
+2	uacabunt	vaco, vacare, vacavi, vacatus = they will be empty / idle	=>	vaco, vacare, vacavi, vacatus = they will be free / attend to
+2	demonstrandi	demonstro, demonstrare, demonstravi, demonstratus = of pointing out / showing	=>	demonstro, demonstrare, demonstravi, demonstratus = of showing
+2	perficiendas	perficio, perficere, perfeci, perfectus = (needing) to be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = (needing) to be completed / perfected
+2	demostrandum	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be shown
+2	incipiebant	incipio, incipere, incepi, inceptus = they were begining	=>	incipio, incipere, incepi, inceptus = they were beginning
+1	uacatis	vaco, vacare, vacavi, vacatus = you all are empty / idle	=>	vaco, vacare, vacavi, vacatus = you all are free / attend to
+1	decernet	decerno, decernere, decrevi, decretus = he/she/it will decide / decree	=>	decerno, decernere, decrevi, decretus = he/she/it will decree / decide
+1	solitoque	soleo, solere, solitus = and (having been) been in the habit of	=>	soleo, solere, solitus = and having been in the habit of
+1	aequusque	aequus, aequa, aequum = and level / just	=>	aequus, aequa, aequum = and equal / just
+1	mancipari	mancipo, mancipare, mancipavi, mancipatus = to be transfered	=>	mancipo, mancipare, mancipavi, mancipatus = to be transferred
+1	caedebat	caedo, caedere, caecidi, caesus = he/she/it was chopping / striking	=>	caedo, caedere, caecidi, caesus = he/she/it was cutting down / striking
+1	rebellauerunt	rebello, rebellare, rebellavi, rebellatus = they rebeled (or: they have rebeled)	=>	rebello, rebellare, rebellavi, rebellatus = they rebelled (or: they have rebelled)
+1	committe	committo, committere, commisi, commissus = (you) bring together! / entrust!	=>	committo, committere, commisi, commissus = (you) commit! / join!
+1	committitis	committo, committere, commisi, commissus = you all bring together / entrust	=>	committo, committere, commisi, commissus = you all commit / join
+1	caedant	caedo, caedere, caecidi, caesus = they may chop / strike	=>	caedo, caedere, caecidi, caesus = they may cut down / strike
+1	decreueruntque	decerno, decernere, decrevi, decretus = and they decided / decreed (or: they have decided / decreed)	=>	decerno, decernere, decrevi, decretus = and they decreed / decided (or: they have decreed / decided)
+1	caedentibus	caedo, caedere, caecidi, caesus = chopping / striking	=>	caedo, caedere, caecidi, caesus = cutting down / striking
+1	demonstrarent	demonstro, demonstrare, demonstravi, demonstratus = they would point out / show	=>	demonstro, demonstrare, demonstravi, demonstratus = they would show
+1	decreuisset	decerno, decernere, decrevi, decretus = he/she/it would have decided / decreed	=>	decerno, decernere, decrevi, decretus = he/she/it would have decreed / decided
+1	inuasisti	invado, invadere, invasi, invasus = you entered / invaded (or: you have entered / invaded)	=>	invado, invadere, invasi, invasus = you fell upon / seized (or: you have fallen upon / seized)
+1	perfecisset	perficio, perficere, perfeci, perfectus = he/she/it would have completed / accomplished	=>	perficio, perficere, perfeci, perfectus = he/she/it would have completed / perfected
+1	arsa	ardeo, ardere, arsi, arsus = (having been) been on fire	=>	ardeo, ardere, arsi, arsus = having been on fire
+1	decreuisti	decerno, decernere, decrevi, decretus = you decided / decreed (or: you have decided / decreed)	=>	decerno, decernere, decrevi, decretus = you decreed / decided (or: you have decreed / decided)
+1	inuaderent	invado, invadere, invasi, invasus = they would enter / invade	=>	invado, invadere, invasi, invasus = they would fall upon / seize
+1	permaneatque	permaneo, permanere, permansi, permansus = and he/she/it may last / remain	=>	permaneo, permanere, permansi, permansus = and he/she/it may continue / remain
+1	caedendos	caedo, caedere, caecidi, caesus = (needing) to be chopped / struck	=>	caedo, caedere, caecidi, caesus = (needing) to be cut down / struck
+1	perficias	perficio, perficere, perfeci, perfectus = you may complete / accomplish	=>	perficio, perficere, perfeci, perfectus = you may complete / perfect
+1	caesuri	caedo, caedere, caecidi, caesus = about to chop / strike	=>	caedo, caedere, caecidi, caesus = about to cut down / strike
+1	caedemus	caedo, caedere, caecidi, caesus = we will chop / strike	=>	caedo, caedere, caecidi, caesus = we will cut down / strike
+1	caedente	caedo, caedere, caecidi, caesus = chopping / striking	=>	caedo, caedere, caecidi, caesus = cutting down / striking
+1	decernente	decerno, decernere, decrevi, decretus = deciding / decreeing	=>	decerno, decernere, decrevi, decretus = decreeing / deciding
+1	decernere	decerno, decernere, decrevi, decretus = to decide / decree	=>	decerno, decernere, decrevi, decretus = to decree / decide
+1	uacabis	vaco, vacare, vacavi, vacatus = you will be empty / idle	=>	vaco, vacare, vacavi, vacatus = you will be free / attend to
+1	permanseritis	permaneo, permanere, permansi, permansus = you all will have lasted / remained	=>	permaneo, permanere, permansi, permansus = you all will have continued / remained
+1	permanebant	permaneo, permanere, permansi, permansus = they were lasting / remaining	=>	permaneo, permanere, permansi, permansus = they were continuing / remaining
+1	decreueris	decerno, decernere, decrevi, decretus = you will have decided / decreed	=>	decerno, decernere, decrevi, decretus = you will have decreed / decided
+1	inuadet	invado, invadere, invasi, invasus = he/she/it will enter / invade	=>	invado, invadere, invasi, invasus = he/she/it will fall upon / seize
+1	decernes	decerno, decernere, decrevi, decretus = you will decide / decree	=>	decerno, decernere, decrevi, decretus = you will decree / decide
+1	annuunt	annuo, annuere, annui, annutus = they designate / consent	=>	annuo, annuere, annui, annutus = they beckon / consent
+1	laetandum	laetor, laetari, laetatus sum = (needing) to be been glad	=>	laetor, laetari, laetatus sum = (needing) to be glad
+1	commisti	committo, committere, commisi, commissus = you brought together / entrusted (or: you have brought together / entrusted)	=>	committo, committere, commisi, commissus = you committed / joined (or: you have committed / joined)
+1	genitricis	genitric = of the begeter	=>	genitric = of the begetter
+1	genitrici	genitric = to/for the begeter	=>	genitric = to/for the begetter
+1	adulterans	adultero, adulterare, adulteravi, adulteratus = commiting adultery	=>	adultero, adulterare, adulteravi, adulteratus = committing adultery
+1	maluisses	malo, malle, malui = you would have prefered	=>	malo, malle, malui = you would have preferred
+1	redolens	redoleo, redolere, redolui = emiting a scent	=>	redoleo, redolere, redolui = emitting a scent
+1	adulterari	adultero, adulterare, adulteravi, adulteratus = to be commited adultery	=>	adultero, adulterare, adulteravi, adulteratus = to be committed adultery
+1	adulterantium	adultero, adulterare, adulteravi, adulteratus = commiting adultery	=>	adultero, adulterare, adulteravi, adulteratus = committing adultery
+1	redolentia	redoleo, redolere, redolui = emiting a scent	=>	redoleo, redolere, redolui = emitting a scent
+1	adulteratae	adultero, adulterare, adulteravi, adulteratus = (having been) commited adultery	=>	adultero, adulterare, adulteravi, adulteratus = (having been) committed adultery
+1	caedet	caedo, caedere, caecidi, caesus = he/she/it will chop / strike	=>	caedo, caedere, caecidi, caesus = he/she/it will cut down / strike
+1	aemulata	aemulo, aemulare, aemulavi, aemulatus = (having been) been envious	=>	aemulo, aemulare, aemulavi, aemulatus = having been envious
+1	inuadas	invado, invadere, invasi, invasus = you may enter / invade	=>	invado, invadere, invasi, invasus = you may fall upon / seize
+1	aequis	aequus, aequa, aequum = level / just	=>	aequus, aequa, aequum = equal / just
+1	adulterauerint	adultero, adulterare, adulteravi, adulteratus = they will have commited adultery	=>	adultero, adulterare, adulteravi, adulteratus = they will have committed adultery
+1	perficient	perficio, perficere, perfeci, perfectus = they will complete / accomplish	=>	perficio, perficere, perfeci, perfectus = they will complete / perfect
+1	adarsa	ardeo, ardere, arsi, arsus = (having been) been on fire	=>	ardeo, ardere, arsi, arsus = having been on fire
+1	institerit	insto, instare, institi = he/she/it will have pursued / pressed hard	=>	insto, instare, institi = he/she/it will have been at hand / pressed on
+1	commisi	committo, committere, commisi, commissus = I brought together / entrusted (or: I have brought together / entrusted)	=>	committo, committere, commisi, commissus = I committed / joined (or: I have committed / joined)
+1	rebellabant	rebello, rebellare, rebellavi, rebellatus = they were rebeling	=>	rebello, rebellare, rebellavi, rebellatus = they were rebelling
+1	maluimus	malo, malle, malui = we prefered (or: we have prefered)	=>	malo, malle, malui = we preferred (or: we have preferred)
+1	perfecturus	perficio, perficere, perfeci, perfectus = about to complete / accomplish	=>	perficio, perficere, perfeci, perfectus = about to complete / perfect
+1	annuisset	annuo, annuere, annui, annutus = he/she/it would have designated / consented	=>	annuo, annuere, annui, annutus = he/she/it would have beckoned / consented
+1	suffecto	sufficio, sufficere, suffeci, suffectus = (having been) been sufficient	=>	sufficio, sufficere, suffeci, suffectus = having been sufficient
+1	aequam	aequus, aequa, aequum = level / just	=>	aequus, aequa, aequum = equal / just
+1	decernamus	decerno, decernere, decrevi, decretus = we may decide / decree	=>	decerno, decernere, decrevi, decretus = we may decree / decide
+1	solitas	soleo, solere, solitus = (having been) been in the habit of	=>	soleo, solere, solitus = having been in the habit of
+1	uacantem	vaco, vacare, vacavi, vacatus = being empty / idle	=>	vaco, vacare, vacavi, vacatus = being free / attending to
+1	annuerunt	annuo, annuere, annui, annutus = they designated / consented (or: they have designated / consented)	=>	annuo, annuere, annui, annutus = they beckoned / consented (or: they have beckoned / consented)
+1	perficio	perficio, perficere, perfeci, perfectus = I complete / accomplish	=>	perficio, perficere, perfeci, perfectus = I complete / perfect
+1	permansistis	permaneo, permanere, permansi, permansus = you all lasted / remained (or: you all have lasted / remained)	=>	permaneo, permanere, permansi, permansus = you all continued / remained (or: you all have continued / remained)
+1	illucescebat	illucesco, illucescere, illuxi = he/she/it was begining to dawn	=>	illucesco, illucescere, illuxi = he/she/it was beginning to dawn
+1	gauisae	gaudeo, gaudere, gavisus = (having been) been glad	=>	gaudeo, gaudere, gavisus = having been glad
+1	uacabant	vaco, vacare, vacavi, vacatus = they were empty / idle	=>	vaco, vacare, vacavi, vacatus = they were free / attending to
+1	annuente	annuo, annuere, annui, annutus = designating / consenting	=>	annuo, annuere, annui, annutus = beckoning / consenting
+1	committebant	committo, committere, commisi, commissus = they were bringing together / entrusting	=>	committo, committere, commisi, commissus = they were committing / joining
+1	moechandum	moechor, moechari, moechatus sum = (needing) to be commited adultery	=>	moechor, moechari, moechatus sum = (needing) to be committed adultery
+1	permanebimus	permaneo, permanere, permansi, permansus = we will last / remain	=>	permaneo, permanere, permansi, permansus = we will continue / remain
+1	aemulandum	aemulo, aemulare, aemulavi, aemulatus = (needing) to be been envious	=>	aemulo, aemulare, aemulavi, aemulatus = (needing) to be envious
+1	permanseris	permaneo, permanere, permansi, permansus = you will have lasted / remained	=>	permaneo, permanere, permansi, permansus = you will have continued / remained
+1	perficite	perficio, perficere, perfeci, perfectus = (you all) complete! / accomplish!	=>	perficio, perficere, perfeci, perfectus = (you all) complete! / perfect!
+1	perficietis	perficio, perficere, perfeci, perfectus = you all will complete / accomplish	=>	perficio, perficere, perfeci, perfectus = you all will complete / perfect
+1	permaneamus	permaneo, permanere, permansi, permansus = we may last / remain	=>	permaneo, permanere, permansi, permansus = we may continue / remain
+1	decernitis	decerno, decernere, decrevi, decretus = you all decide / decree	=>	decerno, decernere, decrevi, decretus = you all decree / decide
+1	instate	insto, instare, institi = (you all) pursue! / press hard!	=>	insto, instare, institi = (you all) be at hand! / press on!
+1	uacasset	vaco, vacare, vacavi, vacatus = he/she/it would have been empty / idle	=>	vaco, vacare, vacavi, vacatus = he/she/it would have been free / attended to
+1	perficitis	perficio, perficere, perfeci, perfectus = you all complete / accomplish	=>	perficio, perficere, perfeci, perfectus = you all complete / perfect
+1	permansissent	permaneo, permanere, permansi, permansus = they would have lasted / remained	=>	permaneo, permanere, permansi, permansus = they would have continued / remained
+1	adulterantem	adultero, adulterare, adulteravi, adulteratus = commiting adultery	=>	adultero, adulterare, adulteravi, adulteratus = committing adultery
+1	decernentium	decerno, decernere, decrevi, decretus = deciding / decreeing	=>	decerno, decernere, decrevi, decretus = decreeing / deciding
+1	caedebamur	caedo, caedere, caecidi, caesus = we were being chopped / struck	=>	caedo, caedere, caecidi, caesus = we were being cut down / struck
+1	fatentem	fateor, fateri, fassus sum = admiting	=>	fateor, fateri, fassus sum = admitting
+1	inanior	inanis, inane = more void / rather void / vain / rather vain	=>	inanis, inane = more vain / rather vain / empty / rather empty
+1	caederer	caedo, caedere, caecidi, caesus = I would be chopped / struck	=>	caedo, caedere, caecidi, caesus = I would be cut down / struck
+1	abhorrebam	abhorreo, abhorrere, abhorrui = I was abhoring	=>	abhorreo, abhorrere, abhorrui = I was abhorring
+1	inanitatem	inanitat = the voidness (as the object)	=>	inanitat = the vainness (as the object)
+1	commiseram	committo, committere, commisi, commissus = I had brought together / entrusted	=>	committo, committere, commisi, commissus = I had committed / joined
+1	decreuerant	decerno, decernere, decrevi, decretus = they had decided / decreed	=>	decerno, decernere, decrevi, decretus = they had decreed / decided
+1	permanendum	permaneo, permanere, permansi, permansus = (needing) to be lasted / remained	=>	permaneo, permanere, permansi, permansus = (needing) to be continued / remained
+1	demonstrares	demonstro, demonstrare, demonstravi, demonstratus = you would point out / show	=>	demonstro, demonstrare, demonstravi, demonstratus = you would show
+1	traiiceretur	trajicio, trajicere, trajeci, trajectus = he/she/it would be transfered	=>	trajicio, trajicere, trajeci, trajectus = he/she/it would be transferred
+1	fatebar	fateor, fateri, fassus sum = I was admiting	=>	fateor, fateri, fassus sum = I was admitting
+1	maluisse	malo, malle, malui = to have prefered	=>	malo, malle, malui = to have preferred
+1	obliuiscebar	obliviscor, oblivisci, oblitus sum = I was forgeting	=>	obliviscor, oblivisci, oblitus sum = I was forgetting
+1	inuado	invado, invadere, invasi, invasus = I enter / invade	=>	invado, invadere, invasi, invasus = I fall upon / seize
+1	instabas	insto, instare, institi = you were pursuing / pressing hard	=>	insto, instare, institi = you were at hand / pressing on
+1	obliuiscentes	obliviscor, oblivisci, oblitus sum = forgeting	=>	obliviscor, oblivisci, oblitus sum = forgetting
+1	gauisum	gaudeo, gaudere, gavisus = (having been) been glad	=>	gaudeo, gaudere, gavisus = having been glad
+1	laetandis	laetor, laetari, laetatus sum = (needing) to be been glad	=>	laetor, laetari, laetatus sum = (needing) to be glad
+1	perfecturum	perficio, perficere, perfeci, perfectus = about to complete / accomplish	=>	perficio, perficere, perfeci, perfectus = about to complete / perfect
+1	decernam	decerno, decernere, decrevi, decretus = I will decide / decree	=>	decerno, decernere, decrevi, decretus = I will decree / decide
+1	demonstrabis	demonstro, demonstrare, demonstravi, demonstratus = you will point out / show	=>	demonstro, demonstrare, demonstravi, demonstratus = you will show
+1	traiiciatur	trajicio, trajicere, trajeci, trajectus = he/she/it may be transfered	=>	trajicio, trajicere, trajeci, trajectus = he/she/it may be transferred
+1	stupendus	stupeo, stupere, stupui = (needing) to be been astounded	=>	stupeo, stupere, stupui = (needing) to be astounded
+1	traiiciens	trajicio, trajicere, trajeci, trajectus = transfering	=>	trajicio, trajicere, trajeci, trajectus = transferring
+1	permansione	permansion = at/in lasting	=>	permansion = at/in continuing
+1	institisti	insto, instare, institi = you pursued / pressed hard (or: you have pursued / pressed hard)	=>	insto, instare, institi = you were at hand / pressed on
+1	perficiendus	perficio, perficere, perfeci, perfectus = (needing) to be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = (needing) to be completed / perfected
+1	instabiliter	instabiliter = pursuely	=>	instabiliter = be at handly
+1	permansionem	permansion = the lasting (as the object)	=>	permansion = the continuing (as the object)
+1	permanentium	permaneo, permanere, permansi, permansus = lasting / remaining	=>	permaneo, permanere, permansi, permansus = continuing / remaining
+1	genitiuus	genitiuus = begeting	=>	genitiuus = begetting
+1	genitiuorum	genitiuus = begeting	=>	genitiuus = begetting
+1	consignificati	consignifico, consignificare, consignificavi, consignificatus = (having been) been significant	=>	consignifico, consignificare, consignificavi, consignificatus = having been significant
+1	gignenti	gigno, gignere, genui, genitus = begeting	=>	gigno, gignere, genui, genitus = begetting
+1	gignens	gigno, gignere, genui, genitus = begeting	=>	gigno, gignere, genui, genitus = begetting
+1	generantes	genero, generare, generavi, generatus = begeting	=>	genero, generare, generavi, generatus = begetting
+1	gignendi	gigno, gignere, genui, genitus = of begeting	=>	gigno, gignere, genui, genitus = of begetting
+1	infia	infium = the beginings (as the subject)	=>	infium = the beginnings (as the subject)
+1	inuasores	invasor = the enterers (as the subject)	=>	invasor = the fallers upon (as the subject)
+1	solitumque	soleo, solere, solitus = and (having been) been in the habit of	=>	soleo, solere, solitus = and having been in the habit of
+1	famulandum	famulor, famulari, famulatus sum = (needing) to be been a servant	=>	famulor, famulari, famulatus sum = (needing) to be a servant
+1	ordidum	ordidus = begining	=>	ordidus = beginning
+1	redolentis	redoleo, redolere, redolui = emiting a scent	=>	redoleo, redolere, redolui = emitting a scent
+1	anutos	annuo, annuere, annui, annutus = (having been) designated / consented	=>	annuo, annuere, annui, annutus = (having been) beckoned / consented
+1	perficientem	perficio, perficere, perfeci, perfectus = completing / accomplishing	=>	perficio, perficere, perfeci, perfectus = completing / perfecting
+1	tristandum	tristor, tristari, tristatus sum = (needing) to be been sad	=>	tristor, tristari, tristatus sum = (needing) to be sad
+1	perficientibus	perficio, perficere, perfeci, perfectus = completing / accomplishing	=>	perficio, perficere, perfeci, perfectus = completing / perfecting
+1	permanentiora	permanentior = more lasting / rather lasting	=>	permanentior = more continuing / rather continuing
+1	perficiemur	perficio, perficere, perfeci, perfectus = we will be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = we will be completed / perfected
+1	esuriendum	esurio, esurire, esurivi, esuritus = (needing) to be been hungry	=>	esurio, esurire, esurivi, esuritus = (needing) to be hungry
+1	committendam	committo, committere, commisi, commissus = (needing) to be brought together / entrusted	=>	committo, committere, commisi, commissus = (needing) to be committed / joined
+1	obdurati	obduro, obdurare, obduravi, obduratus = (having been) been hard	=>	obduro, obdurare, obduravi, obduratus = having been hard
+1	infii	infium = at/in begining	=>	infium = at/in beginning
+1	perficiebatur	perficio, perficere, perfeci, perfectus = he/she/it was being completed / accomplished	=>	perficio, perficere, perfeci, perfectus = he/she/it was being completed / perfected
+1	commiteretur	committo, committere, commisi, commissus = he/she/it would be brought together / entrusted	=>	committo, committere, commisi, commissus = he/she/it would be committed / joined
+1	committeretur	committo, committere, commisi, commissus = he/she/it would be brought together / entrusted	=>	committo, committere, commisi, commissus = he/she/it would be committed / joined
+1	inuadatur	invado, invadere, invasi, invasus = he/she/it may be entered / invaded	=>	invado, invadere, invasi, invasus = he/she/it may be fallen upon / seized
+1	committendi	committo, committere, commisi, commissus = of bringing together / entrusting	=>	committo, committere, commisi, commissus = of committing / joining
+1	committamus	committo, committere, commisi, commissus = we may bring together / entrust	=>	committo, committere, commisi, commissus = we may commit / join
+1	perficiamus	perficio, perficere, perfeci, perfectus = we may complete / accomplish	=>	perficio, perficere, perfeci, perfectus = we may complete / perfect
+1	demonstrantis	demonstro, demonstrare, demonstravi, demonstratus = pointing out / showing	=>	demonstro, demonstrare, demonstravi, demonstratus = showing
+1	ordii	ordium = at/in begining	=>	ordium = at/in beginning
+1	demonstrantium	demonstro, demonstrare, demonstravi, demonstratus = pointing out / showing	=>	demonstro, demonstrare, demonstravi, demonstratus = showing
+1	aemulanda	aemulo, aemulare, aemulavi, aemulatus = (needing) to be been envious	=>	aemulo, aemulare, aemulavi, aemulatus = (needing) to be envious
+1	instant	insto, instare, institi = they pursue / press hard	=>	insto, instare, institi = they are at hand / press on
+1	rebellantes	rebello, rebellare, rebellavi, rebellatus = rebeling	=>	rebello, rebellare, rebellavi, rebellatus = rebelling
+1	rebellandi	rebello, rebellare, rebellavi, rebellatus = of rebeling	=>	rebello, rebellare, rebellavi, rebellatus = of rebelling
+1	aetatum	aetas, aetatis = of the lifetimes / ages	=>	aetas, aetatis = of the ages
+1	quidi	queo, quire, quivi, quitus = (having been) been able	=>	queo, quire, quivi, quitus = having been able
+1	inuadentis	invado, invadere, invasi, invasus = entering / invading	=>	invado, invadere, invasi, invasus = falling upon / seizing
+1	demonstrentur	demonstro, demonstrare, demonstravi, demonstratus = they may be pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = they may be shown
+1	instemus	insto, instare, institi = we may pursue / press hard	=>	insto, instare, institi = we may be at hand / press on
+1	mancipatum	mancipo, mancipare, mancipavi, mancipatus = (having been) transfered	=>	mancipo, mancipare, mancipavi, mancipatus = (having been) transferred
+1	mancipatus	mancipo, mancipare, mancipavi, mancipatus = (having been) transfered	=>	mancipo, mancipare, mancipavi, mancipatus = (having been) transferred
+1	decernentes	decerno, decernere, decrevi, decretus = deciding / decreeing	=>	decerno, decernere, decrevi, decretus = decreeing / deciding
+1	uacauerant	vaco, vacare, vacavi, vacatus = they had been empty / idle	=>	vaco, vacare, vacavi, vacatus = they had been free / attended to
+1	mancipauerunt	mancipo, mancipare, mancipavi, mancipatus = they transfered (or: they have transfered)	=>	mancipo, mancipare, mancipavi, mancipatus = they transferred (or: they have transferred)
+1	decernimus	decerno, decernere, decrevi, decretus = we decide / decree	=>	decerno, decernere, decrevi, decretus = we decree / decide
+1	inanium	inanis, inane = void / vain	=>	inanis, inane = vain / empty
+1	uacemus	vaco, vacare, vacavi, vacatus = we may be empty / idle	=>	vaco, vacare, vacavi, vacatus = we may be free / attend to
+1	inuadente	invado, invadere, invasi, invasus = entering / invading	=>	invado, invadere, invasi, invasus = falling upon / seizing
+1	inuadendo	invado, invadere, invasi, invasus = by entering / invading	=>	invado, invadere, invasi, invasus = by falling upon / seizing
+1	carenda	careo, carere, carui, caritus = (needing) to be been without from of from	=>	careo, carere, carui, caritus = (needing) to be without from of from
+1	committerent	committo, committere, commisi, commissus = they would bring together / entrust	=>	committo, committere, commisi, commissus = they would commit / join
+1	perpeli	perpello, perpellere, perpuli, perpulsus = to be compeled	=>	perpello, perpellere, perpuli, perpulsus = to be compelled
+1	decerneret	decerno, decernere, decrevi, decretus = he/she/it would decide / decree	=>	decerno, decernere, decrevi, decretus = he/she/it would decree / decide
+1	decernens	decerno, decernere, decrevi, decretus = deciding / decreeing	=>	decerno, decernere, decrevi, decretus = decreeing / deciding
+1	demonstrabantur	demonstro, demonstrare, demonstravi, demonstratus = they were being pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = they were being shown
+1	uacabimus	vaco, vacare, vacavi, vacatus = we will be empty / idle	=>	vaco, vacare, vacavi, vacatus = we will be free / attend to
+1	inchoatione	inchoation = at/in begining	=>	inchoation = at/in beginning
+1	decernebant	decerno, decernere, decrevi, decretus = they were deciding / decreeing	=>	decerno, decernere, decrevi, decretus = they were decreeing / deciding
+1	committentes	committo, committere, commisi, commissus = bringing together / entrusting	=>	committo, committere, commisi, commissus = committing / joining
+1	mancipantes	mancipo, mancipare, mancipavi, mancipatus = transfering	=>	mancipo, mancipare, mancipavi, mancipatus = transferring
+1	uacatur	vaco, vacare, vacavi, vacatus = he/she/it is (being) been empty / idle	=>	vaco, vacare, vacavi, vacatus = he/she/it is (being) been free / attended to
+1	otiandum	otior, otiari, otiatus sum = (needing) to be been at leisure	=>	otior, otiari, otiatus sum = (needing) to be at leisure
+1	decrerit	decerno, decernere, decrevi, decretus = he/she/it will have decided / decreed	=>	decerno, decernere, decrevi, decretus = he/she/it will have decreed / decided
+1	commissos	committo, committere, commisi, commissus = (having been) brought together / entrusted	=>	committo, committere, commisi, commissus = (having been) committed / joined
+1	demonstrarit	demonstro, demonstrare, demonstravi, demonstratus = he/she/it will have pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = he/she/it will have shown
+1	demonstrantes	demonstro, demonstrare, demonstravi, demonstratus = pointing out / showing	=>	demonstro, demonstrare, demonstravi, demonstratus = showing
+1	miratum	miro, mirare, miravi, miratus = (having been) been amazed	=>	miro, mirare, miravi, miratus = having been amazed
+1	institit	insto, instare, institi = he/she/it pursued / pressed hard (or: he/she/it has pursued / pressed hard)	=>	insto, instare, institi = he/she/it was at hand / pressed on
+1	demonstrabant	demonstro, demonstrare, demonstravi, demonstratus = they were pointing out / showing	=>	demonstro, demonstrare, demonstravi, demonstratus = they were showing
+1	inuadentem	invado, invadere, invasi, invasus = entering / invading	=>	invado, invadere, invasi, invasus = falling upon / seizing
+1	permansisse	permaneo, permanere, permansi, permansus = to have lasted / remained	=>	permaneo, permanere, permansi, permansus = to have continued / remained
+1	genitricem	genitric = the begeter (as the object)	=>	genitric = the begetter (as the object)
+1	inchoabat	inchoo, inchoare, inchoavi, inchoatus = he/she/it was begining	=>	inchoo, inchoare, inchoavi, inchoatus = he/she/it was beginning
+1	permansuri	permaneo, permanere, permansi, permansus = about to last / remain	=>	permaneo, permanere, permansi, permansus = about to continue / remain
+1	fatebatur	fateor, fateri, fassus sum = he/she/it was admiting	=>	fateor, fateri, fassus sum = he/she/it was admitting
+1	commisisset	committo, committere, commisi, commissus = he/she/it would have brought together / entrusted	=>	committo, committere, commisi, commissus = he/she/it would have committed / joined
+1	maliter	malit = I may be prefered	=>	malit = I may be preferred
+1	illucescentis	illucesco, illucescere, illuxi = begining to dawn	=>	illucesco, illucescere, illuxi = beginning to dawn
+1	perficiendis	perficio, perficere, perfeci, perfectus = (needing) to be completed / accomplished	=>	perficio, perficere, perfeci, perfectus = (needing) to be completed / perfected
+1	demonstraturus	demonstro, demonstrare, demonstravi, demonstratus = about to point out / show	=>	demonstro, demonstrare, demonstravi, demonstratus = about to show
+1	caese	caedo, caedere, caecidi, caesus = (having been) chopped / struck	=>	caedo, caedere, caecidi, caesus = (having been) cut down / struck
+1	permansurum	permaneo, permanere, permansi, permansus = about to last / remain	=>	permaneo, permanere, permansi, permansus = about to continue / remain
+1	inchoando	inchoo, inchoare, inchoavi, inchoatus = by begining	=>	inchoo, inchoare, inchoavi, inchoatus = by beginning
+1	demonstrandae	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = (needing) to be shown
+1	regenerante	genero, generare, generavi, generatus = begeting	=>	genero, generare, generavi, generatus = begetting
+1	traiiciuntur	trajicio, trajicere, trajeci, trajectus = they are (being) transfered	=>	trajicio, trajicere, trajeci, trajectus = they are (being) transferred
+1	traiiciantur	trajicio, trajicere, trajeci, trajectus = they may be transfered	=>	trajicio, trajicere, trajeci, trajectus = they may be transferred
+1	commisisti	committo, committere, commisi, commissus = you brought together / entrusted (or: you have brought together / entrusted)	=>	committo, committere, commisi, commissus = you committed / joined (or: you have committed / joined)
+1	committebantur	committo, committere, commisi, commissus = they were being brought together / entrusted	=>	committo, committere, commisi, commissus = they were being committed / joined
+1	tabularum	tabula, tabulae = of the metal tablets / boards	=>	tabula, tabulae = of the tablets / boards
+1	ande	ante = in front of / before	=>	ante = before
+1	perfecisse	perficio, perficere, perfeci, perfectus = to have completed / accomplished	=>	perficio, perficere, perfeci, perfectus = to have completed / perfected
+1	adulterandi	adultero, adulterare, adulteravi, adulteratus = of commiting adultery	=>	adultero, adulterare, adulteravi, adulteratus = of committing adultery
+1	morigeratus	morigero, morigerare, morigeravi, morigeratus = (having been) been compliant to	=>	morigero, morigerare, morigeravi, morigeratus = having been compliant to
+1	committebat	committo, committere, commisi, commissus = he/she/it was bringing together / entrusting	=>	committo, committere, commisi, commissus = he/she/it was committing / joining
+1	decretorum	decerno, decernere, decrevi, decretus = (having been) decided / decreed	=>	decerno, decernere, decrevi, decretus = (having been) decreed / decided
+1	maluisset	malo, malle, malui = he/she/it would have prefered	=>	malo, malle, malui = he/she/it would have preferred
+1	caed	caedo, caedere, caecidi, caesus = (you) chop! / strike!	=>	caedo, caedere, caecidi, caesus = (you) cut down! / strike!
+1	demonstratae	demonstro, demonstrare, demonstravi, demonstratus = (having been) pointed out / shown	=>	demonstro, demonstrare, demonstravi, demonstratus = (having been) shown
+1	perficientia	perficio, perficere, perfeci, perfectus = completing / accomplishing	=>	perficio, perficere, perfeci, perfectus = completing / perfecting
+1	uacetur	vaco, vacare, vacavi, vacatus = he/she/it may be been empty / idle	=>	vaco, vacare, vacavi, vacatus = he/she/it may be been free / attended to
+1	uacauerunt	vaco, vacare, vacavi, vacatus = they were empty / idle	=>	vaco, vacare, vacavi, vacatus = they were free / attended to
+1	solite	soleo, solere, solitus = (having been) been in the habit of	=>	soleo, solere, solitus = having been in the habit of
+1	uacaturos	vaco, vacare, vacavi, vacatus = about to be empty / idle	=>	vaco, vacare, vacavi, vacatus = about to be free / attend to

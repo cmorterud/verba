@@ -7802,9 +7802,10 @@
         "mean_starts": "by (agent)"
       },
       "set": {
-        "also": "from"
+        "mean": "from; by (agent); (departure, cause, remote origin/time); after (reference);",
+        "also": "by"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'from' in 1,482 of 2,318 verses, 'by' in 503"
     },
     {
       "match": {
@@ -7813,9 +7814,10 @@
         "mean_starts": "by (agent)"
       },
       "set": {
-        "also": "from"
+        "mean": "from; by (agent); (departure, cause, remote origin/time); after (reference);",
+        "also": "by"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'from' in 743 of 1,148 verses, 'by' in 258"
     },
     {
       "match": {
@@ -7824,9 +7826,10 @@
         "mean_starts": "by (agent)"
       },
       "set": {
-        "also": "from"
+        "mean": "from; by (agent); (departure, cause, remote origin (time); after (reference);",
+        "also": "by"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'from' in 10 of 10 verses"
     },
     {
       "match": {
@@ -7835,9 +7838,9 @@
         "mean_starts": "in front/presence"
       },
       "set": {
-        "also": "before"
+        "mean": "before (space/time/degree); in front/presence of, in view; over against, facing;"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'before' in 521 of 572 verses, for place and time alike"
     },
     {
       "match": {
@@ -7879,9 +7882,9 @@
         "mean_starts": "emptiness"
       },
       "set": {
-        "also": "vanity"
+        "mean": "vanity; emptiness, untruthfulness; futility, foolishness, empty pride;"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'vanity/vain' in 62 of 63 verses"
     },
     {
       "match": {
@@ -7912,9 +7915,10 @@
         "mean_starts": "metal/stone tablet"
       },
       "set": {
+        "mean": "tablet (metal/stone), panel w/text; writing tablet (wax covered board); records (pl.); document, deed, will; list; plank/board, flat piece of wood; door panel; counting/playing/notice board; picture, painting; wood panel for painting;",
         "also": "board"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'board' in 32 of 66 verses, 'table' (mostly of stone) in 33; 'metal' was misleading"
     },
     {
       "match": {
@@ -7923,9 +7927,10 @@
         "mean_starts": "level, even"
       },
       "set": {
+        "mean": "equal, level, even, like; just, kind, impartial, fair; patient, contented;",
         "also": "just"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'equal/even' in 15 of 25 verses, 'just/right' in 6"
     },
     {
       "match": {
@@ -7956,9 +7961,10 @@
         "mean_starts": "chop, hew"
       },
       "set": {
+        "mean": "cut down, chop, hew, cut out/to pieces; strike, smite, murder; slaughter; sodomize;",
         "also": "strike"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'cut/hew' in 23 of 75 verses, 'beat/strike' in 27, 'kill/slay' in 27"
     },
     {
       "match": {
@@ -7967,9 +7973,10 @@
         "mean_starts": "decide/settle"
       },
       "set": {
-        "also": "decree"
+        "mean": "decree/declare/ordain; decide/settle/determine/resolve; judge; vote for/contend;",
+        "also": "decide"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'decree' in 22 of 40 verses, 'determine/decide' in 10"
     },
     {
       "match": {
@@ -7978,9 +7985,10 @@
         "mean_starts": "last, continue"
       },
       "set": {
+        "mean": "continue, last; remain; endure;",
         "also": "remain"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'continue/endure' in 60 of 111 verses, 'remain/abide' in 43"
     },
     {
       "match": {
@@ -8000,9 +8008,9 @@
         "mean_starts": "switch, rod"
       },
       "set": {
-        "also": "sprout"
+        "mean": "rod, switch; twig, sprout, stalk; staff, wand; stripe/streak; scepter (Plater);"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'rod' in 92 of 106 verses, 'sprout/branch' in 2"
     },
     {
       "match": {
@@ -8022,9 +8030,10 @@
         "mean_starts": "complete, finish"
       },
       "set": {
-        "also": "accomplish"
+        "mean": "complete, finish; perfect; execute; bring about, accomplish; do thoroughly;",
+        "also": "perfect"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'finish/accomplish/perform' in 22 of 53 verses at most, 'perfect' in 14; 'accomplish' only repeated 'complete'"
     },
     {
       "match": {
@@ -8033,9 +8042,10 @@
         "mean_starts": "bring together"
       },
       "set": {
-        "also": "entrust"
+        "mean": "commit; join, bring together, unite, connect/attach; put together, construct; entrust; engage (battle), set against; begin/start; bring about; commit; incur; forfeit;",
+        "also": "join"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'commit' in 16 of 45 verses, 'join/fight (battle)' in 19, 'entrust/deliver' in 2"
     },
     {
       "match": {
@@ -8044,9 +8054,9 @@
         "mean_starts": "lifetime, age"
       },
       "set": {
-        "also": "age"
+        "mean": "age, lifetime, generation; period; stage, period of life, time, era;"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'age' in 32 of 39 verses, 'lifetime' in none"
     },
     {
       "match": {
@@ -8055,9 +8065,9 @@
         "mean_starts": "lifetime, age"
       },
       "set": {
-        "also": "age"
+        "mean": "age, lifetime, generation; period; stage, period of life, time, era;"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): spelling of aetas"
     },
     {
       "match": {
@@ -8088,9 +8098,10 @@
         "mean_starts": "void, empty"
       },
       "set": {
-        "also": "vain"
+        "mean": "vain; empty, void, hollow; inane, foolish;",
+        "also": "empty"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'vain' in 16 of 25 verses, 'empty/void' in 9"
     },
     {
       "match": {
@@ -8099,9 +8110,9 @@
         "mean_starts": "point out"
       },
       "set": {
-        "also": "show"
+        "mean": "show, point out/at/to, draw attention to; explain/describe, give an account of; reveal, mention, refer to; allege; prove, demonstrate; represent; recommend;"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'shew' in 13 of 14 verses, 'point out' in none"
     },
     {
       "match": {
@@ -8132,9 +8143,9 @@
         "mean_starts": "violently"
       },
       "set": {
-        "also": "grievously"
+        "mean": "grievously, severely; deeply; violently; reluctantly; [ferre ~ => to be vexed/upset];"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'grievously/sore' in 4 of 11 verses, 'greatly/much' in 5, 'violently' in 1"
     },
     {
       "match": {
@@ -8143,9 +8154,10 @@
         "mean_starts": "designate w/nod"
       },
       "set": {
+        "mean": "beckon, designate w/nod, nod assent; indicate, declare; favor/smile on; agree to, grant;",
         "also": "consent"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'wink/beckon' in 7 of 11 verses, 'consent' in 2"
     },
     {
       "match": {
@@ -8154,9 +8166,10 @@
         "mean_starts": "pursue, threaten"
       },
       "set": {
-        "also": "press hard"
+        "mean": "be at hand; press on; pursue, threaten; approach, press hard; be close to (w/DAT); stand in/on;",
+        "also": "press on"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'at hand/present/instant' in 13 of 31 verses, 'press/pursue/earnest' in 7"
     },
     {
       "match": {
@@ -8165,9 +8178,10 @@
         "mean_starts": "enter, attempt"
       },
       "set": {
-        "also": "invade"
+        "mean": "fall upon, attack; seize, take possession of; enter, attempt; invade; attack (with in +acc.);",
+        "also": "seize"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'fall upon' in 7 of 20 verses, 'seize' in 5, 'enter/invade' in 2"
     },
     {
       "match": {
@@ -8176,9 +8190,10 @@
         "mean_starts": "be empty"
       },
       "set": {
-        "also": "be idle"
+        "mean": "be free; attend to, have time for; be idle; be empty; be vacant; be free from, be unoccupied;",
+        "also": "attend to"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): read all 17 verses: about 9 'give oneself/attend to', 3 'idle', 1 'empty'"
     },
     {
       "match": {
@@ -8187,9 +8202,9 @@
         "mean_starts": "dirtiness"
       },
       "set": {
-        "also": "filth"
+        "mean": "uncleanness, dirtiness/untidiness; foulness (moral); lust/wantonness; dirty conditions (pl.);"
       },
-      "why": "Show two common senses (Dec 2026)"
+      "why": "Recount against the Douay-Rheims (Dec 2026): 'uncleanness' in 41 of 47 verses, 'filth' in 9"
     },
     {
       "match": {
@@ -8761,7 +8776,7 @@
         {
           "stem": "a",
           "pos": "PREP",
-          "mean_starts": "by (agent), from (departure,"
+          "mean_starts": "from; by (agent)"
         }
       ],
       "forms": [
@@ -8778,7 +8793,7 @@
         {
           "stem": "a",
           "pos": "PREP",
-          "mean_starts": "by (agent), from (departure,"
+          "mean_starts": "from; by (agent)"
         }
       ],
       "forms": [
@@ -8795,7 +8810,7 @@
         {
           "stem": "a",
           "pos": "PREP",
-          "mean_starts": "by (agent), from (departure,"
+          "mean_starts": "from; by (agent)"
         }
       ],
       "forms": [
@@ -9132,7 +9147,7 @@
         {
           "stem": "ante",
           "pos": "PREP",
-          "mean_starts": "in front/presence of, in vie"
+          "mean_starts": "before (space/time/degree)"
         }
       ]
     },
@@ -10748,7 +10763,7 @@
       "word": {
         "stem": "caed",
         "pos": "V",
-        "mean_starts": "chop, hew, cut out/down/to p",
+        "mean_starts": "cut down, chop, hew",
         "attrs": "3 1 TRANS"
       },
       "to": [
