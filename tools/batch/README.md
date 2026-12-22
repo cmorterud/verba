@@ -131,6 +131,9 @@ Checks that each word is read as the right word with the right meaning first, by
 meant to find mistakes like James 1:13 *intentator* (Greek ἀπείραστος), which had no entry and was read as a
 command of *intento*, "point (at)".
 
+Everything below in one command, which stops before the trial if the known mistake is not found:
+`sh tools/batch/greek_trial.sh` (about $2; it can be run again if interrupted).
+
 ```sh
 # once: the Greek (Robinson-Pierpont Byzantine text, public domain) and the Douay-Rheims work files
 git clone --depth 1 https://github.com/byztxt/byzantine-majority-text /tmp/byz
