@@ -6,7 +6,8 @@ English Dominican Province in its printings of 1913-1929.
   python3 -I tools/english/build_summa.py [DIR]     (DIR holds the downloaded files; they are fetched when missing)
 
 The text is a public-domain digital transcription (TEXTS in summa_source.py; README.md here says where it comes from),
-corrected to the old printings by summa-corrections.json (made by compare_summa.py) and summa-by-hand.json.
+corrected to the old printings by summa-corrections.json (made by compare_summa.py), summa-by-hand.json and
+summa-references.json.
 
 Output: { "a<article>.<section>": "English", ... } with the keys the reader gives the Latin's paragraphs, and summa/en/index.json
 with the counts and the paragraphs that have no English of their own. Where the English divides an article
@@ -17,7 +18,7 @@ import glob, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from summa_source import TEXTS, put_right, transcription
+from summa_source import TEXTS, corrections, put_all_right, transcription
 
 # Two passages that the old printings have and the transcription lacks, read from the scans' text beside the page.
 ADDED = {
@@ -136,8 +137,7 @@ def fit(latin, secs):
 
 def main():
     d = sys.argv[1] if len(sys.argv) > 1 else "/tmp/summa-scans"
-    with open(os.path.join(HERE, "summa-corrections.json"), encoding="utf8") as f: corrections = json.load(f)
-    with open(os.path.join(HERE, "summa-by-hand.json"), encoding="utf8") as f: by_hand = json.load(f)
+    fixes = corrections()
     out_dir = os.path.join(ROOT, "summa", "en")
     os.makedirs(out_dir, exist_ok=True)
     have = total = joined = 0
@@ -152,7 +152,7 @@ def main():
             for i, (k, t) in enumerate(secs):
                 t = re.sub(r" ?\[\*[^\]]*\]", "", t)
                 at = f"{part}-{q}-{n}-{k}"
-                secs[i] = (k, clean(put_right(put_right(t, corrections.pop(at, []), at), by_hand.pop(at, []), at)))
+                secs[i] = (k, clean(put_all_right(t, fixes, at)))
         for f in sorted(glob.glob(os.path.join(ROOT, "summa", part, "*.json"))):
             with open(f, encoding="utf8") as h: la = json.load(h)
             q, out = la["q"], {}
@@ -174,7 +174,7 @@ def main():
                         uneven.append((len(en[k]) / len(text[k]), f"{part}-{q}-{a['n']}-{k}", ran_on, want))
             if out:
                 with open(os.path.join(out_dir, f"{part}-{q}.json"), "w", encoding="utf8") as h: json.dump(out, h, ensure_ascii=False, separators=(",", ":"))
-    if corrections or by_hand: sys.exit(f"corrections for no section: {list(corrections) + list(by_hand)}")
+    if any(fixes): sys.exit(f"corrections for no section: {[at for f in fixes for at in f]}")
     with open(os.path.join(out_dir, "index.json"), "w", encoding="utf8") as h: json.dump({"sections": have, "latin": total, "missing": missing}, h, separators=(",", ":"))
     print(f"{have:,} of {total:,} paragraphs have their English; {joined} pieces of the English share a paragraph with another, as in the Latin; {sum(map(len, missing.values()))} have none of their own")
     if "--uneven" in sys.argv:

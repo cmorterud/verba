@@ -7,7 +7,7 @@
   python3 -I tools/english/compare_summa.py --fixes [DIR]    writes summa-corrections.json: every place where the
                                                              scans agree on other words than the transcription
   python3 -I tools/english/compare_summa.py --unproved [DIR] writes summa-not-in-scans.json: every word of the
-                                                             corrected text that no scan has in the same place
+                                                             corrected text that no dated scan has in the same place
 
 DIR holds the downloaded files. A correction needs at least two scans of the volume (three where there are
 five) that read the same words there, and no more scans than that which read as the transcription does.
@@ -19,7 +19,7 @@ from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from compare_confessions import align
-from summa_source import TEXTS, VOLUMES, put_right, scan_text, transcription
+from summa_source import TEXTS, VOLUMES, corrections, proof, put_all_right, scan_text, transcription
 
 # what the transcription writes otherwise on purpose, or leaves out: roman numerals, references, headings
 ROMAN = re.compile(r"(?=[ivxlcdm]{2})m*(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$")
@@ -35,7 +35,8 @@ def notes_out(t):
 
 
 def capitals(line):
-    """a running head or a title: a line in capitals"""
+    """a running head or a title: a line in capitals, unless it is a reference such as (Q. LXXXIV., A. 7)"""
+    if re.search(r"\bAA?[.,] ?[\dIli]|\bQQ?[.,] ?[IVXLC]+\.?[,;]", line): return False
     a = [ch for ch in line if ch.isalpha()]
     return len(a) > 5 and sum(ch.isupper() for ch in a) > 0.75 * len(a)
 
@@ -60,17 +61,11 @@ def places(d, vol, fixes):
     """(part, q, art, section, start, end, word) for each word of the transcription in this volume"""
     part, lo, hi = vol[:3]
     out = []
-    corrections = {}
-    if not fixes:
-        with open(os.path.join(HERE, "summa-corrections.json"), encoding="utf8") as f: corrections = json.load(f)
-        with open(os.path.join(HERE, "summa-by-hand.json"), encoding="utf8") as f: by_hand = json.load(f)
+    made = [] if fixes else corrections()
     for (q, n), secs in transcription(d, part).items():
         if not (lo <= q <= hi or q == 0 and lo == 1): continue
         for k, t in secs:
-            if fixes: t = notes_out(t)
-            else:
-                at = f"{part}-{q}-{n}-{k}"
-                t = put_right(put_right(notes_out(t), corrections.pop(at, []), at), by_hand.pop(at, []), at)
+            t = put_all_right(notes_out(t), made, f"{part}-{q}-{n}-{k}")
             out += [(q, n, k, m.start(), m.end(), key(m[0])) for m in word.finditer(t) if not dull(key(m[0]))]
     return out
 
@@ -313,13 +308,13 @@ def settle(d, raw):
 
 
 def unproved(job):
-    """[place, words] for each run of words of the corrected text that not one scan of the volume has there.
+    """[place, words] for each run of words of the corrected text that not one dated scan of the volume has there.
     A word counts as there when a scan has it, or has it in another spelling or with letters the OCR mixes up."""
     d, vol = job
     pl = places(d, vol, False)
     a = [p[5] for p in pl]
     seen = [False] * len(a)
-    for item in vol[4]:
+    for item in proof(vol):
         _, b, _ = scan_tokens(d, item)
         pc = align(a, b)
         i = 0
