@@ -114,6 +114,25 @@ if os.path.exists(corr_path):
             t = attrs.split()
             uniq.append([form, t[0], t[1:-5], "".join(t[-5:]), mean])
     print(len(C.get("add", [])), "additions")
+# "names": Bible names by declension; one the dictionary has is marked, the rest are appended
+names = []
+NOM = {"1 1": "a", "1 7": "es", "1 8": "as", "2 1": "us", "2 2": "um"}
+if os.path.exists(corr_path):
+    for decl, listed in C.get("names", {}).items():
+        which, var, gender, kind = decl.split()
+        for item in listed.split():
+            name, _, english = item.partition("=")
+            nom, _, stem = name.partition("/")
+            end = NOM.get(which + " " + var, "")
+            assert nom.endswith(end), item
+            if end: stems = [nom[:-len(end)]] * 2 + ["", ""]
+            else: stems = [nom, stem, "", ""]
+            have = [i for i, e in enumerate(entries) if e[0] == stems and e[1] == "N" and (e[2][:2] == [which, var] or (which + var, e[2][1]) == ("11", "6"))]
+            if not have:
+                have = [len(entries)]
+                entries.append([stems, "N", [which, var, gender, kind], "EEXCE", (english or nom) + " (a name in the Bible);"])
+            names += have
+    print(len(names), "names")
 rank = {}
 if os.path.exists(corr_path):
     pos_of = {id(e): i for i, e in enumerate(entries)}
@@ -129,5 +148,5 @@ if os.path.exists(corr_path):
         to = sorted({i for m in y.get("to", []) for i in find(m)})
         for i in find(y["word"]):
             yields.setdefault(str(i), []).append([[t for t in to if t != i], [f.replace("v", "u").replace("j", "i") for f in y.get("forms", [])], y.get("by", 0)])
-json.dump({"e":entries,"i":infl,"u":uniq,"pre":pre,"suf":suf,"r":rank,"y":yields}, open(OUT,"w"), separators=(",",":"), ensure_ascii=False)
+json.dump({"e":entries,"i":infl,"u":uniq,"pre":pre,"suf":suf,"r":rank,"y":yields,"n":names}, open(OUT,"w"), separators=(",",":"), ensure_ascii=False)
 print(len(entries), "entries,", len(infl), "inflections,", len(uniq), "unique forms ->", OUT)

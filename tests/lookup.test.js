@@ -361,3 +361,24 @@ for (const [form, english] of [["quendam", "certain"], ["superscriptio", "the in
   ["nequissimi", "most wicked"], ["sequutæ", "having followed"], ["hyeme", "by/with/from the winter"], ["annunciasti", "you announced (or: you have announced)"],
   ["Cyrino", "to/for Quirinius"], ["Elymas", "Elymas"]])
   test(`lookup: ${form} is in the dictionary and reads "${english}"`, () => assert.strictEqual(first(form).english, english));
+
+// The word meant, not a look-alike: Bible names by their capital, and common words that used to lose to a rarer one.
+for (const [form, english] of [
+  ["Abner", "Abner"], ["Core", "Core"], ["Levi", "Levi"], ["levi", "light"], ["Libani", "of Libanus"], ["Amasiam", "Amasias (as the object)"],
+  ["Paulum", "Paul (as the object)"], ["Levitas", "the Levites (as the object)"], ["Ammonitarum", "of the Ammonites"], ["gallus", "the cock (as the subject)"],
+  ["Gen", "Genesis"], ["instanti", "to/for the instant"], ["genere", "by/with/from the kind"], ["torrentem", "the torrent (as the object)"],
+  ["librum", "the book (as the object)"], ["loca", "the places (as the subject)"], ["merces", "the reward (as the subject)"], ["pendet", "he/she/it hangs"],
+  ["vectes", "the bars (as the subject)"], ["pene", "almost"], ["calendis", "to/for Kalends"], ["brutis", "brute"], ["hypostases", "the hypostases (as the subject)"],
+  ["repereris", "you will have discovered"], ["palatii", "of the palace"],
+]) {
+  test(`lookup: right word ${form} reads "${english}"`, () => {
+    assert.strictEqual(first(form).english, english);
+  });
+}
+test("lookup: a name is not a misspelling or a stem of another (Ahicam is not from Ahias)", () => {
+  assert.strictEqual(en.analyze("Ahicam").length, 0);
+});
+test("lookup: a lower-case deum is still God, not a form of goddess", () => {
+  assert.strictEqual(first("deum").english, "God (as the object)");
+  assert.strictEqual(first("deus").english, "God (as the subject)");
+});
