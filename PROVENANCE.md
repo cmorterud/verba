@@ -380,6 +380,10 @@ second halves of split words, whose first halves were flagged.
 
 The "English" button under a verse shows the Douay-Rheims Bible in Challoner's revision (`bible/en/`), from the transcription at <https://archive.org/download/thebibledouayrhe08300gut/8300.txt> (SHA-256 `f160107f12cff3546801b94981f28bf55841c2cc40a9f0f78b5d28d1712b5f91`). That file names no printed edition, so the text was compared with four scanned printings of 1858 and 1914: 97.5% of its words stand in the same place in the closest one ([P.J. Kenedy & Sons, copyright 1914](https://archive.org/details/theholybibletran00unknuoft)). 47 missing verses were read from that printing's pages, and typing slips in 751 verses corrected from the printings. The comparison, the terms and every change are in [tools/english/README.md](tools/english/README.md).
 
+## The English beside the Confessions
+
+The "English" button under a section shows E. B. Pusey's translation of 1838 (`confessions/en/`), from Project Gutenberg's etext 3296 at <https://archive.org/download/theconfessionsof03296gut/tcosa10.txt> (SHA-256 `d2eaa086a13ebbfe06688646ce6c755c5787195579424b9dafc255f2bdf61ba5`). The text was compared with six scans of printed copies: 98.7% of its words stand in the same place in the [first edition](https://archive.org/details/confessionsofsau00auguuoft) (Oxford: J. H. Parker, 1838). All 453 sections have their English, divided by the section numbers those copies print. It is in the public domain: its [title page](https://iiif.archive.org/iiif/confessionsofsau00auguuoft$9/full/1200,/0/default.jpg) is dated 1838, and Pusey died in 1882. The full record, with every change, is in [tools/english/README.md](tools/english/README.md#the-english-beside-the-confessions).
+
 ## What a word is doing in its sentence
 
 The line in the popup such as "the object of existimate" (`job.js`) is worded by rule from the same AI-made parses that pick the word's reading (`bible/parse/`, 34 books). No person has checked them. The line is left out where the word's form can't do that job. Books without a parse show no line.

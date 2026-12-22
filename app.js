@@ -368,41 +368,43 @@ const readers = VerbaReader.TEXTS.map((t) => VerbaReader.create(t, {
   isOpen: (v) => view === v,
   prepare: (text) => (text === "bible" ? loadUnknown() : null),
   drawn: (r) => {
-    if (r.text === "bible") addEnglishButtons();
+    if (ENGLISH[r.text]) addEnglishButtons(r);
     if (r.text === "summa" || r.text === "scg") loadTags(r.text, r.key());
     if (r.text === "bible") loadBreakdowns("bible", r.b);
     if (r.text === "scg") loadBreakdowns("scg", r.key());
   },
 }));
 const readerOf = (v) => readers.find((r) => r.view === v); // undefined for the other views
-const bibleReader = readerOf("read");
-// "English" at the end of each verse shows the Douay-Rheims translation under it (bible/en/<book>.json,
-// tools/english/): hidden until asked for, so a reader can work the Latin out first, then check.
+// "English" at the end of each verse of the Bible and each section of the Confessions shows an old translation
+// under it, the Douay-Rheims or Pusey's (bible/en/ and confessions/en/<book>.json, tools/english/): hidden until
+// asked for, so a reader can work the Latin out first, then check. Text -> what its paragraphs are called.
+const ENGLISH = { bible: "verse", confessions: "section" };
 const enBooks = new Map();
-function englishBook(id) {
-  if (!enBooks.has(id)) enBooks.set(id, getJSON("bible/en/" + id + ".json").catch((e) => { enBooks.delete(id); throw e; }));
-  return enBooks.get(id);
+function englishBook(text, id) {
+  const url = text + "/en/" + id + ".json";
+  if (!enBooks.has(url)) enBooks.set(url, getJSON(url).catch((e) => { enBooks.delete(url); throw e; }));
+  return enBooks.get(url);
 }
-function addEnglishButtons() {
-  document.querySelectorAll("#rText .v[data-k]").forEach((p) => {
+function addEnglishButtons(r) {
+  r.box.querySelectorAll(".v[data-k]").forEach((p) => {
     if (p.querySelector(".enb")) return;
     const b = document.createElement("button");
     b.type = "button"; b.className = "enb"; b.lang = "en"; b.textContent = "English";
     b.setAttribute("aria-expanded", "false");
-    b.setAttribute("aria-label", "English for verse " + p.dataset.k.split(":")[1]);
+    b.setAttribute("aria-label", "English for " + ENGLISH[r.text] + " " + p.dataset.k.split(":").pop());
     p.append(" ", b);
   });
 }
 async function toggleEnglish(btn) {
-  const p = btn.closest(".v"), next = p.nextElementSibling;
+  const p = btn.closest(".v"), next = p.nextElementSibling, r = readers.find((x) => x.box.contains(btn));
   if (next && next.classList.contains("entr")) { next.remove(); btn.setAttribute("aria-expanded", "false"); return; }
   const box = document.createElement("p");
   box.className = "entr"; box.lang = "en"; box.textContent = "Loading…";
   p.after(box);
   btn.setAttribute("aria-expanded", "true");
   try {
-    const t = (await englishBook(bibleReader.b))[p.dataset.k];
-    box.textContent = t || "The English copy used here doesn't have this verse.";
+    const t = (await englishBook(r.text, r.b))[p.dataset.k];
+    box.textContent = t || "The English copy used here doesn't have this " + ENGLISH[r.text] + ".";
   } catch (e) { box.textContent = "The English could not load. Tap again to retry."; }
 }
 let selW = null;
