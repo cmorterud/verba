@@ -65,8 +65,29 @@ def load_page(leaf):
         if g is not None:
             page["layout"] = {"gutter": g, "by": "summa.py load_page"}
     page = in_columns(page, headings_in_columns=leaf in SMALL_TYPE_LEAVES)
+    page["lines"] = beside_ornament(page.get("lines", []))
     fix = LINE_FIXES.get(str(leaf))
     return lines_by_hand(page, fix) if fix else page
+
+
+def beside_ornament(lines):
+    """The lines in the order they are printed. The OCR orders them by the top of their box, and
+    a piece of an article's ornamented initial read into a line makes its box reach above the
+    line before it ("... superio-" | "ribus. Angelus" | "honor non proprie"): two neighbours of
+    one column that overlap are put in the order of the middle of their words."""
+    def middle(line):
+        ys = sorted((w[2] + w[4]) / 2 for w in line["words"] if len(w[0]) >= 3)
+        return ys[len(ys) // 2] if len(ys) >= 3 else None
+    lines = list(lines)
+    for i in range(len(lines) - 1):
+        a, b = lines[i], lines[i + 1]
+        if a.get("block") not in ("left", "right") or a.get("block") != b.get("block"):
+            continue
+        ya, yb = middle(a), middle(b)
+        beside = min(a["bbox"][2], b["bbox"][2]) - max(a["bbox"][0], b["bbox"][0])
+        if None not in (ya, yb) and 20 < ya - yb < 90 and beside > 300:
+            lines[i], lines[i + 1] = b, a
+    return lines
 
 
 SMALL_TYPE_LEAVES = set()  # the Supplement's, from summa.json "small_type", loaded by load_config
@@ -382,11 +403,15 @@ def join_held(held, toks, counts=None):
     the other column ("ratio-", ")", "est"). counts: how often the volumes print each word
     (default: the Summa's)."""
     k = next((i for i, t in enumerate(toks) if LETTERS.search(t["t"]) and not re.fullmatch(r"\W*[A-Z]\W*", t["t"])), 0)
-    if k and (all(t["t"] == "-" for t in toks[:k])
-              or (counts or printed_words())["".join(LETTERS.findall(held["t"] + toks[k]["t"])).lower()] >= 3):
+    printed = lambda t: (counts or printed_words())["".join(LETTERS.findall(held["t"] + t["t"])).lower()]
+    if k + 1 < len(toks) and re.match(r"\W", toks[k]["t"]) and not printed(toks[k]) and printed(toks[k + 1]) >= 3:
+        k += 1  # a scrap with a letter in it: "volun-", ")p", "tatis"
+    if k and (all(t["t"] == "-" for t in toks[:k]) or printed(toks[k]) >= 3):
         del toks[:k]
     nxt = toks.pop(0)
-    held["t"] = held["t"][:-1] + nxt["t"]
+    # specks the OCR glued to the break go too: "opera- 'tione", "uxo-- ris", "ses- |.quialtera"
+    half = re.sub(r"^\W+", "", nxt["t"]) if LETTERS.search(nxt["t"]) else nxt["t"]
+    held["t"] = held["t"].rstrip("-") + half
     held["ocr"] = held["ocr"] + " " + nxt["ocr"]
     held["hyphen"] = {"leaf": nxt["leaf"], "bbox": nxt["bbox"], "t": nxt["t"]}
     held.setdefault("rule", "joined")
@@ -1157,11 +1182,47 @@ SWAPS = {}  # sources/aquinas-st/summa-swaps.json (tools/aquinas/summa_swaps.js)
 # the places where the second scan disagrees), by "<leaf>:<x0>:<y0>"; loaded by build
 REVIEWED = {}
 JOINED, JOIN_MISSED = [], []  # words joined across a line end by corrections.json "join_next"
+SPLIT_JOINED = []  # (the second half, the word) where in_two joined them
 LETTER_SPAN = re.compile(r"[^\W\d_](?:.*[^\W\d_])?")
 
 
 def letters(s):
     return "".join(WORD.findall(s))
+
+
+def in_two(before, t, text, said):
+    """Whether this token is the second half of the word before, where the OCR read no hyphen at the
+    line's end ("secun", "dum"), read specks after it ("boni-.", "tate"), or read a space inside the
+    word ("pec catum"). The volumes have to print the whole word at least five times, and, unless
+    there is a hyphen, as often as the rarer half stands alone; three times as often within a line
+    ("non nulli" may be two words). said: the text so far of the token before."""
+    a, b = re.search(r"([^\W\d_]+)([^\w\s]*)$", said), re.match(r"[a-z]{2,}(?=\W*$)", text)
+    if not a or not b:
+        return False
+    counts, hyphen, a, b = printed_words(), re.search("[-—]", a.group(2)), a.group(1).lower(), b.group(0)
+    whole, half = counts[a + b], min(counts[a], counts[b])
+    left, right = (before.get("hyphen") or before)["bbox"], t["bbox"]
+    down = right[1] - left[1]
+    if hyphen:  # at a line's end it settles the matter, however rare the word
+        return whole >= 5 or whole >= 1 and before["leaf"] == t["leaf"] and 20 < down < 140 and right[0] < left[0]
+    if whole < 5 or before["leaf"] != t["leaf"]:
+        return False
+    if 20 < down < 140 and right[0] < left[0]:
+        return whole >= half
+    return abs(down) < 35 and -20 < right[0] - left[2] < 25 and whole >= 3 * half
+
+
+def without_speck(text):
+    """The word without a speck or digit the OCR read inside it ("hom;inem", "T'ertio"), where the
+    volumes print it at least five times, and three times as often as the rarer half; or with the i
+    it was read for."""
+    m = re.fullmatch(r"(\W*[^\W\d_]+)([^\w\s-]|\d)([a-z]+\W*)", text)
+    if not m:
+        return text
+    counts, a, b = printed_words(), letters(m.group(1)).lower(), letters(m.group(3)).lower()
+    if m.group(2) in ";:!" and counts[a + "i" + b] >= 5:
+        return m.group(1) + "i" + m.group(3)  # the speck is an italic i: "hom;nem"
+    return m.group(1) + m.group(3) if counts[a + b] >= max(5, 3 * min(counts[a], counts[b])) else text
 
 
 def tokens_text(tokens):
@@ -1170,6 +1231,7 @@ def tokens_text(tokens):
     differs from what the OCR read."""
     parts, places = [], []
     pending = None  # the box of the second half of a word joined across a line end
+    last = None  # the token of parts[-1]
     for t in tokens:
         text = NOT_PRINTED.sub("", t["t"]).strip()
         if not text:
@@ -1187,7 +1249,10 @@ def tokens_text(tokens):
             box, pending = pending, None
             if [t["leaf"], *t["bbox"]] == box and not (rev and rev["reading"] == ""):
                 # the second half's own reading when the reader gave one, else what the OCR read
-                parts[-1] += rev["reading"] if rev else text
+                half = rev["reading"] if rev else text
+                parts[-1] += half
+                # a word the OCR ran onto the second half ("rius..spiritus") has a place of its own
+                places.extend([[t["leaf"], *t["bbox"]]] * (len(WORD.findall(half)) - 1))
                 JOINED.append(key)
                 continue
             JOIN_MISSED.append(f"{key} bbox {t['bbox']} ocr {t.get('ocr')}")
@@ -1219,7 +1284,17 @@ def tokens_text(tokens):
         if fix and fix["ocr"] in text and t.get("rule") in (None, "joined"):
             text = text.replace(fix["ocr"], fix["t"], 1)
             t["rule"] = fix["rule"]
+        if last is not None and not (rev and rev.get("join_next")) and in_two(last, t, text, parts[-1]):
+            parts[-1] = re.sub(r"[^\w\s]+$", "", parts[-1]) + text
+            places.extend([[t["leaf"], *t["bbox"]]] * (len(WORD.findall(text)) - 1))
+            SPLIT_JOINED.append((f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}", parts[-1]))
+            last = t
+            continue
+        whole = without_speck(text)
+        if whole != text:
+            text, t["rule"] = whole, t.get("rule") or "letter-swap"
         parts.append(text)
+        last = t
         e = [t["leaf"], *t["bbox"]]
         if t.get("rule") and t["rule"] != "case":
             e += [0, [t["ocr"], t["rule"]] + ([t["by"]] if t.get("by") else [])]

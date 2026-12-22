@@ -58,7 +58,7 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 70506, DrD DECIMUM SIC PROCEDITUR. Videtur quod
 - 80472, 4 A D aUuARTUM sIc PROCEDITUR. Videtur quod aliquis licite
 
-### heading_in_text (57)
+### heading_in_text (56)
 
 
 
@@ -117,7 +117,6 @@ Articles whose 'AD PRIMUM SIC PROCEDITUR' line was not read: started at 'Videtur
 - 70548, IN. OCTO. ARTICULOS omiSn.
 - 70560, £) peccatum. — PIsG; peccatum nostrum, — per mortem F et tertia praete
 - 80043, IN SEX ARTICULOS DIVISA
-- 80167, AD PRIMUM ERGO DICENDUM n es ex eisdem m nu- l
 - 80711, SANCTI THOMAE AQUINATIS
 
 ### missed_article_heading (8)
@@ -475,7 +474,7 @@ Articles whose title (UTRUM ...) was not read
 - 1, 75, 2, 10206
 - 3, 16, 12, 70273
 
-### ornament_dropped (4087)
+### ornament_dropped (4083)
 
 Words dropped as part of a big initial's ornament
 
@@ -721,8 +720,8 @@ Words dropped as part of a big initial's ornament
 - 327, Wtatio
 - 331, P)
 - 339, W
-- 342, y
 - 342, k
+- 342, y
 - 342, .)
 - 343, a
 - 343, Nspiratio
@@ -879,7 +878,7 @@ Words dropped as part of a big initial's ornament
 - 10103, )
 - 10105, e
 - 10105, (
-- ... 3687 more
+- ... 3683 more
 
 ### repeated_article_heading (3)
 

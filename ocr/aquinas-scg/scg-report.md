@@ -5,10 +5,10 @@ separation or the structure step was unsure of, for review against the page imag
 
 | book | chapters | expected | paragraphs | words |
 |---|---|---|---|---|
-| 1 | 101 | 102 | 775 | 52070 |
+| 1 | 101 | 102 | 775 | 52065 |
 | 2 | 98 | 101 | 972 | 76085 |
-| 3 | 159 | 163 | 1449 | 111478 |
-| 4 | 97 | 97 | 975 | 83296 |
+| 3 | 159 | 163 | 1449 | 111470 |
+| 4 | 97 | 97 | 975 | 83293 |
 
 ### chapter_from_type_size (1)
 
@@ -142,13 +142,14 @@ Places where the commentary's type follows Thomas's for 10 lines without a 'Comm
 - 10517, IT"e1rariensis
 - 10519, getur ei a Deo. Nec satisfactoria dicetur, cum non fuerit ex
 
-### opening_not_applied (1)
+### opening_not_applied (2)
 
 Chapter-opening fixes whose OCR text no longer begins the chapter: book, chapter, ocr, text
 
+- 3, 122, Ex hoc autem apparet vanam esse ratio. nem, Ex hoc autem apparet vanam esse rationem
 - 4, 40, Sed contra hanc Catholicae fidei senten! tiam, Sed contra hanc Catholicae fidei sentent
 
-### ornament_dropped (360)
+### ornament_dropped (359)
 
 Marks dropped as part of a big initial's ornament
 
@@ -326,7 +327,6 @@ Marks dropped as part of a big initial's ornament
 - 10064, Bo
 - 10064, eA
 - 10066, y
-- 10069, d
 - 10069, B
 - 10086, »
 - 10086, g
@@ -452,7 +452,8 @@ Marks dropped as part of a big initial's ornament
 - 20067, )
 - 20067, n
 - 20069, ut
-- ... 60 more
+- 20071, &
+- ... 59 more
 
 ### short_chapter (3)
 
