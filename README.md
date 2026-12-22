@@ -25,6 +25,7 @@ Verba is a free website for learning and reading Latin. There is no server and n
 | --- | --- |
 | **Dictionary** | Type any form (`estis`, `amavit`, `senatusque`). Get the entry, what form it is, and a literal translation of that exact form. Typos get "did you mean". English-to-Latin works too. |
 | **Read the Bible** | The whole Latin Vulgate. Tap any word to see what it means and what it is doing in its sentence. "English" under a verse checks your reading. |
+| **Start here** | Forty well-known Bible chapters in order, from the easiest Latin to the hardest, with a tick for each one read. Every other chapter is ranked too. |
 | **Read other texts** | Augustine's *Confessions*, Aquinas's *Summa Theologiae* and *Summa contra Gentiles*. Same tap-to-look-up. |
 | **Sentence breakdown** | Walk through a sentence step by step. Tap a grammar term to see it explained in plain English. |
 | **Case colors** | An optional switch that colors words by case, with a small hint under each (like *abl sg · f · 1st*). |
@@ -114,6 +115,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | `breakdown.js` | Sentence breakdowns and tap-to-explain grammar terms |
 | `tags.js` | Picks a word's reading from its sentence |
 | `cards.js`, `wordlist.json` | The Word list and flashcards, and the words a reader saves |
+| `start.js`, `readpath.json` | "Start here": the reading path, and the ranking behind it (`tools/readpath.js` says how it is measured) |
 | `job.js` | The popup's line on what a word is doing in its sentence |
 | `bible/en/`, `confessions/en/`, `tools/english/` | The English beside each Bible verse (Douay-Rheims) and each section of the *Confessions* (Pusey), and how it was made |
 
@@ -148,7 +150,7 @@ Most people never need this. Everything below is already built and committed.
 <summary><b>Dictionary</b></summary>
 
 ```sh
-node tools/generate.js           # the dictionary, the word list and the Bible check
+node tools/generate.js           # the dictionary, the word list, the reading path and the Bible check
 node tools/generate.js --check   # change nothing; fail if one is out of date
 ```
 
@@ -214,7 +216,7 @@ What they catch:
 - **`site.test.js`**: every chapter's address leads back to it, and every script the page loads is in the build.
 - **`check-site.js`**: the built site has every page, the sitemap matches, and no internal link is dead. A failure stops the deploy.
 - **`browser.js`**: the built site in Chromium, Firefox and WebKit (Safari's engine), with no internet: each reader draws its text, tapped words open a popup that fits the screen, case colors, hints, gender and the sentence breakdown work, as do the dictionary, the word list and the grammar tab. Phone screens don't scroll sideways, and no page throws an error or asks for a missing file. A failure stops the deploy.
-- Also `breakdown`, `casectx`, `cards`, `parsecheck` and `tags` tests for those features.
+- Also `breakdown`, `casectx`, `cards`, `readpath`, `parsecheck` and `tags` tests for those features.
 
 **Known OCR problems** are counted in `tests/known-issues.json`. A change only fails if it makes them worse. After fixing some, run `node tests/known-issues.js --update` to lower the counts.
 

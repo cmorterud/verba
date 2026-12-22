@@ -42,10 +42,11 @@
 <header>
   <div class="wrap">
     <h1>Verba</h1>
-    <p class="intro">Look up any Latin word in any form, or read the Latin Bible, St. Augustine's Confessions and St. Thomas Aquinas and tap any word. See what it means, what form it is, and what that form means in plain English.</p>
+    <p class="intro">Look up any Latin word in any form, or read the Latin Bible, St. Augustine's Confessions and St. Thomas Aquinas and tap any word. See what it means, what form it is, and what that form means in plain English. <a href="#start" data-view="start">New to reading Latin? Start here.</a></p>
     <a class="tsearch" href="./" data-view="dict" data-focus aria-label="Look up a word"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Look up a word</span></a>
     <nav class="tabs" aria-label="Sections">
       <button type="button" data-view="dict" aria-current="page">Dictionary</button>
+      <button type="button" data-view="start">Start here</button>
       <button type="button" data-view="read">Bible</button>
       <button type="button" data-view="conf">Confessions</button>
       <button type="button" data-view="summa">Summa</button>
@@ -82,6 +83,7 @@
       <p class="rhint">Tap any word to look it up, or “English” to check your reading of a verse. <span class="unkkey">Dotted words</span> are not in the dictionary.</p>
       <h2 class="vh" id="rTitle"></h2>
       <div id="rText" class="rtext" lang="la" aria-live="polite"></div>
+      <div id="rPath" class="rpath" hidden></div>
       <nav class="rfoot" aria-label="Chapters"><a id="rPrev2" rel="prev">‹ Previous chapter</a><a id="rNext2" rel="next">Next chapter ›</a></nav>
       <p class="note">Text: the Clementine Vulgate as printed in Hetzenauer's edition (Ratisbon and Rome: Pustet, 1914), public domain, read word by word from <a href="https://archive.org/details/bibliasacravulga00helzuoft">its scan at the Internet Archive</a> (<a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">how</a>). Tap a word to see it on the printed page. Psalms follow the Vulgate's numbering, which is usually one lower than most English Bibles from Psalm 10 to 147. English: the Douay-Rheims Bible, which was translated from the Vulgate, in Bishop Challoner's revision (public domain; <a href="https://github.com/cmorterud/verba/blob/main/tools/english/README.md">source</a>).</p>
     </div>
@@ -121,6 +123,17 @@
       <div id="gText" class="rtext" lang="la" aria-live="polite"></div>
       <nav class="rfoot" aria-label="Chapters"><a id="gPrev2" rel="prev">‹ Previous chapter</a><a id="gNext2" rel="next">Next chapter ›</a></nav>
       <p class="note">Text: St. Thomas Aquinas, <i>Summa contra Gentiles</i>, in the Leonine edition, <i>Opera omnia iussu impensaque Leonis XIII P. M. edita</i>, tomes XIII to XV (Rome, 1918 to 1930; public domain in the United States), read from the scans at the Internet Archive (tome XIII from the University of Toronto's copy). The Leonine pages print the commentary of Francis Sylvester of Ferrara and the editors' notes on the manuscripts with Thomas's text; only Thomas's text is shown here, told apart by its larger type. Where the Leonine edition prints two chapters as one (as I, 51–52), so does this text. Paragraph numbers count the printed paragraphs of each chapter; they are not the Marietti numbers. The page images were read with Tesseract OCR and have only been partly checked by hand, so expect OCR mistakes. Tap a word and open “See it on the printed page” to see where it was read. <a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the text was made</a>.</p>
+    </div>
+    <div id="vStart" hidden>
+      <h2 class="vh">Start here</h2>
+      <p class="lead">Forty well-known chapters of the Latin Bible, from the easiest Latin to the hardest. Read them in order. Tap any word you don’t know, and use “English” after a verse to check yourself.</p>
+      <p id="startNext" class="startnext" aria-live="polite"></p>
+      <div id="startSteps"></div>
+      <p>New words pile up? Learn the commonest ones with the <a href="#flashcards" data-view="cards">Word list</a>.</p>
+      <details class="forms" id="startAllBox"><summary>Every chapter, easiest to hardest</summary><div id="startAll"></div></details>
+      <details class="forms"><summary>How the order was made</summary>
+        <p class="note">Each chapter of the Vulgate was measured two ways, which count equally: how common its words are in the whole Vulgate, and how long its sentences are. Names are left out. Both are counted in this site's own text; no outside word list or ranking was used. The forty chapters were picked by hand because they are well known, but the measurements put them in order. They can't see everything: psalms have short lines, but as poetry they can be harder than they rank.</p></details>
+      <p class="note">What you have read is remembered in this browser only.</p>
     </div>
     <div id="vCards" hidden>
       <h2 class="vh">The most frequent words</h2>
@@ -183,6 +196,7 @@
 <script src="job.js"></script>
 <script src="marks.js"></script>
 <script src="cards.js"></script>
+<script src="start.js"></script>
 <script src="popup.js"></script>
 <script src="scanmap.js"></script>
 <script src="reader.js"></script>

@@ -40,8 +40,8 @@ const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8
 // ---------- the app's files ----------
 // Everything the page loads. (bible/ and confessions/ also hold scan/, the maps from each word to
 // its place on the printed page.)
-const APP_FILES = ["app.css", "app.js", "site.js", "lookup.js", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "popup.js", "scanmap.js", "reader.js", "marks.js", "cards.js", "engine.js", "english.js", "grammar.js",
-  "data.json", "vulgate-check.json", "wordlist.json", "examples.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "summa", "scg"];
+const APP_FILES = ["app.css", "app.js", "site.js", "lookup.js", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "popup.js", "scanmap.js", "reader.js", "marks.js", "cards.js", "start.js", "engine.js", "english.js", "grammar.js",
+  "data.json", "vulgate-check.json", "wordlist.json", "readpath.json", "examples.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "summa", "scg"];
 
 // ---------- the page template: index.html ----------
 // The front page holds every view (the readers, the word list, the ending finder). A generated page
@@ -57,7 +57,7 @@ const template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8")
   .replace(/(<script src="|<link rel="stylesheet" href=")([\w.-]+\.(?:js|css))"/g, (m, pre, f) => `${pre}${f}?v=${version(f)}"`);
 if (!template.includes(`<base href="${BASE}">`)) throw new Error("index.html: no <base href=\"./\">");
 
-const FILLED = ["vRead", "vConf", "vSumma", "vScg", "vCards", "vEnd"];
+const FILLED = ["vRead", "vConf", "vSumma", "vScg", "vStart", "vCards", "vEnd"];
 const VIEWS = Object.fromEntries(FILLED.map((id) => {
   // a view ends at the first line that closes a <div> at its own indent
   const m = new RegExp(`\\n( *)<div id="${id}" hidden>([\\s\\S]*?\\n)\\1</div>`).exec(template);
