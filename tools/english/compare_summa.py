@@ -6,6 +6,8 @@
                                                              scan in the same place
   python3 -I tools/english/compare_summa.py --fixes [DIR]    writes summa-corrections.json: every place where the
                                                              scans agree on other words than the transcription
+  python3 -I tools/english/compare_summa.py --unproved [DIR] writes summa-not-in-scans.json: every word of the
+                                                             corrected text that no scan has in the same place
 
 DIR holds the downloaded files. A correction needs at least two scans of the volume (three where there are
 five) that read the same words there, and no more scans than that which read as the transcription does.
@@ -310,12 +312,51 @@ def settle(d, raw):
     return out, why, left
 
 
+def unproved(job):
+    """[place, words] for each run of words of the corrected text that not one scan of the volume has there.
+    A word counts as there when a scan has it, or has it in another spelling or with letters the OCR mixes up."""
+    d, vol = job
+    pl = places(d, vol, False)
+    a = [p[5] for p in pl]
+    seen = [False] * len(a)
+    for item in vol[4]:
+        _, b, _ = scan_tokens(d, item)
+        pc = align(a, b)
+        i = 0
+        while i < len(a):
+            if pc[i] is not None: seen[i] = True; i += 1; continue
+            j = i
+            while j < len(a) and pc[j] is None: j += 1
+            if i and j < len(a) and pc[j] - pc[i - 1] < 80:
+                ours, theirs = a[i:j], b[pc[i - 1] + 1:pc[j]]
+                same = spelt(ours) == spelt(theirs) or looks(ours) == looks(theirs) or "".join(ours) == "".join(theirs)
+                for k in range(i, j):
+                    w = ours[k - i]
+                    there = [theirs[k - i]] if len(ours) == len(theirs) else []
+                    if same or (len(w) > 3 and w in theirs) or (there and (spelt([w]) == spelt(there) or looks([w]) == looks(there))): seen[k] = True
+            i = j
+    out, k = [], 0
+    while k < len(a):
+        j = k
+        while j < len(a) and not seen[j] and pl[j][:3] == pl[k][:3]: j += 1
+        if j > k: out.append(["-".join(map(str, (vol[0], *pl[k][:3]))), " ".join(a[k:j])])
+        k = max(j, k + 1)
+    return vol, len(a), out
+
+
 def main():
     args = [x for x in sys.argv[1:] if not x.startswith("--")]
     d = args[0] if args else "/tmp/summa-scans"
     fixes = "--fixes" in sys.argv
     vols = [v for v in VOLUMES if v[0] in TEXTS]
     raw = []
+    if "--unproved" in sys.argv:
+        for v, n, out in Pool().imap(unproved, [(d, v) for v in vols]):
+            print(f"{v[0]} {v[1]}-{v[2]}: {len(out)} places in {n:,} words", flush=True)
+            raw += out
+        with open(os.path.join(HERE, "summa-not-in-scans.json"), "w", encoding="utf8") as f: f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in raw) + "\n]\n")
+        print(f"{len(raw):,} places")
+        return
     for v, n, rows, out in Pool().imap(volume, [(d, v, fixes) for v in vols]):
         print(f"{v[0]} {v[1]}-{v[2]} ({v[3]}), {n:,} words: " + ", ".join(f"{i} {m:.1%}" for i, m in rows) + (f"; {len(out)} places" if fixes else ""), flush=True)
         raw += out
