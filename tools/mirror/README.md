@@ -62,3 +62,7 @@ in the bucket, so a rerun fills only the gaps.
 The copies are AVIF at quality 25, about a third of the size of the WebP copies the site
 used until December 2026 (`format` can still make WebP). The mirrored originals are never
 recompressed: only these display copies are.
+
+`web-clean.yml` deletes the WebP copies the AVIF ones replaced. It first checks (with
+`web_clean.py`) that every page shown has an AVIF copy and that every original is in the
+mirror, and deletes only when `delete` is ticked.
