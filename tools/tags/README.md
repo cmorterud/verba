@@ -95,6 +95,47 @@ whose treebank reading the dictionary could not give fell from 3,549 to 1,992. T
 words that had lacked their reading were reviewed again (Opus); I 1–30 measures 94.6% over
 17,258 judged words (more words are now judged, since more readings exist).
 
+## Confessions and Old Testament (2026-12-22)
+
+The *Confessions* (`confessions/tags/<book>.json`) and the Old Testament books with no parse
+(`bible/tags/<book>.json`, listed in `index.json`) are tagged with no model review. A Bible book that gets a parse
+(`bible/parse/index.json`) uses that instead: the page stops reading its tags, and the file can be deleted.
+
+```sh
+node tools/tags/site_training.js /tmp/own1.jsonl      # the reviewed Contra Gentiles Book I
+node tools/tags/tagger.js train /tmp/model.json.gz /tmp/UD_Latin-{LLCT,CIRCSE}/*.conllu --site /tmp/own1.jsonl --site-times 1 --epochs 5
+node tools/tags/tagger.js tag /tmp/model.json.gz confessions /tmp/conf.jsonl
+node tools/tags/write_tags.js /tmp/conf.jsonl confessions/tags --careful
+node tools/tags/tagger.js tag /tmp/model.json.gz bible /tmp/ot.jsonl --books jos,jdc,...
+node tools/tags/write_tags.js /tmp/ot.jsonl bible/tags --careful
+```
+
+The tagger now also sees punctuation, the nearest verbs, whether the next word could agree, and what the sentence
+already has (a subject, a verb); and right after a preposition it only takes a case the preposition governs. The
+Summa's and Contra Gentiles' tags were made by the earlier version and are unchanged.
+
+`--careful` (`careful.js`) writes a tag only where the tagger is worth more than the dictionary: a case or number
+needs a small lead, another word, gender or tense a larger one, a rare word the largest; names and words the
+dictionary steps back are left alone. A tag ending in `!` is sure, so the popup drops its "X or Y".
+
+Measured on the New Testament (tagged for the test only; the site uses its parses there) with
+`measure_nt.js` against PROIEL. The limits were set on the train part, the model never saw any of it:
+
+| PROIEL test part, 6,418 words | Dictionary (popups before) | Tagger, every word | Shipped (`--careful`) |
+|---|---|---|---|
+| Right word | 96.3% | 97.3% | 98.0% |
+| Right word and form | 81.8% | 90.6% | 91.2% |
+| "X or Y" | 11.7% | 13.5% | 10.3% |
+
+Shipped tags fix 727 of those words and break 126. There is no treebank of the Confessions or the Old Testament.
+Reading a random 100 changed words of the Confessions in their sentences (one reader, Claude, on a slightly earlier
+draft), about 75 were fixed, 19 broken and 6 wrong both ways; of 60 in the Old Testament, about 54, 5 and 1.
+Usual misses: dative for ablative in the plural, nominative for accusative, vocatives.
+
+The case colors do not use these tags (`tools/parsecheck/cases.js --tags`: a word shown in one case would be right
+92% of the time instead of 98%). The rule-made breakdowns do: against PROIEL's dev and test parts, subjects found
+rise from 65.7% to 67.2% and objects from 69.8% to 74.4%, with no loss in precision.
+
 ## Licenses
 
 ITTB, PROIEL, Perseus and UDante are CC BY-NC-SA, so they are not trained on or shipped. LLCT

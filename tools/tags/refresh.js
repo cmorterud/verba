@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-// After a dictionary change, repairs the context tags (scg/tags, summa/tags) in place: a tag that names a
+// After a dictionary change, repairs the context tags (<text>/tags) in place: a tag that names a
 // reading the word no longer has, or one the dictionary now steps back ("yields" and capitals, engine.js),
 // moves to the same case and number of the word that took its place, or is dropped if there is none.
 // Only the words listed in the before/after file are touched: elsewhere a tag for the rarer word is right.
@@ -17,7 +17,7 @@ const words = new Set(fs.readFileSync(process.argv[2], "utf8").split("\n").slice
 const first = (res) => L.groupResults(res)[0].items.slice().sort((a, b) => b.score - a.score)[0];
 const CASE = /\b(NOM|GEN|DAT|ACC|ABL|VOC|LOC) ([SP])\b/;
 let moved = 0, dropped = 0;
-for (const name of ["scg", "summa"]) {
+for (const name of ["scg", "summa", "confessions", "bible"]) {
   for (const book of T.load(name).books) {
     const file = path.join(ROOT, name, "tags", book.id + ".json");
     if (!fs.existsSync(file)) continue;
@@ -26,7 +26,7 @@ for (const name of ["scg", "summa"]) {
     for (const k in tags) {
       const ws = T.words(book.paras.find((p) => p.k === k).t);
       for (const i in tags[k]) {
-        const res = en.analyze(ws[i]), tag = tags[k][i];
+        const res = en.analyze(ws[i]), tag = Tags.named(tags[k][i]);
         const named = res.filter((r) => Tags.sig(en, r) === tag);
         if (named.length && !(words.has(Engine.norm(ws[i])) && named.every((r) => r.back))) continue;
         changed = true;

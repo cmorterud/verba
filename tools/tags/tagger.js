@@ -41,62 +41,133 @@ function readings(form) {
   cache.set(key, out);
   return out;
 }
-const CASES = new Set(["NOM", "GEN", "DAT", "ACC", "ABL", "VOC", "LOC"]);
-const caseOf = (c) => (c && c.g.find((x) => CASES.has(x))) || "-";
-const numOf = (c) => (c && (c.pos === "V" ? c.g[c.g.length - 1] : c.g[1])) || "-";
-const moodOf = (c) => (c && c.pos === "V" ? c.g.slice(-3, -2)[0] : "-") || "-";
+// what the features ask of a reading: its case, number, gender, mood and person ("-" where it has none)
+function gram(c) {
+  if (c.m) return c.m;
+  const r = c.r, a = r.x ? r.x.a : r.u ? r.u.a : r.direct || {};
+  c.m = { C: a.case || (c.pos === "PREP" && r.e && r.e.a && r.e.a.case) || "-", N: a.num || "-", G: a.gender || "-", M: a.mood || "-", S: a.person ? a.person + a.num : "-" };
+  c.m.fin = c.pos === "V" && /^(IND|SUB|IMP)$/.test(c.m.M);
+  c.m.nominal = /^(N|ADJ|PRON|PACK|NUM|VPAR)$/.test(c.pos);
+  return c.m;
+}
+const genderOk = (a, b) => a === b || a === "X" || b === "X" || a === "-" || b === "-" || (a === "C" && b !== "N") || (b === "C" && a !== "N");
+const numberOk = (a, b) => a === b || a === "X" || b === "X" || a === "-" || b === "-";
+const agree = (x, y) => x.C === y.C && numberOk(x.N, y.N) && genderOk(x.G, y.G);
 
 // ---------- Features ----------
-function feats(seq, i, c, prev) {
-  const w = seq[i], f = [];
-  const C = caseOf(c), N = numOf(c), M = moodOf(c), P = c.pos;
+// A sequence is [{ n, r, p }]: the plain form, its readings, and the punctuation after it ("." a stop, "," or "").
+// where the nearest finite verb stands on each side, within the sentence
+function layOut(seq) {
+  if (seq.laid) return;
+  const verb = (w) => { const c = w.r.cands[0]; return c && gram(c).fin ? c : null; };
+  for (let i = 0, last = null; i < seq.length; i++) { seq[i].vl = last; const v = verb(seq[i]); if (v) last = v; if (seq[i].p === ".") last = null; }
+  for (let i = seq.length - 1, next = null; i >= 0; i--) { if (seq[i].p === ".") next = null; seq[i].vr = next; const v = verb(seq[i]); if (v) next = v; }
+  Object.defineProperty(seq, "laid", { value: true });
+}
+// the features that do not depend on the readings chosen before this word
+function fixedFeats(seq, i, c) {
+  const w = seq[i], f = [], g = gram(c), C = g.C, P = c.pos, MN = g.M + g.S;
   f.push("w|" + w.n + "|" + c.sig, "h|" + c.head + "|" + P, "l|" + c.lab, "p|" + P, "r|" + c.rank, "gap|" + c.gap, "sfx|" + w.n.slice(-3) + "|" + c.lab);
   for (const o of [-2, -1, 1, 2]) {
     const x = seq[i + o];
     const xn = x ? x.n : o < 0 ? "<s>" : "</s>";
-    f.push("o" + o + "|" + xn + "|" + P + C, "om" + o + "|" + xn + "|" + M + N);
+    f.push("o" + o + "|" + xn + "|" + P + C, "om" + o + "|" + xn + "|" + MN);
   }
-  if (!seq[i - 1] || seq[i - 1].stop) f.push("first|" + c.lab);
-  const nx = seq[i + 1];
-  if (nx) f.push("npos|" + [...new Set(nx.r.cands.map((x) => x.pos))].sort().join(",") + "|" + P + C);
-  const p1 = prev[i - 1], p2 = prev[i - 2];
-  f.push("pl|" + (p1 ? p1.lab : "-") + "|" + c.lab, "pp|" + (p1 ? p1.pos : "-") + "|" + (p2 ? p2.pos : "-") + "|" + P);
-  if (p1) f.push("agr|" + p1.pos + "|" + P + "|" + (caseOf(p1) === C) + (numOf(p1) === N));
+  const before = i ? seq[i - 1].p : ".";
+  if (before) f.push("pb|" + before + "|" + c.lab, "pbh|" + before + "|" + c.head + "|" + P);
+  if (w.p) f.push("pa|" + w.p + "|" + P + C + MN);
+  for (const o of [1, 2]) {
+    const nx = seq[i + o];
+    if (!nx || (o === 2 && seq[i + 1].p)) break;
+    if (o === 1) f.push("npos|" + [...new Set(nx.r.cands.map((x) => x.pos))].sort().join(",") + "|" + P + C, "nh|" + c.head + "|" + (nx.r.cands[0] ? nx.r.cands[0].lab : "-") + "|" + C);
+    // could the next word go with this one (same case, number and gender)?
+    if (g.nominal) f.push("nagr" + o + "|" + P + "|" + C + "|" + (nx.r.cands.some((x) => gram(x).nominal && agree(g, gram(x))) ? [...new Set(nx.r.cands.filter((x) => gram(x).nominal && agree(g, gram(x))).map((x) => x.pos))].sort().join(",") : "none"));
+  }
+  // the verbs on either side: what they take (their word), and whether this could be their subject
+  for (const [side, v] of [["R", w.vr], ["L", w.vl]]) {
+    if (!g.nominal && !g.fin) break;
+    if (!v) { f.push("v" + side + "|none|" + P + C + g.M); continue; }
+    const vg = gram(v);
+    f.push("v" + side + "|" + v.head + "|" + P + C, "vn" + side + "|" + vg.S + "|" + (g.fin ? g.S : C + g.N) + "|" + (P === "PRON" ? c.head : P), "vv" + side + "|" + v.lab.split(" ").includes("PASSIVE") + "|" + C);
+  }
+  return f;
+}
+// the features that look at the readings chosen for the words before
+function chosenFeats(seq, i, c, prev) {
+  const f = [], g = gram(c), C = g.C, P = c.pos;
+  const p1 = prev[i - 1], p2 = prev[i - 2], cut = i ? seq[i - 1].p : ".";
+  f.push("pl|" + (p1 ? p1.lab : "-") + "|" + c.lab, "pp|" + (p1 ? p1.pos : "-") + "|" + (p2 ? p2.pos : "-") + "|" + P, "plc|" + (p1 ? p1.lab : "-") + "|" + (p2 ? p2.pos + gram(p2).C : "-") + "|" + P + C + g.M);
+  if (p1) { const q = gram(p1); f.push("agr|" + p1.pos + "|" + P + "|" + cut + (q.C === C) + numberOk(q.N, g.N) + genderOk(q.G, g.G), "ph|" + p1.head + "|" + P + C); }
+  if (p2 && !cut && g.nominal) f.push("agr2|" + p2.pos + "|" + p1?.pos + "|" + P + "|" + agree(gram(p2), g));
+  // "patris et filii": the word before et, and, or
+  if (p1 && p1.pos === "CONJ" && p2) f.push("co|" + p1.head + "|" + p2.pos + gram(p2).C + gram(p2).M + "|" + P + C + g.M);
   // the preposition that governs this word: the last one within three words
   for (let k = 1; k <= 3; k++) {
     const p = prev[i - k];
     if (!p) break;
-    if (p.pos === "PREP") { f.push("prep|" + k + "|" + p.head + "|" + C); break; }
+    if (p.pos === "PREP") { f.push("prep|" + k + "|" + p.head + "|" + C, "prepc|" + k + "|" + gram(p).C + "|" + C + (k > 1 && gram(p1).C === C)); break; }
+  }
+  // what the sentence already has: a subject, a finite verb and its number
+  if (g.nominal || g.fin) {
+    let nom = "-", acc = "-", verb = "-";
+    for (let k = i - 1; k >= 0 && k >= i - 12 && seq[k].p !== "."; k--) {
+      const q = prev[k]; if (!q) continue;
+      const m = gram(q);
+      if (nom === "-" && m.nominal && m.C === "NOM") nom = m.N;
+      if (acc === "-" && m.nominal && m.C === "ACC") acc = "A";
+      if (m.fin) { verb = m.S; break; }
+    }
+    f.push("has|" + nom + acc + verb + "|" + (g.fin ? g.S : C + g.N), "hasv|" + nom + acc + "|" + (w1(seq[i].vr) || "-") + "|" + (g.fin ? "V" + g.S : C + g.N));
   }
   return f;
 }
+const w1 = (v) => v && gram(v).S;
 
 // ---------- Averaged perceptron ----------
+// features are numbered as they are met; a model file is [[feature, weight], ...]
 class Model {
-  constructor() { this.w = new Map(); this.u = new Map(); this.t = 1; }
-  score(fs) { let s = 0; for (const f of fs) s += this.w.get(f) || 0; return s; }
-  update(fs, d) {
-    for (const f of fs) {
-      this.w.set(f, (this.w.get(f) || 0) + d);
-      this.u.set(f, (this.u.get(f) || 0) + this.t * d);
-    }
+  constructor(weights) {
+    this.ids = new Map(); this.w = new Float64Array(1 << 20); this.u = new Float64Array(1 << 20); this.t = 1; this.fixed = !!weights;
+    for (const [f, v] of weights || []) this.w[this.id(f, true)] = v;
   }
-  average() {
-    const out = new Map();
-    for (const [f, v] of this.w) { const a = v - (this.u.get(f) || 0) / this.t; if (Math.abs(a) > 1e-3) out.set(f, Math.round(a * 1000) / 1000); }
-    this.w = out; this.u = new Map();
+  id(f, add) {
+    let k = this.ids.get(f);
+    if (k !== undefined || (this.fixed && !add)) return k;
+    k = this.ids.size;
+    this.ids.set(f, k);
+    if (k >= this.w.length) for (const n of ["w", "u"]) { const a = new Float64Array(2 * this[n].length); a.set(this[n]); this[n] = a; }
+    return k;
+  }
+  number(fs) { const out = []; for (const f of fs) { const k = this.id(f); if (k !== undefined) out.push(k); } return out; }
+  score(ks) { let s = 0; for (const k of ks) s += this.w[k]; return s; }
+  update(ks, d) { for (const k of ks) { this.w[k] += d; this.u[k] += this.t * d; } }
+  // the averaged weights, as the model file holds them
+  averaged() {
+    const out = [];
+    for (const [f, k] of this.ids) { const a = this.w[k] - this.u[k] / this.t; if (Math.abs(a) > 1e-2) out.push([f, Math.round(a * 1000) / 1000]); }
+    return out;
   }
 }
+// "ad te" cannot be the ablative: right after a preposition, a word is in a case the preposition takes, or a
+// genitive that goes with a later word ("ad eius domum"). The readings left, or all of them if none is.
+function afterPrep(cs, before, chosen) {
+  if (!before || before.p || !chosen || chosen.pos !== "PREP") return cs;
+  const takes = new Set(before.r.cands.filter((c) => c.pos === "PREP").map((c) => gram(c).C));
+  if (!takes.size || takes.has("-")) return cs;
+  const left = cs.filter((c) => !gram(c).nominal || gram(c).C === "GEN" || gram(c).C === "X" || takes.has(gram(c).C));
+  return left.some((c) => takes.has(gram(c).C)) ? left : cs;
+}
 // Best reading for each word of a sequence, left to right
-function decode(model, seq, gold) {
+function decode(model, seq) {
   const prev = [], out = [];
+  layOut(seq);
   for (let i = 0; i < seq.length; i++) {
-    const cs = seq[i].r.cands;
+    const cs = afterPrep(seq[i].r.cands, seq[i - 1], prev[i - 1]);
     if (!cs.length) { prev.push(null); out.push(null); continue; }
-    const scored = cs.map((c) => ({ c, f: feats(seq, i, c, prev) })).map((x) => Object.assign(x, { s: model.score(x.f) }));
+    const scored = cs.map((c) => ({ c, s: model.score(model.number(fixedFeats(seq, i, c))) + model.score(model.number(chosenFeats(seq, i, c, prev))) }));
     scored.sort((a, b) => b.s - a.s);
     out.push({ best: scored[0], second: scored[1], all: scored });
-    prev.push(gold && gold[i] ? gold[i] : scored[0].c);
+    prev.push(scored[0].c);
   }
   return out;
 }
@@ -111,7 +182,7 @@ function udSequences(files) {
         const ud = U.mainPart(t);
         const r = readings(t.form);
         const { fits } = U.bestFits(en, r.cands.map((c) => c.r), ud);
-        seq.push({ n: r.n, r });
+        seq.push({ n: r.n, r, p: t.p || "" });
         gold.push(fits.length ? r.cands.find((c) => fits.includes(c.r)) : null);
       }
       seqs.push({ seq, gold, ref: s.ref });
@@ -143,6 +214,11 @@ function siteTraining(file) {
 
 function train(seqs, epochs) {
   const m = new Model();
+  // the features that never change, numbered once per word of each sequence
+  for (const { seq, gold } of new Set(seqs)) {
+    layOut(seq);
+    seq.forEach((w, i) => { if (gold[i] && w.r.cands.length > 1) w.f = w.r.cands.map((c) => Int32Array.from(m.number(fixedFeats(seq, i, c)))); });
+  }
   for (let ep = 0; ep < epochs; ep++) {
     let right = 0, all = 0;
     for (let k = seqs.length - 1; k > 0; k--) { const j = (k * 7919 + ep * 104729) % (k + 1); [seqs[k], seqs[j]] = [seqs[j], seqs[k]]; }
@@ -151,37 +227,36 @@ function train(seqs, epochs) {
       for (let i = 0; i < seq.length; i++) {
         const g = gold[i], cs = seq[i].r.cands;
         if (!g || cs.length < 2) { prev.push(g || cs[0] || null); continue; }
-        let best = null, bs = -Infinity, bf = null, gf = null;
-        for (const c of cs) {
-          const f = feats(seq, i, c, prev);
-          const s = m.score(f);
-          if (c === g) gf = f;
-          if (s > bs) { bs = s; best = c; bf = f; }
+        let best = null, bs = -Infinity, bk = 0, bf = null, gk = 0, gf = null, gs = 0;
+        for (let k = 0; k < cs.length; k++) {
+          const f = m.number(chosenFeats(seq, i, cs[k], prev));
+          const s = m.score(seq[i].f[k]) + m.score(f);
+          if (cs[k] === g) { gk = k; gf = f; gs = s; }
+          if (s > bs) { bs = s; best = cs[k]; bk = k; bf = f; }
         }
         all++;
         if (best === g) right++;
-        else { m.update(gf, 1); m.update(bf, -1); }
+        else { m.update(seq[i].f[gk], 1); m.update(gf, 1); m.update(seq[i].f[bk], -1); m.update(bf, -1); }
         m.t++;
         prev.push(g);
       }
     }
     console.error(`epoch ${ep + 1}: ${(100 * right / all).toFixed(2)}% on training`);
   }
-  m.average();
-  return m;
+  return m.averaged();
 }
-const save = (m, file) => fs.writeFileSync(file, zlib.gzipSync(JSON.stringify([...m.w])));
-const load = (file) => { const m = new Model(); m.w = new Map(JSON.parse(zlib.gunzipSync(fs.readFileSync(file)))); return m; };
+const save = (weights, file) => fs.writeFileSync(file, zlib.gzipSync(JSON.stringify(weights)));
+const load = (file) => new Model(JSON.parse(zlib.gunzipSync(fs.readFileSync(file))));
 
 // ---------- A site text as sequences (one per paragraph) ----------
 function siteSequences(name, only) {
-  const T = require(path.join(ROOT, "tests", "lib", "texts.js"));
+  const T = require(path.join(ROOT, "tests", "lib", "texts.js")), { paraWords } = require("../breakdown/harness.js");
   const out = [];
   for (const b of T.load(name).books) {
     if (only && !only.has(b.id)) continue;
     for (const p of b.paras) {
-      const ws = T.words(p.t);
-      out.push({ book: b.id, k: p.k, ws, seq: ws.map((w) => { const r = readings(w); return { n: r.n, r }; }) });
+      const { words: ws, punct } = paraWords(p.t);
+      out.push({ book: b.id, k: p.k, ws, seq: ws.map((w, i) => { const r = readings(w); return { n: r.n, r, p: punct[i] }; }) });
     }
   }
   return out;
@@ -205,17 +280,19 @@ if (require.main === module) {
   const epochs = ei >= 0 ? Number(rest.splice(ei, 2)[1]) : 6;
   const xi = rest.indexOf("--exclude");
   const exclude = xi >= 0 ? new RegExp(rest.splice(xi, 2)[1]) : null;
+  const ti = rest.indexOf("--site-times");
+  const siteTimes = ti >= 0 ? Number(rest.splice(ti, 2)[1]) : 5;
   const si = rest.indexOf("--site");
   const siteFile = si >= 0 ? rest.splice(si, 2)[1] : null;
   if (cmd === "train") {
     let seqs = udSequences(rest);
-    // the site's own reviewed words count several times over: they are the kind of text to be tagged
-    if (siteFile) { const own = siteTraining(siteFile); for (let k = 0; k < 5; k++) seqs = seqs.concat(own.map((s) => Object.assign({}, s))); }
+    // the site's own reviewed words can count several times over, when they are the kind of text to be tagged
+    if (siteFile) { const own = siteTraining(siteFile); for (let k = 0; k < siteTimes; k++) seqs = seqs.concat(own); }
     if (exclude) seqs = seqs.filter((s) => !exclude.test(s.ref));
     console.error(`${seqs.length} sentences, ${seqs.reduce((a, s) => a + s.seq.length, 0)} words`);
     const m = train(seqs, epochs);
     save(m, modelFile);
-    console.error(`${m.w.size} weights`);
+    console.error(`${m.length} weights`);
   } else if (cmd === "tag") {
     const lines = tagSite(load(modelFile), rest[0], only);
     fs.writeFileSync(rest[1], lines.map((l) => JSON.stringify(l)).join("\n") + "\n");

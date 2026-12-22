@@ -241,14 +241,21 @@ reading (the relative *quae* as a neuter plural, *aliqua* as a neuter plural).
 
 **Done so far:** Contra Gentiles Book I (four rounds, tagger plus model review; 93.8% agreement with the treebank) and Books II–IV (tagger only, no model review: 88.7%, 87.9% and 89.1% agreement, against about 73–76% from the dictionary alone), and the whole Summa Theologiae (`summa/tags/<part>-<question>.json`, tagger only, about 27% of its 1.8 million words tagged, not measured: the Index Thomisticus does not cover it). See `tools/tags/README.md`.
 
-**In the Bible** there are no tags. For the books with a machine parse (`bible/parse/`, 39 so far; see
+**In the *Confessions*** (`confessions/tags/`) **and the Old Testament books with no machine parse**
+(`bible/tags/`), the tags come from the tagger alone, with no model review, and only where it is sure enough
+to be worth more than the dictionary. The same tagger, tried on the New Testament and measured against
+PROIEL (measuring only), has the first reading right in word and form for 91.2% of words, against 81.8% from the
+dictionary alone. The *Confessions* and the Old Testament themselves could not be measured this way: there is
+no hand-made treebank of them.
+
+**In the other Bible books** there are no tags. For the books with a machine parse (`bible/parse/`, 39 so far; see
 "Machine parses" below), the popup works the reading out from the parse when a word is tapped
 (`casectx.js`, `rescore`): readings of the wrong part of speech or case step back, so *Deo vivo et
 vero* shows "true" and *Reges eos* "you will rule". Measured on the New Testament against the
 hand-made PROIEL treebank (used to measure only, never shipped; `tools/parsecheck/readings.js`), the
 first reading is right in word and form for 94.0% of words (81.3% from the dictionary alone), and
-the popup offers "X or Y" for 4.1% of words instead of 12.7%. Other Bible books still use the
-dictionary's order.
+the popup offers "X or Y" for 4.1% of words instead of 12.7%. A book with neither
+a parse nor tags uses the dictionary's order.
 
 ## Mirroring scans to Cloudflare R2 (optional)
 

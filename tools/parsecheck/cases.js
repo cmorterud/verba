@@ -4,6 +4,8 @@
 // Testament. MEASURING ONLY: the treebank is read from a clone outside the repository, only to count right and wrong.
 //   git clone --depth 1 https://github.com/UniversalDependencies/UD_Latin-PROIEL /tmp/proiel
 //   node tools/parsecheck/cases.js /tmp/proiel [--split test|train|dev|all] [--show 20]
+// --tags words.jsonl: also the tagger's choices (tools/tags/tagger.js) that careful.js would write, over the rules:
+// what a text with tags and no parse shows.
 // For each word the treebank gives a case, four ways of marking are compared: the dictionary alone (with the
 // preposition rule), the model's parse (casectx.js resolveParse), the verb/subject/object rules (resolveAuto), and
 // the parse where there is one, else the rules (what the page does). Per way: how many words show ONE case (and
@@ -22,6 +24,11 @@ const gold = new Map();
 for (const s of tb) for (const t of s.toks) if (t.ref) { if (!gold.has(t.ref)) gold.set(t.ref, []); gold.get(t.ref).push(t); }
 const parses = L.loadParses(null);
 const WAYS = ["dictionary", "parse", "rules", "page"];
+const tags = new Map(), { careful } = require("../tags/careful.js");
+if (opt("--tags", null)) {
+  WAYS.push("tags");
+  for (const l of require("fs").readFileSync(opt("--tags"), "utf8").trim().split("\n")) { const g = JSON.parse(l), t = careful(H.en, H.en.analyze(g.w), g); if (t) tags.set(`${g.book} ${g.k} ${g.i}`, t); }
+}
 const tot = Object.fromEntries(WAYS.map((w) => [w, { words: 0, one: 0, oneOk: 0, many: 0, manyOk: 0, none: 0, cases: 0, nw: 0, nwOk: 0, lost: 0 }]));
 const shown = [];
 for (const [key, g0] of gold) {
@@ -45,7 +52,7 @@ for (const [key, g0] of gold) {
     CC.resolveAuto(B.auto(words, tagged, punct, lo, hi), words, rds, fromAuto);
     i = hi + 1;
   }
-  const wants = { dictionary: () => null, parse: (i) => fromParse[i] || null, rules: (i) => fromAuto[i] || null, page: (i) => fromParse[i] || fromAuto[i] || null };
+  const wants = { dictionary: () => null, parse: (i) => fromParse[i] || null, rules: (i) => fromAuto[i] || null, page: (i) => fromParse[i] || fromAuto[i] || null, tags: (i) => fromAuto[i] || null };
   for (const [i, j] of map) {
     const f = /Case=(\w+)/.exec(g0[j].feats || "");
     const gc = f && CASE[f[1]];
@@ -53,7 +60,7 @@ for (const [key, g0] of gold) {
     let d0 = null;
     for (const w of WAYS) {
       let d;
-      try { d = M.describe(words[i], H.en, { nb: nb(i), want: wants[w](i) }); } catch (e) { d = null; }
+      try { d = M.describe(words[i], H.en, { nb: nb(i), want: wants[w](i), tag: w === "tags" ? tags.get(`${key} ${i}`) || null : null }); } catch (e) { d = null; }
       if (w === "dictionary") d0 = d;
       if (!d || !d.cases.length) continue;
       const t = tot[w];
