@@ -164,6 +164,9 @@ function scanIssues(names = T.NAMES) {
     const idx = T.readJSON(`${name}/scan/index.json`);
     if (idx.text !== name) add("scan-index", name, `index.json says text ${JSON.stringify(idx.text)}`);
     if (!idx.scans || !idx.scans.length) add("scan-index", name, "no scans");
+    const listed = new Set((idx.scans || []).map((x) => x.id));
+    for (const f of fs.readdirSync(path.join(T.ROOT, name, "scan"), { withFileTypes: true }))
+      if (f.isDirectory() && !listed.has(f.name)) add("scan-index", name, `${f.name} has maps but isn't listed, so the popup never shows it`);
     (idx.scans || []).forEach((scan, n) => {
       const sat = `${name}/${scan.id}`;
       for (const k of ["id", "cite", "page_url", "image", "pages"]) if (!scan[k]) add("scan-index", sat, `no ${k}`);

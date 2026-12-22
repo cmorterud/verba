@@ -12,6 +12,9 @@ The texts depend on the OCR (fetched by tools/ocr/bulk.py), the logged correctio
 lists of automatic fixes under sources/, and the build scripts. They must not depend on the
 dictionary: the check runs when data.json or engine.js change too.
 
+After a build that changed words, tools/carry.js moves the context tags, parses, breakdowns and
+the other copies' scan maps, which find a word by its number in its paragraph, to its new place.
+
 A file whose contents are the same is left as it was, byte for byte. In <text>/scan/index.json
 a build knows only the scan it reads; the entries of the other copies are kept.
 """
@@ -20,6 +23,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
@@ -72,6 +76,19 @@ def restore(before, now):
             f.write(data)
 
 
+def carry(text, old):
+    """Move what hangs on the text's words, given the changed files as they were."""
+    with tempfile.TemporaryDirectory() as tmp:
+        for p, data in old.items():
+            if p.startswith(os.path.join(text, "scan") + os.sep):
+                continue
+            os.makedirs(os.path.dirname(os.path.join(tmp, p)), exist_ok=True)
+            with open(os.path.join(tmp, p), "wb") as f:
+                f.write(data)
+        if subprocess.run(["node", "tools/carry.js", text, "--from-dir", tmp], cwd=ROOT).returncode:
+            sys.exit(f"{text}: built, but not everything could be carried over (above)")
+
+
 def rebuild(text, check):
     source, steps = TEXTS[text]
     before = read(outputs(text, source))
@@ -101,6 +118,8 @@ def rebuild(text, check):
     finally:
         if check:
             restore(before, outputs(text, source))
+    if changed and not check:
+        carry(text, {p: before[os.path.join(ROOT, p)] for p in changed if os.path.join(ROOT, p) in before})
     print(f"{text}: {len(changed)} files change" + (": " + ", ".join(changed[:12]) + (" ..." if len(changed) > 12 else "") if changed else ""))
     return changed
 
