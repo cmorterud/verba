@@ -47,12 +47,15 @@ python3 -I tools/english/compare_confessions.py    # against six scanned printin
 ## Where the text comes from
 
 - File: <https://archive.org/download/theconfessionsof03296gut/tcosa10.txt>, SHA-256 `d2eaa086a13ebbfe06688646ce6c755c5787195579424b9dafc255f2bdf61ba5`. The build stops if the file changes.
-- It is Project Gutenberg's etext 3296 (2001), a volunteer's transcription. It names Pusey as the translator and says it was made from the Chatto & Windus edition of 1921.
+- It is Project Gutenberg's etext 3296, *The Confessions of Saint Augustine*, edition 10, first posted on 19 March 2001 (file `tcosa10.txt`). The link is to the Internet Archive's copy, [item `theconfessionsof03296gut`](https://archive.org/details/theconfessionsof03296gut), downloaded on 22 December 2026.
+- The file says where it comes from: "This etext was prepared by Robert S. Munday [...] from the 1921 Chatto & Windus edition", and, over the text, "Translated by Edward Bouverie Pusey". No scan of that 1921 edition was looked at. The text was checked against the first edition and later printings instead (below).
 - The site's pages don't use Project Gutenberg's name, and none of the file's own header, notes or licence text is copied.
 
 ## Why it is in the public domain
 
-Pusey's translation was published at Oxford in 1838, and he died in 1882. The transcription's own source, of 1921, is also older than 1931, before which everything published in the United States is out of copyright there. `compare_confessions.py` checks that the text is Pusey's, against scans at the Internet Archive:
+1. **The translation was published in 1838.** The [title page of the first edition](https://iiif.archive.org/iiif/confessionsofsau00auguuoft$9/full/1200,/0/default.jpg) (leaf 9 of the [University of Toronto's copy](https://archive.org/details/confessionsofsau00auguuoft)) reads: "The Confessions of S. Augustine. Revised from a former translation, by the Rev. E. B. Pusey, D.D. With illustrations from S. Augustine himself. Oxford, John Henry Parker; J. G. and F. Rivington, London. MDCCCXXXVIII." His preface is signed "E. B. P. Oxford, Feast of St. Bartholomew. 1838."
+2. **Its copyright has run out.** In the United States, everything published before 1931 is out of copyright. Where copyright lasts for the author's life and 70 years more, as in Britain and the European Union, it ended long ago: Pusey died in 1882. The 1921 edition the transcription was made from is older than 1931 too.
+3. **The text here is that translation, not a later one.** `compare_confessions.py` checks it word by word against scans at the Internet Archive:
 
 | Printing | Words in the same place |
 |---|---|
@@ -63,7 +66,7 @@ Pusey's translation was published at Oxford in 1838, and he died in 1882. The tr
 | [James Parker, Oxford, 1876](https://archive.org/details/confessionsrevfr00auguuoft) | 97.8% |
 | [J. M. Dent, London, 1907](https://archive.org/details/confessionsofsta02augu) (a later reprint) | 98.7% |
 
-The scans' text is raw OCR, so its misreadings count against the match.
+The scans' text is raw OCR, so its misreadings count against the match. So do the transcription's modern spellings. Anyone can run the check again: it downloads the same files.
 
 ## How it is lined up with the Latin
 
@@ -74,4 +77,9 @@ The scans' text is raw OCR, so its misreadings count against the match.
 
 ## What is changed
 
-`confessions-corrections.json` holds 170 corrections in 140 sections. They are typing slips, such as "malicious birth" for "malicious mirth" (3.6), "often" for "ten" and "to" for "lo", mostly where at least four of the six scans agree on another word. The transcription's modern spellings ("show" for "shew") are kept. Pusey's notes and Scripture references are not in it. Smaller slips may remain.
+Every change to the transcription's words is written down:
+
+- **[`confessions-corrections.json`](confessions-corrections.json)** lists all 170 corrections, in 140 sections, each with the words before and after. They are typing slips, such as "malicious birth" for "malicious mirth" (3.6), "often" for "ten" and "to" for "lo". Nearly all are places where at least four of the six scans agree on another word; a few are plain misprints picked by hand.
+- **`build_confessions.py`** leaves out the file's header and end, joins the lines, and removes a stray ">" and stray spaces before closing quotation marks. It also divides the sections (`GOES_ON`, `STARTS`, `MOVED`), which changes no words.
+
+The transcription's modern spellings ("show" for "shew") are kept. Pusey's notes and Scripture references are not in it. Smaller slips may remain.
