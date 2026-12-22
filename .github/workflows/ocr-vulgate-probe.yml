@@ -4,9 +4,6 @@
 name: Vulgate scan candidates
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ["tools/vulgate/probe_ia.py", ".github/workflows/ocr-vulgate-probe.yml"]
 permissions:
   contents: write
 jobs:
@@ -14,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: mkdir -p sources/vulgate && python3 tools/vulgate/probe_ia.py sources/vulgate/candidates.json
       - name: Commit
         if: always()

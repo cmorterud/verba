@@ -48,7 +48,7 @@ jobs:
           - { text: scg, ocr: aquinas-scg, words: ocr/aquinas-st/text }
     name: ${{ matrix.text }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           filter: blob:none
           sparse-checkout: |
@@ -58,7 +58,7 @@ jobs:
             sources
             tools
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
