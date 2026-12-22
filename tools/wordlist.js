@@ -13,6 +13,7 @@ const en = new Engine(require(path.join(ROOT, "data.json")));
 L.setEngine(en);
 
 const COUNT = 500;
+const KEEP_NAMES = new Set(["Simon, Simonis", "Paulus, Pauli", "Levita, Levitae", "Josue"]); // on the list, with flashcards, before the names were marked
 const POS = { N: "noun", V: "verb", ADJ: "adjective", ADV: "adverb", PREP: "preposition", CONJ: "conjunction", PRON: "pronoun", INTERJ: "interjection", NUM: "number", PACK: "pronoun" };
 // The dictionary's first reading for a few little words is a tie its sentence settles (cum "when"
 // or "with", super), which a flashcard can't; these say both. Keyed by headword.
@@ -48,6 +49,7 @@ function build() {
     const hd = headOf([...spelled.get(w)].sort((a, b) => b[1] - a[1])[0][0]);
     if (!hd) continue;
     const { text, e } = hd;
+    if (en.names.has(e.id) && !KEEP_NAMES.has(text)) continue; // Ioseph, Moab...: names are not words to learn
     const h = heads.get(text) || { h: text, n: 0, top: 0, e, forms: [] };
     h.n += c;
     if (c > h.top) { h.top = c; h.e = e; }
