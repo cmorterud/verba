@@ -1,0 +1,54 @@
+# Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Every day: is the published site working, and do its photos of printed pages load?
+# (tools/live/check.js: files, pages, scan images, the last deploy, and a word tapped in a browser.)
+# The checks before a deploy use a copy of the site and no internet, so they can't see a deploy that
+# never happened, a lapsed domain, or scan images that are gone. A failure opens an issue
+# (tools/live/alert.sh), and the next good run closes it.
+name: Check the live site
+
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: live
+
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            tests
+            tools/live
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install a browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.66.1
+          npx playwright install --with-deps chromium
+
+      - name: Check the site
+        shell: bash -eo pipefail {0}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/live/check.js --browser 2>&1 | tee /tmp/live.txt
+
+      - name: Tell the owner
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tools/live/alert.sh "The live site has a problem" "${{ job.status }}" /tmp/live.txt

@@ -159,7 +159,8 @@
       setNav("Next", step(r.books, r.b, c, 1));
       if (t.keepsPlace && mark) r.sec = String(mark);
       save();
-      host.closePop();
+      // a generated page has its text before this runs, and a word may have been tapped in it already
+      if (box.dataset[t.drawn] !== key || mark) host.closePop();
       if (box.dataset[t.drawn] !== key) {
         host.closeBreakdown();
         box.dataset[t.drawn] = "";
