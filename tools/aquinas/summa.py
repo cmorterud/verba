@@ -36,7 +36,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "ocr"))
-from summa_layout import caps_ratio, classify_page, column_bounds, in_columns, line_text  # noqa: E402
+from summa_layout import (caps_ratio, classify_page, column_bounds, guess_gutter, in_columns, line_text,  # noqa: E402
+                          valley_gutter)
 
 OCR = os.path.join(ROOT, "ocr", "aquinas-st")
 CONFIG = os.path.join(ROOT, "sources", "aquinas-st", "summa.json")
@@ -46,12 +47,59 @@ MISSED_CAIETAN = 10   # lines of the other type in a row that mean a missed head
 MISSED_ARTICULUS = 12
 
 
+# Two-column pages whose gutter nothing finds (little text on them, or words the OCR boxed across
+# the printed rule), with the x of that rule: leaf -> gutter. Without it their two columns were
+# read straight across.
+GUTTER_BY_HAND = {20037: 1415, 30101: 1357, 40452: 1495, 50135: 1435, 50441: 1355, 50447: 1425, 60045: 1285, 70509: 1285}
+
+
 def load_page(leaf):
     path = os.path.join(OCR, f"{leaf:04d}.json")
     if not os.path.exists(path):
         return None
     with open(path, encoding="utf-8") as f:
-        return in_columns(json.load(f))
+        page = json.load(f)
+    if (page.get("layout") or {}).get("gutter") is None and guess_gutter(page) is None:
+        g = GUTTER_BY_HAND.get(leaf) or valley_gutter(page)
+        if g is not None:
+            page["layout"] = {"gutter": g, "by": "summa.py load_page"}
+    page = in_columns(page)
+    fix = LINE_FIXES.get(str(leaf))
+    return lines_by_hand(page, fix) if fix else page
+
+
+LINE_FIXES = {}  # sources/aquinas-st/summa-fixes.json "lines", loaded by load_config
+
+
+def lines_by_hand(page, fix):
+    """The page without the lines of fix["drop"] (whose middle is in one of its boxes), and with
+    each line of fix["read"] in place of what the OCR read there in that column. A word's box in
+    a line read by eye is its share of the line's box, by its letters."""
+    def middle(b):
+        return (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+
+    def inside(b, box):
+        x, y = middle(b)
+        return box[0] <= x <= box[2] and box[1] <= y <= box[3]
+    lines = [l for l in page["lines"] if not any(inside(l["bbox"], d) for d in fix.get("drop", []))]
+    for r in fix.get("read", []):
+        x0, y0, x1, y1 = r["bbox"]
+        old = [i for i, l in enumerate(lines) if l.get("block") == r["block"] and y0 <= middle(l["bbox"])[1] <= y1]
+        words, at, unit = [], x0, (x1 - x0) / len(r["text"])
+        for t in r["text"].split(" "):
+            words.append([t, round(at), y0, round(at + len(t) * unit), y1])
+            at += (len(t) + 1) * unit
+        line = {"bbox": r["bbox"], "words": words, "block": r["block"], "by_hand": True}
+        if old:
+            lines[old[0]] = line
+            lines = [l for i, l in enumerate(lines) if i not in old[1:]]
+            continue
+        # a line the OCR has nothing of: beside the nearest line of its column
+        near = min((i for i, l in enumerate(lines) if l.get("block") == r["block"]),
+                   key=lambda i: abs(lines[i]["bbox"][1] - y0))
+        lines.insert(near + (lines[near]["bbox"][1] < y0), line)
+    page["lines"] = lines
+    return page
 
 
 def stretch_leaves(st):
@@ -243,6 +291,7 @@ def load_config():
         cfg = json.load(f)
     with open(os.path.join(os.path.dirname(CONFIG), "summa-fixes.json"), encoding="utf-8") as f:
         cfg["fixes"] = json.load(f)
+    LINE_FIXES.update(cfg["fixes"].get("lines", {}))
     return cfg
 
 
@@ -283,17 +332,56 @@ def tok(w, leaf):
             "conf": w[5] if len(w) > 5 else None}
 
 
+def by_hand_margin(leaf, w):
+    """Whether corrections.json marks this word "margin": the end of a marginal note, an ornament
+    or a drop initial that the OCR read into Thomas's line. It goes before words broken at a line
+    end are joined, or it would be taken for one of the halves."""
+    return bool(REVIEWED.get(f"{leaf}:{w[1]}:{w[2]}", {}).get("margin"))
+
+
+def printed_words(_cache=[]):
+    """How often each word (lower case) stands in the OCR of the Summa's volumes."""
+    if not _cache:
+        counts, tdir = Counter(), os.path.join(OCR, "text")
+        for name in sorted(os.listdir(tdir)):
+            with open(os.path.join(tdir, name), encoding="utf-8") as f:
+                counts.update(w.lower() for w in WORD.findall(f.read()))
+        _cache.append(counts)
+    return _cache[0]
+
+
+def join_held(held, toks):
+    """Put the first word of a line onto the word broken at the end of the line before. Specks
+    the OCR read ahead of that word ("Dama-", ")", "scenum"; "na-", "N", "turalium" with a
+    piece of the article's ornamented initial) are passed over, but only where the two halves
+    make a word that the volumes print elsewhere: the next word may as well be from a note or
+    the other column ("ratio-", ")", "est")."""
+    k = next((i for i, t in enumerate(toks) if LETTERS.search(t["t"]) and not re.fullmatch(r"\W*[A-Z]\W*", t["t"])), 0)
+    if k and (all(t["t"] == "-" for t in toks[:k])
+              or printed_words()["".join(LETTERS.findall(held["t"] + toks[k]["t"])).lower()] >= 3):
+        del toks[:k]
+    nxt = toks.pop(0)
+    held["t"] = held["t"][:-1] + nxt["t"]
+    held["ocr"] = held["ocr"] + " " + nxt["ocr"]
+    held["hyphen"] = {"leaf": nxt["leaf"], "bbox": nxt["bbox"], "t": nxt["t"]}
+    held.setdefault("rule", "joined")
+
+
 def line_tokens(leaf, line, col=None):
     """The words of one of Thomas's lines, without the marks that point to the notes and
     margin: a token with no letters that holds a digit, *, ^ or ? (its punctuation goes to
     the word before), a short token raised above the line (a Greek letter mark), and words
     out past the column's edges (col: its median left and right edge), from the margin."""
     ws = line["words"]
+    if line.get("by_hand"):
+        return [tok(w, leaf) for w in ws], []  # read by eye, without marks or margin
     hs = sorted(w[4] - w[2] for w in ws if len(w[0]) >= 3)
     h = hs[len(hs) // 2] if hs else None
     base = sorted(w[4] for w in ws if len(w[0]) >= 3)
     base = base[len(base) // 2] if base else None
     out, dropped = [], []
+    ws, marked = [w for w in ws if not by_hand_margin(leaf, w)], [w for w in ws if by_hand_margin(leaf, w)]
+    dropped.extend(tok(w, leaf) for w in marked)
     in_margin = False
     for k, w in enumerate(ws):
         t = w[0]
@@ -689,12 +777,8 @@ def build_book(cfg):
                 continue
             # join a word hyphenated at the end of the last line
             if book.hold is not None and toks:
-                h, sec = book.hold
-                nxt = toks.pop(0)
-                h["t"] = h["t"][:-1] + nxt["t"]
-                h["ocr"] = h["ocr"] + " " + nxt["ocr"]
-                h["hyphen"] = {"leaf": nxt["leaf"], "bbox": nxt["bbox"]}
-                h.setdefault("rule", "joined")
+                h, _ = book.hold
+                join_held(h, toks)
                 book.hold = None
             if toks and len(toks[-1]["t"]) > 2 and toks[-1]["t"].endswith("-") and LETTERS.search(toks[-1]["t"]):
                 book.hold = (toks[-1], book.sec)
@@ -788,12 +872,14 @@ def tokens_text(tokens):
         if not text:
             continue
         key = f"{t['leaf']}:{t['bbox'][0]}:{t['bbox'][1]}"
-        rev = REVIEWED.get(key)
+        rev, key2 = REVIEWED.get(key), None
         if pending is not None and not WORD.search(text):
             continue  # the hyphen mark at the line end, between the two halves
         if pending is not None:
             # corrections.json "join_next": this token is the second half, and the reader's
             # first half is already in parts[-1]; one word, so no place of its own
+            if rev and rev["reading"] == "" and [t["leaf"], *t["bbox"]] != pending:
+                continue  # a note mark or ornament between the two halves
             box, pending = pending, None
             if [t["leaf"], *t["bbox"]] == box and not (rev and rev["reading"] == ""):
                 # the second half's own reading when the reader gave one, else what the OCR read
@@ -810,6 +896,12 @@ def tokens_text(tokens):
             # the first half of a word joined across a line end: the reading is the whole first half
             text = rev["reading"]
             t["rule"], t["by"] = "review", rev["by"]
+            half = t.get("hyphen")
+            if half and {k: half[k] for k in ("leaf", "bbox")} == rev["join_next"]:
+                # the build had joined the halves already: take the second one from there
+                key2 = f"{half['leaf']}:{half['bbox'][0]}:{half['bbox'][1]}"
+                text += REVIEWED[key2]["reading"] if key2 in REVIEWED else NOT_PRINTED.sub("", half["t"]).strip()
+                JOINED.append(key2)
         elif rev and rev["ocr"] in text:
             text = text.replace(rev["ocr"], rev["reading"], 1)
             t["rule"], t["by"] = "review", rev["by"]
@@ -829,7 +921,7 @@ def tokens_text(tokens):
             e += [0, [t["ocr"], t["rule"]] + ([t["by"]] if t.get("by") else [])]
         for _ in WORD.findall(text):
             places.append(e)
-        if rev and rev.get("join_next"):
+        if rev and rev.get("join_next") and key2 is None:
             pending = [rev["join_next"]["leaf"], *rev["join_next"]["bbox"]]
     text = " ".join(parts)
     text = re.sub(r"\s+([,.;:!?])", r"\1", text)
