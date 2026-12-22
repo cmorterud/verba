@@ -281,6 +281,8 @@ Where the OCR's reading was changed by a logged rule, the popup says so.
 - Browsers can't show JPEG 2000, so `mirror.yml` also makes grayscale WebP copies of the
   pages (`tools/mirror/web_pages.py`, about 200 kB a page) and uploads them to
   `<bucket>/web/<source>/<leaf>.webp` with a 30-day cache lifetime.
+  The *Confessions* scans are shown as AVIF copies instead (about 60 kB a page), made by
+  `web-pages.yml`. These copies are for display; the originals in the mirror stay byte for byte.
 - The reader loads them from `image_base` in `confessions/scan/index.json` (set
   `IMAGE_BASE` in `scan_map.py`). Until that is set, the popup links to the pages at the
   Archive instead of showing them. To set it, give the bucket public read access in the
