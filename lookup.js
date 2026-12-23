@@ -24,6 +24,15 @@
     if (r.u) return { text: r.u.orig, note: { N: "noun", V: "verb", PRON: "pronoun", ADJ: "adjective", NUM: "Roman numeral" }[r.u.pos] || "" };
     return en.dictionaryForm(r.e, r.x);
   }
+  // A dictionary word's forms, each with what it says: "meditor “I meditate”, meditari “to meditate”, meditatus
+  // sum “I meditated”". why: add the button that explains why there are several.
+  const WHY = { N: "forms-noun", V: "forms-verb" };
+  function formsHTML(hw, e, why) {
+    const forms = e ? L.headForms(hw, e, en) : [];
+    if (!forms.length) return `<b lang="la">${esc(hw.text)}</b>`;
+    return forms.map((f) => `<b lang="la">${esc(f.text)}</b> ${f.english ? `“${esc(f.english)}”` : `(${esc(f.use)})`}`).join(", ") +
+      (why ? `. ${(root.VerbaBreakdown || require("./breakdown.js")).termButton(WHY[e.pos] || "forms-gender", `Why ${forms.length} forms?`)}` : "");
+  }
   function cleanMean(m) {
     return m.replace(/\s+/g, " ").trim();
   }
@@ -117,9 +126,13 @@
     const openChart = nominalCard && gi === 0;
     const items = g.items.slice().sort((a, b) => b.score - a.score);
     const di = !r.u && (r.e.pos === "N" || r.e.pos === "ADJ") ? G.declInfo(en, r.e, r.x) : null;
+    // the heading is the first form; the line under it says what each of the forms means
+    const several = !r.u && L.headForms(hw, E, en).length > 1;
+    const formsLine = several ? `<p class="hforms">Dictionary forms: ${formsHTML(hw, E, true)}</p>` : "";
     const declLine = di ? `<p class="decl"><b>${esc(di.name)}.</b> ${esc(di.text)}${di.link ? ` <a href="${routeURL(di.link)}">See the chart</a>` : ""}</p>` : "";
     return `<article class="card">
-      <div class="top">${norm(hw.text.split(/[ ,/]/)[0]) !== norm(word) ? `<span class="posn">from</span>` : ""}<h2 class="hw" lang="la">${esc(hw.text)}</h2>${hw.note ? `<span class="posn">${esc(hw.note)}</span>` : ""}${badges(f)}</div>
+      <div class="top">${norm(hw.text.split(/[ ,/]/)[0]) !== norm(word) ? `<span class="posn">from</span>` : ""}<h2 class="hw" lang="la">${esc(several ? hw.forms[0].text : hw.text)}</h2>${hw.note ? `<span class="posn">${esc(hw.note)}</span>` : ""}${badges(f)}</div>
+      ${formsLine}
       ${g.fam ? sensesHTML(g.fam) : `<p class="mean">${esc(cleanMean(mean))}</p>`}
       ${declLine}
       ${openChart ? `<details class="forms" open data-done="1" data-e="${E.id}"><summary>All forms of ${esc(hw.text.split(",")[0])}</summary><div>${tableHTML(E, hitForms)}</div></details>` : ""}
@@ -256,7 +269,7 @@
     setEngine(e) { en = e; },
     resetChips() { chips.length = 0; },
     chip: (i) => chips[i],
-    wordHref, displayForm, headword, cleanMean, groupResults, shownGroups, entryById,
+    wordHref, displayForm, headword, formsHTML, cleanMean, groupResults, shownGroups, entryById,
     wordHTML, englishHTML, tableHTML, tipHTML,
   };
   if (typeof module !== "undefined") module.exports = root.VerbaLookup;

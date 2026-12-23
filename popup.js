@@ -15,7 +15,7 @@
   const VerbaCards = root.VerbaCards || require("./cards.js");
   const norm = (root.LatinEngine || require("./engine.js")).norm;
   const { esc, routeURL } = S;
-  const { displayForm, headword, cleanMean, groupResults, shownGroups, wordHref } = VerbaLookup;
+  const { displayForm, headword, formsHTML, cleanMean, groupResults, shownGroups, wordHref } = VerbaLookup;
   let en = null, names = null; // the engine; the proper names the dictionary lacks (a Set)
 
   const TAGS_SOURCE = { url: "https://github.com/cmorterud/verba/blob/main/PROVENANCE.md#which-reading-a-word-has-in-its-sentence-context-tags" };
@@ -33,7 +33,13 @@
     return `<p class="pbig">“${esc(c.english)}”</p>` +
       `<p class="pkind"><b>verb</b>${kindLinks(esc((hw.note || "").split(",").slice(1).map((x) => "," + x).join("")))}</p>` +
       `<p class="pkind">${termLinks(esc(c.label))} <span class="pg">(${esc(word)} + ${esc(c.aux)}: two words, one verb)</span></p>` +
-      `<p class="pg">from <b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
+      sourceHTML(hw, c.r.e, true, mean);
+  }
+
+  // the dictionary word a form comes from, each of its forms in English, then its meanings on a line of their own
+  function sourceHTML(hw, e, from, mean) {
+    return `<p class="pg">${from ? "From " : "Dictionary form" + (e && (hw.forms || []).length > 1 ? "s" : "") + ": "}${formsHTML(hw, e, true)}</p>` +
+      `<p class="pg">Meaning${/[;,/]/.test(mean) ? "s" : ""}: ${esc(mean)}</p>`;
   }
 
   function popTopHTML(word, g, job, vocative, place) {
@@ -74,7 +80,7 @@
       (job ? job.line : "") +
       `<p class="pkind"><b>${termLinks(esc(special ? special : (hw.note || "").split(",")[0]))}</b>${special ? ` <span class="pg">(${SPECIAL_W[special]})</span>` : ""}${termLinks(kindLinks(esc(special ? " · from a " + (hw.note || "") : (hw.note || "").split(",").slice(1).map((x) => "," + x).join(""))))}</p>` +
       (gram ? `<p class="pkind">${termLinks(esc(gram))}${caseNote}</p>` : "") +
-      `<p class="pg">${from ? "from " : ""}<b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
+      sourceHTML(hw, g.fam || (it.u ? null : it.e), from, mean);
   }
   // One short Vulgate verse per frequent headword (examples.json, tools/examples.js), shown under the
   // meanings so the first sense is seen in use
@@ -183,7 +189,7 @@
             (all.length > others.length + 1 ? `<p class="pn">+ ${all.length - others.length - 1} more possible ${all.length - others.length - 1 === 1 ? "form" : "forms"} (see full entry)</p>` : "") +
             (moved ? `<p class="pn">We picked the meaning that fits this sentence (<a href="${esc(TAGS_SOURCE.url)}" target="_blank" rel="noopener">how</a>).</p>` : "") + `</div>`;
         }
-        return `<div class="pe"><div>${from}<b>${esc(hw.text)}</b>${hw.note ? ` <span class="pg">· ${esc(hw.note)}</span>` : ""}</div><div class="pg">${esc(mean.length > 140 ? mean.slice(0, 140) + "…" : mean)}</div>` +
+        return `<div class="pe"><div>${from}${formsHTML(hw, g.fam || (r.u ? null : r.e))}${hw.note ? ` <span class="pg">· ${esc(hw.note)}</span>` : ""}</div><div class="pg">${esc(mean.length > 140 ? mean.slice(0, 140) + "…" : mean)}</div>` +
           items.map((it) => { const d = L.describe(it, en); const sm = many ? "" : L.summary(it); return `<div class="pt"><b>${esc(word)}</b> = “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>${sm ? `<div class="pc ps">${esc(sm)}</div>` : ""}`; }).join("") +
           (g.items[0].trick || g.items[0].enclitic ? `<p class="pn">${esc(L.describe(g.items[0], en).notes[0] || "")}</p>` : "") +
           (g.items.length > items.length ? `<p class="pn">+ ${g.items.length - items.length} more possible ${g.items.length - items.length === 1 ? "form" : "forms"} (see full entry)</p>` : "") +

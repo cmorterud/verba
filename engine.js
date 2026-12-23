@@ -739,6 +739,17 @@
 
   // the part of speech a headword's note starts with, so every popup says what kind of word it is
   const POS_WORD = { N: "noun", V: "verb", ADJ: "adjective", PRON: "pronoun", PACK: "pronoun", NUM: "number", ADV: "adverb", PREP: "preposition", CONJ: "conjunction", INTERJ: "interjection" };
+  // forms (nouns, adjectives, verbs and pronouns with more than one): each form in text, with what it is, so
+  // a reader can be told (english.js headForms): x, its row in the endings table, or genders, the ones it is for
+  const byGender = (parts) => {
+    const out = [];
+    for (const p of parts) {
+      const same = out.find((o) => o.text === p.text);
+      if (same) same.genders.push(p.g); else out.push({ text: p.text, genders: [p.g] });
+    }
+    return out;
+  };
+  const joined = (forms) => forms.map((f) => f.text).join(", ");
   Engine.prototype.dictionaryForm = function (e, x) {
     if (e.derived) {
       const g0 = (o) => this.form1(e, o);
@@ -746,71 +757,75 @@
       return { text: nom || e.stems[0], note: (POS_WORD[e.pos] ? POS_WORD[e.pos] + ", " : "") + "formed from " + this.dictionaryForm(e.derived.from).text + " + -" + e.derived.suffix.t };
     }
     const g = (o) => this.form1(e, o);
+    const gx = (o) => { const f = this.formsSplit(e, eq(o), 1)[0]; return f ? { text: f.s + f.e, x: f.x } : null; };
     const parts = [];
     switch (e.pos) {
       case "N": {
-        const nom = g({ pos: "N", case: "NOM", num: "S" }) || g({ pos: "N", case: "NOM", num: "P" }) || g({ pos: "N", case: "X", num: "X" }); // an indeclinable noun (fas, esse) has one form for every case
-        const gen = g({ pos: "N", case: "GEN", num: "S" }) || g({ pos: "N", case: "GEN", num: "P" });
+        const nom = gx({ pos: "N", case: "NOM", num: "S" }) || gx({ pos: "N", case: "NOM", num: "P" }) || gx({ pos: "N", case: "X", num: "X" }); // an indeclinable noun (fas, esse) has one form for every case
+        const gen = gx({ pos: "N", case: "GEN", num: "S" }) || gx({ pos: "N", case: "GEN", num: "P" });
         if (nom) parts.push(nom);
         if (gen && e.a.which !== "9") parts.push(gen);
         const gender = { M: "masculine", F: "feminine", N: "neuter", C: "masculine or feminine", X: "" }[e.a.gender] || "";
         const decl = { 1: "1st declension", 2: "2nd declension", 3: "3rd declension", 4: "4th declension", 5: "5th declension", 9: "indeclinable" }[e.a.which] || "";
-        return { text: parts.join(", "), note: ["noun", gender, decl].filter(Boolean).join(", ") };
+        return { text: joined(parts), forms: parts, note: ["noun", gender, decl].filter(Boolean).join(", ") };
       }
       case "ADJ": {
         const c = e.a.comp === "X" ? "POS" : e.a.comp;
         for (const gd of ["M", "F", "N"]) {
           const f = g({ pos: "ADJ", case: "NOM", num: "S", gender: gd, comp: c }) || g({ pos: "ADJ", case: "NOM", num: "S", gender: "X", comp: c }) || g({ pos: "ADJ", case: "NOM", num: "S", gender: "C", comp: c });
-          if (f) parts.push(f);
+          if (f) parts.push({ text: f, g: gd });
         }
-        if (parts.length === 3 && parts[0] === parts[1] && parts[1] === parts[2]) {
-          const gen = g({ pos: "ADJ", case: "GEN", num: "S", comp: c }) || g({ pos: "ADJ", case: "GEN", num: "S", gender: "X", comp: c });
-          return { text: parts[0] + (gen ? ", " + gen : ""), note: "adjective" };
+        if (parts.length === 3 && parts[0].text === parts[1].text && parts[1].text === parts[2].text) {
+          const gen = gx({ pos: "ADJ", case: "GEN", num: "S", comp: c }) || gx({ pos: "ADJ", case: "GEN", num: "S", gender: "X", comp: c });
+          const forms = byGender(parts).concat(gen || []);
+          return { text: joined(forms), forms, note: "adjective" };
         }
         // uterque, plerusque: an entry that only occurs with its -que shows it in every form
-        if (e.needs) return { text: [...new Set(parts)].map((p) => p + e.needs).join(", "), note: "adjective" };
-        return { text: [...new Set(parts)].join(", ") || e.stems[0], note: "adjective" };
+        const forms = byGender(parts);
+        if (e.needs) forms.forEach((p) => (p.text += e.needs));
+        return { text: joined(forms) || e.stems[0], forms, note: "adjective" };
       }
       case "V": {
         const dep = e.a.kind === "DEP";
         const voice = dep ? "PASSIVE" : "ACTIVE";
-        const p1 = g({ pos: "V", tense: "PRES", voice, mood: "IND", person: "1", num: "S" }) || g({ pos: "V", tense: "PRES", voice, mood: "IND", person: "3", num: "S" });
-        const inf = g({ pos: "V", tense: "PRES", voice, mood: "INF" });
-        const perf = dep ? null : g({ pos: "V", tense: "PERF", voice: "ACTIVE", mood: "IND", person: "1", num: "S" }) || g({ pos: "V", tense: "PERF", voice: "ACTIVE", mood: "IND", person: "3", num: "S" });
-        let ppp = g({ pos: "VPAR", tense: "PERF", voice: "PASSIVE", case: "NOM", num: "S", gender: "M" }) || g({ pos: "VPAR", tense: "PERF", voice: "PASSIVE", case: "NOM", num: "S", gender: "X" });
-        if (e.a.kind === "TO_BE" || (!ppp && e.stems[3] && e.stems[3] !== "zzz")) ppp = g({ pos: "VPAR", tense: "FUT", voice: "ACTIVE", case: "NOM", num: "S", gender: "M" }) || ppp;
-        [p1, inf, perf, dep && ppp ? ppp + " sum" : ppp].forEach((f) => f && parts.push(f));
-        if (e.a.kind === "TO_BE" && e.stems[0] === "s") return { text: "sum, esse, fui, futurus", note: "irregular verb" };
+        const p1 = gx({ pos: "V", tense: "PRES", voice, mood: "IND", person: "1", num: "S" }) || gx({ pos: "V", tense: "PRES", voice, mood: "IND", person: "3", num: "S" });
+        const inf = gx({ pos: "V", tense: "PRES", voice, mood: "INF" });
+        const perf = dep ? null : gx({ pos: "V", tense: "PERF", voice: "ACTIVE", mood: "IND", person: "1", num: "S" }) || gx({ pos: "V", tense: "PERF", voice: "ACTIVE", mood: "IND", person: "3", num: "S" });
+        let ppp = gx({ pos: "VPAR", tense: "PERF", voice: "PASSIVE", case: "NOM", num: "S", gender: "M" }) || gx({ pos: "VPAR", tense: "PERF", voice: "PASSIVE", case: "NOM", num: "S", gender: "X" });
+        if (e.a.kind === "TO_BE" || (!ppp && e.stems[3] && e.stems[3] !== "zzz")) ppp = gx({ pos: "VPAR", tense: "FUT", voice: "ACTIVE", case: "NOM", num: "S", gender: "M" }) || ppp;
+        [p1, inf, perf, dep && ppp ? { text: ppp.text + " sum", x: ppp.x } : ppp].forEach((f) => f && parts.push(f));
+        if (e.a.kind === "TO_BE" && e.stems[0] === "s") return { text: "sum, esse, fui, futurus", forms: parts, note: "irregular verb" };
         const conj = { 1: "1st conjugation", 2: "2nd conjugation", 3: "3rd conjugation", 4: "4th conjugation", 5: "irregular", 6: "irregular", 7: "irregular", 8: "irregular", 9: "" }[e.a.which] || "";
         const kind = { DEP: "deponent", SEMIDEP: "semi-deponent", IMPERS: "impersonal", INTRANS: "intransitive", TRANS: "transitive", TO_BEING: "compound of esse", PERFDEF: "perfect forms only" }[e.a.kind];
-        return { text: parts.join(", ") || e.stems[0], note: ["verb", conj, kind].filter(Boolean).join(", ") };
+        return { text: joined(parts) || e.stems[0], forms: parts, note: ["verb", conj, kind].filter(Boolean).join(", ") };
       }
       case "PRON":
       case "PACK": {
         if (e.isFamily) {
           const nom = (gd) => this.forms(e, (y) => y.pos === "PRON" && y.a.case === "NOM" && y.a.num === "S" && (y.a.gender === gd || (gd === "M" && y.a.gender === "C")), 2);
-          const cols = ["M", "F", "N"].map((gd) => nom(gd).join(" / ")).filter(Boolean);
-          return { text: [...new Set(cols)].join(", ") || e.stems[0], note: "pronoun" };
+          const forms = byGender(["M", "F", "N"].map((gd) => ({ text: nom(gd).join(" / "), g: gd })).filter((p) => p.text));
+          return { text: joined(forms) || e.stems[0], forms, note: "pronoun" };
         }
-        const t = e.tackon || "";
+        const t = e.tackon || "", names = [];
         for (const num of ["S", "P"]) {
           for (const gd of ["M", "F", "N"]) {
             const f = g({ pos: "PRON", case: "NOM", num, gender: gd }) || (gd === "M" ? g({ pos: "PRON", case: "NOM", num, gender: "C" }) || g({ pos: "PRON", case: "NOM", num, gender: "X" }) : null);
-            if (f && !parts.includes(f + t)) parts.push(f + t);
+            if (f) parts.push({ text: f + t, g: gd });
           }
           if (parts.length) break;
         }
         if (!parts.length && e.pos === "PACK") {
           // pack entries share the qui/quis paradigm: show its nominatives
           const st = e.stems[0];
-          for (const end of ["is", "i", "ae", "id", "od"]) if (this.infl.some((y) => y.pos === "PRON" && y.a.which === e.a.which && y.a.case === "NOM" && y.a.num === "S" && y.end === end && y.key === 1)) parts.push(st + end + t);
+          for (const end of ["is", "i", "ae", "id", "od"]) if (this.infl.some((y) => y.pos === "PRON" && y.a.which === e.a.which && y.a.case === "NOM" && y.a.num === "S" && y.end === end && y.key === 1)) names.push(st + end + t);
         }
         if (!parts.length) {
           const f = g({ pos: "PRON", case: "ACC", num: "S" }) || g({ pos: "PRON", case: "ACC", num: "P" }) || g({ pos: "PRON", case: "ACC" });
-          if (f) parts.push(f + t);
+          if (f && !names.length) names.push(f + t);
         }
-        if (e.needs) return { text: parts.map((p) => p + e.needs).join(", "), note: "pronoun" };
-        return { text: parts.join(", ") || e.stems[0] + t, note: "pronoun" };
+        const forms = byGender(parts);
+        if (e.needs) forms.forEach((p) => (p.text += e.needs));
+        return { text: joined(forms) || names.map((p) => p + (e.needs || "")).join(", ") || e.stems[0] + t, forms, note: "pronoun" };
       }
       case "NUM": {
         const s = e.a.sort === "X" ? (x && x.a && x.a.sort) || "CARD" : e.a.sort;
