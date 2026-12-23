@@ -82,7 +82,7 @@ Bible book ids are the Vulgate abbreviations in lower case (`gn`, `ps`, `mt`, `j
 
 ## Where the texts come from
 
-Short version: every Latin text is read by OCR from a scan of a public-domain printed edition, then checked against a second scan. Every correction is logged word by word. The long story is in [`PROVENANCE.md`](PROVENANCE.md).
+Short version: every Latin text is read by OCR from a scan of a public-domain printed edition, then checked against a second scan. Every correction is logged word by word. The long story is in [`PROVENANCE.md`](PROVENANCE.md). The short proof that each text is in the public domain is at [verbalatin.org/public-domain](https://verbalatin.org/public-domain/) (`tools/site/collections/public-domain.js`).
 
 | Text | Edition | Checked? |
 | --- | --- | --- |

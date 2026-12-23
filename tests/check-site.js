@@ -54,7 +54,7 @@ const inMap = (rel) => locs.has(SITE + rel);
 
 // ---------- the pages the texts call for ----------
 // [path, the number of paragraphs the reader draws, the marker of the drawn text]
-const expected = [["", 0, null], ["bible/", 0, null], ["confessions/", 0, null], ["summa/", 0, null], ["scg/", 0, null], ["words/", 0, null], ["privacy/", 0, null]];
+const expected = [["", 0, null], ["bible/", 0, null], ["confessions/", 0, null], ["summa/", 0, null], ["scg/", 0, null], ["words/", 0, null], ["privacy/", 0, null], ["public-domain/", 0, null]];
 for (const b of T.load("bible").books) b.data.ch.forEach((vs, i) => expected.push([`bible/${b.id}/${i + 1}/`, vs.length, `data-ch="${b.id}-${i + 1}"`]));
 for (const b of T.load("confessions").books) expected.push([`confessions/${b.id}/`, b.paras.length, `data-book="${b.id}"`]);
 for (const q of T.load("summa").books) expected.push([`summa/${q.part.id}/${q.entry[0]}/`, q.paras.length, `data-q="${q.id}"`]);
