@@ -15609,6 +15609,16 @@
     },
     {
       "match": {
+        "stem": "medit",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "meditate, think about; consider/contemplate/ponder; reflect on; devise/plan; have in mind, intend; think out, prepare a speech; practice public speaking; rehearse; go over, say to oneself; declaim, work over (song) in performance;"
+      },
+      "why": "Of the 32 Vulgate verses with meditor, the Douay-Rheims has 'meditate' in 22 (Ps 1:2 in lege eius meditabitur), 'study' or 'devise' in 6, and 'consider', which Whitaker puts first, in one (Ps 89:9) (Dec 2026)"
+    },
+    {
+      "match": {
         "stem": "abe",
         "pos": "V"
       },
