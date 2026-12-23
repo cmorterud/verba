@@ -73,15 +73,47 @@ async function look(label) {
   console.log("Safari " + s.capabilities.browserVersion, sh("sw_vers", "-productVersion").trim(), "scenario " + scenario);
   try {
     if (scenario === "blank") {
-      // does Safari here draw anything at all? a plain page, then Verba, then Verba without its scripts' work
       await wd("POST", "/window/rect", { x: 0, y: 30, width: 1000, height: 700 });
-      fs.writeFileSync(path.join(SITE, "plain.html"), "<!DOCTYPE html><title>plain</title><body style='background:#8cf'><h1>Plain page</h1><p>Hello");
-      for (const p of ["plain.html", "bible/ps/1/", "privacy/", "plain.html"]) {
-        await wd("POST", "/url", { url: `http://127.0.0.1:${server.address().port}/${p}` }); await wait(8);
-        const f = shot(p.replace(/\W/g, "_"));
-        const A = PNG.sync.read(fs.readFileSync(f)); let n = 0, all = 0;
-        for (let y = A.height * 0.2 | 0; y < A.height * 0.85; y++) for (let x = A.width * 0.1 | 0; x < A.width * 0.9; x++) { const i = (y * A.width + x) * 4; all++; if (A.data[i] + A.data[i + 1] + A.data[i + 2] < 740) n++; }
-        console.log("round " + p + ": " + n + " of " + all + " points not white"); toLog(f);
+      const page = fs.readFileSync(path.join(SITE, "bible/ps/1/index.html"), "utf8"), css = fs.readFileSync(path.join(SITE, "app.css"), "utf8").split("\n");
+      let made = 0;
+      const until = Date.now() + 11 * 60e3;
+      // is anything drawn? (true: the page shows)
+      async function drawn(name, html, keep, after) {
+        const f0 = `t${++made}.html`; fs.writeFileSync(path.join(SITE, f0), html);
+        await wd("POST", "/url", { url: `http://127.0.0.1:${server.address().port}/${f0}` }); await wait(2.5);
+        if (after) { await js(after); await wait(1.5); }
+        const f = shot(name.replace(/\W+/g, "_")), A = PNG.sync.read(fs.readFileSync(f)); let n = 0;
+        for (let y = A.height * 0.2 | 0; y < A.height * 0.85; y += 2) for (let x = A.width * 0.1 | 0; x < A.width * 0.9; x += 2) { const i = (y * A.width + x) * 4; if (A.data[i] + A.data[i + 1] + A.data[i + 2] < 740) n++; }
+        console.log(`round ${name}: ${n ? "drawn" : "BLANK"} (${n})`); if (keep) toLog(f);
+        return n > 0;
+      }
+      const text = "<h1>Plain page</h1>" + "<p>Hello, some words here.</p>".repeat(60);
+      const plain = (style, body = text) => `<!DOCTYPE html><meta charset=utf-8><title>t</title><style>${style}</style><body>${body}`;
+      const noScripts = page.replace(/<script\b[\s\S]*?<\/script>/g, ""), link = /<link rel="stylesheet"[^>]*>/;
+      const styled = (lines) => noScripts.replace(link, "").replace("</head>", () => `<style>${lines.join("\n")}</style></head>`);
+      await drawn("plain short", plain("", "<h1>Plain</h1>"));
+      await drawn("plain tall", plain(""), true);
+      await drawn("plain light-dark", plain(":root{color-scheme:light dark}body{background:light-dark(#fff,#111);color:light-dark(#111,#fff)}"));
+      await drawn("plain with a layer", plain("h1{will-change:transform}"));
+      await drawn("plain with a sideways scroller", plain("div{overflow-x:auto;white-space:nowrap;width:300px}", "<div>" + "wide ".repeat(200) + "</div>" + text));
+      await drawn("plain with viewport and theme color", plain("").replace("<title>", '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#9b1c1a"><title>'));
+      await drawn("verba", page, true);
+      await drawn("verba, scrolled", page, true, "scrollTo(0,300)");
+      await drawn("verba, no scripts", noScripts);
+      await drawn("verba, no scripts, no css", styled([]));
+      if (!(await drawn("verba, no scripts, css inline", styled(css)))) {
+        // drop lines of the css while the page stays blank (a line is a rule, or a whole small block)
+        let keep = css.slice(), size = Math.ceil(keep.length / 2);
+        while (size >= 1 && Date.now() < until) {
+          let cut = false;
+          for (let i = 0; i < keep.length && Date.now() < until;) {
+            const less = keep.slice(0, i).concat(keep.slice(i + size));
+            if (!(await drawn(`css ${less.length} lines`, styled(less)))) { keep = less; cut = true; } else i += size;
+          }
+          if (size === 1 && !cut) break;
+          size = size === 1 ? 1 : Math.ceil(size / 2);
+        }
+        console.log("round needed for a blank page: " + JSON.stringify(keep.map((l) => l.slice(0, 900))));
       }
       return;
     }

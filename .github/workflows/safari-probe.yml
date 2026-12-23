@@ -9,11 +9,11 @@ jobs:
   safari:
     name: ${{ matrix.scenario }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-26]
+        os: [macos-26]
         scenario: [blank]
     steps:
       - uses: actions/checkout@v7
