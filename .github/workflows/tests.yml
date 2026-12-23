@@ -28,7 +28,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      # the files at the top (the app, data.json) and the texts, not the OCR data (hundreds of MB)
+      # the files at the top (the app, data.json), the texts and the records of their scans, not the
+      # OCR data (hundreds of MB)
       - uses: actions/checkout@v7
         with:
           filter: blob:none
@@ -38,6 +39,10 @@ jobs:
             confessions
             summa
             scg
+            sources/vulgate
+            sources/confessions-1837
+            sources/aquinas-st
+            sources/aquinas-scg
             tests
             tools
 
