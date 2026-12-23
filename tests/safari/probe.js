@@ -1,0 +1,95 @@
+// Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
+// Temporary: is what real Safari shows on Psalm 1 what a click reaches, after the page is left open?
+// usage (macOS): node tests/safari/probe.js <scenario> <site> [<older site>]
+"use strict";
+const http = require("http"), fs = require("fs"), path = require("path"), { spawn, execFileSync } = require("child_process");
+const { PNG } = require("pngjs");
+const [scenario, SITE, OLD] = process.argv.slice(2);
+let DIR = scenario === "update" ? OLD : SITE;
+const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
+const sh = (c, ...a) => { try { return execFileSync(c, a, { encoding: "utf8", timeout: 20000 }); } catch (e) { console.log("  (" + c + " failed: " + e.message.split("\n")[0] + ")"); return ""; } };
+const T = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".png": "image/png" };
+const server = http.createServer((q, r) => {
+  let f = path.join(DIR, decodeURIComponent(new URL(q.url, "http://x").pathname));
+  try { if (fs.statSync(f).isDirectory()) f = path.join(f, "index.html"); r.writeHead(200, { "content-type": T[path.extname(f)] || "application/octet-stream", "cache-control": "max-age=600" }).end(fs.readFileSync(f)); }
+  catch (e) { r.writeHead(404).end(); }
+});
+let S = "";
+async function wd(method, p, body) {
+  const r = await fetch("http://127.0.0.1:4455" + S + p, { method, body: body === undefined ? undefined : JSON.stringify(body), headers: { "content-type": "application/json" } });
+  const v = (await r.json()).value;
+  if (v && v.error) throw new Error(p + ": " + v.error + " " + v.message);
+  return v;
+}
+const js = (script, ...args) => wd("POST", "/execute/sync", { script, args });
+let shots = 0;
+// the real screen, as a person sees it (not Safari's own rendering for WebDriver)
+function shot(name) { const f = `shots/${scenario}-${String(++shots).padStart(2, "0")}-${name}.png`; sh("screencapture", "-x", f); return f; }
+function differ(a, b, box) {
+  if (!fs.existsSync(a) || !fs.existsSync(b)) return "no picture";
+  const A = PNG.sync.read(fs.readFileSync(a)), B = PNG.sync.read(fs.readFileSync(b));
+  if (A.width !== B.width || A.height !== B.height) return "sizes differ";
+  const k = A.width / box.sw; let n = 0, all = 0;
+  for (let y = Math.round(box.y * k); y < Math.min(A.height, (box.y + box.h) * k); y++) for (let x = Math.round(box.x * k); x < Math.min(A.width, (box.x + box.w) * k); x++) {
+    const i = (y * A.width + x) * 4; all++;
+    if (Math.abs(A.data[i] - B.data[i]) + Math.abs(A.data[i + 1] - B.data[i + 1]) + Math.abs(A.data[i + 2] - B.data[i + 2]) > 60) n++;
+  }
+  return `${n} of ${all} points`;
+}
+const WORDS = `return [...document.querySelectorAll('.rtext .w')].map((w,i)=>{const r=w.getClientRects()[0];if(!r)return null;const x=r.x+r.width/2,y=r.y+r.height/2;if(y<5||y>innerHeight-5)return null;const e=document.elementFromPoint(x,y);return{i,t:w.textContent,x:Math.round(x),y:Math.round(y),ok:w.contains(e)}}).filter(Boolean)`;
+async function look(label) {
+  const first = shot(label + "-as-found");
+  const at = await js("return [location.pathname, document.getElementById('rText').dataset.ch, document.visibilityState, document.querySelectorAll('.rtext .w').length]");
+  let wrong = [], n = 0;
+  const ws = await js(WORDS), covered = ws.filter((w) => !w.ok).map((w) => w.t);
+  for (let i = 2; i < ws.length; i += Math.ceil(ws.length / 10)) {
+    const w = (await js(WORDS)).find((x) => x.i === ws[i].i);
+    if (!w || !w.ok) continue;
+    await wd("POST", "/actions", { actions: [{ type: "pointer", id: "m", parameters: { pointerType: "mouse" }, actions: [{ type: "pointerMove", duration: 0, x: w.x, y: w.y }, { type: "pointerDown", button: 0 }, { type: "pointerUp", button: 0 }] }] });
+    await wait(0.3);
+    const h = await js("const h=document.querySelector('#pop:not([hidden]) h3');return h&&h.textContent"); n++;
+    if (h !== w.t) wrong.push(w.t + " -> " + h);
+    if (i === 2) shot(label + "-popup");
+    await js("const b=document.querySelector('#pop:not([hidden]) [data-popclose]');if(b)b.click()");
+  }
+  await wait(0.5);
+  const before = shot(label + "-before-redraw");
+  const y = await js("const y=scrollY;document.body.style.display='none';document.body.offsetTop;return y");
+  await wait(0.5); await js("document.body.style.display='';scrollTo(0,arguments[0])", y); await wait(1);
+  const after = shot(label + "-after-redraw");
+  const box = await js("return {x:screenX+20,y:screenY+(outerHeight-innerHeight)+10,w:innerWidth-60,h:innerHeight-60,sw:screen.width}");
+  console.log(`${label}: at ${at.join(" ")}; ${n} clicks, wrong: ${JSON.stringify(wrong)}; covered: ${JSON.stringify(covered)}; as found vs redrawn: ${differ(first, after, box)}; before vs after redraw: ${differ(before, after, box)}`);
+}
+(async () => {
+  fs.mkdirSync("shots", { recursive: true });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const driver = spawn("safaridriver", ["-p", "4455"], { stdio: "inherit" });
+  await wait(3);
+  const s = await wd("POST", "/session", { capabilities: { alwaysMatch: { browserName: "safari" } } });
+  S = "/session/" + s.sessionId;
+  console.log("Safari " + s.capabilities.browserVersion, sh("sw_vers", "-productVersion").trim(), "scenario " + scenario);
+  try {
+    await wd("POST", "/window/rect", { x: 0, y: 30, width: 1000, height: 700 });
+    await wd("POST", "/url", { url: `http://127.0.0.1:${server.address().port}/bible/ps/1/` });
+    await wait(4);
+    await look("start");
+    const app = (c) => sh("osascript", "-e", c), handle = await wd("GET", "/window");
+    for (let round = 1; round <= 3; round++) {
+      if (round === 2) await js("document.querySelector('#vRead [data-mkmode=h]').click()");
+      const secs = 40 + 20 * round;
+      if (scenario === "idle") await wait(secs);
+      if (scenario === "hide") { app('tell application "Finder" to activate'); app('tell application "System Events" to set visible of process "Safari" to false'); await wait(secs); app('tell application "Safari" to activate'); }
+      if (scenario === "minimize") { await wd("POST", "/window/minimize", {}); await wait(secs); await wd("POST", "/window/rect", { x: 0, y: 30, width: 1000, height: 700 }); }
+      if (scenario === "tab") {
+        const t = await wd("POST", "/window/new", { type: "tab" }); await wd("POST", "/window", { handle: t.handle });
+        await wd("POST", "/url", { url: `http://127.0.0.1:${server.address().port}/bible/is/${round}/` }); await wait(secs);
+        await wd("DELETE", "/window"); await wd("POST", "/window", { handle });
+      }
+      if (scenario === "sleep") { sh("pmset", "displaysleepnow"); await wait(secs); sh("caffeinate", "-u", "-t", "3"); }
+      if (scenario === "resize") for (const [w, h] of [[700, 600], [1000, 700], [820, 500], [1000, 700]]) { await wd("POST", "/window/rect", { x: 0, y: 30, width: w, height: h }); await wait(1); }
+      if (scenario === "update") { DIR = SITE; await wait(secs); }
+      await wait(1);
+      await look("round" + round);
+    }
+  } finally { await wd("DELETE", "").catch(() => {}); driver.kill(); server.close(); }
+})().catch((e) => { console.error(e); process.exit(1); });

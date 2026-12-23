@@ -1,0 +1,31 @@
+# Temporary: Psalm 1 left open in real Safari (tests/safari/probe.js). Not for main.
+name: Safari probe
+on:
+  push:
+    branches: [claude/project-thread-m62h8a]
+permissions:
+  contents: read
+jobs:
+  safari:
+    name: ${{ matrix.scenario }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+        scenario: [idle, hide, minimize, tab, sleep, resize, update]
+    steps:
+      - uses: actions/checkout@v7
+        with: { filter: "blob:none", fetch-depth: 20, sparse-checkout: "assets\nbible\nconfessions\nsumma\nscg\ntools\ntests" }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: node tools/site/build.js "$RUNNER_TEMP/site" | tail -1
+      - if: matrix.scenario == 'update'
+        run: git worktree add -q "$RUNNER_TEMP/src" 44718f27 && node "$RUNNER_TEMP/src/tools/site/build.js" "$RUNNER_TEMP/old" | tail -1
+      - run: npm install --no-save --no-package-lock pngjs@7.0.0
+      - run: sudo safaridriver --enable
+      - run: node tests/safari/probe.js ${{ matrix.scenario }} "$RUNNER_TEMP/site" "$RUNNER_TEMP/old"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "shots-${{ matrix.os }}-${{ matrix.scenario }}", path: shots }
