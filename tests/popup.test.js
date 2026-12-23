@@ -102,7 +102,7 @@ test("popup: every word's popup draws whole (popup.js popHTML)", () => {
 // The forms a dictionary lists a word by: each says what it means, so they don't read as three strange words
 const said = (w) => { const e = L.groupResults(en.analyze(w))[0]; const E = e.fam || e.items[0].e; return EN.headForms(en.dictionaryForm(E), E, en).map((f) => `${f.text}: ${f.english || f.use}`).join("; "); };
 for (const [w, want] of [
-  ["meditabitur", "meditor: I consider; meditari: to consider; meditatus sum: I considered"],
+  ["meditabitur", "meditor: I meditate; meditari: to meditate; meditatus sum: I meditated"],
   ["amavit", "amo: I love; amare: to love; amavi: I loved; amatus: loved"],
   ["regem", "rex: the king; regis: of the king"],
   ["bonam", "bonus: masculine; bona: feminine; bonum: neuter"],
@@ -115,7 +115,7 @@ for (const [w, want] of [
 ]) test(`dictionary forms in English: ${w}`, () => assert.strictEqual(said(w), want));
 test("dictionary forms: the popup and the full entry both show them, with a button that explains them", () => {
   for (const h of [P.popHTML("meditabitur", null, true), L.wordHTML("meditabitur")]) {
-    assert.match(h, /<b lang="la">meditari<\/b> “to consider”/);
+    assert.match(h, /<b lang="la">meditari<\/b> “to meditate”/);
     assert.match(h, /data-term="forms-verb"[^>]*>Why 3 forms\?/);
   }
 });
