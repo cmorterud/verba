@@ -36,10 +36,12 @@
       `<p class="pg">from <b>${esc(hw.text)}</b>: ${esc(mean)}</p>`;
   }
 
-  function popTopHTML(word, g, job, vocative) {
+  function popTopHTML(word, g, job, vocative, place) {
     const it = g.items.slice().sort((a, b) => b.score - a.score)[0];
-    const d = L.describe(it, en);
     const hw = g.fam ? en.dictionaryForm(g.fam) : headword(it);
+    // the meaning this verse needs, where it isn't the word's usual one (verse-meanings.json)
+    const here = place && !it.u && norm(hw.text.split(/[ ,/]/)[0]) === norm(place.head) ? place.mean : "";
+    const d = L.describe(it, en, here);
     const labels = d.tags.map((t) => t.label);
     // what kind of word: "noun, masculine, 3rd declension", "verb, 3rd conjugation"; a participle
     // etc. names itself first: "participle · verb, 3rd conjugation"
@@ -66,7 +68,9 @@
     const caseNote = cas ? ` <span class="pg">(${esc({ subject: "the subject", object: "the object" }[cas] || "“" + cas + "”")})</span>` : "";
     const mean = (g.fam ? g.fam.senses.map((x) => x.mean) : [it.u ? it.u.mean : it.e.mean]).join(";").split(/;/).map((x) => x.trim()).filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 3).join("; ");
     const from = norm(hw.text.split(/[ ,/]/)[0]) !== norm(word);
+    const usual = here && mean.split(/[;,]/)[0];
     return `<p class="pbig">“${esc(english)}”</p>` +
+      (here ? `<p class="pkind">This word usually means “${esc(usual)}”. In this verse, “${esc(here)}” fits better.</p>` : "") +
       (job ? job.line : "") +
       `<p class="pkind"><b>${termLinks(esc(special ? special : (hw.note || "").split(",")[0]))}</b>${special ? ` <span class="pg">(${SPECIAL_W[special]})</span>` : ""}${termLinks(kindLinks(esc(special ? " · from a " + (hw.note || "") : (hw.note || "").split(",").slice(1).map((x) => "," + x).join(""))))}</p>` +
       (gram ? `<p class="pkind">${termLinks(esc(gram))}${caseNote}</p>` : "") +
@@ -131,9 +135,10 @@
 
   // canBreak: the word stands in a text, whose sentence can be broken down.
   // here: what the sentence says of the word, or null. It comes from sentence.js popup(): tag, its context tag (tags.js); nb, the words
-  // beside it; pick, its part of speech and case by the parse and the cases the marks show; job, what it is doing.
+  // beside it; pick, its part of speech and case by the parse and the cases the marks show; job, what it is doing;
+  // place, the meaning this verse needs (verse-meanings.json; app.js adds it).
   function popHTML(word, here, canBreak) {
-    const { tag, nb, pick, job: does } = here || {};
+    const { tag, nb, pick, job: does, place } = here || {};
     const job = does && { j: does.j, line: `<p class="pkind pjob">${VerbaBreakdown.termButton("job", "In this sentence")}${does.sure ? "" : ", probably"}: ${termLinks(does.html)}</p>` };
     let res = en.analyze(word);
     const top0 = res[0];
@@ -156,7 +161,7 @@
       const cmp = nb && VerbaLookup.compound(res, nb);
       if (canBreak) h = close + saveButton(cmp ? { e: cmp.r.e, u: cmp.r.u } : groups[0].items.slice().sort((a, b) => b.score - a.score)[0], !cmp && groups[0].fam) + `<h3 lang="la">${esc(word)}</h3>`;
       const opts = cmp ? null : couldBe(groups);
-      h += (cmp ? compoundTopHTML(word, cmp) + (job && job.j.kind === "verb" ? job.line : "") : opts ? couldBeHTML(opts) + (job ? job.line : "") : popTopHTML(word, groups[0], job, !!pick && String(pick.cases) === "VOC")) + `<details class="pmore"><summary>More</summary>`;
+      h += (cmp ? compoundTopHTML(word, cmp) + (job && job.j.kind === "verb" ? job.line : "") : opts ? couldBeHTML(opts) + (job ? job.line : "") : popTopHTML(word, groups[0], job, !!pick && String(pick.cases) === "VOC", place)) + `<details class="pmore"><summary>More</summary>`;
       h += show.map((g) => {
         const r = g.items[0];
         const hw = g.fam ? en.dictionaryForm(g.fam) : headword(r);
