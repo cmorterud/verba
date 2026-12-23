@@ -367,6 +367,8 @@ function renderBList() {
 let readReturn = null; // where a lookup was opened from, for "Back to ..."
 async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
 getJSON("examples.json").then(VerbaPopup.setExamples).catch(() => {});
+let verseMeanings = {}; // the places where a word needs another meaning than its usual one
+getJSON("verse-meanings.json").then((x) => { verseMeanings = x.places; }).catch(() => {});
 // Words the dictionary does not know (dotted in the text) and proper names, from the Bible check
 let unknownSet = null;
 async function loadUnknown() {
@@ -778,6 +780,10 @@ function clearOfPop(span, pop) {
   const by = Math.min((para || span).getBoundingClientRect().bottom - edge, line.top - 12);
   if (by > 0) window.scrollBy({ top: by, behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
+function placeMeaning(at) {
+  const verses = verseMeanings[at.text + "/" + at.book], verse = verses && verses[at.k];
+  return (verse && verse[at.i]) || null;
+}
 function openPop(span) {
   if (selW) selW.classList.remove("sel");
   selW = span;
@@ -785,7 +791,7 @@ function openPop(span) {
   const v = span.closest(".v");
   if (v && v.id && readerOf(view)) readerOf(view).keepPlace(v.id.slice(1));
   const pop = $("pop");
-  const x = sentenceOf(span), here = x && x.s.popup(x.at.i);
+  const x = sentenceOf(span), here = x && { ...x.s.popup(x.at.i), place: placeMeaning(x.at) };
   pop.innerHTML = en ? popHTML(span.textContent, here, !!wordPlace(span)) + scanSection(span)
     : `<button type="button" class="px" data-popclose aria-label="Close">×</button><h3 lang="la">${esc(span.textContent)}</h3><p class="pg">Loading the dictionary…</p>`;
   pop.hidden = false;

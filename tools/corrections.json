@@ -15606,6 +15606,16 @@
         "mean": "token/symbol; matching objects proving identity; signet ring; warrant, permit; contribution to a shared meal;"
       },
       "why": "Checked against the Greek and Hebrew of the wisdom books (tools/batch greek_wisdom, Dec 2026): Pr 23:21"
+    },
+    {
+      "match": {
+        "stem": "abe",
+        "pos": "V"
+      },
+      "set": {
+        "mean": "go; go away, depart; go off, go forth; pass away, die, disappear; be changed;"
+      },
+      "why": "In the Vulgate abeo is mostly plain 'go' (abiit ad regem = went to the king): of the 389 verses that use it, the Douay-Rheims has a bare go/went in about 265 and depart, go away, go off or go out in about 107 (counted by the English words in the verse, so roughly). Whitaker has only 'depart, go away', which turned Ps 1:1 non abiit in consilio impiorum nearly upside down (Dec 2026)"
     }
   ],
   "add": [

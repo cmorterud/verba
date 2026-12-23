@@ -1,0 +1,15 @@
+{
+  "about": "The few places where the dictionary's first meaning misleads and the popup shows another one: <text>/<book>, verse, the word's index in the verse. word: as printed; head: its dictionary word; mean: the meaning to show there; why: the English that has it. Tested by tests/verse-meanings.test.js.",
+  "places": {
+    "bible/ps": {
+      "1:1": {
+        "4": {
+          "word": "abiit",
+          "head": "abeo",
+          "mean": "walk",
+          "why": "Douay-Rheims: hath not walked in the counsel of the ungodly"
+        }
+      }
+    }
+  }
+}
