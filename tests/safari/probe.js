@@ -72,6 +72,19 @@ async function look(label) {
   S = "/session/" + s.sessionId;
   console.log("Safari " + s.capabilities.browserVersion, sh("sw_vers", "-productVersion").trim(), "scenario " + scenario);
   try {
+    if (scenario === "blank") {
+      // does Safari here draw anything at all? a plain page, then Verba, then Verba without its scripts' work
+      await wd("POST", "/window/rect", { x: 0, y: 30, width: 1000, height: 700 });
+      fs.writeFileSync(path.join(SITE, "plain.html"), "<!DOCTYPE html><title>plain</title><body style='background:#8cf'><h1>Plain page</h1><p>Hello");
+      for (const p of ["plain.html", "bible/ps/1/", "privacy/", "plain.html"]) {
+        await wd("POST", "/url", { url: `http://127.0.0.1:${server.address().port}/${p}` }); await wait(8);
+        const f = shot(p.replace(/\W/g, "_"));
+        const A = PNG.sync.read(fs.readFileSync(f)); let n = 0, all = 0;
+        for (let y = A.height * 0.2 | 0; y < A.height * 0.85; y++) for (let x = A.width * 0.1 | 0; x < A.width * 0.9; x++) { const i = (y * A.width + x) * 4; all++; if (A.data[i] + A.data[i + 1] + A.data[i + 2] < 740) n++; }
+        console.log("round " + p + ": " + n + " of " + all + " points not white"); toLog(f);
+      }
+      return;
+    }
     await wd("POST", "/window/rect", { x: 0, y: 30, width: 1000, height: 700 });
     await wd("POST", "/url", { url: `http://127.0.0.1:${server.address().port}/bible/ps/1/` });
     await wait(4);
