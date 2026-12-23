@@ -37,10 +37,12 @@ function differ(a, b, box) {
   return `${n} of ${all} points`;
 }
 const WORDS = `return [...document.querySelectorAll('.rtext .w')].map((w,i)=>{const r=w.getClientRects()[0];if(!r)return null;const x=r.x+r.width/2,y=r.y+r.height/2;if(y<5||y>innerHeight-5)return null;const e=document.elementFromPoint(x,y);return{i,t:w.textContent,x:Math.round(x),y:Math.round(y),ok:w.contains(e)}}).filter(Boolean)`;
+// a small copy of a picture in the log, to be looked at (the uploaded pictures can't be fetched everywhere)
+function toLog(f) { const j = f.replace(".png", ".jpg"); sh("sips", "-Z", "1100", "-s", "format", "jpeg", "-s", "formatOptions", "45", f, "--out", j); if (fs.existsSync(j)) console.log("PIC " + path.basename(j) + " " + fs.readFileSync(j).toString("base64")); }
 async function look(label) {
   const first = shot(label + "-as-found");
   const at = await js("return [location.pathname, document.getElementById('rText').dataset.ch, document.visibilityState, document.querySelectorAll('.rtext .w').length]");
-  let wrong = [], n = 0;
+  let wrong = [], n = 0, open = "";
   const ws = await js(WORDS), covered = ws.filter((w) => !w.ok).map((w) => w.t);
   for (let i = 2; i < ws.length; i += Math.ceil(ws.length / 10)) {
     const w = (await js(WORDS)).find((x) => x.i === ws[i].i);
@@ -49,7 +51,7 @@ async function look(label) {
     await wait(0.3);
     const h = await js("const h=document.querySelector('#pop:not([hidden]) h3');return h&&h.textContent"); n++;
     if (h !== w.t) wrong.push(w.t + " -> " + h);
-    if (i === 2) shot(label + "-popup");
+    if (i === 2) open = shot(label + "-popup");
     await js("const b=document.querySelector('#pop:not([hidden]) [data-popclose]');if(b)b.click()");
   }
   await wait(0.5);
@@ -58,7 +60,8 @@ async function look(label) {
   await wait(0.5); await js("document.body.style.display='';scrollTo(0,arguments[0])", y); await wait(1);
   const after = shot(label + "-after-redraw");
   const box = await js("return {x:screenX+20,y:screenY+(outerHeight-innerHeight)+10,w:innerWidth-60,h:innerHeight-60,sw:screen.width}");
-  console.log(`${label}: at ${at.join(" ")}; ${n} clicks, wrong: ${JSON.stringify(wrong)}; covered: ${JSON.stringify(covered)}; as found vs redrawn: ${differ(first, after, box)}; before vs after redraw: ${differ(before, after, box)}`);
+  console.log(`${label}: at ${at.join(" ")}; ${n} clicks, wrong: ${JSON.stringify(wrong)}; covered: ${JSON.stringify(covered)}; as found vs redrawn: ${differ(first, after, box)}; before vs after redraw: ${differ(before, after, box)}; control, popup open vs closed: ${open && differ(open, after, box)}`);
+  toLog(first); if (open) toLog(open);
 }
 (async () => {
   fs.mkdirSync("shots", { recursive: true });
@@ -74,9 +77,10 @@ async function look(label) {
     await wait(4);
     await look("start");
     const app = (c) => sh("osascript", "-e", c), handle = await wd("GET", "/window");
-    for (let round = 1; round <= 3; round++) {
+    for (let round = 1; round <= (scenario === "long" ? 1 : 3); round++) {
       if (round === 2) await js("document.querySelector('#vRead [data-mkmode=h]').click()");
       const secs = 40 + 20 * round;
+      if (scenario === "long") { app('tell application "Finder" to activate'); app('tell application "System Events" to set visible of process "Safari" to false'); sh("pmset", "displaysleepnow"); await wait(45 * 60); sh("caffeinate", "-u", "-t", "3"); app('tell application "Safari" to activate'); }
       if (scenario === "idle") await wait(secs);
       if (scenario === "hide") { app('tell application "Finder" to activate'); app('tell application "System Events" to set visible of process "Safari" to false'); await wait(secs); app('tell application "Safari" to activate'); }
       if (scenario === "minimize") { await wd("POST", "/window/minimize", {}); await wait(secs); await wd("POST", "/window/rect", { x: 0, y: 30, width: 1000, height: 700 }); }

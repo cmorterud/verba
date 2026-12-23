@@ -9,12 +9,12 @@ jobs:
   safari:
     name: ${{ matrix.scenario }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
         os: [macos-15, macos-26]
-        scenario: [idle, hide, minimize, tab, sleep, resize, update]
+        scenario: [hide, long]
     steps:
       - uses: actions/checkout@v7
         with: { filter: "blob:none", fetch-depth: 20, sparse-checkout: "assets\nbible\nconfessions\nsumma\nscg\ntools\ntests" }
