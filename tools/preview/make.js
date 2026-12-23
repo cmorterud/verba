@@ -73,8 +73,8 @@ async function main() {
       const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: "light" });
       await ctx.addInitScript(() => localStorage.setItem("verba-marks", "c"));
       const page = await ctx.newPage();
-      // only the site and its fonts: no visit is counted
-      await page.route((u) => !u.href.startsWith(base) && !/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname), (r) => r.abort());
+      // only the site: no visit is counted
+      await page.route((u) => !u.href.startsWith(base), (r) => r.abort());
       await page.goto(base + "bible/jo/1/");
       await page.waitForSelector("#v1 .w[data-k=NOM]");
       await page.locator("#v1 .w", { hasText: /^verbum$/ }).first().click();

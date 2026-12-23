@@ -7,7 +7,7 @@
 // It also runs the popup's own code (popup.js popHTML) over every word of a few chapters of each text.
 //
 // The site is served from the build folder on this machine; nothing is fetched from the internet
-// (the fonts, the visit counter and the scan images are blocked), so the run is the same each time.
+// (the visit counter and the scan images are blocked), so the run is the same each time.
 // .github/workflows/pages.yml runs it on pull requests after tests/check-site.js. About a minute.
 //
 // usage: node tools/site/build.js _site && node tests/browser.js [_site] [--browser=firefox|webkit]
@@ -56,7 +56,7 @@ async function page(phone) {
   pg.on("pageerror", (e) => pg.problems.push(`script error: ${e.message}`));
   pg.on("console", (m) => { if (m.type() === "error" && !blocked(m)) pg.problems.push(`console error: ${m.text()}`); });
   pg.on("response", (r) => { if (r.url().startsWith(BASE) && r.status() >= 400) pg.problems.push(`${r.status()} for ${r.url().slice(BASE.length)}`); });
-  // nothing from the internet: fonts, the visit counter, scan images
+  // nothing from the internet: the visit counter, scan images
   await pg.route((u) => !u.href.startsWith(BASE), (r) => r.abort());
   return pg;
 }
@@ -592,6 +592,34 @@ async function main() {
     await pg.goto(BASE + "word/amo/");
     const al = await pg.evaluate(() => { const c = getComputedStyle(document.querySelector("#out .card")); return [c.textAlign, c.display]; });
     assert(/^(start|left)$/.test(al[0]) && al[1] === "block", `the entry is ${al.join(", ")}`);
+  });
+
+  await check("visits: the counter hears which page is open, never a word looked up", async (pg) => {
+    // stands in for GoatCounter's script: it asks the page for the same three things
+    await pg.route(/gc\.zgo\.at/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.sent = []; goatcounter.count = () => sent.push([goatcounter.path(), goatcounter.title(), goatcounter.referrer()].join(' ')); goatcounter.count();" }));
+    await pg.goto(BASE + "#gratia");
+    await pg.waitForSelector("#out .card");
+    await pg.fill("#q", "misericordia");
+    await pg.waitForFunction(() => location.hash === "#misericordia");
+    await pg.click("#mEn");
+    await pg.fill("#q", "sorrow");
+    await pg.waitForFunction(() => location.hash === "#en-sorrow");
+    await pg.waitForTimeout(1800); // typing is counted after a pause of 1.5 s
+    await pg.click(".tabs [data-view=read]");
+    await pg.waitForSelector("#rText .w");
+    await pg.waitForFunction(() => sent.length > 1);
+    const sent = await pg.evaluate(() => window.sent);
+    assert(sent.length === 2 && /^\/ Verba/.test(sent[0]) && /^\/bible\//.test(sent[1]), `sent: ${JSON.stringify(sent)}`);
+    assert(!/gratia|misericordia|sorrow/i.test(sent.join()), `a lookup was sent: ${JSON.stringify(sent)}`);
+  });
+
+  await check("privacy: the page opens from the footer, and the site's own fonts load", async (pg) => {
+    await pg.goto(BASE);
+    await pg.click("footer a[href='privacy/']");
+    await pg.waitForURL(BASE + "privacy/");
+    assert(/stay in your browser/.test(await pg.innerText("#vPage")), "no privacy text");
+    const bad = await pg.evaluate(async () => { await document.fonts.ready; return ["Cinzel", "Source Sans 3"].filter((n) => ![...document.fonts].some((f) => f.family.replace(/"/g, "") === n && f.status === "loaded")); });
+    assert(!bad.length, `not loaded: ${bad}`);
   });
 
   await check("404: an unknown address gets the site's not-found page", async (pg) => {

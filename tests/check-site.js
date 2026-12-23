@@ -23,7 +23,7 @@ const exists = (rel) => { try { return fs.statSync(file(rel)).isFile(); } catch 
 const read = (rel) => fs.readFileSync(file(rel), "utf8");
 
 // ---------- the files every visit needs ----------
-for (const f of ["index.html", "404.html", "sitemap.xml", "robots.txt", "app.js", "app.css", "site.js", "lookup.js", "engine.js",
+for (const f of ["index.html", "404.html", "sitemap.xml", "robots.txt", "app.js", "app.css", "site.js", "visits.js", "lookup.js", "engine.js",
   "english.js", "grammar.js", "marks.js", "cards.js", "start.js", "wordlist.json", "readpath.json", "examples.json", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "sentence.js", "popup.js", "scanmap.js", "reader.js", "views.js", "bible/en/index.json", "bible/en/jo.json", "confessions/en/1.json", "summa/en/ia-1.json", "data.json", "bible/books.json", "confessions/books.json", "summa/index.json", "scg/index.json",
   "bible/scan/index.json", "confessions/scan/index.json", "summa/scan/index.json", "scg/scan/index.json"]) {
   if (!exists(f)) fail(`missing ${f}`);
@@ -54,7 +54,7 @@ const inMap = (rel) => locs.has(SITE + rel);
 
 // ---------- the pages the texts call for ----------
 // [path, the number of paragraphs the reader draws, the marker of the drawn text]
-const expected = [["", 0, null], ["bible/", 0, null], ["confessions/", 0, null], ["summa/", 0, null], ["scg/", 0, null], ["words/", 0, null]];
+const expected = [["", 0, null], ["bible/", 0, null], ["confessions/", 0, null], ["summa/", 0, null], ["scg/", 0, null], ["words/", 0, null], ["privacy/", 0, null]];
 for (const b of T.load("bible").books) b.data.ch.forEach((vs, i) => expected.push([`bible/${b.id}/${i + 1}/`, vs.length, `data-ch="${b.id}-${i + 1}"`]));
 for (const b of T.load("confessions").books) expected.push([`confessions/${b.id}/`, b.paras.length, `data-book="${b.id}"`]);
 for (const q of T.load("summa").books) expected.push([`summa/${q.part.id}/${q.entry[0]}/`, q.paras.length, `data-q="${q.id}"`]);

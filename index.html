@@ -32,9 +32,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Verba: the first verse of John in Latin, with the word verbum tapped and its meaning shown: “the word”">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -210,22 +208,19 @@
       <dt>Summa</dt><dd>St. Thomas Aquinas, <i>Summa Theologiae</i>, Leonine edition (Rome, 1888 to 1906). Scans of tomes <a href="https://archive.org/details/operaomniaiussui04thom">IV</a> <a href="https://archive.org/details/operaomniaiussu05thom">V</a> <a href="https://archive.org/details/operaomniaiussui06thom">VI</a> <a href="https://archive.org/details/operaomniaiussui07thom">VII</a> <a href="https://archive.org/details/operaomniaiussui08thom">VIII</a> <a href="https://archive.org/details/operaomniaiussui09thom">IX</a> <a href="https://archive.org/details/operaomniaiussui10thom">X</a> <a href="https://archive.org/details/operaomniaiussui11thom">XI</a> <a href="https://archive.org/details/operaomniaiussui12thom">XII</a></dd>
       <dt>Contra Gentiles</dt><dd>St. Thomas Aquinas, <i>Summa contra Gentiles</i>, Leonine edition (Rome, 1918 to 1930). Scans of tomes <a href="https://archive.org/details/operaomniaiussui13thom">XIII</a> <a href="https://archive.org/details/ilide.info-sancti-thomae-aquinatis-doctoris-angelici-opera-omnia-iussu-impensaqu">XIV</a> <a href="https://archive.org/details/sanctithomaeaqui0015unse">XV</a></dd>
     </dl>
-    <p class="fnote"><a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the texts were made</a> · <a href="https://github.com/cmorterud/verba/issues">Report a mistake</a> · <a href="https://github.com/cmorterud/verba/blob/main/ACCESSIBILITY.md">Accessibility</a></p>
+    <p class="fnote"><a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the texts were made</a> · <a href="https://github.com/cmorterud/verba/issues">Report a mistake</a> · <a href="https://github.com/cmorterud/verba/blob/main/ACCESSIBILITY.md">Accessibility</a> · <a href="privacy/">Privacy</a></p>
     <p class="fnote fsmall">The English meanings are rough, word-for-word guides. Dictionary: Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (<a href="https://github.com/cmorterud/verba/blob/main/WHITAKER-LICENCE.txt">free-use licence</a>). Code: <a href="https://github.com/cmorterud/verba">GitHub</a>, <a href="https://github.com/cmorterud/verba/blob/main/LICENSE">GPLv3</a>.</p>
     <p class="fnote fsmall">Browse: <a href="bible/">Bible</a> · <a href="confessions/">Confessions</a> · <a href="summa/">Summa</a> · <a href="scg/">Contra Gentiles</a> · <a href="words/">Dictionary A to Z</a></p>
     <p class="fnote fsmall">Tools: <a href="#endings" data-view="end">Ending finder</a> · <a href="#bible-check" data-view="bible">Bible check</a> · <a href="#declensions" data-view="decl">Grammar guide</a></p>
   </div>
 </footer>
 
-<script>
-  // GoatCounter: count the view after "#" too (e.g. /verba/#bible-jo-1), since the whole site is one page
-  window.goatcounter = { path: function (p) { return p + location.hash; } };
-</script>
-<script data-goatcounter="https://verba.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="engine.js"></script>
 <script src="english.js"></script>
 <script src="grammar.js"></script>
 <script src="site.js"></script>
+<script src="visits.js"></script>
+<script data-goatcounter="https://verba.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="lookup.js"></script>
 <script src="tags.js"></script>
 <script src="breakdown.js"></script>
