@@ -87,6 +87,7 @@ main{padding:22px 16px 40px}
 .posn{color:var(--mute);font-style:italic}
 .badge{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
 .mean{margin:8px 0 6px}
+.hforms{margin:6px 0;font-size:16px}
 .senses{margin:8px 0 6px;padding-left:20px}
 .senses li{margin:0 0 3px}
 .parse{border-top:1px solid var(--line);padding:12px 0 6px}

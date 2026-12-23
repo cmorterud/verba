@@ -98,3 +98,29 @@ test("popup: every word's popup draws whole (popup.js popHTML)", () => {
   }
   assert.deepStrictEqual(bad.slice(0, 20), []);
 });
+
+// The forms a dictionary lists a word by: each says what it means, so they don't read as three strange words
+const said = (w) => { const e = L.groupResults(en.analyze(w))[0]; const E = e.fam || e.items[0].e; return EN.headForms(en.dictionaryForm(E), E, en).map((f) => `${f.text}: ${f.english || f.use}`).join("; "); };
+for (const [w, want] of [
+  ["meditabitur", "meditor: I consider; meditari: to consider; meditatus sum: I considered"],
+  ["amavit", "amo: I love; amare: to love; amavi: I loved; amatus: loved"],
+  ["regem", "rex: the king; regis: of the king"],
+  ["bonam", "bonus: masculine; bona: feminine; bonum: neuter"],
+  ["fortibus", "fortis: masculine or feminine; forte: neuter"],
+  ["ingentem", "ingens: any gender; ingentis: the “of” form"],
+  ["huic", "hic: masculine; haec: feminine; hoc: neuter"],
+  ["oportet", "oportet: it is right; oportere: to be right; oportuit: it was right"],
+  ["nescierunt", "nescio: I do not know; nescire: to not know; nescivi: I did not know; nescitus: not known"],
+  ["me", ""], // one form: nothing to explain
+]) test(`dictionary forms in English: ${w}`, () => assert.strictEqual(said(w), want));
+test("dictionary forms: the popup and the full entry both show them, with a button that explains them", () => {
+  for (const h of [P.popHTML("meditabitur", null, true), L.wordHTML("meditabitur")]) {
+    assert.match(h, /<b lang="la">meditari<\/b> “to consider”/);
+    assert.match(h, /data-term="forms-verb"[^>]*>Why 3 forms\?/);
+  }
+});
+test("dictionary forms: every headword's forms have an English meaning or a gender", () => {
+  const bad = [];
+  for (const e of en.entries) for (const f of EN.headForms(en.dictionaryForm(e), e, en)) if (!f.use && (!f.english || BROKEN.test(f.english) || /\bited\b|\bnotted\b/.test(f.english))) bad.push(`${f.text}: ${f.english}`);
+  assert.deepStrictEqual(bad.slice(0, 20), []);
+});

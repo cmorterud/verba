@@ -80,8 +80,10 @@
     g = g.replace(/^(to|a|an|the)\s+/i, "");
     return g;
   }
+  // "it is right" (oportet), "it pleases" (libet): a verb whose only subject is "it"
+  const ITS = /^it (\w+s)\b/;
   function splitVerb(g) {
-    const w = g.split(" ");
+    const w = g.replace(ITS, (m, v) => ({ is: "be", has: "have" }[v] || v.replace(/(ss|sh|ch|x)es$/, "$1").replace(/([^s])s$/, "$1"))).split(" ");
     return { verb: (w[0] || "").toLowerCase(), rest: w.slice(1).join(" ") };
   }
 
@@ -94,9 +96,18 @@
   function verbPhrase(gloss, a, deponent) {
     const { verb, rest } = splitVerb(gloss);
     if (!verb) return "";
+    // nescio "not know": "I do not know", "she did not know", "to not know", "will not know"
+    if (verb === "not" && rest) {
+      const said = verbPhrase(rest, a, deponent);
+      const plain = a.mood === "IND" && (deponent || a.voice === "ACTIVE") && splitVerb(rest).verb !== "be";
+      if (plain && (a.tense === "PRES" || a.tense === "PERF")) return (SUBJ[a.person + a.num] || "") + " " + (a.tense === "PERF" ? "did" : a.person + a.num === "3S" ? "does" : "do") + " not " + rest;
+      if (a.mood === "INF") return said.replace(/^to (have )?/, "to $1not ").replace("to have not", "to not have");
+      if (a.mood === "IMP") return said.replace(/^(\([^)]*\)|let \S+) /, (m) => (m[0] === "(" ? m + "do not " : m + "not "));
+      return said.replace(/\b(will|may|would|had|have|am|is|are|was|were)\b/, "$1 not");
+    }
     const R = rest ? " " + rest : "";
     const pn = a.person + a.num;
-    const subj = SUBJ[pn] || "";
+    const subj = pn === "3S" && ITS.test(gloss) ? "it" : SUBJ[pn] || "";
     let voice = a.voice;
     if (deponent) voice = "ACTIVE";
     const be = verb === "be";
@@ -151,6 +162,7 @@
   }
 
   function participlePhrase(gloss, a, deponent) {
+    if (/^not \w/.test(gloss)) return "not " + participlePhrase(gloss.slice(4), a, deponent).replace(/^\(having been\) /, "");
     const { verb, rest } = splitVerb(gloss);
     const R = rest ? " " + rest : "";
     if (a.tense === "PRES") return ing(verb) + R;
@@ -445,7 +457,9 @@
       english = verbPhrase(gloss, a, deponent);
       if (a.mood === "IND" && a.tense === "PERF") {
         const { verb, rest } = splitVerb(gloss);
-        if (verb && verb !== "be") english += "  (or: " + (SUBJ[a.person + a.num] || "") + " " + (a.person + a.num === "3S" ? "has" : "have") + " " + pp(verb) + (rest ? " " + rest : "") + ")";
+        const subj = /^it /.test(english) ? "it" : SUBJ[a.person + a.num] || "";
+        if (verb === "not" && rest) english += "  (or: " + subj + " " + (a.person + a.num === "3S" ? "has" : "have") + " not " + pp(splitVerb(rest).verb) + rest.replace(/^\S+/, "") + ")";
+        else if (verb && verb !== "be") english += "  (or: " + subj + " " + (a.person + a.num === "3S" ? "has" : "have") + " " + pp(verb) + (rest ? " " + rest : "") + ")";
       }
       if (a.mood === "SUB") notes.push("\"May\" and \"would\" are only a rough guide. In a sentence, English often uses a normal verb instead.");
     } else if (pos === "VPAR" && a.gerund) {
@@ -566,6 +580,26 @@
     return { tags: tags.filter(Boolean), english: english.replace(/\s+/g, " ").trim(), notes };
   }
 
+  // A dictionary lists a word by a few of its forms (meditor, meditari, meditatus sum). To a beginner they
+  // look like three words, so each gets what it says: [{ text, english }] for a verb ("I meditate", "to
+  // meditate", "I meditated") or a noun ("the king", "of the king"), or { text, use } where the forms mean the
+  // same and differ in gender. [] for a word with one form. hw: engine.dictionaryForm(e).
+  const GENDERS = { M: "masculine", F: "feminine", N: "neuter" };
+  function headForms(hw, e, engine) {
+    const forms = hw.forms || [];
+    if (forms.length < 2) return [];
+    return forms.map((f) => {
+      if (f.genders) return { text: f.text, use: f.genders.length === 3 ? "any gender" : f.genders.map((g) => GENDERS[g]).join(" or ") };
+      if (e.pos === "ADJ") return { text: f.text, use: "the “of” form" };
+      // meditatus sum: two words that make one verb
+      const x = / sum$/.test(f.text) ? { pos: "V", a: { mood: "IND", tense: "PERF", voice: "PASSIVE", person: "1", num: "S" } } : f.x;
+      let english = describe({ e, x }, engine, e.mean).english
+        .replace(/ \(or: .*\)$/, "").replace(/ \(as the subject\)$/, "").replace(/^(\(having been\)|having been) /, "").replace("(being) ", "");
+      if (e.a.kind === "IMPERS") english = english.replace(/^he\/she\/it /, "it ");
+      return { text: f.text, english };
+    });
+  }
+
   const AGE = { A: "archaic", B: "early Latin", C: "classical", D: "late Latin", E: "later Latin", F: "medieval", G: "scholarly/Renaissance", H: "modern" };
   const FREQ = { A: "very common", B: "common", C: "fairly common", D: "uncommon", E: "rare", F: "very rare", I: "inscriptions only", M: "graffiti only", N: "Pliny only" };
 
@@ -647,6 +681,6 @@
     return { title: GROUPS[g].title, label: t.label, help: t.help, items, note };
   }
 
-  root.LatinEnglish = { options, describe, summary, compare, verbPhrase, firstGloss, AGE, FREQ, term, T, CAT, _v: { past, pp, ing, s3, plural } };
+  root.LatinEnglish = { headForms, options, describe, summary, compare, verbPhrase, firstGloss, AGE, FREQ, term, T, CAT, _v: { past, pp, ing, s3, plural } };
   if (typeof module !== "undefined") module.exports = root.LatinEnglish;
 })(typeof window !== "undefined" ? window : globalThis);
