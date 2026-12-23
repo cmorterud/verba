@@ -63,6 +63,7 @@ const STATES = [
   ["Ending finder", "#endings", async (pg) => { await pg.fill("#eq", "-ibus"); await pg.waitForSelector("#eout .erow"); }],
   ["Bible check", "#bible-check", async (pg) => { await pg.waitForSelector("#vBible .filters", { timeout: 20000 }); }],
   ["a word's own page", "word/est/", null],
+  ["Privacy", "privacy/", null],
 ];
 const SCREENS = [["light", 1000, "light"], ["dark", 1000, "dark"], ["phone", 360, "light"]];
 

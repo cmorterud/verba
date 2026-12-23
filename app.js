@@ -120,15 +120,17 @@ const routeOf = (u) => (u.origin === ROOT.origin && u.pathname.startsWith(ROOT.p
 const currentRoute = () => routeOf(location);
 const firstTitle = document.title;
 let lastRoute = currentRoute();
-// Analytics: report in-page navigation to GoatCounter (if it loaded; blockers are fine)
-let lastCounted = location.pathname + location.hash, countTimer = null, fromTyping = false;
+// Count a view opened inside the app (if GoatCounter loaded; blockers are fine). visits.js says what is
+// sent: never a word someone looked up.
+const visitPath = () => VerbaVisits.path(location.pathname.slice(ROOT.pathname.length), location.hash);
+let lastCounted = visitPath(), countTimer = null, fromTyping = false;
 function countView(delay) {
   clearTimeout(countTimer);
   countTimer = setTimeout(() => {
-    const path = location.pathname + location.hash;
+    const path = visitPath();
     if (path === lastCounted) return;
     lastCounted = path;
-    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: document.title }); } catch (e) {}
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(); } catch (e) {}
   }, delay || 0);
 }
 function saveScroll() {
