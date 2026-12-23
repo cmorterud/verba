@@ -1,5 +1,7 @@
 # Provenance of the Latin texts
 
+**Only want to know whether a text is in the public domain?** The short page is <https://verbalatin.org/public-domain/>: each text, its year, and a photo of the page that prints the year.
+
 Verba aims to show, for every text it hosts, that the words come from a public domain
 printed edition. Each text is traced back to page images of that edition:
 
@@ -77,8 +79,12 @@ reports and the reader's scan maps stay in git. Files committed before this (up 
 | *Confessions* (cross-check) | Leipzig: Tauchnitz, 1886, same plates | Internet Archive `saureliiaugustin0000carh`, leaves 27-316 (`sources/confessions`) | done, Books 1-13 | Book 1 |
 | Vulgate (primary; **the site's text**) | Ratisbon/Rome: Pustet, 1914 (Hetzenauer) | Internet Archive `bibliasacravulga00helzuoft`, leaves 25-1232 (`sources/vulgate`) | done | disputes with the second copy where the earlier text sided with neither scan or with the second; not yet: the places in `ocr/vulgate/site-text-changes.md` |
 | Vulgate (cross-check) | the same 1914 printing, another copy | Internet Archive `biblia_sacra_vulgatae_etitionis_1914`, leaves 23-1230 (`sources/vulgate-1914b`) | done | (used to cross-check) |
+| *Summa Theologiae* (**the site's text**) | Rome: Leonine edition, tomes IV to XII, 1888-1906 | nine Internet Archive items, one a tome (`sources/aquinas-st/scan-manifest.json`) | done | in part: logged in `sources/aquinas-st/corrections.json`; not word by word against the second scans |
+| *Summa contra Gentiles* (**the site's text**) | Rome: Leonine edition, tomes XIII to XV, 1918, 1926, 1930 | three Internet Archive items, one a tome (`sources/aquinas-scg/scan-manifest.json`) | done | in part: logged in `sources/aquinas-scg/corrections.json` |
 
-The *Confessions* and the Vulgate on the site are both built from their scans (below).
+The years of the Leonine tomes were read on their title pages. The Internet Archive's own records say 1882 for many of them, the year the series began.
+
+All four texts on the site are built from their scans (below).
 
 ## The site's text, built from the scan
 

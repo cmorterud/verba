@@ -64,6 +64,7 @@ const STATES = [
   ["Bible check", "#bible-check", async (pg) => { await pg.waitForSelector("#vBible .filters", { timeout: 20000 }); }],
   ["a word's own page", "word/est/", null],
   ["Privacy", "privacy/", null],
+  ["Public domain", "public-domain/", async (pg) => { for (const s of await pg.locator("#vPage summary").all()) await s.click(); }],
 ];
 const SCREENS = [["light", 1000, "light"], ["dark", 1000, "dark"], ["phone", 360, "light"]];
 

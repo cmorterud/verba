@@ -622,6 +622,15 @@ async function main() {
     assert(!bad.length, `not loaded: ${bad}`);
   });
 
+  await check("public domain: the page opens from the footer and lists every text's year", async (pg) => {
+    await pg.goto(BASE);
+    await pg.click("footer a[href='public-domain/']");
+    await pg.waitForURL(BASE + "public-domain/");
+    assert((await pg.locator("#vPage .pdtab tbody tr").count()) === 7, "not seven texts");
+    await pg.click("#vPage summary");
+    assert(await pg.locator("#vPage details li a").first().isVisible(), "the list of books doesn't open");
+  });
+
   await check("404: an unknown address gets the site's not-found page", async (pg) => {
     const r = await pg.goto(BASE + "no/such/page/");
     assert(r.status() === 404, `status ${r.status()}`);

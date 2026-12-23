@@ -287,6 +287,10 @@ footer .fsrc dd{margin:0}
 #vPage .prose{max-width:68ch}
 #vPage .prose li{margin:0 0 8px}
 #vPage .prose a{color:var(--gold-t)}
+#vPage .pdtab{margin:0 0 18px;font-size:16px}
+#vPage .pdtab caption{text-align:left;font-weight:700;padding:0 0 4px}
+#vPage .pdtab tbody th{color:var(--ink)}
+#vPage .pdtab td,#vPage .pdtab th{padding-top:9px;padding-bottom:9px}
 #vPage .lbooks{padding-left:20px}
 #vPage .lbooks li{margin:0 0 6px}
 #vPage .lbooks a,#vPage .lwords a{color:var(--gold-t)}
