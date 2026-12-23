@@ -371,7 +371,9 @@
 
   // A word with two common senses ("a/ab": "by" and "from") shows both: the words the two readings share
   // stay, the words that differ are joined with a slash ("he orders / rules").
-  function describe(r, engine) {
+  // mean: the meaning to use instead of the entry's own (verse-meanings.json)
+  function describe(r, engine, mean) {
+    if (mean) return describeOne(r, engine, mean);
     const d = describeOne(r, engine);
     const e = r.e;
     if (!e || !e.also || r.u || e.derived) return d;
