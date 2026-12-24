@@ -407,6 +407,8 @@ The "English" button under a paragraph shows the translation by the Fathers of t
 
 The line in the popup such as "the object of existimate" (`job.js`) is worded by rule from the same AI-made parses that pick the word's reading (`bible/parse/`, 39 books). No person has checked them. The line is left out where the word's form can't do that job. Books without a parse show no line.
 
+In a few verses the parse's answer misleads, and a note written by Claude takes its place (`verse-meanings.json`, which names each note's source). So far that is *quæ* in Matthew 28:1.
+
 ## The fonts
 
 `assets/fonts/` holds Cinzel, Source Sans 3 and Source Serif 4, downloaded from Google Fonts (`fonts.gstatic.com`) on 2026-12-23 and served from this site, so a visit isn't reported to Google. They are the files the site loaded from Google before, unchanged: the Latin and Latin Extended parts only. All three are under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).

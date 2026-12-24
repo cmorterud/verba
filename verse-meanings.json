@@ -1,6 +1,18 @@
 {
-  "about": "The few places where the dictionary's first meaning misleads and the popup shows another one: <text>/<book>, verse, the word's index in the verse. word: as printed; head: its dictionary word; mean: the meaning to show there; why: the English that has it. Tested by tests/verse-meanings.test.js.",
+  "about": "The few places where the popup needs a word of its own: <text>/<book>, verse, the word's index in the verse. word: as printed; head: its dictionary word; why: the source. Then either mean: the meaning to show there, where the dictionary's first one misleads; or note, ask and more: what to say in place of what the parse says the word stands for, a question, and its folded-away answer (marked up like a breakdown's notes: breakdown.js). The sentence breakdown shows the note too. Tested by tests/verse-meanings.test.js.",
   "places": {
+    "bible/mt": {
+      "28:1": {
+        "3": {
+          "word": "quæ",
+          "head": "qui",
+          "note": "*quæ* probably stands for “day”, a word left unsaid: “the day that is dawning”.",
+          "ask": "Why not “evening”?",
+          "more": "The genders don’t match. *Quæ* is [[forms-gender|feminine]], but *vesper* (evening) is masculine. *Dies* (day) can be feminine, and it is a day that dawns. The Greek behind this verse does the same: “dawning” is feminine, with no noun beside it.",
+          "why": "Haydock's Bible commentary on Matthew 28:1 supplies dies: die quae lucescit. Greek: te epiphoskouse, a feminine participle with no noun"
+        }
+      }
+    },
     "bible/ps": {
       "1:1": {
         "4": {

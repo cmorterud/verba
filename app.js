@@ -367,7 +367,7 @@ function renderBList() {
 let readReturn = null; // where a lookup was opened from, for "Back to ..."
 async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
 getJSON("examples.json").then(VerbaPopup.setExamples).catch(() => {});
-let verseMeanings = {}; // the places where a word needs another meaning than its usual one
+let verseMeanings = {}; // the places where a word needs another meaning than its usual one, or a note
 getJSON("verse-meanings.json").then((x) => { verseMeanings = x.places; }).catch(() => {});
 // Words the dictionary does not know (dotted in the text) and proper names, from the Bible check
 let unknownSet = null;
@@ -566,7 +566,7 @@ function breakdownAt(at, para) {
       flags = VerbaParseCheck.check(piece.t, ws, ws.map((w) => VerbaBreakdown.readings(en, L, en.analyze(w))))
         .filter((f) => !f.soft).map((f) => ({ i: lo + f.i, msg: f.msg }));
     }
-    return VerbaBreakdown.verify(fp, autos, flags);
+    return VerbaBreakdown.addNotes(VerbaBreakdown.verify(fp, autos, flags), versePlaces(at));
   }
   const [lo, hi] = VerbaBreakdown.sentenceSpan(punct, at.i);
   return VerbaBreakdown.auto(words, tagged(lo, hi), punct, lo, hi);
@@ -778,7 +778,8 @@ function agreementShow(span, pop) {
   let partner = null;
   const pf = at && parseFiles.get(at.text + "/" + at.book), pieces = pf && pf[at.k];
   const piece = pieces && pieces.find((x) => at.i >= x.w[0] && at.i <= x.w[1]);
-  if (piece) {
+  // (a verse's own note says what the word stands for, against the parse)
+  if (piece && !(placeMeaning(at) || {}).note) {
     const j = VerbaMarks.partnerIndex(piece.t, at.i - piece.w[0]);
     if (j >= 0) partner = [...span.closest("[data-k]:not(.w)").querySelectorAll(".w")][piece.w[0] + j] || null;
   }
@@ -794,10 +795,8 @@ function clearOfPop(span, pop) {
   const by = Math.min((para || span).getBoundingClientRect().bottom - edge, line.top - 12);
   if (by > 0) window.scrollBy({ top: by, behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
-function placeMeaning(at) {
-  const verses = verseMeanings[at.text + "/" + at.book], verse = verses && verses[at.k];
-  return (verse && verse[at.i]) || null;
-}
+const versePlaces = (at) => (verseMeanings[at.text + "/" + at.book] || {})[at.k] || {};
+const placeMeaning = (at) => versePlaces(at)[at.i] || null;
 function openPop(span) {
   if (selW) selW.classList.remove("sel");
   selW = span;

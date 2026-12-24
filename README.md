@@ -115,7 +115,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | `grammar.js` | Declension guidance, charts, ending finder |
 | `marks.js` | Optional case colors and hints |
 | `breakdown.js` | Sentence breakdowns and tap-to-explain grammar terms |
-| `verse-meanings.json` | The few verses where a word needs another meaning than its usual one, shown in the popup |
+| `verse-meanings.json` | The few verses where a word needs another meaning than its usual one, or a note of its own, shown in the popup |
 | `tags.js` | Picks a word's reading from its sentence |
 | `cards.js`, `wordlist.json` | The Word list and flashcards, and the words a reader saves |
 | `start.js`, `readpath.json` | "Start here": the reading path, and the ranking behind it (`tools/readpath.js` says how it is measured) |

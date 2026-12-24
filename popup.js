@@ -46,7 +46,7 @@
     const it = g.items.slice().sort((a, b) => b.score - a.score)[0];
     const hw = g.fam ? en.dictionaryForm(g.fam) : headword(it);
     // the meaning this verse needs, where it isn't the word's usual one (verse-meanings.json)
-    const here = place && !it.u && norm(hw.text.split(/[ ,/]/)[0]) === norm(place.head) ? place.mean : "";
+    const here = place && place.mean && !it.u && norm(hw.text.split(/[ ,/]/)[0]) === norm(place.head) ? place.mean : "";
     const d = L.describe(it, en, here);
     const labels = d.tags.map((t) => t.label);
     // what kind of word: "noun, masculine, 3rd declension", "verb, 3rd conjugation"; a participle
@@ -139,13 +139,17 @@
     return `<button type="button" class="psave" data-save="${esc(hw.text)}" data-pos="${esc(POS_W[e.pos] || "")}" data-gloss="${esc(VerbaCards.shorten(mean))}" aria-pressed="${on}" aria-label="Save ${esc(hw.text.split(",")[0])} to your flashcards">${saveLabel(on)}</button>`;
   }
 
+  const noteLine = (p) => `<p class="pkind">In this verse: ${VerbaBreakdown.noteHTML(p.note)}</p>` +
+    (p.more ? `<details class="pwhy"><summary>${esc(p.ask)}</summary><p>${VerbaBreakdown.noteHTML(p.more)}</p></details>` : "");
+
   // canBreak: the word stands in a text, whose sentence can be broken down.
   // here: what the sentence says of the word, or null. It comes from sentence.js popup(): tag, its context tag (tags.js); nb, the words
   // beside it; pick, its part of speech and case by the parse and the cases the marks show; job, what it is doing;
-  // place, the meaning this verse needs (verse-meanings.json; app.js adds it).
+  // place, the meaning or the note this verse needs (verse-meanings.json; app.js adds it).
   function popHTML(word, here, canBreak) {
     const { tag, nb, pick, job: does, place } = here || {};
-    const job = does && { j: does.j, line: `<p class="pkind pjob">${VerbaBreakdown.termButton("job", "In this sentence")}${does.sure ? "" : ", probably"}: ${termLinks(does.html)}</p>` };
+    // a verse's own note takes the place of the line made from the parse, which would say something else
+    const job = place && place.note ? { j: does ? does.j : { kind: "other", parts: [] }, line: noteLine(place) } : does && { j: does.j, line: `<p class="pkind pjob">${VerbaBreakdown.termButton("job", "In this sentence")}${does.sure ? "" : ", probably"}: ${termLinks(does.html)}</p>` };
     let res = en.analyze(word);
     const top0 = res[0];
     let tagged = tag ? VerbaTags.apply(en, res, tag) : res;
