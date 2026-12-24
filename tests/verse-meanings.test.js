@@ -14,6 +14,8 @@ const P = require(path.join(ROOT, "popup.js"));
 const en = new Engine(require(path.join(ROOT, "data.json")));
 L.setEngine(en);
 P.setEngine(en);
+const B = require(path.join(ROOT, "breakdown.js"));
+const S = require(path.join(ROOT, "sentence.js"));
 const { places } = require(path.join(ROOT, "verse-meanings.json"));
 const big = (html) => /<p class="pbig">(.*?)<\/p>/.exec(html)[1];
 
@@ -25,7 +27,9 @@ test("each place holds the word it names, and its popup shows the note", () => {
       for (const [i, m] of Object.entries(words)) {
         assert.equal(T.words(text)[i], m.word, `${file} ${k} word ${i}`);
         const html = P.popHTML(m.word, { place: m }, true);
-        assert.ok(html.includes(`“${m.mean}” fits better`), `${file} ${k} ${m.word}`);
+        assert.ok(m.mean || m.note, `${file} ${k} ${m.word}: nothing to show`);
+        if (m.mean) assert.ok(html.includes(`“${m.mean}” fits better`), `${file} ${k} ${m.word}`);
+        if (m.note) assert.ok(html.includes(B.noteHTML(m.note)), `${file} ${k} ${m.word}`);
       }
     }
   }
@@ -34,4 +38,18 @@ test("each place holds the word it names, and its popup shows the note", () => {
 test("abiit: walked in Psalm 1:1, went elsewhere", () => {
   assert.match(big(P.popHTML("abiit", { place: places["bible/ps"]["1:1"][4] }, true)), /walked/);
   assert.match(big(P.popHTML("abiit", null, true)), /he\/she\/it went/);
+});
+
+test("quæ in Matthew 28:1: the popup and the breakdown don't say it stands for Vespere", () => {
+  const words = T.words(require(path.join(ROOT, "bible/mt.json")).ch[27][0][1]);
+  const pieces = require(path.join(ROOT, "bible/parse/mt.json"))["28:1"], verse = places["bible/mt"]["28:1"];
+  const here = S.read(en, { words, punct: words.map((w, i) => (i === words.length - 1 ? "." : "")), pieces }).popup(3);
+  assert.match(P.popHTML("quæ", here, true), /stands for <b lang="la">Vespere/); // what the parse says
+  const html = P.popHTML("quæ", { ...here, place: verse[3] }, true);
+  assert.doesNotMatch(html, /Vespere/);
+  assert.match(html, /stands for “day”/);
+  assert.match(html, /nominative.* singular/);
+  const bd = B.html(B.addNotes(B.fromParse(pieces[0], words), verse), words, 0);
+  assert.doesNotMatch(bd, /goes with <i>Vespere/);
+  assert.match(bd, /stands for “day”/);
 });

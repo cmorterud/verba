@@ -174,7 +174,7 @@
     // each clause: what kind it is and what it hangs on, its Latin, its English, notes
     const items = seq.slice(0, n).map(({ c, depth: d }) => {
       const par = c.parent && s.clauses.find((x) => x.id === c.parent);
-      const hang = par ? ` <span class="bdon">→ goes with <i>${esc(words[c.to] || "")}</i> in ${letter.get(par.id)}</span>` : "";
+      const hang = par ? ` <span class="bdon">→ goes with ${c.to === undefined ? "" : `<i>${esc(words[c.to] || "")}</i> in `}${letter.get(par.id)}</span>` : "";
       const kt = KIND_TERM[c.kind];
       const lat = c.w.slice().sort((a, b) => a - b).map((i, k, a) => (k && i > a[k - 1] + 1 ? "… " : "") + rw(i)).join(" ");
       const eng = esc(c.en || "").replace(/\{(\w+)\}/g, (m, id) => letter.has(id) ? ` <span class="bdref">[${letter.get(id)}]</span>` : "").replace(/^[ ,]+|[ ,.]+$/g, "");
@@ -697,7 +697,18 @@
     s.verify = { so: so.sort((a, b) => a - b), ok: ok.sort((a, b) => a - b), bad: (flags || []).filter((f) => f.i >= s.w[0] && f.i <= s.w[1]) };
     return s;
   }
-  const api = { fromParse, verify, TERMS, termHTML, termButton, linkTerms, noteHTML, sentenceAt, order, html, readings, auto, sentenceSpan };
+  // A verse's own notes (verse-meanings.json: { "<word index>": { note, more } }) in the breakdown s: each goes to
+  // its word's clause. A relative clause no longer names the word before it, since the note says what it stands for.
+  function addNotes(s, places) {
+    for (const [i, p] of Object.entries(places || {})) {
+      const c = p.note && s.clauses.find((x) => x.w.includes(+i));
+      if (!c) continue;
+      c.notes = [...(c.notes || []), p.note, ...(p.more ? [p.more] : [])];
+      if (c.kind === "relative") delete c.to;
+    }
+    return s;
+  }
+  const api = { fromParse, addNotes, verify, TERMS, termHTML, termButton, linkTerms, noteHTML, sentenceAt, order, html, readings, auto, sentenceSpan };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.VerbaBreakdown = api;
 })(typeof window !== "undefined" ? window : this);

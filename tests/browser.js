@@ -336,6 +336,25 @@ async function main() {
     assert(!(await pg.locator("#rText .joblink").count()), "words stay marked after the popup closes");
   });
 
+  await check("reader: a verse's own note shows in the popup and in the breakdown", async (pg) => {
+    const parse = pg.waitForResponse((r) => r.url().endsWith("/bible/parse/mt.json"));
+    await pg.goto(BASE + "bible/mt/28/");
+    await pg.waitForSelector("#rText .w");
+    await ready(pg);
+    await (await parse).finished();
+    await pg.waitForFunction(() => { const p = document.querySelector("#rText .w"); const x = p && sentenceOf(p); return x && x.s.popup(x.at.i).pick.pos; });
+    const text = await popupOf(pg, pg.locator('#rText [data-k="28:1"] .w').nth(3));
+    assert(/stands for “day”/.test(text) && !/stands for Vespere/.test(text), `quæ: ${JSON.stringify(text.slice(0, 300))}`);
+    await pg.click("#pop .pwhy summary");
+    await pg.click("#pop .pwhy [data-term]");
+    assert(/one word with one meaning/.test(await pg.innerText("#pop .termx")), "“feminine” doesn't open its explanation");
+    await noSideScroll(pg, "Matthew 28");
+    await pg.click("#pop [data-bdopen]");
+    await pg.click("#rText .bd .bdall");
+    const bd = await pg.innerText("#rText .bd");
+    assert(/stands for “day”/.test(bd) && !/goes with Vespere/.test(bd), `breakdown: ${JSON.stringify(bd.slice(0, 600))}`);
+  }, { phone: true });
+
   await check("reader: on a phone the popup doesn't cover the word or its verse", async (pg) => {
     await pg.goto(BASE + "bible/jac/1/");
     await pg.waitForSelector("#rText .w");
