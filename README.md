@@ -120,7 +120,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | `cards.js`, `wordlist.json` | The Word list and flashcards, and the words a reader saves |
 | `start.js`, `readpath.json` | "Start here": the reading path, and the ranking behind it (`tools/readpath.js` says how it is measured) |
 | `job.js` | The popup's line on what a word is doing in its sentence |
-| `bible/en/`, `confessions/en/`, `summa/en/`, `tools/english/` | The English beside each Bible verse (Douay-Rheims), each section of the *Confessions* (Pusey) and each paragraph of the *Summa Theologiae* (English Dominicans, 1913-1929), and how it was made |
+| `bible/en/`, `confessions/en/`, `summa/en/`, `tools/english/` | The English beside each Bible verse (Douay-Rheims), each section of the *Confessions* (Pusey) and each paragraph of the *Summa Theologiae* (English Dominicans, 1913-1929), and how it was made. The generated pages hold it too, hidden until asked for, so that search engines can find it |
 
 **The data:**
 

@@ -27,30 +27,32 @@ module.exports = {
     let k = 0;
     for (const b of books) {
       const data = readJSON(`bible/${b.id}.json`);
+      const english = readJSON(`bible/en/${b.id}.json`);
       const chapterMenu = S.chapterOptions(b);
       for (let c = 1; c <= b.chapters; c++, k++) {
         const verses = data.ch[c - 1] || [];
         const name = S.chapterTitle(b, c);
         const p = `bible/${b.id}/${c}/`;
-        const opening = clip(plain(verses.map((v) => v[1]).join(" ")), 120);
+        const opening = clip(plain(verses.map((v) => v[1]).join(" ")), 60);
+        const openingEn = clip(verses.map((v) => english[`${c}:${v[0]}`] || "").join(" ").trim(), 90);
         yield {
           path: p,
           priority: 0.8,
           html: page.read({
             path: p,
             title: S.title.bible(b, c),
-            description: `${name} in Latin, from the Vulgate (Hetzenauer, 1914). Tap any word for its meaning and grammar. “${opening}”`,
+            description: `${name} in Latin and English: the Vulgate with the Douay-Rheims, verse by verse. “${opening}” “${openingEn}” Tap any Latin word for its meaning.`,
             h1: name,
             key: `${b.id}-${c}`,
             books: bookMenu,
             chapters: chapterMenu,
-            text: S.chapterHTML(norm, b.id, c, verses, unknown),
+            text: S.chapterHTML(norm, b.id, c, verses, unknown, english),
             prev: route(all[k - 1]),
             next: route(all[k + 1]),
             jsonld: [
               {
                 "@context": "https://schema.org", "@type": "Chapter",
-                name, alternateName: `${b.la} ${c}`, url: abs(p), inLanguage: "la", position: c,
+                name, alternateName: `${b.la} ${c}`, url: abs(p), inLanguage: ["la", "en"], position: c,
                 isPartOf: edition, isAccessibleForFree: true,
               },
               breadcrumb([["Verba", "./"], ["Bible", "bible/"], [name, p]]),
@@ -69,8 +71,8 @@ module.exports = {
       html: page.list({
         path: "bible/",
         tab: "read",
-        title: "The Latin Vulgate Bible, chapter by chapter | Verba",
-        description: "Read the whole Latin Vulgate Bible (Hetzenauer's 1914 edition), every book and chapter, and tap any word for its meaning and grammar in plain English.",
+        title: "The Latin Vulgate Bible with English, chapter by chapter | Verba",
+        description: "Read the whole Latin Vulgate Bible (Hetzenauer's 1914 edition), every book and chapter, with the Douay-Rheims English for each verse. Tap any word for its meaning and grammar.",
         h1: "The Latin Bible (Vulgate)",
         body: `<p class="lead">Pick a chapter. Then tap any word to see what it means. New to Latin? <a href="./#start">Start here</a>.</p><p class="note">The text is the Clementine Vulgate, from Hetzenauer's edition of 1914. Most psalms are one number lower than in English Bibles.</p>` + group("OT", "Old Testament") + group("NT", "New Testament"),
         jsonld: [Object.assign({ "@context": "https://schema.org" }, edition), breadcrumb([["Verba", "./"], ["Bible", "bible/"]])],

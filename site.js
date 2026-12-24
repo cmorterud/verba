@@ -83,7 +83,13 @@
     }
     return [out, poem];
   }
-  function chapterHTML(norm, bookId, c, verses, unknown) {
+  // The English of a verse, section or paragraph, under its Latin and out of sight until its "English" button is
+  // pressed (app.js). The generator puts it in the page, for search engines to read; the app fetches it when asked.
+  // "until-found": the browser's own page search, or a link from a search result to these words, opens it.
+  const englishHTML = (t) => (t ? `<p class="entr" lang="en" hidden="until-found">${esc(t)}</p>` : "");
+
+  // en, here and below: the chapter's English by data-k (bible/en/ and so on), or nothing
+  function chapterHTML(norm, bookId, c, verses, unknown, en = {}) {
     let poem = false;
     return (verses || []).map(([v, t]) => {
       const [h, p] = verseHTML(norm, t, poem, unknown);
@@ -91,14 +97,14 @@
       poem = p;
       const lead = h.match(/^(<span class="lbl">[^<]*<\/span>)+/);
       const lbl = lead ? lead[0] : "";
-      return `<p class="v${cls}" id="v${v}" data-k="${c}:${v}">${lbl}<a class="vn" href="${routeURL(`bible-${bookId}-${c}-${v}`)}" title="Link to this verse">${v}</a>${h.slice(lbl.length)}</p>`;
+      return `<p class="v${cls}" id="v${v}" data-k="${c}:${v}">${lbl}<a class="vn" href="${routeURL(`bible-${bookId}-${c}-${v}`)}" title="Link to this verse">${v}</a>${h.slice(lbl.length)}</p>` + englishHTML(en[`${c}:${v}`]);
     }).join("");
   }
-  function confHTML(norm, data) {
+  function confHTML(norm, data, en = {}) {
     const sum = data.summary ? `<p class="rsum" data-k="sum">${verseHTML(norm, data.summary, false)[0]}</p>` : "";
     return sum + data.caps.map((cap) => {
       const hd = `<h2 class="chhd" id="ccap-${cap.n}">Caput ${esc(cap.rom)}</h2>` + (cap.title ? `<p class="chsub" data-k="t${cap.n}">${verseHTML(norm, cap.title, false)[0]}</p>` : "");
-      const body = cap.secs.map(([s, t]) => `<p class="v" id="s${s}" data-k="${s}"><a class="vn" href="${routeURL(`conf-${data.id}-${s}`)}" title="Link to this section">${s}</a>${verseHTML(norm, t, false)[0]}</p>`).join("");
+      const body = cap.secs.map(([s, t]) => `<p class="v" id="s${s}" data-k="${s}"><a class="vn" href="${routeURL(`conf-${data.id}-${s}`)}" title="Link to this section">${s}</a>${verseHTML(norm, t, false)[0]}</p>` + englishHTML(en[s])).join("");
       return hd + body;
     }).join("");
   }
@@ -115,16 +121,17 @@
     if (m[1] === "ad") return "Ad " + m[2];
     return key;
   }
+  const summaHasEnglish = (partId) => partId !== "suppl"; // (the Supplement has no English yet)
   const short = (t, n) => (t.length > n ? t.slice(0, n) + "…" : t);
   const summaHeading = (part, q, title) => (SUMMA_AB[part.id] || part.id) + (q ? `, q. ${q}${title ? ": " + title : ""}` : ", Prologus");
   const summaPartOptions = (idx) => idx.parts.map((p) => `<option value="${p.id}">${esc(p.la)} (${esc(SUMMA_AB[p.id] || p.id)})</option>`).join("");
   const summaQOptions = (part) => part.qs.map(([n, t]) => `<option value="${n}">${n ? "Q. " + n + " — " + esc(short(t, 48)) : "Prologus"}</option>`).join("");
   const summaArtOptions = (d) => d.arts.map((a) => `<option value="${a.n}">Art. ${a.n}${a.title ? " — " + esc(short(a.title, 48)) : ""}</option>`).join("");
-  function summaHTML(norm, partId, q, d) {
-    const intro = d.intro ? `<p class="v" data-k="i">${verseHTML(norm, d.intro, false)[0]}</p>` : "";
+  function summaHTML(norm, partId, q, d, en = {}) {
+    const intro = d.intro ? `<p class="v" data-k="i">${verseHTML(norm, d.intro, false)[0]}</p>` + englishHTML(en.i) : "";
     return intro + d.arts.map((a) => {
       const hd = `<h2 class="chhd" id="a${a.n}">Articulus ${a.n}</h2>` + (a.title ? `<p class="chsub">${esc(a.title)}</p>` : "");
-      const body = a.secs.map(([key, t]) => `<p class="v" data-k="a${a.n}.${esc(key)}"><a class="vn slbl" href="${routeURL(`summa-${partId}-${q}-${a.n}`)}" title="Link to this article">${summaLabel(key)}</a>${verseHTML(norm, t, false)[0]}</p>`).join("");
+      const body = a.secs.map(([key, t]) => `<p class="v" data-k="a${a.n}.${esc(key)}"><a class="vn slbl" href="${routeURL(`summa-${partId}-${q}-${a.n}`)}" title="Link to this article">${summaLabel(key)}</a>${verseHTML(norm, t, false)[0]}</p>` + englishHTML(en[`a${a.n}.${key}`])).join("");
       return hd + body;
     }).join("");
   }
@@ -147,10 +154,10 @@
   // the browser tab title of each kind of page (the generator writes the same ones)
   const title = {
     home: "Verba: Latin dictionary",
-    bible: (b, c) => chapterTitle(b, c) + " in Latin (Vulgate) | Verba",
-    conf: (b) => "Augustine's Confessions, " + b.en + " in Latin | Verba",
+    bible: (b, c) => chapterTitle(b, c) + " in Latin and English (Vulgate, Douay-Rheims) | Verba",
+    conf: (b) => "Augustine's Confessions, " + b.en + " in Latin and English | Verba",
     word: (q) => q + ": Latin meaning and grammar | Verba",
-    summa: (part, q, title) => "Summa Theologiae " + summaHeading(part, q, title) + " | Verba",
+    summa: (part, q, title) => "Summa Theologiae " + summaHeading(part, q) + (summaHasEnglish(part.id) ? " in Latin and English" : " in Latin") + (q && title ? ": " + title : "") + " | Verba",
     scg: (book, entry, title) => "Summa contra Gentiles " + scgHeading(book, entry, title) + " | Verba",
   };
   // the readers' menus
@@ -165,8 +172,8 @@
     }).join("");
   }
 
-  root.VerbaSite = { esc, slugWord, routeURL, parseRoute, psalmHebrew, chapterTitle, verseHTML, chapterHTML, confHTML, bookOptions, chapterOptions, confBookOptions, confCapOptions, confTitle, title,
-    SUMMA_AB, summaLabel, summaHeading, summaPartOptions, summaQOptions, summaArtOptions, summaHTML,
+  root.VerbaSite = { esc, slugWord, routeURL, parseRoute, psalmHebrew, chapterTitle, verseHTML, englishHTML, chapterHTML, confHTML, bookOptions, chapterOptions, confBookOptions, confCapOptions, confTitle, title,
+    SUMMA_AB, summaLabel, summaHasEnglish, summaHeading, summaPartOptions, summaQOptions, summaArtOptions, summaHTML,
     ROMAN4, scgChLabel, scgHeading, scgBookOptions, scgChOptions, scgHTML };
   if (typeof module !== "undefined") module.exports = root.VerbaSite;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -385,7 +385,7 @@ const readers = VerbaReader.TEXTS.map((t) => VerbaReader.create(t, {
   isOpen: (v) => view === v,
   prepare: (text) => (text === "bible" ? loadUnknown() : null),
   drawn: (r) => {
-    if (ENGLISH[r.text] && r.b !== "suppl") addEnglishButtons(r); // (the Summa's Supplement has no English yet)
+    if (ENGLISH[r.text] && (r.text !== "summa" || VerbaSite.summaHasEnglish(r.b))) addEnglishButtons(r);
     if (r.text !== "bible") loadTags(r.text, r.key()); // (the Bible's wait for the list of parses: loadBreakdowns)
     if (r.text === "bible") { loadBreakdowns("bible", r.b); VerbaStart.foot(r.key()); }
     if (r.text === "scg") loadBreakdowns("scg", r.key());
@@ -395,6 +395,7 @@ const readerOf = (v) => readers.find((r) => r.view === v); // undefined for the 
 // "English" at the end of each verse of the Bible, each section of the Confessions and each paragraph of the Summa
 // shows an old translation under it, the Douay-Rheims, Pusey's or the English Dominicans' (bible/en/, confessions/en/
 // and summa/en/, tools/english/): hidden until asked for, so a reader can work the Latin out first, then check.
+// A generated page has it already, hidden (englishHTML in site.js); elsewhere it is fetched when first asked for.
 // Text -> what its paragraphs are called.
 const ENGLISH = { bible: "verse", confessions: "section", summa: "paragraph" };
 const enBooks = new Map();
@@ -408,7 +409,8 @@ function addEnglishButtons(r) {
     if (p.querySelector(".enb")) return;
     const b = document.createElement("button");
     b.type = "button"; b.className = "enb"; b.lang = "en"; b.textContent = "English";
-    b.setAttribute("aria-expanded", "false");
+    const en = p.nextElementSibling; // open already, if a link from a search result led to its words
+    b.setAttribute("aria-expanded", String(!!en && en.classList.contains("entr") && !en.hidden));
     b.setAttribute("aria-label", "English for " + (r.text === "summa" ? summaPlace(p) : ENGLISH[r.text] + " " + p.dataset.k.split(":").pop()));
     p.append(" ", b);
   });
@@ -422,7 +424,14 @@ function summaPlace(p) {
 const noEnglish = (text) => (text === "summa" ? "The English has no separate paragraph here. Its neighbors above and below may cover this one too." : `The English copy used here doesn't have this ${ENGLISH[text]}.`);
 async function toggleEnglish(btn) {
   const p = btn.closest(".v"), next = p.nextElementSibling, r = readers.find((x) => x.box.contains(btn));
-  if (next && next.classList.contains("entr")) { next.remove(); btn.setAttribute("aria-expanded", "false"); return; }
+  if (next && next.classList.contains("entr")) {
+    const show = !!next.hidden; // ("until-found" is a string)
+    if (show) next.hidden = false;
+    else if (next.dataset.failed) next.remove(); // so that the next tap tries again
+    else next.setAttribute("hidden", "until-found");
+    btn.setAttribute("aria-expanded", String(show));
+    return;
+  }
   const box = document.createElement("p");
   box.className = "entr"; box.lang = "en"; box.textContent = "Loading…";
   p.after(box);
@@ -430,8 +439,13 @@ async function toggleEnglish(btn) {
   try {
     const t = (await englishBook(r.text, r.text === "summa" ? r.key() : r.b))[p.dataset.k];
     box.textContent = t || noEnglish(r.text);
-  } catch (e) { box.textContent = "The English could not load. Tap again to retry."; }
+  } catch (e) { box.dataset.failed = "1"; box.textContent = "The English could not load. Tap again to retry."; }
 }
+// The browser opens a hidden translation itself when it holds the words searched for; its button must say so.
+document.addEventListener("beforematch", (ev) => {
+  const btn = ev.target.classList.contains("entr") && ev.target.previousElementSibling.querySelector(".enb");
+  if (btn) btn.setAttribute("aria-expanded", "true");
+});
 let selW = null;
 // Closing the popup while focus is inside it (its Close button, a link, Escape) puts focus back on the text it came from, so a keyboard reader isn't sent to the top of the page.
 function closePop() {
