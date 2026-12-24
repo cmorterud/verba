@@ -39,7 +39,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 sys.path.insert(0, os.path.join(ROOT, "tools", "ocr"))
 from bulk import fetch as fetch_bulk  # noqa: E402
 from common import norm_token, save_json  # noqa: E402
-from scan_map import page_info  # noqa: E402
+from scan_map import PAGE_URL, page_info, page_numbers  # noqa: E402
 
 PAIRS = os.path.join(ROOT, "sources", "aquinas", "copy-pairs.json")
 WORD = re.compile(r"[^\W\d_]+")
@@ -218,12 +218,13 @@ def build(text):
             if any(leaf // 10000 == n for leaf in used):
                 vols[str(n)] = {"tomus": tomus.get(item["identifier"]), "item": item["identifier"],
                                 "item_url": item["item_url"],
-                                "digitized_by": digitized.get(item["identifier"]) or item.get("digitized_by")}
+                                "digitized_by": digitized.get(item["identifier"]) or item.get("digitized_by"),
+                                "page_numbers": page_numbers(item["identifier"])}
         index["scans"].append({
             "id": copy, "role": "cross-check", "cite": index["scans"][0]["cite"],
             "title": ed["title"], "library": manifest["scan"]["repository"],
             "volumes": vols, "leaf_base": 10000,
-            "page_url": "https://archive.org/details/{item}/page/n{n}/mode/1up",
+            "page_url": PAGE_URL,
             "image": f"{copy}/{{leaf}}.avif",
             "pages": {str(leaf): page_info(os.path.join(ROOT, "ocr", copy), leaf) for leaf in used}})
     save_json(index_path, index, indent=None)

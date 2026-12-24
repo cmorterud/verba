@@ -46,6 +46,19 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 # library instead of showing them.
 IMAGE_BASE = "https://scans.verbalatin.org/web/"
 
+# A page in the Internet Archive's book reader. "leaf" counts as the page image files do; the
+# reader's own "n" numbers skip leaves it doesn't show (often leaf 0), so they come out a page or
+# more late. The page goes after a "#": from /details/<item>/page/... the reader drops it for some
+# items (the 1914 Vulgate) and opens the book at its cover.
+PAGE_URL = "https://archive.org/details/{item}#page/leaf{leaf}/mode/1up"
+
+
+def page_numbers(item):
+    """The page numbers printed in an Archive item, as sources/page-numbers.json has them."""
+    with open(os.path.join(ROOT, "sources", "page-numbers.json"), encoding="utf-8") as f:
+        return json.load(f)["items"].get(item, [])
+
+
 # Each text: its folder on the site, and its scans, primary (the printing the site's text
 # is checked against) first. "manifest" is relative to sources/<id>/.
 TEXTS = {
@@ -201,9 +214,8 @@ def build(text_id):
             "item": sc["identifier"],
             "item_url": sc["item_url"],
             "digitized_by": sc.get("digitized_by"),
-            # the page at the library: Internet Archive's book reader counts leaves from 0,
-            # like the page image files
-            "page_url": sc["item_url"] + "/page/n{leaf}/mode/1up",
+            "page_url": PAGE_URL,
+            "page_numbers": page_numbers(sc["identifier"]),
             # web copies of the page images in the R2 bucket (tools/mirror/web_pages.py)
             "image": f"{sid}/{{leaf}}.avif",
             "placed": stats,

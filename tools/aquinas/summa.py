@@ -1522,13 +1522,14 @@ def cmd_build():
         index["parts"].append(entry)
     save_json(os.path.join(SITE, "index.json"), index, indent=None)
     # the scans: one Internet Archive item per volume
-    from scan_map import IMAGE_BASE, page_info  # noqa: E402
+    from scan_map import IMAGE_BASE, PAGE_URL, page_info, page_numbers  # noqa: E402
     ed = manifest["edition"]
     tomus = {v["identifier"]: v["tomus"] for v in ed["volumes"]}
     vols = {}
     for k, item in enumerate(manifest["scan"]["items"]):
         vols[str(k)] = {"tomus": tomus.get(item["identifier"]), "item": item["identifier"],
-                        "item_url": item["item_url"], "digitized_by": item.get("digitized_by")}
+                        "item_url": item["item_url"], "digitized_by": item.get("digitized_by"),
+                        "page_numbers": page_numbers(item["identifier"])}
     pages = {str(leaf): page_info(OCR, leaf) for leaf in sorted(used_leaves)}
     save_json(os.path.join(SITE, "scan", "index.json"), {
         "text": "summa", "image_base": IMAGE_BASE, "scans": [{
@@ -1537,7 +1538,7 @@ def cmd_build():
             "title": ed["title"], "library": manifest["scan"]["repository"],
             # leaves are volume x 10000 + the leaf in that volume's item
             "volumes": vols, "leaf_base": 10000,
-            "page_url": "https://archive.org/details/{item}/page/n{n}/mode/1up",
+            "page_url": PAGE_URL,
             "image": f"{SCAN_ID}/{{leaf}}.avif", "pages": pages}]}, indent=None)
     write_report(book)
     print(f"{sum(1 for _ in seen)} questions written to {SITE}")

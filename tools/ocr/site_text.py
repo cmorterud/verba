@@ -524,7 +524,7 @@ def changes(text_id, rev):
         "wording": wording,
     }
     out_dir = os.path.join(ROOT, "ocr", src)
-    page = "https://archive.org/details/" + load(os.path.join(ROOT, "sources", src, "manifest.json"))["scan"]["identifier"] + "/page/n{}/mode/1up"
+    page = "https://archive.org/details/" + load(os.path.join(ROOT, "sources", src, "manifest.json"))["scan"]["identifier"] + "#page/leaf{}/mode/1up"
     lines = [
         f"## How the site's text changed: Migne (via Wikisource) to the {src} scan",
         "",

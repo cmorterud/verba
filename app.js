@@ -773,10 +773,8 @@ async function fillScan(box, at) {
     if (!words) return;
     let e = words[at.i], near = false;
     if (!e) { e = nearest(words, at.i); near = true; }
-    const vol = e && scan.volumes ? scan.volumes[Math.floor(e[0] / scan.leaf_base)] : null;
-    const n0 = vol ? e[0] % scan.leaf_base : e && e[0];
-    const pageURL = e ? scan.page_url.replace("{leaf}", n0).replace("{n}", n0).replace("{item}", vol ? vol.item : "") : "";
-    const page = e ? `<a href="${esc(pageURL)}" target="_blank" rel="noopener">${vol ? "tome " + vol.tomus + ", " : ""}page image ${n0}</a>` : "";
+    const leaf = e && VerbaScanMap.page(scan, e[0]), vol = leaf && leaf.vol;
+    const page = leaf ? `<a href="${esc(leaf.url)}" target="_blank" rel="noopener">${esc(leaf.label)}</a>` : "";
     const by = vol ? vol.digitized_by : scan.digitized_by;
     const cite = `${esc(scan.cite)}${by ? ", copy at " + esc(by) : ""}`;
     let note = "";
