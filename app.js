@@ -571,7 +571,7 @@ function breakdownAt(at, para) {
   const [lo, hi] = VerbaBreakdown.sentenceSpan(punct, at.i);
   return VerbaBreakdown.auto(words, tagged(lo, hi), punct, lo, hi);
 }
-let bd = null; // the open breakdown: { el, para, s, step }
+let bd = null; // the open breakdown: { el, para, s, step, opts } (opts: breakdown.js html())
 function closeBreakdown() {
   if (!bd) return;
   const para = bd.para;
@@ -582,7 +582,39 @@ function closeBreakdown() {
 }
 function drawBreakdown() {
   const words = [...bd.para.querySelectorAll(".w")].map((w) => w.textContent);
-  bd.el.innerHTML = VerbaBreakdown.html(bd.s, words, bd.step);
+  bd.el.innerHTML = VerbaBreakdown.html(bd.s, words, bd.step, bd.opts);
+}
+// Another part, or the list of them (0). The buttons are drawn anew, so focus goes to the one that was used.
+function stepBreakdown(btn) {
+  const kind = ["bdnext", "bdall"].find((c) => btn.classList.contains(c));
+  bd.step = +btn.dataset.bdstep;
+  drawBreakdown();
+  const same = kind && bd.el.querySelector(`.bdnav .${kind}:not(:disabled)`);
+  (same || bd.el.querySelector(".bdnav button:not(:disabled)")).focus({ preventScroll: true });
+  const k = bd.el.querySelector(".bdc .bdk");
+  $("live").textContent = k ? bd.el.querySelector(".bdcount").textContent + ". " + k.textContent : "All parts";
+}
+// what each word means here, as its popup says it; and the verse's translation
+function breakdownOptions(span, at, para) {
+  const memo = new Map(), x = sentenceOf(span);
+  const meaning = (i) => {
+    if (!memo.has(i)) memo.set(i, x && en ? VerbaPopup.meaning(x.s.words[i], { ...x.s.popup(i), place: versePlaces(at)[i] || null }) : null);
+    return memo.get(i);
+  };
+  return { meaning, askEnglish: at.text !== "bible" && !!para.querySelector(".enb") };
+}
+async function breakdownEnglish(open, at) {
+  try {
+    const text = (await englishBook("bible", at.book))[at.k];
+    if (!text || bd !== open) return;
+    open.opts.english = { text, from: "Douay-Rheims, an old translation" };
+    const box = open.el.contains(document.activeElement); // the reader is already using it: leave the rest as it is
+    if (!box) return drawBreakdown();
+    const t = document.createElement("div");
+    t.innerHTML = VerbaBreakdown.html(open.s, [...open.para.querySelectorAll(".w")].map((w) => w.textContent), open.step, open.opts);
+    const en = t.querySelector(".bdsoft"), src = open.el.querySelector(".bdsrc");
+    if (en && src && !open.el.querySelector(".bdsoft")) src.before(en);
+  } catch (e) { /* no translation: the breakdown stands without one */ }
 }
 function openBreakdown(span) {
   const para = span.closest("[data-k]:not(.w)"), at = wordPlace(span), s = breakdownAt(at, para);
@@ -598,9 +630,10 @@ function openBreakdown(span) {
     para.insertBefore(el, rest);
   } else if (last) last.after(el);
   else para.after(el);
-  bd = { el, para, s, step: 1 };
+  bd = { el, para, s, step: 1, opts: breakdownOptions(span, at, para) };
   [...para.querySelectorAll(".w")].forEach((w, i) => { if (i >= s.w[0] && i <= s.w[1]) w.classList.add("bdsel"); });
   drawBreakdown();
+  if (at.text === "bible" && !s.en) breakdownEnglish(bd, at);
   closePop();
   el.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
@@ -959,7 +992,7 @@ document.addEventListener("click", (ev) => {
   if (ev.target.closest("[data-bdopen]") && selW) return openBreakdown(selW);
   if (ev.target.closest("[data-bdclose]")) return closeBreakdown();
   const step = ev.target.closest("[data-bdstep]");
-  if (step && bd) { bd.step = +step.dataset.bdstep; drawBreakdown(); return; }
+  if (step && bd) return stepBreakdown(step);
   const modified = ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button > 0;
   const full = ev.target.closest("[data-full]");
   if (full) {

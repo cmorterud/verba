@@ -49,7 +49,8 @@ test("quæ in Matthew 28:1: the popup and the breakdown don't say it stands for 
   assert.doesNotMatch(html, /Vespere/);
   assert.match(html, /stands for “day”/);
   assert.match(html, /nominative.* singular/);
-  const bd = B.html(B.addNotes(B.fromParse(pieces[0], words), verse), words, 0);
-  assert.doesNotMatch(bd, /goes with <i>Vespere/);
+  const parts = B.addNotes(B.fromParse(pieces[0], words), verse);
+  const bd = B.order(parts).map((x, k) => B.html(parts, words, k + 1)).find((h) => /<mark>[^<]*quæ/.test(h));
+  assert.doesNotMatch(bd, /(More about|goes with) <i lang="la">Vespere/);
   assert.match(bd, /stands for “day”/);
 });

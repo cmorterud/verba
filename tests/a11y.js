@@ -52,6 +52,11 @@ const STATES = [
   ["Bible: sentence breakdown", "bible/jo/1/", async (pg) => {
     await pg.locator("#rText .w").nth(5).click(); await pg.waitForSelector("#pop .pbd");
     await pg.click("#pop .pbd"); await pg.waitForSelector(".bd");
+    for (const s of await pg.locator(".bd summary").all()) await s.click();
+  }],
+  ["Bible: sentence breakdown, all parts", "bible/jo/1/", async (pg) => {
+    await pg.locator("#rText .w").nth(5).click(); await pg.waitForSelector("#pop .pbd");
+    await pg.click("#pop .pbd"); await pg.click(".bd .bdall"); await pg.waitForSelector(".bd .bdt");
   }],
   ["Confessions", "confessions/1/", null],
   ["Summa", "summa/ia/2/", null],

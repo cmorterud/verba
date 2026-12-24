@@ -1,9 +1,9 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // Sentence breakdowns and grammar terms. A long Latin sentence is hard to read because its parts
 // are spread out: the main verb at the end, a relative clause in the middle, a subject far from
-// its verb. A breakdown takes one sentence apart into its clauses, says how each one hangs on the
-// rest, marks each clause's subject, verb and object, and builds the English up one clause at a
-// time. Shared by the page (app.js) and the tools.
+// its verb. A breakdown takes one sentence apart into its clauses ("parts", to the reader) and shows
+// them one at a time: who or what it is about, the verb, then the rest, each word with its meaning
+// under it. Grammar names are folded away. Shared by the page (app.js) and the tools.
 //
 // A text's breakdowns file (scg/breakdown/<book>-<ch>.json) holds, per paragraph key, its
 // sentences: { "<paragraph key>": [sentence, ...] }. A sentence:
@@ -15,10 +15,15 @@
 //     parent/to: the clause it hangs on, and the word in it that it describes or completes
 //     w: the clause's own words (word indices)
 //     en: the clause's own English, word for word but readable; "{id}" marks where a clause that
-//       hangs on it goes, so the whole sentence's English can be stitched together
+//       hangs on it goes (shown as "…")
 //     roles: { "<word index>": S (subject) | V (verb) | O (object) | C (complement: what the
 //       subject is or is called) | L (linking word: qui, ut, quod, cum, si) }
-//     notes: short teaching notes; *latin* in italics, [[term]] links a grammar term (TERMS).
+//     notes: the first is shown, so it says the one thing that helps most, for a reader who knows almost
+//       no Latin. The rest are folded under "More about the grammar". Every word's meaning, the
+//       subject, the verb and the object are on the page already, so no note repeats them.
+//       *latin* in italics, [[term]] links a grammar term (TERMS).
+//     key: the first note matters more than the panel's own tip (set by auto() and addNotes())
+//     units, where: made by fromParse() only; see there.
 (function (root) {
   "use strict";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -28,7 +33,7 @@
   // English), then a tip if one helps (tip). What only some readers want is folded away (more).
   const TERMS = {
     // the parts of a sentence
-    parts: { name: "parts of a sentence", say: "Find these three first. Then fit the rest around them.", eg: [["subject", "who or what the sentence is about"], ["verb", "what they do, or “is”"], ["object", "who or what it happens to"]], english: true, more: "A <b>complement</b> says what the subject is: “God” in “the Word was God”. A <b>linking word</b> joins two parts: “and”, “who”, “that”, “if”. Brackets [ ] mark a smaller part inside the sentence, called a clause." },
+    parts: { name: "how to read this", say: "Read down the list. Each Latin word has its meaning under it.", eg: [["Who or what", "the one the sentence is about (the subject)"], ["Verb", "what they do, or “is”"], ["Acts on", "who or what it happens to (the object)"], ["What it is", "what the first one is, or is called"], ["Joining word", "ties this part to the rest, like “and”, “who” or “that”"]], english: true, tip: "The meanings come from the dictionary, one word at a time. Put them in an order that sounds right in English." },
     subject: { name: "subject", say: "Who or what the verb is about.", eg: [["<b>Dominus</b> regit me", "<b>the Lord</b> rules me"]], tip: "Latin often leaves it out. The verb’s ending already says “I”, “you” or “they”." },
     object: { name: "object", say: "Who or what the action happens to.", eg: [["Dominus regit <b>me</b>", "the Lord rules <b>me</b>"]] },
     clause: { name: "clause", say: "A part of a sentence built around its own verb.", tip: "Read the main clause first. Then add the others one at a time." },
@@ -71,7 +76,7 @@
     // about the site
     cases: { name: "what the colors mean", say: "A Latin word’s ending shows its job in the sentence. Each job is called a case, and each case has a color.", eg: [["nom", "the subject: who or what it is about"], ["gen", "“of”"], ["dat", "“to” or “for”"], ["acc", "the object: who or what the action happens to"], ["abl", "“by, with, from, in”"], ["voc", "someone being spoken to"]], english: true, tip: "New to this? Look for blue and green first: the subject and the object.", more: "Gender marks each noun <b>m</b> (masculine), <b>f</b> (feminine) or <b>n</b> (neuter). A describing word matches its noun, so this helps you see which words go together." },
     article: { name: "Summa article", say: "Every article is a debate, always in the same order.", eg: [["Utrum …", "the question: “whether …”"], ["Videtur quod …", "<b>Obj.</b> Arguments for the other side (the objections)"], ["Sed contra …", "“but on the contrary”: a quote against the objections"], ["Respondeo …", "<b>Resp.</b> “I answer”: what Thomas himself thinks"], ["Ad primum …", "<b>Ad 1.</b> His reply to objection 1, then 2, and so on"]], tip: "In a hurry? Read the question, then <i>Respondeo</i>." },
-    checked: { name: "how the grammar is checked", say: "An AI (Claude) worked out most of the Bible breakdowns. Verba then checks them with grammar rules that use no AI.", eg: [["✓", "the rules agree. These were right 97% of the time."], ["no ✓", "only the AI says so. These were right 89% of the time."], ["⚠", "it breaks a grammar rule. About 8 in 10 of these were real mistakes."]], english: true, more: "No ⚠ doesn’t prove it is right, because grammar often allows more than one reading. We got the numbers by comparing with scholars’ own analysis of the Latin New Testament (the PROIEL treebank). The <a href=\"https://github.com/cmorterud/verba/blob/main/tools/parsecheck/README.md\">code and numbers</a> are open." },
+    checked: { name: "how the grammar is checked", say: "An AI (Claude) worked out most of the Bible breakdowns. Verba then checks them with grammar rules that use no AI.", eg: [["The rules agree", "these were right 97% of the time."], ["Only the AI says so", "these were right 89% of the time."], ["⚠", "it breaks a grammar rule. About 8 in 10 of these were real mistakes."]], english: true, more: "No ⚠ doesn’t prove it is right, because grammar often allows more than one reading. We got the numbers by comparing with scholars’ own analysis of the Latin New Testament (the PROIEL treebank). The <a href=\"https://github.com/cmorterud/verba/blob/main/tools/parsecheck/README.md\">code and numbers</a> are open." },
     job: { name: "in this sentence", say: "What this word is doing here. The words it names are underlined in the text.", tip: "An AI model (Claude) worked this out and no person checked it, so it can be wrong. “Probably” means the AI was unsure." },
   };
   // A term's explanation as HTML
@@ -84,11 +89,12 @@
       (t.more ? `<details class="tmore"><summary>Tell me more</summary>${t.more}</details>` : "");
   }
   const KIND = {
-    main: "Main clause", relative: "Relative clause", ut: "ut clause", quod: "quod clause", cum: "cum clause",
-    "acc-inf": "Accusative + infinitive", "abl-abs": "Ablative absolute", question: "Question", if: "if clause", other: "Clause",
+    main: "main clause", relative: "relative clause", ut: "ut clause", quod: "quod clause", cum: "cum clause",
+    "acc-inf": "accusative + infinitive", "abl-abs": "ablative absolute", question: "question", if: "if clause", other: "clause",
   };
   const KIND_TERM = { main: "clause", question: "clause", if: "clause", other: "clause", cum: "cum-clause", relative: "relative", ut: "ut-clause", quod: "quod", "acc-inf": "acc-inf", "abl-abs": "abl-abs" };
-  const ROLE = { S: "subject", V: "verb", O: "object", C: "complement (what the subject is)", L: "linking word" };
+  // the rows a part is laid out in, in the order English reads them
+  const ROWS = [["L", "Joining word"], ["S", "Who or what"], ["V", "Verb"], ["C", "What it is"], ["O", "Acts on"]];
 
   const termButton = (key, label) => TERMS[key] ? `<button type="button" class="term" data-term="${esc(key)}" aria-expanded="false">${esc(label || TERMS[key].name)}</button>` : esc(label || key);
   // Grammar words in a line of HTML become term buttons, except inside Latin, a link or a button.
@@ -108,14 +114,6 @@
   // The sentence that word i of a paragraph's breakdowns is in
   const sentenceAt = (list, i) => (list || []).find((s) => i >= s.w[0] && i <= s.w[1]) || null;
 
-  // what the no-AI checks say about an AI parse (see verify)
-  function verifyHTML(vf, words) {
-    if (!vf) return "";
-    let h = vf.so.length ? `<p class="bdver">✓ ${vf.ok.length} of ${vf.so.length} subjects and objects pass a second check. ${termButton("checked", "How we check")}</p>` : "";
-    if (vf.bad.length) h += `<p class="bdwarn"><b>⚠ Probably wrong here:</b> ${vf.bad.map((f) => linkTerms(esc(f.msg))).join("; ")}.${vf.so.length ? "" : " " + termButton("checked", "How we check")}</p>`;
-    return h;
-  }
-
   // The clauses in reading order: each one right after the clause it hangs on (depth first)
   function order(s) {
     const out = [], kids = (id) => s.clauses.filter((c) => (c.parent || null) === id);
@@ -123,82 +121,141 @@
     kids(null).forEach((c) => walk(c, 0));
     return out;
   }
-  // The English of clause c with the clauses shown so far stitched in; `cur` is marked
-  function stitch(s, c, shown, cur, letter) {
-    return esc(c.en).replace(/\{(\w+)\}/g, (m, id) => {
-      const k = s.clauses.find((x) => x.id === id);
-      if (!k || !shown.has(id)) return k ? ` <span class="bdgap">[${letter.get(id)}]</span>` : "";
-      const t = stitch(s, k, shown, cur, letter);
-      return id === cur ? `<mark>${t}</mark>` : t;
-    });
-  }
+  const low = (w) => String(w || "").toLowerCase().replace(/æ/g, "ae").replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const CASE_W = { NOM: "nominative", GEN: "genitive", DAT: "dative", ACC: "accusative", ABL: "ablative", VOC: "vocative", LOC: "locative" };
+  const quote = (e) => `“${esc(e)}”`;
 
-  // The breakdown panel for sentence s; words: the paragraph's words; step: how many clauses to
-  // show (0 = all)
-  function html(s, words, step) {
-    const seq = order(s);
-    const n = step ? Math.min(step, seq.length) : seq.length;
-    const shown = new Set(seq.slice(0, n).map((x) => x.c.id));
-    const cur = step ? seq[n - 1].c.id : null;
-    const letter = new Map(seq.map((x, i) => [x.c.id, String.fromCharCode(65 + i)]));
-    const depth = new Map(seq.map((x) => [x.c.id, x.depth]));
-    const roleOf = new Map(), clauseOf = new Map();
-    for (const c of s.clauses) {
-      for (const i of c.w) clauseOf.set(i, c.id);
-      for (const [i, r] of Object.entries(c.roles || {})) roleOf.set(+i, r);
+  // The breakdown panel for sentence s. words: the paragraph's words; step: which part to show (0 = a list of
+  // them all). opts.meaning(i): what word i means here, { en, aux, prep } or null (popup.js meaning()), so the panel
+  // and the popup say the same. opts.english: { text, from } a translation, where s has none of its own;
+  // opts.askEnglish: the page has a translation the reader can open, too long to repeat here.
+  function html(s, words, step, opts) {
+    const { meaning = () => null, english, askEnglish } = opts || {};
+    const seq = order(s), many = seq.length > 1;
+    const n = step ? Math.min(step, seq.length) : 0;
+    const bad = new Map(((s.verify || {}).bad || []).map((f) => [f.i, f]));
+    const la = (i) => `<i lang="la">${esc(words[i] || "")}</i>`;
+    // a second way to say the same tense ("or: he has created") waits in the popup
+    const short = (e) => String(e || "").replace(/ \((or: [^)]*|speaking to)\)/g, "").replace(/\((having been|being)\) /g, "");
+    const gloss = (i) => short((meaning(i) || {}).en);
+    const roleWords = (c, r) => c.w.filter((i) => (c.roles || {})[i] === r).sort((a, b) => a - b);
+
+    const about = (i) => `More about ${la(i)}${gloss(i) ? " " + quote(gloss(i)) : ""}`;
+    // what a part adds to the sentence, in plain words
+    function lead({ c }, k) {
+      if (c.kind === "question") return "The question";
+      if (!c.parent) return k === 0 ? "Start here: the main point" : "The next point";
+      if (c.kind === "relative") return c.to === undefined ? "More detail" : about(c.to);
+      if (c.kind === "acc-inf") return "What is said or thought: “that …”";
+      if (c.kind === "abl-abs") return "This sets the scene";
+      const link = roleWords(c, "L").map(gloss).find(Boolean);
+      return link ? `Adds “${esc(link)} …”` : c.to === undefined ? "More detail" : about(c.to);
     }
-    const seen = new Set();
-    const vf = s.verify, okSet = new Set(vf ? vf.ok : []), badSet = new Set(vf ? vf.bad.map((f) => f.i) : []);
-    const rw = (i) => {
-      const r = roleOf.get(i), c = clauseOf.get(i);
-      const on = !step || shown.has(c);
-      return `<span class="bw${r && on ? " r" + r : ""}${on && okSet.has(i) ? " vok" : ""}${on && badSet.has(i) ? " vbad" : ""}${step && c === cur ? " bcur" : ""}${on ? "" : " boff"}"${r && on ? ` title="${ROLE[r]}"` : ""}>${esc(words[i] || "")}</span>`;
-    };
-    // the whole sentence, with each clause other than the main one in brackets
-    const open = new Map(), close = new Map();
-    for (const c of s.clauses) {
-      if (!c.parent) continue;
-      const lo = Math.min(...c.w), hi = Math.max(...c.w);
-      (open.get(lo) || open.set(lo, []).get(lo)).push(c);
-      (close.get(hi) || close.set(hi, []).get(hi)).push(c);
+
+    // Latin words with the meaning of each under it. With a subject word there, the verb's "he/she/it" goes.
+    function tiles(list, cls, hasSubject) {
+      let h = "", after = false; // after: a word like "ex" (out of) stands before, so "by/with/from" goes too
+      for (let k = 0; k < list.length; k++) {
+        const i = list[k], m = meaning(i);
+        let en = m ? short(m.en) : /^\p{Lu}/u.test(words[i] || "") ? "probably a name" : "", la = words[i] || "", flag = bad.has(i);
+        // "facta sunt": two words, one verb
+        const pair = (a) => a !== undefined && m && m.aux && words[a] === m.aux;
+        if (pair(list[k + 1]) && list[k + 1] === i + 1) { la += " " + words[i + 1]; flag = flag || bad.has(i + 1); k++; }
+        else if (list[k + 1] === i + 1 && !(m && m.aux)) {
+          const next = meaning(i + 1);
+          if (next && next.aux && next.aux === words[i]) { la += " " + words[i + 1]; en = short(next.en); flag = flag || bad.has(i + 1); k++; }
+        }
+        if (hasSubject) en = en.replace(/^(he\/she\/it|he|she|it|they) (?=\S)/, "");
+        if (after) en = en.replace(/^(by\/with\/from|to\/for) /, "");
+        after = after || !!(m && m.prep);
+        h += `<span class="bt"><span class="bw${cls ? " r" + cls : ""}${flag ? " vbad" : ""}" lang="la">${esc(la)}</span>${en ? `<span class="bg">${esc(en)}</span>` : ""}</span> `;
+      }
+      return h;
     }
+
+    // one part, taken apart: who, verb, what, then the words left over, kept in the groups they belong to
+    function rows(c) {
+      const left = new Set(c.w), out = [], hasS = roleWords(c, "S").length > 0;
+      const row = (label, body) => out.push(`<div class="br"><dt>${label}</dt><dd>${body}</dd></div>`);
+      for (const [r, label] of ROWS) {
+        let list = roleWords(c, r);
+        if (!list.length) continue;
+        if (c.units && r !== "L") list = c.w.filter((i) => list.includes(i) || (list.includes(c.units[i]) && !(c.roles || {})[i]));
+        // "non" belongs to its verb
+        if (r === "V") list = c.w.filter((i) => list.includes(i) || (/^(non|haud)$/.test(low(words[i])) && list.includes(i + 1)));
+        list = list.filter((i) => left.has(i)).sort((a, b) => a - b);
+        list.forEach((i) => left.delete(i));
+        row(r === "C" && c.where ? "Where or how" : label, tiles(list, r, r === "V" && (hasS || c.kind === "relative")));
+      }
+      const groups = [];
+      for (const i of [...left].sort((a, b) => a - b)) {
+        const g = groups[groups.length - 1];
+        if (g && (c.units ? c.units[g[0]] === c.units[i] : g[g.length - 1] === i - 1)) g.push(i); else groups.push([i]);
+      }
+      if (groups.length) row(out.length ? "Other words" : "Words", groups.map((g) => `<div>${tiles(g)}</div>`).join(""));
+      return `<dl class="bdr">${out.join("")}</dl>`;
+    }
+
+    // what a missing word leaves the reader wondering about
+    function missing(c) {
+      const v = roleWords(c, "V"), has = roleWords(c, "S").length;
+      if (!v.length) return !c.parent && has ? "There is no verb here. Latin often leaves out “is” or “was”." : "";
+      // "nolite putare": not "be unwilling to think"
+      const noli = v.find((i) => /^nolit?e?$/.test(low(words[i])));
+      if (noli !== undefined) return `${la(noli)} with another verb means “do not”.`;
+      const who = !has && c.kind !== "relative" && v.map((i) => gloss(i).match(/^(he\/she\/it|he|she|it|they|we|I|you)\b/)).find(Boolean);
+      return who ? `No word for “${who[1]}” here. The verb’s ending already says it.` : "";
+    }
+
+    const eng = (c) => (c.en ? c.en.replace(/\{\w+\}/g, " … ").replace(/\s+/g, " ").replace(/ ([,.;:])/g, "$1").replace(/(… ?)+/g, "… ").replace(/… ?([,.;:])/g, "…").replace(/^[ ,]+|[ ,.:]+$/g, "") : "");
+    const latin = (c) => c.w.slice().sort((a, b) => a - b).map((i, k, a) => (k && i > a[k - 1] + 1 ? "… " : "") + esc(words[i] || "")).join(" ");
+
+    function part(x, k) {
+      const { c } = x, notes = c.notes || [], seen = new Set();
+      // one tip shows, the rest are folded: a written note, or one that matters most here (c.key), before the general one
+      const all = notes.map((t) => noteHTML(t, seen)), gap = missing(c);
+      if (gap) all.splice(all.length && (c.key || !(s.auto || s.parsed)) ? 1 : 0, 0, gap);
+      const flags = c.w.filter((i) => bad.has(i)).map((i) => bad.get(i));
+      const goes = c.parent && c.to !== undefined ? ` It goes with ${la(c.to)}.` : "";
+      return `<div class="bdc">${many ? `<p class="bdk">${lead(x, k)}</p>` : ""}` +
+        (c.en ? `<p class="bden">${quote(eng(c))}</p>` : "") + rows(c) +
+        (all.length ? `<p class="bdtip">${all[0]}</p>` : "") +
+        (flags.length ? `<p class="bdwarn"><b>⚠ This part may be wrong.</b> It seems to break a grammar rule.</p>` : "") +
+        `<details class="bdmore"><summary>More about the grammar</summary><p>This part is called a ${termButton(KIND_TERM[c.kind] || "clause", KIND[c.kind] || "clause")}.${goes}</p>` +
+        all.slice(1).map((t) => `<p>${t}</p>`).join("") +
+        (flags.length ? `<p>Why it may be wrong: ${flags.map((f) => linkTerms(esc(f.msg.replace(/\b(NOM|GEN|DAT|ACC|ABL|VOC|LOC)\b/g, (x) => CASE_W[x]).replace(/(\w+ive)\/(?=\w)/g, "$1 or ")))).join("; ")}.</p>` : "") + `<p>${termButton("parts", "What do the labels mean?")}</p></details></div>`;
+    }
+
+    // every part in one list; a tap opens it
+    const list = () => `<ol class="bdt">${seq.map((x, k) => `<li><button type="button" data-bdstep="${k + 1}">Part ${k + 1}</button> <span class="bdk">${lead(x, k)}</span>` +
+      `<p class="bdla" lang="la">${latin(x.c)}</p><p class="bden">${x.c.en ? quote(eng(x.c)) : ""}</p></li>`).join("")}</ol>`;
+
+    // the whole sentence, with the part being read marked
+    const cur = new Set(n && many ? seq[n - 1].c.w : []);
     let sent = "";
     for (let i = s.w[0]; i <= s.w[1]; i++) {
-      const o = (open.get(i) || []).sort((a, b) => depth.get(a.id) - depth.get(b.id));
-      for (const c of o) sent += `<span class="bk d${depth.get(c.id) % 4}${step && !shown.has(c.id) ? " boff" : ""}">[<sub>${letter.get(c.id)}</sub></span>`;
-      sent += rw(i);
-      const cl = (close.get(i) || []).sort((a, b) => depth.get(b.id) - depth.get(a.id));
-      for (const c of cl) sent += `<span class="bk d${depth.get(c.id) % 4}${step && !shown.has(c.id) ? " boff" : ""}">]</span>`;
+      const on = cur.has(i);
+      if (on && !cur.has(i - 1)) sent += `<mark>`;
+      sent += esc(words[i] || "");
+      if (on && !cur.has(i + 1)) sent += `</mark>`;
       if (i < s.w[1]) sent += " ";
     }
-    // each clause: what kind it is and what it hangs on, its Latin, its English, notes
-    const items = seq.slice(0, n).map(({ c, depth: d }) => {
-      const par = c.parent && s.clauses.find((x) => x.id === c.parent);
-      const hang = par ? ` <span class="bdon">→ goes with ${c.to === undefined ? "" : `<i>${esc(words[c.to] || "")}</i> in `}${letter.get(par.id)}</span>` : "";
-      const kt = KIND_TERM[c.kind];
-      const lat = c.w.slice().sort((a, b) => a - b).map((i, k, a) => (k && i > a[k - 1] + 1 ? "… " : "") + rw(i)).join(" ");
-      const eng = esc(c.en || "").replace(/\{(\w+)\}/g, (m, id) => letter.has(id) ? ` <span class="bdref">[${letter.get(id)}]</span>` : "").replace(/^[ ,]+|[ ,.]+$/g, "");
-      return `<li class="bdc d${d % 4}${c.id === cur ? " bcur" : ""}" style="margin-left:${d * 18}px">` +
-        `<p class="bdk"><span class="bdl">${letter.get(c.id)}</span> ${kt ? termButton(kt, KIND[c.kind]) : `<b>${esc(KIND[c.kind] || c.kind)}</b>`}${hang}</p>` +
-        `<p class="bdla" lang="la">${lat}</p>${c.en ? `<p class="bden">“${eng}”</p>` : ""}` +
-        // stepping through, only the newest clause keeps its notes, so the page stays short
-        (c.notes && c.notes.length && (!step || c.id === cur) ? `<ul class="bdn">${c.notes.map((x) => `<li>${noteHTML(x, seen)}</li>`).join("")}</ul>` : "") + `</li>`;
-    }).join("");
-    // several main clauses (joined by et, sed) are read one after the other
-    const built = !s.en ? "" : seq.filter((x) => !x.c.parent).map((x) => shown.has(x.c.id) ? (x.c.id === cur ? `<mark>${stitch(s, x.c, shown, cur, letter)}</mark>` : stitch(s, x.c, shown, cur, letter)) : `<span class="bdgap">[${letter.get(x.c.id)}]</span>`).join(" ");
-    const nav = `<div class="bdnav">` +
-      (step ? `<button type="button" data-bdstep="${n - 1}"${n <= 1 ? " disabled" : ""}>‹ Back</button>` +
-        `<span class="bdcount">Step ${n} of ${seq.length}</span>` +
-        (n < seq.length ? `<button type="button" class="bdnext" data-bdstep="${n + 1}">Next ›</button><button type="button" class="bdall" data-bdstep="0">Show all</button>` : `<button type="button" class="bdall" data-bdstep="0">Show it all</button>`)
-        : `<button type="button" data-bdstep="1">Build it up step by step</button>`) + `</div>`;
+    const nav = !many ? "" : `<div class="bdnav">` + (n
+      ? `<button type="button" data-bdstep="${n - 1}"${n <= 1 ? " disabled" : ""}>‹ Back</button>` +
+        `<button type="button" class="bdnext" data-bdstep="${n + 1}"${n >= seq.length ? " disabled" : ""}>Next ›</button>` +
+        `<span class="bdcount">Part ${n} of ${seq.length}</span><button type="button" class="bdall" data-bdstep="0">All parts</button>`
+      : `<button type="button" class="bdnext" data-bdstep="1">Go one part at a time</button>`) + `</div>`;
+    // the translation: folded until the last part, so the Latin can be tried first
+    const tr = s.en ? { text: s.en } : english, end = !n || n === seq.length;
+    const whole = tr && tr.text ? `<details class="bdsoft"${end && many ? " open" : ""}><summary>${s.en ? "The whole sentence in English" : "This verse in English"}</summary><p>${quote(tr.text)}${tr.from ? ` <span class="bdfrom">${esc(tr.from)}</span>` : ""}</p></details>`
+      : askEnglish && end ? `<p class="bdsoft">Want to check yourself? Tap <b>English</b> at the end of the Latin paragraph.</p>` : "";
+    const vf = s.verify;
+    const src = s.auto ? ["Worked out by a computer. It can be wrong.", "No person checked it, and no AI was used. Verba goes by its dictionary, some grammar rules and the commas."]
+      : s.parsed ? [`Worked out by AI. It can be wrong${s.sure ? "" : ", and the AI was unsure here"}.`, `Claude, an AI model, found the parts. No person checked them.${vf && vf.so.length ? ` Rules that use no AI agree on ${vf.ok.length} of ${vf.so.length} subjects and objects.` : ""} ${termButton("checked", "How we check")}`]
+        : ["Written by AI, then checked. It may still have mistakes.", "Claude, an AI model, wrote this one. The word meanings come from Verba’s dictionary."];
     return `<div class="bdh"><b>Sentence breakdown</b><button type="button" class="px" data-bdclose aria-label="Close">×</button></div>` +
-      `<p class="bds" lang="la">${sent}</p>` +
-      `<p class="bdkey"><span class="bw rS">subject</span> <span class="bw rV">verb</span> <span class="bw rO">object</span> <span class="bw rC">complement</span> <span class="bw rL">linking word</span> <span class="bk d1">[ ]</span> a smaller part${vf ? ` <span class="bw vok"></span> passed a second check` : ""} ${termButton("parts", "What are these?")}</p>` +
-      nav + `<ol class="bdt">${items}</ol>` +
-      (!s.en ? "" : step && n < seq.length ? `<p class="bdsofar"><b>So far:</b> “${built}”</p>` : `<p class="bdsoft"><b>Word for word:</b> “${built}”</p><p class="bdsoft"><b>In plain English:</b> “${esc(s.en)}”</p>`) +
-      (step && n < seq.length ? nav : "") +
-      (s.parsed ? `<p class="bdsrc">An AI model (Claude) worked this out and no person checked it. It can be wrong.${s.sure ? "" : " The AI was unsure about this one."} It has no translation.</p>` + verifyHTML(vf, words) : s.auto ? `<p class="bdsrc">Verba worked this out by rule, from its dictionary and the commas. It can be wrong. It has no translation.</p>`
-        : `<p class="bdsrc">An AI model (Claude) wrote this and it was checked. It may still have mistakes.</p>`);
+      `<p class="bds" lang="la">${sent}</p>` + nav + (n ? part(seq[n - 1], n - 1) : list()) + whole +
+      `<details class="bdsrc"><summary>${src[0]}</summary><p>${src[1]}</p></details>`;
   }
 
   // ---------- Breakdowns worked out from the dictionary (no model) ----------
@@ -225,7 +282,6 @@
       };
     }).map((r) => /^seipse$/.test(r.head) ? { ...r, kind: "REFLEX", gender: "X" } : r); // seipsum "himself, itself": any gender, a reflexive
   }
-  const low = (w) => String(w || "").toLowerCase().replace(/æ/g, "ae").replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const CONJ_OPEN = { ut: "ut", uti: "ut", ne: "ut", si: "if", nisi: "if", quia: "quod", quoniam: "quod", cum: "cum", dum: "other", donec: "other",
     postquam: "other", antequam: "other", priusquam: "other", quamvis: "other", quando: "other", sicut: "other", etsi: "if", quatenus: "other", quod: "quod",
     utrum: "question", num: "question" };
@@ -562,46 +618,30 @@
     const ORD = "primum|secundum|tertium|quartum|quintum|sextum|septimum|octavum|nonum|decimum|undecimum|duodecimum";
     function formulaNote() {
       const m = (re) => re.test(lead);
-      if (m(new RegExp(`^ad (${ORD}) sic proceditur`))) return "*Ad … sic proceditur* (“it proceeds thus to the …”) is the fixed phrase that opens each article. The objections come next. [[article|How an article works]].";
-      if (m(/^videtur( ergo| autem)? quod/)) return "*Videtur quod* (“it seems that …”) opens an objection. What comes after *quod* is the claim. [[article|How an article works]].";
-      if (m(/^praeterea/)) return "*Praeterea* (“besides”) adds the next argument.";
-      if (m(/^sed contra/)) return "*Sed contra* (“but on the contrary”) opens the quote against the objections. *est quod* then means “it is (true) that …”. [[article|How an article works]].";
-      if (m(/^respondeo( autem)? dicendum/)) return "*Respondeo dicendum quod* (“I answer that it must be said that …”) opens Aquinas's own answer. *dicendum* is a [[gerundive]], “must be said”, with *est* left out. [[article|How an article works]].";
-      if (m(new RegExp(`^ad (${ORD})( ergo| autem| vero)? dicendum`)) || m(/^ad (primum|secundum|tertium) /) && /dicendum/.test(lead)) return "*Ad … dicendum quod* (“to the …, it must be said that …”) opens the reply to one objection. *dicendum* is a [[gerundive]], “must be said”, with *est* left out. [[article|How an article works]].";
-      if (m(/^utrum/)) return "*Utrum* (“whether”) asks the question of the article. Its verb is [[subjunctive]]. [[article|How an article works]].";
+      if (m(new RegExp(`^ad (${ORD}) sic proceditur`))) return "Every article opens with this line. It only means “here is question number …”. The objections come next. [[article|How an article works]].";
+      if (m(/^videtur( ergo| autem)? quod/)) return "*Videtur quod* (“it seems that …”) opens an objection. Thomas will argue against it later. [[article|How an article works]].";
+      if (m(/^praeterea/)) return "*Praeterea* means “besides”. It adds the next argument.";
+      if (m(/^sed contra/)) return "*Sed contra* means “but on the contrary”. It opens a quote against the objections. [[article|How an article works]].";
+      if (m(/^respondeo( autem)? dicendum/)) return "*Respondeo dicendum quod* opens Aquinas's own answer. Read it as “I answer that …”. [[article|How an article works]].";
+      if (m(new RegExp(`^ad (${ORD})( ergo| autem| vero)? dicendum`)) || m(/^ad (primum|secundum|tertium) /) && /dicendum/.test(lead)) return "This opens the reply to one objection. Read it as “To objection …, I say that …”. [[article|How an article works]].";
+      if (m(/^utrum/)) return "*Utrum* means “whether”. This is the question the article will answer. [[article|How an article works]].";
       return null;
     }
-    // notes, from the readings: what the verb, subject and object are, and the constructions seen
+    // notes: only what the rows of words don't show already
     const W = (i) => `*${words[i]}*`, G = (i) => P(i).en ? ` “${P(i).en.replace(/\s*\(.*?\)\s*/g, " ").trim()}”` : "";
     for (const c of clauses) {
-      const notes = [];
-      const vs = c.verbs;
-      if (c.kind === "relative") notes.push(c.headless ? `${W(c.first)} starts a [[relative]] with nothing before it to describe. Read it as “he who” or “that which”.` : `${W(c.first)}${G(c.first)} starts a [[relative]]. It stands for ${W(c.to)}.`);
-      else if (c.kind === "ut") notes.push(`${W(c.first)} starts an [[ut-clause]]${vs.some((v) => P(v).mood === "SUB") ? ". Its verb is [[subjunctive]]" : vs.length ? ". Its verb is not subjunctive, so here *ut* means “as” or “when”" : ""}.`);
-      else if (c.kind === "quod") notes.push(`${W(c.first)} here means “that” or “because” (a [[quod]])${c.to === undefined ? ". It ties this to the sentence before" : ""}.`);
-      else if (c.kind === "acc-inf") notes.push(`${W(c.sub)}${G(c.sub)} goes with ${W(c.inf)}${G(c.inf)}. Put “that” in front of it in English: it is an [[acc-inf]] after ${W(c.to)}.`);
-      else if (c.kind !== "main") notes.push(`${W(c.first)}${G(c.first)} starts a part that goes with ${c.to !== undefined ? W(c.to) : "the sentence before"}.`);
-      if (vs.length) {
-        const vv = vs.map((v) => c.compound !== undefined && Math.abs(c.compound - v) === 1 ? `*${words[Math.min(v, c.compound)]} ${words[Math.max(v, c.compound)]}*` : W(v) + G(v));
-        notes.push(`${c.kind === "main" && c === clauses[0] ? "Start here: the" : "The"} verb ${vs.length > 1 ? "words are" : "is"} ${vv.join(" and ")}.` +
-          (vs.some((v) => passive(P(v))) ? " It is [[passive]]." : ""));
-      } else notes.push(c.kind === "main" ? "No verb was found here. Latin often leaves out “is” or “was” (*est*, *erat*). Or the verb may come later." : "No verb was found here. Try reusing the verb from the rest of the sentence.");
-      const ss = Object.keys(c.roles).filter((i) => c.roles[i] === "S"), os = Object.keys(c.roles).filter((i) => c.roles[i] === "O");
-      const s = ss[0], o = os[0];
-      const list = (xs) => xs.map((i) => W(+i) + G(+i)).join(" and ");
-      if (s !== undefined && +s !== c.first) notes.push(`Its ${ss.length > 1 ? "subjects" : "subject"} (nominative): ${list(ss)}.`);
-      else if (s === undefined && vs.length && clauses.some((k) => k.parent === c.id && /^(quod|ut|acc-inf)$/.test(k.kind) && vs.includes(k.to))) notes.push(`No subject word. The subject may be the whole “that …” part.`);
-      else if (s === undefined && vs.length) notes.push(`No subject word. The verb's ending says it (“${{ 1: "I/we", 2: "you" }[P(vs[0]).person] || "he, she, it, they"}”), or it is the same as before.`);
-      if (o !== undefined && +o !== c.first) notes.push(`Its ${os.length > 1 ? "objects" : "object"} (accusative): ${list(os)}.`);
+      const notes = [], vs = c.verbs;
+      if (c.kind === "relative" && c.headless) notes.push(`${W(c.first)} has no word before it to describe. Read it as “the one who” or “what”.`);
+      if (c.kind === "ut" && vs.length && !vs.some((v) => P(v).mood === "SUB")) notes.push(`Here ${W(c.first)} probably means “as” or “when”, not “so that”. Its verb is not [[subjunctive]].`), c.key = true;
+      if (c.kind === "acc-inf") notes.push(`Put “that” in front of this part in English. Latin has no word for it here.`);
       for (const i of c.w) {
         const r = P(i);
-        if (r.pos === "V" && r.mood === "INF") notes.push(`${W(i)}${G(i)} is an [[infinitive]]. After a word like “say” or “think”, it may be an [[acc-inf]] (“that …”).`);
-        if (r.pos === "VPAR" && r.tense === "FUT" && r.voice === "PASSIVE") notes.push(`${W(i)} is a [[gerundive]]${G(i)}.`);
-        if (r.pos === "VPAR" && r.case === "ABL" && !govern[at(i)] && c.w.some((j) => j !== i && Math.abs(j - i) <= 3 && /^(N|PRON)$/.test(P(j).pos) && P(j).case === "ABL" && !govern[at(j)])) notes.push(`${W(i)} and the noun next to it are both ablative. They may set the scene, like “with this done”: an [[abl-abs]].`);
+        if (r.pos === "VPAR" && r.tense === "FUT" && r.voice === "PASSIVE") notes.push(`${W(i)}${G(i)}: the *-nd-* in it often means “must be done” or “to be done”. It is a [[gerundive]].`);
+        if (r.pos === "VPAR" && r.case === "ABL" && !govern[at(i)] && c.w.some((j) => j !== i && Math.abs(j - i) <= 3 && /^(N|PRON)$/.test(P(j).pos) && P(j).case === "ABL" && !govern[at(j)])) notes.push(`${W(i)} and the noun next to it may set the scene, like “with this done”. That is an [[abl-abs]].`);
       }
       // the fixed opening of an article of the Summa (see FORMULAS): said first, and once
-      if (c === clauses[0] && c.kind !== "relative") { const f = formulaNote(); if (f) notes.unshift(f); }
-      c.notes = notes.slice(0, 4);
+      if (c === clauses[0] && c.kind !== "relative") { const f = formulaNote(); if (f) { notes.unshift(f); c.key = true; } }
+      c.notes = notes.slice(0, 3);
       delete c.inf; delete c.sub; delete c.verbs; delete c.first; delete c.word; delete c.compound; delete c.headless;
     }
     return { w: [lo, hi], auto: true, clauses };
@@ -673,9 +713,19 @@
         else if (hd === h && (rel === "mark" || rel === "cc")) roles[off + i] = "L";
         else if (o.kind === "relative" && /^(qu|cui)/.test(w(i)) && (pos === "PRON" || pos === "DET")) roles[off + i] = "L";
       }
-      // a verb "to be" with a predicate: the predicate is the complement
-      if (kidsCop(h)) roles[off + h] = "C";
-      return { id: id.get(h), kind: o.kind, ...(o.parent != null ? { parent: id.get(o.parent), to: off + o.to } : {}), w: own.map((i) => off + i), roles };
+      // units: which words belong together, { word: the word they gather round }. "Spiritus Dei" is one
+      // thing, and so is "super faciem abyssi". where: what follows "is" says where or how (apud Deum)
+      const units = {}, core = (i) => /^[SOC]$/.test(roles[off + i] || "");
+      const unit = (i) => {
+        if (i === h || core(i) || roles[off + i]) return i;
+        const p = t[i][0];
+        if (p !== h) return unit(p);
+        return !roles[off + h] || core(h) ? (/^(nmod|amod|det|nummod|flat|appos|acl|conj|case)/.test(t[i][1]) ? h : i) : i;
+      };
+      if (kidsCop(h)) roles[off + h] = "C"; // a verb "to be" with a predicate: the predicate is the complement
+      for (const i of own) units[off + i] = off + unit(i);
+      const where = roles[off + h] === "C" && kids[h].some((k) => t[k][1] === "case");
+      return { id: id.get(h), kind: o.kind, units, ...(where ? { where } : {}), ...(o.parent != null ? { parent: id.get(o.parent), to: off + o.to } : {}), w: own.map((i) => off + i), roles };
     });
     function kidsCop(h) { return kids[h].some((k) => t[k][1] === "cop") && !t[h][1].startsWith("x"); }
     clauses.sort((a, b) => (a.parent ? 1 : 0) - (b.parent ? 1 : 0)); // the main clause first
@@ -698,12 +748,13 @@
     return s;
   }
   // A verse's own notes (verse-meanings.json: { "<word index>": { note, more } }) in the breakdown s: each goes to
-  // its word's clause. A relative clause no longer names the word before it, since the note says what it stands for.
+  // its word's clause, first, where it shows. A relative clause no longer names the word before it, since the note says what it stands for.
   function addNotes(s, places) {
     for (const [i, p] of Object.entries(places || {})) {
       const c = p.note && s.clauses.find((x) => x.w.includes(+i));
       if (!c) continue;
-      c.notes = [...(c.notes || []), p.note, ...(p.more ? [p.more] : [])];
+      c.notes = [p.note, ...(p.more ? [p.more] : []), ...(c.notes || [])];
+      c.key = true;
       if (c.kind === "relative") delete c.to;
     }
     return s;

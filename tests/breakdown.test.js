@@ -199,7 +199,7 @@ test("breakdowns: Summa article formulas, esse as a noun, reflexives, X est Y", 
   assert.deepStrictEqual(a.roles, { Utrum: "L", Deus: "S", sit: "V" });
   a = run("Ad primum sic proceditur.");
   assert.strictEqual(a.roles.proceditur, "V");
-  assert.match(a.notes, /fixed phrase that opens each article/);
+  assert.match(a.notes, /Every article opens with this line/);
   // every term the notes link to exists
   for (const x of ["article", "gerundive"]) assert.ok(B.TERMS[x], x);
   // esse as a noun: the subject of a sentence that starts with it, the object after a preposition
@@ -219,4 +219,20 @@ test("breakdowns: Summa article formulas, esse as a noun, reflexives, X est Y", 
   assert.strictEqual(run("Haec est veritas.").roles.Haec, "S");
   // a noun that is first a noun is no participle with est (actus est …)
   assert.strictEqual(run("Actus est perfectio potentiae.").roles.Actus, "S");
+});
+
+// The panel (html()): one part at a time, each word over its meaning, for a reader who knows no grammar names.
+test("breakdowns: the panel says who, the verb and what, with meanings, and folds the grammar away", () => {
+  const words = ["Spiritus", "Dei", "non", "vidit", "omnem", "hominem"];
+  const s = B.fromParse({ w: [0, 5], t: [[3, "nsubj", "NOUN"], [0, "nmod", "NOUN"], [3, "advmod", "PART"], [-1, "root", "VERB"], [5, "det", "DET"], [3, "obj", "NOUN"]] }, words);
+  const means = ["the spirit", "of God", "not", "he/she/it saw (or: he/she/it has seen)", "every", "the man"];
+  const h = B.html(s, words, 1, { meaning: (i) => ({ en: means[i] }) });
+  const rows = [...h.matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()]);
+  assert.deepStrictEqual(rows, [["Who or what", "Spiritus the spirit Dei of God"], ["Verb", "non not vidit saw"], ["Acts on", "omnem every hominem the man"]]);
+  assert.doesNotMatch(h.replace(/<details.*?<\/details>/g, ""), /clause|nominative|accusative|Next/); // one part: nothing to step through
+  // two words that are one verb share a meaning; with no subject word, the tip says where "he" is
+  const two = B.fromParse({ w: [0, 1], t: [[-1, "root", "VERB"], [0, "aux:pass", "AUX"]] }, ["factus", "est"]);
+  const t = B.html(two, ["factus", "est"], 1, { meaning: (i) => (i ? { en: "is" } : { en: "he was made", aux: "est" }) });
+  assert.match(t, />factus est<\/span><span class="bg">he was made</);
+  assert.match(t, /No word for “he” here/);
 });
