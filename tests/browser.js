@@ -351,17 +351,26 @@ async function main() {
   await check("reader: English shows a verse's translation under it, and hides it again", async (pg) => {
     await pg.goto(BASE + "bible/ps/22/");
     await pg.waitForSelector("#rText .enb");
-    assert(!(await pg.locator("#rText .entr").count()), "English shows before it is asked for");
+    assert(!(await pg.locator("#rText .entr:not([hidden])").count()), "English shows before it is asked for");
     const btn = pg.locator("#rText #v1 .enb");
     await btn.click();
-    await pg.waitForFunction(() => /The Lord ruleth me/.test((document.querySelector("#rText #v1 + .entr") || {}).textContent || ""));
+    await pg.waitForFunction(() => /The Lord ruleth me/.test((document.querySelector("#rText #v1 + .entr:not([hidden])") || {}).textContent || ""));
     assert(await btn.getAttribute("aria-expanded") === "true", "the button doesn't say it is open");
-    assert(await pg.locator("#rText .entr").count() === 1, "more than one verse opened");
+    assert(await pg.locator("#rText .entr:not([hidden])").count() === 1, "more than one verse opened");
     await btn.click();
-    assert(!(await pg.locator("#rText .entr").count()), "the English doesn't hide");
-    // the next chapter has its buttons too
+    assert(!(await pg.locator("#rText .entr:not([hidden])").count()), "the English doesn't hide");
+    // found by the browser's own search (or a link from a search result), it opens and its button says so
+    await pg.evaluate(() => { const e = document.querySelector("#rText #v2 + .entr"); e.dispatchEvent(new Event("beforematch", { bubbles: true })); e.removeAttribute("hidden"); });
+    assert(await pg.locator("#rText #v2 .enb").getAttribute("aria-expanded") === "true", "the button of a verse the browser opened says it is closed");
+    await pg.locator("#rText #v2 .enb").click();
+    assert(!(await pg.locator("#rText .entr:not([hidden])").count()), "the English the browser opened doesn't hide");
+    // hidden, it takes no room
+    assert(await pg.evaluate(() => [...document.querySelectorAll("#rText .entr")].every((e) => e.getBoundingClientRect().height === 0)), "hidden English takes up room");
+    // the next chapter has its buttons too, and its English comes when asked for
     await pg.click("#rNext");
     await pg.waitForSelector('#rText [data-k="23:1"] .enb');
+    await pg.click('#rText [data-k="23:1"] .enb');
+    await pg.waitForFunction(() => /The earth is the Lord/.test((document.querySelector('#rText [data-k="23:1"] + .entr:not([hidden])') || {}).textContent || ""));
     await noSideScroll(pg, "Psalm 23");
   }, { phone: true });
 
@@ -371,9 +380,9 @@ async function main() {
     const btn = pg.locator('#sText [data-k="a3.r"] .enb');
     assert(/^English for article 3, Resp\./.test(await btn.getAttribute("aria-label")), "the button doesn't name its paragraph");
     await btn.click();
-    await pg.waitForFunction(() => /can be proved in five ways/.test((document.querySelector('#sText [data-k="a3.r"] + .entr') || {}).textContent || ""));
+    await pg.waitForFunction(() => /can be proved in five ways/.test((document.querySelector('#sText [data-k="a3.r"] + .entr:not([hidden])') || {}).textContent || ""));
     await btn.click();
-    assert(!(await pg.locator("#sText .entr").count()), "the English doesn't hide");
+    assert(!(await pg.locator("#sText .entr:not([hidden])").count()), "the English doesn't hide");
     await pg.goto(BASE + "summa/suppl/1/");
     await pg.waitForSelector("#sText .w");
     assert(!(await pg.locator("#sText .enb").count()), "the Supplement has buttons but no English");
@@ -382,18 +391,18 @@ async function main() {
   await check("reader: the Confessions show a section's English the same way", async (pg) => {
     await pg.goto(BASE + "confessions/10/");
     await pg.waitForSelector("#cText .enb");
-    assert(!(await pg.locator("#cText .entr").count()), "English shows before it is asked for");
+    assert(!(await pg.locator("#cText .entr:not([hidden])").count()), "English shows before it is asked for");
     const btn = pg.locator("#cText #s38 .enb");
     assert(await btn.getAttribute("aria-label") === "English for section 38", "the button doesn't name its section");
     await btn.click();
-    await pg.waitForFunction(() => /^Too late loved I Thee/.test((document.querySelector("#cText #s38 + .entr") || {}).textContent || ""));
-    assert(await pg.locator("#cText .entr").count() === 1, "more than one section opened");
+    await pg.waitForFunction(() => /^Too late loved I Thee/.test((document.querySelector("#cText #s38 + .entr:not([hidden])") || {}).textContent || ""));
+    assert(await pg.locator("#cText .entr:not([hidden])").count() === 1, "more than one section opened");
     await btn.click();
-    assert(!(await pg.locator("#cText .entr").count()), "the English doesn't hide");
+    assert(!(await pg.locator("#cText .entr:not([hidden])").count()), "the English doesn't hide");
     await pg.click("#cNext");
     await pg.waitForFunction(() => document.getElementById("cText").dataset.book === "11" && document.querySelector("#cText #s1 .enb"));
     await pg.click("#cText #s1 .enb");
-    await pg.waitForFunction(() => /^Lord, since eternity is Thine/.test((document.querySelector("#cText #s1 + .entr") || {}).textContent || ""));
+    await pg.waitForFunction(() => /^Lord, since eternity is Thine/.test((document.querySelector("#cText #s1 + .entr:not([hidden])") || {}).textContent || ""));
     await noSideScroll(pg, "Confessions, book 11");
   }, { phone: true });
 

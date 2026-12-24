@@ -97,12 +97,34 @@ function checkReader(rel, html, paras, marker) {
   if (empty.length > (KNOWN_EMPTY[bucket(rel)] || 0)) fail(`${rel}: paragraphs with no words: ${empty.slice(0, 10).join(", ")}`);
 }
 
+// the English, in the page for search engines: under each paragraph that has one, hidden, word for word
+// as in bible/en/, confessions/en/ and summa/en/
+const englishFiles = new Map();
+function englishOf(rel) {
+  const [text, b, c] = rel.split("/");
+  if (text === "scg" || b === "suppl") return null; // no English yet
+  const f = text === "summa" ? `${text}/en/${b}-${c}.json` : `${text}/en/${b}.json`;
+  if (!englishFiles.has(f)) englishFiles.set(f, T.readJSON(f));
+  const all = Object.entries(englishFiles.get(f));
+  return text === "bible" ? all.filter(([k]) => k.startsWith(c + ":")) : all;
+}
+let englishParas = 0;
+function checkEnglish(rel, html) {
+  const want = englishOf(rel), have = [...html.matchAll(/data-k="([^"]*)"[^>]*>(?:(?!<\/p>)[\s\S])*<\/p><p class="entr" lang="en" hidden="until-found">([^<]*)<\/p>/g)].map((m) => [m[1], m[2]]);
+  if (html.split('class="entr"').length - 1 !== have.length) fail(`${rel}: English that isn't hidden under a paragraph`);
+  const drawn = new Map(have);
+  for (const [k, t] of want || []) if (drawn.get(k) !== T.S.esc(t)) fail(`${rel}: the English of ${k} isn't in the page`);
+  if (have.length !== (want || []).length) fail(`${rel}: ${have.length} paragraphs of English, ${(want || []).length} expected`);
+  if (/ and English/.test(/<title>([^<]*)/.exec(html)[1]) !== !!want) fail(`${rel}: the title is wrong about its English`);
+  englishParas += have.length;
+}
+
 for (const [rel, paras, marker] of expected) {
   if (!exists(rel)) { fail(`missing page ${rel}`); continue; }
   if (!inMap(rel)) fail(`the sitemap doesn't list ${rel}`);
   const html = read(rel);
   checkPage(rel, html);
-  if (marker) checkReader(rel, html, paras, marker);
+  if (marker) { checkReader(rel, html, paras, marker); checkEnglish(rel, html); }
 }
 const known = new Set(expected.map((e) => SITE + e[0]));
 
@@ -165,7 +187,7 @@ console.log(`${size} MB of the 1,000 MB GitHub Pages allows (${parts}); ${mapFil
 if (size > MAX_MB) fail(`the site is ${size} MB; GitHub Pages publishes at most 1,000`);
 else if (size > WARN_MB) console.log(`::warning::The site is ${size} MB of the 1,000 MB GitHub Pages allows (${parts})`);
 
-console.log(`${checked} pages checked (${expected.length} chapters, books, questions and lists, ${words} word pages), ${locs.size} addresses in the sitemap, ${linkTargets.size} link targets`);
+console.log(`${checked} pages checked (${expected.length} chapters, books, questions and lists, ${words} word pages), ${locs.size} addresses in the sitemap, ${linkTargets.size} link targets, ${englishParas} paragraphs of English`);
 if (errors.length) {
   console.error(`\n${errors.length} problems:\n  ${errors.join("\n  ")}`);
   process.exit(1);

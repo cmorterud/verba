@@ -30,6 +30,7 @@ module.exports = {
       const ab = S.SUMMA_AB[part.id] || part.id;
       for (const [q, qTitle] of part.qs) {
         const d = readJSON(`summa/${part.id}/${q}.json`);
+        const english = S.summaHasEnglish(part.id) ? readJSON(`summa/en/${part.id}-${q}.json`) : undefined;
         const p = `summa/${part.id}/${q}/`;
         const heading = S.summaHeading(part, q, d.title || qTitle);
         const arts = d.arts.map((a) => a.title).filter(Boolean);
@@ -42,19 +43,19 @@ module.exports = {
           html: page.summa({
             path: p,
             title: S.title.summa(part, q, d.title || qTitle),
-            description: clip(`Thomas Aquinas, Summa Theologiae ${heading}, in Latin (Leonine edition), every word tappable for its meaning and grammar. ${about}`, 300),
+            description: clip(`Thomas Aquinas, Summa Theologiae ${heading}, in Latin${english ? " and English" : ""}, every Latin word tappable for its meaning. ${about}`, 300),
             h1: heading,
             key: `${part.id}-${q}`,
             parts: partMenu,
             qs: qMenu,
             arts: d.arts.length ? S.summaArtOptions(d) : "",
-            text: S.summaHTML(norm, part.id, q, d),
+            text: S.summaHTML(norm, part.id, q, d, english),
             prev: route(all[k - 1]),
             next: route(all[k + 1]),
             jsonld: [
               {
                 "@context": "https://schema.org", "@type": "Chapter",
-                name: `Summa Theologiae ${heading}`, url: abs(p), inLanguage: "la",
+                name: `Summa Theologiae ${heading}`, url: abs(p), inLanguage: english ? ["la", "en"] : "la",
                 isPartOf: work, isAccessibleForFree: true,
                 hasPart: d.arts.map((a) => ({ "@type": "CreativeWork", name: `${ab}, q. ${q}, a. ${a.n}${a.title ? ": " + a.title : ""}`, url: abs(p) + "#a" + a.n })),
               },
@@ -71,8 +72,8 @@ module.exports = {
       html: page.list({
         path: "summa/",
         tab: "summa",
-        title: "Summa Theologiae in Latin, question by question | Verba",
-        description: "Read St. Thomas Aquinas's Summa Theologiae in Latin (Leonine edition), every part and question, and tap any word for its meaning and grammar in plain English.",
+        title: "Summa Theologiae in Latin and English, question by question | Verba",
+        description: "Read St. Thomas Aquinas's Summa Theologiae in Latin (Leonine edition), every part and question, with an English translation of Parts I to III. Tap any word for its meaning and grammar.",
         h1: "Summa Theologiae in Latin",
         body: `<p class="lead">St. Thomas Aquinas’s big book of questions about God and how to live. Pick a question. Then tap any word to see what it means.</p><p class="note">From the Leonine edition (Rome, 1888 to 1906). A computer read the pages and not every word has been checked, so expect some mistakes.</p>` +
           idx.parts.map((part) => `<h2 class="lh">${esc(part.la)} <span>(${esc(part.en)})</span></h2><ul class="lbooks">${part.qs.map(([q, t]) =>
