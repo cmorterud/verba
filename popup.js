@@ -142,6 +142,28 @@
   const noteLine = (p) => `<p class="pkind">In this verse: ${VerbaBreakdown.noteHTML(p.note)}</p>` +
     (p.more ? `<details class="pwhy"><summary>${esc(p.ask)}</summary><p>${VerbaBreakdown.noteHTML(p.more)}</p></details>` : "");
 
+  // a word's readings (res) with the one that fits its sentence first; here: as popHTML takes it
+  function readAs(res, here) {
+    const { tag, pick } = here || {};
+    let out = tag ? VerbaTags.apply(en, res, tag) : res;
+    if (!tag && pick && pick.pos) out = VerbaCaseCtx.rescore(res, pick.pos, pick.want);
+    return pick ? VerbaCaseCtx.settle(out, pick.cases) : out;
+  }
+  // The meaning at the top of the popup, on its own, for the sentence breakdown: { en, aux, prep }, or null if the
+  // dictionary lacks the word. aux: the form of esse beside it that makes one verb with it ("facta sunt"); prep: it is a preposition
+  function meaning(word, here) {
+    const { nb, job, place } = here || {};
+    const res = readAs(en.analyze(word), here);
+    if (!res.length) return null;
+    const cmp = nb && VerbaLookup.compound(res, nb);
+    if (cmp) return { en: cmp.english, aux: cmp.aux };
+    const g = groupResults(res)[0], it = g.items.slice().sort((a, b) => b.score - a.score)[0];
+    const hw = g.fam ? en.dictionaryForm(g.fam) : headword(it);
+    const own = place && place.mean && !it.u && norm(hw.text.split(/[ ,/]/)[0]) === norm(place.head) ? place.mean : "";
+    const english = L.describe(it, en, own).english.replace(/ \(as the (subject|object)\)$/, "");
+    return { prep: !it.u && it.e.pos === "PREP", en: job && job.j.kind === "prep" ? english.replace(/^(by\/with\/from|to\/for) /, "") : english };
+  }
+
   // canBreak: the word stands in a text, whose sentence can be broken down.
   // here: what the sentence says of the word, or null. It comes from sentence.js popup(): tag, its context tag (tags.js); nb, the words
   // beside it; pick, its part of speech and case by the parse and the cases the marks show; job, what it is doing;
@@ -151,10 +173,7 @@
     // a verse's own note takes the place of the line made from the parse, which would say something else
     const job = place && place.note ? { j: does ? does.j : { kind: "other", parts: [] }, line: noteLine(place) } : does && { j: does.j, line: `<p class="pkind pjob">${VerbaBreakdown.termButton("job", "In this sentence")}${does.sure ? "" : ", probably"}: ${termLinks(does.html)}</p>` };
     let res = en.analyze(word);
-    const top0 = res[0];
-    let tagged = tag ? VerbaTags.apply(en, res, tag) : res;
-    if (!tag && pick && pick.pos) { const r = VerbaCaseCtx.rescore(res, pick.pos, pick.want); if (r !== res) tagged = r; }
-    if (pick) tagged = VerbaCaseCtx.settle(tagged, pick.cases);
+    const top0 = res[0], tagged = readAs(res, here);
     const moved = tagged !== res && !((VerbaTags.isSure(tag) || (pick && !tag)) && VerbaTags.sig(en, tagged[0]) === VerbaTags.sig(en, top0));
     res = tagged;
     const n = norm(word);
@@ -209,6 +228,6 @@
   const setEngine = (e) => { en = e; };
   const setNames = (set) => { names = set; };
   const setExamples = (x) => { EXAMPLES = x; };
-  root.VerbaPopup = { popHTML, saveLabel, setEngine, setNames, setExamples };
+  root.VerbaPopup = { popHTML, meaning, saveLabel, setEngine, setNames, setExamples };
   if (typeof module !== "undefined") module.exports = root.VerbaPopup;
 })(typeof window !== "undefined" ? window : globalThis);

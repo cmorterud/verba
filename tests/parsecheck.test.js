@@ -61,7 +61,7 @@ test("parse checks: grammar breaks are flagged", () => {
     Ioannes 1 nsubj PROPN`), ["two-subj"]);
 });
 
-test("parse checks: the breakdown panel marks subjects and objects the rules also found", () => {
+test("parse checks: the breakdown panel counts what the rules also found, and warns", () => {
   const B = L.B;
   const words = ["Deus", "amat", "hominem"];
   const s = B.fromParse({ w: [0, 2], t: [[1, "nsubj", "NOUN"], [-1, "root", "VERB"], [1, "obj", "NOUN"]] }, words);
@@ -71,6 +71,9 @@ test("parse checks: the breakdown panel marks subjects and objects the rules als
   assert.deepStrictEqual(s.verify.ok, [0]);
   const h = B.html(s, words, 0);
   assert.match(h, /1 of 2 subjects and objects/);
-  assert.match(h, /Probably wrong here/);
-  assert.match(h, /class="bw rS vok"/);
+  // the warning sits on the part it is about, its reason folded away
+  const part = B.html(s, words, 1);
+  assert.match(part, /This part may be wrong/);
+  assert.match(part, /<details class="bdmore">.*Why it may be wrong: test/);
+  assert.match(part, /class="bw rO vbad"/);
 });

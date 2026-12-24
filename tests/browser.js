@@ -350,9 +350,9 @@ async function main() {
     assert(/one word with one meaning/.test(await pg.innerText("#pop .termx")), "“feminine” doesn't open its explanation");
     await noSideScroll(pg, "Matthew 28");
     await pg.click("#pop [data-bdopen]");
-    await pg.click("#rText .bd .bdall");
+    while (!/quæ/.test((await pg.locator("#rText .bds mark").allInnerTexts()).join(" "))) await pg.click("#rText .bd .bdnext");
     const bd = await pg.innerText("#rText .bd");
-    assert(/stands for “day”/.test(bd) && !/goes with Vespere/.test(bd), `breakdown: ${JSON.stringify(bd.slice(0, 600))}`);
+    assert(/stands for “day”/.test(bd) && !/(about|goes with) Vespere/.test(bd), `breakdown: ${JSON.stringify(bd.slice(0, 600))}`);
   }, { phone: true });
 
   await check("reader: on a phone the popup doesn't cover the word or its verse", async (pg) => {
@@ -487,6 +487,7 @@ async function main() {
     const text = await pg.innerText("#rText .bd");
     assert(text.length > 40 && !BROKEN.test(text), `the breakdown shows ${JSON.stringify(text.slice(0, 300))}`);
     assert(await pg.locator("#rText .w.bdsel").count() >= 5, "the sentence's words aren't highlighted");
+    assert(/the word/.test(await pg.innerText("#rText .bd .bdr")), "the words have no meanings under them");
     // step through the panel to its end, checking each step
     for (let i = 0; i < 6; i++) {
       const next = pg.locator("#rText .bd button", { hasText: /Next|next step|Show/i }).first();
@@ -494,7 +495,10 @@ async function main() {
       await next.click();
       const t = await pg.innerText("#rText .bd");
       assert(!BROKEN.test(t), `step ${i + 2}: ${JSON.stringify(t.slice(0, 300))}`);
+      assert(await pg.evaluate(() => !!document.activeElement.closest(".bdnav")), "the keyboard loses its place after a step");
     }
+    await noSideScroll(pg, "the breakdown");
+    await pg.locator("#rText .bd .bdmore summary").click();
     const term = pg.locator("#rText .bd [data-term]").first();
     if (await term.count()) {
       await term.click();

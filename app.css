@@ -340,42 +340,46 @@ footer .fsrc dd{margin:0}
 .bd{display:block;text-indent:0;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 4px 18px #0001;padding:12px 16px 14px;margin:6px 0 22px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15.5px;line-height:1.5;position:relative}
 .bd .px{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;font-size:22px;color:var(--mute);border-radius:8px}
 .bdh{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
-.bds{font-family:Georgia,"Source Serif 4",serif;font-size:19px;line-height:2.05;margin:4px 0 6px}
+.bds{font-family:Georgia,"Source Serif 4",serif;font-size:18px;line-height:1.6;margin:4px 0 8px}
+.bds mark{background:light-dark(#fbe7a6,#5a4714);color:inherit;border-radius:3px;padding:1px 2px}
 .bw{border-radius:3px;padding:0 1px}
 .bw.rS{box-shadow:inset 0 -3px 0 #2f6fd0;color:light-dark(#1d4f9c,#8db8f5)}
 .bw.rV{font-weight:700;color:light-dark(#9b1c1a,#f08a7e)}
 .bw.rO{box-shadow:inset 0 -3px 0 #2e9150;color:light-dark(#1f6b3a,#86d3a0)}
 .bw.rC{box-shadow:inset 0 -3px 0 #b27a12;color:light-dark(#7d560c,#e8b84a)}
 .bw.rL{font-style:italic;color:light-dark(#6c3aa8,#c5a3f0)}
-.bw.boff,.bk.boff{opacity:.7}
-.bk{font-weight:700;font-family:system-ui,sans-serif;font-size:17px}
-.bk sub{font-size:11px;vertical-align:-2px;margin-left:1px}
-.bk.d0{color:light-dark(#2f6fd0,#8db8f5)}.bk.d1{color:light-dark(#c0392b,#f08a7e)}.bk.d2{color:light-dark(#2e7a46,#86d3a0)}.bk.d3{color:light-dark(#7a5008,#e8b84a)}
-.bdkey{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 8px}
-.bdkey .bw{font-size:13px}
-.bdnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
-.bdnav button{min-height:38px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-weight:600;color:var(--ink);font:inherit;font-weight:600}
+.bdnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.bdnav button{min-height:44px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-weight:600;color:var(--ink);font:inherit;font-weight:600}
 .bdnav button:disabled{opacity:.4}
 .bdnav .bdnext{background:var(--red);color:#fff;border-color:var(--red)}
 .bdcount{color:var(--mute);font-size:14px}
-.bdt{list-style:none;padding:0;margin:6px 0}
-.bdc{border-left:4px solid #2f6fd0;padding:4px 0 6px 12px;margin:8px 0}
-.bdc.d1{border-color:#c0392b}.bdc.d2{border-color:#2e9150}.bdc.d3{border-color:#b27a12}
-.bdc.bcur{background:light-dark(#fbf7ec,#221d14);border-radius:0 8px 8px 0}
+/* one part: its rows, "Who or what", "Verb"…, each Latin word over its meaning */
+.bdc{border-left:4px solid var(--gold);padding:2px 0 2px 12px;margin:8px 0}
 .bdk{margin:0;font-weight:600}
-.bdl{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700;margin-right:3px}
-.bdon{font-weight:400;color:var(--mute)}
-.bdla{font-family:Georgia,"Source Serif 4",serif;font-size:18px;margin:3px 0 0}
-.bden{margin:1px 0 2px;color:var(--ink)}
-.bdref{font-size:13px;color:var(--mute);font-weight:600}
-.bdn{margin:4px 0 0;padding-left:18px;color:var(--mute);font-size:14.5px}
-.bdn li{margin:2px 0}
-.bdn i{color:var(--ink)}
-.bdsofar,.bdsoft{margin:8px 0 2px;padding:8px 10px;background:var(--soft);border-radius:8px}
-.bdsofar mark,.bdsoft mark{background:light-dark(#fbe7a6,#5a4714);color:inherit;border-radius:3px}
-.bdgap{color:var(--mute)}
-.bdsrc{font-size:12.5px;color:var(--mute);margin:8px 0 0}
-.bdnav .bdall{background:none;border:0;color:var(--mute);text-decoration:underline;padding:0 4px}
+.bdk i,.bdtip i,.bdmore i{font-family:Georgia,"Source Serif 4",serif}
+.bden{margin:2px 0}
+.bdr{display:block;margin:8px 0}
+.br{display:grid;grid-template-columns:104px 1fr;gap:0 10px;padding:7px 0;border-top:1px solid var(--line)}
+.br dt{font-size:14px;color:var(--mute);padding-top:3px}
+.br dd{margin:0;min-width:0;color:var(--ink)}
+.bt{display:inline-block;vertical-align:top;margin:0 12px 4px 0;max-width:100%}
+.bt .bw{font-family:Georgia,"Source Serif 4",serif;font-size:18px}
+.bg{display:block;font-size:14.5px;line-height:1.35;color:var(--ink)}
+.bdtip{margin:8px 0;padding:8px 10px;background:var(--soft);border-radius:8px}
+.bd summary{cursor:pointer;min-height:28px}
+.bdmore{font-size:14.5px}
+.bdmore summary,.bdsrc summary{color:var(--mute)}
+.bdmore p,.bdsrc p{margin:2px 0 6px}
+.bdt{list-style:none;padding:0;margin:6px 0}
+.bdt li{border-top:1px solid var(--line);padding:9px 0}
+.bdt button{min-height:36px;padding:0 10px;margin-right:4px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-weight:600}
+.bdla{font-family:Georgia,"Source Serif 4",serif;font-size:18px;margin:4px 0 0}
+.bdsoft{margin:8px 0 2px;padding:8px 10px;background:var(--soft);border-radius:8px}
+.bdsoft summary{font-weight:600}
+.bdsoft p{margin:4px 0 0}
+.bdfrom{color:var(--mute);font-size:13.5px}
+.bdsrc{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+.bdnav .bdall{background:none;border:0;color:var(--mute);text-decoration:underline;padding:0}
 /* word list flashcards (cards.js) */
 .cardstats{color:var(--mute);margin:0 0 10px}
 #cardBox .card{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:22px 20px;margin:0 0 14px;text-align:center;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
@@ -386,10 +390,8 @@ footer .fsrc dd{margin:0}
 .cardbtns button{min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--line);background:var(--card)}
 .cardbtns #cardYes,.cardbtns #cardShow{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
 .cardbtns button:hover{border-color:var(--red)}
-.bw.vok::after{content:"✓";font-size:10px;vertical-align:super;margin-left:1px;color:light-dark(#1f6b3a,#86d3a0);font-weight:700}
 .bw.vbad{text-decoration:underline wavy #c0392b;text-underline-offset:4px}
-.bdver,.bdwarn{font-size:12.5px;margin:6px 0 0;line-height:1.45}
-.bdver{color:var(--mute)}
+.bdwarn{font-size:14px;margin:6px 0 0;line-height:1.45}
 .bdwarn{color:light-dark(#8a2a1a,#f2a08f);background:light-dark(#fdf0ec,#3a2420);border-radius:6px;padding:6px 8px}
 
 /* Gender switch (marks.js): a small m / f / n after the word; the noun the open word agrees with is boxed */

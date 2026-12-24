@@ -5,19 +5,19 @@
   {"id":"a","kind":"main","w":[0,1,9,10],
    "en":"The usage of the many{b} has commonly won out{c}.",
    "roles":{"1":"S","10":"V"},
-   "notes":["Start here: the main verb is *obtinuit* “has won out” (perfect). Its subject is *usus* “usage” (nominative).","*Multitudinis* “of the many” is genitive, so it hangs on *usus*: “the usage of the many”."]},
+   "notes":["In everyday English: people agree on how to use this word.","*Multitudinis* means “of the many”. It goes with *usus*: “the usage of the many”.","*Multitudinis* is [[genitive]], the “of” ending."]},
   {"id":"b","kind":"relative","parent":"a","to":1,"w":[2,3,4,5,6,7,8],
    "en":", which the Philosopher judges should be followed in naming things,",
    "roles":{"2":"L","7":"S","8":"V"},
-   "notes":["*quem* “which” is masculine singular because it stands for *usus*; it is accusative because of its job in this clause.","*Philosophus censet* “the Philosopher (Aristotle) judges”. What he judges is reported as an [[acc-inf]]: *quem … sequendum (esse)* “that it is to be followed”; *esse* is left out.","*in rebus nominandis* is a [[gerundive]] phrase: literally “in things to be named”, in English “in naming things”."]},
+   "notes":["“The Philosopher” is Aristotle. Thomas always calls him that.","*sequendum* means “to be followed”. It is a [[gerundive]]. A word is left out after it: *esse* (to be).","*in rebus nominandis* means “in naming things”. *nominandis* is a [[gerundive]] too.","This way of saying what someone thinks is called [[acc-inf]]."]},
   {"id":"c","kind":"ut","parent":"a","to":10,"w":[11,12,13],
    "en":" that those{d} are called wise",
    "roles":{"11":"L","12":"C","13":"V"},
-   "notes":["What has won out? This [[ut-clause]] says: *ut … dicantur* “that they are called”. *dicantur* is [[subjunctive]] because *ut* asks for it, and [[passive]].","*sapientes* “wise” is nominative: it says what they are called, not who is acting.","The subject “those” is not written; the *qui* clause tells who they are."]},
+   "notes":["This says what people agree on: who gets called wise.","*dicantur* means “are called”. It is [[passive]] and [[subjunctive]]. *ut* calls for the subjunctive."]},
   {"id":"d","kind":"relative","parent":"c","to":12,"w":[14,15,16,17,18,19,20,21],
    "en":" who direct things rightly and govern them well",
    "roles":{"14":"S","15":"O","17":"V","19":"O","21":"V"},
-   "notes":["*qui* “who” is the subject of both verbs, *ordinant* “direct” and *gubernant* “govern”, joined by *et*.","*res* “things” and *eas* “them” are the objects (accusative); *eas* points back to *res*."]}
+   "notes":["This says who “those” are.","*eas* (them) points back to *res* (things)."]}
  ]},
 {"w":[22,36],
  "en":"So among the other things people think about the wise man, the Philosopher lays down that it belongs to the wise man to set things in order.",
@@ -25,15 +25,15 @@
   {"id":"a","kind":"main","w":[22,23,24,30,31,32],
    "en":"So, among the other things{b}, it is laid down by the Philosopher{c}.",
    "roles":{"32":"V"},
-   "notes":["The main verb is *ponitur* “is laid down” ([[passive]]). *a Philosopho* “by the Philosopher” names who does it: *a/ab* + ablative with a passive verb.","Its subject is the whole *quod* clause: what is laid down.","*Unde* “so, from which” links this sentence to the one before."]},
+   "notes":["*ponitur* means “it is laid down”. By whom? *a Philosopho*: “by the Philosopher”, Aristotle.","The verb is [[passive]]. With a passive verb, *a* or *ab* means “by”.","*Unde* means “so”. It ties this sentence to the last one."]},
   {"id":"b","kind":"relative","parent":"a","to":24,"w":[25,26,27,28,29],
    "en":" which people conceive about the wise man",
    "roles":{"25":"L","26":"S","29":"V"},
-   "notes":["*quae* “which” is neuter plural, like *alia* “other things”, and the object of *concipiunt*."]},
+   "notes":["*quae* means “which”. It points back to *alia* (other things)."]},
   {"id":"c","kind":"quod","parent":"a","to":32,"w":[33,34,35,36],
    "en":" that it is the wise man's part to put things in order",
    "roles":{"33":"L","35":"V","36":"S"},
-   "notes":["*sapientis est* + infinitive: “it is the mark (or job) of a wise man to …”. The genitive *sapientis* says whose it is.","The [[infinitive]] *ordinare* “to order” is the subject of *est*."]}
+   "notes":["*sapientis est* means “it is the wise man’s job”.","Word for word it is “it is of the wise man”. *sapientis* is [[genitive]], the “of” ending.","*ordinare* (to put in order) is an [[infinitive]]. Here it is what the sentence is about."]}
  ]},
 {"w":[37,50],
  "en":"Now for all things that are directed to an end, the rule by which they are governed and ordered must be taken from that end.",
@@ -41,10 +41,10 @@
   {"id":"a","kind":"main","w":[38,49,50],
    "en":"Now it is necessary{b}.",
    "roles":{"50":"V","49":"C"},
-   "notes":["Read the end first: *necesse est* “it is necessary”. What is necessary comes before it, as an [[acc-inf]].","*autem* “now, but” only links this sentence to the last one."]},
+   "notes":["This main point comes at the very end of the Latin. Read it first: “it is necessary”.","*autem* means “now” here. It only ties this sentence to the last one."]},
   {"id":"b","kind":"acc-inf","parent":"a","to":49,"w":[37,39,40,41,42,43,44,45,46,47,48],
    "en":" that the rule of government and order of all things ordered to an end be taken from the end",
    "roles":{"45":"S","48":"V"},
-   "notes":["The verb is the [[infinitive]] *sumi* “to be taken” ([[passive]]); its subject is the accusative *regulam* “the rule”.","*gubernationis et ordinis* “of governing and of order” are genitives on *regulam*.","*Omnium … ordinatorum ad finem* “of all things ordered to an end”: a perfect [[participle]] used as a noun, in the genitive."]}
+   "notes":["This says what is necessary. In everyday English: the goal sets the rules.","*sumi* means “to be taken”. It is a [[passive]] [[infinitive]].","The first words all mean “of”: “of all things ordered to an end”. They go with *regulam* (the rule).","This pattern is called [[acc-inf]]."]}
  ]}
 ]}
