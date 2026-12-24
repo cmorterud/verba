@@ -700,7 +700,7 @@ def changes(rev):
     toks, layout = tokens_of_print(words, struct["left_out_lines"])
     books = load(os.path.join(ROOT, TEXT_DIR, "books.json"))
     manifest = load(os.path.join(ROOT, "sources", SRC, "scan-manifest.json"))
-    page = manifest["scan"]["items"][0]["item_url"] + "/page/n{}/mode/1up"
+    page = manifest["scan"]["items"][0]["item_url"] + "#page/leaf{}/mode/1up"
     counts, spelling, wording = Counter(), Counter(), []
     total_old = total_new = equal = 0
     by_kind = defaultdict(list)

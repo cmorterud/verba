@@ -46,6 +46,20 @@
     return unpack(JSON.parse(text));
   }
 
-  root.VerbaScanMap = { pack, unpack, load };
+  // A leaf of a scan at the library: its volume (for a scan of several), the address that opens it
+  // there, and what to call it. That is the number printed on the page, where it is known
+  // (sources/page-numbers.json), otherwise the number of the page image.
+  function page(scan, leaf) {
+    const vol = scan.volumes ? scan.volumes[Math.floor(leaf / scan.leaf_base)] : null, src = vol || scan;
+    const n = vol ? leaf % scan.leaf_base : leaf;
+    const run = (src.page_numbers || []).find(([first, last]) => n >= first && n <= last);
+    return {
+      vol,
+      url: scan.page_url.replace("{item}", src.item).replace("{leaf}", n),
+      label: (vol ? "tome " + vol.tomus + ", " : "") + (run ? "page " + (run[2] + n - run[0]) : "page image " + n),
+    };
+  }
+
+  root.VerbaScanMap = { pack, unpack, load, page };
   if (typeof module !== "undefined") module.exports = root.VerbaScanMap;
 })(typeof window !== "undefined" ? window : globalThis);

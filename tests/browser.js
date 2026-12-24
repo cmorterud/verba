@@ -276,7 +276,7 @@ async function main() {
       if (!(await pg.locator("#pop .pscan[open]").count())) await pg.click("#pop .pscan summary");
       await pg.waitForSelector("#pop .sprim .scrop img", { state: "attached", timeout: 15000 });
       const n = await pg.locator("#pop .sprim, #pop .salt").count(), text = await pg.innerText("#pop .pscan");
-      assert(n === copies && /page image \d+/.test(text), `${url}: ${n} of ${copies} copies: ${JSON.stringify(text.slice(0, 300))}`);
+      assert(n === copies && (text.match(/page \d+/g) || []).length === copies, `${url}: ${n} of ${copies} copies: ${JSON.stringify(text.slice(0, 300))}`);
     }
   });
 

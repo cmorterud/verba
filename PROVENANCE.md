@@ -283,6 +283,8 @@ the page the word was read from with the word boxed, the edition and the library
 a link to the whole page at the Internet Archive, and the same spot in the other scans of
 the edition ("Other copies"), each marked as agreeing or reading the word differently.
 Where the OCR's reading was changed by a logged rule, the popup says so.
+The link names the page by the number printed on it (`sources/page-numbers.json`: the
+Archive's own page numbers, checked against page images).
 
 - `tools/ocr/scan_map.py` lines up the site's words with each scan's OCR (the
   same alignment the OCR checks use) and writes `confessions/scan/index.json` (the scans, primary

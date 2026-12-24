@@ -1,0 +1,30 @@
+{
+  "about": "The page number printed on each leaf of the scans, by Internet Archive item: runs of [first leaf, last leaf, the number printed on the first]. From the Archive's own reader (2026-12-24). Where it gives no number (all of sanctithomaeaqui0013unse, and stretches of five others) the run was filled in. Pages at the start, middle and end of the runs were then read on the page images by Claude, filled stretches included. Leaves in no run have no number recorded.",
+  "items": {
+    "bibliasacravulga00helzuoft": [[25, 1232, 1]],
+    "biblia_sacra_vulgatae_etitionis_1914": [[23, 1230, 1]],
+    "saureliiaugustin00augu": [[27, 314, 1]],
+    "saureliiaugustin0000carh": [[27, 314, 1]],
+    "operaomniaiussui04thom": [[23, 521, 5]],
+    "operaomniaiussu05thom": [[13, 399, 3], [402, 588, 390]],
+    "operaomniaiussui06thom": [[17, 476, 5]],
+    "operaomniaiussui07thom": [[11, 363, 3]],
+    "operaomniaiussui08thom": [[53, 454, 5]],
+    "operaomniaiussui09thom": [[35, 519, 3]],
+    "operaomniaiussui10thom": [[45, 595, 3]],
+    "operaomniaiussui11thom": [[61, 604, 5]],
+    "operaomniaiussui12thom": [[27, 362, 3], [463, 716, 3]],
+    "thomaeaquinatis0004leon": [[27, 525, 5]],
+    "operaomniaiussui5thom": [[3, 576, 3]],
+    "thomaeaquinatis0006leon": [[19, 478, 5]],
+    "thomaeaquinatis0000leon": [[13, 365, 3]],
+    "sanctithomaeaqui0000vari": [[51, 452, 5]],
+    "sanctithomaeaqui0011unse_g8y2": [[61, 604, 5]],
+    "sanctithomaeaqui0011unse": [[27, 362, 3], [463, 716, 3]],
+    "sanctithomaeaqui0005unse": [[13, 586, 3]],
+    "operaomniaiussui13thom": [[77, 674, 3]],
+    "ilide.info-sancti-thomae-aquinatis-doctoris-angelici-opera-omnia-iussu-impensaqu": [[58, 529, 3]],
+    "sanctithomaeaqui0015unse": [[57, 353, 3]],
+    "sanctithomaeaqui0013unse": [[75, 672, 3]]
+  }
+}
