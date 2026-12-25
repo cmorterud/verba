@@ -1,5 +1,5 @@
 {
-  "about": "The few places where the popup needs a word of its own: <text>/<book>, verse, the word's index in the verse. word: as printed; head: its dictionary word; why: the source. Then either mean: the meaning to show there, where the dictionary's first one misleads; or note, ask and more: what to say in place of what the parse says the word stands for, a question, and its folded-away answer (marked up like a breakdown's notes: breakdown.js). The sentence breakdown shows the note too. Tested by tests/verse-meanings.test.js.",
+  "about": "The few places where the popup needs a word of its own: <text>/<book>, verse, the word's index in the verse. word: as printed; head: its dictionary word; why: the source. Then either mean: the meaning to show there, where the dictionary's first one misleads; or note, ask and more: what to say in place of what the parse says the word stands for, a question, and its folded-away answer (a list where it needs more than one paragraph; marked up like a breakdown's notes: breakdown.js). The sentence breakdown shows the note too. Tested by tests/verse-meanings.test.js.",
   "places": {
     "bible/mt": {
       "28:1": {
@@ -20,6 +20,33 @@
           "head": "abeo",
           "mean": "walk",
           "why": "Douay-Rheims: hath not walked in the counsel of the ungodly"
+        }
+      }
+    },
+    "bible/rom": {
+      "5:12": {
+        "1": {
+          "word": "sicut",
+          "head": "sicut",
+          "note": "*Sicut* (just as) starts a comparison: “just as sin came in through one man …”. Many readers think Paul breaks off and doesn’t finish it in this verse.",
+          "ask": "So where is the other half?",
+          "more": [
+            "Probably in verse 18. Paul starts again there, and this time he gives both halves: *sicut … sic et …*, “just as … so also …”.",
+            "Some think it is already in this verse: *et ita*, “and so death passed to everyone”. Verba’s breakdown reads it that way."
+          ],
+          "why": "The Vulgate's own verse 18 (Igitur sicut ... sic et). Commentaries collected at biblehub.com/commentaries/romans/5-12.htm take the verse as broken off and resumed in verse 18; others take et ita (Greek: kai houtos) as the second half"
+        },
+        "22": {
+          "word": "quo",
+          "head": "qui",
+          "note": "*In quo* is a famous puzzle. Is it “in whom” (Adam), “in which” (sin) or “because”? People still disagree.",
+          "ask": "Why are there three answers?",
+          "more": [
+            "“In whom”: Saint Augustine read it this way. He took it to mean that everyone sinned in Adam, the “one man” of this verse. The Douay-Rheims, an old English Bible, also has “in whom”.",
+            "“In which”: *quo* can also be [[forms-gender|neuter]], like *peccatum* (sin). It can’t point to *mors* (death), because *mors* is feminine.",
+            "“Because”: Paul wrote in Greek, and *in quo* translates his words *eph’ hō*. Many Bibles today translate them as “because all sinned”. The Catholic Church’s newer Latin Bible, the Nova Vulgata, has *eo quod* (because) here instead of *in quo*."
+          ],
+          "why": "Augustine, Against Two Letters of the Pelagians 4.7 (Nicene and Post-Nicene Fathers, first series, vol. 5, pp. 419-420, archive.org selectlibraryofn05auguuoft): weighs Adam, sin and death, and settles on Adam. Douay-Rheims: in whom all have sinned. NIV, ESV, CSB, NKJV: because all sinned. Nova Vulgata: eo quod omnes peccaverunt, as the Latin Catechism of the Catholic Church, 402, also quotes it"
         }
       }
     }

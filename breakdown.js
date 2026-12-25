@@ -748,14 +748,14 @@
     return s;
   }
   // A verse's own notes (verse-meanings.json: { "<word index>": { note, more } }) in the breakdown s: each goes to
-  // its word's clause, first, where it shows. A relative clause no longer names the word before it, since the note says what it stands for.
+  // its word's clause, first, where it shows. The clause of a relative word (qui, quo) no longer names the word before it, since the note says what it stands for.
   function addNotes(s, places) {
     for (const [i, p] of Object.entries(places || {})) {
       const c = p.note && s.clauses.find((x) => x.w.includes(+i));
       if (!c) continue;
-      c.notes = [p.note, ...(p.more ? [p.more] : []), ...(c.notes || [])];
+      c.notes = [p.note, ...[].concat(p.more || []), ...(c.notes || [])];
       c.key = true;
-      if (c.kind === "relative") delete c.to;
+      if (c.kind === "relative" || /^(qu|cui)/i.test(p.word)) delete c.to;
     }
     return s;
   }
