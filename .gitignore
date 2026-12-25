@@ -13,6 +13,8 @@ ocr/*/[0-9][0-9][0-9][0-9][0-9].json
 ocr/*/[0-9][0-9][0-9][0-9][0-9][0-9].json
 ocr/*/[0-9][0-9][0-9][0-9][0-9][0-9][0-9].json
 ocr/*/words.json
+# (the prayers' few pages are small enough to keep here)
+!ocr/prayers*/words.json
 ocr/*/words-raw.json
 ocr/*/grammar.json
 ocr/*/crosscheck*.json

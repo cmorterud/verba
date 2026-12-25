@@ -76,7 +76,7 @@
     const from = norm(hw.text.split(/[ ,/]/)[0]) !== norm(word);
     const usual = here && mean.split(/[;,]/)[0];
     return `<p class="pbig">“${esc(english)}”</p>` +
-      (here ? `<p class="pkind">This word usually means “${esc(usual)}”. In this verse, “${esc(here)}” fits better.</p>` : "") +
+      (here ? `<p class="pkind">This word usually means “${esc(usual)}”. Here, “${esc(here)}” fits better.</p>` : "") +
       (job ? job.line : "") +
       `<p class="pkind"><b>${termLinks(esc(special ? special : (hw.note || "").split(",")[0]))}</b>${special ? ` <span class="pg">(${SPECIAL_W[special]})</span>` : ""}${termLinks(kindLinks(esc(special ? " · from a " + (hw.note || "") : (hw.note || "").split(",").slice(1).map((x) => "," + x).join(""))))}</p>` +
       (gram ? `<p class="pkind">${termLinks(esc(gram))}${caseNote}</p>` : "") +
@@ -139,7 +139,7 @@
     return `<button type="button" class="psave" data-save="${esc(hw.text)}" data-pos="${esc(POS_W[e.pos] || "")}" data-gloss="${esc(VerbaCards.shorten(mean))}" aria-pressed="${on}" aria-label="Save ${esc(hw.text.split(",")[0])} to your flashcards">${saveLabel(on)}</button>`;
   }
 
-  const noteLine = (p) => `<p class="pkind">In this verse: ${VerbaBreakdown.noteHTML(p.note)}</p>` +
+  const noteLine = (p) => `<p class="pkind">Here: ${VerbaBreakdown.noteHTML(p.note)}</p>` +
     (p.more ? `<details class="pwhy"><summary>${esc(p.ask)}</summary><p>${VerbaBreakdown.noteHTML(p.more)}</p></details>` : "");
 
   // a word's readings (res) with the one that fits its sentence first; here: as popHTML takes it

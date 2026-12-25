@@ -8,7 +8,7 @@
 //     gap           what else stands between a word and the next (true: they are not neighbors); punct if left out
 //     pieces        the paragraph's parses, bible/parse/<book>.json: [{ w: [first, last], t: [[head, rel, pos], ...] }]
 //     tags          its context tags { "<word index>": signature } (tags.js)
-//     markTags      the case marks always go by the tags (the Summas, whose tags were reviewed). Elsewhere the marks
+//     markTags      the case marks always go by the tags (the Summas and the prayers, whose tags were reviewed). Elsewhere the marks
 //                   alone are right more often (tools/parsecheck/cases.js --tags), and a tag counts only where
 //                   nothing else in the sentence speaks
 //   para.mark(i)    what the marks show: describe()'s answer (marks.js)
@@ -26,6 +26,7 @@ const Marks = need("VerbaMarks", "./marks.js");
 const Breakdown = need("VerbaBreakdown", "./breakdown.js");
 const Ctx = need("VerbaCaseCtx", "./casectx.js");
 const Job = need("VerbaJob", "./job.js");
+const Tags = need("VerbaTags", "./tags.js");
 
 function read(en, { words, punct, gap = punct, pieces, tags, markTags }) {
   tags = tags || {};
@@ -47,10 +48,21 @@ function read(en, { words, punct, gap = punct, pieces, tags, markTags }) {
       i = hi + 1;
     }
   } catch (e) { want.fill(null); pos.fill(null); prep.fill(null); }
+  // where every word has a sure tag (the prayers), the tag is the case, better than a rule; a preposition goes with the next word it can govern
+  if (markTags) {
+    const gram = words.map((_, i) => (Tags.isSure(tags[i]) ? Tags.named(tags[i]).split("|") : null));
+    const cn = (i) => { const m = gram[i] && /^(NOM|GEN|DAT|ACC|ABL|VOC) ([SPX])/.exec(gram[i][2]); return m && { c: [m[1]], n: m[2] === "X" ? null : [m[2]] }; };
+    for (let i = 0; i < n; i++) {
+      if (cn(i)) want[i] = cn(i);
+      if (gram[i] && gram[i][1] === "PREP") for (let j = i + 1; j < n && j < i + 4; j++) if (cn(j) && /ACC|ABL/.test(cn(j).c)) { prep[i] = { c: cn(j).c, n: null }; pos[i] = "ADP"; break; }
+    }
+  }
 
   // the words just after and before, with nothing between them; .before: the one before that
   // ("facta sunt" is one verb; in "facta sunt intellecta" sunt goes with facta)
   function neighbors(i) {
+    // a sure tag that isn't a participle: the word stands by itself (sim beatus: "may I be blessed", not "I may have been blessed")
+    if (Tags.isSure(tags[i]) && Tags.named(tags[i]).split("|")[1] !== "VPAR") return null;
     const nb = [i + 1 < n && !gap[i] ? words[i + 1] : "", i > 0 && !gap[i - 1] ? words[i - 1] : ""];
     nb.before = nb[1] && i > 1 && !gap[i - 2] ? words[i - 2] : "";
     return nb;

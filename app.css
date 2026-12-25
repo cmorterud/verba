@@ -124,6 +124,7 @@ table.cmp{width:auto;min-width:min(100%,520px)}
 table.cmp th{white-space:nowrap;padding-right:16px}
 table.cmp tr.cur td,table.cmp tr.cur th{background:var(--soft);font-weight:700}
 .note{font-size:15px;color:var(--mute);margin:6px 0}
+#vPrayers .note a{color:var(--gold-t)}
 .more{background:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;color:var(--ink)}
 details.forms{margin:8px 0 4px}
 details.forms>summary{cursor:pointer;font-weight:600;color:var(--gold-t);min-height:40px;display:flex;align-items:center}
@@ -236,6 +237,9 @@ table.guide td,table.guide th{white-space:normal}
 .rtext .rsum{font-family:"Source Sans 3",sans-serif;font-size:15px;font-style:italic;color:var(--mute);margin:0 0 18px;line-height:1.5}
 .rtext .chhd{font-family:Cinzel,"Times New Roman",serif;font-size:18px;color:var(--red-t);margin:24px 0 4px;scroll-margin-top:80px}
 :root:not([data-theme=light]) .rtext .chhd{color:light-dark(var(--red),#f08a7e)}
+.rtext .pabout{font-family:"Source Sans 3",sans-serif;font-size:16px;color:var(--mute);margin:0 0 14px;line-height:1.5}
+#pText .lbl{display:inline;margin:0 6px 0 0}
+#pText .poem{padding-left:4px}
 .rtext .chsub{font-family:"Source Sans 3",sans-serif;font-size:15px;font-style:italic;color:var(--mute);margin:0 0 10px;line-height:1.45}
 .w{cursor:pointer;border-radius:3px}
 .w:hover{background:var(--soft)}

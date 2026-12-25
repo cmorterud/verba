@@ -1,5 +1,5 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-// The site's four texts as the readers draw them: every paragraph (verse, section, article part,
+// The site's five texts as the readers draw them: every paragraph (verse, section, article part,
 // paragraph) with the key the reader gives it (data-k) and the number of tappable words in it,
 // counted by site.js itself, so the tests and the scan maps count words the way the page does.
 "use strict";
@@ -17,7 +17,7 @@ function words(t) {
 }
 
 // Each text: { name, books: [{ id, paras: [{ k, t }], ... }] }. `book` is the name the scan maps
-// use for the file (bible/scan/<source>/<book>.json): a Bible book, a Confessions book, a Summa
+// use for the file (bible/scan/<source>/<book>.json): a Bible book, a Confessions book, a prayer, a Summa
 // question (<part>-<q>), a Contra Gentiles chapter (<book>-<ch>).
 function bible(readJSON) {
   const index = readJSON("bible/books.json");
@@ -42,6 +42,14 @@ function confessions(readJSON) {
     return { id: b.id, entry: b, data: d, paras };
   });
   return { name: "confessions", index, books };
+}
+function prayers(readJSON) {
+  const index = readJSON("prayers/index.json");
+  const books = index.map((entry) => {
+    const d = readJSON(`prayers/${entry.id}.json`);
+    return { id: entry.id, entry, data: d, paras: d.lines.map(([n, t]) => ({ k: String(n), t })) };
+  });
+  return { name: "prayers", index, books };
 }
 function summa(readJSON) {
   const index = readJSON("summa/index.json");
@@ -70,7 +78,7 @@ function scg(readJSON) {
   return { name: "scg", index, books };
 }
 
-const LOADERS = { bible, confessions, summa, scg };
+const LOADERS = { bible, confessions, prayers, summa, scg };
 const cache = new Map();
 function load(name) {
   if (!cache.has(name)) cache.set(name, LOADERS[name](readJSON));

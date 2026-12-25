@@ -8,6 +8,11 @@
 const BOOKS = {
   bible: [["The whole Bible", 1914, "bibliasacravulga00helzuoft", 5, "MCMXIV"]],
   confessions: [["All 13 books", 1837, "saureliiaugustin00augu", 7]],
+  prayers: [["All 13 prayers", 1896, "AManualOfPrayersCatholicLaity", 8]],
+  // the second books, which check the Latin
+  prayersBreviary: [["A Roman Breviary, for 8 of the prayers", 1888, "p2breviariumroma00cathuoft", 9, "MDCCCLXXXVIII"]],
+  prayersMissal: [["A Roman Missal, for 3 of them", 1889, "missaleromanumex1889cath", 7, "MDCCCLXXXIX"]],
+  prayersRaccolta: [["The Raccolta, an official prayer collection, for 2 of them", 1878, "TheRaccolta1878", 7]],
   summa: [
     ["Part I, questions 1 to 49", 1888, "operaomniaiussui04thom", 7, "MDCCCLXXXVIII"],
     ["Part I, questions 50 to 119", 1889, "operaomniaiussu05thom", 9, "MDCCCLXXXIX"],
@@ -29,6 +34,7 @@ const BOOKS = {
     ["Printed in Baltimore (the year is near the bottom, after “Copyright”)", 1914, "holybibletransla00balt", 6],
   ],
   confessionsEn: [["All 13 books", 1838, "confessionsofsau00auguuoft", 9, "MDCCCXXXVIII"]],
+  prayersEn: [["All 13 prayers", 1896, "AManualOfPrayersCatholicLaity", 8]], // the same book: Latin and English side by side
   summaEn: [
     ["Part I, questions 1 to 26", 1920, "summatheologicao011thom", 9],
     ["Part I, questions 27 to 49", 1921, "summatheologicao0002unse", 9],
@@ -63,8 +69,8 @@ function row(name, key) {
 const table = (caption, rows) => `<table class="pdtab"><caption>${caption}</caption>
 <thead><tr><th scope="col">Text</th><th scope="col">Printed</th><th scope="col">Photo of the year</th></tr></thead>
 <tbody>${rows.join("\n")}</tbody></table>`;
-const volumes = (title, key) => `<details class="forms"><summary>${title}: all ${BOOKS[key].length} books</summary>
-<ul>${BOOKS[key].map((b) => `<li>${b[0]}: <a href="${photo(b)}">${b[1]}${b[4] ? ` (${b[4]})` : ""}</a></li>`).join("\n")}</ul></details>`;
+const volumes = (title, ...keys) => `<details class="forms"><summary>${title}: all ${keys.flatMap((k) => BOOKS[k]).length} books</summary>
+<ul>${keys.flatMap((k) => BOOKS[k]).map((b) => `<li>${b[0]}: <a href="${photo(b)}">${b[1]}${b[4] ? ` (${b[4]})` : ""}</a></li>`).join("\n")}</ul></details>`;
 
 const BODY = `<div class="prose">
 <p class="lead"><b>Yes, in the United States.</b> Every text you read here was printed in a book that is now out of copyright. “Public domain” means that nobody owns it: anyone may copy it and share it.</p>
@@ -73,23 +79,25 @@ const BODY = `<div class="prose">
 <p>So you only need to know one thing: what year was the book printed?</p>
 <h2 class="lh">Check the years yourself</h2>
 <p>Tap a link. You see a photo of a page in the old book, with its year near the bottom. Some books write the year in Roman numerals, like MCMXIV for 1914.</p>
-${table("Latin", [row("Bible", "bible"), row("Confessions", "confessions"), row("Summa", "summa"), row("Contra Gentiles", "scg")])}
-${table("English", [row("Bible", "bibleEn"), row("Confessions", "confessionsEn"), row("Summa", "summaEn")])}
+${table("Latin", [row("Bible", "bible"), row("Confessions", "confessions"), row("Prayers", "prayers"), row("Summa", "summa"), row("Contra Gentiles", "scg")])}
+${table("English", [row("Bible", "bibleEn"), row("Confessions", "confessionsEn"), row("Prayers", "prayersEn"), row("Summa", "summaEn")])}
 <p>Some texts have several books. The table shows the newest one. If that one is old enough, they all are.</p>
 <p>To see every book, tap a line below. Its list opens.</p>
+${volumes("Prayers", "prayers", "prayersBreviary", "prayersMissal", "prayersRaccolta")}
 ${volumes("Summa in Latin", "summa")}
 ${volumes("Contra Gentiles in Latin", "scg")}
 ${volumes("Bible in English", "bibleEn")}
 ${volumes("Summa in English", "summaEn")}
 <h2 class="lh">Are these really the words in those books?</h2>
 <p><b>Latin:</b> yes. A computer read them from photos of the books. You can check any word: tap it while you read, then tap “See it on the printed page”.</p>
-<p><b>English:</b> it took one more step. We started from copies that volunteers had typed. Then we compared them with the old books:</p>
+<p><b>Prayers:</b> the Latin and the English are printed side by side in one book, a prayer book from 1896. Three other old books have the same Latin prayers. We checked the Latin against them too.</p>
+<p><b>English of the other texts:</b> it took one more step. We started from copies that volunteers had typed. Then we compared them with the old books:</p>
 <ul>
 <li><b>Bible:</b> the typed copy doesn't say which book it came from. It matches the old printed Bibles closely, and we fixed the slips we found.</li>
 <li><b>Confessions:</b> it matches the book of 1838 almost word for word.</li>
 <li><b>Summa:</b> the typed copy followed a newer book. We changed its words back to those of the old books.</li>
 </ul>
-<p>Every change is <a href="https://github.com/cmorterud/verba/blob/main/tools/english/README.md">written down here</a>. That page is long and technical.</p>
+<p>Every change to those three is <a href="https://github.com/cmorterud/verba/blob/main/tools/english/README.md">written down here</a>. That page is long and technical.</p>
 <h2 class="lh">Doesn't it depend on when the author died?</h2>
 <p><b>Not in the US, for books this old.</b> There, the year the book came out decides.</p>
 <p>In many other countries it does. In Britain and the European Union, copyright usually lasts until 70 years after the author's death. A translator counts as an author too.</p>
@@ -98,6 +106,8 @@ ${volumes("Summa in English", "summaEn")}
 <ul>
 <li><b>Confessions in English:</b> out of copyright under that rule too. The translator, E. B. Pusey, died in 1882.</li>
 <li><b>Bible in English:</b> the same. The translation was finished by 1610, and Richard Challoner, who revised it, died in 1781.</li>
+<li><b>Prayers in Latin:</b> the words are centuries old.</li>
+<li><b>Prayers in English: we haven't settled this.</b> The book doesn't name the translators.</li>
 <li><b>Bible in Latin:</b> the same. The editor, Michael Hetzenauer, died in 1928.</li>
 <li><b>Confessions in Latin:</b> the book is from 1837. We haven't looked up when its editor died.</li>
 <li><b>Summa in English: we haven't settled this.</b> The books don't name the translators. They only say “Fathers of the English Dominican Province”.</li>
@@ -109,7 +119,7 @@ ${volumes("Summa in English", "summaEn")}
 <h2 class="lh">Good to know</h2>
 <p>This page shows what we checked. It is not legal advice.</p>
 <p>See a mistake? Email <a href="mailto:contact@verbalatin.org">contact@verbalatin.org</a>.</p>
-<p class="note">Years checked on the photos: December 23, 2026.</p>
+<p class="note">Years checked on the photos: December 23 and 25, 2026.</p>
 </div>`;
 
 module.exports = {

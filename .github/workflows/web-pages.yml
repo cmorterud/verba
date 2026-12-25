@@ -19,7 +19,7 @@ on:
         description: "Folder under sources/ whose pages to copy"
         required: true
       text:
-        description: "Only the pages this text's popup uses (summa, scg, bible, confessions); empty: every page"
+        description: "Only the pages this text's popup uses (summa, scg, bible, confessions, prayers); empty: every page"
         default: ""
       format:
         description: "Image format. The site's popup shows the AVIF copies"

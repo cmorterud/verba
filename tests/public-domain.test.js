@@ -17,7 +17,7 @@ test("public domain: every book is older than 1931, and its Roman numerals say t
   }
 });
 test("public domain: the Latin books are the scans the texts were read from, at their title pages", () => {
-  const SOURCES = { bible: "vulgate/scan-manifest", confessions: "confessions-1837/manifest", summa: "aquinas-st/scan-manifest", scg: "aquinas-scg/scan-manifest" };
+  const SOURCES = { bible: "vulgate/scan-manifest", confessions: "confessions-1837/manifest", prayers: "prayers/manifest", prayersBreviary: "prayers-breviary/manifest", prayersMissal: "prayers-missal/manifest", prayersRaccolta: "prayers-raccolta/manifest", summa: "aquinas-st/scan-manifest", scg: "aquinas-scg/scan-manifest" };
   for (const [key, file] of Object.entries(SOURCES)) {
     const m = JSON.parse(src(`sources/${file}.json`));
     const items = m.scan.volumes || [m.scan.identifier];

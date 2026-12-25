@@ -12,15 +12,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- seo: tools/site/build.js writes each generated page's own title, description, links and data here -->
 <title>Verba: Latin dictionary</title>
-<meta name="description" content="Look up any Latin word in any form and see what it means, what form it is, and what that form means in plain English. Read the Latin Vulgate Bible, St. Augustine's Confessions and St. Thomas Aquinas's Summa word by word, from scans of the printed editions.">
+<meta name="description" content="Look up any Latin word in any form and see what it means, what form it is, and what that form means in plain English. Read the Latin Vulgate Bible, old prayers, St. Augustine's Confessions and St. Thomas Aquinas's Summa word by word, from scans of the printed editions.">
 <link rel="canonical" href="https://verbalatin.org/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Verba: Latin dictionary and Bible reader">
 <meta property="og:description" content="Look up any Latin word in any form, with plain-English grammar explanations, and read the Latin Bible, Augustine and Aquinas word by word.">
 <meta property="og:url" content="https://verbalatin.org/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Verba","alternateName":"Verba: Latin dictionary","url":"https://verbalatin.org/","inLanguage":"en","description":"A Latin-to-English dictionary that understands every form of a word, with the Latin Vulgate Bible, St. Augustine's Confessions and St. Thomas Aquinas's Summa Theologiae and Summa contra Gentiles to read word by word."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Verba","alternateName":"Verba: Latin dictionary","url":"https://verbalatin.org/","inLanguage":"en","description":"A Latin-to-English dictionary that understands every form of a word, with the Latin Vulgate Bible, traditional prayers, St. Augustine's Confessions and St. Thomas Aquinas's Summa Theologiae and Summa contra Gentiles to read word by word."}</script>
 <!-- /seo -->
-<meta name="claude:search" content="A Latin to English dictionary that parses any inflected Latin word, such as estis or amavit, and explains its grammar in plain English with a rough literal translation. Type without macrons or a Latin keyboard; misspellings get did-you-mean suggestions, and an English-to-Latin search is included. A Declensions tab charts all five noun declensions and the adjective patterns with endings highlighted, an ending finder shows every case an ending like -ibus can be, a Bible reader shows the full Latin Vulgate where tapping any word opens an inline lookup, a Confessions reader presents St. Augustine's Confessiones with tap-to-look-up, Summa and Contra Gentiles readers present St. Thomas Aquinas's Summa Theologiae and Summa contra Gentiles the same way, and a Bible check reports which words of the Latin Vulgate the dictionary recognizes. Pompeian red header with Roman capitals over white cards, like a study grammar.">
+<meta name="claude:search" content="A Latin to English dictionary that parses any inflected Latin word, such as estis or amavit, and explains its grammar in plain English with a rough literal translation. Type without macrons or a Latin keyboard; misspellings get did-you-mean suggestions, and an English-to-Latin search is included. A Declensions tab charts all five noun declensions and the adjective patterns with endings highlighted, an ending finder shows every case an ending like -ibus can be, a Bible reader shows the full Latin Vulgate where tapping any word opens an inline lookup, a Prayers tab has thirteen traditional prayers and hymns such as the Pater noster and Ave Maria in Latin and English, a Confessions reader presents St. Augustine's Confessiones with tap-to-look-up, Summa and Contra Gentiles readers present St. Thomas Aquinas's Summa Theologiae and Summa contra Gentiles the same way, and a Bible check reports which words of the Latin Vulgate the dictionary recognizes. Pompeian red header with Roman capitals over white cards, like a study grammar.">
 <meta name="theme-color" content="#9b1c1a">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -46,6 +46,7 @@
       <button type="button" data-view="dict" aria-current="page">Dictionary</button>
       <button type="button" data-view="start">Start here</button>
       <button type="button" data-view="read">Bible</button>
+      <button type="button" data-view="prayers">Prayers</button>
       <button type="button" data-view="conf">Confessions</button>
       <button type="button" data-view="summa">Summa</button>
       <button type="button" data-view="scg">Contra Gentiles</button>
@@ -108,6 +109,27 @@
           <li><b>How it was read:</b> a computer read the page images (with a program called Tesseract). A reviewer checked each doubtful word against the page. We also compared a second scan, printed in 1886 from the same plates. Every change is logged. <a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the text was made and checked</a>.</li>
           <li><b>Spelling and chapters</b> are the 1837 book’s. The small section numbers are not in that book. They are the usual ones, from Migne’s <i>Patrologia Latina</i>.</li>
           <li><b>The English:</b> E. B. Pusey’s translation (Oxford, 1838). It is in the public domain (<a href="https://github.com/cmorterud/verba/blob/main/tools/english/README.md#the-english-beside-the-confessions">source</a>).</li>
+        </ul></details>
+    </div>
+    <div id="vPrayers" hidden>
+      <div class="rbar">
+        <label class="sr" for="pBook">Prayer</label><select id="pBook"></select>
+        <span class="rnav"><button type="button" id="pPrev">‹ Prev<span class="sr"> prayer</span></button><button type="button" id="pNext">Next<span class="sr"> prayer</span> ›</button></span>
+      </div>
+      <p class="rhint">Tap any word to see what it means. Tap “English” to check a whole line.</p>
+      <h2 class="vh" id="pTitle"></h2>
+      <div id="pText" class="rtext" lang="la" aria-live="polite"></div>
+      <nav class="rfoot" aria-label="Prayers"><a id="pPrev2" rel="prev">‹ Previous prayer</a><a id="pNext2" rel="next">Next prayer ›</a></nav>
+      <p class="note"><b>Three more prayers are in the Bible.</b> <a href="bible/lc/1/#v46">Mary’s song</a> (the Magnificat), <a href="bible/lc/1/#v68">Zechariah’s song</a> (the Benedictus) and <a href="bible/lc/2/#v29">Simeon’s song</a> (the Nunc dimittis).</p>
+      <p class="note"><b>About this text.</b> The Latin and the English both come from one Catholic prayer book, printed in 1896. Tap a word, then “See it on the printed page”, to check it.</p>
+      <details class="forms"><summary>More about this text</summary>
+        <ul class="note rules">
+          <li><b>The book:</b> <i>A Manual of Prayers for the Use of the Catholic Laity</i> (New York, 1896). It prints Latin and English side by side. It is in the public domain. <a href="https://archive.org/details/AManualOfPrayersCatholicLaity">See the scan</a> of Harvard’s copy.</li>
+          <li><b>How it was read:</b> Claude, an AI model, read each prayer from photos of the pages. A computer read the same pages again with another program (Tesseract). Wherever the two differed, Claude looked at the photo again. Every such word is logged. <a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md#the-prayers">How the text was made and checked</a>.</li>
+          <li><b>The second book:</b> we compared each prayer’s Latin with another old book. They are a <a href="https://archive.org/details/p2breviariumroma00cathuoft">Roman Breviary</a> (1888), a <a href="https://archive.org/details/missaleromanumex1889cath">Roman Missal</a> (1889) and <a href="https://archive.org/details/TheRaccolta1878">The Raccolta</a> (1878). A few words differ. The popup shows where.</li>
+          <li><b>What is left out:</b> small crosses, the stars that tell a choir where to pause, and directions such as “kneel here”.</li>
+          <li><b>Line numbers</b> just count the lines. They are not in the book.</li>
+          <li><b>V. and R.</b> are the book’s own. V. is the leader’s line. R. is everyone’s answer.</li>
         </ul></details>
     </div>
     <div id="vSumma" hidden>
@@ -205,13 +227,14 @@
     <dl class="fsrc">
       <dt>Bible</dt><dd>Clementine Vulgate, ed. Hetzenauer (Ratisbon and Rome: Pustet, 1914). <a href="https://archive.org/details/bibliasacravulga00helzuoft">Scan</a>. Verses placed with the <a href="https://vulsearch.sourceforge.net/">Clementine Vulgate Project</a>'s text.</dd>
       <dt>Confessions</dt><dd>St. Augustine, <i>Confessiones</i> (Leipzig: Tauchnitz, 1837). <a href="https://archive.org/details/saureliiaugustin00augu">Scan</a></dd>
+      <dt>Prayers</dt><dd><i>A Manual of Prayers for the Use of the Catholic Laity</i> (New York, 1896). <a href="https://archive.org/details/AManualOfPrayersCatholicLaity">Scan</a></dd>
       <dt>Summa</dt><dd>St. Thomas Aquinas, <i>Summa Theologiae</i>, Leonine edition (Rome, 1888 to 1906). Scans of tomes <a href="https://archive.org/details/operaomniaiussui04thom">IV</a> <a href="https://archive.org/details/operaomniaiussu05thom">V</a> <a href="https://archive.org/details/operaomniaiussui06thom">VI</a> <a href="https://archive.org/details/operaomniaiussui07thom">VII</a> <a href="https://archive.org/details/operaomniaiussui08thom">VIII</a> <a href="https://archive.org/details/operaomniaiussui09thom">IX</a> <a href="https://archive.org/details/operaomniaiussui10thom">X</a> <a href="https://archive.org/details/operaomniaiussui11thom">XI</a> <a href="https://archive.org/details/operaomniaiussui12thom">XII</a></dd>
       <dt>Contra Gentiles</dt><dd>St. Thomas Aquinas, <i>Summa contra Gentiles</i>, Leonine edition (Rome, 1918 to 1930). Scans of tomes <a href="https://archive.org/details/operaomniaiussui13thom">XIII</a> <a href="https://archive.org/details/ilide.info-sancti-thomae-aquinatis-doctoris-angelici-opera-omnia-iussu-impensaqu">XIV</a> <a href="https://archive.org/details/sanctithomaeaqui0015unse">XV</a></dd>
     </dl>
     <p class="fnote"><a href="https://github.com/cmorterud/verba/blob/main/PROVENANCE.md">How the texts were made</a> · <a href="https://github.com/cmorterud/verba/issues">Report a mistake</a> · <a href="https://github.com/cmorterud/verba/blob/main/ACCESSIBILITY.md">Accessibility</a> · <a href="privacy/">Privacy</a></p>
     <p class="fnote">Verba is an independent project, not an official Catholic Church site.</p>
     <p class="fnote fsmall">The English meanings are rough, word-for-word guides. Dictionary: Whitaker's <a href="https://github.com/mk270/whitakers-words">WORDS</a> (<a href="https://github.com/cmorterud/verba/blob/main/WHITAKER-LICENCE.txt">free-use licence</a>). Code: <a href="https://github.com/cmorterud/verba">GitHub</a>, <a href="https://github.com/cmorterud/verba/blob/main/LICENSE">GPLv3</a>.</p>
-    <p class="fnote fsmall">Browse: <a href="bible/">Bible</a> · <a href="confessions/">Confessions</a> · <a href="summa/">Summa</a> · <a href="scg/">Contra Gentiles</a> · <a href="words/">Dictionary A to Z</a></p>
+    <p class="fnote fsmall">Browse: <a href="bible/">Bible</a> · <a href="prayers/">Prayers</a> · <a href="confessions/">Confessions</a> · <a href="summa/">Summa</a> · <a href="scg/">Contra Gentiles</a> · <a href="words/">Dictionary A to Z</a></p>
     <p class="fnote fsmall">Tools: <a href="#endings" data-view="end">Ending finder</a> · <a href="#bible-check" data-view="bible">Bible check</a> · <a href="#declensions" data-view="decl">Grammar guide</a></p>
   </div>
 </footer>

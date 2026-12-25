@@ -1,0 +1,7 @@
+{
+"about": "Where each prayer is printed: [leaf, x0, y0, x1, y1] on the page images, in reading order. Read by tools/prayers/read.py.",
+"not_here": {"salve-regina": [7, 8]},
+"prayers": {
+"angelus": {"la": [[216, 250, 2060, 1080, 3150], [217, 265, 1060, 1080, 2130]]},
+"salve-regina": {"la": [[228, 255, 870, 1065, 2015]]}
+}}

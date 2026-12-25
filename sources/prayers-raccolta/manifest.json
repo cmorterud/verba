@@ -1,0 +1,60 @@
+{
+ "id": "prayers-raccolta",
+ "edition": {
+  "work": "The Raccolta",
+  "title": "The Raccolta; or, Collection of Prayers and Good Works, to which the Sovereign Pontiffs have attached Holy Indulgences. Published by order of His Holiness, Pope Pius IX.",
+  "place": "Woodstock, Maryland (Woodstock College)",
+  "year": 1878,
+  "note": "The year is on the copyright page (leaf 7): entered 1878 by Charles Piccirillo.",
+  "public_domain": "Published 1878: public domain in the United States (published before 1931)."
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "identifier": "TheRaccolta1878",
+  "item_url": "https://archive.org/details/TheRaccolta1878",
+  "title": "The raccolta; or, Collection of prayers and good works, to which the sovereign pontiffs have attached holy indulgences",
+  "volume": null,
+  "date": "1878",
+  "digitized_by": "Union Theological Seminary, New York",
+  "page_images": {
+   "file": "TheRaccolta1878_jp2.zip",
+   "md5": "ea99fd7ff590fa944eb98ff6399003a6",
+   "sha1": "7c094ecab0070fba94357fa99451fdfbdc2a51d8",
+   "size": "285749537"
+  }
+ },
+ "mirror_base": null,
+ "find": {
+  "note": "A second book for the Angelus and the Salve Regina."
+ },
+ "pages": [
+  {
+   "leaf": 7,
+   "role": "title",
+   "file": "TheRaccolta1878_0007.jp2",
+   "url": "https://archive.org/download/TheRaccolta1878/TheRaccolta1878_jp2.zip/TheRaccolta1878_jp2/TheRaccolta1878_0007.jp2",
+   "sha256": "fb9a19661bbc52f2210f1a45860528e995bc4068343d5035bfd5dde72a7e3623"
+  },
+  {
+   "leaf": 216,
+   "role": "text",
+   "file": "TheRaccolta1878_0216.jp2",
+   "url": "https://archive.org/download/TheRaccolta1878/TheRaccolta1878_jp2.zip/TheRaccolta1878_jp2/TheRaccolta1878_0216.jp2",
+   "sha256": "a05f70037b45ec9db29ddcdf4d666f63e879af5e0cd3cb694fc03ca0d6e306bc"
+  },
+  {
+   "leaf": 217,
+   "role": "text",
+   "file": "TheRaccolta1878_0217.jp2",
+   "url": "https://archive.org/download/TheRaccolta1878/TheRaccolta1878_jp2.zip/TheRaccolta1878_jp2/TheRaccolta1878_0217.jp2",
+   "sha256": "8a9f90c95b46acddc653c55d46730314b84e1b73e94d6a263255ee27a58afce7"
+  },
+  {
+   "leaf": 228,
+   "role": "text",
+   "file": "TheRaccolta1878_0228.jp2",
+   "url": "https://archive.org/download/TheRaccolta1878/TheRaccolta1878_jp2.zip/TheRaccolta1878_jp2/TheRaccolta1878_0228.jp2",
+   "sha256": "f9c8ec5132104181ac3cdba95203f1b7f68edbacc5613ef9380495542857e7c9"
+  }
+ ]
+}

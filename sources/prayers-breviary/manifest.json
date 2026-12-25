@@ -1,0 +1,88 @@
+{
+ "id": "prayers-breviary",
+ "edition": {
+  "work": "Breviarium Romanum, Pars Verna",
+  "title": "Breviarium Romanum ex decreto sacrosancti Concilii Tridentini restitutum, S. Pii V. Pontificis Maximi jussu editum, Clementis VIII., Urbani VIII. et Leonis XIII. auctoritate recognitum. Editio prima post typicam",
+  "place": "Ratisbon, New York and Cincinnati (Pustet)",
+  "year": 1888,
+  "note": "The year is on the title page (leaf 9), as MDCCCLXXXVIII.",
+  "public_domain": "Published 1888: public domain in the United States (published before 1931)."
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "identifier": "p2breviariumroma00cathuoft",
+  "item_url": "https://archive.org/details/p2breviariumroma00cathuoft",
+  "title": "Breviarium romanum ex decreto sacrosancti Concilii tridentini restitutum",
+  "volume": "Pars verna",
+  "date": "1888",
+  "digitized_by": "Kelly Library, University of Toronto",
+  "page_images": {
+   "file": "p2breviariumroma00cathuoft_jp2.zip",
+   "md5": "9690227926f2d3083dea743bd70ead0a",
+   "sha1": "838ca134378dea4f68ccdd57d4fdbcc0d71d42ee",
+   "size": "456312135"
+  }
+ },
+ "mirror_base": null,
+ "find": {
+  "note": "A second book for eight of the prayers."
+ },
+ "pages": [
+  {
+   "leaf": 9,
+   "role": "title",
+   "file": "p2breviariumroma00cathuoft_0009.jp2",
+   "url": "https://archive.org/download/p2breviariumroma00cathuoft/p2breviariumroma00cathuoft_jp2.zip/p2breviariumroma00cathuoft_jp2/p2breviariumroma00cathuoft_0009.jp2",
+   "sha256": "d85df0bca8eafbaef6265df6f8332b719f5038c8963ae6ee857f4e90b6dbfaa4"
+  },
+  {
+   "leaf": 29,
+   "role": "text",
+   "file": "p2breviariumroma00cathuoft_0029.jp2",
+   "url": "https://archive.org/download/p2breviariumroma00cathuoft/p2breviariumroma00cathuoft_jp2.zip/p2breviariumroma00cathuoft_jp2/p2breviariumroma00cathuoft_0029.jp2",
+   "sha256": "1406827a1ee5f7ea95bfa3513bec8371cdfa67da3eace327133c1c3b250667a9"
+  },
+  {
+   "leaf": 30,
+   "role": "text",
+   "file": "p2breviariumroma00cathuoft_0030.jp2",
+   "url": "https://archive.org/download/p2breviariumroma00cathuoft/p2breviariumroma00cathuoft_jp2.zip/p2breviariumroma00cathuoft_jp2/p2breviariumroma00cathuoft_0030.jp2",
+   "sha256": "cf693caa775027035399750db22d09fc4e45d9e4fdbb9156d23f00dedd9b490d"
+  },
+  {
+   "leaf": 43,
+   "role": "text",
+   "file": "p2breviariumroma00cathuoft_0043.jp2",
+   "url": "https://archive.org/download/p2breviariumroma00cathuoft/p2breviariumroma00cathuoft_jp2.zip/p2breviariumroma00cathuoft_jp2/p2breviariumroma00cathuoft_0043.jp2",
+   "sha256": "0649318518e0eb58c6314b3426132f178c960ece88b487a718cb9864c3656776"
+  },
+  {
+   "leaf": 53,
+   "role": "text",
+   "file": "p2breviariumroma00cathuoft_0053.jp2",
+   "url": "https://archive.org/download/p2breviariumroma00cathuoft/p2breviariumroma00cathuoft_jp2.zip/p2breviariumroma00cathuoft_jp2/p2breviariumroma00cathuoft_0053.jp2",
+   "sha256": "f52c829e2df162c54ee0ef053823aa3357233160f5038f319ef40f9664d719d7"
+  },
+  {
+   "leaf": 382,
+   "role": "text",
+   "file": "p2breviariumroma00cathuoft_0382.jp2",
+   "url": "https://archive.org/download/p2breviariumroma00cathuoft/p2breviariumroma00cathuoft_jp2.zip/p2breviariumroma00cathuoft_jp2/p2breviariumroma00cathuoft_0382.jp2",
+   "sha256": "38b87ac5d71d4dce6f4f64fa577ee0ace14ac5a8db66390ba3164440875f43d2"
+  },
+  {
+   "leaf": 812,
+   "role": "text",
+   "file": "p2breviariumroma00cathuoft_0812.jp2",
+   "url": "https://archive.org/download/p2breviariumroma00cathuoft/p2breviariumroma00cathuoft_jp2.zip/p2breviariumroma00cathuoft_jp2/p2breviariumroma00cathuoft_0812.jp2",
+   "sha256": "58693dcbf413c2743c142405e3038121cef7efeb908088ba5b6d2b56288f1582"
+  },
+  {
+   "leaf": 813,
+   "role": "text",
+   "file": "p2breviariumroma00cathuoft_0813.jp2",
+   "url": "https://archive.org/download/p2breviariumroma00cathuoft/p2breviariumroma00cathuoft_jp2.zip/p2breviariumroma00cathuoft_jp2/p2breviariumroma00cathuoft_0813.jp2",
+   "sha256": "7b6252b94d93ec12d57e83ecc4266505a27970b472ab3a8438579b83963337f5"
+  }
+ ]
+}

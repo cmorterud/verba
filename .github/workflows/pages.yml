@@ -46,6 +46,7 @@ jobs:
             assets
             bible
             confessions
+            prayers
             summa
             scg
             tools
@@ -100,6 +101,7 @@ jobs:
             assets
             bible
             confessions
+            prayers
             summa
             scg
             tools

@@ -1,0 +1,10 @@
+{
+"about": "Words the OCR read differently from what this book prints, each read again on the page image (2026-12-25). prayer, line and word say which word of sources/prayers/text.json it is (words counted from 0); lang en: the English column. reading: what the page prints. Used by tools/prayers/build.py.",
+"corrections": [
+{"prayer": "angelus", "line": 2, "word": 5, "ocr": "4ve", "reading": "Ave", "leaf": 216, "bbox": [438, 2371, 541, 2420], "by": "Claude (read from the page image)"},
+{"prayer": "angelus", "line": 4, "word": 5, "ocr": "FV", "reading": "Ave", "leaf": 216, "bbox": [438, 2770, 548, 2828], "by": "Claude (read from the page image)"},
+{"prayer": "angelus", "line": 4, "word": 6, "ocr": "", "reading": "Maria", "leaf": 216, "bbox": [567, 2770, 762, 2828], "by": "Claude (read from the page image)"},
+{"prayer": "angelus", "line": 4, "word": 7, "ocr": "", "reading": "etc", "leaf": 216, "bbox": [783, 2775, 876, 2826], "by": "Claude (read from the page image)"},
+{"prayer": "angelus", "line": 6, "word": 5, "ocr": "Marta", "reading": "Maria", "leaf": 216, "bbox": [576, 3084, 766, 3141], "by": "Claude (read from the page image)"},
+{"prayer": "angelus", "line": 7, "word": 3, "ocr": "qugæsumus", "reading": "quæsumus", "leaf": 217, "bbox": [886, 1213, 1031, 1269], "by": "Claude (read from the page image)"}
+]}

@@ -21,12 +21,14 @@ const big = (html) => /<p class="pbig">(.*?)<\/p>/.exec(html)[1];
 
 test("each place holds the word it names, and its popup shows the note", () => {
   for (const [file, verses] of Object.entries(places)) {
-    const book = require(path.join(ROOT, file + ".json"));
+    const [name, id] = file.split("/"), book = T.load(name).books.find((b) => b.id === id);
+    // the prayers' tags say which reading each word has (prayers/tags/); the popup needs them to find the word's meaning
+    const tags = name === "prayers" ? require(path.join(ROOT, "prayers/tags", id + ".json")) : {};
     for (const [k, words] of Object.entries(verses)) {
-      const [ch, v] = k.split(":").map(Number), text = book.ch[ch - 1].find((x) => x[0] === v)[1];
+      const text = book.paras.find((p) => p.k === k).t;
       for (const [i, m] of Object.entries(words)) {
         assert.equal(T.words(text)[i], m.word, `${file} ${k} word ${i}`);
-        const html = P.popHTML(m.word, { place: m }, true);
+        const html = P.popHTML(m.word, { tag: (tags[k] || {})[i], place: m }, true);
         assert.ok(m.mean || m.note, `${file} ${k} ${m.word}: nothing to show`);
         if (m.mean) assert.ok(html.includes(`“${m.mean}” fits better`), `${file} ${k} ${m.word}`);
         if (m.note) assert.ok(html.includes(B.noteHTML(m.note)), `${file} ${k} ${m.word}`);
