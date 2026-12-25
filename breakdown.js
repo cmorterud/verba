@@ -107,9 +107,10 @@
       return termButton(t, t);
     });
   }
-  // a note's markup: *latin* in italics, [[term]] or [[term|label]] as a term button
+  // a note's markup: *latin* in italics, [[term]] or [[term|label]] as a term button, [words](https://...) as a link
   const noteHTML = (s, seen) => linkTerms(noteMarkup(s), seen);
-  const noteMarkup = (s) => esc(s).replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, k, l) => termButton(k, l)).replace(/\*([^*]+)\*/g, "<i>$1</i>");
+  const noteMarkup = (s) => esc(s).replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, k, l) => termButton(k, l))
+    .replace(/\[([^\]]+)\]\((https:[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*([^*]+)\*/g, "<i>$1</i>");
 
   // The sentence that word i of a paragraph's breakdowns is in
   const sentenceAt = (list, i) => (list || []).find((s) => i >= s.w[0] && i <= s.w[1]) || null;
@@ -748,14 +749,14 @@
     return s;
   }
   // A verse's own notes (verse-meanings.json: { "<word index>": { note, more } }) in the breakdown s: each goes to
-  // its word's clause, first, where it shows. A relative clause no longer names the word before it, since the note says what it stands for.
+  // its word's clause, first, where it shows. The clause of a relative word (qui, quo) no longer names the word before it, since the note says what it stands for.
   function addNotes(s, places) {
     for (const [i, p] of Object.entries(places || {})) {
       const c = p.note && s.clauses.find((x) => x.w.includes(+i));
       if (!c) continue;
-      c.notes = [p.note, ...(p.more ? [p.more] : []), ...(c.notes || [])];
+      c.notes = [p.note, ...[].concat(p.more || []), ...(c.notes || [])];
       c.key = true;
-      if (c.kind === "relative") delete c.to;
+      if (c.kind === "relative" || /^(qu|cui)/i.test(p.word)) delete c.to;
     }
     return s;
   }

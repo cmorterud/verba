@@ -436,7 +436,7 @@ The "English" button under a paragraph shows the translation by the Fathers of t
 
 The line in the popup such as "the object of existimate" (`job.js`) is worded by rule from the same AI-made parses that pick the word's reading (`bible/parse/`, 39 books). No person has checked them. The line is left out where the word's form can't do that job. Books without a parse show no line.
 
-In a few verses the parse's answer misleads, and a note written by Claude takes its place (`verse-meanings.json`, which names each note's source). So far that is *quæ* in Matthew 28:1.
+In a few verses the parse's answer misleads, and a note written by Claude takes its place (`verse-meanings.json`, which names each note's source). So far that is *quæ* in Matthew 28:1, and *sicut* and *in quo* in Romans 5:12. The Romans note quotes two words of the Nova Vulgata (*eo quod*), which is under copyright; the verse itself stays as the 1914 book prints it.
 
 ## The fonts
 

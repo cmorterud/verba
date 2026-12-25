@@ -140,7 +140,7 @@
   }
 
   const noteLine = (p) => `<p class="pkind">Here: ${VerbaBreakdown.noteHTML(p.note)}</p>` +
-    (p.more ? `<details class="pwhy"><summary>${esc(p.ask)}</summary><p>${VerbaBreakdown.noteHTML(p.more)}</p></details>` : "");
+    (p.more ? `<details class="pwhy"><summary>${esc(p.ask)}</summary>${[].concat(p.more).map((t) => `<p>${VerbaBreakdown.noteHTML(t)}</p>`).join("")}</details>` : "");
 
   // a word's readings (res) with the one that fits its sentence first; here: as popHTML takes it
   function readAs(res, here) {

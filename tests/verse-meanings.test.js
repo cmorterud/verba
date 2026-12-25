@@ -56,3 +56,20 @@ test("quæ in Matthew 28:1: the popup and the breakdown don't say it stands for 
   assert.doesNotMatch(bd, /(More about|goes with) <i lang="la">Vespere/);
   assert.match(bd, /stands for “day”/);
 });
+
+test("in quo in Romans 5:12: the popup and the breakdown give all three readings and pick none", () => {
+  const words = T.words(require(path.join(ROOT, "bible/rom.json")).ch[4].find((x) => x[0] === 12)[1]);
+  const pieces = require(path.join(ROOT, "bible/parse/rom.json"))["5:12"], verse = places["bible/rom"]["5:12"];
+  const here = S.read(en, { words, punct: words.map((w, i) => (i === words.length - 1 ? "." : "")), pieces }).popup(22);
+  const html = P.popHTML("quo", { ...here, place: verse[22] }, true);
+  const parts = B.addNotes(B.fromParse(pieces[0], words), verse);
+  const steps = B.order(parts).map((x, k) => B.html(parts, words, k + 1));
+  const bd = steps.find((h) => /<mark>[^<]*quo/.test(h));
+  for (const h of [html, bd]) {
+    for (const r of [/“in whom” \(Adam\)/, /“in which” \(sin\)/, /“because”/]) assert.match(h, r);
+    assert.equal((h.match(/<p>“(In whom|In which|Because)”:/g) || []).length, 3, "a paragraph for each reading");
+    assert.match(h, /<a href="https:\/\/www\.vatican\.va\/[^"]+_lt\.html" target="_blank" rel="noopener">Nova Vulgata<\/a>/);
+  }
+  assert.doesNotMatch(bd, /(More about|goes with) <i lang="la">pertransiit/);
+  assert.match(steps.find((h) => /<mark>[^<]*sicut/.test(h)), /<p class="bdtip"><i>Sicut<\/i> \(just as\) starts a comparison/);
+});

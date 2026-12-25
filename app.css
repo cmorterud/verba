@@ -411,7 +411,8 @@ footer .fsrc dd{margin:0}
 .pop .pjob b{color:var(--ink)}
 .pop .pwhy{font-size:14.5px;margin:0 0 6px}
 .pop .pwhy summary{cursor:pointer;color:var(--mute);min-height:28px}
-.pop .pwhy p{margin:0 0 4px}
+.pop .pwhy p{margin:0 0 8px}
+.pop .pwhy a,.bd .bdmore a{color:var(--gold-t)}
 /* "Save" in the popup's corner, beside the close button */
 .pop .psave{float:right;margin:-4px 32px 0 8px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--soft);font-size:14px;font-weight:600;color:var(--ink)}
 .pop .psave[aria-pressed=true]{color:var(--gold-t)}
