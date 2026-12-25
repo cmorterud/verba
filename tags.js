@@ -15,7 +15,8 @@
 
   function sig(en, r) {
     if (r.u) return [r.u.orig, r.u.pos, GRAM.map((k) => r.u.a[k]).filter(Boolean).join(" ")].join("|");
-    const head = en.dictionaryForm(r.e).text + (r.e.family ? " " + r.e.a.kind : "");
+    const hw = en.dictionaryForm(r.e);
+    const head = (hw.sig || hw.text) + (r.e.family ? " " + r.e.a.kind : "");
     const pos = r.x ? r.x.pos : r.e.pos;
     const a = r.x ? r.x.a : r.direct || {};
     let g = GRAM.map((k) => a[k]).filter(Boolean).join(" ");

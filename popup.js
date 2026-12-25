@@ -118,14 +118,21 @@
       if (!e || seen.has(e)) continue;
       seen.add(e);
       const ptc = it.x && it.x.pos === "VPAR" ? "a participle (a verb used as an adjective): " : "";
-      out.push({ e, f: ptc + (formsOf(g.items) || shortGram(d)) });
+      out.push({ e, f: ptc + (formsOf(g.items) || shortGram(d)), g, it });
     }
     return out.length < 2 ? null : out.slice(0, 4);
   }
+  // each meaning's dictionary word, so a noun's "of" form (genitive) shows without opening "More"
+  function optionForms(word, { g, it }) {
+    const hw = g.fam ? en.dictionaryForm(g.fam) : headword(it), e = g.fam || (it.u ? null : it.e);
+    if (!e || (hw.forms || []).length < 2) return "";
+    const from = norm(hw.text.split(/[ ,/]/)[0]) !== norm(word);
+    return `<p class="pg">${from ? "From " : "Dictionary forms: "}${formsHTML(hw, e, false)}</p>`;
+  }
   // no reading is picked as the right one: the meanings are the heading, each with the forms it would be
-  function couldBeHTML(opts) {
+  function couldBeHTML(word, opts) {
     return `<p class="pbig">${opts.map((o) => `“${esc(o.e)}”`).join(' <span class="pg">or</span> ')}</p>` +
-      opts.map((o) => `<p class="pkind">“${esc(o.e)}”${o.f ? ` <span class="pg">is ${termLinks(esc(o.f))}</span>` : ""}</p>`).join("");
+      opts.map((o) => `<p class="pkind">“${esc(o.e)}”${o.f ? ` <span class="pg">is ${termLinks(esc(o.f))}</span>` : ""}</p>` + optionForms(word, o)).join("");
   }
 
   // "Save" keeps the dictionary word for the flashcards (cards.js), with the verse it was met in
@@ -190,7 +197,7 @@
       const cmp = nb && VerbaLookup.compound(res, nb);
       if (canBreak) h = close + saveButton(cmp ? { e: cmp.r.e, u: cmp.r.u } : groups[0].items.slice().sort((a, b) => b.score - a.score)[0], !cmp && groups[0].fam) + `<h3 lang="la">${esc(word)}</h3>`;
       const opts = cmp ? null : couldBe(groups);
-      h += (cmp ? compoundTopHTML(word, cmp) + (job && job.j.kind === "verb" ? job.line : "") : opts ? couldBeHTML(opts) + (job ? job.line : "") : popTopHTML(word, groups[0], job, !!pick && String(pick.cases) === "VOC", place)) + `<details class="pmore"><summary>More</summary>`;
+      h += (cmp ? compoundTopHTML(word, cmp) + (job && job.j.kind === "verb" ? job.line : "") : opts ? couldBeHTML(word, opts) + (job ? job.line : "") : popTopHTML(word, groups[0], job, !!pick && String(pick.cases) === "VOC", place)) + `<details class="pmore"><summary>More</summary>`;
       h += show.map((g) => {
         const r = g.items[0];
         const hw = g.fam ? en.dictionaryForm(g.fam) : headword(r);
