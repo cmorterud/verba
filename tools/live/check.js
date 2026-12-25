@@ -145,7 +145,7 @@ async function checkBrowser() {
   const { launch } = require("../../tests/lib/browsers.js");
   const browser = await launch();
   try {
-    await Promise.all(["bible/jo/1/", "confessions/1/", "summa/ia/2/", "scg/1/1/"].map(async (at) => {
+    await Promise.all(["bible/jo/1/", "confessions/1/", "prayers/ave-maria/", "summa/ia/2/", "scg/1/1/"].map(async (at) => {
       const page = await browser.newPage();
       try {
         // not counted as a visit

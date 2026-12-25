@@ -222,6 +222,33 @@ Theologiae pages, so the script reuses `summa.py`'s steps:
 `ocr/aquinas-scg/scg-report.md` counts chapters per book against the work's (102, 101, 163,
 97) and lists every place the script was unsure of.
 
+## The prayers
+
+`prayers/` holds 13 prayers. The Latin and the English come from the same book, which prints them in facing columns, so both have the same proof.
+
+**The book.** *A Manual of Prayers for the Use of the Catholic Laity: the Official Prayer Book of the Catholic Church* (New York: Christian Press Association, 1896), in [Harvard's copy](https://archive.org/details/AManualOfPrayersCatholicLaity). Its [title page](https://iiif.archive.org/iiif/AManualOfPrayersCatholicLaity$8/full/1200,/0/default.jpg) is dated 1896, and the back of it says copyright 1888 and 1896. The Archive's record says 1898; the title page is trusted. A book published before 1931 is in the public domain in the United States. It doesn't name the translators, so outside the United States the English isn't settled.
+
+**The second books.** Each prayer's Latin was compared with another old printing, and the popup shows that page too:
+
+| Book | Prayers |
+| --- | --- |
+| [*Breviarium Romanum*](https://archive.org/details/p2breviariumroma00cathuoft), Ratisbon: Pustet, 1888 ([title page](https://iiif.archive.org/iiif/p2breviariumroma00cathuoft$9/full/1200,/0/default.jpg), MDCCCLXXXVIII) | Gloria Patri, Pater noster, Ave Maria, Apostles' Creed, Confiteor, Te Deum, Veni Creator, Pange lingua |
+| [*Missale Romanum*](https://archive.org/details/missaleromanumex1889cath), Tournai: Desclée, 1889 ([title page](https://iiif.archive.org/iiif/missaleromanumex1889cath$7/full/1200,/0/default.jpg), m.dccc.lxxxix) | Sign of the Cross, Nicene Creed, Adoro te devote |
+| [*The Raccolta*](https://archive.org/details/TheRaccolta1878), Woodstock, Maryland, 1878 ([copyright page](https://iiif.archive.org/iiif/TheRaccolta1878$7/full/1200,/0/default.jpg)) | Angelus, Salve Regina (lines 1 to 6) |
+
+**How they were read.**
+
+1. Claude (an AI model) read each prayer, in both languages, from the page images into `sources/prayers/text.json`. No text was taken from memory or another edition.
+2. `tools/prayers/read.py` read the same parts of the pages with Tesseract: `ocr/prayers*/words.json`, every word with its place. The parts are in `sources/prayers*/regions.json`. These files are small, so they are in git.
+3. `tools/prayers/build.py` lines the two readings up. A word the OCR read differently must be in that book's `corrections.json`, looked at again on the page image; otherwise the build fails. So every one of the 1,099 Latin words, and every English one, is on its page.
+4. The second books go through the same steps. Where one prints another word (*vos, fratres* for *vobis, fratres* in the Confiteor), its log says so and the popup shows it. The text keeps the 1896 book's word.
+
+Left out: crosses, the choir's asterisks, and stage directions. Printed capitals that only decorate are written small. The titles, the line numbers and the sentence about each prayer are Verba's own.
+
+**Which reading each word has** (`prayers/tags/`) was set word by word by Claude, not by the tagger below, so every tag is a sure one. Where a word means something else in a prayer than it usually does (*ventris*: womb, not stomach), `verse-meanings.json` gives the meaning and the 1896 book's English that shows it.
+
+Page images are fetched with `tools/ocr/fetch_scans.py` and checked against the SHA-256 in each `manifest.json`.
+
 ## Which reading a word has in its sentence (context tags)
 
 The dictionary alone ranks a word's readings by how common they are, so *in rebus* showed the

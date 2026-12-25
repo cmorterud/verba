@@ -1,0 +1,67 @@
+{
+ "id": "prayers-missal",
+ "edition": {
+  "work": "Missale Romanum",
+  "title": "Missale Romanum ex decreto SS. Concilii Tridentini restitutum, S. Pii V. Pontificis Maximi jussu editum, Clementis VIII. Urbani VIII. et Leonis XIII. auctoritate recognitum",
+  "place": "Tournai (Desclée, Lefebvre)",
+  "year": 1889,
+  "note": "The year is on the title page (leaf 7), as m.dccc.lxxxix.",
+  "public_domain": "Published 1889: public domain in the United States (published before 1931)."
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "identifier": "missaleromanumex1889cath",
+  "item_url": "https://archive.org/details/missaleromanumex1889cath",
+  "title": "Missale romanum ex decreto sacrosancti Concilii tridentini restitutum",
+  "volume": null,
+  "date": "1889",
+  "digitized_by": "Harold B. Lee Library, Brigham Young University",
+  "page_images": {
+   "file": "missaleromanumex1889cath_jp2.zip",
+   "md5": "a1d91a93f251992c2e349030ace30ecb",
+   "sha1": "80e9ae05c6f74da12a249627b1a3f3c73d952062",
+   "size": "1256995981"
+  }
+ },
+ "mirror_base": null,
+ "find": {
+  "note": "A second book for the Sign of the Cross, the Nicene Creed and Adoro te devote."
+ },
+ "pages": [
+  {
+   "leaf": 7,
+   "role": "title",
+   "file": "missaleromanumex1889cath_0007.jp2",
+   "url": "https://archive.org/download/missaleromanumex1889cath/missaleromanumex1889cath_jp2.zip/missaleromanumex1889cath_jp2/missaleromanumex1889cath_0007.jp2",
+   "sha256": "e11ee253541b5e5e84009e09eb4113a8d0551f8650d7dfe69406598405db0443"
+  },
+  {
+   "leaf": 46,
+   "role": "text",
+   "file": "missaleromanumex1889cath_0046.jp2",
+   "url": "https://archive.org/download/missaleromanumex1889cath/missaleromanumex1889cath_jp2.zip/missaleromanumex1889cath_jp2/missaleromanumex1889cath_0046.jp2",
+   "sha256": "18eb649bbb043112135fc94d4ee2c13a22ff9a66d762d1fc02bc199b5cbeaad2"
+  },
+  {
+   "leaf": 47,
+   "role": "text",
+   "file": "missaleromanumex1889cath_0047.jp2",
+   "url": "https://archive.org/download/missaleromanumex1889cath/missaleromanumex1889cath_jp2.zip/missaleromanumex1889cath_jp2/missaleromanumex1889cath_0047.jp2",
+   "sha256": "90e7ba5b28e83de5609337f5ae09a81cb305637b9342bc6bf6b071ea121ed05a"
+  },
+  {
+   "leaf": 302,
+   "role": "text",
+   "file": "missaleromanumex1889cath_0302.jp2",
+   "url": "https://archive.org/download/missaleromanumex1889cath/missaleromanumex1889cath_jp2.zip/missaleromanumex1889cath_jp2/missaleromanumex1889cath_0302.jp2",
+   "sha256": "5bf83c0570a193c8fcf2f57486e1ca3b5a97b54aeda6cec29c3d50aaca95b980"
+  },
+  {
+   "leaf": 303,
+   "role": "text",
+   "file": "missaleromanumex1889cath_0303.jp2",
+   "url": "https://archive.org/download/missaleromanumex1889cath/missaleromanumex1889cath_jp2.zip/missaleromanumex1889cath_jp2/missaleromanumex1889cath_0303.jp2",
+   "sha256": "b8a3df42b4c907763bd8c6c6b172fade097023cda02632503e011b7165f90389"
+  }
+ ]
+}

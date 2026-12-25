@@ -392,12 +392,12 @@ const readers = VerbaReader.TEXTS.map((t) => VerbaReader.create(t, {
   },
 }));
 const readerOf = (v) => readers.find((r) => r.view === v); // undefined for the other views
-// "English" at the end of each verse of the Bible, each section of the Confessions and each paragraph of the Summa
-// shows an old translation under it, the Douay-Rheims, Pusey's or the English Dominicans' (bible/en/, confessions/en/
-// and summa/en/, tools/english/): hidden until asked for, so a reader can work the Latin out first, then check.
+// "English" at the end of each verse of the Bible, each section of the Confessions, each line of a prayer and each
+// paragraph of the Summa shows an old translation under it, the Douay-Rheims, Pusey's, the prayer book's own or the
+// English Dominicans' (<text>/en/, tools/english/, tools/prayers/): hidden until asked for, so a reader can work the Latin out first, then check.
 // A generated page has it already, hidden (englishHTML in site.js); elsewhere it is fetched when first asked for.
 // Text -> what its paragraphs are called.
-const ENGLISH = { bible: "verse", confessions: "section", summa: "paragraph" };
+const ENGLISH = { bible: "verse", confessions: "section", prayers: "line", summa: "paragraph" };
 const enBooks = new Map();
 function englishBook(text, id) {
   const url = text + "/en/" + id + ".json";
@@ -483,7 +483,7 @@ function sentenceOf(el) {
   let c = sentences.get(para);
   if (!c || c.pieces !== pieces || c.tags !== tags) {
     const { words, punct, gap } = paraWords(para);
-    c = { pieces, tags, s: VerbaSentence.read(en, { words, punct, gap, pieces, tags, markTags: at.text === "summa" || at.text === "scg" }) };
+    c = { pieces, tags, s: VerbaSentence.read(en, { words, punct, gap, pieces, tags, markTags: ["summa", "scg", "prayers"].includes(at.text) }) };
     sentences.set(para, c);
   }
   return { s: c.s, at, words: [...para.querySelectorAll(".w")] };
@@ -684,7 +684,7 @@ function toggleSave(btn) {
   btn.textContent = saveLabel(on);
 }
 // ---------- Where a word was read: the printed page ----------
-// confessions/scan/ and bible/scan/ (tools/ocr/scan_map.py), summa/scan/ and scg/scan/ (summa.py,
+// confessions/scan/ and bible/scan/ (tools/ocr/scan_map.py), prayers/scan/ (tools/prayers/build.py), summa/scan/ and scg/scan/ (summa.py,
 // scg.py, and tools/aquinas/copy_maps.py for the other copies) place every word of the text on each
 // scan of the printed edition; the page images are web copies in the R2 bucket
 // (tools/mirror/web_pages.py). The popup shows a crop of the primary scan around the word,
@@ -765,7 +765,8 @@ async function fillScan(box, at) {
   const idx = await scanIndex(at.text);
   if (!idx || !idx.scans.length) { box.innerHTML = `<p class="pn">No scan of the printed edition is linked to this text yet.</p>`; return; }
   const base = idx.image_base || "";
-  const maps = await Promise.all(idx.scans.map((s) => scanBook(at.text, s.id, at.book)));
+  // books: the ones a copy has, where it has only some (each prayer is in one of the second books)
+  const maps = await Promise.all(idx.scans.map((s) => (s.books && !s.books.includes(at.book) ? null : scanBook(at.text, s.id, at.book))));
   if (!maps.some(Boolean)) { box.innerHTML = `<p class="pn">The word's place on the page couldn't be loaded.</p>`; return; }
   let h = "", others = false;
   idx.scans.forEach((scan, n) => {
@@ -1115,7 +1116,7 @@ async function load() {
       return;
     }
     const r = currentRoute();
-    if (r === null || /^(bible|conf|summa|scg)-/.test(r)) {
+    if (r === null || /^(bible|conf|prayer|summa|scg)-/.test(r)) {
       // left a reading page for the Dictionary before the dictionary loaded: draw it now
       showView(view);
       if (view === "dict") run(pending || $("q").value, true);
@@ -1133,7 +1134,7 @@ async function load() {
 let loading = null;
 const ensureLoaded = () => loading || (loading = load());
 const wordPage = /^word\//.test(location.pathname.slice(ROOT.pathname.length));
-if (/^(bible|conf|summa|scg)(-|$)|^confessions$|^start$/.test(lastRoute) || lastRoute === null || wordPage) {
+if (/^(bible|conf|prayer|summa|scg)(-|$)|^(confessions|prayers|start)$/.test(lastRoute) || lastRoute === null || wordPage) {
   fromHash(true);
   const soon = () => ("requestIdleCallback" in window ? requestIdleCallback(ensureLoaded, { timeout: 3000 }) : setTimeout(ensureLoaded, 1500));
   if (document.readyState === "complete") soon(); else window.addEventListener("load", soon, { once: true });

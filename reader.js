@@ -1,10 +1,11 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-// The reader behind the four texts: which book and chapter is open, its menus, Previous and Next,
+// The reader behind the five texts: which book and chapter is open, its menus, Previous and Next,
 // its address, drawing it, and going back to it. There is one reader (create); what differs between
 // the texts is described in TEXTS. To add a text, describe it there and give index.html its view.
 //
 // "book" and "chapter" stand for whatever a text is divided into: a Summa part and question, a
-// Contra Gentiles book and chapter. The Confessions have books only (flat), read as chapter 0.
+// Contra Gentiles book and chapter. The Confessions have books only (flat), read as chapter 0,
+// and so do the prayers: each is a book.
 // A "mark" is a place inside the chapter: a verse, a section, an article, a paragraph.
 //
 // The pages tools/site/build.js generates arrive with their text drawn and named in a data attribute
@@ -44,6 +45,19 @@
       backTo: (book, c, mark) => "Confessions " + book.id + (mark ? "." + mark : ""),
     },
     {
+      view: "prayers", text: "prayers", route: "prayer", p: "p", noun: "prayer", store: ["verba-prayers", "b", null], first: ["sign-of-the-cross", 0],
+      flat: true, selects: ["pBook"], drawn: "prayer",
+      place: S.PRAYER_ROUTE, // their names have hyphens in them
+      index: "prayers/index.json",
+      books: (idx) => idx.map((p) => ({ id: p.id, entry: p, chs: [0] })),
+      bookMenu: S.prayerOptions,
+      heading: S.prayerHeading, docTitle: S.title.prayer,
+      file: (b) => "prayers/" + b + ".json",
+      html: (book, c, data) => S.prayerHTML(norm, data),
+      markId: "l", highlight: true, returnsToMark: true,
+      backTo: (book, c, mark) => book.entry.la + (mark ? ", line " + mark : ""),
+    },
+    {
       view: "summa", text: "summa", route: "summa", p: "s", noun: "question", store: ["verba-summa", "p", "q"], first: ["ia", 1],
       selects: ["sPart", "sQ"], drawn: "q", menuOf: "p",
       index: "summa/index.json",
@@ -79,6 +93,10 @@
   const nameOf = (t, b, c, mark) => [t.route, b, ...(t.flat ? [] : [c]), ...(mark ? [mark] : [])].join("-");
   // the place a route name means, or null if it isn't this text's: { b, c, mark }, each undefined if left out
   function placeOf(t, name) {
+    if (t.place) {
+      const m = t.place.exec(name);
+      return m ? { b: m[1], c: undefined, mark: m[2] } : name === t.text ? { b: undefined, c: undefined, mark: undefined } : null;
+    }
     const [route, ...rest] = name.split("-");
     if (route !== t.route && name !== t.text) return null;
     const [b, c, mark] = t.flat ? [rest[0], undefined, rest[1]] : rest;

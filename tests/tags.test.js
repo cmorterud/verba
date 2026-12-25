@@ -17,7 +17,7 @@ L.setEngine(en);
 
 const first = (res) => L.groupResults(res)[0].items.slice().sort((a, b) => b.score - a.score)[0];
 
-for (const name of ["scg", "summa", "confessions", "bible"]) {
+for (const name of ["scg", "summa", "confessions", "prayers", "bible"]) {
   const dir = path.join(T.ROOT, name, "tags");
   if (!fs.existsSync(dir)) continue;
   test(`tags: every ${name} tag names a reading of the word at its place`, () => {

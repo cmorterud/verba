@@ -1,0 +1,12 @@
+{
+"about": "Where each prayer is printed: [leaf, x0, y0, x1, y1] on the page images, in reading order. Read by tools/prayers/read.py.",
+"prayers": {
+"gloria-patri": {"la": [[30, 232, 225, 1066, 455]]},
+"pater-noster": {"la": [[29, 148, 1580, 992, 2205]]},
+"ave-maria": {"la": [[29, 150, 2222, 995, 2565]]},
+"apostles-creed": {"la": [[29, 1022, 1410, 1862, 2368]]},
+"confiteor": {"la": [[53, 158, 535, 1000, 1385]]},
+"te-deum": {"la": [[43, 160, 1405, 1005, 2725], [43, 1034, 240, 1876, 2168]]},
+"veni-creator": {"la": [[382, 255, 2235, 1040, 2730], [382, 1130, 1450, 1890, 2620]]},
+"pange-lingua": {"la": [[812, 1155, 1895, 1945, 2785], [813, 203, 262, 1010, 1560]]}
+}}

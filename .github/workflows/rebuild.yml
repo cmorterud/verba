@@ -14,6 +14,8 @@ on:
       - "bible/*.json"
       - "bible/scan/**"
       - "confessions/**"
+      - "prayers/**"
+      - "!prayers/tags/**"
       - "summa/**"
       - "!summa/tags/**"
       - "scg/**"
@@ -22,6 +24,7 @@ on:
       - "ocr/**"
       - "tools/ocr/**"
       - "tools/aquinas/**"
+      - "tools/prayers/**"
       - "tools/rebuild.py"
       - ".github/workflows/rebuild.yml"
   workflow_dispatch:
@@ -43,6 +46,8 @@ jobs:
         include:
           - { text: bible, ocr: vulgate }
           - { text: confessions, ocr: confessions-1837 }
+          # four books: one gives the text, three confirm it
+          - { text: prayers, ocr: prayers, words: "ocr/prayers-breviary\nocr/prayers-missal\nocr/prayers-raccolta" }
           - { text: summa, ocr: aquinas-st }
           # its titles are checked against the words the Summa's volumes print
           - { text: scg, ocr: aquinas-scg, words: ocr/aquinas-st/text }

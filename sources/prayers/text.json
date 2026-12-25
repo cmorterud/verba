@@ -1,0 +1,548 @@
+{
+"about": "The prayers as printed in A Manual of Prayers (1896): each line or stanza in Latin and English, read from the page images. tools/prayers/build.py checks every word against the OCR of the page; a word the OCR reads differently must be in corrections.json, with who read it. <V.> and <R.> are the print's own marks. [ / ] is verse. Left out: crosses, the choir's asterisks and the stage directions. Printed capitals that only decorate (PATER NOSTER) are written small. The titles, `about` and `english` notes are Verba's own.",
+"prayers": [
+{
+ "id": "sign-of-the-cross",
+ "la": "Signum crucis",
+ "en": "Sign of the Cross",
+ "kind": "everyday",
+ "about": "The shortest prayer here, and a good first one. People say it as they make a cross with their hand.",
+ "lines": [
+  [
+   "In nomine Patris, et Filii, et Spiritus Sancti. Amen.",
+   "In the name of the Father, and of the Son, and of the Holy Ghost. Amen."
+  ]
+ ]
+},
+{
+ "id": "gloria-patri",
+ "la": "Gloria Patri",
+ "en": "Glory Be",
+ "kind": "everyday",
+ "about": "A short prayer of praise. It often comes at the end of a longer one.",
+ "lines": [
+  [
+   "Gloria Patri, et Filio, et Spiritui Sancto.",
+   "Glory be to the Father, and to the Son, and to the Holy Ghost."
+  ],
+  [
+   "Sicut erat in principio, et nunc, et semper, et in sæcula sæculorum. Amen.",
+   "As it was in the beginning, is now, and ever shall be, world without end. Amen."
+  ]
+ ]
+},
+{
+ "id": "pater-noster",
+ "la": "Pater noster",
+ "en": "Our Father",
+ "kind": "everyday",
+ "about": "The prayer Jesus taught his followers. The Bible has it too, in Matthew 6.",
+ "lines": [
+  [
+   "Pater noster, qui es in cœlis, sanctificetur nomen tuum:",
+   "Our Father, who art in heaven, hallowed be Thy name:"
+  ],
+  [
+   "adveniat regnum tuum:",
+   "Thy kingdom come:"
+  ],
+  [
+   "fiat voluntas tua, sicut in cœlo, et in terra.",
+   "Thy will be done on earth as it is in heaven."
+  ],
+  [
+   "Panem nostrum quotidianum da nobis hodie:",
+   "Give us this day our daily bread:"
+  ],
+  [
+   "et dimitte nobis debita nostra, sicut et nos dimittimus debitoribus nostris.",
+   "and forgive us our trespasses as we forgive those who trespass against us."
+  ],
+  [
+   "Et ne nos inducas in tentationem:",
+   "And lead us not into temptation:"
+  ],
+  [
+   "sed libera nos a malo. Amen.",
+   "but deliver us from evil. Amen."
+  ]
+ ]
+},
+{
+ "id": "ave-maria",
+ "la": "Ave Maria",
+ "en": "Hail Mary",
+ "kind": "everyday",
+ "about": "The first half comes from the Bible: the words of the angel and of Elizabeth to Mary, in Luke 1. The second half asks Mary to pray for us.",
+ "lines": [
+  [
+   "Ave, Maria, gratia plena; Dominus tecum:",
+   "Hail, Mary, full of grace; the Lord is with thee:"
+  ],
+  [
+   "benedicta tu in mulieribus, et benedictus fructus ventris tui, Jesus.",
+   "blessed art thou among women, and blessed is the fruit of thy womb, Jesus."
+  ],
+  [
+   "Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostræ. Amen.",
+   "Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."
+  ]
+ ]
+},
+{
+ "id": "angelus",
+ "la": "Angelus",
+ "en": "The Angelus",
+ "kind": "everyday",
+ "about": "A prayer for morning, noon and night. It tells how the angel came to Mary. It takes turns: V. is one person, and R. is everyone's answer. “Etc.” means: say the whole Ave Maria here.",
+ "lines": [
+  [
+   "<V.>Angelus Domini nuntiavit Mariæ.",
+   "The Angel of the Lord declared unto Mary."
+  ],
+  [
+   "<R.>Et concepit de Spiritu Sancto. Ave, Maria, etc.",
+   "And she conceived by the Holy Ghost. Hail, Mary, etc."
+  ],
+  [
+   "<V.>Ecce ancilla Domini.",
+   "Behold the handmaid of the Lord."
+  ],
+  [
+   "<R.>Fiat mihi secundum verbum tuum. Ave, Maria, etc.",
+   "Be it done unto me according to Thy word. Hail, Mary, etc."
+  ],
+  [
+   "<V.>Et Verbum caro factum est.",
+   "And the Word was made Flesh."
+  ],
+  [
+   "<R.>Et habitavit in nobis. Ave, Maria, etc.",
+   "And dwelt among us. Hail, Mary, etc."
+  ],
+  [
+   "Oremus. Gratiam tuam, quæsumus, Domine, mentibus nostris infunde, ut qui, Angelo nuntiante, Christi filii tui incarnationem cognovimus,",
+   "Let us pray. Pour forth, we beseech Thee, O Lord, Thy grace into our hearts; that as we have known the Incarnation of Christ Thy Son by the message of an Angel,"
+  ],
+  [
+   "per passionem ejus et crucem ad resurrectionis gloriam perducamur; per eumdem Christum Dominum nostrum. Amen.",
+   "so, by His Passion and Cross, we may be brought to the glory of His resurrection; through the same Christ our Lord. Amen."
+  ]
+ ]
+},
+{
+ "id": "salve-regina",
+ "la": "Salve Regina",
+ "en": "Hail, Holy Queen",
+ "kind": "everyday",
+ "about": "A prayer to Mary, asking for her help. It is about 900 years old. At the end, V. is one person and R. is everyone's answer.",
+ "lines": [
+  [
+   "Salve, Regina, mater misericordiæ; vita, dulcedo, et spes nostra, salve.",
+   "Hail, holy Queen, Mother of mercy; our life, our sweetness, and our hope."
+  ],
+  [
+   "Ad te clamamus, exules filii Hevæ;",
+   "To thee do we cry, poor banished children of Eve;"
+  ],
+  [
+   "ad te suspiramus, gementes et flentes in hac lacrymarum valle.",
+   "to thee do we send up our sighs, mourning and weeping in this valley of tears."
+  ],
+  [
+   "Eia ergo, Advocata nostra, illos tuos misericordes oculos ad nos converte;",
+   "Turn, then, most gracious Advocate, thine eyes of mercy towards us;"
+  ],
+  [
+   "et Jesum, benedictum fructum ventris tui, nobis post hoc exilium ostende,",
+   "and after this our exile, show unto us the blessed fruit of thy womb, Jesus;"
+  ],
+  [
+   "O clemens, O pia, O dulcis Virgo Maria.",
+   "O clement, O pious, O sweet Virgin Mary."
+  ],
+  [
+   "<V.>Ora pro nobis, sancta Dei Genitrix.",
+   "Pray for us, O holy Mother of God."
+  ],
+  [
+   "<R.>Ut digni efficiamur promissionibus Christi.",
+   "That we may be made worthy of the promises of Christ."
+  ]
+ ]
+},
+{
+ "id": "apostles-creed",
+ "la": "Symbolum Apostolorum",
+ "en": "Apostles' Creed",
+ "kind": "longer",
+ "about": "A creed is a list of what Christians believe. This is the shorter of the two creeds here. Its first word, “Credo”, means “I believe”.",
+ "lines": [
+  [
+   "Credo in Deum, Patrem omnipotentem, Creatorem cœli et terræ;",
+   "I believe in God, the Father Almighty, Creator of heaven and earth;"
+  ],
+  [
+   "et in Jesum Christum, Filium ejus unicum, Dominum nostrum:",
+   "and in Jesus Christ, His only Son, our Lord:"
+  ],
+  [
+   "qui conceptus est de Spiritu Sancto, natus ex Maria virgine,",
+   "who was conceived by the Holy Ghost, born of the Virgin Mary,"
+  ],
+  [
+   "passus sub Pontio Pilato, crucifixus; mortuus, et sepultus.",
+   "suffered under Pontius Pilate, was crucified; died, and was buried."
+  ],
+  [
+   "Descendit ad inferos; tertia die resurrexit a mortuis;",
+   "He descended into hell; the third day He arose again from the dead;"
+  ],
+  [
+   "ascendit ad cœlos, sedet ad dexteram Dei Patris omnipotentis;",
+   "He ascended into heaven, sitteth at the right hand of God the Father Almighty;"
+  ],
+  [
+   "inde venturus est judicare vivos et mortuos.",
+   "from thence He shall come to judge the living and the dead."
+  ],
+  [
+   "Credo in Spiritum Sanctum, Sanctam Ecclesiam Catholicam, Sanctorum communionem,",
+   "I believe in the Holy Ghost, the Holy Catholic Church, the communion of Saints,"
+  ],
+  [
+   "remissionem peccatorum, carnis resurrectionem, vitam æternam. Amen.",
+   "the forgiveness of sins, the resurrection of the body, and the life everlasting. Amen."
+  ]
+ ]
+},
+{
+ "id": "confiteor",
+ "la": "Confiteor",
+ "en": "I Confess",
+ "kind": "longer",
+ "about": "A prayer to say sorry for doing wrong. Its name is its first word: “I confess”. The words in brackets are said when a priest is there.",
+ "lines": [
+  [
+   "Confiteor Deo omnipotenti, beatæ Mariæ semper Virgini, beato Michaeli Archangelo, beato Joanni Baptistæ,",
+   "I confess to Almighty God, to blessed Mary ever Virgin, to blessed Michael the Archangel, to blessed John the Baptist,"
+  ],
+  [
+   "sanctis Apostolis Petro et Paulo, omnibus Sanctis, (et tibi, Pater,)",
+   "to the holy Apostles Peter and Paul, and to all the Saints, (and to you, Father,)"
+  ],
+  [
+   "quia peccavi nimis cogitatione, verbo, et opere,",
+   "that I have sinned exceedingly in thought, word, and deed,"
+  ],
+  [
+   "mea culpa, mea culpa, mea maxima culpa.",
+   "through my fault, through my fault, through my most grievous fault."
+  ],
+  [
+   "Ideo precor beatam Mariam semper Virginem, beatum Michaelem Archangelum, beatum Joannem Baptistam,",
+   "Therefore I beseech blessed Mary ever Virgin, blessed Michael the Archangel, blessed John the Baptist,"
+  ],
+  [
+   "sanctos Apostolos Petrum et Paulum, omnes Sanctos, (et te, Pater,) orare pro me ad Dominum Deum nostrum.",
+   "the holy Apostles Peter and Paul, and all the Saints, (and you, Father,) to pray to the Lord our God for me."
+  ]
+ ]
+},
+{
+ "id": "nicene-creed",
+ "la": "Symbolum Nicænum",
+ "en": "Nicene Creed",
+ "kind": "longer",
+ "about": "The longer creed, said or sung at Mass. A creed is a list of what Christians believe. Read the Apostles' Creed first: much of it is the same.",
+ "lines": [
+  [
+   "Credo in unum Deum, Patrem omnipotentem, Factorem cœli et terræ, visibilium omnium et invisibilium.",
+   "I believe in one God, the Father Almighty, Maker of heaven and earth, and of all things visible and invisible."
+  ],
+  [
+   "Et in unum Dominum Jesum Christum, Filium Dei unigenitum, et ex Patre natum ante omnia sæcula.",
+   "And in one Lord Jesus Christ, the Only-begotten Son of God, born of the Father before all ages."
+  ],
+  [
+   "Deum de Deo; Lumen de Lumine; Deum verum de Deo vero;",
+   "God of God; Light of Light; very God of very God;"
+  ],
+  [
+   "genitum non factum; consubstantialem Patri, per quem omnia facta sunt.",
+   "begotten, not made; being of one substance with the Father, by whom all things were made."
+  ],
+  [
+   "Qui propter nos homines, et propter nostram salutem, descendit de cœlis,",
+   "Who for us men, and for our salvation, came down from heaven,"
+  ],
+  [
+   "et incarnatus est de Spiritu Sancto, ex Maria Virgine: et homo factus est.",
+   "and was incarnate by the Holy Ghost of the Virgin Mary: and was made Man."
+  ],
+  [
+   "Crucifixus etiam pro nobis: sub Pontio Pilato passus et sepultus est.",
+   "He was crucified also for us, suffered under Pontius Pilate, and was buried."
+  ],
+  [
+   "Et resurrexit tertia die secundum Scripturas; et ascendit in cœlum, sedet ad dexteram Patris:",
+   "The third day He rose again according to the Scriptures; and ascended into Heaven, and sitteth at the right hand of the Father:"
+  ],
+  [
+   "et iterum venturus est cum gloria judicare vivos et mortuos: cujus regni non erit finis.",
+   "and He shall come again with glory to judge both the living and the dead: of whose kingdom there shall be no end."
+  ],
+  [
+   "Et in Spiritum Sanctum, Dominum et vivificantem, qui ex Patre Filioque procedit:",
+   "And I believe in the Holy Ghost, the Lord and Giver of Life, who proceedeth from the Father and the Son:"
+  ],
+  [
+   "qui cum Patre et Filio simul adoratur et conglorificatur; qui locutus est per prophetas.",
+   "who together with the Father and the Son is worshipped and glorified; who spoke by the Prophets."
+  ],
+  [
+   "Et unam sanctam Catholicam et Apostolicam Ecclesiam. Confiteor unum baptisma in remissionem peccatorum.",
+   "And One Holy Catholic and Apostolic Church. I confess one Baptism for the remission of sins."
+  ],
+  [
+   "Et expecto resurrectionem mortuorum, et vitam venturi sæculi. Amen.",
+   "And I look for the Resurrection of the dead, and the life of the world to come. Amen."
+  ]
+ ]
+},
+{
+ "id": "te-deum",
+ "la": "Te Deum",
+ "en": "We Praise Thee, O God",
+ "kind": "hymn",
+ "about": "A song of thanks and praise, about 1,600 years old. The lines are short, so take a few at a time.",
+ "lines": [
+  [
+   "Te Deum laudamus: te Dominum confitemur.",
+   "We praise Thee, O God: we acknowledge Thee to be the Lord."
+  ],
+  [
+   "Te æternum Patrem omnis terra veneratur.",
+   "All the earth doth worship Thee: the Father everlasting."
+  ],
+  [
+   "Tibi omnes angeli, tibi cœli, et universæ potestates:",
+   "To Thee all Angels: to Thee the Heavens and all the Powers therein:"
+  ],
+  [
+   "Tibi cherubim et seraphim, incessabili voce proclamant:",
+   "To Thee the Cherubim and Seraphim: cry with unceasing voice:"
+  ],
+  [
+   "Sanctus, sanctus, sanctus, Dominus Deus Sabaoth:",
+   "Holy, Holy, Holy: Lord God of Hosts."
+  ],
+  [
+   "Pleni sunt cœli et terra majestatis gloriæ tuæ.",
+   "The heavens and the earth are full: of the majesty of Thy glory."
+  ],
+  [
+   "Te gloriosus Apostolorum chorus.",
+   "Thee the glorious choir: of the Apostles,"
+  ],
+  [
+   "Te Prophetarum laudabilis numerus.",
+   "Thee the admirable company: of the Prophets,"
+  ],
+  [
+   "Te Martyrum candidatus laudat exercitus.",
+   "Thee the white-robed army of Martyrs: praise."
+  ],
+  [
+   "Te per orbem terrarum sancta confitetur Ecclesia.",
+   "Thee the Holy Church throughout all the world: doth acknowledge."
+  ],
+  [
+   "Patrem immensæ majestatis.",
+   "The Father: of infinite Majesty."
+  ],
+  [
+   "Venerandum tuum verum et unicum Filium.",
+   "Thine adorable, true; and only Son."
+  ],
+  [
+   "Sanctum quoque Paraclitum Spiritum.",
+   "Also the Holy Ghost: the Paraclete."
+  ],
+  [
+   "Tu Rex gloriæ, Christe.",
+   "Thou art the King of Glory: O Christ."
+  ],
+  [
+   "Tu Patris sempiternus es Filius.",
+   "Thou art the everlasting Son: of the Father."
+  ],
+  [
+   "Tu ad liberandum suscepturus hominem, non horruisti Virginis uterum.",
+   "Thou having taken upon Thee to deliver man: didst not abhor the Virgin's womb."
+  ],
+  [
+   "Tu devicto mortis aculeo, aperuisti credentibus regna cœlorum.",
+   "Thou having overcome the sting of death: didst open to believers the kingdom of heaven."
+  ],
+  [
+   "Tu ad dexteram Dei sedes, in gloria Patris.",
+   "Thou sittest at the right hand of God: in the glory of the Father."
+  ],
+  [
+   "Judex crederis esse venturus.",
+   "We believe that Thou shalt come: to be our Judge."
+  ],
+  [
+   "Te ergo quæsumus, tuis famulis subveni, quos pretioso sanguine redemisti.",
+   "We beseech Thee, therefore, help Thy servants: whom Thou hast redeemed with Thy precious Blood."
+  ],
+  [
+   "Æterna fac cum Sanctis tuis, in gloria numerari.",
+   "Make them to be numbered with Thy Saints: in glory everlasting."
+  ],
+  [
+   "Salvum fac populum tuum, Domine, et benedic hæreditati tuæ.",
+   "O Lord, save Thy people: and bless Thine inheritance."
+  ],
+  [
+   "Et rege eos, et extolle illos, usque in æternum.",
+   "Govern them: and lift them up for ever."
+  ],
+  [
+   "Per singulos dies benedicimus te.",
+   "Day by day: we bless Thee."
+  ],
+  [
+   "Et laudamus nomen tuum in sæculum, et in sæculum sæculi.",
+   "And we praise Thy name for ever: and world without end."
+  ],
+  [
+   "Dignare, Domine, die isto, sine peccato nos custodire.",
+   "Vouchsafe, O Lord, this day: to keep us without sin."
+  ],
+  [
+   "Miserere nostri, Domine, miserere nostri.",
+   "Have mercy on us, O Lord: have mercy on us."
+  ],
+  [
+   "Fiat misericordia tua, Domine, super nos: quemadmodum speravimus in te.",
+   "Let Thy mercy, O Lord, be upon us: as we have hoped in Thee."
+  ],
+  [
+   "In te, Domine, speravi: non confundar in æternum.",
+   "O Lord, in Thee have I hoped: let me never be confounded."
+  ]
+ ]
+},
+{
+ "id": "veni-creator",
+ "la": "Veni Creator Spiritus",
+ "en": "Come, Holy Ghost, Creator",
+ "kind": "hymn",
+ "about": "A hymn that asks the Holy Spirit to come and help. It is about 1,200 years old.",
+ "english": "It is a hymn too. It rhymes, so it doesn't follow the Latin word for word.",
+ "lines": [
+  [
+   "[Veni, Creator Spiritus,/ Mentes tuorum visita,/ Imple superna gratia,/ Quæ tu creasti, pectora.]",
+   "Come, Holy Ghost, Creator, come,\nFrom Thy bright heavenly throne!\nCome, take possession of our souls,\nAnd make them all Thine Own!"
+  ],
+  [
+   "[Qui diceris Paraclitus,/ Altissimi donum Dei,/ Fons vivus, ignis, charitas,/ Et spiritalis unctio.]",
+   "Thou who art called the Paraclete,\nBest Gift of God above,\nThe Living Spring, the Living Fire,\nSweet Unction, and True Love!"
+  ],
+  [
+   "[Tu septiformis munere,/ Digitus paternæ dexteræ,/ Tu rite promissum Patris,/ Sermone ditans guttura.]",
+   "Thou who art sevenfold in Thy grace,\nFinger of God's right hand,\nHis Promise, teaching little ones\nTo speak and understand!"
+  ],
+  [
+   "[Accende lumen sensibus:/ Infunde amorem cordibus:/ Infirma nostri corporis/ Virtute firmans perpeti.]",
+   "O guide our minds with Thy blest light,\nWith love our hearts inflame,\nAnd with Thy strength, which ne'er decays,\nConfirm our mortal frame."
+  ],
+  [
+   "[Hostem repellas longius,/ Pacemque dones protinus:/ Ductore sic te prævio/ Vitemus omne noxium.]",
+   "Far from us drive our hellish foe,\nTrue peace unto us bring,\nAnd through all perils guide us safe\nBeneath Thy sacred wing."
+  ],
+  [
+   "[Per te sciamus da Patrem/ Noscamus atque Filium:/ Teque utriusque Spiritum/ Credamus omni tempore.]",
+   "Through Thee may we the Father know,\nThrough Thee the Eternal Son,\nAnd Thee the Spirit of them both—\nThrice-blessèd Three in One."
+  ],
+  [
+   "[Deo Patri sit gloria,/ Et Filio qui a mortuis/ Surrexit, ac Paraclito,/ In sæculorum sæcula. Amen.]",
+   "Now to the Father, and the Son\nWho rose from death, be glory given,\nWith Thee, O holy Comforter,\nHenceforth by all in earth and heaven. Amen."
+  ]
+ ]
+},
+{
+ "id": "pange-lingua",
+ "la": "Pange lingua gloriosi",
+ "en": "Now, My Tongue, the Mystery Telling",
+ "kind": "hymn",
+ "about": "A hymn by St. Thomas Aquinas about the Last Supper and the Eucharist (Communion). Its last two verses are often sung alone, as “Tantum ergo”.",
+ "english": "It is a hymn too. It rhymes, so it doesn't follow the Latin word for word.",
+ "lines": [
+  [
+   "[Pange, lingua, gloriosi/ Corporis mysterium,/ Sanguinisque pretiosi,/ Quem in mundi pretium/ Fructus ventris generosi/ Rex effudit gentium.]",
+   "Now, my tongue, the mystery telling\nOf the glorious Body sing,\nAnd the Blood, all price excelling,\nWhich the Gentiles' Lord and King,\nIn a Virgin's womb once dwelling,\nShed for this world's ransoming."
+  ],
+  [
+   "[Nobis datus, nobis natus/ Ex intacta Virgine,/ Et in mundo conversatus,/ Sparso verbi semine,/ Sui moras incolatus/ Miro clausit ordine.]",
+   "Given for us, and condescending\nTo be born for us below,\nHe with men in converse blending\nDwelt the seed of truth to sow,\nTill He closed with wondrous ending\nHis most patient life of woe."
+  ],
+  [
+   "[In supremæ nocte cœnæ/ Recumbens cum fratribus,/ Observata lege plene/ Cibis in legalibus,/ Cibum turbæ duodenæ/ Se dat suis manibus.]",
+   "That last night at supper lying,\n'Mid the twelve His chosen band,\nJesus, with the law complying\nKeeps the Feast its rites demand;\nThen, more precious Food supplying,\nGives Himself with His Own hand."
+  ],
+  [
+   "[Verbum caro, panem verum/ Verbo carnem efficit,/ Fitque sanguis Christi merum,/ Etsi sensus deficit:/ Ad firmandum cor sincerum/ Sola fides sufficit.]",
+   "Word-made-Flesh, true bread He maketh\nBy His Word His Flesh to be;\nWine, His Blood; which whoso taketh\nMust from carnal thoughts be free;\nFaith alone, though sight forsaketh,\nShows true hearts the Mystery."
+  ],
+  [
+   "[Tantum ergo Sacramentum/ Veneremur cernui:/ Et antiquum documentum/ Novo cedat ritui:/ Præstet fides supplementum/ Sensuum defectui.]",
+   "Therefore we, before Him bending,\nThis great Sacrament revere;\nTypes and shadows have their ending,\nFor the newer Rite is here;\nFaith, our outward sense befriending,\nMakes our inward vision clear."
+  ],
+  [
+   "[Genitori, Genitoque/ Laus et jubilatio,/ Salus, honor, virtus quoque/ Sit et benedictio:/ Procedenti ab utroque/ Compar sit laudatio. Amen.]",
+   "Glory let us give, and blessing,\nTo the Father and the Son,\nHonor, laud, and praise addressing,\nAnd eternal benison.\nHoly Ghost, from both progressing,\nEqual laud to Thee be done. Amen."
+  ]
+ ]
+},
+{
+ "id": "adoro-te",
+ "la": "Adoro te devote",
+ "en": "Humbly I Adore Thee",
+ "kind": "hymn",
+ "about": "A quiet prayer in verse, said to be by St. Thomas Aquinas. It speaks to Jesus, hidden in the bread of Communion.",
+ "english": "It is a hymn too. It rhymes, so it doesn't follow the Latin word for word.",
+ "lines": [
+  [
+   "[Adoro te devote, latens Deitas,/ Quæ sub his figuris vere latitas;/ Tibi se cor meum totum subjicit,/ Quia te contemplans totum deficit.]",
+   "Humbly I adore Thee, hidden Deity,\nWhich beneath these symbols art concealed from me:\nWholly in submission Thee my spirit hails,\nFor in contemplating Thee it wholly fails."
+  ],
+  [
+   "[Visus, gustus, tactus, in te fallitur,/ Sed auditu solo tuto creditur./ Credo quidquid dixit Dei Filius:/ Nil hoc verbo veritatis verius.]",
+   "Seeing, touching, tasting, all are here deceived,\nBut by hearing only safely 'tis believed:\nI believe whatever God's own Son averred:\nNothing can be truer than Truth's very Word."
+  ],
+  [
+   "[In cruce latebat sola Deitas,/ At hic latet simul et Humanitas:/ Ambo tamen credens atque confitens,/ Peto quod petivit latro pœnitens.]",
+   "On the Cross Thy Godhead only was concealed,\nHere not e'en Thy Manhood is to sight revealed:\nBut in both believing and confessing, Lord,\nAsk I what the dying thief of Thee implored."
+  ],
+  [
+   "[Plagas, sicut Thomas, non intueor,/ Deum tamen meum te confiteor./ Fac me tibi semper magis credere,/ In te spem habere, te diligere.]",
+   "I do not, like Thomas, see Thy Wounds appear,\nBut with him confess my Lord and God is here.\nGrant this faith in me may evermore increase,\nAnd my hope in Thee, and love, may never cease."
+  ],
+  [
+   "[O memoriale mortis Domini!/ Panis vivus, vitam præstans homini!/ Præsta meæ menti de te vivere,/ Et te illi semper dulce sapere.]",
+   "O thrice-blest Memorial of my dying Lord.\nThis true Bread of Life doth life to man afford;\nGrant, O Lord, my soul may ever feed on Thee,\nAnd Thy taste of all things to it sweetest be."
+  ],
+  [
+   "[Pie Pelicane, Jesu Domine,/ Me immundum munda tuo sanguine,/ Cujus una stilla salvum facere/ Totum mundum quit ab omni scelere.]",
+   "Victim for Thy people, Jesu, Lord and God,\nCleanse me, wretched sinner, in Thy precious Blood—\nBlood whereof one drop for humankind outpoured\nMight from all transgression have the world restored."
+  ],
+  [
+   "[Jesu, quem velatum nunc aspicio,/ Oro, fiat illud, quod tam sitio,/ Ut, te revelata cernens facie,/ Visu sim beatus tuæ gloriæ. Amen.]",
+   "Jesu, whom in this life veilèd I behold,\nGrant what my soul thirsts for with desire untold;\nO may I, beholding Thine unveilèd grace,\nRest in blissful vision of Thine open Face. Amen."
+  ]
+ ]
+}
+]}

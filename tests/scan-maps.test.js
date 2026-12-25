@@ -1,6 +1,6 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // The scan maps behind the word popup's "See it on the printed page" (<text>/scan/, made by
-// tools/ocr/scan_map.py, tools/aquinas/summa.py, scg.py and copy_maps.py): every word they place
+// tools/ocr/scan_map.py, tools/prayers/build.py, tools/aquinas/summa.py, scg.py and copy_maps.py): every word they place
 // lands on a page the scan has, inside it, and the primary scan places every word of the text.
 // Rebuilding a text without rerunning its maps shows up here as words placed off by one.
 "use strict";
@@ -25,7 +25,7 @@ test("scan maps: fixed problems are taken off tests/known-issues.json", (t) => {
 
 test("scan maps: each text's primary scan is the edition its text is read from", () => {
   const primary = Object.fromEntries(T.NAMES.map((n) => [n, T.readJSON(`${n}/scan/index.json`).scans[0].id]));
-  assert.deepStrictEqual(primary, { bible: "vulgate", confessions: "confessions-1837", summa: "aquinas-st", scg: "aquinas-scg" });
+  assert.deepStrictEqual(primary, { bible: "vulgate", confessions: "confessions-1837", prayers: "prayers", summa: "aquinas-st", scg: "aquinas-scg" });
 });
 
 test("scan maps: John 1:1 is placed word by word on one line of the 1914 Vulgate", () => {
@@ -57,10 +57,10 @@ test("scan maps: a word's link opens its own page at the Internet Archive, and n
 });
 
 test("scan maps: every page the popup shows has its printed number, as sources/page-numbers.json gives it", () => {
-  const { page } = require("../scanmap.js"), known = T.readJSON("sources/page-numbers.json").items;
+  const { page } = require("../scanmap.js"), { items: known, unnumbered } = T.readJSON("sources/page-numbers.json");
   for (const text of T.NAMES) for (const scan of T.readJSON(`${text}/scan/index.json`).scans) {
     for (const src of scan.volumes ? Object.values(scan.volumes) : [scan]) assert.deepStrictEqual(src.page_numbers, known[src.item], src.item);
-    for (const leaf of Object.keys(scan.pages)) assert.match(page(scan, +leaf).label, /(^|, )page \d+$/, `${text}/${scan.id} leaf ${leaf}`);
+    for (const leaf of Object.keys(scan.pages)) assert.match(page(scan, +leaf).label, (unnumbered[scan.item] || []).includes(+leaf) ? /^page image \d+$/ : /(^|, )page \d+$/, `${text}/${scan.id} leaf ${leaf}`);
   }
 });
 

@@ -1,0 +1,179 @@
+{
+ "id": "prayers",
+ "edition": {
+  "work": "Prayers of the Church, Latin and English in facing columns",
+  "title": "A Manual of Prayers for the Use of the Catholic Laity: the Official Prayer Book of the Catholic Church, prepared and published by order of the Third Plenary Council of Baltimore",
+  "place": "New York (Christian Press Association Publishing Company)",
+  "year": 1896,
+  "note": "The year is on the title page (leaf 8). The back of it (leaf 9) says copyright 1888 and 1896; both have run out. The Archive's record says 1898: the title page is trusted.",
+  "public_domain": "Published 1896: public domain in the United States (published before 1931)."
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "identifier": "AManualOfPrayersCatholicLaity",
+  "item_url": "https://archive.org/details/AManualOfPrayersCatholicLaity",
+  "title": "A manual of prayers, for the use of the Catholic laity : the official prayer book of the Catholic Church",
+  "volume": null,
+  "date": "1898",
+  "digitized_by": "Harvard College Library",
+  "page_images": {
+   "file": "AManualOfPrayersCatholicLaity_jp2.zip",
+   "md5": "ab7dc33ded823711fce9e3e8f5c1eac9",
+   "sha1": "81c62a1f035db9358014869b4f54b5796bd7760e",
+   "size": "533195026"
+  }
+ },
+ "mirror_base": null,
+ "find": {
+  "note": "Pages found from the Archive's page text and the book's own index (Adoro te devote, p. 659), then opened and read."
+ },
+ "pages": [
+  {
+   "leaf": 8,
+   "role": "title",
+   "file": "AManualOfPrayersCatholicLaity_0008.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0008.jp2",
+   "sha256": "ce6acb730fb540d371abcd0b7461e8dcfcc48a8e0860953a16b3ab2f4155edf8"
+  },
+  {
+   "leaf": 44,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0044.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0044.jp2",
+   "sha256": "b6d1e3b53f94c6f8f9aae9183ed473563482e9cc3bcc9fa04ba4cd71d92a9729"
+  },
+  {
+   "leaf": 45,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0045.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0045.jp2",
+   "sha256": "f38eb73851d46f09cb2945cd539c48d500d1daf9eaaf36af659cf299ce1f8e8e"
+  },
+  {
+   "leaf": 46,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0046.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0046.jp2",
+   "sha256": "dfcdbd5ea16032580d871d8423bb446779df6c514a8de57c54ab801f54f18540"
+  },
+  {
+   "leaf": 47,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0047.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0047.jp2",
+   "sha256": "9cf67616ef143c1e92b31c3bebd34eadc68356905e2ca0c4e61ed16c6fcee61f"
+  },
+  {
+   "leaf": 66,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0066.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0066.jp2",
+   "sha256": "41353f3931a5bc2ac0a468a1a2eb8ddad23eeaff3da993c6867103ba17585950"
+  },
+  {
+   "leaf": 67,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0067.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0067.jp2",
+   "sha256": "0fb992ef5794030a7dacab9e45896b631c1a9a83226fb57101429610787646dd"
+  },
+  {
+   "leaf": 90,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0090.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0090.jp2",
+   "sha256": "677213e9484ecee0ded87987f02bea9172992f3b5233c467be07c96004fb0b56"
+  },
+  {
+   "leaf": 91,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0091.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0091.jp2",
+   "sha256": "ae08fddc5f26a3302d76a6938c568e4f8907c06eb7c46c590dee50d2aeb7e559"
+  },
+  {
+   "leaf": 137,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0137.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0137.jp2",
+   "sha256": "7b6bf0320b55be39eba36e992d340cc66f4c578f40e6cac834f5bddd1e8367c1"
+  },
+  {
+   "leaf": 138,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0138.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0138.jp2",
+   "sha256": "7adac0f92e54f0b6bbe2a4e355f7021e8480dbcfb3b4938ae22f0dbad64660a8"
+  },
+  {
+   "leaf": 139,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0139.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0139.jp2",
+   "sha256": "ebaad932d6d4f118af682682e620f4925c8d7a6c4469304ea70ab080563d80d8"
+  },
+  {
+   "leaf": 171,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0171.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0171.jp2",
+   "sha256": "1ec977e5a640ea03851fdc5320011e9f37165946d326a88643495c337a1659b8"
+  },
+  {
+   "leaf": 172,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0172.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0172.jp2",
+   "sha256": "a687ac387f61a88343b96cc037b114ac6bccbd9d22f2fc01b77bcaf29e739948"
+  },
+  {
+   "leaf": 173,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0173.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0173.jp2",
+   "sha256": "c1a27ac3c32f17ccf0847aaa6cf38cac1c72a262068b5ba21b5bd0e26f5cf6d3"
+  },
+  {
+   "leaf": 631,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0631.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0631.jp2",
+   "sha256": "44199f75ae0820f795eee32d3baa6fa53b9add59cbf219a9a2c2d466d7753f93"
+  },
+  {
+   "leaf": 632,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0632.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0632.jp2",
+   "sha256": "a6c7614b4582a6efc3c82728e8451bda3103deae189400ebd74ad9e365f02bfe"
+  },
+  {
+   "leaf": 633,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0633.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0633.jp2",
+   "sha256": "f3a214d88a1cbc5abb102c42f66c18ada3df698e24611888630b219bf9702c5f"
+  },
+  {
+   "leaf": 634,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0634.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0634.jp2",
+   "sha256": "3583e31aa9e5b8de26f18c4028d35b1e9b6bb7b50927154f2a0b9028c3d5f1e8"
+  },
+  {
+   "leaf": 662,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0662.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0662.jp2",
+   "sha256": "2b025bcfc0758e6b22ebb62e99478b15bfb9cdcf084f6b4fa1bd926244741608"
+  },
+  {
+   "leaf": 663,
+   "role": "text",
+   "file": "AManualOfPrayersCatholicLaity_0663.jp2",
+   "url": "https://archive.org/download/AManualOfPrayersCatholicLaity/AManualOfPrayersCatholicLaity_jp2.zip/AManualOfPrayersCatholicLaity_jp2/AManualOfPrayersCatholicLaity_0663.jp2",
+   "sha256": "80388af38d5ee5b29a2f7f998cfcd367c402d17860e09d107fde122ecfb1b210"
+  }
+ ]
+}

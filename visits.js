@@ -8,7 +8,7 @@
 (function (root) {
   // the views on the main page that have a fixed name, and old links to a chapter
   const VIEW = /^#(?:start|flashcards|bible-check|declensions(?:-[1-5])?|(?:bible-[0-9a-z]{1,4}|conf|summa-[a-z]{1,4}|scg)(?:-\d{1,3}){1,2})$/;
-  const PLACE = /^#[vsap]\d{1,3}$/; // a verse, section, article or paragraph of a chapter's page
+  const PLACE = /^#[vsapl]\d{1,3}$/; // a verse, section, article, paragraph or line of a chapter's page
   // rel: the address below the site's root ("", "bible/jo/1/"); hash: what follows it ("#v3")
   function path(rel, hash) {
     rel = rel.replace(/(^|\/)index\.html$/, "$1");

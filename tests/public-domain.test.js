@@ -17,7 +17,7 @@ test("public domain: every book is older than 1931, and its Roman numerals say t
   }
 });
 test("public domain: the Latin books are the scans the texts were read from, at their title pages", () => {
-  const SOURCES = { bible: "vulgate/scan-manifest", confessions: "confessions-1837/manifest", summa: "aquinas-st/scan-manifest", scg: "aquinas-scg/scan-manifest" };
+  const SOURCES = { bible: "vulgate/scan-manifest", confessions: "confessions-1837/manifest", prayers: "prayers/manifest", prayersBreviary: "prayers-breviary/manifest", prayersMissal: "prayers-missal/manifest", prayersRaccolta: "prayers-raccolta/manifest", summa: "aquinas-st/scan-manifest", scg: "aquinas-scg/scan-manifest" };
   for (const [key, file] of Object.entries(SOURCES)) {
     const m = JSON.parse(src(`sources/${file}.json`));
     const items = m.scan.volumes || [m.scan.identifier];
@@ -34,7 +34,7 @@ test("public domain: the English books are the ones tools/english/README.md comp
 });
 test("editions: each text's tab and the line under its heading give the years of its books", () => {
   const html = src("index.html");
-  for (const [view, title, key] of [["read", "rTitle", "bible"], ["conf", "cTitle", "confessions"], ["summa", "sTitle", "summa"], ["scg", "gTitle", "scg"]]) {
+  for (const [view, title, key] of [["read", "rTitle", "bible"], ["prayers", "pTitle", "prayers"], ["conf", "cTitle", "confessions"], ["summa", "sTitle", "summa"], ["scg", "gTitle", "scg"]]) {
     const want = [...new Set([BOOKS[key][0][1], BOOKS[key].at(-1)[1]])];
     const years = (re) => ((html.match(re) || [""])[0].match(/\b1[89]\d\d\b/g) || []).map(Number);
     assert.deepStrictEqual(years(new RegExp(`data-view="${view}">[^\\n]*<small>[^<]*</small></button>`)), want, `${key}: the tab`);

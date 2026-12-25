@@ -1,10 +1,10 @@
 # Working on Verba
 
-Verba (verbalatin.org) helps people learn Latin by reading: the Vulgate, the Confessions and Aquinas's two Summas, with a popup for every word. `README.md` describes each part. These are the rules that aren't obvious from the code.
+Verba (verbalatin.org) helps people learn Latin by reading: the Vulgate, the Confessions, 13 prayers and Aquinas's two Summas, with a popup for every word. `README.md` describes each part. These are the rules that aren't obvious from the code.
 
 ## Never edit these by hand
 
-- **The Latin texts and scan maps** (`bible/`, `confessions/`, `summa/`, `scg/`) are built from the scans' OCR. To fix a word, log the reading in `sources/<id>/corrections.json`, then run `python3 tools/rebuild.py <text>`. It also carries the tags, parses and other copies' maps along. A check on the pull request builds the texts again and compares.
+- **The Latin texts and scan maps** (`bible/`, `confessions/`, `prayers/`, `summa/`, `scg/`) are built from the scans' OCR. To fix a word, log the reading in `sources/<id>/corrections.json`, then run `python3 tools/rebuild.py <text>`. It also carries the tags, parses and other copies' maps along. A check on the pull request builds the texts again and compares.
 - **`data.json`, `wordlist.json`, `vulgate-check.json`** are made by `node tools/generate.js`. A wrong meaning is fixed in `tools/corrections.json`; run it after.
 - **`tests/known-issues.json`** counts the problems the texts already have. `node tests/known-issues.js --update` lowers the counts. Never raise one to get a check to pass.
 - Every reading must come from the printed page. Never correct a text from memory or from another edition: show it in the scan, and log who read it.
@@ -24,7 +24,7 @@ Verba (verbalatin.org) helps people learn Latin by reading: the Vulgate, the Con
 ```sh
 node --test "tests/*.test.js"                                    # under a minute
 node tools/generate.js --check                                   # if the dictionary or a text changed
-python3 tools/rebuild.py --check bible confessions summa scg     # if a text, its sources or its tools changed
+python3 tools/rebuild.py --check bible confessions prayers summa scg  # if a text, its sources or its tools changed
 node tools/site/build.js /tmp/site && node tests/check-site.js /tmp/site
 node tests/browser.js /tmp/site && node tests/a11y.js /tmp/site  # if anything a reader sees changed
 ```

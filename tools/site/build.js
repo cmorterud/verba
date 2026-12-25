@@ -41,7 +41,7 @@ const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8
 // Everything the page loads. (bible/ and confessions/ also hold scan/, the maps from each word to
 // its place on the printed page.)
 const APP_FILES = ["app.css", "app.js", "site.js", "visits.js", "lookup.js", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "sentence.js", "popup.js", "scanmap.js", "reader.js", "marks.js", "cards.js", "start.js", "engine.js", "english.js", "grammar.js",
-  "data.json", "vulgate-check.json", "wordlist.json", "readpath.json", "examples.json", "verse-meanings.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "summa", "scg"];
+  "data.json", "vulgate-check.json", "wordlist.json", "readpath.json", "examples.json", "verse-meanings.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "prayers", "summa", "scg"];
 
 // ---------- the page template: index.html ----------
 // The front page holds every view (the readers, the word list, the ending finder). A generated page
@@ -57,7 +57,7 @@ const template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8")
   .replace(/(<script src="|<link rel="stylesheet" href=")([\w.-]+\.(?:js|css))"/g, (m, pre, f) => `${pre}${f}?v=${version(f)}"`);
 if (!template.includes(`<base href="${BASE}">`)) throw new Error("index.html: no <base href=\"./\">");
 
-const FILLED = ["vRead", "vConf", "vSumma", "vScg", "vStart", "vCards", "vEnd"];
+const FILLED = ["vRead", "vConf", "vPrayers", "vSumma", "vScg", "vStart", "vCards", "vEnd"];
 const VIEWS = Object.fromEntries(FILLED.map((id) => {
   // a view ends at the first line that closes a <div> at its own indent
   const m = new RegExp(`\\n( *)<div id="${id}" hidden>([\\s\\S]*?\\n)\\1</div>`).exec(template);
@@ -111,13 +111,14 @@ function showView(html, v) {
   html = swap(html, '<div id="vDict">', v === "dict" ? '<div id="vDict">' : '<div id="vDict" hidden>');
   html = swap(html, '<div id="vRead" hidden>', v === "read" ? '<div id="vRead">' : '<div id="vRead" hidden>');
   html = swap(html, '<div id="vConf" hidden>', v === "conf" ? '<div id="vConf">' : '<div id="vConf" hidden>');
+  html = swap(html, '<div id="vPrayers" hidden>', v === "prayers" ? '<div id="vPrayers">' : '<div id="vPrayers" hidden>');
   html = swap(html, '<div id="vSumma" hidden>', v === "summa" ? '<div id="vSumma">' : '<div id="vSumma" hidden>');
   html = swap(html, '<div id="vScg" hidden>', v === "scg" ? '<div id="vScg">' : '<div id="vScg" hidden>');
   if (v !== "dict") {
     html = swap(html, '<div id="dictCtl">', '<div id="dictCtl" hidden>');
     html = swap(html, '<p id="status">', '<p id="status" hidden>');
   }
-  const tab = { dict: "dict", read: "read", conf: "conf", summa: "summa", scg: "scg" }[v];
+  const tab = { dict: "dict", read: "read", conf: "conf", prayers: "prayers", summa: "summa", scg: "scg" }[v];
   html = swap(html, '<button type="button" data-view="dict" aria-current="page">', '<button type="button" data-view="dict">');
   if (tab) html = swap(html, `<button type="button" data-view="${tab}">`, `<button type="button" data-view="${tab}" aria-current="page">`);
   // the page's own heading is its h1; the site's name links home
@@ -157,6 +158,17 @@ const page = {
     h = swap(h, '<div id="cText" class="rtext" lang="la" aria-live="polite"></div>', `<div id="cText" class="rtext" lang="la" aria-live="polite" data-book="${esc(p.book)}">${p.text}</div>`);
     h = navLink(h, "cPrev2", p.prev);
     h = navLink(h, "cNext2", p.next);
+    return h;
+  },
+  // a prayer: { path, title, description, h1, text, id, prayers (menu html), prev, next, jsonld }
+  prayer(p) {
+    let h = head(template, p);
+    h = showView(h, "prayers");
+    h = swap(h, '<select id="pBook"></select>', `<select id="pBook">${p.prayers.replace(`value="${p.id}"`, "$& selected")}</select>`);
+    h = swap(h, '<h2 class="vh" id="pTitle"></h2>', `<h1 class="vh" id="pTitle">${esc(p.h1)}</h1>`);
+    h = swap(h, '<div id="pText" class="rtext" lang="la" aria-live="polite"></div>', `<div id="pText" class="rtext" lang="la" aria-live="polite" data-prayer="${esc(p.id)}">${p.text}</div>`);
+    h = navLink(h, "pPrev2", p.prev);
+    h = navLink(h, "pNext2", p.next);
     return h;
   },
   // a question of the Summa: { path, title, description, h1, text, key "<part>-<q>", parts, qs, arts (menu html), prev, next, jsonld }
@@ -230,7 +242,7 @@ const ctx = {
 // Each word's place on the printed page, packed (scanmap.js): plain, they were a quarter of the site.
 function packMaps() {
   const { pack } = require(path.join(ROOT, "scanmap.js")), zlib = require("zlib");
-  for (const text of ["bible", "confessions", "summa", "scg"]) {
+  for (const text of ["bible", "confessions", "prayers", "summa", "scg"]) {
     const dir = path.join(OUT, text, "scan"), index = path.join(dir, "index.json");
     const read = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
     for (const { id } of read(index).scans) {
@@ -309,6 +321,7 @@ function notFound() {
   var rel = p.slice(base.length).replace(/index\\.html$/, ""), m, to = null;
   if ((m = /^bible\\/([0-9a-z]+)\\/?(\\d+)?\\/?$/.exec(rel))) to = "#bible-" + m[1] + (m[2] ? "-" + m[2] : "") + (/^#v\\d+$/.test(location.hash) ? "-" + location.hash.slice(2) : "");
   else if ((m = /^confessions\\/(\\d+)\\/?$/.exec(rel))) to = "#conf-" + m[1] + (/^#s\\d+$/.test(location.hash) ? "-" + location.hash.slice(2) : "");
+  else if ((m = /^prayers\\/([a-z-]+)\\/?$/.exec(rel))) to = "#prayer-" + m[1] + (/^#l\\d+$/.test(location.hash) ? "-" + location.hash.slice(2) : "");
   else if ((m = /^summa\\/([a-z]+)\\/(\\d+)\\/?$/.exec(rel))) to = "#summa-" + m[1] + "-" + m[2];
   else if ((m = /^scg\\/([1-4])\\/(\\d+)\\/?$/.exec(rel))) to = "#scg-" + m[1] + "-" + m[2] + (/^#p\\d+$/.test(location.hash) ? "-" + location.hash.slice(2) : "");
   else if ((m = /^words?\\/([^\\/]+)\\/?$/.exec(rel))) to = "#" + m[1];
