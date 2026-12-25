@@ -107,9 +107,10 @@
       return termButton(t, t);
     });
   }
-  // a note's markup: *latin* in italics, [[term]] or [[term|label]] as a term button
+  // a note's markup: *latin* in italics, [[term]] or [[term|label]] as a term button, [words](https://...) as a link
   const noteHTML = (s, seen) => linkTerms(noteMarkup(s), seen);
-  const noteMarkup = (s) => esc(s).replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, k, l) => termButton(k, l)).replace(/\*([^*]+)\*/g, "<i>$1</i>");
+  const noteMarkup = (s) => esc(s).replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, k, l) => termButton(k, l))
+    .replace(/\[([^\]]+)\]\((https:[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*([^*]+)\*/g, "<i>$1</i>");
 
   // The sentence that word i of a paragraph's breakdowns is in
   const sentenceAt = (list, i) => (list || []).find((s) => i >= s.w[0] && i <= s.w[1]) || null;

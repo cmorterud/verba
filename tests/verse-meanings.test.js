@@ -66,6 +66,7 @@ test("in quo in Romans 5:12: the popup and the breakdown give all three readings
   for (const h of [html, bd]) {
     for (const r of [/“in whom” \(Adam\)/, /“in which” \(sin\)/, /“because”/]) assert.match(h, r);
     assert.equal((h.match(/<p>“(In whom|In which|Because)”:/g) || []).length, 3, "a paragraph for each reading");
+    assert.match(h, /<a href="https:\/\/www\.vatican\.va\/[^"]+_lt\.html" target="_blank" rel="noopener">Nova Vulgata<\/a>/);
   }
   assert.doesNotMatch(bd, /(More about|goes with) <i lang="la">pertransiit/);
   assert.match(steps.find((h) => /<mark>[^<]*sicut/.test(h)), /<p class="bdtip"><i>Sicut<\/i> \(just as\) starts a comparison/);
