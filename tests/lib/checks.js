@@ -69,6 +69,7 @@ function textIssues(names = T.NAMES) {
       }
       if (name === "bible") bibleBook(b, at, add);
       if (name === "confessions") confBook(b, at, add);
+      if (name === "prayers") prayer(b, at, add);
       if (name === "summa") summaQuestion(b, at, add);
       if (name === "scg") scgChapter(b, at, add);
     }
@@ -105,6 +106,13 @@ function confBook(b, at, add) {
   });
   secs.forEach(([s], j) => { if (j && s !== secs[j - 1][0] + 1) add("numbering", at, `section ${s} follows ${secs[j - 1][0]}`); });
 }
+function prayer(b, at, add) {
+  const d = b.data;
+  if (d.lines.length !== b.entry.lines) add("count", at, `${d.lines.length} lines, prayers/index.json says ${b.entry.lines}`);
+  if (d.id !== b.id) add("count", at, `the file says it is ${d.id}`);
+  d.lines.forEach(([n], i) => { if (n !== i + 1) add("numbering", at, `line ${n} is line ${i + 1} of the prayer`); });
+  for (const t of [b.entry.la, b.entry.en, d.about]) if (!t || !LETTERS.test(t)) add("title", at, JSON.stringify(t));
+}
 function badTitle(t) {
   return !t || !LETTERS.test(t) || /\p{L}[.,;:]\p{L}/u.test(t) || /\d/.test(t);
 }
@@ -131,6 +139,7 @@ function orphans(text, add) {
   let dirs = [];
   if (text.name === "bible") { dirs = ["bible"]; text.books.forEach((b) => listed.add(`bible/${b.id}.json`)); listed.add("bible/books.json"); }
   if (text.name === "confessions") { dirs = ["confessions"]; text.books.forEach((b) => listed.add(`confessions/${b.id}.json`)); listed.add("confessions/books.json"); }
+  if (text.name === "prayers") { dirs = ["prayers"]; text.books.forEach((b) => listed.add(`prayers/${b.id}.json`)); listed.add("prayers/index.json"); }
   if (text.name === "summa") { dirs = text.index.parts.map((p) => `summa/${p.id}`); text.books.forEach((b) => listed.add(`summa/${b.part.id}/${b.entry[0]}.json`)); }
   if (text.name === "scg") { dirs = text.index.books.map((x) => `scg/${x.n}`); text.books.forEach((b) => listed.add(`scg/${b.book.n}/${b.entry[0]}.json`)); }
   for (const dir of dirs) {
@@ -177,12 +186,13 @@ function scanIssues(names = T.NAMES) {
       const pages = scan.pages || {};
       const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
       if (!files.length) add("scan-index", sat, "no maps");
+      if (scan.books && scan.books.slice().sort().join() !== files.map((f) => f.slice(0, -5)).sort().join()) add("scan-index", sat, "books doesn't name the maps it has");
       const mapped = new Set();
       for (const f of files) {
         const bookId = f.slice(0, -5), at = `${sat}/${bookId}`;
         const m = T.readJSON(`${name}/scan/${scan.id}/${f}`);
         const book = byId.get(bookId);
-        if (!book) { add("map-file", sat, `${f}: no such ${name === "bible" ? "book" : name === "summa" ? "question" : name === "scg" ? "chapter" : "book"}`); continue; }
+        if (!book) { add("map-file", sat, `${f}: no such ${name === "bible" ? "book" : name === "summa" ? "question" : name === "scg" ? "chapter" : name === "prayers" ? "prayer" : "book"}`); continue; }
         if (m.book !== bookId || m.source !== scan.id) add("map-file", at, `the file says ${m.source}/${m.book}`);
         mapped.add(bookId);
         const cnt = counts.get(bookId);

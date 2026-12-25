@@ -35,7 +35,9 @@
     const want = named(tag), hit = res.filter((r) => sig(en, r) === want);
     if (!hit.length) return res;
     const top = Math.max(...res.map((r) => r.score));
-    for (const r of hit) r.score = top + (isSure(tag) ? SURE_LEAD : 1);
+    // two words can share a signature (saeculum "age" and the rare saeculum "worldliness"): a sure tag keeps the commoner ahead
+    const best = Math.max(...hit.map((r) => r.score));
+    for (const r of hit) r.score = isSure(tag) ? top + SURE_LEAD - (best - r.score) : top + 1;
     return hit.concat(res.filter((r) => !hit.includes(r)));
   }
 

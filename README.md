@@ -26,6 +26,7 @@ Verba is a free website for learning and reading Latin. There is no server and n
 | **Dictionary** | Type any form (`estis`, `amavit`, `senatusque`). Get the entry, what form it is, and a literal translation of that exact form. Typos get "did you mean". English-to-Latin works too. |
 | **Read the Bible** | The whole Latin Vulgate. Tap any word to see what it means and what it is doing in its sentence. "English" under a verse checks your reading. |
 | **Start here** | Forty well-known Bible chapters in order, from the easiest Latin to the hardest, with a tick for each one read. Every other chapter is ranked too. |
+| **Prayers** | Thirteen prayers in Latin, such as the *Ave Maria* and the *Te Deum*, from old prayer books. Same tap-to-look-up. |
 | **Read other texts** | Augustine's *Confessions*, Aquinas's *Summa Theologiae* and *Summa contra Gentiles*. Same tap-to-look-up. |
 | **Sentence breakdown** | Walk through a sentence step by step. Tap a grammar term to see it explained in plain English. |
 | **Case colors** | An optional switch that colors words by case, with a small hint under each (like *abl sg · f · 1st*). |
@@ -71,6 +72,7 @@ Every view has its own address, so other sites can link straight to it.
 | `https://verbalatin.org/bible/lc/1/` | Luke, chapter 1 |
 | `https://verbalatin.org/bible/lc/1/#v28` | Luke 1:28, highlighted |
 | `https://verbalatin.org/confessions/1/#s1` | *Confessions*, Book 1 §1 |
+| `https://verbalatin.org/prayers/ave-maria/#l2` | The *Ave Maria*, line 2 |
 | `https://verbalatin.org/summa/ia/2/#a3` | *Summa Theologiae*, I q.2 a.3 |
 | `https://verbalatin.org/scg/1/13/#p4` | *Summa contra Gentiles*, I.13 paragraph 4 |
 | `https://verbalatin.org/#declensions-3` | 3rd declension chart |
@@ -88,6 +90,7 @@ Short version: every Latin text is read by OCR from a scan of a public-domain pr
 | --- | --- | --- |
 | Vulgate | Hetzenauer, Pustet, 1914 | Word by word against a second scan |
 | *Confessions* | Tauchnitz, Leipzig, 1837 | Against the page images |
+| Prayers | *A Manual of Prayers*, New York, 1896 (Latin and English) | Against the page images, and the Latin against a second book (1878–1889) |
 | *Summa Theologiae* | Leonine edition, tomes IV–XII (1888–1906) | **Not yet** word by word |
 | *Summa contra Gentiles* | Leonine edition, tomes XIII–XV | **Not yet** word by word |
 
@@ -103,7 +106,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | --- | --- |
 | `index.html` | The page, and the template for generated pages |
 | `app.js`, `app.css` | Interface: views, addresses, keyboard and taps, opening the word popup |
-| `reader.js` | The reader the four texts share: menus, previous and next, drawing a chapter. `TEXTS` describes each text |
+| `reader.js` | The reader the texts share: menus, previous and next, drawing a chapter. `TEXTS` describes each text |
 | `sentence.js` | Decides what each word is in its sentence. The case colors and the popup both take their answer from it |
 | `popup.js` | What the word popup says |
 | `scanmap.js` | Packs and unpacks the files that place each word on its scan page |
@@ -120,14 +123,14 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | `cards.js`, `wordlist.json` | The Word list and flashcards, and the words a reader saves |
 | `start.js`, `readpath.json` | "Start here": the reading path, and the ranking behind it (`tools/readpath.js` says how it is measured) |
 | `job.js` | The popup's line on what a word is doing in its sentence |
-| `bible/en/`, `confessions/en/`, `summa/en/`, `tools/english/` | The English beside each Bible verse (Douay-Rheims), each section of the *Confessions* (Pusey) and each paragraph of the *Summa Theologiae* (English Dominicans, 1913-1929), and how it was made. The generated pages hold it too, hidden until asked for, so that search engines can find it |
+| `bible/en/`, `confessions/en/`, `prayers/en/`, `summa/en/`, `tools/english/` | The English beside each Bible verse (Douay-Rheims), each section of the *Confessions* (Pusey), each line of the prayers (the same book as the Latin) and each paragraph of the *Summa Theologiae* (English Dominicans, 1913-1929), and how it was made. The generated pages hold it too, hidden until asked for, so that search engines can find it |
 
 **The data:**
 
 | Folder or file | Holds |
 | --- | --- |
 | `data.json` | The dictionary, built from Whitaker's WORDS |
-| `bible/`, `confessions/`, `summa/`, `scg/` | The texts, one JSON file per book or part |
+| `bible/`, `confessions/`, `prayers/`, `summa/`, `scg/` | The texts, one JSON file per book or part |
 | `vulgate-check.json` | Output of the Bible check |
 | `sources/`, `ocr/` | Scan manifests, OCR results, correction logs |
 
@@ -138,7 +141,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 `.github/workflows/pages.yml` builds the site on every push to `main` and publishes it with GitHub Pages. (Settings > Pages > Source must be "GitHub Actions".)
 
 - The build is `node tools/site/build.js _site` and takes about 15 seconds.
-- It writes one page per Bible chapter, *Confessions* book, Summa question, SCG chapter and common dictionary word, plus index lists, `sitemap.xml` and `404.html`. Each page has its own title, description and structured data, and the text is already drawn, so it shows before any script runs.
+- It writes one page per Bible chapter, *Confessions* book, prayer, Summa question, SCG chapter and common dictionary word, plus index lists, `sitemap.xml` and `404.html`. Each page has its own title, description and structured data, and the text is already drawn, so it shows before any script runs.
 - About 12,000 pages, 480 MB. They are not stored in git (`_site/` is ignored).
 - GitHub Pages publishes at most 1 GB. To save room, the build packs the scan maps (`<text>/scan/`, by `scanmap.js`), and a page carries only its own view: `views.js`, made by the build, fills in the others. `check-site.js` prints the size, warns past 800 MB and fails past 950 MB.
 - To add a new kind of page, add a file to `tools/site/collections/`. `build.js` explains the interface.
@@ -167,7 +170,7 @@ It downloads the pinned version of Whitaker's WORDS, then rebuilds whatever depe
 <summary><b>The texts</b></summary>
 
 ```sh
-python3 tools/rebuild.py                 # all four, or name them: bible confessions summa scg
+python3 tools/rebuild.py                 # all of them, or name them: bible confessions prayers summa scg
 python3 tools/rebuild.py --check         # change nothing; fail if a rebuild would differ
 ```
 
@@ -202,7 +205,7 @@ python3 tools/ocr/crosscheck.py sources/confessions-1837/manifest.json ocr/confe
 
 The same checks run on every pull request and again before every deploy: the unit tests (`tests.yml`, which `pages.yml` also calls) and the built site in three browsers (`pages.yml`). The unit tests need nothing installed; the browser checks need Playwright.
 
-The checks that can be required on `main` are `test`, `generated`, `build`, `firefox` and `webkit`: they run on every pull request. Those of `rebuild.yml` (`bible`, `confessions`, `summa`, `scg`) can't be, because they run only when a text or its tools change.
+The checks that can be required on `main` are `test`, `generated`, `build`, `firefox` and `webkit`: they run on every pull request. Those of `rebuild.yml` (`bible`, `confessions`, `prayers`, `summa`, `scg`) can't be, because they run only when a text or its tools change.
 
 ```sh
 node --test "tests/*.test.js"                                    # about 40 seconds
@@ -216,8 +219,8 @@ What they catch:
 
 - **`lookup.test.js`**: the first meaning shown for about fifty common forms (*sitis* is "you all may be", not "thirst").
 - **`popup.test.js`**: every one of the ~105,000 word forms in the texts gets a popup that reads as English (no empty “” translation, no "undefined"), and well-formed case and gender marks.
-- **`sentence.test.js`**: the case colors and the popup never give a word two different cases, in a sample of all four texts.
-- **`reader.test.js`**: Previous and Next walk every chapter of the four texts in order, and each chapter's address opens it.
+- **`sentence.test.js`**: the case colors and the popup never give a word two different cases, in a sample of every text.
+- **`reader.test.js`**: Previous and Next walk every chapter of every text in order, and each chapter's address opens it.
 - **`texts.test.js`**: the texts are whole and in order, with no new OCR junk (glued footnote numbers like *4Abel*, stray symbols, broken-off paragraphs).
 - **`reading.test.js`**: no new words broken at a line end (*sum- mitate*), split in two (*pec catum*), printed twice, or missing from the dictionary (*guartum*).
 - **`scan-maps.test.js`**: every word points to a real spot on a scan page.
@@ -254,6 +257,7 @@ Then raise the `?v=` number on `og:image` in `index.html`, so apps that kept the
 
 - **Bible**: Clementine Vulgate as printed in *Biblia sacra vulgatae editionis*, ed. Michael Hetzenauer (Ratisbon and Rome: Pustet, 1914). Read from the University of Toronto copy: https://archive.org/details/bibliasacravulga00helzuoft. Cross-checked word by word against a second scan. Every change is logged (`sources/vulgate/corrections.json`, `ocr/vulgate/words.json`). The editor's section titles, margin summaries and footnotes are left out. The Clementine Vulgate Project's text (https://vulsearch.sourceforge.net/), which the site showed before, was used only to find where chapters and verses start and to compare.
 - **Confessions**: *S. Aurelii Augustini Confessiones, ad fidem codicum Lipsiensium et editionum antiquiorum recognitae* (Leipzig: Tauchnitz, 1837). Read from the Wellesley College Library copy: https://archive.org/details/saureliiaugustin00augu and checked against the page images. Every change is logged (`sources/confessions-1837/corrections.json`, `ocr/confessions-1837/words.json`). Only the section numbers come from elsewhere: the Maurist numbering, as in Migne's *Patrologia Latina* vol. 32.
+- **Prayers**: *A Manual of Prayers for the Use of the Catholic Laity* (New York: Christian Press Association, 1896), Latin and English. Read from Harvard's copy: https://archive.org/details/AManualOfPrayersCatholicLaity. The Latin was compared with a Roman Breviary (1888), a Roman Missal (1889) and *The Raccolta* (1878). See [`PROVENANCE.md`](PROVENANCE.md#the-prayers).
 - **Summa Theologiae**: Leonine edition, *Opera omnia iussu impensaque Leonis XIII P. M. edita*, tomes IV–XII (Rome, 1888–1906). Read from the University of Toronto (Robarts) copy: https://archive.org/details/operaomniaiussui04thom and the other tomes. Only Thomas's text is kept, without Cajetan's commentary or the editors' notes. Not yet checked word by word.
 - **Summa contra Gentiles**: Leonine edition, tomes XIII–XV, read the same way. Not yet checked word by word.
 

@@ -23,12 +23,12 @@ function sentence(text, book, k, t) {
   const f = path.join(T.ROOT, text, "parse", book + ".json");
   if (!parses.has(f)) parses.set(f, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null);
   const parse = parses.get(f), tags = text === "bible" && parse ? {} : H.tagsFor(text, book);
-  return S.read(H.en, { ...H.paraWords(t), pieces: parse && parse[k], tags: tags[k], markTags: text === "summa" || text === "scg" });
+  return S.read(H.en, { ...H.paraWords(t), pieces: parse && parse[k], tags: tags[k], markTags: text === "summa" || text === "scg" || text === "prayers" });
 }
 const para = (text, book, k) => sentence(text, book, k, T.load(text).books.find((b) => b.id === book).paras.find((p) => p.k === k).t);
 const at = (s, w) => { const i = s.words.indexOf(w); assert.ok(i >= 0, w); return i; };
 
-for (const [text, every] of [["bible", 60], ["confessions", 15], ["summa", 90], ["scg", 40]]) {
+for (const [text, every] of [["bible", 60], ["confessions", 15], ["prayers", 1], ["summa", 90], ["scg", 40]]) {
   test(`sentence: the colors and the popup agree on every word (${text}, one paragraph in ${every})`, () => {
     const bad = [];
     let n = 0, c = 0;
@@ -48,7 +48,7 @@ for (const [text, every] of [["bible", 60], ["confessions", 15], ["summa", 90], 
         if (m.verb ? !m.compound : !m.cases.some((a) => cs.some((x) => same(a, x)))) bad.push(`${text} ${b.id} ${p.k} ${w}: colors ${m.verb ? "a verb" : m.cases}, popup ${cs}`);
       });
     }
-    assert.ok(n > 1500, `only ${n} words compared`);
+    assert.ok(n > (text === "prayers" ? 600 : 1500), `only ${n} words compared`);
     assert.ok(!bad.length, `${bad.length} of ${n} words:\n  ${bad.slice(0, 20).join("\n  ")}`);
   });
 }

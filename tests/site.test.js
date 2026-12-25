@@ -70,10 +70,12 @@ test("addresses: every Bible chapter and verse leads back to itself", () => {
     });
   }
 });
-test("addresses: every Confessions book, Summa question and Contra Gentiles chapter leads back to itself", () => {
+test("addresses: every Confessions book, prayer, Summa question and Contra Gentiles chapter leads back to itself", () => {
   for (const b of T.load("confessions").books) roundTrip(`conf-${b.id}`, `confessions/${b.id}/`);
   roundTrip("conf-1-5", "confessions/1/#s5");
   for (const q of T.load("summa").books) roundTrip(`summa-${q.part.id}-${q.entry[0]}`, `summa/${q.part.id}/${q.entry[0]}/`);
+  for (const p of T.load("prayers").books) roundTrip(`prayer-${p.id}`, `prayers/${p.id}/`);
+  roundTrip("prayer-te-deum-29", "prayers/te-deum/#l29");
   roundTrip("summa-ia-2-3", "summa/ia/2/#a3");
   for (const c of T.load("scg").books) roundTrip(`scg-${c.book.n}-${c.entry[0]}`, `scg/${c.book.n}/${c.entry[0]}/`);
   roundTrip("scg-1-13-4", "scg/1/13/#p4");

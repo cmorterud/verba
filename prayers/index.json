@@ -1,0 +1,93 @@
+[
+ {
+  "id": "sign-of-the-cross",
+  "la": "Signum crucis",
+  "en": "Sign of the Cross",
+  "kind": "everyday",
+  "lines": 1
+ },
+ {
+  "id": "gloria-patri",
+  "la": "Gloria Patri",
+  "en": "Glory Be",
+  "kind": "everyday",
+  "lines": 2
+ },
+ {
+  "id": "pater-noster",
+  "la": "Pater noster",
+  "en": "Our Father",
+  "kind": "everyday",
+  "lines": 7
+ },
+ {
+  "id": "ave-maria",
+  "la": "Ave Maria",
+  "en": "Hail Mary",
+  "kind": "everyday",
+  "lines": 3
+ },
+ {
+  "id": "angelus",
+  "la": "Angelus",
+  "en": "The Angelus",
+  "kind": "everyday",
+  "lines": 8
+ },
+ {
+  "id": "salve-regina",
+  "la": "Salve Regina",
+  "en": "Hail, Holy Queen",
+  "kind": "everyday",
+  "lines": 8
+ },
+ {
+  "id": "apostles-creed",
+  "la": "Symbolum Apostolorum",
+  "en": "Apostles' Creed",
+  "kind": "longer",
+  "lines": 9
+ },
+ {
+  "id": "confiteor",
+  "la": "Confiteor",
+  "en": "I Confess",
+  "kind": "longer",
+  "lines": 6
+ },
+ {
+  "id": "nicene-creed",
+  "la": "Symbolum Nicænum",
+  "en": "Nicene Creed",
+  "kind": "longer",
+  "lines": 13
+ },
+ {
+  "id": "te-deum",
+  "la": "Te Deum",
+  "en": "We Praise Thee, O God",
+  "kind": "hymn",
+  "lines": 29
+ },
+ {
+  "id": "veni-creator",
+  "la": "Veni Creator Spiritus",
+  "en": "Come, Holy Ghost, Creator",
+  "kind": "hymn",
+  "lines": 7
+ },
+ {
+  "id": "pange-lingua",
+  "la": "Pange lingua gloriosi",
+  "en": "Now, My Tongue, the Mystery Telling",
+  "kind": "hymn",
+  "lines": 6
+ },
+ {
+  "id": "adoro-te",
+  "la": "Adoro te devote",
+  "en": "Humbly I Adore Thee",
+  "kind": "hymn",
+  "lines": 7
+ }
+]

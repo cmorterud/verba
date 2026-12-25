@@ -1,5 +1,5 @@
 {
-  "about": "The few places where the popup needs a word of its own: <text>/<book>, verse, the word's index in the verse. word: as printed; head: its dictionary word; why: the source. Then either mean: the meaning to show there, where the dictionary's first one misleads; or note, ask and more: what to say in place of what the parse says the word stands for, a question, and its folded-away answer (a list where it needs more than one paragraph; marked up like a breakdown's notes: breakdown.js). The sentence breakdown shows the note too. Tested by tests/verse-meanings.test.js.",
+  "about": "The few places where the popup needs a word of its own: <text>/<book>, verse (a prayer's line), the word's index in the verse. word: as printed; head: its dictionary word; why: the source. Then either mean: the meaning to show there, where the dictionary's first one misleads; or note, ask and more: what to say in place of what the parse says the word stands for, a question, and its folded-away answer (a list where it needs more than one paragraph; marked up like a breakdown's notes: breakdown.js). The sentence breakdown shows the note too. Tested by tests/verse-meanings.test.js.",
   "places": {
     "bible/mt": {
       "28:1": {
@@ -10,16 +10,6 @@
           "ask": "Why not “evening”?",
           "more": "The genders don’t match. *Quæ* is [[forms-gender|feminine]], but *vesper* (evening) is masculine. *Dies* (day) can be feminine, and it is a day that dawns. The Greek behind this verse does the same: “dawning” is feminine, with no noun beside it.",
           "why": "Haydock's Bible commentary on Matthew 28:1 supplies dies: die quae lucescit. Greek: te epiphoskouse, a feminine participle with no noun"
-        }
-      }
-    },
-    "bible/ps": {
-      "1:1": {
-        "4": {
-          "word": "abiit",
-          "head": "abeo",
-          "mean": "walk",
-          "why": "Douay-Rheims: hath not walked in the counsel of the ungodly"
         }
       }
     },
@@ -47,6 +37,418 @@
             "“Because”: Paul wrote in Greek, and *in quo* translates his words *eph’ hō*. Many Bibles today translate them as “because all sinned”. The Catholic Church’s newer Latin Bible, the [Nova Vulgata](https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_epist-romanos_lt.html), has *eo quod* (because) here instead of *in quo*."
           ],
           "why": "Augustine, Against Two Letters of the Pelagians 4.7 (Nicene and Post-Nicene Fathers, first series, vol. 5, pp. 419-420, archive.org selectlibraryofn05auguuoft): weighs Adam, sin and death, and settles on Adam. Douay-Rheims: in whom all have sinned. NIV, ESV, CSB, NKJV: because all sinned. Nova Vulgata, read on vatican.va: eo quod omnes peccaverunt"
+        }
+      }
+    },
+    "bible/ps": {
+      "1:1": {
+        "4": {
+          "word": "abiit",
+          "head": "abeo",
+          "mean": "walk",
+          "why": "Douay-Rheims: hath not walked in the counsel of the ungodly"
+        }
+      }
+    },
+    "prayers/ave-maria": {
+      "2": {
+        "7": {
+          "word": "ventris",
+          "head": "venter",
+          "mean": "womb",
+          "why": "The Manual of Prayers' own English: the fruit of thy womb"
+        }
+      }
+    },
+    "prayers/angelus": {
+      "3": {
+        "1": {
+          "word": "ancilla",
+          "head": "ancilla",
+          "mean": "handmaid",
+          "why": "The Manual of Prayers' own English: Behold the handmaid of the Lord"
+        }
+      }
+    },
+    "prayers/salve-regina": {
+      "4": {
+        "0": {
+          "word": "Eia",
+          "head": "eia",
+          "mean": "come then",
+          "why": "The Manual of Prayers' own English: Turn, then"
+        }
+      },
+      "5": {
+        "4": {
+          "word": "ventris",
+          "head": "venter",
+          "mean": "womb",
+          "why": "The Manual of Prayers' own English: the blessed fruit of thy womb"
+        },
+        "7": {
+          "word": "post",
+          "head": "post",
+          "mean": "after",
+          "why": "The Manual of Prayers' own English: after this our exile"
+        }
+      },
+      "6": {
+        "3": {
+          "word": "pia",
+          "head": "pius",
+          "mean": "loving",
+          "why": "The Manual of Prayers' own English: O pious (the older sense: dutiful, loving)"
+        },
+        "6": {
+          "word": "Virgo",
+          "head": "virgo",
+          "mean": "virgin",
+          "why": "The Manual of Prayers' own English: O sweet Virgin Mary"
+        }
+      },
+      "8": {
+        "2": {
+          "word": "efficiamur",
+          "head": "efficio",
+          "mean": "make",
+          "why": "The Manual of Prayers' own English: that we may be made worthy"
+        }
+      }
+    },
+    "prayers/apostles-creed": {
+      "3": {
+        "9": {
+          "word": "virgine",
+          "head": "virgo",
+          "mean": "virgin",
+          "why": "The Manual of Prayers' own English: born of the Virgin Mary"
+        }
+      }
+    },
+    "prayers/confiteor": {
+      "1": {
+        "6": {
+          "word": "Virgini",
+          "head": "virgo",
+          "mean": "virgin",
+          "why": "The Manual of Prayers' own English: blessed Mary ever Virgin"
+        }
+      },
+      "5": {
+        "5": {
+          "word": "Virginem",
+          "head": "virgo",
+          "mean": "virgin",
+          "why": "The Manual of Prayers' own English: blessed Mary ever Virgin"
+        }
+      }
+    },
+    "prayers/nicene-creed": {
+      "6": {
+        "8": {
+          "word": "Virgine",
+          "head": "virgo",
+          "mean": "virgin",
+          "why": "The Manual of Prayers' own English: of the Virgin Mary"
+        }
+      },
+      "9": {
+        "14": {
+          "word": "finis",
+          "head": "finis",
+          "mean": "end",
+          "why": "The Manual of Prayers' own English: of whose kingdom there shall be no end"
+        }
+      }
+    },
+    "prayers/te-deum": {
+      "16": {
+        "7": {
+          "word": "Virginis",
+          "head": "virgo",
+          "mean": "virgin",
+          "why": "The Manual of Prayers' own English: the Virgin's womb"
+        }
+      },
+      "20": {
+        "4": {
+          "word": "famulis",
+          "head": "famulus",
+          "mean": "servant",
+          "why": "The Manual of Prayers' own English: help Thy servants"
+        },
+        "7": {
+          "word": "pretioso",
+          "head": "pretiosus",
+          "mean": "precious",
+          "why": "The Manual of Prayers' own English: with Thy precious Blood"
+        }
+      },
+      "28": {
+        "6": {
+          "word": "quemadmodum",
+          "head": "quemadmodum",
+          "mean": "as",
+          "why": "The Manual of Prayers' own English: as we have hoped in Thee"
+        }
+      }
+    },
+    "prayers/veni-creator": {
+      "1": {
+        "12": {
+          "word": "pectora",
+          "head": "pectus",
+          "mean": "heart",
+          "why": "The Manual of Prayers' own English: take possession of our souls"
+        }
+      },
+      "2": {
+        "1": {
+          "word": "diceris",
+          "head": "dico",
+          "mean": "call",
+          "why": "The Manual of Prayers' own English: who art called the Paraclete"
+        },
+        "7": {
+          "word": "vivus",
+          "head": "vivus",
+          "mean": "living",
+          "why": "The Manual of Prayers' own English: the Living Spring, the Living Fire"
+        },
+        "9": {
+          "word": "charitas",
+          "head": "charitas",
+          "mean": "love",
+          "why": "The Manual of Prayers' own English: and True Love"
+        }
+      },
+      "3": {
+        "10": {
+          "word": "Sermone",
+          "head": "sermo",
+          "mean": "speech",
+          "why": "The Manual of Prayers' own English: teaching little ones to speak"
+        }
+      },
+      "4": {
+        "2": {
+          "word": "sensibus",
+          "head": "sensus",
+          "mean": "sense",
+          "why": "The Manual of Prayers' own English: O guide our minds"
+        }
+      },
+      "5": {
+        "4": {
+          "word": "dones",
+          "head": "dono",
+          "mean": "grant",
+          "why": "The Manual of Prayers' own English: True peace unto us bring"
+        }
+      }
+    },
+    "prayers/pange-lingua": {
+      "1": {
+        "0": {
+          "word": "Pange",
+          "head": "pango",
+          "mean": "sing",
+          "why": "The Manual of Prayers' own English: Of the glorious Body sing"
+        },
+        "6": {
+          "word": "pretiosi",
+          "head": "pretiosus",
+          "mean": "precious",
+          "why": "The Manual of Prayers' own English: And the Blood, all price excelling"
+        },
+        "12": {
+          "word": "ventris",
+          "head": "venter",
+          "mean": "womb",
+          "why": "The Manual of Prayers' own English: In a Virgin's womb once dwelling"
+        }
+      },
+      "2": {
+        "6": {
+          "word": "Virgine",
+          "head": "virgo",
+          "mean": "virgin",
+          "why": "The Manual of Prayers' own English: In a Virgin's womb (stanza 1)"
+        },
+        "15": {
+          "word": "moras",
+          "head": "mora",
+          "mean": "stay",
+          "why": "The Manual of Prayers' own English: Dwelt the seed of truth to sow"
+        },
+        "16": {
+          "word": "incolatus",
+          "head": "incolatus",
+          "mean": "stay on earth",
+          "why": "The Manual of Prayers' own English: He with men in converse blending dwelt"
+        },
+        "19": {
+          "word": "ordine",
+          "head": "ordo",
+          "mean": "order",
+          "why": "The Manual of Prayers' own English: closed with wondrous ending"
+        }
+      },
+      "3": {
+        "1": {
+          "word": "supremæ",
+          "head": "superus",
+          "mean": "late",
+          "why": "The Manual of Prayers' own English: That last night at supper lying"
+        },
+        "3": {
+          "word": "cœnæ",
+          "head": "coena",
+          "mean": "supper",
+          "why": "The Manual of Prayers' own English: That last night at supper"
+        },
+        "7": {
+          "word": "Observata",
+          "head": "observo",
+          "mean": "keep",
+          "why": "The Manual of Prayers' own English: Jesus, with the law complying"
+        },
+        "9": {
+          "word": "plene",
+          "head": "plene",
+          "mean": "fully",
+          "why": "The Manual of Prayers' own English: with the law complying"
+        },
+        "15": {
+          "word": "duodenæ",
+          "head": "duodeni",
+          "note": "*Duodenæ* just means “twelve”, not “twelve each”: Jesus gives himself to the group of the twelve apostles.",
+          "why": "The Manual of Prayers' own English: 'Mid the twelve His chosen band"
+        }
+      },
+      "4": {
+        "12": {
+          "word": "sensus",
+          "head": "sensus",
+          "mean": "sense",
+          "why": "The Manual of Prayers' own English: Faith alone, though sight forsaketh"
+        }
+      },
+      "5": {
+        "4": {
+          "word": "cernui",
+          "head": "cernuus",
+          "mean": "bowing low",
+          "why": "The Manual of Prayers' own English: before Him bending"
+        },
+        "13": {
+          "word": "supplementum",
+          "head": "supplementum",
+          "mean": "help",
+          "why": "The Manual of Prayers' own English: Faith, our outward sense befriending"
+        },
+        "14": {
+          "word": "Sensuum",
+          "head": "sensus",
+          "mean": "sense",
+          "why": "The Manual of Prayers' own English: our outward sense"
+        }
+      },
+      "6": {
+        "17": {
+          "word": "laudatio",
+          "head": "laudatio",
+          "mean": "praise",
+          "why": "The Manual of Prayers' own English: Equal laud to Thee be done"
+        }
+      }
+    },
+    "prayers/adoro-te": {
+      "1": {
+        "10": {
+          "word": "latitas",
+          "head": "latito",
+          "mean": "hide",
+          "why": "The Manual of Prayers' own English: hidden Deity, beneath these symbols concealed"
+        },
+        "16": {
+          "word": "subjicit",
+          "head": "subjicio",
+          "mean": "submit",
+          "why": "The Manual of Prayers' own English: Wholly in submission"
+        }
+      },
+      "2": {
+        "0": {
+          "word": "Visus",
+          "head": "visus",
+          "mean": "sight",
+          "why": "The Manual of Prayers' own English: Seeing, touching, tasting"
+        },
+        "9": {
+          "word": "tuto",
+          "head": "tuto",
+          "mean": "safely",
+          "why": "The Manual of Prayers' own English: by hearing only safely 'tis believed"
+        }
+      },
+      "3": {
+        "19": {
+          "word": "latro",
+          "head": "latro",
+          "mean": "thief",
+          "why": "The Manual of Prayers' own English: what the dying thief of Thee implored"
+        }
+      },
+      "4": {
+        "0": {
+          "word": "Plagas",
+          "head": "plaga",
+          "mean": "wound",
+          "why": "The Manual of Prayers' own English: see Thy Wounds appear"
+        }
+      },
+      "5": {
+        "5": {
+          "word": "vivus",
+          "head": "vivus",
+          "mean": "living",
+          "why": "The Manual of Prayers' own English: This true Bread of Life"
+        },
+        "14": {
+          "word": "vivere",
+          "head": "vivo",
+          "mean": "live",
+          "why": "The Manual of Prayers' own English: my soul may ever feed on Thee"
+        },
+        "20": {
+          "word": "sapere",
+          "head": "sapio",
+          "mean": "taste",
+          "why": "The Manual of Prayers' own English: And Thy taste of all things to it sweetest be"
+        }
+      },
+      "6": {
+        "0": {
+          "word": "Pie",
+          "head": "pius",
+          "mean": "loving",
+          "why": "Pie: the older sense, dutiful and loving"
+        },
+        "19": {
+          "word": "scelere",
+          "head": "scelus",
+          "mean": "sin",
+          "why": "The Manual of Prayers' own English: from all transgression"
+        }
+      },
+      "7": {
+        "16": {
+          "word": "Visu",
+          "head": "visus",
+          "mean": "sight",
+          "why": "The Manual of Prayers' own English: Rest in blissful vision"
         }
       }
     }

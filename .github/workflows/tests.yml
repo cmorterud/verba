@@ -37,10 +37,15 @@ jobs:
             assets
             bible
             confessions
+            prayers
             summa
             scg
             sources/vulgate
             sources/confessions-1837
+            sources/prayers
+            sources/prayers-breviary
+            sources/prayers-missal
+            sources/prayers-raccolta
             sources/aquinas-st
             sources/aquinas-scg
             tests
@@ -65,6 +70,7 @@ jobs:
           sparse-checkout: |
             bible
             confessions
+            prayers
             summa
             scg
             tests

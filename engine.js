@@ -526,7 +526,7 @@
     // correction ranks it, tools/corrections.json), it takes those forms; else the passive stays
     // (punitur "is punished"), and the deponent is dropped as a duplicate below.
     const depKey = (r) => r.e.stems[0] + "|" + JSON.stringify(r.x.a);
-    const isV = (r) => r.e && r.e.pos === "V" && r.x && r.x.pos === "V" && r.x.a.voice === "PASSIVE" && r.x.a.mood !== "IMP" && !r.u;
+    const isV = (r) => r.e && r.e.pos === "V" && r.x && r.x.pos === "V" && r.x.a.voice === "PASSIVE" && !(r.x.a.mood === "IMP" && r.x.a.tense === "FUT") && !r.u; // (dominator is the ruler, not "rule!")
     const deps = new Map();
     for (const r of res) if (isV(r) && r.e.a.kind === "DEP") deps.set(depKey(r), r.e);
     if (deps.size) {

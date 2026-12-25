@@ -1,5 +1,5 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-// bible/en/, confessions/en/ and summa/en/: the English beside each Latin verse, section and paragraph (tools/english/).
+// bible/en/, confessions/en/, prayers/en/ and summa/en/: the English beside each Latin verse, section and paragraph (tools/english/).
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
@@ -40,6 +40,15 @@ test("english: verses beside the Latin they translate, also where the two number
   assert.match(at("ps", "113:9"), /^Not to us, O Lord/);                    // Non nobis Domine
   assert.match(at("job", "25:2"), /^Power and terror are with him/);         // from the 1914 printing
   assert.match(at("gn", "3:15"), /she shall crush thy head/);               // a typing slip put right
+});
+
+test("english: every line of the prayers has its English, and nothing else is there", () => {
+  for (const p of read("prayers/index.json")) {
+    const en = read(`prayers/en/${p.id}.json`);
+    assert.deepEqual(Object.keys(en), read(`prayers/${p.id}.json`).lines.map(([n]) => String(n)), p.id);
+    for (const k in en) assert.ok(en[k] && !/\d|\.\.\.|[[\]<>]|  |^\s|\s$/.test(en[k]), `${p.id} ${k}: ${en[k]}`);
+  }
+  assert.match(read("prayers/en/ave-maria.json")[1], /^Hail, Mary, full of grace/);
 });
 
 const confEn = Array.from({ length: 13 }, (_, i) => read(`confessions/en/${i + 1}.json`));

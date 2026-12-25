@@ -14,7 +14,7 @@ on:
     inputs:
       sources:
         description: "Folders under sources/, separated by spaces"
-        default: "vulgate vulgate-1914b confessions confessions-1837 aquinas-st aquinas-st-copy2 aquinas-copies-more aquinas-scg"
+        default: "vulgate vulgate-1914b confessions confessions-1837 prayers prayers-breviary prayers-missal prayers-raccolta aquinas-st aquinas-st-copy2 aquinas-copies-more aquinas-scg"
       delete:
         description: "Delete them (unticked: only check and report)"
         type: boolean

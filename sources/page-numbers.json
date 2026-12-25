@@ -1,5 +1,5 @@
 {
-  "about": "The page number printed on each leaf of the scans, by Internet Archive item: runs of [first leaf, last leaf, the number printed on the first]. From the Archive's own reader (2026-12-24). Where it gives no number (all of sanctithomaeaqui0013unse, and stretches of five others) the run was filled in. Pages at the start, middle and end of the runs were then read on the page images by Claude, filled stretches included. Leaves in no run have no number recorded.",
+  "about": "The page number printed on each leaf of the scans, by Internet Archive item: runs of [first leaf, last leaf, the number printed on the first]. From the Archive's own reader (2026-12-24). Where it gives no number (all of sanctithomaeaqui0013unse, and stretches of five others) the run was filled in. Pages at the start, middle and end of the runs were then read on the page images by Claude, filled stretches included. For the prayers' four books, each page the popup shows was read by Claude (2026-12-25); two leaves of the Manual (633, 634) are out of order in the scan. Leaves in no run have no number recorded.",
   "items": {
     "bibliasacravulga00helzuoft": [[25, 1232, 1]],
     "biblia_sacra_vulgatae_etitionis_1914": [[23, 1230, 1]],
@@ -25,6 +25,14 @@
     "operaomniaiussui13thom": [[77, 674, 3]],
     "ilide.info-sancti-thomae-aquinatis-doctoris-angelici-opera-omnia-iussu-impensaqu": [[58, 529, 3]],
     "sanctithomaeaqui0015unse": [[57, 353, 3]],
-    "sanctithomaeaqui0013unse": [[75, 672, 3]]
+    "sanctithomaeaqui0013unse": [[75, 672, 3]],
+    "AManualOfPrayersCatholicLaity": [[44, 47, 33], [66, 67, 55], [90, 91, 79], [137, 139, 126], [171, 173, 160], [631, 632, 624], [633, 633, 628], [634, 634, 627], [662, 663, 659]],
+    "p2breviariumroma00cathuoft": [[29, 30, 1], [43, 43, 15], [53, 53, 25], [382, 382, 354], [812, 813, 240]],
+    "missaleromanumex1889cath": [[302, 303, 250]],
+    "TheRaccolta1878": [[216, 217, 177], [228, 228, 189]]
+  },
+  "unnumbered": {
+    "about": "Leaves the popup shows whose page prints no number: the prayers at the front of the 1889 Missal. The popup calls them by their page image.",
+    "missaleromanumex1889cath": [46, 47]
   }
 }

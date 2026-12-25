@@ -7,6 +7,7 @@
 //   bible-lc-1, bible-lc-1-28   -> bible/lc/1/, bible/lc/1/#v28
 //   conf-1, conf-1-5            -> confessions/1/, confessions/1/#s5
 //   summa-ia-2, summa-ia-2-3    -> summa/ia/2/, summa/ia/2/#a3 (question 0 is a part's prologue)
+//   prayer-ave-maria-3          -> prayers/ave-maria/#l3 (its third line)
 //   scg-1-13, scg-1-13-4        -> scg/1/13/, scg/1/13/#p4 (Contra Gentiles book, chapter, paragraph)
 //   word/<slug>/                -> the dictionary lookup of <slug> (a generated word page)
 //   anything else (gratia, declensions-3, endings-ibus, bible-check) -> ./#name
@@ -15,11 +16,16 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const slugWord = (q) => String(q).replace(/[æÆ]/g, "ae").replace(/[œŒ]/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+  // The prayers by name: a lookup ("prayer book") must not be taken for one. tests/reader.test.js keeps this the list in prayers/index.json.
+  const PRAYERS = ["sign-of-the-cross", "gloria-patri", "pater-noster", "ave-maria", "angelus", "salve-regina", "apostles-creed", "confiteor", "nicene-creed", "te-deum", "veni-creator", "pange-lingua", "adoro-te"];
+  const PRAYER_ROUTE = new RegExp(`^prayer-(${PRAYERS.join("|")})(?:-(\\d+))?$`);
+
   function routeURL(name) {
     let m;
     if ((m = /^bible-([0-9a-z]+)-(\d+)(?:-(\d+))?$/.exec(name))) return `bible/${m[1]}/${m[2]}/` + (m[3] ? "#v" + m[3] : "");
     if ((m = /^conf-(\d+)(?:-(\d+))?$/.exec(name))) return `confessions/${m[1]}/` + (m[2] ? "#s" + m[2] : "");
     if ((m = /^summa-([a-z]+)-(\d+)(?:-(\d+))?$/.exec(name))) return `summa/${m[1]}/${m[2]}/` + (m[3] ? "#a" + m[3] : "");
+    if ((m = PRAYER_ROUTE.exec(name))) return `prayers/${m[1]}/` + (m[2] ? "#l" + m[2] : "");
     if ((m = /^scg-([1-4])-(\d+)(?:-(\d+))?$/.exec(name))) return `scg/${m[1]}/${m[2]}/` + (m[3] ? "#p" + m[3] : "");
     return name ? "./#" + name : "./";
   }
@@ -45,6 +51,10 @@
     if ((m = /^scg\/([1-4])\/(\d+)\/(?:index\.html)?$/.exec(rel))) {
       const p = /^p(\d+)$/.exec(h);
       return `scg-${m[1]}-${m[2]}` + (p ? "-" + p[1] : "");
+    }
+    if ((m = /^prayers\/([a-z-]+)\/(?:index\.html)?$/.exec(rel)) && PRAYERS.includes(m[1])) {
+      const l = /^l(\d+)$/.exec(h);
+      return `prayer-${m[1]}` + (l ? "-" + l[1] : "");
     }
     if ((m = /^word\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(rel))) return m[1];
     return null;
@@ -108,6 +118,19 @@
       return hd + body;
     }).join("");
   }
+  // ---------- the prayers ----------
+  // prayers/index.json lists them; prayers/<id>.json holds one: a line about it, a note on its English if
+  // it needs one, and its lines ([n, text]). tools/prayers/build.py makes these files.
+  const PRAYER_KINDS = [["everyday", "Short, everyday prayers"], ["longer", "Longer prayers"], ["hymn", "Hymns"]];
+  const prayerHeading = (p) => `${p.la} (${p.en})`;
+  const prayerOptions = (list) => PRAYER_KINDS.map(([kind, label]) =>
+    `<optgroup label="${label}">${list.filter((p) => p.kind === kind).map((p) => `<option value="${p.id}">${esc(prayerHeading(p))}</option>`).join("")}</optgroup>`).join("");
+  function prayerHTML(norm, d, en = {}) {
+    return `<p class="pabout" lang="en">${esc(d.about)}</p>` + d.lines.map(([n, t]) =>
+      `<p class="v${/\[/.test(t) ? " poem" : ""}" id="l${n}" data-k="${n}"><a class="vn" href="${routeURL(`prayer-${d.id}-${n}`)}" title="Link to this line">${n}</a>${verseHTML(norm, t, false)[0]}</p>` + englishHTML(en[n])).join("") +
+      (d.english ? `<p class="pabout" lang="en"><b>About the English.</b> ${esc(d.english)}</p>` : "");
+  }
+
   // ---------- Summa Theologiae ----------
   // summa/index.json lists the parts and their questions ([n, title, articles]); summa/<part>/<q>.json
   // holds a question: title, intro (prologue) and articles, each a list of [section, text], the
@@ -156,6 +179,7 @@
     home: "Verba: Latin dictionary",
     bible: (b, c) => chapterTitle(b, c) + " in Latin and English (Vulgate, Douay-Rheims) | Verba",
     conf: (b) => "Augustine's Confessions, " + b.en + " in Latin and English | Verba",
+    prayer: (p) => prayerHeading(p) + " in Latin and English | Verba",
     word: (q) => q + ": Latin meaning and grammar | Verba",
     summa: (part, q, title) => "Summa Theologiae " + summaHeading(part, q) + (summaHasEnglish(part.id) ? " in Latin and English" : " in Latin") + (q && title ? ": " + title : "") + " | Verba",
     scg: (book, entry, title) => "Summa contra Gentiles " + scgHeading(book, entry, title) + " | Verba",
@@ -173,6 +197,7 @@
   }
 
   root.VerbaSite = { esc, slugWord, routeURL, parseRoute, psalmHebrew, chapterTitle, verseHTML, englishHTML, chapterHTML, confHTML, bookOptions, chapterOptions, confBookOptions, confCapOptions, confTitle, title,
+    PRAYERS, PRAYER_ROUTE, PRAYER_KINDS, prayerHeading, prayerOptions, prayerHTML,
     SUMMA_AB, summaLabel, summaHasEnglish, summaHeading, summaPartOptions, summaQOptions, summaArtOptions, summaHTML,
     ROMAN4, scgChLabel, scgHeading, scgBookOptions, scgChOptions, scgHTML };
   if (typeof module !== "undefined") module.exports = root.VerbaSite;

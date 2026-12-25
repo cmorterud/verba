@@ -124,6 +124,7 @@ const READERS = [
   ["bible/jo/1/", "#rText", "erat", /he\/she\/it was/, /John 1/],
   ["bible/gn/1/", "#rText", "creavit", /created/, /Genesis 1/],
   ["confessions/1/", "#cText", "magnus", /great/, /Book 1|Liber/i],
+  ["prayers/te-deum/", "#pText", "laudamus", /we praise/, /Te Deum/],
   ["summa/ia/2/", "#sText", "Deum", /God/, /Question 2|Quaestio 2|q\. 2/i],
   ["scg/1/1/", "#gText", "sapientis", /wise/, /cap\. 1\b/],
 ];
@@ -268,7 +269,7 @@ async function main() {
   });
 
   await check("reader: each text's words are found on the printed page, on every copy", async (pg) => {
-    for (const [url, box, copies] of [["bible/jo/1/", "#rText", 2], ["confessions/1/", "#cText", 2], ["summa/ia/102/", "#sText", 3], ["scg/1/13/", "#gText", 2]]) {
+    for (const [url, box, copies] of [["bible/jo/1/", "#rText", 2], ["confessions/1/", "#cText", 2], ["prayers/te-deum/", "#pText", 2], ["summa/ia/102/", "#sText", 3], ["scg/1/13/", "#gText", 2]]) {
       await pg.goto(BASE + url);
       await pg.waitForSelector(box + " .w");
       await ready(pg);
@@ -301,7 +302,7 @@ async function main() {
       await pg.goto(BASE + url);
       await ready(pg);
       assert(!(await pg.locator("[data-fill]").count()), `${url}: a tab was left empty`);
-      for (const [tab, sel] of [["cards", "#cardBox *"], ["read", "#rText .w"], ["conf", "#cText .w"], ["summa", "#sText .w"], ["scg", "#gText .w"]]) {
+      for (const [tab, sel] of [["cards", "#cardBox *"], ["read", "#rText .w"], ["conf", "#cText .w"], ["prayers", "#pText .w"], ["summa", "#sText .w"], ["scg", "#gText .w"]]) {
         await pg.click(`nav.tabs [data-view="${tab}"]`);
         await pg.waitForSelector(sel, { timeout: 15000 });
       }
@@ -559,7 +560,7 @@ async function main() {
     assert(/nominative/i.test(t) && /rosa|ros/i.test(t) && !BROKEN.test(t), t.slice(0, 300));
   });
 
-  for (const addr of ["", "bible/jo/1/", "confessions/1/", "summa/ia/2/", "scg/1/1/", "word/gratia/"]) {
+  for (const addr of ["", "bible/jo/1/", "confessions/1/", "prayers/", "prayers/ave-maria/", "summa/ia/2/", "scg/1/1/", "word/gratia/"]) {
     await check(`phone: ${addr || "front page"} fits a 390px screen, and the popup does too`, async (pg) => {
       await pg.goto(BASE + addr);
       await pg.waitForLoadState("load");
@@ -579,7 +580,7 @@ async function main() {
     }, { phone: true });
   }
 
-  for (const addr of ["bible/jo/1/", "confessions/1/", "summa/ia/2/", "scg/1/1/"]) {
+  for (const addr of ["bible/jo/1/", "confessions/1/", "prayers/pange-lingua/", "summa/ia/2/", "scg/1/1/"]) {
     await check(`phone: ${addr} keeps its controls short, so the text starts on the first screen`, async (pg) => {
       await pg.goto(BASE + addr);
       await pg.waitForSelector(".rtext .w");
@@ -658,7 +659,7 @@ async function main() {
     await pg.goto(BASE);
     await pg.click("footer a[href='public-domain/']");
     await pg.waitForURL(BASE + "public-domain/");
-    assert((await pg.locator("#vPage .pdtab tbody tr").count()) === 7, "not seven texts");
+    assert((await pg.locator("#vPage .pdtab tbody tr").count()) === 9, "not nine texts");
     await pg.click("#vPage summary");
     assert(await pg.locator("#vPage details li a").first().isVisible(), "the list of books doesn't open");
   });

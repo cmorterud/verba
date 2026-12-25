@@ -4,7 +4,7 @@
 // number in its paragraph, so joining two words ("Dama scenum") moves every word after them. This
 // lines up each changed paragraph's old and new words and moves each entry to its word's new place.
 //
-//   node tools/carry.js <bible|confessions|summa|scg> --from <git revision>
+//   node tools/carry.js <bible|confessions|prayers|summa|scg> --from <git revision>
 //   node tools/carry.js <text> --from-dir <folder>   the old files, by their path in the repository;
 //                                                     a file not there hasn't changed (tools/rebuild.py)
 //
@@ -143,7 +143,7 @@ const args = process.argv.slice(2), text = args[0];
 const opt = (o) => (args.includes(o) ? args[args.indexOf(o) + 1] : null);
 let dir = opt("--from-dir");
 const rev = opt("--from");
-if (!T.NAMES.includes(text) || !(dir || rev)) { console.error("usage: node tools/carry.js <bible|confessions|summa|scg> --from <git revision> | --from-dir <folder>"); process.exit(2); }
+if (!T.NAMES.includes(text) || !(dir || rev)) { console.error("usage: node tools/carry.js <bible|confessions|prayers|summa|scg> --from <git revision> | --from-dir <folder>"); process.exit(2); }
 if (rev) {
   dir = fs.mkdtempSync(path.join(os.tmpdir(), "verba-carry-"));
   process.on("exit", () => fs.rmSync(dir, { recursive: true, force: true }));

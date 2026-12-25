@@ -1,0 +1,7 @@
+{
+"about": "Where each prayer is printed: [leaf, x0, y0, x1, y1] on the page images, in reading order. Read by tools/prayers/read.py.",
+"prayers": {
+"sign-of-the-cross": {"la": [[302, 730, 2276, 1410, 2360], [302, 228, 2355, 1410, 2520]]},
+"nicene-creed": {"la": [[302, 1475, 3500, 2650, 3815], [303, 230, 355, 1412, 3205]]},
+"adoro-te": {"la": [[46, 1500, 3615, 2640, 3850], [47, 265, 400, 1395, 1720]]}
+}}

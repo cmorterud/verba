@@ -1,6 +1,6 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-// The texts the readers show (bible/, confessions/, summa/, scg/, made by tools/ocr/bible_text.py,
-// tools/ocr/site_text.py, tools/aquinas/summa.py and scg.py): whole, in order, and free of new OCR
+// The texts the readers show (bible/, confessions/, prayers/, summa/, scg/, made by tools/ocr/bible_text.py,
+// tools/ocr/site_text.py, tools/prayers/build.py, tools/aquinas/summa.py and scg.py): whole, in order, and free of new OCR
 // leftovers. Problems already there are counted in tests/known-issues.json; see tests/known-issues.js.
 "use strict";
 const test = require("node:test");
@@ -37,6 +37,12 @@ test("texts: the Vulgate has at least 35,000 verses", () => {
 });
 test("texts: the Confessions have 13 books", () => {
   assert.strictEqual(T.load("confessions").books.length, 13);
+});
+test("texts: there are 13 prayers, and the short ones read as printed", () => {
+  const p = T.load("prayers").books, line = (id, n) => p.find((b) => b.id === id).data.lines[n - 1][1];
+  assert.strictEqual(p.length, 13);
+  assert.strictEqual(T.words(line("ave-maria", 1)).join(" "), "Ave Maria gratia plena Dominus tecum");
+  assert.strictEqual(T.words(line("pater-noster", 4)).join(" "), "Panem nostrum quotidianum da nobis hodie");
 });
 test("texts: the Summa Theologiae has its five parts and their questions", () => {
   const s = T.load("summa");

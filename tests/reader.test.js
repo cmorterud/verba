@@ -1,5 +1,5 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-// The reader the four texts share (reader.js), over the real books: Previous and Next walk every
+// The reader the texts share (reader.js), over the real books: Previous and Next walk every
 // chapter in order and back, a chapter's name and address lead back to it, every chapter has its
 // file, and an address that names no chapter opens one that exists.
 "use strict";
@@ -11,7 +11,7 @@ const R = require(path.join(T.ROOT, "reader.js"));
 const S = require(path.join(T.ROOT, "site.js"));
 
 const readJSON = (f) => JSON.parse(fs.readFileSync(path.join(T.ROOT, f), "utf8"));
-const COUNT = { bible: 1334, confessions: 13, summa: 615, scg: 455 };
+const COUNT = { bible: 1334, confessions: 13, prayers: 13, summa: 615, scg: 455 };
 const text = (name) => { const t = R.TEXTS.find((x) => x.text === name); return { t, books: t.books(readJSON(t.index)) }; };
 
 for (const name of Object.keys(COUNT)) {
@@ -50,6 +50,11 @@ test("places: a mark is read from the name, and other texts' names are not this 
   assert.deepStrictEqual(R.placeOf(t("confessions"), "confessions"), { b: undefined, c: undefined, mark: undefined });
   assert.strictEqual(R.placeOf(t("summa"), "scg-1-13"), null);
   assert.strictEqual(R.placeOf(t("bible"), "gratia"), null);
+  assert.deepStrictEqual(R.placeOf(t("prayers"), "prayer-ave-maria-2"), { b: "ave-maria", c: undefined, mark: "2" });
+  assert.strictEqual(R.placeOf(t("prayers"), "prayer-book"), null);
+});
+test("prayers: site.js knows every prayer in prayers/index.json, and no other", () => {
+  assert.deepStrictEqual([...S.PRAYERS].sort(), readJSON("prayers/index.json").map((p) => p.id).sort());
 });
 test("Contra Gentiles: the second of two chapters printed as one opens the first (III 6 is III 5-6)", () => {
   const { t, books } = text("scg");
