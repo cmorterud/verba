@@ -750,11 +750,38 @@
     return out;
   };
   const joined = (forms) => forms.map((f) => f.text).join(", ");
+  // "noun, masculine, 2nd declension"
+  const nounNote = (e) => {
+    const gender = { M: "masculine", F: "feminine", N: "neuter", C: "masculine or feminine", X: "" }[e.a.gender] || "";
+    const decl = { 1: "1st declension", 2: "2nd declension", 3: "3rd declension", 4: "4th declension", 5: "5th declension", 9: "indeclinable" }[e.a.which] || "";
+    return ["noun", gender, decl].filter(Boolean).join(", ");
+  };
+  // Some suffixes come in two halves, one for the nominative (privat-io) and one for every other case
+  // (privat-ion-is). A built noun's dictionary forms need both.
+  const OBLIQUE = { io: "ion", sio: "sion", tio: "tion", itas: "itat", etas: "etat", tas: "tat", tus: "tut", udo: "udin", do: "don", go: "gon", men: "min", ifex: "ific", rix: "ric" };
+  const NOMINATIVE = Object.fromEntries(Object.entries(OBLIQUE).map(([a, b]) => [b, a]));
+  // a built noun's nominative and genitive singular, as rows like gx's below, and its nominative's suffix
+  Engine.prototype.derivedNoun = function (e) {
+    const { from, suffix: s } = e.derived, t = NOMINATIVE[s.t] || s.t;
+    const row = (kase, text) => ({ text, x: { pos: "N", a: { which: e.a.which, var: e.a.var, case: kase, num: "S", gender: e.a.gender } } });
+    if (OBLIQUE[t]) {
+      const base = from.stems[s.fromKey - 1];
+      return { t, forms: [row("NOM", base + t), row("GEN", base + OBLIQUE[t] + "is")] };
+    }
+    // one stem and the usual endings: motor, motoris
+    const forms = ["NOM", "GEN"].map((kase) => { const f = this.form1(e, { pos: "N", case: kase, num: "S" }); return f && row(kase, f); });
+    return { t, forms: forms.every(Boolean) ? forms : [] };
+  };
   Engine.prototype.dictionaryForm = function (e, x) {
     if (e.derived) {
       const g0 = (o) => this.form1(e, o);
       const nom = g0({ pos: e.pos, case: "NOM", num: "S" }) || g0({ pos: e.pos, case: "NOM", num: "S", gender: "M" });
-      return { text: nom || e.stems[0], note: (POS_WORD[e.pos] ? POS_WORD[e.pos] + ", " : "") + "formed from " + this.dictionaryForm(e.derived.from).text + " + -" + e.derived.suffix.t };
+      const base = nom || e.stems[0];
+      const built = (t) => "formed from " + this.dictionaryForm(e.derived.from).text + " + -" + t;
+      const noun = e.pos === "N" ? this.derivedNoun(e) : null;
+      // sig: what the context tags call this word (tags.js), which stays as the tags files have it
+      if (noun && noun.forms.length) return { text: joined(noun.forms), forms: noun.forms, sig: base, note: [nounNote(e), built(noun.t)].join(", ") };
+      return { text: base, note: (POS_WORD[e.pos] ? POS_WORD[e.pos] + ", " : "") + built(e.derived.suffix.t) };
     }
     const g = (o) => this.form1(e, o);
     const gx = (o) => { const f = this.formsSplit(e, eq(o), 1)[0]; return f ? { text: f.s + f.e, x: f.x } : null; };
@@ -765,9 +792,7 @@
         const gen = gx({ pos: "N", case: "GEN", num: "S" }) || gx({ pos: "N", case: "GEN", num: "P" });
         if (nom) parts.push(nom);
         if (gen && e.a.which !== "9") parts.push(gen);
-        const gender = { M: "masculine", F: "feminine", N: "neuter", C: "masculine or feminine", X: "" }[e.a.gender] || "";
-        const decl = { 1: "1st declension", 2: "2nd declension", 3: "3rd declension", 4: "4th declension", 5: "5th declension", 9: "indeclinable" }[e.a.which] || "";
-        return { text: joined(parts), forms: parts, note: ["noun", gender, decl].filter(Boolean).join(", ") };
+        return { text: joined(parts), forms: parts, note: nounNote(e) };
       }
       case "ADJ": {
         const c = e.a.comp === "X" ? "POS" : e.a.comp;

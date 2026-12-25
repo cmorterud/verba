@@ -124,3 +124,14 @@ test("dictionary forms: every headword's forms have an English meaning or a gend
   for (const e of en.entries) for (const f of EN.headForms(en.dictionaryForm(e), e, en)) if (!f.use && (!f.english || BROKEN.test(f.english) || /\bited\b|\bnotted\b/.test(f.english))) bad.push(`${f.text}: ${f.english}`);
   assert.deepStrictEqual(bad.slice(0, 20), []);
 });
+// A noun the dictionary builds from another word ("ordination-em") still has a genitive, and the two-meaning
+// popups show each word's forms without opening "More"
+for (const [w, nom, gen] of [["ordinationem", "ordinatio", "ordinationis"], ["perversitate", "perversitas", "perversitatis"], ["motoris", "motor", "motoris"]]) {
+  test(`dictionary forms of a built noun: ${w}`, () => assert.match(said(w), new RegExp(`^${nom}: the .*; ${gen}: of the `)));
+}
+test("dictionary forms: a popup with two meanings shows the noun's genitive up top", () => {
+  for (const [w, gen] of [["causa", "causae"], ["bonum", "boni"], ["natura", "naturae"]]) {
+    const top = P.popHTML(w, null, true).split("<details")[0];
+    assert.match(top, new RegExp(`<b lang="la">${gen}</b> “of `), w);
+  }
+});
