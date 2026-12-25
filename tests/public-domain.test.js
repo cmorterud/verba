@@ -32,3 +32,12 @@ test("public domain: the English books are the ones tools/english/README.md comp
   for (const b of [...BOOKS.confessionsEn, ...BOOKS.summaEn]) assert.ok(readme.includes(photo(b)), photo(b));
   for (const b of BOOKS.bibleEn) assert.ok(readme.includes(`https://archive.org/details/${b[2]})`), b[2]);
 });
+test("editions: each text's tab and the line under its heading give the years of its books", () => {
+  const html = src("index.html");
+  for (const [view, title, key] of [["read", "rTitle", "bible"], ["prayers", "pTitle", "prayers"], ["conf", "cTitle", "confessions"], ["summa", "sTitle", "summa"], ["scg", "gTitle", "scg"]]) {
+    const want = [...new Set([BOOKS[key][0][1], BOOKS[key].at(-1)[1]])];
+    const years = (re) => ((html.match(re) || [""])[0].match(/\b1[89]\d\d\b/g) || []).map(Number);
+    assert.deepStrictEqual(years(new RegExp(`data-view="${view}">[^\\n]*<small>[^<]*</small></button>`)), want, `${key}: the tab`);
+    assert.deepStrictEqual(years(new RegExp(`id="${title}"></h2>\\s*<p class="edition">.*</p>`)), want, `${key}: under the heading`);
+  }
+});
