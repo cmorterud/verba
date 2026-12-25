@@ -903,7 +903,10 @@ function lookup(w) {
   window.scrollTo({ top: 0 });
 }
 
-$("ef").addEventListener("submit", (ev) => { ev.preventDefault(); renderEnd(); });
+// On a touch screen the keyboard covers half the page, so the keyboard's Search key (and Look up) puts it away.
+// A mouse-and-keyboard reader keeps their place in the box.
+const dropKeyboard = (box) => { if (matchMedia("(pointer: coarse)").matches) box.blur(); };
+$("ef").addEventListener("submit", (ev) => { ev.preventDefault(); renderEnd(); dropKeyboard($("eq")); });
 // Keyboard: each text is one tab stop. Enter there looks up the first word in sight; while a word
 // is looked up, the arrow keys move word by word and Escape returns to the text.
 readers.forEach(({ box: t }) => { t.tabIndex = 0; t.setAttribute("aria-description", "Press Enter to look up words; then the left and right arrow keys move word by word."); });
@@ -945,10 +948,11 @@ document.addEventListener("keydown", (ev) => {
 $("eq").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(renderEnd, 200); });
 $("erare").addEventListener("change", renderEnd);
 document.addEventListener("input", (ev) => { if (ev.target.id === "bq") { bShow = 100; renderBList(); } });
+document.addEventListener("keydown", (ev) => { if (ev.target.id === "bq" && ev.key === "Enter") dropKeyboard(ev.target); });
 // Typing updates the current history entry; the first keystroke after arriving starts a new one,
 // so Back from a typed lookup returns to wherever you were before.
 let typingEntry = false;
-$("f").addEventListener("submit", (ev) => { ev.preventDefault(); clearTimeout(timer); run($("q").value, !typingEntry); typingEntry = false; });
+$("f").addEventListener("submit", (ev) => { ev.preventDefault(); clearTimeout(timer); run($("q").value, !typingEntry); typingEntry = false; dropKeyboard($("q")); });
 $("q").addEventListener("input", () => { readReturn = null; clearTimeout(timer); timer = setTimeout(() => { fromTyping = true; run($("q").value, !typingEntry); fromTyping = false; typingEntry = true; }, 260); });
 $("mLa").addEventListener("click", () => { setMode("la"); run($("q").value, true); typingEntry = false; });
 $("mEn").addEventListener("click", () => { setMode("en"); run($("q").value, true); typingEntry = false; });
