@@ -135,3 +135,9 @@ test("dictionary forms: a popup with two meanings shows the noun's genitive up t
     assert.match(top, new RegExp(`<b lang="la">${gen}</b> “of `), w);
   }
 });
+
+test("popup: a perfect subjunctive is a plain past in English, never \"may have\"", () => {
+  const big = (w) => /<p class="pbig">“(.*?)”<\/p>/.exec(P.popHTML(w))[1].replace(/\s+/g, " ");
+  assert.equal(big("prædicaverim"), "I preached (or: I have preached)"); // 1 Cor 15:2
+  assert.equal(big("nesciverim"), "I did not know (or: I have not known)");
+});
