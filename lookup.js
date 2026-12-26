@@ -254,7 +254,7 @@
       // a form of esse before this word that already follows a participle belongs to that one
       if (k === 1 && neighbors.before && fits(en.analyze(neighbors.before), aux)) continue;
       const dep = r.e.a.kind === "DEP";
-      const a = { mood: aux.mood, tense: aux.tense, voice: "PASSIVE", person: aux.person || "", num: aux.num || "" };
+      const a = { mood: aux.mood, tense: aux.tense, voice: "PASSIVE", person: aux.person || "", num: aux.num || "", cum: r.x.a.cum };
       let english = L.verbPhrase(L.firstGloss(r.e.mean), a, dep);
       // the participle's gender says who: facta est = "she was made", factum est = "it was made"
       if (a.person === "3" && a.num === "S") english = english.replace(/^he\/she\/it/, { M: "he", F: "she", N: "it" }[r.x.a.gender] || "he/she/it");

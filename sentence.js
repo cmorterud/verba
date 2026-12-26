@@ -28,6 +28,44 @@ const Ctx = need("VerbaCaseCtx", "./casectx.js");
 const Job = need("VerbaJob", "./job.js");
 const Tags = need("VerbaTags", "./tags.js");
 
+// After "cum" meaning "when" or "since", Latin puts the verb in the subjunctive and English does not: cum
+// audisset is "when he had heard", not "he would have heard". A verb is after such a cum where the parse says
+// so, or where "cum" stands before it in the same clause and is not the preposition "with".
+const plain = (w) => (w || "").toLowerCase().replace(/æ/g, "ae").replace(/œ/g, "oe").replace(/j/g, "i");
+// a word that starts a clause of its own: a verb after it belongs to that clause, not to the cum before it
+const OPENS = /^(ut|uti|ne|si|nisi|quod|quia|quoniam|qui|quae|quos|quas|quem|cuius|cui|quibus|quorum|quarum|quo|qua|quomodo|quid|quis|dum|donec|quasi|antequam|priusquam|postquam|sicut|utinam|ubi|unde|quam|an|utrum|licet|quamvis)$/;
+// words that can follow "cum" and look like an ablative, but are not one there ("with me" is one word, mecum)
+const PARTICLE = /^(autem|vero|ergo|enim|igitur|adhuc|iam|hoc|haec|me|te|se|mane|sero)$/;
+function afterCum(words, punct, readings, i) {
+  const abl = (j) => (readings[j] || []).some((r) => r.case === "ABL" && r.pos !== "V");
+  const gen = (j) => (readings[j] || []).length && readings[j].every((r) => r.case === "GEN");
+  // a verb that can only be a statement or a command: its clause is not the one we are in
+  const stated = (j) => (readings[j] || []).length && readings[j].every((r) => r.pos === "V") && /^(IND|IMP)$/.test(readings[j][0].mood || "");
+  for (let j = i - 1; j >= 0 && i - j <= 10; j--) {
+    const w = plain(words[j]), next = plain(words[j + 1]);
+    if (/\./.test(punct[j] || "") || (/,/.test(punct[j] || "") && !/^(et|ac|atque)$|que$/.test(next))) return false;
+    // "with": an ablative follows, also after a genitive (cum gratiarum actione)
+    if (/^(cum|quum|cumque)$/.test(w)) {
+      if (j + 1 === i) return true;
+      // cum hoc mundo is "with this world"; cum hoc audisset is "when he had heard this"
+      if (PARTICLE.test(next)) return !(/^(hoc|haec)$/.test(next) && j + 2 !== i && abl(j + 2));
+      return !(abl(j + 1) || (gen(j + 1) && abl(j + 2)));
+    }
+    if (OPENS.test(w) || (w !== "est" && stated(j))) return false;
+  }
+  return false;
+}
+// the same from a parse: "cum" marks the verb, or the word its "esse" or its "et" hangs on
+function parsedCum(piece, words, i) {
+  const t = piece.t, lo = piece.w[0];
+  for (let k = i - lo, n = 0; k >= 0 && n < 3; n++) {
+    if (t.some(([h, rel], c) => h === k && /^(mark|advmod)/.test(rel) && /^(cum|quum|cumque)$/.test(plain(words[lo + c])))) return true;
+    if (!/^(aux|cop|conj)/.test(t[k][1])) break;
+    k = t[k][0];
+  }
+  return false;
+}
+
 function read(en, { words, punct, gap = punct, pieces, tags, markTags }) {
   tags = tags || {};
   const n = words.length;
@@ -90,10 +128,14 @@ function read(en, { words, punct, gap = punct, pieces, tags, markTags }) {
     const lo = p.w[0], j = Job.job(p.t, words.slice(lo, p.w[1] + 1), readings.slice(lo, p.w[1] + 1), i - lo);
     return j && { j, at: j.parts.filter((x) => typeof x !== "string").map((x) => lo + x.w), html: Job.html(j, words.slice(lo, p.w[1] + 1)), sure: p.s !== 0 };
   }
+  function cum(i) {
+    const p = piece[i] || (pieces || []).find((x) => i >= x.w[0] && i <= x.w[1]);
+    return afterCum(words, punct, readings, i) || (!!p && parsedCum(p, words, i));
+  }
   function popup(i) {
     const m = mark(i);
     // cases: what the marks say the word can be here, or "verb"; the popup's first reading is one of them (settle)
-    return { tag: tags[i] || null, nb: neighbors(i), pick: { pos: pos[i], want: prep[i] || want[i], cases: m && (m.verb && !m.compound ? "verb" : m.cases) }, job: job(i) };
+    return { tag: tags[i] || null, nb: neighbors(i), cum: cum(i), pick: { pos: pos[i], want: prep[i] || want[i], cases: m && (m.verb && !m.compound ? "verb" : m.cases) }, job: job(i) };
   }
   return { words, readings, mark, popup, job };
 }

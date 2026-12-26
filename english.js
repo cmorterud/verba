@@ -93,13 +93,15 @@
     if (tense === "PAST") return pn === "1S" || pn === "3S" ? "was" : "were";
   }
 
+  // a subjunctive that English says as an ordinary verb. a.cum: it stands after "cum" (popup.js readAs)
+  const plainSub = (a) => a.mood === "SUB" && (a.tense === "PERF" || !!a.cum);
   function verbPhrase(gloss, a, deponent) {
     const { verb, rest } = splitVerb(gloss);
     if (!verb) return "";
     // nescio "not know": "I do not know", "she did not know", "to not know", "will not know"
     if (verb === "not" && rest) {
       const said = verbPhrase(rest, a, deponent);
-      const plain = (a.mood === "IND" || a.mood === "SUB" && a.tense === "PERF") && (deponent || a.voice === "ACTIVE") && splitVerb(rest).verb !== "be";
+      const plain = (a.mood === "IND" || plainSub(a)) && (deponent || a.voice === "ACTIVE") && splitVerb(rest).verb !== "be";
       if (plain && (a.tense === "PRES" || a.tense === "PERF")) return (SUBJ[a.person + a.num] || "") + " " + (a.tense === "PERF" ? "did" : a.person + a.num === "3S" ? "does" : "do") + " not " + rest;
       if (a.mood === "INF") return said.replace(/^to (have )?/, "to $1not ").replace("to have not", "to not have");
       if (a.mood === "IMP") return said.replace(/^(\([^)]*\)|let \S+) /, (m) => (m[0] === "(" ? m + "do not " : m + "not "));
@@ -133,8 +135,14 @@
       return subj + " " + p + R;
     }
     // The perfect subjunctive is nearly always a plain past in English ("how I preached to you"), seldom "may
-    // have": say it as the indicative perfect.
-    if (a.mood === "SUB" && t === "PERF") return verbPhrase(gloss, Object.assign({}, a, { mood: "IND" }), deponent);
+    // have", and so is any subjunctive after "cum" (cum audisset, "when he had heard"): say it as the indicative.
+    if (plainSub(a)) {
+      const said = verbPhrase(gloss, Object.assign({}, a, { mood: "IND" }), deponent);
+      // cum audiret: "he heard" reads better than "he was hearing", which it can also be
+      if (!a.cum || t !== "IMPF" || be) return said;
+      const past1 = verbPhrase(gloss, Object.assign({}, a, { mood: "IND", tense: "PERF" }), deponent);
+      return past1 + "  (or: " + said + ")";
+    }
     if (a.mood === "SUB") {
       const act = voice === "ACTIVE";
       if (t === "PRES") p = act ? "may " + verb : "may be " + pp(verb);
@@ -284,6 +292,7 @@
   const WHO_S = { "1S": "\"I\"", "2S": "\"you\" (one person)", "3S": "\"he\", \"she\" or \"it\"", "1P": "\"we\"", "2P": "\"you all\"", "3P": "\"they\"" };
   const CASE_S = { NOM: "the subject (who or what the verb is about), or what the subject is", VOC: "someone being spoken to", GEN: "\"of\", or whose something is", DAT: "\"to\" or \"for\" someone", ACC: "the object (who or what the action happens to), or it follows a small word like ad (to)", ABL: "\"by\", \"with\", \"from\", \"in\" or \"on\"", LOC: "\"at\" or \"in\" a place" };
   const GEN_S = { M: "masculine", F: "feminine", N: "neuter", C: "masculine or feminine" };
+  const CUM_S = "This form is called a \"subjunctive\". Latin uses it after cum when cum means \"when\", \"since\" or \"although\". English then says it the normal way.";
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   function summary(r) {
     const pos = r.u ? r.u.pos : r.x ? r.x.pos : r.e && r.e.pos;
@@ -297,8 +306,7 @@
       const say = (...xs) => xs.filter(Boolean).join(" ");
       if (a.mood === "INF") return say("The \"to ___\" form of the verb.", voice, { PERF: "It is about something already finished.", FUT: "It is about something still to come." }[a.tense]);
       if (a.mood === "IMP") return (a.voice === "PASSIVE" && !dep ? "A command to be ___ed" : "A command") + ", given to " + (a.person === "3" ? "someone else (\"let him/her/them ___\")" : a.num === "P" ? "more than one person" : "one person") + ".";
-      const perfSub = a.mood === "SUB" && a.tense === "PERF";
-      return say("The subject is " + (WHO_S[a.person + a.num] || "not named") + ".", voice, (a.mood === "SUB" ? TENSE_SUB : TENSE_S)[a.tense], perfSub ? PERF_SUB_S : MOOD_S[a.mood]);
+      return say("The subject is " + (WHO_S[a.person + a.num] || "not named") + ".", voice, (a.mood === "SUB" ? TENSE_SUB : TENSE_S)[a.tense], plainSub(a) ? (a.cum ? CUM_S : PERF_SUB_S) : MOOD_S[a.mood]);
     }
     if (pos === "VPAR" && a.gerund) return "A verb used as a thing (\"___ing\"). Its job: " + (CASE_S[a.case] || "") + ".";
     if (pos === "VPAR") {
@@ -465,7 +473,7 @@
         if (verb === "not" && rest) english += "  (or: " + subj + " " + (a.person + a.num === "3S" ? "has" : "have") + " not " + pp(splitVerb(rest).verb) + rest.replace(/^\S+/, "") + ")";
         else if (verb && verb !== "be") english += "  (or: " + subj + " " + (a.person + a.num === "3S" ? "has" : "have") + " " + pp(verb) + (rest ? " " + rest : "") + ")";
       }
-      if (a.mood === "SUB" && a.tense !== "PERF") notes.push("\"May\" and \"would\" are only a rough guide. In a sentence, English often uses a normal verb instead.");
+      if (a.mood === "SUB" && !plainSub(a)) notes.push("\"May\" and \"would\" are only a rough guide. In a sentence, English often uses a normal verb instead.");
     } else if (pos === "VPAR" && a.gerund) {
       push("GERUND");
       push(a.case);
