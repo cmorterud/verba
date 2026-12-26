@@ -151,10 +151,12 @@
 
   // a word's readings (res) with the one that fits its sentence first; here: as popHTML takes it
   function readAs(res, here) {
-    const { tag, pick } = here || {};
+    const { tag, pick, cum } = here || {};
     let out = tag ? VerbaTags.apply(en, res, tag) : res;
     if (!tag && pick && pick.pos) out = VerbaCaseCtx.rescore(res, pick.pos, pick.want);
-    return pick ? VerbaCaseCtx.settle(out, pick.cases) : out;
+    out = pick ? VerbaCaseCtx.settle(out, pick.cases) : out;
+    // after "cum" (when, since) a subjunctive is put into English as a plain statement (english.js)
+    return cum ? out.map((r) => (r.x && (r.x.pos === "VPAR" || r.x.a.mood === "SUB") ? { ...r, x: { ...r.x, a: { ...r.x.a, cum: true } } } : r)) : out;
   }
   // The meaning at the top of the popup, on its own, for the sentence breakdown: { en, aux, prep }, or null if the
   // dictionary lacks the word. aux: the form of esse beside it that makes one verb with it ("facta sunt"); prep: it is a preposition
@@ -173,7 +175,7 @@
 
   // canBreak: the word stands in a text, whose sentence can be broken down.
   // here: what the sentence says of the word, or null. It comes from sentence.js popup(): tag, its context tag (tags.js); nb, the words
-  // beside it; pick, its part of speech and case by the parse and the cases the marks show; job, what it is doing;
+  // beside it; cum, it is a verb after "cum" (when, since); pick, its part of speech and case by the parse and the cases the marks show; job, what it is doing;
   // place, the meaning or the note this verse needs (verse-meanings.json; app.js adds it).
   function popHTML(word, here, canBreak) {
     const { tag, nb, pick, job: does, place } = here || {};

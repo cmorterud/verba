@@ -69,3 +69,18 @@ test("sentence: a word the parse calls a noun is not colored as a verb (Mark 7:1
   const s = para("bible", "mc", "7:1"), m = s.mark(at(s, "Scribis"));
   assert.ok(!m.verb && m.cases.join() === "ABL", JSON.stringify(m));
 });
+
+test("after cum (when, since) a subjunctive is a plain verb; after cum (with) it is not", () => {
+  const big = (text, word) => {
+    const words = [], punct = [];
+    for (const m of text.matchAll(/([A-Za-zÆŒæœëï]+)([^A-Za-zÆŒæœëï]*)/g)) { words.push(m[1]); punct.push(/[.;:?!]/.test(m[2]) ? "." : /,/.test(m[2]) ? "," : ""); }
+    const h = S.read(H.en, { words, punct }).popup(words.indexOf(word));
+    return /<p class="pbig">“(.*?)”<\/p>/.exec(P.popHTML(word, h))[1].replace(/\s+/g, " ");
+  };
+  assert.equal(big("Quod cum audisset David, misit Ioab.", "audisset"), "he/she/it had heard");
+  assert.equal(big("Cum hoc audisset rex.", "audisset"), "he/she/it had heard");
+  assert.equal(big("Cumque habitaret in illa regione.", "habitaret"), "he/she/it dwelt (or: he/she/it was dwelling)");
+  // "with": the verb keeps the usual reading
+  assert.equal(big("ut cum eo essent.", "essent"), "they would be");
+  assert.equal(big("cum gratiarum actione petitiones innotescant.", "innotescant"), "they may become known");
+});
