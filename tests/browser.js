@@ -177,11 +177,23 @@ async function main() {
     await pg.waitForFunction(() => document.querySelector('#rText [data-k="2:1"]'));
   });
 
-  await check("reader: a verse link (#v16) opens its chapter at that verse", async (pg) => {
+  // The fonts are held back, so the page is first laid out without them, as it can be on any visit.
+  // (When they arrive the verses above rewrap, which used to leave the verse below the middle.)
+  await check("reader: a verse link (#v16) opens its chapter at that verse, also when the fonts come late", async (pg) => {
+    await pg.route((u) => u.href.startsWith(BASE) && u.pathname.endsWith(".woff2"), async (r) => {
+      await new Promise((done) => setTimeout(done, 1500));
+      await r.continue();
+    });
     await pg.goto(BASE + "bible/jo/3/#v16");
-    await pg.waitForSelector("#rText #v16");
-    const top = await pg.locator("#v16").evaluate((el) => el.getBoundingClientRect().top);
-    assert(top >= -5 && top < 500, `John 3:16 is ${top}px from the top of the screen`);
+    await pg.waitForSelector("#rText #v16.hl"); // the app has gone to the verse
+    await pg.evaluate(() => document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))));
+    // where it is, and where going to it now, with everything loaded, would put it
+    const [top, right] = await pg.locator("#v16").evaluate((el) => {
+      const was = el.getBoundingClientRect().top;
+      el.scrollIntoView({ block: "center" });
+      return [was, el.getBoundingClientRect().top];
+    });
+    assert(Math.abs(top - right) < 5, `John 3:16 is ${top}px from the top of the screen, not ${right}px`);
   });
 
   await check("case colors: the switch colors nouns by case and marks verbs; hints follow; Off clears them", async (pg) => {

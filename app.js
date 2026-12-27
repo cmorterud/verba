@@ -221,6 +221,7 @@ function renderDecl() {
       <p><b>Easy to mix up:</b> the 2nd and 3rd both end in -ere. Look at “he does”: the 2nd keeps its e (<i>videt</i>), and the 3rd has an i (<i>dīcit</i>).</p>
       <p><b>“May do”</b> (the subjunctive) swaps one vowel. In the 1st group, a becomes e (<i>amat</i>, <i>amet</i>). The others use a (<i>videat</i>, <i>dīcat</i>).</p>
       <p class="note">A few very common verbs fit no group. They are called <b>irregular</b>: <i>sum, esse</i> (be), <i>possum, posse</i> (be able), <i>volō, velle</i> (want), <i>ferō, ferre</i> (carry), <i>eō, īre</i> (go).</p>
+      <p><a href="${routeURL("declensions-charts")}">See every form in the verb charts</a>.</p>
     </section>`;
   if (amo) {
     const e = amo.e, gl = "love";
@@ -260,8 +261,8 @@ function renderDecl() {
   }
   $("vDecl").innerHTML = `<h2 class="vh">Grammar guide</h2>
     <p class="lead"><b>The one big idea:</b> English shows a word’s job by where it stands. Latin shows it by the word’s ending.</p>
-    <p class="lead">You don’t need to memorize this page. Come back when a label puzzles you. Jump to: <a href="${routeURL("declensions-verbs")}">verb labels</a> · <a href="${routeURL("declensions-conj")}">conjugations</a> · <a href="${routeURL("declensions-nouns")}">noun labels</a> · <a href="${routeURL("declensions-summary")}">declension charts</a> · <a href="${routeURL("declensions-adj")}">adjectives</a>. Tools: <a href="${routeURL("endings")}" data-view="end">ending finder</a> · <a href="${routeURL("bible-check")}" data-view="bible">Bible check</a></p>
-    ${verbGuide}${conjGuide}${nounGuide}
+    <p class="lead">You don’t need to memorize this page. Come back when a label puzzles you. Jump to: <a href="${routeURL("declensions-verbs")}">verb labels</a> · <a href="${routeURL("declensions-conj")}">conjugations</a> · <a href="${routeURL("declensions-charts")}">verb charts</a> · <a href="${routeURL("declensions-nouns")}">noun labels</a> · <a href="${routeURL("declensions-summary")}">declension charts</a> · <a href="${routeURL("declensions-adj")}">adjectives</a>. Tools: <a href="${routeURL("endings")}" data-view="end">ending finder</a> · <a href="${routeURL("bible-check")}" data-view="bible">Bible check</a></p>
+    ${verbGuide}${conjGuide}${VerbaVerbCharts.section(en)}${nounGuide}
     <h2 class="vh" style="margin-top:34px">Declensions</h2>
     <p class="lead"><b>In short:</b> a declension is a group of nouns that share the same endings. There are five.</p>
     <p class="lead"><b>How to tell them apart:</b> look at the second word in the dictionary form (<i>rosa, <b>rosae</b></i>). It is the “of” form, called the genitive singular. Its ending tells you the group:</p>

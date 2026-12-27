@@ -869,6 +869,9 @@
     return { text: e.stems[0], note: "" };
   };
 
+  // volo, nolo and malo: "you want" and "he wants" are whole words, not a stem and an ending, so the endings
+  // list has none. In the order: you, he/she/it, you all.
+  const WHOLE = { vol: ["vis", "vult", "vultis"], nol: ["non vis", "non vult", "non vultis"], mal: ["mavis", "mavult", "mavultis"] };
   Engine.prototype.table = function (e) {
     const f = (o) => this.formsSplit(e, eq(o), 2);
     const none = (v) => !v || !v.length;
@@ -916,6 +919,8 @@
           if (e.a.kind === "SEMIDEP" && voice === "PASSIVE") continue;
           const cols = [""].concat(tenses.map((t) => tn[t]));
           const rows = persons.map(([p, n], i) => [plabel[i]].concat(tenses.map((t) => f({ pos: "V", tense: t, voice, mood, person: p, num: n }))));
+          const whole = e.a.which === "6" && e.a.var === "2" && mood === "IND" && voice === "ACTIVE" && WHOLE[e.stems[0]];
+          if (whole) [1, 2, 4].forEach((i, k) => (rows[i][tenses.indexOf("PRES") + 1] = [{ s: whole[k], e: "" }]));
           if (rows.every((r) => r.slice(1).every(none))) continue;
           const vlabel = e.a.kind === "DEP" ? "(passive form, active meaning)" : voices.length > 1 ? voice.toLowerCase() : "";
           out.push({ title: (mood === "IND" ? "Indicative" : "Subjunctive") + " " + vlabel, cols, rows });
@@ -926,14 +931,16 @@
         if (!none(ppp)) out.push({ title: "Perfect passive (two words)", cols: ["", "Form"], rows: [["I have been / was ___", [Object.assign({ t: " sum" }, ppp[0])]], ["I had been ___", [Object.assign({ t: " eram" }, ppp[0])]]] });
       }
       const v0 = voices[0];
-      const imp = [
+      // volo and malo have no commands (noli, "don't", is real)
+      const imp = e.a.which === "6" && e.a.var === "2" && e.stems[0] !== "nol" ? [] : [
         ["command to you", f({ pos: "V", tense: "PRES", voice: v0, mood: "IMP", person: "2", num: "S" })],
         ["command to you all", f({ pos: "V", tense: "PRES", voice: v0, mood: "IMP", person: "2", num: "P" })],
       ];
       const inf = [
         ["present", f({ pos: "V", tense: "PRES", voice: v0, mood: "INF" })],
         ["perfect", f({ pos: "V", tense: "PERF", voice: "ACTIVE", mood: "INF" })],
-        ["future", f({ pos: "V", tense: "FUT", voice: "ACTIVE", mood: "INF" })],
+        // possum has no "to be going to be able": the endings list would make the non-word "potfore"
+        ["future", e.a.kind === "TO_BEING" && e.stems[1] === "pot" ? [] : f({ pos: "V", tense: "FUT", voice: "ACTIVE", mood: "INF" })],
       ];
       if (voices.length > 1) inf.splice(1, 0, ["present passive", f({ pos: "V", tense: "PRES", voice: "PASSIVE", mood: "INF" })]);
       const par = [
