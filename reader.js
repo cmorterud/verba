@@ -200,7 +200,9 @@
       const el = mark && document.getElementById(t.markId + mark);
       if (!el) return;
       if (t.highlight) el.classList.add("hl");
-      el.scrollIntoView({ block: t.highlight ? "center" : "start" });
+      const go = () => el.scrollIntoView({ block: t.highlight ? "center" : "start" });
+      go();
+      onceFontsArrive(() => { if (el.isConnected && host.isOpen(t.view)) go(); });
       if (t.jump) showInJump(el);
     };
     // the jump menu follows the place opened: the heading it is, or the last one before it
@@ -248,6 +250,21 @@
       if (v) r.keepPlace(v.id.slice(1));
     });
     return r;
+  }
+
+  // The fonts may still be on their way when a place is opened. When they arrive, lines above it wrap
+  // differently and push it down the page. So go to it again then, unless the reader has moved meanwhile.
+  function onceFontsArrive(go) {
+    const fonts = document.fonts;
+    if (!fonts || fonts.status !== "loading") return;
+    const moves = ["wheel", "touchstart", "pointerdown", "keydown"];
+    let moved = false;
+    const note = () => (moved = true);
+    moves.forEach((m) => window.addEventListener(m, note, true));
+    fonts.ready.then(() => {
+      moves.forEach((m) => window.removeEventListener(m, note, true));
+      if (!moved) go();
+    });
   }
 
   root.VerbaReader = { TEXTS, create, nameOf, placeOf, step, settle };
