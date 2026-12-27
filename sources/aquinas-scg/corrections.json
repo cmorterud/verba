@@ -35771,18 +35771,6 @@
  {
   "leaf": 10420,
   "bbox": [
-   328,
-   2250,
-   479,
-   2288
-  ],
-  "ocr": "divinae",
-  "reading": "divinae legis",
-  "by": "Claude Opus 5.6: the line read blind from the page image, then the difference checked against it"
- },
- {
-  "leaf": 10420,
-  "bbox": [
    225,
    3386,
    302,
