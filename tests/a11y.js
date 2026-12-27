@@ -70,6 +70,8 @@ const STATES = [
   ["Ending finder", "#endings", async (pg) => { await pg.fill("#eq", "-ibus"); await pg.waitForSelector("#eout .erow"); }],
   ["Bible check", "#bible-check", async (pg) => { await pg.waitForSelector("#vBible .filters", { timeout: 20000 }); }],
   ["a word's own page", "word/est/", null],
+  ["Lessons", "lessons/", null],
+  ["Lesson", "lessons/who-does-it/", async (pg) => { for (const s of await pg.locator("#vPage summary").all()) await s.click(); }],
   ["Privacy", "privacy/", null],
   ["Public domain", "public-domain/", async (pg) => { for (const s of await pg.locator("#vPage summary").all()) await s.click(); }],
 ];

@@ -31,6 +31,7 @@ Verba is a free website for learning and reading Latin. There is no server and n
 | **Sentence breakdown** | Walk through a sentence step by step. Tap a grammar term to see it explained in plain English. |
 | **Case colors** | An optional switch that colors words by case, with a small hint under each (like *abl sg · f · 1st*). |
 | **Word list** | Flashcards of the 500 most common Vulgate words, and of the words you save from the popup. |
+| **Grammar lessons** | Fourteen short lessons, each with practice questions from real verses. Written by an AI model. |
 | **Declension charts** | All five noun declensions and the adjective patterns. |
 | **Ending finder** | Type `-ibus` to see every case, number and declension it can be. |
 | **Bible check** | A report on how much of the Vulgate the dictionary recognizes (96.9% of words; nearly all the rest are proper names). |
@@ -117,6 +118,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | `english.js` | Plain-English explanations and rough translations of each form |
 | `grammar.js` | Declension guidance, charts, ending finder |
 | `verbcharts.js` | The Grammar page's verb charts: every form of eleven model verbs |
+| `tools/lessons/data.js` | The grammar lessons and their questions (the pages at `lessons/`, made by `tools/site/collections/lessons.js`) |
 | `marks.js` | Optional case colors and hints |
 | `breakdown.js` | Sentence breakdowns and tap-to-explain grammar terms |
 | `verse-meanings.json` | The few verses where a word needs another meaning than its usual one, or a note of its own, shown in the popup |
