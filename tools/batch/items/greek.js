@@ -41,7 +41,7 @@ const FROM_GREEK_REST = new Set(["Bar", "1Mcc", "2Mcc"]);
 const JER = { 26: 33, 27: 34, 28: 35, 29: 36, 30: 37, 31: 38, 32: 39, 33: 40, 34: 41, 35: 42, 36: 43, 37: 44, 38: 45, 39: 46, 40: 47, 41: 48, 42: 49, 43: 50, 44: 51, 45: 51, 46: 26, 47: 29, 48: 31, 50: 27, 51: 28, 52: 52 };
 
 // Where a Vulgate chapter is in the Septuagint files: [book, chapter], or null where the two are too unlike to pair
-// (the prompt then has only the Douay-Rheims).
+// (the prompt then has only the Douay-Rheims). Two more numbers: only those verses of it.
 function lxxPlace(code, ch) {
   const c = Number(ch);
   if (code === "Tob" || code === "Jdt") return null;                 // Jerome's Latin follows another text
@@ -50,6 +50,9 @@ function lxxPlace(code, ch) {
   if (code === "3Rg" && (c === 20 || c === 21)) return ["1Ki", 41 - c];
   if (code === "Jr") {
     if (c === 25 || c === 49) return null;                           // split up in the Greek
+    if (c === 44) return ["Jer", 51, 1, 30];                         // Baruch's chapter 45 is the end of the Greek 51
+    if (c === 45) return ["Jer", 51, 31, 35];
+    if (c === 47) return ["Jer", 29, 1, 7];                          // the Philistines; Edom follows in the same Greek chapter
     return ["Jer", JER[c] || c];
   }
   if (code === "Bar" && c === 6) return ["Epj", 1];                  // the Letter of Jeremiah
@@ -124,9 +127,15 @@ function restGreek(code, paras, swete) {
   const out = Array(paras.length).fill(null), chapters = [...new Set(paras.map((p) => String(p.ch)))];
   for (const ch of chapters) {
     const at = paras.map((p, i) => i).filter((i) => String(paras[i].ch) === ch), place = lxxPlace(code, ch);
-    const g = place ? (swete[place[0]] || []).filter((v) => String(v.ch) === String(place[1])) : [];
+    const [, , lo = 1, hi = Infinity] = place || [], num = (v) => parseInt(String(v.k).split(":")[1], 10);
+    const g = place ? (swete[place[0]] || []).filter((v) => String(v.ch) === String(place[1]) && num(v) >= lo && num(v) <= hi) : [];
     if (!g.length) continue;
-    const got = align(at.map((i) => paras[i]), g);
+    // the same number is the better guide where the lengths bear it out: the Greek often lacks whole runs of verses
+    const la = at.map((i) => paras[i]), by = new Map();
+    for (const v of g) by.set(num(v) - lo + 1, [by.get(num(v) - lo + 1), v.t].filter(Boolean).join(" "));
+    const off = la.map((p) => [p, by.get(num(p))]).filter((x) => x[1]).map(([p, t]) => Math.log(t.length / p.t.length));
+    const mid = off.slice().sort((a, b) => a - b)[off.length >> 1], miss = off.filter((x) => Math.abs(x - mid) > 0.5).length;
+    const got = off.length && miss <= off.length * 0.2 ? la.map((p) => by.get(num(p)) || null) : align(la, g);
     at.forEach((i, j) => { out[i] = got[j]; });
   }
   return out;

@@ -18,15 +18,18 @@ mkdir -p "$W"
 [ -n "$M" ] || [ -d tools/batch/node_modules/@anthropic-ai/sdk ] || (cd tools/batch && npm install)
 [ -f "$W/swete/LICENSE" ] || git clone --depth 1 https://github.com/eliranwong/LXX-Swete-1930 "$W/swete"
 [ -s "$W/douay/dr.json" ] || sh tools/douay/build.sh "$W/douay"
-# the items are made once, so running this again after a dictionary change cannot mix two sets
-if [ ! -f "$W/ot-items" ]; then
-  SEEN=""
+# the items are made once, so running this again after a dictionary change cannot mix two sets. The four parts are made
+# when the full run starts, so they use the sentence parses and fixes that came after the trial.
+SEEN=""
+if [ ! -s "$W/ot-trial.json" ] || { [ "${1:-all}" = all ] && [ ! -f "$W/ot-parts" ]; }; then
   for f in trial full1 full2 full3 full4 wisdom1 wisdom2 wisdom3 wisdom4; do
     if [ -s "$W/$f.json" ]; then SEEN="$SEEN $W/$f.json"; else echo "Note: $W/$f.json is missing, so words from that run may be read again."; fi
   done
-  $I "$W/swete" "$W/douay" "$W/ot-trial.json" --books "$BOOKS" --seen "$SEEN" --sample 200
+fi
+[ -s "$W/ot-trial.json" ] || $I "$W/swete" "$W/douay" "$W/ot-trial.json" --books "$BOOKS" --seen "$SEEN" --sample 200
+if [ "${1:-all}" = all ] && [ ! -f "$W/ot-parts" ]; then
   for k in 1 2 3 4; do $I "$W/swete" "$W/douay" "$W/ot$k.json" --books "$BOOKS" --seen "$SEEN" --skip "$W/ot-trial.json" --part "$k/4"; done
-  touch "$W/ot-items"
+  touch "$W/ot-parts"
 fi
 spent() {
   node -e '

@@ -278,6 +278,12 @@ test("greek items: the other Old Testament books are paired with the Septuagint'
   for (const x of ["Tob 1", "Est 11", "Ex 37", "Jr 25"]) assert.equal(G.lxxPlace(...x.split(" ")), null);
   const la = [{ ch: 24, k: "24:1", t: "Ostendit mihi" }, { ch: 25, k: "25:1", t: "Verbum" }, { ch: 26, k: "26:1", t: "In principio" }];
   assert.deepEqual(G.restGreek("Jr", la, { Jer: [{ ch: "24", k: "24:1", t: "Ἔδειξέν μοι" }, { ch: "33", k: "33:1", t: "Ἐν ἀρχῇ" }] }), ["Ἔδειξέν μοι", null, "Ἐν ἀρχῇ"]);
+  // the Greek 29 has the Philistines (7 verses), then Edom; a run of verses the Greek lacks does not shift the others
+  const v = (ch, n, t) => ({ ch: String(ch), k: `${ch}:${n}`, t });
+  const phil = [1, 2, 3].map((n) => v(47, n, "x".repeat(40))), gk = [1, 2, 3, 8, 9, 10].map((n) => v(29, n, n < 8 ? String(n).repeat(40) : "e".repeat(40)));
+  assert.deepEqual(G.restGreek("Jr", phil, { Jer: gk }).map((t) => t[0]), ["1", "2", "3"]);
+  const long = [1, 2, 3, 4, 5].map((n) => v(33, n, "x".repeat(20 + 10 * n)));
+  assert.deepEqual(G.restGreek("Jr", long, { Jer: [v(40, 1, "a".repeat(30)), v(40, 2, "b".repeat(40))] }).map((t) => t && t[0]), ["a", "b", null, null, null]);
   // a verse with no Greek is still an item, and says so
   const read = (ws) => ws.map((w) => ({ id: w, h: w, pos: "N", mean: "x;", english: "x" }));
   const items = G.build([{ ref: "Tob 1:1", words: ["vir"], gr: null, noGreek: true, heb: true, en: "man" }], read, (w) => w);
