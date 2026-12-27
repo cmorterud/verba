@@ -112,3 +112,18 @@ for (const [w, want] of Object.entries(EXPECTED)) {
     assert.ok(!/undefined|NaN|—/.test(C.chart(H.en, w)), "a gap in the chart");
   });
 }
+
+// the popup's own tables (engine.table) for the verbs whose forms don't all come from stems and endings
+test("popup tables: volo, nolo, malo and possum", () => {
+  const rows = (w) => {
+    const e = H.en.analyze(w).find((r) => r.e && r.e.pos === "V" && r.e.a.which !== "1").e;
+    return H.en.table(e).flatMap((s) => s.rows.map((r) => [s.title.trim() + " " + r[0], r.slice(1).map((c) => c.map(word).join("/"))]));
+  };
+  const get = (all, name) => (all.find((r) => r[0] === name) || [name, []])[1][0];
+  for (const [w, forms] of [["volo", ["vis", "vult", "vultis"]], ["nolo", ["non vis", "non vult", "non vultis"]], ["malo", ["mavis", "mavult", "mavultis"]]]) {
+    const t = rows(w);
+    assert.deepStrictEqual(["you", "he/she/it", "you all"].map((p) => get(t, "Indicative active " + p)), forms, w);
+    assert.strictEqual(get(t, "Commands, infinitives, participles command to you"), w === "nolo" ? "noli" : undefined, w + " command");
+  }
+  assert.strictEqual(get(rows("possum"), "Commands, infinitives, participles infinitive, future"), undefined);
+});
