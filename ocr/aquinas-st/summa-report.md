@@ -365,7 +365,7 @@ Places where Cajetan's type follows Thomas's for 10 lines without a 'Commentaria
 - suppl, 98, 80703
 - suppl, 99, 80707
 
-### no_sed_contra (93)
+### no_sed_contra (92)
 
 Articles with no SED CONTRA found: part, question, article, leaf
 
@@ -417,7 +417,6 @@ Articles with no SED CONTRA found: part, question, article, leaf
 - 2-2, 177, 1, 60456
 - 2-2, 180, 6, 60472
 - 2-2, 181, 2, 60478
-- 2-2, 187, 3, 60551
 - 3, 31, 5, 70383
 - 3, 37, 3, 70434
 - 3, 39, 2, 70445
