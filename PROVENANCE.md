@@ -236,8 +236,11 @@ text, and where its typing differed from the text, a second reading of the same 
 two against the page. About 2,960 words and numbers were put right, many of them short words the
 first OCR had dropped ("se", "ex", "eo") and chapter numbers of Bible references. No person has
 checked them. Punctuation was not compared, the editors' margin notes and footnotes were left out,
-and a few places the readings could not settle were left as they were, so errors remain. The Summa
-has not been read this way.
+and a few places the readings could not settle were left as they were, so errors remain.
+
+The First Part (Prima Pars) of the Summa Theologiae was then read the same way (December 2026): all
+57,166 printed lines, and about 1,260 words and numbers put right. The other parts of the Summa have
+not been read this way.
 
 ## The prayers
 

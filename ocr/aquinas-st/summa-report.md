@@ -473,7 +473,7 @@ Articles whose title (UTRUM ...) was not read
 - 1, 75, 2, 10206
 - 3, 16, 12, 70273
 
-### ornament_dropped (2925)
+### ornament_dropped (2924)
 
 Words dropped as part of a big initial's ornament
 
@@ -503,7 +503,6 @@ Words dropped as part of a big initial's ornament
 - 65, a
 - 68, Nactum.
 - 69, Nasum
-- 71, Aicitur
 - 74, oX
 - 75, (à
 - 75, Nacundum
@@ -877,7 +876,8 @@ Words dropped as part of a big initial's ornament
 - 10365, (à
 - 10371, (à
 - 10391, w
-- ... 2525 more
+- 10392, Wstinus,
+- ... 2524 more
 
 ### repeated_article_heading (3)
 
