@@ -230,6 +230,15 @@ Theologiae pages, so the script reuses `summa.py`'s steps:
 `ocr/aquinas-scg/scg-report.md` counts chapters per book against the work's (102, 101, 163,
 97) and lists every place the script was unsure of.
 
+The Contra Gentiles was then read again line by line, all of it (December 2026): an AI model (Claude
+Opus) typed each of the 49,609 printed lines from the page image without being shown the site's
+text, and where its typing differed from the text, a second reading of the same model compared the
+two against the page. About 2,960 words and numbers were put right, many of them short words the
+first OCR had dropped ("se", "ex", "eo") and chapter numbers of Bible references. No person has
+checked them. Punctuation was not compared, the editors' margin notes and footnotes were left out,
+and a few places the readings could not settle were left as they were, so errors remain. The Summa
+has not been read this way.
+
 ## The prayers
 
 `prayers/` holds 13 prayers. The Latin and the English come from the same book, which prints them in facing columns, so both have the same proof.
