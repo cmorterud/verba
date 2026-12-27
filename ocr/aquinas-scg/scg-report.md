@@ -142,10 +142,11 @@ Places where the commentary's type follows Thomas's for 10 lines without a 'Comm
 - 10517, IT"e1rariensis
 - 10519, getur ei a Deo. Nec satisfactoria dicetur, cum non fuerit ex
 
-### opening_not_applied (2)
+### opening_not_applied (3)
 
 Chapter-opening fixes whose OCR text no longer begins the chapter: book, chapter, ocr, text
 
+- 1, 102, Sterius autem praemissis considerari A, Sterius autem praemissis considerari pot
 - 3, 122, Ex hoc autem apparet vanam esse ratio. nem, Ex hoc autem apparet vanam esse rationem
 - 4, 40, Sed contra hanc Catholicae fidei senten! tiam, Sed contra hanc Catholicae fidei sentent
 
