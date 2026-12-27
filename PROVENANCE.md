@@ -188,6 +188,14 @@ missing from the Leonine tomes IV to XII: tome XII ends IIIa at question 90 and 
 Supplement after it. The text has not yet been checked word by word against the second
 scans (`ocr/aquinas-st-copy2`, which has no copy of tomes IX and X).
 
+In December 2026 every place in the two Summas where a word was not in the dictionary, was split
+or doubled, or had a stray letter or number stuck to it (8,568 places) was read again from the page
+images by AI models (Claude), with no person checking. A first model read each boxed word without
+being shown the site's text; where it differed, a second read it the same way, a third settled
+disagreements, and about 600 riskier changes (words removed, joined or much longer) were checked once
+more against the page. Each change is in the two `corrections.json` files with who read it. Places the
+readings did not agree on were left as they were.
+
 ### The Summa contra Gentiles
 
 `tools/aquinas/scg.py build` writes `scg/` from the Leonine OCR page files
