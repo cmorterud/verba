@@ -140,7 +140,7 @@ test("vulgate_score: a perfect parse of John 1:1 scores V, S, O all right; the r
   const it = built.items.find((x) => x.id === "bible jo 1:1 0");
   // In principio erat verbum, et verbum erat apud Deum, et Deus erat Verbum.
   const T = (h, r, p) => [h, r, p];
-  const tokens = [T(1, "case", "ADP"), T(2, "obl", "NOUN"), T(-1, "root", "VERB"), T(2, "nsubj", "NOUN"), T(6, "cc", "CCONJ"), T(6, "nsubj", "NOUN"), T(2, "conj", "VERB"), T(8, "case", "ADP"), T(6, "obl", "PROPN"), T(11, "cc", "CCONJ"), T(11, "nsubj", "PROPN"), T(2, "conj", "VERB"), T(11, "obj", "NOUN")];
+  const tokens = [T(1, "case", "ADP"), T(2, "obl", "NOUN"), T(-1, "root", "VERB"), T(2, "nsubj", "NOUN"), T(6, "cc", "CCONJ"), T(6, "nsubj", "NOUN"), T(2, "conj", "VERB"), T(8, "case", "ADP"), T(6, "obl", "PROPN"), T(11, "cc", "CCONJ"), T(11, "xcomp", "PROPN"), T(2, "conj", "VERB"), T(11, "nsubj", "NOUN")];  // Verbum is the subject of the last clause
   assert.strictEqual(tokens.length, it.words.length);
   fs.writeFileSync(path.join(dir, "items.json"), JSON.stringify([it]));
   fs.writeFileSync(path.join(dir, "run.json"), JSON.stringify({ job: "vulgate", models: { 1: "claude-haiku-5-5", 2: "claude-sonnet-5-5" }, batches: {} }));

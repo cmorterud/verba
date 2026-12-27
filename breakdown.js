@@ -253,7 +253,7 @@
     const vf = s.verify;
     const src = s.auto ? ["Worked out by a computer. It can be wrong.", "No person checked it, and no AI was used. Verba goes by its dictionary, some grammar rules and the commas."]
       : s.parsed ? [`Worked out by AI. It can be wrong${s.sure ? "" : ", and the AI was unsure here"}.`, `Claude, an AI model, found the parts. No person checked them.${vf && vf.so.length ? ` Rules that use no AI agree on ${vf.ok.length} of ${vf.so.length} subjects and objects.` : ""} ${termButton("checked", "How we check")}`]
-        : ["Written by AI, then checked. It may still have mistakes.", "Claude, an AI model, wrote this one. The word meanings come from Verba’s dictionary."];
+        : ["Written by AI, then checked by AI. It may still have mistakes.", "Claude, an AI model, wrote this one. The word meanings come from Verba’s dictionary."];
     return `<div class="bdh"><b>Sentence breakdown</b><button type="button" class="px" data-bdclose aria-label="Close">×</button></div>` +
       `<p class="bds" lang="la">${sent}</p>` + nav + (n ? part(seq[n - 1], n - 1) : list()) + whole +
       `<details class="bdsrc"><summary>${src[0]}</summary><p>${src[1]}</p></details>`;

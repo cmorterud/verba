@@ -389,7 +389,7 @@ const readers = VerbaReader.TEXTS.map((t) => VerbaReader.create(t, {
     if (ENGLISH[r.text] && (r.text !== "summa" || VerbaSite.summaHasEnglish(r.b))) addEnglishButtons(r);
     if (r.text !== "bible") loadTags(r.text, r.key()); // (the Bible's wait for the list of parses: loadBreakdowns)
     if (r.text === "bible") { loadBreakdowns("bible", r.b); VerbaStart.foot(r.key()); }
-    if (r.text === "scg") loadBreakdowns("scg", r.key());
+    if (r.text === "scg" || r.text === "prayers") loadBreakdowns(r.text, r.key());
   },
 }));
 const readerOf = (v) => readers.find((r) => r.view === v); // undefined for the other views
@@ -506,6 +506,7 @@ function loadBreakdowns(text, book) {
   bdIndex.get(text).then((list) => { if (list.includes(book)) getJSON(text + "/breakdown/" + book + ".json").then((t) => bdFiles.set(k, t), () => {}); });
   // machine parses (<text>/parse/<book>.json, from tools/breakdown/export_parse.js), the fallback
   // between a written breakdown and the rules
+  if (text === "prayers") return; // (the prayers have no machine parses)
   if (!parseIndex.has(text)) parseIndex.set(text, getJSON(text + "/parse/index.json").catch(() => []));
   parseIndex.get(text).then((list) => {
     // a Bible book has a parse or, until it gets one, tags; a parse is the better guide, so its book's tags are not read

@@ -53,7 +53,8 @@ function john() {
   const jo = JSON.parse(fs.readFileSync(path.join(H.ROOT, "bible/breakdown/jo.json"), "utf8"));
   const bk = T.load("bible").books.find((b) => b.id === "jo");
   const sc = new Score();
-  for (const [k, list] of Object.entries(jo)) {
+  // the floor is measured on the prologue only, written first (the rest of John was written later, to other habits)
+  for (const [k, list] of Object.entries(jo).filter(([k]) => /^1:([1-9]|1[0-8])$/.test(k))) {
     const p = bk.paras.find((x) => x.k === k);
     const { words, out } = H.sentences("bible", "jo", k, p.t, { tags: false });
     for (const g of list) {
