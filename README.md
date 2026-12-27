@@ -116,6 +116,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | `engine.js` | Splits a word into stem and ending and checks it against the dictionary (ported from Whitaker's WORDS) |
 | `english.js` | Plain-English explanations and rough translations of each form |
 | `grammar.js` | Declension guidance, charts, ending finder |
+| `verbcharts.js` | The Grammar page's verb charts: every form of eleven model verbs |
 | `marks.js` | Optional case colors and hints |
 | `breakdown.js` | Sentence breakdowns and tap-to-explain grammar terms |
 | `verse-meanings.json` | The few verses where a word needs another meaning than its usual one, or a note of its own, shown in the popup |
