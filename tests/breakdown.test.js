@@ -14,7 +14,7 @@ const B = require(path.join(T.ROOT, "breakdown.js"));
 const ROLES = new Set(["S", "V", "O", "C", "L"]);
 const KINDS = new Set(["main", "relative", "ut", "quod", "cum", "acc-inf", "abl-abs", "question", "if", "other"]);
 
-for (const name of ["scg", "bible"]) {
+for (const name of ["scg", "bible", "prayers"]) {
   const dir = path.join(T.ROOT, name, "breakdown");
   if (!fs.existsSync(dir)) continue;
   test(`breakdowns: every ${name} breakdown fits its sentence`, () => {
