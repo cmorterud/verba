@@ -261,6 +261,7 @@ function renderDecl() {
   $("vDecl").innerHTML = `<h2 class="vh">Grammar guide</h2>
     <p class="lead"><b>The one big idea:</b> English shows a word’s job by where it stands. Latin shows it by the word’s ending.</p>
     <p class="lead">You don’t need to memorize this page. Come back when a label puzzles you. Jump to: <a href="${routeURL("declensions-verbs")}">verb labels</a> · <a href="${routeURL("declensions-conj")}">conjugations</a> · <a href="${routeURL("declensions-nouns")}">noun labels</a> · <a href="${routeURL("declensions-summary")}">declension charts</a> · <a href="${routeURL("declensions-adj")}">adjectives</a>. Tools: <a href="${routeURL("endings")}" data-view="end">ending finder</a> · <a href="${routeURL("bible-check")}" data-view="bible">Bible check</a></p>
+    <p class="lead">New to grammar? Take the <a href="lessons/">short lessons with practice questions</a>.</p>
     ${verbGuide}${conjGuide}${nounGuide}
     <h2 class="vh" style="margin-top:34px">Declensions</h2>
     <p class="lead"><b>In short:</b> a declension is a group of nouns that share the same endings. There are five.</p>

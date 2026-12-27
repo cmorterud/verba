@@ -54,7 +54,8 @@ const inMap = (rel) => locs.has(SITE + rel);
 
 // ---------- the pages the texts call for ----------
 // [path, the number of paragraphs the reader draws, the marker of the drawn text]
-const expected = [["", 0, null], ["bible/", 0, null], ["confessions/", 0, null], ["prayers/", 0, null], ["summa/", 0, null], ["scg/", 0, null], ["words/", 0, null], ["privacy/", 0, null], ["public-domain/", 0, null]];
+const expected = [["", 0, null], ["bible/", 0, null], ["confessions/", 0, null], ["prayers/", 0, null], ["summa/", 0, null], ["scg/", 0, null], ["words/", 0, null], ["privacy/", 0, null], ["public-domain/", 0, null], ["lessons/", 0, null]];
+for (const l of require("../tools/lessons/data.js")) expected.push([`lessons/${l.id}/`, 0, null]);
 for (const b of T.load("bible").books) b.data.ch.forEach((vs, i) => expected.push([`bible/${b.id}/${i + 1}/`, vs.length, `data-ch="${b.id}-${i + 1}"`]));
 for (const b of T.load("confessions").books) expected.push([`confessions/${b.id}/`, b.paras.length, `data-book="${b.id}"`]);
 for (const p of T.load("prayers").books) expected.push([`prayers/${p.id}/`, p.paras.length, `data-prayer="${p.id}"`]);
