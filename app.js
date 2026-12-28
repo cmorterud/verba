@@ -824,7 +824,9 @@ function clearOfPop(span, pop) {
   if (by > 0) window.scrollBy({ top: by, behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
 // The sheet can grow after it opens (the scan pictures arrive, a part is unfolded): check the word again.
-if (window.ResizeObserver) new ResizeObserver(() => { if (SHEET.matches && !$("pop").hidden && selW && selW.isConnected) clearOfPop(selW, $("pop")); }).observe($("pop"), { box: "border-box" });
+// A frame later: scrolling while the browser is still measuring makes Safari report "ResizeObserver loop" as an error.
+const keepClear = () => { if (SHEET.matches && !$("pop").hidden && selW && selW.isConnected) clearOfPop(selW, $("pop")); };
+if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(keepClear)).observe($("pop"), { box: "border-box" });
 const versePlaces = (at) => (verseMeanings[at.text + "/" + at.book] || {})[at.k] || {};
 const placeMeaning = (at) => versePlaces(at)[at.i] || null;
 function openPop(span) {
