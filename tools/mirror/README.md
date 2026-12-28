@@ -37,18 +37,20 @@ afterwards. Re-running it rotates the key and offers to revoke the old one.
 
 ## How OCR runs fill the mirror
 
-`.github/workflows/ocr.yml` mirrors as it reads: each parallel OCR job packs the pages it
+The bucket's keys are only in the `r2-mirror` environment, which only main may use. Keep
+them out of the repository's own secrets, which any branch can read. OCR runs on a branch
+read pages without mirroring them. After merging, run `ocr.yml` on main with `mirror_only`
+and `missing`.
+
+In such a run, each parallel job packs the pages it
 just downloaded (`mirror_scans.py pack` on its own shard), proves they restore, and syncs
 the objects to `<source>/` in the bucket; the collect job merges the jobs' indexes with
 the one already in the bucket (`mirror_scans.py merge`) and uploads `<source>/mirror.json`.
-So every page any OCR run reads, for any source (the Vulgate scans included), ends up in
-the mirror, without downloading it a second time. It uses the repo secrets above; without
-them the upload is skipped with a notice. `mirror.yml` is still there for a one-off
+This works for any source (the Vulgate scans included). `mirror.yml` is still there for a one-off
 mirror of a small source (it downloads every page in one job, too slow for the Vulgate),
 and accepts `scan-manifest.json` as well as `manifest.json`.
 
-To back up pages without reading them, run `ocr.yml` with `mirror_only`; add `missing` to
-skip pages the mirror has, and `shown` for only the pages the site's word popup shows.
+In a `mirror_only` run, `missing` skips pages the mirror has, and `shown` keeps only the pages the site's word popup shows.
 
 ## Web copies for the reader
 

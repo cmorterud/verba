@@ -11,8 +11,9 @@
 #            opinion, check words with the Verba engine and the grammar with Stanza,
 #            compare with the site's current text, and commit the results
 #
-# Scans are downloaded onto the runners (and the pages read are mirrored to Cloudflare R2);
-# they are never committed. Each source's results stay in its own ocr/<id>/ folder.
+# Scans are downloaded onto the runners; they are never committed. Only a mirror_only run,
+# on main, copies pages to the R2 scan mirror: a run on a branch is given no keys for it.
+# Each source's results stay in its own ocr/<id>/ folder.
 # The site's current texts (confessions/, bible/) are never changed by this workflow.
 #
 # Aquinas sources (aquinas-*) are printed in two columns and are far bigger: collect puts
@@ -22,7 +23,7 @@
 #
 # Other kinds of run (inputs below): "missing" reads only pages with no OCR yet;
 # "mirror_only" copies pages to the R2 scan mirror without reading them (with "missing":
-# only pages the mirror lacks); "shown" limits a run to the pages the site's word popup
+# only pages the mirror lacks; run it on main, the only branch given the bucket's keys); "shown" limits a run to the pages the site's word popup
 # shows; "collect_run" collects an earlier run's jobs again
 # (e.g. after its collect job failed, or to redo the word check with newer tools).
 name: OCR from scans
@@ -70,6 +71,9 @@ defaults:
 jobs:
   plan:
     runs-on: ubuntu-24.04
+    # the bucket's keys are in the r2-mirror environment, which only main may use: only a
+    # mirror_only run (started on main) asks for them
+    environment: ${{ inputs.mirror_only && 'r2-mirror' || '' }}
     timeout-minutes: 60
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -147,6 +151,7 @@ jobs:
     needs: plan
     if: inputs.collect_run == ''
     runs-on: ubuntu-24.04
+    environment: ${{ inputs.mirror_only && 'r2-mirror' || '' }}
     timeout-minutes: 340
     strategy:
       fail-fast: false
@@ -237,7 +242,7 @@ jobs:
           R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
         run: |
           if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
-            echo "::notice::R2 secrets aren't set; scan pages not mirrored."
+            echo "::notice::No R2 keys on this run; scan pages not mirrored. After merging, run mirror_only with missing on main."
             [ "$MIRROR_ONLY" = true ] && exit 1
             exit 0
           fi
@@ -248,6 +253,7 @@ jobs:
     needs: [plan, ocr]
     if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-24.04
+    environment: ${{ inputs.mirror_only && 'r2-mirror' || '' }}
     timeout-minutes: 240
     strategy:
       fail-fast: false
@@ -311,7 +317,7 @@ jobs:
           R2_BUCKET: ${{ secrets.R2_BUCKET || vars.R2_BUCKET || 'verba-scans' }}
         run: |
           if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
-            echo "::notice::R2 secrets aren't set; no mirror index uploaded."
+            echo "::notice::No R2 keys on this run; no mirror index uploaded."
             [ "$MIRROR_ONLY" = true ] && exit 1
             exit 0
           fi
