@@ -397,6 +397,13 @@ async function main() {
     p = await place();
     assert(p.bottom <= p.sheet, `the word ends at ${p.bottom}, the popup starts at ${p.sheet}`);
     assert(p.sheet - p.bottom < 40, `the word ends at ${p.bottom}, far above the popup at ${p.sheet}`);
+    // the popup grows after it is open: the page moves again, so the word isn't covered
+    const before = p.sheet;
+    await pg.click("#pop .pscan summary");
+    await pg.waitForTimeout(700);
+    p = await place();
+    assert(p.sheet < before, `unfolding the scan didn't make the popup taller (${before} then ${p.sheet})`);
+    assert(p.bottom <= p.sheet, `the popup grew over the word: it ends at ${p.bottom}, the popup starts at ${p.sheet}`);
   }, { phone: true });
 
   await check("reader: English shows a verse's translation under it, and hides it again", async (pg) => {
