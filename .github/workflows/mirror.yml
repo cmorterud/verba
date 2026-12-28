@@ -6,12 +6,11 @@
 # original file byte for byte, so the manifest's sha256 still checks; the run proves it
 # by restoring each page from the packed objects before uploading.
 #
-# The upload runs on main (or on a manual run with "upload" ticked), in the GitHub
-# environment "r2-mirror". It needs R2_ACCOUNT_ID, R2_ACCESS_KEY_ID and
-# R2_SECRET_ACCESS_KEY as repo or environment secrets; the bucket is R2_BUCKET if set,
-# else verba-scans. Moving the secrets into the environment and limiting it to main
-# keeps them away from other branches. On other branches the run packs, checks and
-# reports sizes only.
+# The upload runs on main only, in the GitHub environment "r2-mirror", which holds
+# R2_ACCOUNT_ID, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY and which only main may use.
+# Keep them there and not in the repository's own secrets, which any branch can read.
+# The bucket is R2_BUCKET if set, else verba-scans. On other branches the run packs,
+# checks and reports sizes only.
 name: Mirror scans to R2
 
 on:
@@ -20,10 +19,6 @@ on:
       source:
         description: "Folder under sources/ to mirror"
         default: confessions
-      upload:
-        description: "Upload even from a branch other than main (to test the R2 setup)"
-        type: boolean
-        default: false
       web_only:
         description: "Only make and upload the reader's web copies (the OCR run already mirrors the originals; packing a large book can outrun the time limit)"
         type: boolean
@@ -121,7 +116,7 @@ jobs:
 
   upload:
     needs: pack
-    if: github.ref == 'refs/heads/main' || inputs.upload
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: r2-mirror
