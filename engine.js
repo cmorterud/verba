@@ -11,6 +11,8 @@
       .normalize("NFD")
       .replace(/[̀-ͯ]/g, "")
       .toLowerCase()
+      // the two Greek letters the Vulgate prints by themselves (Apc 1:8, Ego sum α et ω)
+      .replace(/^[^\p{L}]*([αω])[^\p{L}]*$/u, (_, c) => (c === "α" ? "alpha" : "omega"))
       .replace(/j/g, "i")
       .replace(/v/g, "u")
       .replace(/[^a-z]/g, "");
@@ -560,7 +562,11 @@
   // - a word plus -que, -ne... where the form is a common word of its own (domine "O Lord!", not
   //   "of the house?"; atque "and", not "and but").
   Engine.prototype.stepBack = function (w, res) {
-    const plain = res.filter((r) => !r.enclitic && !r.trick && !(r.x && r.x.pos === "SUPINE"));
+    // crevitque is nothing but crevit + -que, so its readings step back as crevit's do
+    const end = res.length && res[0].enclitic ? res[0].enclitic.text : "";
+    const split = ["que", "ne", "ue"].includes(end) && res.every((r) => r.enclitic && r.enclitic.text === end && !r.enclitic.inner);
+    const base = split ? w.slice(0, -end.length) : w;
+    const plain = res.filter((r) => (split || !r.enclitic) && !r.trick && !(r.x && r.x.pos === "SUPINE"));
     const has = new Set(plain.filter((r) => r.e).map((r) => r.e.id));
     const start = new Map(res.map((r) => [r, r.score]));
     // (measured against the likely word in the same case where it has one, so that cælum "chisel" stays out of reach
@@ -570,15 +576,16 @@
       const same = x && x.a.case ? likely.filter((r) => r.x && r.x.a.case === x.a.case) : [];
       return Math.max(...(same.length ? same : likely).map((r) => start.get(r)));
     };
-    const own = plain.some((r) => r.score >= 62);
+    const own = !split && plain.some((r) => r.score >= 62);
     for (const r of res) {
       if (r.enclitic) {
         if (own && ["que", "ne", "ue", "cumque"].includes(r.enclitic.text)) r.score -= 20;
       }
       if (!r.e) continue;
       for (const [to, forms, by] of this.yields[r.e.id] || []) {
-        // a reading with an ending split off (sua + -ve) steps back only where the whole word is named: suavis, undecumque
-        if ((forms.length || r.enclitic) && !forms.includes(w)) continue;
+        // a reading with an ending split off (sua + -ve) steps back only where the whole word is named
+        // (suavis, undecumque), or where it can be nothing else (crevitque)
+        if ((forms.length || (r.enclitic && !split)) && !forms.includes(w) && !forms.includes(base)) continue;
         if (to.length && !to.some((id) => has.has(id))) continue;
         r.back = true; // tools/tags/refresh.js drops a context tag that names it
         r.score = by ? r.score - by : to.length ? Math.min(r.score, best(to, r.x) - 30) : r.score - 40;

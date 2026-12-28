@@ -85,6 +85,16 @@ const FORMS = [
   ["Vero", "vero", "but"],
   // the word meant, not a rare one of the same form ("yields" in tools/corrections.json)
   ["mane", "mane", "in the morning"],
+  ["hostium", "hostis, hostis", "of the enemies"],
+  ["obviam", "obviam", null],
+  ["partum", "partus, partus", "the birth (as the object)"],
+  // Adam and Samaria, not the names Ada and Samarias
+  ["Adam", "Adae, Adae", null],
+  ["Samariam", "Samaria, Samariae", "Samaria (as the object)"],
+  // with -que on the end, the same word as without it
+  ["crevitque", "cresco, crescere, crevi, cretus", null],
+  ["retulitque", "refero, referre, retuli, relatus", null],
+  ["magisque", "magis", "and more"],
   ["opera", "opus, operis", "the works (as the subject)"],
   ["pedes", "pes, pedis", "the feet (as the subject)"],
   ["secundum", "secundum", "according to"],
@@ -434,7 +444,7 @@ for (const [form, english] of [
   ["Gen", "Genesis"], ["instanti", "to/for the instant"], ["genere", "by/with/from the kind"], ["torrentem", "the torrent (as the object)"],
   ["librum", "the book (as the object)"], ["loca", "the places (as the subject)"], ["merces", "the reward (as the subject)"], ["pendet", "he/she/it hangs"],
   ["vectes", "the bars (as the subject)"], ["pene", "almost"], ["calendis", "to/for Kalends"], ["brutis", "brute"], ["hypostases", "the hypostases (as the subject)"],
-  ["repereris", "you will have discovered"], ["palatii", "of the palace"],
+  ["repereris", "you will have found"], ["palatii", "of the palace"],
 ]) {
   test(`lookup: right word ${form} reads "${english}"`, () => {
     assert.strictEqual(first(form).english, english);
