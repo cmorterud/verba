@@ -823,10 +823,27 @@ function clearOfPop(span, pop) {
   const by = Math.min(r.bottom + 12 - (window.innerHeight - pop.offsetHeight), r.top - 12);
   if (by > 0) window.scrollBy({ top: by, behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
-// The sheet can grow after it opens (the scan pictures arrive, a part is unfolded): check the word again.
-// A frame later: scrolling while the browser is still measuring makes Safari report "ResizeObserver loop" as an error.
+// The sheet can grow after it opens (the scan's lines arrive, a part is unfolded): check the word again.
+// Not with a ResizeObserver: Safari reports "ResizeObserver loop" as a script error when something
+// changes the popup's size while it is being measured.
 const keepClear = () => { if (SHEET.matches && !$("pop").hidden && selW && selW.isConnected) clearOfPop(selW, $("pop")); };
-if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(keepClear)).observe($("pop"), { box: "border-box" });
+let popHeight = 0, popLooked = false;
+function popChanged() {
+  if (popLooked) return;
+  popLooked = true;
+  requestAnimationFrame(() => {
+    popLooked = false;
+    const h = $("pop").offsetHeight;
+    if (h === popHeight) return;
+    popHeight = h;
+    keepClear();
+  });
+}
+new MutationObserver(popChanged).observe($("pop"), { attributes: true, childList: true, subtree: true });
+// (a picture that arrives, a part that unfolds, a turned phone)
+$("pop").addEventListener("load", popChanged, true);
+$("pop").addEventListener("toggle", popChanged, true);
+window.addEventListener("resize", popChanged);
 const versePlaces = (at) => (verseMeanings[at.text + "/" + at.book] || {})[at.k] || {};
 const placeMeaning = (at) => versePlaces(at)[at.i] || null;
 function openPop(span) {
