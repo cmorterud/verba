@@ -33,7 +33,9 @@
   // Returns the route name, or null for a page the app does not draw itself (e.g. the list of books).
   function parseRoute(rel, hash) {
     rel = rel.replace(/^\/+/, "");
-    const h = decodeURIComponent((hash || "").replace(/^#/, ""));
+    // a mistyped or cut-off link can hold a "%" that decodes to nothing: read it as it stands
+    let h = (hash || "").replace(/^#/, "");
+    try { h = decodeURIComponent(h); } catch (e) {}
     let m;
     if (rel === "" || rel === "index.html") return h;
     if ((m = /^bible\/([0-9a-z]+)\/(\d+)\/(?:index\.html)?$/.exec(rel))) {

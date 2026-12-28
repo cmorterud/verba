@@ -89,6 +89,10 @@ test("addresses: the other views stay on the front page", () => {
   assert.strictEqual(S.parseRoute("bible/", ""), null);
   assert.strictEqual(S.parseRoute("bible/gn/1/index.html", "#v3"), "bible-gn-1-3");
 });
+test("addresses: a broken % in a link does not stop the page", () => {
+  assert.strictEqual(S.parseRoute("", "#%E0%A4%A"), "%E0%A4%A");
+  assert.strictEqual(S.parseRoute("bible/gn/1/", "#%"), "bible-gn-1");
+});
 test("addresses: word slugs are plain a-z, with æ, œ and accents spelled out", () => {
   assert.strictEqual(S.slugWord("cælum"), "caelum");
   assert.strictEqual(S.slugWord("Cœpit"), "coepit");
