@@ -95,19 +95,16 @@ whose treebank reading the dictionary could not give fell from 3,549 to 1,992. T
 words that had lacked their reading were reviewed again (Opus); I 1–30 measures 94.6% over
 17,258 judged words (more words are now judged, since more readings exist).
 
-## Confessions and Old Testament (2026-12-22)
+## Confessions (2026-12-22)
 
-The *Confessions* (`confessions/tags/<book>.json`) and the Old Testament books with no parse
-(`bible/tags/<book>.json`, listed in `index.json`) are tagged with no model review. A Bible book that gets a parse
-(`bible/parse/index.json`) uses that instead: the page stops reading its tags, and the file can be deleted.
+The *Confessions* (`confessions/tags/<book>.json`) are tagged with no model review. Part of the Old Testament was too, until
+every book of the Bible had a parse (`bible/parse/`, 2026-12-27), which is the better guide.
 
 ```sh
 node tools/tags/site_training.js /tmp/own1.jsonl      # the reviewed Contra Gentiles Book I
 node tools/tags/tagger.js train /tmp/model.json.gz /tmp/UD_Latin-{LLCT,CIRCSE}/*.conllu --site /tmp/own1.jsonl --site-times 1 --epochs 5
 node tools/tags/tagger.js tag /tmp/model.json.gz confessions /tmp/conf.jsonl
 node tools/tags/write_tags.js /tmp/conf.jsonl confessions/tags --careful
-node tools/tags/tagger.js tag /tmp/model.json.gz bible /tmp/ot.jsonl --books jos,jdc,...
-node tools/tags/write_tags.js /tmp/ot.jsonl bible/tags --careful
 ```
 
 The tagger now also sees punctuation, the nearest verbs, whether the next word could agree, and what the sentence
