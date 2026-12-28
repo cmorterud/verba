@@ -376,16 +376,27 @@ async function main() {
     assert(/stands for “day”/.test(bd) && !/(about|goes with) Vespere/.test(bd), `breakdown: ${JSON.stringify(bd.slice(0, 600))}`);
   }, { phone: true });
 
-  await check("reader: on a phone the popup doesn't cover the word or its verse", async (pg) => {
+  await check("reader: on a phone a tap leaves the page where it is, and moves it only to uncover the word", async (pg) => {
     await pg.goto(BASE + "bible/jac/1/");
     await pg.waitForSelector("#rText .w");
     await ready(pg);
     const w = pg.locator('#rText [data-k="1:5"] .w').nth(3);
+    const place = () => w.evaluate((el) => ({ y: window.scrollY, top: el.getBoundingClientRect().top, bottom: el.getBoundingClientRect().bottom, sheet: document.getElementById("pop").getBoundingClientRect().top }));
+    // a word the popup won't reach: the page doesn't move
+    await w.evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().top - 80));
+    const was = (await place()).y;
+    await popupOf(pg, w);
+    await pg.waitForTimeout(700);
+    let p = await place();
+    assert(p.y === was, `the page moved ${p.y - was}px for a word that was already in sight`);
+    await pg.click("#pop [data-popclose]");
+    // a word low on the screen: it ends up just above the popup, not at the top
     await w.evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().top - window.innerHeight + 60));
     await popupOf(pg, w);
     await pg.waitForTimeout(700);
-    const [bottom, top] = await pg.evaluate(() => [document.querySelector('#rText [data-k="1:5"]').getBoundingClientRect().bottom, document.getElementById("pop").getBoundingClientRect().top]);
-    assert(bottom <= top, `the verse ends at ${bottom}, the popup starts at ${top}`);
+    p = await place();
+    assert(p.bottom <= p.sheet, `the word ends at ${p.bottom}, the popup starts at ${p.sheet}`);
+    assert(p.sheet - p.bottom < 40, `the word ends at ${p.bottom}, far above the popup at ${p.sheet}`);
   }, { phone: true });
 
   await check("reader: English shows a verse's translation under it, and hides it again", async (pg) => {

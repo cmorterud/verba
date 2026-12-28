@@ -816,14 +816,15 @@ function agreementShow(span, pop) {
   const note = VerbaMarks.agreeNote(span, partner);
   if (note) { const at2 = pop.querySelector(".pscan"); if (at2) at2.insertAdjacentHTML("beforebegin", note); else pop.insertAdjacentHTML("beforeend", note); }
 }
-// On a phone the popup is a sheet over the foot of the screen: move the page up when it covers the verse
-// (as much of the verse as fits, and always the word itself).
+// On a phone the popup is a sheet over the foot of the screen. The page stays where it is unless the
+// sheet would cover the tapped word, and then it moves only far enough to show the word just above it.
 function clearOfPop(span, pop) {
-  const line = span.getBoundingClientRect(), para = span.closest("[data-k]:not(.w)");
-  const edge = window.innerHeight - pop.offsetHeight - 12;
-  const by = Math.min((para || span).getBoundingClientRect().bottom - edge, line.top - 12);
+  const r = span.getBoundingClientRect();
+  const by = Math.min(r.bottom + 12 - (window.innerHeight - pop.offsetHeight), r.top - 12);
   if (by > 0) window.scrollBy({ top: by, behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
+// The sheet can grow after it opens (the scan pictures arrive, a part is unfolded): check the word again.
+if (window.ResizeObserver) new ResizeObserver(() => { if (SHEET.matches && !$("pop").hidden && selW && selW.isConnected) clearOfPop(selW, $("pop")); }).observe($("pop"), { box: "border-box" });
 const versePlaces = (at) => (verseMeanings[at.text + "/" + at.book] || {})[at.k] || {};
 const placeMeaning = (at) => versePlaces(at)[at.i] || null;
 function openPop(span) {
