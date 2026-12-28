@@ -569,3 +569,16 @@ sh tools/batch/confessions.sh          # the rest (about $28)
 Both are safe to run again, and nothing is sent that could take the two past $45 (`MAX_USD`). Each writes
 `~/verba-confessions/confessions-<part>.json.gz`; `node tools/breakdown/export_parse.js FILE...` turns those into
 `confessions/parse/`, which the reader then uses for breakdowns and popups.
+
+### `walk` and `walkcheck`: walk-throughs for the Gospels
+
+A written walk-through (`bible/breakdown/`) for each Gospel verse that has none (3,387 verses). Sonnet 5.6 writes it
+and Opus 5.6 checks it, correcting what is wrong. An answer that does not fit the verse's words is refused.
+
+```sh
+sh tools/batch/walk.sh trial    # 40 verses (about $0.70)
+sh tools/batch/walk.sh          # the rest, John, Luke, Matthew, Mark (about $54)
+```
+
+Both are safe to run again, and no batch is sent that could take the total past $60 (`MAX_USD`). Each part writes
+`~/verba-walk/walk-<part>.json.gz`. Unzip them and run `node tools/batch/items/walk.js apply FILE...`.
