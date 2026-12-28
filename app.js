@@ -388,7 +388,7 @@ const readers = VerbaReader.TEXTS.map((t) => VerbaReader.create(t, {
   prepare: (text) => (text === "bible" ? loadUnknown() : null),
   drawn: (r) => {
     if (ENGLISH[r.text] && (r.text !== "summa" || VerbaSite.summaHasEnglish(r.b))) addEnglishButtons(r);
-    if (r.text !== "bible") loadTags(r.text, r.key()); // (the Bible's wait for the list of parses: loadBreakdowns)
+    if (r.text !== "bible") loadTags(r.text, r.key()); // (every book of the Bible has a parse instead: loadBreakdowns)
     if (r.text === "bible") { loadBreakdowns("bible", r.b); VerbaStart.foot(r.key()); }
     if (r.text === "scg" || r.text === "prayers") loadBreakdowns(r.text, r.key());
   },
@@ -510,16 +510,10 @@ function loadBreakdowns(text, book) {
   if (text === "prayers") return; // (the prayers have no machine parses)
   if (!parseIndex.has(text)) parseIndex.set(text, getJSON(text + "/parse/index.json").catch(() => []));
   parseIndex.get(text).then((list) => {
-    // a Bible book has a parse or, until it gets one, tags; a parse is the better guide, so its book's tags are not read
-    if (text === "bible" && !list.includes(book)) {
-      if (!tagIndex) tagIndex = getJSON("bible/tags/index.json").catch(() => []);
-      tagIndex.then((tagged) => { if (tagged.includes(book)) loadTags(text, book); });
-    }
     if (list.includes(book)) getJSON(text + "/parse/" + book + ".json").then((t) => { parseFiles.set(k, t); VerbaMarks.refresh(); }, () => {});
   });
 }
 const parseIndex = new Map(), parseFiles = new Map();
-let tagIndex = null; // the Bible books that have tags
 // a paragraph's words and what follows each: "." (a stop), "," or ""
 function paraWords(para) {
   // (a word's text may sit in its own inner span, as the case colors put it: marks.js)
