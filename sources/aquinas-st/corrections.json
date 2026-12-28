@@ -257463,7 +257463,7 @@
    543
   ],
   "ocr": "etin",
-  "reading": "",
+  "reading": "et in",
   "by": "Claude Opus 5.6: the line read blind from the page image, then the difference checked against it"
  },
  {
@@ -265827,7 +265827,7 @@
    2602
   ],
   "ocr": "Ety",
-  "reading": "Etymol",
+  "reading": "Etymol.",
   "by": "Claude Opus 5.6: the line read blind from the page image, then the difference checked against it"
  },
  {
@@ -266462,8 +266462,8 @@
    2517,
    2431
   ],
-  "ocr": "nori",
-  "reading": "",
+  "ocr": "riori",
+  "reading": "superiori",
   "by": "Claude Opus 5.6: the line read blind from the page image, then the difference checked against it"
  },
  {
@@ -272656,6 +272656,18 @@
   ],
   "ocr": "pro",
   "reading": "pro eo",
+  "by": "Claude Opus 5.6: the line read blind from the page image, then the difference checked against it"
+ },
+ {
+  "leaf": 10419,
+  "bbox": [
+   2211,
+   2801,
+   2267,
+   2843
+  ],
+  "ocr": "pr",
+  "reading": "processit",
   "by": "Claude Opus 5.6: the line read blind from the page image, then the difference checked against it"
  }
 ]
