@@ -15864,8 +15864,32 @@
       "why": "the usual Vulgate spelling of quemdam"
     },
     {
+      "unique": [
+        "quorundam",
+        "PRON   1 0 GEN P M INDEF            X X X A O",
+        "of certain (men/people), of some;"
+      ],
+      "why": "the usual spelling of quorumdam (80 uses), which the popup could not look up"
+    },
+    {
+      "unique": [
+        "quorundam",
+        "PRON   1 0 GEN P N INDEF            X X X A O",
+        "of certain (things), of some;"
+      ],
+      "why": "the same word, neuter"
+    },
+    {
       "dictline": "superscriptio      superscription                                           N      3 1 F T          E E X D E inscription, superscription, writing upon/over;",
       "why": "Vulgate word Whitaker lacks (Lc 23:38)"
+    },
+    {
+      "dictline": "veruntamen                                                                  CONJ                    X X X B O but yet, nevertheless, but even so, still, however;",
+      "why": "the usual spelling of verumtamen (19 uses), which the popup could not look up"
+    },
+    {
+      "dictline": "tandiu                                                                      ADV    POS              X X X C O so long, for so long a time, so very long; all this time;",
+      "why": "the printed spelling of tamdiu (15 uses), which the popup could not look up"
     },
     {
       "dictline": "usquedum                                                                    CONJ                    E E X D E until, till; as long as;",

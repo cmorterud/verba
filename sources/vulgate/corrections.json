@@ -1631,8 +1631,8 @@
    2486
   ],
   "ocr": "Noe",
-  "reading": "Noë",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "Noe",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Gn 6:9",
   "rekeyed_from": {
    "bbox": [
@@ -1642,7 +1642,8 @@
     2486
    ],
    "ocr": "eNoe"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 30,
@@ -6301,8 +6302,8 @@
    2499
   ],
   "ocr": "hædi,",
-  "reading": "hædi,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "hœdi,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Gn 37:31",
   "rekeyed_from": {
    "bbox": [
@@ -6312,7 +6313,8 @@
     2499
    ],
    "ocr": "hcdi,"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 57,
@@ -8711,9 +8713,9 @@
    2856
   ],
   "ocr": "14",
-  "reading": "congregat.",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "box 2 is the margin note word congregat.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Gn 47:13",
   "rekeyed_from": {
    "bbox": [
@@ -8836,8 +8838,8 @@
    527
   ],
   "ocr": "populos",
-  "reading": "possessiones",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "populos",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Gn 47:20",
   "rekeyed_from": {
    "bbox": [
@@ -8847,7 +8849,8 @@
     512
    ],
    "ocr": "feee:"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 67,
@@ -9458,9 +9461,10 @@
    1325
   ],
   "ocr": "badiuraverit",
-  "reading": "adjuraverit",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Gn 50:5"
+  "reading": "adiuraverit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Gn 50:5",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 69,
@@ -12473,8 +12477,8 @@
    2899
   ],
   "ocr": "a",
-  "reading": "",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "a",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ex 11:9",
   "rekeyed_from": {
    "bbox": [
@@ -12484,7 +12488,8 @@
     2960
    ],
    "ocr": "d"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 78,
@@ -12690,9 +12695,9 @@
    2002
   ],
   "ocr": ":",
-  "reading": "hyssopi",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "the OCR missed the next word(s): hyssopi",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Ex 12:22",
   "rekeyed_from": {
    "bbox": [
@@ -15733,10 +15738,10 @@
    2956
   ],
   "ocr": "non",
-  "reading": "non iurabitis,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "non",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ex 23:13",
-  "note": "the OCR missed the next word(s): iurabitis,"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 89,
@@ -16919,8 +16924,8 @@
    2303
   ],
   "ocr": "Aaron.",
-  "reading": "conflatilem.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "Aaron.",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ex 32:4",
   "rekeyed_from": {
    "bbox": [
@@ -16930,7 +16935,8 @@
     2361
    ],
    "ocr": "aeder"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 97,
@@ -18039,9 +18045,10 @@
    817
   ],
   "ocr": "illud",
-  "reading": "illum",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Ex 38:2"
+  "reading": "illud",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Ex 38:2",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 103,
@@ -20211,10 +20218,10 @@
    808
   ],
   "ocr": "gentes,",
-  "reading": "gentes, quas",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "gentes,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Lv 18:24",
-  "note": "the OCR missed the next word(s): quas"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 121,
@@ -23061,10 +23068,10 @@
    2659
   ],
   "ocr": "et",
-  "reading": "et custodiat",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Nm 6:24",
-  "note": "the OCR missed the next word(s): custodiat"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 137,
@@ -24675,10 +24682,10 @@
    2357
   ],
   "ocr": "multitudo",
-  "reading": "multitudo hæc",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "multitudo",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Nm 14:27",
-  "note": "the OCR missed the next word(s): hæc"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 145,
@@ -28642,8 +28649,8 @@
    1468
   ],
   "ocr": "filius",
-  "reading": "quoque",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "filius",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Dt 1:37",
   "rekeyed_from": {
    "bbox": [
@@ -28653,7 +28660,8 @@
     1467
    ],
    "ocr": "e"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 168,
@@ -32198,10 +32206,10 @@
    2861
   ],
   "ocr": "Dominus",
-  "reading": "Dominus Deus",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "Dominus",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Dt 21:10",
-  "note": "the OCR missed the next word(s): Deus"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 185,
@@ -32474,10 +32482,10 @@
    421
   ],
   "ocr": "apprehendens",
-  "reading": "apprehendens concubuerit",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "apprehendens",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Dt 22:28",
-  "note": "the OCR missed the next word(s): concubuerit"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 187,
@@ -34457,10 +34465,10 @@
    961
   ],
   "ocr": "et",
-  "reading": "et dixit",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Dt 32:46",
-  "note": "the OCR missed the next word(s): dixit"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 197,
@@ -38583,10 +38591,10 @@
    2308
   ],
   "ocr": "Gabaath",
-  "reading": "Gabaath Phinees",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "Gabaath",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jos 24:33",
-  "note": "the OCR missed the next word(s): Phinees"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 221,
@@ -39884,10 +39892,10 @@
    1845
   ],
   "ocr": "cervices",
-  "reading": "cervices elevare:",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "cervices",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jdc 8:28",
-  "note": "the OCR missed the next word(s): elevare:"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 231,
@@ -40143,9 +40151,9 @@
    380
   ],
   "ocr": "065",
-  "reading": "proiciunt,",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "margin 'Domino correpti idola proiciunt,' has a trailing comma (clear in B)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Jdc 10:11",
   "rekeyed_from": {
    "bbox": [
@@ -40261,10 +40269,10 @@
    2357
   ],
   "ocr": "dicerent:",
-  "reading": "dicerent: Quid",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "dicerent:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jdc 11:12",
-  "note": "the OCR missed the next word(s): Quid"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 234,
@@ -40865,10 +40873,10 @@
    2343
   ],
   "ocr": "cibus,",
-  "reading": "cibus, et",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "cibus,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jdc 14:14",
-  "note": "the OCR missed the next word(s): et"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 237,
@@ -41062,8 +41070,8 @@
    780
   ],
   "ocr": "ex",
-  "reading": "rectum",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "ex",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jdc 17:6",
   "rekeyed_from": {
    "bbox": [
@@ -41073,7 +41081,8 @@
     761
    ],
    "ocr": "e"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 240,
@@ -41084,8 +41093,8 @@
    765
   ],
   "ocr": "Iuda,",
-  "reading": "",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "Iuda,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jdc 17:8",
   "rekeyed_from": {
    "bbox": [
@@ -41095,7 +41104,8 @@
     840
    ],
    "ocr": "taia"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 240,
@@ -41439,8 +41449,8 @@
    301
   ],
   "ocr": "proæliantes:",
-  "reading": "præliantes:",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "prœliantes:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jdc 20:16",
   "rekeyed_from": {
    "bbox": [
@@ -41450,7 +41460,8 @@
     301
    ],
    "ocr": "proliantes:"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 243,
@@ -46622,10 +46633,10 @@
    1982
   ],
   "ocr": "David",
-  "reading": "David ad",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "David",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "2Rg 11:6",
-  "note": "the OCR missed the next word(s): ad"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 288,
@@ -47724,10 +47735,10 @@
    2066
   ],
   "ocr": "proiicitur",
-  "reading": "proiicitur",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "2Rg 18:6",
-  "note": "checked: printed in the text"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 297,
@@ -47752,9 +47763,9 @@
    1652
   ],
   "ocr": "cænaculum",
-  "reading": "cænaculum",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "cœnaculum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "2Rg 18:33"
  },
  {
@@ -49189,9 +49200,9 @@
    3476
   ],
   "ocr": "e",
-  "reading": "ergo",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "second box is a thin sliver over the e of the printed word ergo",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "3Rg 3:9"
  },
  {
@@ -50043,10 +50054,10 @@
    1468
   ],
   "ocr": "deferrent",
-  "reading": "deferrent arcam",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "deferrent",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "3Rg 8:1",
-  "note": "the OCR missed the next word(s): arcam"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 315,
@@ -50449,9 +50460,9 @@
    3421
   ],
   "ocr": "pænitentiam",
-  "reading": "pænitentiam",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "pœnitentiam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "3Rg 8:47"
  },
  {
@@ -54118,10 +54129,10 @@
    1519
   ],
   "ocr": "eum",
-  "reading": "eum in",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "eum",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "4Rg 9:27",
-  "note": "the OCR missed the next word(s), printed in the main text: in"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 345,
@@ -54683,9 +54694,9 @@
    3270
   ],
   "ocr": "fabermcalis",
-  "reading": "Israeli, et tabernaculis",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: printed in the text",
+  "reading": "tabernaculis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "4Rg 13:5",
   "rekeyed_from": {
    "bbox": [
@@ -57264,10 +57275,10 @@
    1410
   ],
   "ocr": "atque",
-  "reading": "atque combussit,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "atque",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "4Rg 23:15",
-  "note": "the OCR missed the next word(s): combussit,"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 361,
@@ -58823,8 +58834,8 @@
    832
   ],
   "ocr": "Invocavit",
-  "reading": "dilataveris",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "Invocavit",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "1Par 4:10",
   "rekeyed_from": {
    "bbox": [
@@ -58834,7 +58845,8 @@
     891
    ],
    "ocr": "ne"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 368,
@@ -60367,9 +60379,9 @@
    1191
   ],
   "ocr": "7",
-  "reading": "prima,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "1Par 14:8",
   "rekeyed_from": {
    "bbox": [
@@ -62826,9 +62838,9 @@
    1880
   ],
   "ocr": "azymorum,",
-  "reading": "",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "azymorum,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "2Par 8:13",
   "rekeyed_from": {
    "bbox": [
@@ -65523,9 +65535,9 @@
    393
   ],
   "ocr": "144.",
-  "reading": "Iuda.",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "no first-reader reading; margin 'et Iuda.'",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "2Par 27:8",
   "rekeyed_from": {
    "bbox": [
@@ -66683,10 +66695,10 @@
    2986
   ],
   "ocr": "quas",
-  "reading": "quas subvertit",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "quas",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "2Par 33:2",
-  "note": "the OCR missed the next word(s): subvertit"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 419,
@@ -66697,8 +66709,8 @@
    3159
   ],
   "ocr": "et",
-  "reading": "domo",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "2Par 33:4",
   "rekeyed_from": {
    "bbox": [
@@ -66708,7 +66720,8 @@
     3218
    ],
    "ocr": "di"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 419,
@@ -67740,10 +67753,10 @@
    1652
   ],
   "ocr": "et",
-  "reading": "et Levitæ",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Esr 1:5",
-  "note": "the OCR missed the next word(s), printed in the main text: Levitæ"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 425,
@@ -72011,10 +72024,10 @@
    528
   ],
   "ocr": "Deus",
-  "reading": "Deus Abraham,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "Deus",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Tob 7:15",
-  "note": "the OCR missed the next word(s): Abraham,"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 453,
@@ -73354,10 +73367,10 @@
    1188
   ],
   "ocr": "vehementer,",
-  "reading": "vehementer, dixit",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "vehementer,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jdt 6:1",
-  "note": "the OCR missed the next word(s), printed in the main text: dixit"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 461,
@@ -73581,8 +73594,8 @@
    3017
   ],
   "ocr": "flagello-",
-  "reading": "flagello vindica",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "flagello",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jdt 7:20",
   "rekeyed_from": {
    "bbox": [
@@ -73592,7 +73605,8 @@
     3017
    ],
    "ocr": "flagellovindica"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 462,
@@ -74091,9 +74105,9 @@
    1252
   ],
   "ocr": "conopæo,",
-  "reading": "conopæo,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "conopœo,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Jdt 10:19"
  },
  {
@@ -74471,9 +74485,9 @@
    1272
   ],
   "ocr": "0",
-  "reading": "publicum apparat,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Est 1:2",
   "rekeyed_from": {
    "bbox": [
@@ -76846,9 +76860,9 @@
    934
   ],
   "ocr": "s-17",
-  "reading": "tristitiam in",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "A has 2 margin boxes: qui(/ti) and tristi-(/am in); gaudium is outside them",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Job 5:17",
   "rekeyed_from": {
    "bbox": [
@@ -77440,10 +77454,10 @@
    1485
   ],
   "ocr": "repente",
-  "reading": "repente præcipitas",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "repente",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Job 10:8",
-  "note": "the OCR missed the next word(s): præcipitas"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 487,
@@ -78086,10 +78100,10 @@
    732
   ],
   "ocr": "vitam",
-  "reading": "vitam",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Job 14:13",
-  "note": "checked"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 490,
@@ -78100,10 +78114,10 @@
    766
   ],
   "ocr": "se",
-  "reading": "se",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Job 14:13",
-  "note": "checked"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 490,
@@ -79014,10 +79028,10 @@
    1161
   ],
   "ocr": "ait:",
-  "reading": "ait: Nunc",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "ait:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Job 23:2",
-  "note": "the OCR missed the next word(s): Nunc"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 496,
@@ -81825,9 +81839,9 @@
    489
   ],
   "ocr": "neque",
-  "reading": "hasta,",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "no first reading; one box holding two printed words",
+  "reading": "neque",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Job 41:17",
   "rekeyed_from": {
    "bbox": [
@@ -91437,9 +91451,9 @@
    2908
   ],
   "ocr": "fænum",
-  "reading": "fænum",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "fœnum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Ps 36:2"
  },
  {
@@ -92384,10 +92398,10 @@
    2578
   ],
   "ocr": "eum",
-  "reading": "eum Dominus.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "eum",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ps 40:2",
-  "note": "the OCR missed the next word(s): Dominus."
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 531,
@@ -95669,10 +95683,10 @@
    2704
   ],
   "ocr": "nostrorum.",
-  "reading": "nostrorum.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ps 67:19",
-  "note": "checked: printed in the text"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 544,
@@ -96323,9 +96337,9 @@
    603
   ],
   "ocr": "Vita",
-  "reading": "Vita",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5; main-text word Quam kept (OCR had glued it to the margin note)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Ps 72:1",
   "rekeyed_from": {
    "bbox": [
@@ -99393,10 +99407,10 @@
    2192
   ],
   "ocr": "die,",
-  "reading": "die, a",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "die,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ps 90:6",
-  "note": "the OCR missed the next word(s): a"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 559,
@@ -103942,10 +103956,10 @@
    421
   ],
   "ocr": "fac,",
-  "reading": "fac, o",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "fac,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ps 117:25",
-  "note": "the OCR missed the next word(s): o"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 574,
@@ -109970,8 +109984,8 @@
    3202
   ],
   "ocr": "componens:",
-  "reading": "et",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "componens:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Pr 8:30",
   "rekeyed_from": {
    "bbox": [
@@ -109981,7 +109995,8 @@
     3202
    ],
    "ocr": "componens:.et"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 596,
@@ -111865,9 +111880,9 @@
    685
   ],
   "ocr": "cætu",
-  "reading": "cætu",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "cœtu",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Pr 21:16"
  },
  {
@@ -114758,10 +114773,10 @@
    2299
   ],
   "ocr": "te",
-  "reading": "te o",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "te",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ct 1:7",
-  "note": "the OCR missed the next word(s): o"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 621,
@@ -114772,8 +114787,8 @@
    2352
   ],
   "ocr": "hædos",
-  "reading": "hædos",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "hœdos",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ct 1:7",
   "rekeyed_from": {
    "bbox": [
@@ -114783,7 +114798,8 @@
     2352
    ],
    "ocr": "hodos"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 621,
@@ -121027,7 +121043,7 @@
    1815
   ],
   "ocr": "ustitiæ.",
-  "reading": "iustitiæ",
+  "reading": "iustitiæ.",
   "by": "Claude Haiku 5.5 (read from the page image)",
   "dispute": "Sir 4:12",
   "rekeyed_from": {
@@ -121072,9 +121088,9 @@
    1854
   ],
   "ocr": "5",
-  "reading": "est,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Sir 4:12",
   "rekeyed_from": {
    "bbox": [
@@ -128896,10 +128912,10 @@
    1483
   ],
   "ocr": "delicto:",
-  "reading": "delicto: a",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "delicto:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Sir 41:22",
-  "note": "the OCR missed the next word(s): a"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 683,
@@ -133208,9 +133224,9 @@
    3153
   ],
   "ocr": "0",
-  "reading": "præcipiet,",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "margin word printed præcipiet, with comma",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Is 13:3",
   "rekeyed_from": {
    "bbox": [
@@ -134157,10 +134173,10 @@
    1131
   ],
   "ocr": "lapidum",
-  "reading": "lapidum in",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "lapidum",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Is 17:1",
-  "note": "the OCR missed the next word(s): in"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 706,
@@ -136191,9 +136207,9 @@
    1132
   ],
   "ocr": "15",
-  "reading": "liberantur,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Is 25:6",
   "rekeyed_from": {
    "bbox": [
@@ -137094,9 +137110,10 @@
    1131
   ],
   "ocr": "crarmel,",
-  "reading": "carmel.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Is 29:17"
+  "reading": "charmel,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Is 29:17",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 716,
@@ -138999,9 +139016,9 @@
    890
   ],
   "ocr": "18",
-  "reading": "creatura",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Is 40:18",
   "rekeyed_from": {
    "bbox": [
@@ -142631,9 +142648,9 @@
    2797
   ],
   "ocr": "mærentem",
-  "reading": "mærentem",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "mœrentem",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Is 54:6",
   "rekeyed_from": {
    "bbox": [
@@ -143163,10 +143180,10 @@
    2099
   ],
   "ocr": "suam",
-  "reading": "suam a",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "suam",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Is 56:11",
-  "note": "the OCR missed the next word(s): a"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 740,
@@ -144468,10 +144485,10 @@
    1316
   ],
   "ocr": "descenderes:",
-  "reading": "descenderes: a",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "descenderes:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Is 64:1",
-  "note": "the OCR missed the next word(s): a"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 746,
@@ -145892,8 +145909,8 @@
    442
   ],
   "ocr": "mortu",
-  "reading": "Ierusalem,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jr 8:1",
   "rekeyed_from": {
    "bbox": [
@@ -145903,7 +145920,8 @@
     442
    ],
    "ocr": "\"moruIerusalem,"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 757,
@@ -146111,9 +146129,9 @@
    471
   ],
   "ocr": "quia",
-  "reading": "quia",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked",
+  "reading": "quid",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Jr 9:7",
   "rekeyed_from": {
    "bbox": [
@@ -147015,10 +147033,10 @@
    1124
   ],
   "ocr": "ipse",
-  "reading": "ipse faciebat",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "ipse",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jr 18:4",
-  "note": "the OCR missed the next word(s): faciebat"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 765,
@@ -148186,9 +148204,9 @@
    2238
   ],
   "ocr": "::.",
-  "reading": "nuntiat commendat.",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "prophe-/tant in text (tant box is continuation, empty); margin box covers 'nuntiat / et commen-(dat.)'",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Jr 27:16",
   "rekeyed_from": {
    "bbox": [
@@ -152066,9 +152084,9 @@
    1204
   ],
   "ocr": "5",
-  "reading": "Ieremias urbem",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "no first reading; one box over margin Ieremias / urbem",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Lam 1:1",
   "rekeyed_from": {
    "bbox": [
@@ -152625,10 +152643,10 @@
    3079
   ],
   "ocr": "plena",
-  "reading": "plena sum Foris interfecit gladius",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "plena sum. foris interficit gladius,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Lam 1:20",
-  "note": "the OCR missed the next word(s): sum Foris interfecit gladius"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 801,
@@ -153973,9 +153991,9 @@
    1405
   ],
   "ocr": "14",
-  "reading": "respiciat",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "no first reading",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Lam 5:2",
   "rekeyed_from": {
    "bbox": [
@@ -154097,9 +154115,9 @@
    2312
   ],
   "ocr": "mæstum",
-  "reading": "mæstum",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "mœstum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Lam 5:17"
  },
  {
@@ -158969,9 +158987,9 @@
    2292
   ],
   "ocr": "maen",
-  "reading": "malevolentiam.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Ez 35:13",
   "rekeyed_from": {
    "bbox": [
@@ -158992,10 +159010,10 @@
    2275
   ],
   "ocr": "adversum",
-  "reading": "adversum me",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "adversum",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ez 35:13",
-  "note": "the OCR missed the next word(s): me"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 845,
@@ -161580,10 +161598,10 @@
    1803
   ],
   "ocr": "sæcula.",
-  "reading": "sæcula.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Dn 3:61",
-  "note": "checked: \"Benedicite omnes virtutes Domini Domino\" is not printed here"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 863,
@@ -162459,9 +162477,9 @@
    329
   ],
   "ocr": "cænaculo",
-  "reading": "cænaculo",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "cœnaculo",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Dn 6:10"
  },
  {
@@ -171758,10 +171776,10 @@
    910
   ],
   "ocr": "suffusoria",
-  "reading": "suffusoria ex",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "suffusoria",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Zach 4:12",
-  "note": "the OCR missed the next word(s): ex"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 917,
@@ -173058,9 +173076,9 @@
    2982
   ],
   "ocr": "4",
-  "reading": "percussa",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "1Mcc 1:17",
   "rekeyed_from": {
    "bbox": [
@@ -173670,9 +173688,9 @@
    1320
   ],
   "ocr": "et",
-  "reading": "sicut",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "1Mcc 3:4",
   "rekeyed_from": {
    "bbox": [
@@ -176387,9 +176405,10 @@
    1205
   ],
   "ocr": "Ptolomaidam",
-  "reading": "Ptolemaidam",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "1Mcc 12:48"
+  "reading": "Ptolomaidam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "1Mcc 12:48",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 949,
@@ -176776,10 +176795,10 @@
    2257
   ],
   "ocr": "iuvenes",
-  "reading": "iuvenes induebant",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "iuvenes",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "1Mcc 14:9",
-  "note": "the OCR missed the next word(s): induebant"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 951,
@@ -177981,10 +178000,10 @@
    2302
   ],
   "ocr": "commentariis",
-  "reading": "commentariis Nehemiæ",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "commentariis",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "2Mcc 2:13",
-  "note": "the OCR missed the next word(s): Nehemiæ"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 957,
@@ -186170,9 +186189,9 @@
    2402
   ],
   "ocr": "dicentes:",
-  "reading": "Si",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "one A box holds two words",
+  "reading": "dicentes:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Mt 19:3",
   "rekeyed_from": {
    "bbox": [
@@ -186536,10 +186555,10 @@
    837
   ],
   "ocr": "ecce",
-  "reading": "ecce duo",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "ecce",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Mt 20:30",
-  "note": "the OCR missed the next word(s): duo"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 997,
@@ -187372,10 +187391,10 @@
    2609
   ],
   "ocr": "Sadducæis,",
-  "reading": "Sadducæis, convenerunt",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "Sadducæis,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Mt 22:34",
-  "note": "the OCR missed the next word(s): convenerunt"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 999,
@@ -193149,9 +193168,9 @@
    950
   ],
   "ocr": "4",
-  "reading": "magnitudine vera,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Mc 9:32",
   "rekeyed_from": {
    "bbox": [
@@ -193172,10 +193191,10 @@
    940
   ],
   "ocr": "Quid",
-  "reading": "Quid in",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "Quid",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Mc 9:32",
-  "note": "the OCR missed the next word(s): in"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1019,
@@ -193749,9 +193768,9 @@
    2601
   ],
   "ocr": "70.",
-  "reading": "respondet,",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "printed 'respondet,' with comma",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Mc 10:36",
   "rekeyed_from": {
    "bbox": [
@@ -199094,9 +199113,9 @@
    3232
   ],
   "ocr": "Galilææ,",
-  "reading": "Galilæ,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "Galilææ,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Lc 5:17",
   "rekeyed_from": {
    "bbox": [
@@ -199117,9 +199136,9 @@
    3231
   ],
   "ocr": "Iudææ,",
-  "reading": "Iudæ,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "Iudææ,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Lc 5:17",
   "rekeyed_from": {
    "bbox": [
@@ -199237,10 +199256,10 @@
    1194
   ],
   "ocr": "eius:",
-  "reading": "eius: Quare",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "eius:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Lc 5:30",
-  "note": "the OCR missed the next word(s): Quare"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1037,
@@ -199921,9 +199940,10 @@
    1175
   ],
   "ocr": "lacrymis",
-  "reading": "lacrimis",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Lc 7:38"
+  "reading": "lacrymis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Lc 7:38",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1040,
@@ -200678,10 +200698,10 @@
    2284
   ],
   "ocr": "occurrit",
-  "reading": "occurrit illis",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "occurrit",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Lc 9:37",
-  "note": "the OCR missed the next word(s): illis"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1043,
@@ -201413,10 +201433,10 @@
    461
   ],
   "ocr": "non",
-  "reading": "non omittere",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "non",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Lc 11:42",
-  "note": "the OCR missed the next word(s): omittere"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1047,
@@ -201472,10 +201492,10 @@
    693
   ],
   "ocr": "dicens",
-  "reading": "dicens etiam",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "dicens",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Lc 11:45",
-  "note": "the OCR missed the next word(s): etiam"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1047,
@@ -201575,10 +201595,10 @@
    1403
   ],
   "ocr": "graviter",
-  "reading": "graviter insistere",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "graviter",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Lc 11:53",
-  "note": "the OCR missed the next word(s): insistere"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1047,
@@ -202635,10 +202655,10 @@
    767
   ],
   "ocr": "agens:",
-  "reading": "agens: et",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "agens:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Lc 17:16",
-  "note": "the OCR missed the next word(s): et"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1053,
@@ -203881,10 +203901,10 @@
    2018
   ],
   "ocr": "Pascha:",
-  "reading": "Pascha: et",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "Pascha:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Lc 22:2",
-  "note": "the OCR missed the next word(s): et"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1058,
@@ -204207,10 +204227,10 @@
    1604
   ],
   "ocr": "habet",
-  "reading": "habet sacculum,",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "habet",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Lc 22:36",
-  "note": "the OCR missed the next word(s): sacculum,"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1059,
@@ -204893,9 +204913,9 @@
    2388
   ],
   "ocr": "5:",
-  "reading": "mulieres;",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "margin note looks like colon in faint A but clear semicolon in B; chose semicolon",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Lc 24:10",
   "rekeyed_from": {
    "bbox": [
@@ -207980,10 +208000,10 @@
    3244
   ],
   "ocr": "ei:",
-  "reading": "ei: Tu",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "ei:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jo 9:35",
-  "note": "the OCR missed the next word(s): Tu"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1075,
@@ -209321,10 +209341,10 @@
    1699
   ],
   "ocr": "alium",
-  "reading": "alium paraclitum",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "alium",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Jo 14:16",
-  "note": "the OCR missed the next word(s): paraclitum"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1081,
@@ -211043,10 +211063,10 @@
    2444
   ],
   "ocr": "iuxta",
-  "reading": "iuxta Ierusalem,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "iuxta",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Act 1:12",
-  "note": "the OCR missed the next word(s): Ierusalem,"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1089,
@@ -212301,10 +212321,10 @@
    3327
   ],
   "ocr": "prius",
-  "reading": "prius",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "prius quam",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Act 7:2",
-  "note": "checked"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1095,
@@ -212329,10 +212349,10 @@
    427
   ],
   "ocr": "hereditatem",
-  "reading": "hereditatem",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "hereditatem in",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Act 7:5",
-  "note": "checked"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1096,
@@ -213915,9 +213935,9 @@
    1828
   ],
   "ocr": "cænaculo.",
-  "reading": "cænaculo.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "cœnaculo.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Act 9:37"
  },
  {
@@ -215067,9 +215087,9 @@
    2392
   ],
   "ocr": "5",
-  "reading": "Petrus,",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "comma, not period, in both scans when zoomed",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Act 15:8",
   "rekeyed_from": {
    "bbox": [
@@ -215665,10 +215685,10 @@
    846
   ],
   "ocr": "quidem",
-  "reading": "quidem crediderunt",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "quidem",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Act 17:12",
-  "note": "the OCR missed the next word(s): crediderunt"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1109,
@@ -216337,8 +216357,8 @@
    3235
   ],
   "ocr": "eos:",
-  "reading": "Si",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "eos:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Act 19:2",
   "rekeyed_from": {
    "bbox": [
@@ -216348,7 +216368,8 @@
     3235
    ],
    "ocr": "e05:8i"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1110,
@@ -216697,9 +216718,9 @@
    852
   ],
   "ocr": "154",
-  "reading": "visitat,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Act 20:3",
   "rekeyed_from": {
    "bbox": [
@@ -217083,10 +217104,10 @@
    1216
   ],
   "ocr": "dicebant",
-  "reading": "dicebant per",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "dicebant",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Act 21:4",
-  "note": "the OCR missed the next word(s), printed in the main text: per"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1113,
@@ -218031,9 +218052,10 @@
    1669
   ],
   "ocr": "quendam,",
-  "reading": "quemdam.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Act 27:8"
+  "reading": "quendam,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Act 27:8",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1120,
@@ -218295,10 +218317,10 @@
    1079
   ],
   "ocr": "plurimi,",
-  "reading": "plurimi, quibus",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "plurimi,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Act 28:23",
-  "note": "the OCR missed the next word(s), printed in the main text: quibus"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1121,
@@ -222724,10 +222746,10 @@
    1910
   ],
   "ocr": "consequente",
-  "reading": "consequente eos,",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "consequente",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "1Cor 10:4",
-  "note": "the OCR missed the next word(s): eos,"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1141,
@@ -224376,9 +224398,9 @@
    1338
   ],
   "ocr": "4-",
-  "reading": "tribulationibus",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "2Cor 1:4",
   "rekeyed_from": {
    "bbox": [
@@ -225677,10 +225699,10 @@
    432
   ],
   "ocr": "omnibus",
-  "reading": "omnibus semper",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "omnibus",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "2Cor 9:8",
-  "note": "the OCR missed the next word(s): semper"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1153,
@@ -226095,9 +226117,9 @@
    991
   ],
   "ocr": "5",
-  "reading": "abstinentia",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "2Cor 11:8",
   "rekeyed_from": {
    "bbox": [
@@ -226388,10 +226410,10 @@
    1410
   ],
   "ocr": "enim",
-  "reading": "enim quæro",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "enim",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "2Cor 12:14",
-  "note": "the OCR missed the next word(s): quæro"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1155,
@@ -226402,9 +226424,9 @@
    2437
   ],
   "ocr": "pænitentiam",
-  "reading": "pænitentiam",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked: the first scan's OCR is what is printed",
+  "reading": "pœnitentiam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "2Cor 12:21"
  },
  {
@@ -229252,10 +229274,10 @@
    1235
   ],
   "ocr": "tempore",
-  "reading": "tempore in",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "tempore",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Eph 6:18",
-  "note": "the OCR missed the next word(s), printed in the main text: in"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1165,
@@ -229695,9 +229717,9 @@
    684
   ],
   "ocr": "5",
-  "reading": "Christum lucrifaciat,",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "box 2 is the margin note Christum lucrifaciat,; box 3 is scientiam",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Phlp 3:8",
   "rekeyed_from": {
    "bbox": [
@@ -229943,10 +229965,10 @@
    1731
   ],
   "ocr": "audistis",
-  "reading": "audistis in",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "audistis",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Col 1:5",
-  "note": "the OCR missed the next word(s): in"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1169,
@@ -230084,9 +230106,9 @@
    3237
   ],
   "ocr": "ex",
-  "reading": "ex mortuis",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "the OCR missed the next word(s), printed in the main text: mortuis",
+  "reading": "ex",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Col 1:18",
   "rekeyed_from": {
    "bbox": [
@@ -230240,9 +230262,9 @@
    2481
   ],
   "ocr": "aexerunt.",
-  "reading": "et",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "main-text word in a box the OCR shared with a margin note; the margin part is left out",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Col 2:12",
   "rekeyed_from": {
    "bbox": [
@@ -231415,10 +231437,10 @@
    2046
   ],
   "ocr": "charitate",
-  "reading": "charitate",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "charitate propter",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "1Thes 5:13",
-  "note": "checked"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1175,
@@ -232405,9 +232427,9 @@
    1806
   ],
   "ocr": "0",
-  "reading": "non",
-  "by": "Claude Opus 5.5 (read from the page image)",
-  "note": "box 1 holds lege and legi-(time); box 3 is Scimus",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "1Tim 1:8",
   "rekeyed_from": {
    "bbox": [
@@ -232486,9 +232508,9 @@
    2819
   ],
   "ocr": "1.",
-  "reading": "debet.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "1Tim 1:19",
   "rekeyed_from": {
    "bbox": [
@@ -234559,10 +234581,10 @@
    2283
   ],
   "ocr": "mendaces,",
-  "reading": "mendaces, malæ",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "mendaces,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Tit 1:12",
-  "note": "the OCR missed the next word(s): malæ"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1185,
@@ -234619,9 +234641,9 @@
    537
   ],
   "ocr": "0:",
-  "reading": "observentur",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Tit 2:12",
   "rekeyed_from": {
    "bbox": [
@@ -235945,10 +235967,10 @@
    2364
   ],
   "ocr": "vocatur",
-  "reading": "vocatur a",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "vocatur",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Hbr 5:4",
-  "note": "the OCR missed the next word(s): a"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1190,
@@ -238181,9 +238203,9 @@
    2365
   ],
   "ocr": "di.",
-  "reading": "quam per mediatorem",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "note": "checked by Claude Opus 5.5",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
   "dispute": "Hbr 12:18",
   "rekeyed_from": {
    "bbox": [
@@ -242414,10 +242436,10 @@
    1973
   ],
   "ocr": "sum",
-  "reading": "sum alpha",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "sum α,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Apc 1:8",
-  "note": "the OCR missed the next word(s): alpha"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1216,
@@ -242668,10 +242690,10 @@
    1730
   ],
   "ocr": "aliquos",
-  "reading": "aliquos ex",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "aliquos",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Apc 2:10",
-  "note": "the OCR missed the next word(s), printed in the main text: ex"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1217,
@@ -243023,9 +243045,10 @@
    3411
   ],
   "ocr": "ponitere",
-  "reading": "vult pœnitere",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Apc 2:21"
+  "reading": "pœnitere",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Apc 2:21",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1217,
@@ -243861,10 +243884,10 @@
    1265
   ],
   "ocr": "erat",
-  "reading": "erat in",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "erat",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Apc 4:2",
-  "note": "the OCR missed the next word(s): in"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1219,
@@ -244985,10 +245008,10 @@
    497
   ],
   "ocr": "et",
-  "reading": "et fides",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Apc 13:10",
-  "note": "the OCR missed the next word(s): fides"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1225,
@@ -245078,10 +245101,10 @@
    1210
   ],
   "ocr": "nequis",
-  "reading": "nequis",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "nequis possit",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Apc 13:17",
-  "note": "checked"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1225,
@@ -245878,9 +245901,10 @@
    2853
   ],
   "ocr": "a,",
-  "reading": "α",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
-  "dispute": "Apc 21:6"
+  "reading": "α,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Apc 21:6",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1230,
@@ -245891,8 +245915,8 @@
    2903
   ],
   "ocr": "et",
-  "reading": "ω:",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Apc 21:6",
   "rekeyed_from": {
    "bbox": [
@@ -245902,7 +245926,8 @@
     2903
    ],
    "ocr": "eto:"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1230,
@@ -245913,8 +245938,8 @@
    2902
   ],
   "ocr": ":",
-  "reading": "",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "ω:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Apc 21:6",
   "rekeyed_from": {
    "bbox": [
@@ -245924,7 +245949,8 @@
     2903
    ],
    "ocr": "eto:"
-  }
+  },
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1230,
@@ -246090,10 +246116,10 @@
    3149
   ],
   "ocr": "et",
-  "reading": "et omega",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "et ω,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Apc 22:13",
-  "note": "the OCR missed the next word(s): omega"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1232,
@@ -246206,10 +246232,10 @@
    323
   ],
   "ocr": "8per",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "super",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Gn 4:11",
-  "note": "margin note, not Scripture text"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 28,
@@ -247001,10 +247027,10 @@
    373
   ],
   "ocr": "i:et",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Lv 23:42",
-  "note": "not Scripture text here: box also covers verse number 42; main text celebrabitis, 42 et habitabitis"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 129,
@@ -247434,10 +247460,10 @@
    530
   ],
   "ocr": "modo",
-  "reading": "modo",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "modo transierimus",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Dt 29:16",
-  "note": "checked"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 197,
@@ -249466,10 +249492,10 @@
    2590
   ],
   "ocr": "sapientia,a",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "sapientia,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Job 12:12",
-  "note": "not Scripture text here: main text est sapientia, et in multo"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 490,
@@ -249645,10 +249671,10 @@
    480
   ],
   "ocr": "hasta,",
-  "reading": "neque hasta.",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "hasta,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Job 41:17",
-  "note": "the OCR missed the next word(s): hasta."
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 510,
@@ -249941,9 +249967,10 @@
    1223
   ],
   "ocr": "Exkxultavit",
-  "reading": "Exsultavit",
-  "by": "Claude Haiku 5.5 (read from the page image)",
-  "dispute": "Ps 18:6"
+  "reading": "Exultavit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "dispute": "Ps 18:6",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 520,
@@ -250142,10 +250169,10 @@
    3001
   ],
   "ocr": "unanimis:bo",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "unanimis:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ps 54:14",
-  "note": "not Scripture text here: main text homo unanimis: dux meus"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 542,
@@ -250223,10 +250250,10 @@
    989
   ],
   "ocr": "terra,a",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "terra,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ps 68:35",
-  "note": "not Scripture text here: main text cæli et terra, mare"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 547,
@@ -250733,10 +250760,10 @@
    3187
   ],
   "ocr": "et",
-  "reading": "componens: et",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Pr 8:30",
-  "note": "the OCR missed the next word(s): et"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 596,
@@ -250787,10 +250814,10 @@
    865
   ],
   "ocr": "deserta,a,",
-  "reading": "",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "deserta,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Pr 21:19",
-  "note": "not Scripture text: box sits on deserta. (main text); the extra OCR a is the footnote letter before Melius in verse 19"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 606,
@@ -250815,10 +250842,10 @@
    2372
   ],
   "ocr": "correptio,o",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "correptio,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Pr 27:5",
-  "note": "not Scripture text here: main text manifesta correptio, quam amor"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 609,
@@ -250871,10 +250898,10 @@
    2568
   ],
   "ocr": "sustinere:c:",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "sustinere:",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Pr 30:21",
-  "note": "not Scripture text here: main text potest sustinere: Per servum is on next line"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 613,
@@ -250980,10 +251007,10 @@
    661
   ],
   "ocr": "dilecto,o",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "dilecto,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ct 5:9",
-  "note": "not Scripture text here: main text ex dilecto, o pulcherrima; o printed once"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 624,
@@ -251316,10 +251343,10 @@
    272
   ],
   "ocr": "vino?o",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "vino?",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Sir 31:33",
-  "note": "not Scripture text here: box on main-text vino?; no extra word printed between vino and Quid"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 675,
@@ -251358,10 +251385,10 @@
    3207
   ],
   "ocr": "fluctuatio,o",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "fluctuatio,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Sir 40:4",
-  "note": "not Scripture text here: box on main-text fluctuatio, ; no extra word"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 683,
@@ -251908,10 +251935,10 @@
    459
   ],
   "ocr": "u4ut",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "ut",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Is 63:14",
-  "note": "not Scripture text here: box on printed ut; no extra u"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 753,
@@ -253144,10 +253171,10 @@
    3120
   ],
   "ocr": "freto,o",
-  "reading": "",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "freto,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Zach 10:11",
-  "note": "not Scripture text: box holds freto, which old text already has; OCR extra o is not a printed word"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 924,
@@ -253224,10 +253251,10 @@
    1321
   ],
   "ocr": "sicut",
-  "reading": "et sicut",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "sicut",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "1Mcc 3:4",
-  "note": "the OCR missed the next word(s): sicut"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 931,
@@ -253686,10 +253713,10 @@
    2415
   ],
   "ocr": "Si",
-  "reading": "dicentes: Si",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "Si",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Mt 19:3",
-  "note": "the OCR missed the next word(s): Si"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 996,
@@ -254173,10 +254200,10 @@
    2295
   ],
   "ocr": "tes—prædicans,",
-  "reading": "",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "prædicans,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Lc 8:1",
-  "note": "not Scripture text: tes. is the margin note ministrantes; box also takes in main word prædicans"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1041,
@@ -254376,10 +254403,10 @@
    2654
   ],
   "ocr": "Latinis,x",
-  "reading": "",
-  "by": "Claude Sonnet 5.5 (read from the page image)",
+  "reading": "Latinis,",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Lc 23:38",
-  "note": "not Scripture text here: box on main Latinis, plus margin note rex Iudæorum; Latinis printed with capital L and old text's lowercase latinis is t"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1062,
@@ -254906,10 +254933,10 @@
    3233
   ],
   "ocr": "Si",
-  "reading": "eos: Si",
-  "by": "Claude Haiku 5.5 (read from the page image)",
+  "reading": "Si",
+  "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Act 19:2",
-  "note": "the OCR missed the next word(s): Si"
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text"
  },
  {
   "leaf": 1111,
@@ -260136,5 +260163,2721 @@
   "reading": "LIII.",
   "by": "Claude Opus 5.6 (read from the page image)",
   "dispute": "Ps 53:2"
+ },
+ {
+  "leaf": 31,
+  "bbox": [
+   193,
+   1491,
+   430,
+   1532
+  ],
+  "ocr": "Edificavit",
+  "reading": "Ædificavit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Gn 8:20"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   536,
+   1494,
+   678,
+   1535
+  ],
+  "ocr": "hædos",
+  "reading": "hœdos",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Gn 27:9"
+ },
+ {
+  "leaf": 47,
+  "bbox": [
+   716,
+   1966,
+   933,
+   2007
+  ],
+  "ocr": "hædorum",
+  "reading": "hœdorum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Gn 27:16"
+ },
+ {
+  "leaf": 51,
+  "bbox": [
+   567,
+   1351,
+   703,
+   1392
+  ],
+  "ocr": "fætus.",
+  "reading": "fœtus.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Gn 31:8"
+ },
+ {
+  "leaf": 58,
+  "bbox": [
+   1204,
+   1225,
+   1372,
+   1266
+  ],
+  "ocr": "hædum",
+  "reading": "hœdum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Gn 38:17"
+ },
+ {
+  "leaf": 58,
+  "bbox": [
+   637,
+   1520,
+   805,
+   1561
+  ],
+  "ocr": "hædum",
+  "reading": "hœdum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Gn 38:20"
+ },
+ {
+  "leaf": 58,
+  "bbox": [
+   1594,
+   1817,
+   1763,
+   1859
+  ],
+  "ocr": "hædum",
+  "reading": "hœdum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Gn 38:23"
+ },
+ {
+  "leaf": 64,
+  "bbox": [
+   1526,
+   1906,
+   1697,
+   1933
+  ],
+  "ocr": "mrore",
+  "reading": "mœrore",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Gn 44:29"
+ },
+ {
+  "leaf": 90,
+  "bbox": [
+   1708,
+   391,
+   1874,
+   431
+  ],
+  "ocr": "hædum",
+  "reading": "hœdum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ex 23:19"
+ },
+ {
+  "leaf": 92,
+  "bbox": [
+   1491,
+   3126,
+   1622,
+   3154
+  ],
+  "ocr": "æne.",
+  "reading": "æneæ.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ex 26:37"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   1351,
+   919,
+   1548,
+   960
+  ],
+  "ocr": "hædum",
+  "reading": "hœdum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ex 34:26"
+ },
+ {
+  "leaf": 100,
+  "bbox": [
+   2049,
+   1513,
+   2207,
+   1566
+  ],
+  "ocr": "hposuit",
+  "reading": "posuit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ex 34:33"
+ },
+ {
+  "leaf": 117,
+  "bbox": [
+   348,
+   1036,
+   629,
+   1078
+  ],
+  "ocr": "dextræillius",
+  "reading": "dextræ illius",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 14:25"
+ },
+ {
+  "leaf": 126,
+  "bbox": [
+   324,
+   498,
+   442,
+   588
+  ],
+  "ocr": "(ilios",
+  "reading": "filios",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 23:43"
+ },
+ {
+  "leaf": 126,
+  "bbox": [
+   454,
+   501,
+   591,
+   584
+  ],
+  "ocr": "Istael.",
+  "reading": "Israel.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 23:43"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   741,
+   497,
+   923,
+   538
+  ],
+  "ocr": "iubileus.",
+  "reading": "iubileus.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 25:10"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   1307,
+   557,
+   1478,
+   597
+  ],
+  "ocr": "iubileus",
+  "reading": "iubileus",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 25:11"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   994,
+   674,
+   1141,
+   719
+  ],
+  "ocr": "iubilei,",
+  "reading": "iubilei,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 25:12"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   398,
+   731,
+   533,
+   772
+  ],
+  "ocr": "iubilei",
+  "reading": "iubilei",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 25:13"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   108,
+   851,
+   244,
+   891
+  ],
+  "ocr": "iubilei",
+  "reading": "iubilei",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 25:14"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   1342,
+   1910,
+   1547,
+   1951
+  ],
+  "ocr": "iubileum.",
+  "reading": "iubileum.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 25:28"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   1673,
+   2145,
+   1832,
+   2187
+  ],
+  "ocr": "iubileo.",
+  "reading": "iubileo.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 25:30"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   791,
+   2261,
+   938,
+   2303
+  ],
+  "ocr": "iubileo",
+  "reading": "iubileo",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 25:31"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   1862,
+   2322,
+   2010,
+   2364
+  ],
+  "ocr": "iubileo",
+  "reading": "iubileo",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 25:33"
+ },
+ {
+  "leaf": 127,
+  "bbox": [
+   837,
+   2969,
+   1032,
+   3010
+  ],
+  "ocr": "iubileum",
+  "reading": "iubileum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 25:40"
+ },
+ {
+  "leaf": 128,
+  "bbox": [
+   1404,
+   304,
+   1616,
+   345
+  ],
+  "ocr": "iubileum:",
+  "reading": "iubileum:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 25:50"
+ },
+ {
+  "leaf": 128,
+  "bbox": [
+   1211,
+   421,
+   1416,
+   465
+  ],
+  "ocr": "iubileum,",
+  "reading": "iubileum,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 25:51"
+ },
+ {
+  "leaf": 128,
+  "bbox": [
+   461,
+   656,
+   607,
+   697
+  ],
+  "ocr": "iubileo",
+  "reading": "iubileo",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 25:54"
+ },
+ {
+  "leaf": 130,
+  "bbox": [
+   931,
+   460,
+   1137,
+   505
+  ],
+  "ocr": "iubileum,",
+  "reading": "iubileum,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 27:18"
+ },
+ {
+  "leaf": 130,
+  "bbox": [
+   1766,
+   638,
+   1903,
+   679
+  ],
+  "ocr": "iubilei",
+  "reading": "iubilei",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 27:21"
+ },
+ {
+  "leaf": 130,
+  "bbox": [
+   1782,
+   814,
+   1987,
+   864
+  ],
+  "ocr": "iubileum,",
+  "reading": "iubileum,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 27:23"
+ },
+ {
+  "leaf": 130,
+  "bbox": [
+   1390,
+   873,
+   1535,
+   915
+  ],
+  "ocr": "iubileo",
+  "reading": "iubileo",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lv 27:24"
+ },
+ {
+  "leaf": 146,
+  "bbox": [
+   1258,
+   2097,
+   1413,
+   2139
+  ],
+  "ocr": "hædos.",
+  "reading": "hœdos.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Nm 15:12"
+ },
+ {
+  "leaf": 157,
+  "bbox": [
+   374,
+   1849,
+   450,
+   1915
+  ],
+  "ocr": "liac",
+  "reading": "hoc",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Nm 26:17"
+ },
+ {
+  "leaf": 166,
+  "bbox": [
+   274,
+   2545,
+   457,
+   2589
+  ],
+  "ocr": "iubileus,",
+  "reading": "iubileus,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Nm 36:4"
+ },
+ {
+  "leaf": 175,
+  "bbox": [
+   1315,
+   1065,
+   1451,
+   1106
+  ],
+  "ocr": "cibhum",
+  "reading": "cibum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Dt 8:3"
+ },
+ {
+  "leaf": 180,
+  "bbox": [
+   1782,
+   2700,
+   1952,
+   2741
+  ],
+  "ocr": "hædum",
+  "reading": "hœdum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Dt 14:21"
+ },
+ {
+  "leaf": 187,
+  "bbox": [
+   1216,
+   1777,
+   1418,
+   1819
+  ],
+  "ocr": "fæditatis",
+  "reading": "fœditatis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Dt 23:14"
+ },
+ {
+  "leaf": 187,
+  "bbox": [
+   899,
+   2902,
+   1149,
+   2943
+  ],
+  "ocr": "fæditatem:",
+  "reading": "fœditatem:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Dt 24:1"
+ },
+ {
+  "leaf": 188,
+  "bbox": [
+   1750,
+   2167,
+   1858,
+   2208
+  ],
+  "ocr": "fæde",
+  "reading": "fœde",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Dt 25:3"
+ },
+ {
+  "leaf": 203,
+  "bbox": [
+   963,
+   2895,
+   1125,
+   2944
+  ],
+  "ocr": "iubileo,",
+  "reading": "iubileo,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jos 6:4"
+ },
+ {
+  "leaf": 204,
+  "bbox": [
+   282,
+   627,
+   427,
+   668
+  ],
+  "ocr": "iubileo",
+  "reading": "iubileo",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jos 6:13"
+ },
+ {
+  "leaf": 207,
+  "bbox": [
+   2046,
+   636,
+   2203,
+   700
+  ],
+  "ocr": "deciplunt,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jos 9:4"
+ },
+ {
+  "leaf": 220,
+  "bbox": [
+   2022,
+   3143,
+   2216,
+   3196
+  ],
+  "ocr": ".Egypto,",
+  "reading": "Ægypto,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jos 24:14"
+ },
+ {
+  "leaf": 228,
+  "bbox": [
+   1716,
+   2373,
+   1897,
+   2417
+  ],
+  "ocr": "hædum,",
+  "reading": "hœdum,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jdc 6:19"
+ },
+ {
+  "leaf": 234,
+  "bbox": [
+   1465,
+   3143,
+   1595,
+   3191
+  ],
+  "ocr": "Quiet",
+  "reading": "Qui et",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jdc 11:20"
+ },
+ {
+  "leaf": 236,
+  "bbox": [
+   410,
+   2938,
+   574,
+   2979
+  ],
+  "ocr": "hædum",
+  "reading": "hœdum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jdc 13:15"
+ },
+ {
+  "leaf": 236,
+  "bbox": [
+   1487,
+   3174,
+   1654,
+   3214
+  ],
+  "ocr": "hædum",
+  "reading": "hœdum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jdc 13:19"
+ },
+ {
+  "leaf": 237,
+  "bbox": [
+   1415,
+   3425,
+   1585,
+   3465
+  ],
+  "ocr": "hædum",
+  "reading": "hœdum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jdc 15:1"
+ },
+ {
+  "leaf": 256,
+  "bbox": [
+   1829,
+   1020,
+   1984,
+   1070
+  ],
+  "ocr": "hædos,",
+  "reading": "hœdos,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "1Rg 10:3"
+ },
+ {
+  "leaf": 258,
+  "bbox": [
+   1588,
+   2821,
+   1863,
+   2875
+  ],
+  "ocr": "præliandum",
+  "reading": "prœliandum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "1Rg 13:5"
+ },
+ {
+  "leaf": 263,
+  "bbox": [
+   186,
+   1496,
+   357,
+   1538
+  ],
+  "ocr": "hædum",
+  "reading": "hœdum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "1Rg 16:20"
+ },
+ {
+  "leaf": 272,
+  "bbox": [
+   786,
+   1467,
+   867,
+   1504
+  ],
+  "ocr": "aest",
+  "reading": "est",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "1Rg 25:1"
+ },
+ {
+  "leaf": 280,
+  "bbox": [
+   2065,
+   2439,
+   2181,
+   2480
+  ],
+  "ocr": "Iuda.",
+  "reading": "Iuda. Et",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "2Rg 2:4"
+ },
+ {
+  "leaf": 280,
+  "bbox": [
+   2073,
+   2498,
+   2185,
+   2539
+  ],
+  "ocr": "Misit",
+  "reading": "Misit ergo David",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "2Rg 2:5"
+ },
+ {
+  "leaf": 288,
+  "bbox": [
+   791,
+   1296,
+   869,
+   1330
+  ],
+  "ocr": "aest",
+  "reading": "est",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "2Rg 11:1"
+ },
+ {
+  "leaf": 313,
+  "bbox": [
+   1274,
+   2549,
+   1482,
+   2603
+  ],
+  "ocr": "quandam",
+  "reading": "quandam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "3Rg 7:9"
+ },
+ {
+  "leaf": 315,
+  "bbox": [
+   576,
+   3189,
+   857,
+   3230
+  ],
+  "ocr": "Veruntamen",
+  "reading": "Veruntamen",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "3Rg 8:19"
+ },
+ {
+  "leaf": 328,
+  "bbox": [
+   1677,
+   2908,
+   1880,
+   2950
+  ],
+  "ocr": "cænaculo",
+  "reading": "cænaculo",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "3Rg 17:23"
+ },
+ {
+  "leaf": 342,
+  "bbox": [
+   838,
+   652,
+   982,
+   692
+  ],
+  "ocr": "tandiu",
+  "reading": "tandiu",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "4Rg 6:25"
+ },
+ {
+  "leaf": 354,
+  "bbox": [
+   489,
+   741,
+   556,
+   769
+  ],
+  "ocr": "aex",
+  "reading": "ex",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "4Rg 17:21"
+ },
+ {
+  "leaf": 389,
+  "bbox": [
+   340,
+   1235,
+   639,
+   1276
+  ],
+  "ocr": "substantiæet",
+  "reading": "substantiæ et",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "1Par 28:1"
+ },
+ {
+  "leaf": 394,
+  "bbox": [
+   1285,
+   317,
+   1490,
+   358
+  ],
+  "ocr": "cænacula",
+  "reading": "cænacula",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "2Par 3:9"
+ },
+ {
+  "leaf": 415,
+  "bbox": [
+   481,
+   493,
+   620,
+   528
+  ],
+  "ocr": "auter",
+  "reading": "autem",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "2Par 28:26"
+ },
+ {
+  "leaf": 422,
+  "bbox": [
+   1526,
+   1708,
+   1669,
+   1749
+  ],
+  "ocr": "hædos",
+  "reading": "hœdos",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "2Par 35:7"
+ },
+ {
+  "leaf": 423,
+  "bbox": [
+   2066,
+   1138,
+   2165,
+   1162
+  ],
+  "ocr": "regum",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "2Par 35:27"
+ },
+ {
+  "leaf": 429,
+  "bbox": [
+   443,
+   1399,
+   586,
+   1439
+  ],
+  "ocr": "hædos",
+  "reading": "hœdos",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Esr 6:9"
+ },
+ {
+  "leaf": 432,
+  "bbox": [
+   282,
+   1978,
+   450,
+   2018
+  ],
+  "ocr": "Ccurvavi",
+  "reading": "curvavi",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Esr 9:5"
+ },
+ {
+  "leaf": 437,
+  "bbox": [
+   362,
+   363,
+   498,
+   405
+  ],
+  "ocr": "Sellun",
+  "reading": "Sellun",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Neh 3:15"
+ },
+ {
+  "leaf": 442,
+  "bbox": [
+   1226,
+   1545,
+   1378,
+   1586
+  ],
+  "ocr": "celum,",
+  "reading": "cælum,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Neh 9:6"
+ },
+ {
+  "leaf": 449,
+  "bbox": [
+   1851,
+   1882,
+   2019,
+   1923
+  ],
+  "ocr": "hædum",
+  "reading": "hœdum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Tob 2:20"
+ },
+ {
+  "leaf": 453,
+  "bbox": [
+   765,
+   1101,
+   1041,
+   1139
+  ],
+  "ocr": "cænaverunt,",
+  "reading": "cœnaverunt,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Tob 8:1"
+ },
+ {
+  "leaf": 459,
+  "bbox": [
+   1886,
+   204,
+   2009,
+   258
+  ],
+  "ocr": "Ánge,",
+  "reading": "Ange,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jdt 2:12"
+ },
+ {
+  "leaf": 461,
+  "bbox": [
+   1749,
+   1445,
+   1848,
+   1473
+  ],
+  "ocr": "me",
+  "reading": "meæ",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jdt 6:4"
+ },
+ {
+  "leaf": 463,
+  "bbox": [
+   754,
+   1814,
+   1037,
+   1867
+  ],
+  "ocr": "pæniteamus,",
+  "reading": "pœniteamus,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jdt 8:14"
+ },
+ {
+  "leaf": 465,
+  "bbox": [
+   668,
+   2507,
+   853,
+   2535
+  ],
+  "ocr": "nsumere",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jdt 11:12"
+ },
+ {
+  "leaf": 466,
+  "bbox": [
+   787,
+   1427,
+   959,
+   1468
+  ],
+  "ocr": "Fædum",
+  "reading": "Fœdum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jdt 12:11"
+ },
+ {
+  "leaf": 471,
+  "bbox": [
+   1115,
+   2067,
+   1252,
+   2104
+  ],
+  "ocr": "aütem",
+  "reading": "autem",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Est 2:12"
+ },
+ {
+  "leaf": 475,
+  "bbox": [
+   1983,
+   1388,
+   2051,
+   1441
+  ],
+  "ocr": "qui,ut",
+  "reading": "qui",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Est 8:9"
+ },
+ {
+  "leaf": 490,
+  "bbox": [
+   296,
+   398,
+   313,
+   478
+  ],
+  "ocr": "[-c",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Job 14:13"
+ },
+ {
+  "leaf": 490,
+  "bbox": [
+   541,
+   739,
+   798,
+   788
+  ],
+  "ocr": "pertranseat",
+  "reading": "Quis mihi hoc tribuat, ut in inferno protegas me, et abscondas me, donec pertranseat",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Job 14:13"
+ },
+ {
+  "leaf": 496,
+  "bbox": [
+   700,
+   3342,
+   885,
+   3382
+  ],
+  "ocr": "fecérunt",
+  "reading": "fecerunt",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Job 24:12"
+ },
+ {
+  "leaf": 499,
+  "bbox": [
+   1529,
+   2510,
+   1762,
+   2552
+  ],
+  "ocr": "consólatus",
+  "reading": "consolatus",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Job 29:13"
+ },
+ {
+  "leaf": 514,
+  "bbox": [
+   701,
+   3286,
+   930,
+   3333
+  ],
+  "ocr": "peccatorés",
+  "reading": "peccatores",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ps 10:3"
+ },
+ {
+  "leaf": 522,
+  "bbox": [
+   1289,
+   566,
+   1603,
+   608
+  ],
+  "ocr": "confündentur.",
+  "reading": "confundentur.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ps 24:3"
+ },
+ {
+  "leaf": 526,
+  "bbox": [
+   772,
+   767,
+   959,
+   809
+  ],
+  "ocr": "AXII.",
+  "reading": "XXXII.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ps 31:11"
+ },
+ {
+  "leaf": 529,
+  "bbox": [
+   1017,
+   1601,
+   1057,
+   1637
+  ],
+  "ocr": "eet",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ps 36:27"
+ },
+ {
+  "leaf": 530,
+  "bbox": [
+   1562,
+   1799,
+   1673,
+   1826
+  ],
+  "ocr": "me.",
+  "reading": "meæ.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ps 37:23"
+ },
+ {
+  "leaf": 532,
+  "bbox": [
+   2011,
+   1590,
+   2105,
+   1630
+  ],
+  "ocr": "Dei:",
+  "reading": "Dei: In voce",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ps 41:5"
+ },
+ {
+  "leaf": 544,
+  "bbox": [
+   957,
+   1845,
+   1344,
+   1900
+  ],
+  "ocr": "euvangelizantibus,",
+  "reading": "evangelizantibus,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ps 67:12"
+ },
+ {
+  "leaf": 545,
+  "bbox": [
+   590,
+   2756,
+   700,
+   2793
+  ],
+  "ocr": "me,",
+  "reading": "meæ,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ps 68:19"
+ },
+ {
+  "leaf": 569,
+  "bbox": [
+   744,
+   642,
+   946,
+   695
+  ],
+  "ocr": "procelle:",
+  "reading": "procellæ:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ps 106:25"
+ },
+ {
+  "leaf": 581,
+  "bbox": [
+   198,
+   2342,
+   322,
+   2384
+  ],
+  "ocr": "Iluc",
+  "reading": "Illuc",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ps 131:17"
+ },
+ {
+  "leaf": 588,
+  "bbox": [
+   1275,
+   3455,
+   1316,
+   3491
+  ],
+  "ocr": "eet",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ps 149:2"
+ },
+ {
+  "leaf": 610,
+  "bbox": [
+   1208,
+   1342,
+   1330,
+   1389
+  ],
+  "ocr": "hædi,",
+  "reading": "hœdi,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Pr 27:26"
+ },
+ {
+  "leaf": 619,
+  "bbox": [
+   1392,
+   1355,
+   1575,
+   1396
+  ],
+  "ocr": "óperare:",
+  "reading": "operare:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ecl 9:10"
+ },
+ {
+  "leaf": 622,
+  "bbox": [
+   978,
+   1190,
+   1128,
+   1230
+  ],
+  "ocr": "nostraa",
+  "reading": "nostra",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ct 2:12"
+ },
+ {
+  "leaf": 636,
+  "bbox": [
+   1864,
+   3174,
+   2192,
+   3229
+  ],
+  "ocr": "quæcoluerunt,",
+  "reading": "quæ coluerunt,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Sap 12:23"
+ },
+ {
+  "leaf": 641,
+  "bbox": [
+   189,
+   2344,
+   248,
+   2380
+  ],
+  "ocr": "eet",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Sap 17:7"
+ },
+ {
+  "leaf": 649,
+  "bbox": [
+   735,
+   3112,
+   941,
+   3165
+  ],
+  "ocr": "dispérdet",
+  "reading": "disperdet",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Sir 6:4"
+ },
+ {
+  "leaf": 652,
+  "bbox": [
+   1383,
+   1655,
+   1658,
+   1703
+  ],
+  "ocr": "fæneraveris,",
+  "reading": "fœneraveris,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Sir 8:15"
+ },
+ {
+  "leaf": 672,
+  "bbox": [
+   2179,
+   1354,
+   2252,
+   1394
+  ],
+  "ocr": "fæneratoris.",
+  "reading": "fœneratoris.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Sir 29:35"
+ },
+ {
+  "leaf": 685,
+  "bbox": [
+   381,
+   2728,
+   462,
+   2768
+  ],
+  "ocr": "svis",
+  "reading": "suis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Sir 44:7"
+ },
+ {
+  "leaf": 692,
+  "bbox": [
+   1772,
+   1430,
+   1862,
+   1470
+  ],
+  "ocr": "quæa",
+  "reading": "quæ a",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Sir 51:11"
+ },
+ {
+  "leaf": 693,
+  "bbox": [
+   924,
+   1202,
+   1043,
+   1243
+  ],
+  "ocr": "terraa",
+  "reading": "terra",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Is 1:2"
+ },
+ {
+  "leaf": 696,
+  "bbox": [
+   1575,
+   2630,
+   1686,
+   2662
+  ],
+  "ocr": "me|,",
+  "reading": "meæ,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Is 5:5"
+ },
+ {
+  "leaf": 702,
+  "bbox": [
+   1444,
+   555,
+   1566,
+   597
+  ],
+  "ocr": "hædo",
+  "reading": "hœdo",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Is 11:6"
+ },
+ {
+  "leaf": 704,
+  "bbox": [
+   1374,
+   3430,
+   1413,
+   3464
+  ],
+  "ocr": "eet",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Is 14:30"
+ },
+ {
+  "leaf": 711,
+  "bbox": [
+   349,
+   607,
+   582,
+   653
+  ],
+  "ocr": "fænerator,",
+  "reading": "fœnerator,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Is 24:2"
+ },
+ {
+  "leaf": 730,
+  "bbox": [
+   1095,
+   475,
+   1136,
+   510
+  ],
+  "ocr": "eet",
+  "reading": "et",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Is 44:5"
+ },
+ {
+  "leaf": 735,
+  "bbox": [
+   2033,
+   901,
+   2225,
+   960
+  ],
+  "ocr": "ribit,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Is 49:22"
+ },
+ {
+  "leaf": 743,
+  "bbox": [
+   1660,
+   2203,
+   1759,
+   2230
+  ],
+  "ocr": "me",
+  "reading": "meæ",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Is 60:7"
+ },
+ {
+  "leaf": 747,
+  "bbox": [
+   552,
+   1862,
+   669,
+   1901
+  ],
+  "ocr": "terraa",
+  "reading": "terra",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Is 65:16"
+ },
+ {
+  "leaf": 748,
+  "bbox": [
+   335,
+   2860,
+   429,
+   2913
+  ],
+  "ocr": "quiá",
+  "reading": "quia",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Is 66:16"
+ },
+ {
+  "leaf": 757,
+  "bbox": [
+   1710,
+   2275,
+   2006,
+   2315
+  ],
+  "ocr": "dévoraverunt",
+  "reading": "devoraverunt",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jr 8:16"
+ },
+ {
+  "leaf": 760,
+  "bbox": [
+   1791,
+   1690,
+   2062,
+   1726
+  ],
+  "ocr": "veruntamen",
+  "reading": "veruntamen",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jr 12:1"
+ },
+ {
+  "leaf": 762,
+  "bbox": [
+   1775,
+   1665,
+   1985,
+   1717
+  ],
+  "ocr": "præfame",
+  "reading": "præ fame",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jr 14:16"
+ },
+ {
+  "leaf": 763,
+  "bbox": [
+   986,
+   350,
+   1206,
+   391
+  ],
+  "ocr": "fæneravit",
+  "reading": "fœneravit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jr 15:10"
+ },
+ {
+  "leaf": 773,
+  "bbox": [
+   2063,
+   2070,
+   2256,
+   2097
+  ],
+  "ocr": "9acerdoti",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jr 27:16"
+ },
+ {
+  "leaf": 783,
+  "bbox": [
+   2013,
+   747,
+   2199,
+   805
+  ],
+  "ocr": "scriptionem",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jr 36:27"
+ },
+ {
+  "leaf": 784,
+  "bbox": [
+   378,
+   1568,
+   552,
+   1596
+  ],
+  "ocr": "cænum.",
+  "reading": "cœnum.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jr 38:6"
+ },
+ {
+  "leaf": 784,
+  "bbox": [
+   1614,
+   3390,
+   1742,
+   3426
+  ],
+  "ocr": "cæno,",
+  "reading": "cœno,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jr 38:22"
+ },
+ {
+  "leaf": 792,
+  "bbox": [
+   1800,
+   254,
+   1971,
+   296
+  ],
+  "ocr": "fæcibus",
+  "reading": "fœcibus",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jr 48:11"
+ },
+ {
+  "leaf": 794,
+  "bbox": [
+   445,
+   3338,
+   554,
+   3378
+  ],
+  "ocr": "hædi",
+  "reading": "hœdi",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jr 50:8"
+ },
+ {
+  "leaf": 797,
+  "bbox": [
+   895,
+   1548,
+   1038,
+   1590
+  ],
+  "ocr": "hædis.",
+  "reading": "hœdis.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jr 51:40"
+ },
+ {
+  "leaf": 809,
+  "bbox": [
+   808,
+   1549,
+   991,
+   1590
+  ],
+  "ocr": "terræab",
+  "reading": "terræ ab",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Bar 1:9"
+ },
+ {
+  "leaf": 813,
+  "bbox": [
+   937,
+   3005,
+   1060,
+   3053
+  ],
+  "ocr": "fætæ,",
+  "reading": "fœtæ,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Bar 6:28"
+ },
+ {
+  "leaf": 831,
+  "bbox": [
+   1887,
+   3237,
+   2046,
+   3281
+  ],
+  "ocr": "fæmur,",
+  "reading": "fœmur,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ez 21:12"
+ },
+ {
+  "leaf": 838,
+  "bbox": [
+   1667,
+   399,
+   1800,
+   440
+  ],
+  "ocr": "hædis",
+  "reading": "hœdis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Ez 27:21"
+ },
+ {
+  "leaf": 863,
+  "bbox": [
+   1051,
+   1758,
+   1218,
+   1800
+  ],
+  "ocr": "laudate",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Dn 3:60"
+ },
+ {
+  "leaf": 863,
+  "bbox": [
+   1240,
+   1763,
+   1281,
+   1800
+  ],
+  "ocr": "et",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Dn 3:60"
+ },
+ {
+  "leaf": 863,
+  "bbox": [
+   1303,
+   1759,
+   1605,
+   1813
+  ],
+  "ocr": "superexaltate",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Dn 3:60"
+ },
+ {
+  "leaf": 863,
+  "bbox": [
+   1628,
+   1773,
+   1720,
+   1800
+  ],
+  "ocr": "eum",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Dn 3:60"
+ },
+ {
+  "leaf": 863,
+  "bbox": [
+   1742,
+   1760,
+   1782,
+   1800
+  ],
+  "ocr": "in",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Dn 3:60"
+ },
+ {
+  "leaf": 863,
+  "bbox": [
+   1048,
+   2110,
+   1215,
+   2152
+  ],
+  "ocr": "laudate",
+  "reading": "Benedicite omnes virtutes Domini Domino: laudate",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Dn 3:61"
+ },
+ {
+  "leaf": 866,
+  "bbox": [
+   1188,
+   1311,
+   1365,
+   1352
+  ],
+  "ocr": "viæeius",
+  "reading": "viæ eius",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Dn 4:34"
+ },
+ {
+  "leaf": 868,
+  "bbox": [
+   1000,
+   1406,
+   1243,
+   1455
+  ],
+  "ocr": "incænatus,",
+  "reading": "incœnatus,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Dn 6:18"
+ },
+ {
+  "leaf": 884,
+  "bbox": [
+   1718,
+   1157,
+   1933,
+   1210
+  ],
+  "ocr": "pænitudo",
+  "reading": "pœnitudo",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Os 11:8"
+ },
+ {
+  "leaf": 884,
+  "bbox": [
+   801,
+   2579,
+   1078,
+   2620
+  ],
+  "ocr": "Veruntamen",
+  "reading": "Veruntamen",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Os 12:8"
+ },
+ {
+  "leaf": 887,
+  "bbox": [
+   729,
+   1553,
+   848,
+   1592
+  ],
+  "ocr": "terraa",
+  "reading": "terra",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Joel 2:10"
+ },
+ {
+  "leaf": 894,
+  "bbox": [
+   1735,
+   526,
+   1919,
+   562
+  ],
+  "ocr": "cætuum",
+  "reading": "cœtuum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Am 5:21"
+ },
+ {
+  "leaf": 904,
+  "bbox": [
+   1311,
+   1972,
+   1559,
+   2021
+  ],
+  "ocr": "confüsione,",
+  "reading": "confusione,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Mch 7:10"
+ },
+ {
+  "leaf": 919,
+  "bbox": [
+   226,
+   2270,
+   379,
+   2312
+  ],
+  "ocr": "Émath",
+  "reading": "Emath",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Zach 9:2"
+ },
+ {
+  "leaf": 921,
+  "bbox": [
+   1064,
+   2798,
+   1193,
+   2840
+  ],
+  "ocr": "fæno:",
+  "reading": "fœno:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Zach 12:6"
+ },
+ {
+  "leaf": 942,
+  "bbox": [
+   309,
+   3027,
+   525,
+   3068
+  ],
+  "ocr": "dversum",
+  "reading": "adversum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "1Mcc 10:4"
+ },
+ {
+  "leaf": 953,
+  "bbox": [
+   1280,
+   2330,
+   1472,
+   2370
+  ],
+  "ocr": "dversus",
+  "reading": "adversus",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "1Mcc 15:19"
+ },
+ {
+  "leaf": 954,
+  "bbox": [
+   1663,
+   1609,
+   1821,
+   1656
+  ],
+  "ocr": "Iudæ,",
+  "reading": "Iudææ,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "1Mcc 15:41"
+ },
+ {
+  "leaf": 960,
+  "bbox": [
+   806,
+   2046,
+   1032,
+   2111
+  ],
+  "ocr": "Egyptum",
+  "reading": "Ægyptum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "2Mcc 4:21"
+ },
+ {
+  "leaf": 967,
+  "bbox": [
+   482,
+   448,
+   628,
+   489
+  ],
+  "ocr": "fætore",
+  "reading": "fœtore",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "2Mcc 9:9"
+ },
+ {
+  "leaf": 970,
+  "bbox": [
+   2072,
+   2191,
+   2200,
+   2231
+  ],
+  "ocr": "quandam",
+  "reading": "quandam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "2Mcc 12:13"
+ },
+ {
+  "leaf": 970,
+  "bbox": [
+   1467,
+   2412,
+   1638,
+   2467
+  ],
+  "ocr": "quæfas",
+  "reading": "quæ fas",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "2Mcc 12:14"
+ },
+ {
+  "leaf": 974,
+  "bbox": [
+   1323,
+   655,
+   1531,
+   709
+  ],
+  "ocr": "quandam",
+  "reading": "quandam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "2Mcc 14:46"
+ },
+ {
+  "leaf": 981,
+  "bbox": [
+   1139,
+   1921,
+   1276,
+   1958
+  ],
+  "ocr": "áutem",
+  "reading": "autem",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Mt 5:37"
+ },
+ {
+  "leaf": 983,
+  "bbox": [
+   1324,
+   1510,
+   1539,
+   1551
+  ],
+  "ocr": "hdiscedite",
+  "reading": "discedite",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Mt 7:23"
+ },
+ {
+  "leaf": 990,
+  "bbox": [
+   907,
+   2918,
+   1090,
+   2959
+  ],
+  "ocr": "haudivit",
+  "reading": "audivit",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Mt 14:1"
+ },
+ {
+  "leaf": 997,
+  "bbox": [
+   2060,
+   795,
+   2239,
+   854
+  ],
+  "ocr": "iuxta",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Mt 20:30"
+ },
+ {
+  "leaf": 1003,
+  "bbox": [
+   1859,
+   402,
+   2005,
+   442
+  ],
+  "ocr": "hædis:",
+  "reading": "hœdis:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Mt 25:32"
+ },
+ {
+  "leaf": 1003,
+  "bbox": [
+   1091,
+   456,
+   1231,
+   497
+  ],
+  "ocr": "hædos",
+  "reading": "hœdos",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Mt 25:33"
+ },
+ {
+  "leaf": 1025,
+  "bbox": [
+   1553,
+   1489,
+   1768,
+   1538
+  ],
+  "ocr": "ceperunt",
+  "reading": "cœperunt",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Mc 14:19"
+ },
+ {
+  "leaf": 1034,
+  "bbox": [
+   34,
+   1492,
+   215,
+   1552
+  ],
+  "ocr": "ristum,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lc 3:14"
+ },
+ {
+  "leaf": 1037,
+  "bbox": [
+   2067,
+   1392,
+   2094,
+   1428
+  ],
+  "ocr": "et",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lc 5:33"
+ },
+ {
+  "leaf": 1038,
+  "bbox": [
+   292,
+   1248,
+   570,
+   1289
+  ],
+  "ocr": "Veruntamen",
+  "reading": "Veruntamen",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lc 6:24"
+ },
+ {
+  "leaf": 1040,
+  "bbox": [
+   1365,
+   1416,
+   1620,
+   1457
+  ],
+  "ocr": "fæneratori:",
+  "reading": "fœneratori:",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lc 7:41"
+ },
+ {
+  "leaf": 1051,
+  "bbox": [
+   273,
+   2850,
+   441,
+   2891
+  ],
+  "ocr": "hædum",
+  "reading": "hœdum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lc 15:29"
+ },
+ {
+  "leaf": 1051,
+  "bbox": [
+   1578,
+   2974,
+   1651,
+   3009
+  ],
+  "ocr": "tüa",
+  "reading": "tua",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lc 15:31"
+ },
+ {
+  "leaf": 1057,
+  "bbox": [
+   724,
+   1739,
+   931,
+   1792
+  ],
+  "ocr": "quandam",
+  "reading": "quandam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lc 21:2"
+ },
+ {
+  "leaf": 1061,
+  "bbox": [
+   740,
+   928,
+   946,
+   980
+  ],
+  "ocr": "quandam",
+  "reading": "quandam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Lc 23:19"
+ },
+ {
+  "leaf": 1071,
+  "bbox": [
+   1057,
+   2986,
+   1204,
+   3027
+  ],
+  "ocr": "Iudám",
+  "reading": "Iudam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jo 6:72"
+ },
+ {
+  "leaf": 1072,
+  "bbox": [
+   538,
+   608,
+   597,
+   649
+  ],
+  "ocr": "tüi",
+  "reading": "tui",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jo 7:3"
+ },
+ {
+  "leaf": 1092,
+  "bbox": [
+   823,
+   1598,
+   1085,
+   1639
+  ],
+  "ocr": "Pænitemini",
+  "reading": "Pœnitemini",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Act 3:19"
+ },
+ {
+  "leaf": 1093,
+  "bbox": [
+   194,
+   2153,
+   324,
+   2194
+  ],
+  "ocr": "facére",
+  "reading": "facere",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Act 4:28"
+ },
+ {
+  "leaf": 1096,
+  "bbox": [
+   1611,
+   1302,
+   1847,
+   1381
+  ],
+  "ocr": "Egyptum,",
+  "reading": "Ægyptum,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Act 7:15"
+ },
+ {
+  "leaf": 1099,
+  "bbox": [
+   1191,
+   429,
+   1397,
+   482
+  ],
+  "ocr": "quandam",
+  "reading": "quandam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Act 8:36"
+ },
+ {
+  "leaf": 1107,
+  "bbox": [
+   1803,
+   3074,
+   2020,
+   3126
+  ],
+  "ocr": "deprecanss",
+  "reading": "deprecans",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Act 16:9"
+ },
+ {
+  "leaf": 1108,
+  "bbox": [
+   1751,
+   709,
+   1956,
+   761
+  ],
+  "ocr": "quandam",
+  "reading": "quandam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Act 16:16"
+ },
+ {
+  "leaf": 1109,
+  "bbox": [
+   339,
+   613,
+   538,
+   654
+  ],
+  "ocr": "Beræam.",
+  "reading": "Berœam.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Act 17:10"
+ },
+ {
+  "leaf": 1119,
+  "bbox": [
+   1394,
+   2370,
+   1599,
+   2423
+  ],
+  "ocr": "quandam",
+  "reading": "quandam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Act 27:16"
+ },
+ {
+  "leaf": 1119,
+  "bbox": [
+   902,
+   3193,
+   1107,
+   3246
+  ],
+  "ocr": "quandam",
+  "reading": "quandam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Act 27:26"
+ },
+ {
+  "leaf": 1124,
+  "bbox": [
+   1260,
+   1221,
+   1427,
+   1275
+  ],
+  "ocr": "hlinguis",
+  "reading": "linguis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Rom 3:13"
+ },
+ {
+  "leaf": 1143,
+  "bbox": [
+   323,
+   3325,
+   587,
+   3368
+  ],
+  "ocr": "Emulamini",
+  "reading": "Æmulamini",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "1Cor 12:31"
+ },
+ {
+  "leaf": 1161,
+  "bbox": [
+   1225,
+   1872,
+   1460,
+   1927
+  ],
+  "ocr": "gloriæeius",
+  "reading": "gloriæ eius",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Eph 1:12"
+ },
+ {
+  "leaf": 1167,
+  "bbox": [
+   1735,
+   2486,
+   1905,
+   2522
+  ],
+  "ocr": "mæstus",
+  "reading": "mœstus",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Phlp 2:26"
+ },
+ {
+  "leaf": 1180,
+  "bbox": [
+   1697,
+   2194,
+   1965,
+   2242
+  ],
+  "ocr": "Quorundam",
+  "reading": "Quorundam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "1Tim 5:24"
+ },
+ {
+  "leaf": 1183,
+  "bbox": [
+   83,
+   1114,
+   341,
+   1166
+  ],
+  "ocr": "quorundam",
+  "reading": "quorundam",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "2Tim 2:18"
+ },
+ {
+  "leaf": 1191,
+  "bbox": [
+   1834,
+   1711,
+   2044,
+   1752
+  ],
+  "ocr": "ostendere",
+  "reading": "ostendere pollicitationis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Hbr 6:17"
+ },
+ {
+  "leaf": 1197,
+  "bbox": [
+   2074,
+   1702,
+   2149,
+   1728
+  ],
+  "ocr": "Iaus",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Hbr 13:15"
+ },
+ {
+  "leaf": 1197,
+  "bbox": [
+   2173,
+   1703,
+   2235,
+   1733
+  ],
+  "ocr": "Dei,",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Hbr 13:15"
+ },
+ {
+  "leaf": 1200,
+  "bbox": [
+   1178,
+   1639,
+   1406,
+   1668
+  ],
+  "ocr": "mærorem.",
+  "reading": "mœrorem.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Jac 4:9"
+ },
+ {
+  "leaf": 1204,
+  "bbox": [
+   1794,
+   1785,
+   1924,
+   1826
+  ],
+  "ocr": "carmis",
+  "reading": "carnis",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "1Ptr 3:21"
+ },
+ {
+  "leaf": 1214,
+  "bbox": [
+   221,
+   1820,
+   309,
+   1861
+  ],
+  "ocr": "Doeo",
+  "reading": "Deo",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "3Jo 1:11"
+ },
+ {
+  "leaf": 1218,
+  "bbox": [
+   59,
+   500,
+   193,
+   569
+  ],
+  "ocr": "get.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Apc 2:23"
+ },
+ {
+  "leaf": 1219,
+  "bbox": [
+   1980,
+   1997,
+   2112,
+   2025
+  ],
+  "ocr": "cumet",
+  "reading": "cum",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Apc 4:9"
+ },
+ {
+  "leaf": 1229,
+  "bbox": [
+   526,
+   2628,
+   694,
+   2668
+  ],
+  "ocr": "fæmore",
+  "reading": "fœmore",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "page proofread 2026-12: Claude Sonnet 5.6 read the page without seeing this text",
+  "dispute": "Apc 19:16"
+ },
+ {
+  "leaf": 1217,
+  "bbox": [
+   2094,
+   1674,
+   2254,
+   1734
+  ],
+  "ocr": ".",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "a speck, not a stop",
+  "dispute": "Apc 2:10"
  }
 ]

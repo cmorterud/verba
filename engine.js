@@ -11,6 +11,8 @@
       .normalize("NFD")
       .replace(/[̀-ͯ]/g, "")
       .toLowerCase()
+      // the two Greek letters the Vulgate prints by themselves (Apc 1:8, Ego sum α et ω)
+      .replace(/^[^\p{L}]*([αω])[^\p{L}]*$/u, (_, c) => (c === "α" ? "alpha" : "omega"))
       .replace(/j/g, "i")
       .replace(/v/g, "u")
       .replace(/[^a-z]/g, "");
