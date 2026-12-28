@@ -97,7 +97,8 @@ const senses = {
 
 const parse = require("./parse.js");
 const vulgate = require("./vulgate.js");
+const confessions = require("./confessions.js");
 const greek = require("./greek.js");
 const { pages, judge } = require("./pages.js");
 
-module.exports = { tags, examples, senses, parse, vulgate, greek, pages, judge, defaultOut: { tags: "sources/tags/review.json", examples: "tools/examples-review.json", senses: "tools/douay/review.json", parse: "sources/parse/aquinas.json", vulgate: "sources/parse/vulgate.json", greek: "tools/greek-review.json", pages: "tools/pages-reads.json", judge: "tools/pages-verdicts.json" } };
+module.exports = { tags, examples, senses, parse, vulgate, confessions, greek, pages, judge, defaultOut: { tags: "sources/tags/review.json", examples: "tools/examples-review.json", senses: "tools/douay/review.json", parse: "sources/parse/aquinas.json", vulgate: "sources/parse/vulgate.json", confessions: "sources/parse/confessions.json", greek: "tools/greek-review.json", pages: "tools/pages-reads.json", judge: "tools/pages-verdicts.json" } };

@@ -556,3 +556,16 @@ node tools/batch/overnight.js merge /tmp/vo --out /tmp/vulgate-parse.json
 - To add a pick job, add `{system, load, prompt, nOptions, write}` to `jobs/index.js` and a test in `tests/batch.test.js`.
   A job with another answer shape (`jobs/parse.js`) also brings `schema`, `validate(answer, item)`, `differs`,
   `same`, `none`, `mock`, and may set `maxTokens` and `expectOut`.
+
+### `confessions`: the Confessions, parsed sentence by sentence
+
+The same parse as `vulgate`, one item per sentence of the site's text (3,995 items). Sonnet 5.6 reads each once.
+
+```sh
+sh tools/batch/confessions.sh trial    # about 200 sentences (about $1.50)
+sh tools/batch/confessions.sh          # the rest (about $28)
+```
+
+Both are safe to run again, and nothing is sent that could take the two past $45 (`MAX_USD`). Each writes
+`~/verba-confessions/confessions-<part>.json.gz`; `node tools/breakdown/export_parse.js FILE...` turns those into
+`confessions/parse/`, which the reader then uses for breakdowns and popups.
