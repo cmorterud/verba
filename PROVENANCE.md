@@ -242,7 +242,8 @@ The First Part (Prima Pars) of the Summa Theologiae was then read the same way (
 57,166 printed lines, and about 1,260 words and numbers put right. The first half of the Second Part
 (Prima Secundae) followed: all 56,863 printed lines, and about 1,490 words and numbers put right.
 Then the second half of the Second Part (Secunda Secundae): all 82,593 printed lines, and about 4,100
-words and numbers put right. The Third Part and its Supplement have not been read this way.
+words and numbers put right. Last came the Third Part and its Supplement: all 90,149 printed lines,
+and about 2,900 words and numbers put right. So the whole Summa has now been read this way.
 
 ## The prayers
 
