@@ -271,6 +271,63 @@ test("greek job: findings are written, not left over; the audit still reads some
   assert.match(fs.readFileSync(out1.replace(".json", ".txt"), "utf8"), /# Read as the wrong word: 0[\s\S]*# Not sure: 1\nok/);
 });
 
+test("greek items: the other Old Testament books are paired with the Septuagint's own chapters", () => {
+  const G = require(path.join(ROOT, "tools/batch/items/greek.js"));
+  assert.deepEqual(["Jr 31", "Jr 50", "3Rg 20", "3Rg 21", "Bar 6", "Dn 13", "Gn 1"].map((x) => G.lxxPlace(...x.split(" "))),
+    [["Jer", 38], ["Jer", 27], ["1Ki", 21], ["1Ki", 20], ["Epj", 1], ["Sut", 1], ["Gen", 1]]);
+  for (const x of ["Tob 1", "Est 11", "Ex 37", "Jr 25"]) assert.equal(G.lxxPlace(...x.split(" ")), null);
+  const la = [{ ch: 24, k: "24:1", t: "Ostendit mihi" }, { ch: 25, k: "25:1", t: "Verbum" }, { ch: 26, k: "26:1", t: "In principio" }];
+  assert.deepEqual(G.restGreek("Jr", la, { Jer: [{ ch: "24", k: "24:1", t: "Ἔδειξέν μοι" }, { ch: "33", k: "33:1", t: "Ἐν ἀρχῇ" }] }), ["Ἔδειξέν μοι", null, "Ἐν ἀρχῇ"]);
+  // the Greek 29 has the Philistines (7 verses), then Edom; a run of verses the Greek lacks does not shift the others
+  const v = (ch, n, t) => ({ ch: String(ch), k: `${ch}:${n}`, t });
+  const phil = [1, 2, 3].map((n) => v(47, n, "x".repeat(40))), gk = [1, 2, 3, 8, 9, 10].map((n) => v(29, n, n < 8 ? String(n).repeat(40) : "e".repeat(40)));
+  assert.deepEqual(G.restGreek("Jr", phil, { Jer: gk }).map((t) => t[0]), ["1", "2", "3"]);
+  const long = [1, 2, 3, 4, 5].map((n) => v(33, n, "x".repeat(20 + 10 * n)));
+  assert.deepEqual(G.restGreek("Jr", long, { Jer: [v(40, 1, "a".repeat(30)), v(40, 2, "b".repeat(40))] }).map((t) => t && t[0]), ["a", "b", null, null, null]);
+  // a verse with no Greek is still an item, and says so
+  const read = (ws) => ws.map((w) => ({ id: w, h: w, pos: "N", mean: "x;", english: "x" }));
+  const items = G.build([{ ref: "Tob 1:1", words: ["vir"], gr: null, noGreek: true, heb: true, en: "man" }], read, (w) => w);
+  assert.equal(items.length, 1);
+  assert.match(JOBS.greek.prompt(items[0]), /Greek \(Septuagint, not the source\): \(none for this verse/);
+});
+
+const python = (code) => {
+  const r = cp.spawnSync("python3", ["-c", `import sys, json; sys.path.insert(0, ${JSON.stringify(path.join(ROOT, "tools/batch/items"))}); import pages\n${code}`], { encoding: "utf8", env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
+  assert.equal(r.status, 0, r.stderr);
+  return JSON.parse(r.stdout);
+};
+test("pages: words broken at a line's or a page's end are put together, headings are left out", () => {
+  const reads = {
+    "10-0": [{ t: "I. Titulus", kind: "heading" }, { t: "in operibus suis compre-", kind: "text" }, { t: "hensus est.", kind: "text" }],
+    "10-1": [{ t: "Et dixit Do-", kind: "text" }], "11-0": [{ t: "minus ad eum", kind: "text" }], "20-0": [{ t: "Finis", kind: "text" }],
+  };
+  assert.deepEqual(python(`print(json.dumps(pages.stream(json.loads(${JSON.stringify(JSON.stringify(reads))}))))`),
+    { 10: ["in", "operibus", "suis", "comprehensus", "est", "Et", "dixit", "Dominus"], 11: ["ad", "eum"], 20: ["Finis"] });
+});
+test("pages: real differences are found; case, note letters and the page's edges are not", () => {
+  const diff = (a, b) => python(`print(json.dumps(pages.differences(${JSON.stringify(a.split(" "))}, ${JSON.stringify(b.split(" "))})))`);
+  assert.deepEqual(diff("Et dixit ei Dominus vade", "et dixit eis Dominus vade"), [[2, 3, ["eis"]]]);
+  assert.deepEqual(diff("Et dixit Dominus vade", "Et dixit ei Dominus vade"), [[2, 2, ["ei"]]]);
+  assert.deepEqual(diff("et erat Ionas in ventre", "aet erat Ionas b in ventre"), []);
+  assert.deepEqual(diff("Et dixit Dominus prophetam", "sabit Et dixit Dominus prophe"), []);
+});
+test("pages: the reader is not shown our text, and a picture is priced by its size", () => {
+  const f = path.join(tmp(), "p.webp"), head = Buffer.alloc(40);
+  head.write("RIFF", 0); head.write("WEBPVP8 ", 8); head.writeUInt16LE(1500, 26); head.writeUInt16LE(1000, 28);
+  fs.writeFileSync(f, Buffer.concat([head, Buffer.alloc(200000)]));
+  const it = { id: "10-0", leaf: 10, img: f, words: 4, mock: ["occultum", "verbum", "hic", "est"] };
+  const reqs = L.buildRequests(JOBS.pages, [it], 1);
+  assert.ok(!JSON.stringify(reqs).includes("occultum"));
+  assert.equal(reqs[0].params.output_config.effort, "low");
+  const e = L.estimate(reqs, 1, JOBS.pages);
+  assert.ok(e.inTokens > 2000 && e.inTokens < 3000, String(e.inTokens));
+  assert.equal(typeof JOBS.pages.validate({ lines: [{ t: "occultum", kind: "text" }] }, it), "string", "an answer that stops early is a failure");
+  assert.equal(JOBS.pages.validate({ lines: [{ t: "occultum verbum hic est", kind: "text" }] }, it).lines.length, 1);
+  const spots = { spots: [{ A: "a", B: "b", img: f }, { A: "c", B: "d", img: f }] };
+  assert.equal(typeof JOBS.judge.validate({ lines: [{ n: 1, pick: "A", print: "" }] }, spots), "string");
+  assert.equal(JOBS.judge.validate({ lines: [{ n: 2, pick: "B", print: "" }, { n: 1, pick: "neither", print: "x" }] }, spots).spots[1].print, "x");
+});
+
 test("parse items: the test sentences are set aside, never in the training items; same every time", () => {
   const Pi = require(path.join(ROOT, "tools/batch/items/parse.js"));
   const o = { books: ["1-1", "1-2"], scg: 15, summa: 0, test: 4 };

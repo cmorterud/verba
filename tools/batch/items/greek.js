@@ -14,7 +14,7 @@
 // of intento) shows up even when the entry's other forms are right. Words with no reading at all are items
 // too, except capitalized ones (names). Prepositions, conjunctions, pronouns, numerals and interjections are
 // left out: their sense depends on the sentence, and tools/audit has been through them.
-// --books "Ps,Sap" checks Old Testament books instead, against Swete's Septuagint (his 1909-1930 printings are out
+// --books "Ps,Sap" (or any other Old Testament books) checks Old Testament books instead, against Swete's Septuagint (his 1909-1930 printings are out
 // of copyright; the files are https://github.com/eliranwong/LXX-Swete-1930), given in place of the Byzantine text.
 // --seen "a.json b.json" leaves out the word forms that those items files already showed under the same headword.
 // --skip FILE leaves out the items of another items file; --part 2/4 keeps the second of four random parts.
@@ -33,6 +33,33 @@ const BOOKS = { Mt: "MAT", Mc: "MAR", Lc: "LUK", Jo: "JOH", Act: "ACT", Rom: "RO
 // so there the Greek is a second translation and not the source.
 const LXX = { Job: "Job", Ps: "Psa", Pr: "Pro", Ecl: "Ecc", Ct: "Sol", Sap: "Wis", Sir: "Sir" };
 const FROM_HEBREW = new Set(["Job", "Pr", "Ecl", "Ct"]);
+// The rest of the Old Testament. Its Latin was made from the Hebrew (Tobit and Judith from Aramaic), except Baruch,
+// 1 and 2 Machabees and Daniel 13-14.
+const LXX_REST = { Gn: "Gen", Ex: "Exo", Lv: "Lev", Nm: "Num", Dt: "Deu", Jos: "Jos", Jdc: "Jdg", Rt: "Rut", "1Rg": "1Sa", "2Rg": "2Sa", "3Rg": "1Ki", "4Rg": "2Ki", "1Par": "1Ch", "2Par": "2Ch", Esr: "Ezr", Neh: "Neh", Tob: "Tob", Jdt: "Jdt", Est: "Est", Is: "Isa", Jr: "Jer", Lam: "Lam", Bar: "Bar", Ez: "Eze", Dn: "Dat", Os: "Hos", Joel: "Joe", Am: "Amo", Abd: "Oba", Jon: "Jon", Mch: "Mic", Nah: "Nah", Hab: "Hab", Soph: "Zep", Agg: "Hag", Zach: "Zec", Mal: "Mal", "1Mcc": "1Ma", "2Mcc": "2Ma" };
+const FROM_GREEK_REST = new Set(["Bar", "1Mcc", "2Mcc"]);
+// the Greek Jeremiah puts the chapters in another order
+const JER = { 26: 33, 27: 34, 28: 35, 29: 36, 30: 37, 31: 38, 32: 39, 33: 40, 34: 41, 35: 42, 36: 43, 37: 44, 38: 45, 39: 46, 40: 47, 41: 48, 42: 49, 43: 50, 44: 51, 45: 51, 46: 26, 47: 29, 48: 31, 50: 27, 51: 28, 52: 52 };
+
+// Where a Vulgate chapter is in the Septuagint files: [book, chapter], or null where the two are too unlike to pair
+// (the prompt then has only the Douay-Rheims). Two more numbers: only those verses of it.
+function lxxPlace(code, ch) {
+  const c = Number(ch);
+  if (code === "Tob" || code === "Jdt") return null;                 // Jerome's Latin follows another text
+  if (code === "Est" && c > 9) return null;                          // the Greek additions, which Swete numbers otherwise
+  if (code === "Ex" && c >= 36 && c <= 39) return null;              // the tabernacle chapters are rearranged
+  if (code === "3Rg" && (c === 20 || c === 21)) return ["1Ki", 41 - c];
+  if (code === "Jr") {
+    if (c === 25 || c === 49) return null;                           // split up in the Greek
+    if (c === 44) return ["Jer", 51, 1, 30];                         // Baruch's chapter 45 is the end of the Greek 51
+    if (c === 45) return ["Jer", 51, 31, 35];
+    if (c === 47) return ["Jer", 29, 1, 7];                          // the Philistines; Edom follows in the same Greek chapter
+    return ["Jer", JER[c] || c];
+  }
+  if (code === "Bar" && c === 6) return ["Epj", 1];                  // the Letter of Jeremiah
+  if (code === "Dn" && c === 13) return ["Sut", 1];                  // Susanna, then Bel: Theodotion's, as in the Vulgate
+  if (code === "Dn" && c === 14) return ["Bet", 1];
+  return [LXX_REST[code], c];
+}
 const POS = new Set(["N", "ADJ", "V", "VPAR", "SUPINE", "ADV"]);
 
 // chapter,verse,"text" lines -> [{k, t}]
@@ -95,6 +122,24 @@ function lxxGreek(code, paras, gr) {
   }
   return out;
 }
+// The other books, chapter by chapter. swete: parseSwete's result.
+function restGreek(code, paras, swete) {
+  const out = Array(paras.length).fill(null), chapters = [...new Set(paras.map((p) => String(p.ch)))];
+  for (const ch of chapters) {
+    const at = paras.map((p, i) => i).filter((i) => String(paras[i].ch) === ch), place = lxxPlace(code, ch);
+    const [, , lo = 1, hi = Infinity] = place || [], num = (v) => parseInt(String(v.k).split(":")[1], 10);
+    const g = place ? (swete[place[0]] || []).filter((v) => String(v.ch) === String(place[1]) && num(v) >= lo && num(v) <= hi) : [];
+    if (!g.length) continue;
+    // the same number is the better guide where the lengths bear it out: the Greek often lacks whole runs of verses
+    const la = at.map((i) => paras[i]), by = new Map();
+    for (const v of g) by.set(num(v) - lo + 1, [by.get(num(v) - lo + 1), v.t].filter(Boolean).join(" "));
+    const off = la.map((p) => [p, by.get(num(p))]).filter((x) => x[1]).map(([p, t]) => Math.log(t.length / p.t.length));
+    const mid = off.slice().sort((a, b) => a - b)[off.length >> 1], miss = off.filter((x) => Math.abs(x - mid) > 0.5).length;
+    const got = off.length && miss <= off.length * 0.2 ? la.map((p) => by.get(num(p)) || null) : align(la, g);
+    at.forEach((i, j) => { out[i] = got[j]; });
+  }
+  return out;
+}
 // Romans' closing praise stands after chapter 14 in the Byzantine text and at the end in the Vulgate
 function romansOrder(gr) {
   const dox = gr.filter((v) => /^14:2[456]$/.test(v.k));
@@ -138,7 +183,7 @@ function build(verses, read, norm, o = {}) {
   const per = o.verses ?? 5, seed = o.seed || "verba", refs = o.refs ? new Set(o.refs) : null;
   const by = new Map(), reads = [];
   verses.forEach((v, vi) => {
-    if (!v.gr || (refs && !refs.has(v.ref))) return;
+    if ((!v.gr && !v.noGreek) || (refs && !refs.has(v.ref))) return;
     const rs = (reads[vi] = read(v.words, v.parse));
     v.words.forEach((w, wi) => {
       const r = rs[wi], f = norm(w);
@@ -178,14 +223,16 @@ function loadVerses(byz, douay, books) {
     const code = b.entry.code;
     if (books ? !books.includes(code) : !BOOKS[code]) return;
     let greek;
-    if (books) greek = lxxGreek(code, b.paras, swete[LXX[code]]);
+    const rest = books && !!LXX_REST[code];
+    if (rest) greek = restGreek(code, b.paras, swete);
+    else if (books) greek = lxxGreek(code, b.paras, swete[LXX[code]]);
     else {
       let gr = parseCsv(read(path.join(CSV_DIR, BOOKS[code] + ".csv")));
       if (code === "Rom") gr = romansOrder(gr);
       greek = align(b.paras, gr);
     }
     const pf = path.join(ROOT, "bible/parse", b.id + ".json"), parses = fs.existsSync(pf) ? JSON.parse(fs.readFileSync(pf, "utf8")) : {};
-    b.paras.forEach((p, i) => out.push({ heb: books ? FROM_HEBREW.has(code) : false, parse: parses[p.k] || null, ref: `${code} ${p.k}`, words: T.words(p.t), gr: greek[i], en: (dr.b[dr.order[bi]] || {})[p.ch]?.[p.v] || null }));
+    b.paras.forEach((p, i) => out.push({ heb: rest ? !FROM_GREEK_REST.has(code) && !(code === "Dn" && Number(p.ch) > 12) : books ? FROM_HEBREW.has(code) : false, ...(rest ? { noGreek: !greek[i] } : {}), parse: parses[p.k] || null, ref: `${code} ${p.k}`, words: T.words(p.t), gr: greek[i], en: (dr.b[dr.order[bi]] || {})[p.ch]?.[p.v] || null }));
   });
   return out;
 }
@@ -194,8 +241,8 @@ if (require.main === module) {
   const argv = process.argv.slice(2), pos = [], opt = {};
   for (let i = 0; i < argv.length; i++) { if (argv[i].startsWith("--")) { opt[argv[i].slice(2)] = argv[i + 1]; i++; } else pos.push(argv[i]); }
   if (pos.length < 3) { console.log("usage: node tools/batch/items/greek.js <byzantine-majority-text dir> <douay work dir> <out.json> [--sample N] [--seed S] [--verses 5] [--refs \"Jac 1:13,...\"] [--data data.json]"); process.exit(1); }
-  const books = opt.books ? opt.books.split(",").map((s) => s.trim()) : null, bad = (books || []).filter((b) => !LXX[b]);
-  if (bad.length) { console.log(`no Septuagint for: ${bad.join(", ")} (one of ${Object.keys(LXX).join(", ")})`); process.exit(1); }
+  const books = opt.books ? opt.books.split(",").map((s) => s.trim()) : null, bad = (books || []).filter((b) => !LXX[b] && !LXX_REST[b]);
+  if (bad.length) { console.log(`no Septuagint for: ${bad.join(", ")} (one of ${Object.keys({ ...LXX, ...LXX_REST }).join(", ")})`); process.exit(1); }
   const verses = loadVerses(pos[0], pos[1], books), seen = new Set();
   for (const f of (opt.seen || "").split(" ").filter(Boolean)) for (const x of JSON.parse(fs.readFileSync(f, "utf8"))) for (const v of x.verses) seen.add(`${x.h || ""}|${v.form}`);
   let items = build(verses, reader(path.resolve(opt.data || path.join(ROOT, "data.json"))), require(path.join(ROOT, "engine.js")).norm,
@@ -208,4 +255,4 @@ if (require.main === module) {
   fs.writeFileSync(pos[2], JSON.stringify(items, null, 1) + "\n");
   console.log(`${verses.length} ${books ? books.join(", ") : "New Testament"} verses, ${verses.filter((v) => !v.gr).length} with no Greek; ${entries} entries (${items.length < all ? "whole set " : ""}${all} items, ${items.filter((x) => !x.h).length} of the written ones for words with no reading); wrote ${items.length} -> ${pos[2]}`);
 }
-module.exports = { reader, build, sample, align, parseCsv, romansOrder, loadVerses, parseSwete, lxxGreek };
+module.exports = { reader, build, sample, align, parseCsv, romansOrder, loadVerses, parseSwete, lxxGreek, lxxPlace, restGreek };

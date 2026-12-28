@@ -105,6 +105,7 @@ Batches are asynchronous, so even five requests usually take a few minutes; the 
 | `examples` | `node tools/examples.js candidates out.json` | `tools/examples-review.json`: `{haiku, sonnet, final}` per headword |
 | `senses` | `node tools/batch/items/senses.js` (below) | `tools/douay/review.json`: the sense number chosen and a proposed reordering. It does not edit `tools/corrections.json`: read it, then apply as in `tools/douay/REPORT.md` |
 | `parse` | `node tools/batch/items/parse.js` (below) | `sources/parse/aquinas.json`: a dependency parse per sentence |
+| `pages`, `judge` | `python3 tools/batch/items/pages.py` (below) | what the Vulgate's page images say where our text differs. Proposals only |
 | `greek` | `node tools/batch/items/greek.js` (below) | `tools/greek-review.json` and `.txt`: words read as the wrong word, missing entries and wrong first meanings. Proposals only |
 
 Existing entries in a review file are kept; the same item id is overwritten.
@@ -135,6 +136,8 @@ Everything below in one command, which stops before the trial if the known mista
 `sh tools/batch/greek_trial.sh` (about $0.80; it can be run again if interrupted).
 Then the rest of the New Testament: `sh tools/batch/greek_full.sh` (about $15, in four parts, also safe to run again).
 Then the wisdom books: `sh tools/batch/greek_wisdom.sh` (about $12, in four parts, also safe to run again).
+Then the rest of the Old Testament: `sh tools/batch/greek_ot.sh trial` (200 items, about $0.55), then
+`sh tools/batch/greek_ot.sh` (about $22, in four parts, also safe to run again).
 
 The full New Testament run (2026-12-22) flagged 799 of its 5,669 items.
 
@@ -144,6 +147,11 @@ Latin from the Greek. Job, Proverbs, Ecclesiastes and the Song of Songs came fro
 the Greek is only a second witness. `--seen` leaves out the word forms the New Testament run already showed under the
 same headword, which takes the seven books to about 5,100 items. Sirach's Latin has many verses the Greek lacks, so its verses
 come with the Greek of their neighbors.
+
+**The rest of the Old Testament** (39 books, 8,726 items not seen in the earlier runs) was mostly put into Latin from the
+Hebrew, so the Douay-Rheims beside each verse is the main witness and the Greek the second one. Verses are paired chapter by
+chapter, with the Greek Jeremiah's other chapter order put right. Where the two are too unlike to pair, the item says there is no
+Greek: Tobit, Judith, Esther from chapter 10, Exodus 36-39, Jeremiah 25 and 49.
 
 The trial (2026-12-22, Sonnet 5.6, 300 items, $0.753, none failed) flagged 40 items and was unsure of 2. Nearly all
 of the 40 look like real mistakes, such as Lc 8:17 *palam* "the spade" and 1Ptr 2:9 *genus* "of the knee".
@@ -179,6 +187,31 @@ node tools/batch/batch.js finish /tmp/gr300 --out /tmp/gr300/review.json     # r
   of are listed apart in the `.txt`. Without `--model`, Haiku reads first and Sonnet 5.5 rereads what it flags.
 - **Cost:** `plan` prints an estimate from a guess of the answer length. `collect` prints what was billed, and the
   trial's bill divided by 300 is the price of an item in a full run.
+
+### `pages` and `judge`: the Vulgate proofread against its page images
+
+A model types every page from its picture, without being shown our text. Where that differs from our text, Opus 5.6 looks at the
+spot again and says which of the two is printed. It is not told which one is ours.
+
+```sh
+sh tools/batch/pages.sh trial          # 30 pages, read by Sonnet 5.6 and by Opus 5.6 (about $2)
+sh tools/batch/pages.sh sonnet-5.6     # then all 1,208 pages, by whichever did better: Sonnet, about $30
+sh tools/batch/pages.sh opus           # or Opus, about $55
+```
+
+Each can be run again after an interruption. It needs `curl` and Python 3.9 or later, and puts Pillow in its own folder,
+`~/verba-pages`, with the pictures. All the pages take about 1.5 GB there, which can be deleted afterwards.
+
+- **The trial's result** is at the top of `findings.txt`: for each model, how many mistakes it found in our text, how many only it
+  found, and how many times it misread the page itself.
+- **Pictures.** Each page's column is cut in two between printed lines, without the margin notes. The places of our words in the
+  scan map say where the column is and what is laid beside what.
+- **Not compared:** capitals, punctuation, headings and footnotes.
+- **What it can miss.** The models may know the Vulgate by heart. If one types what it remembers and our text has the same
+  mistake, nothing shows. The prompt warns against it, and the second look decides only from the picture.
+- **Nothing is changed.** `findings.json` has each place's page, boxes, our words and the printed ones, for
+  `sources/vulgate/corrections.json`.
+- **Prices** are from guessed answer lengths. The trial's bill divided by 30 is the price of a page.
 
 ### `parse`: Aquinas sentences, parsed to learn from
 

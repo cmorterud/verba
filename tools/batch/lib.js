@@ -70,10 +70,21 @@ function friendlyError(e) {
 
 // ---- money ----
 const tokensOf = (chars) => Math.ceil(chars / CHARS_PER_TOKEN);
+// An image is billed by its size, about a token for every 750 pixels, not by the length of its data. Ours are lossy WebP,
+// which has the width and height in bytes 26 to 29.
+function imageTokens(block) {
+  const b = Buffer.from(block.source.data.slice(0, 40), "base64");
+  return Math.ceil((b.readUInt16LE(26) & 0x3fff) * (b.readUInt16LE(28) & 0x3fff) / 750);
+}
+function messageTokens(messages) {
+  let n = 0;
+  const text = JSON.stringify(messages, (k, v) => { if (v && v.type === "image") { n += imageTokens(v); return undefined; } return v; });
+  return n + tokensOf(text.length);
+}
 function estimate(requests, pass, job) {
   const m = MODELS[pass];
   let inTok = 0;
-  for (const r of requests) inTok += tokensOf(JSON.stringify(r.params.system || "").length + JSON.stringify(r.params.messages).length);
+  for (const r of requests) inTok += tokensOf(JSON.stringify(r.params.system || "").length) + messageTokens(r.params.messages);
   const n = requests.length, outTok = job && job.outFor ? requests.reduce((t, r) => t + job.outFor(r, pass), 0) : n * ((job && job.expectOut || EXPECT_OUT)[pass]), worstOut = requests.reduce((s, r) => s + (r.params.max_tokens || MAX_TOKENS), 0);
   const cost = (i, o) => BATCH_DISCOUNT * (i * m.in + o * m.out) / 1e6;
   return { pass, model: m.id, requests: n, inTokens: inTok, outTokens: outTok, usd: cost(inTok, outTok), worstUsd: cost(inTok, worstOut) };
@@ -99,7 +110,7 @@ function buildRequests(job, items, pass) {
       max_tokens: job.maxTokens || MAX_TOKENS,
       system: [{ type: "text", text: job.system, cache_control: { type: "ephemeral" } }],
       messages: [{ role: "user", content: job.prompt(it) }],
-      output_config: { effort: m.effort, format: { type: "json_schema", schema: job.schema || SCHEMA } },
+      output_config: { effort: job.effort || m.effort, format: { type: "json_schema", schema: job.schema || SCHEMA } },
     },
   }));
 }

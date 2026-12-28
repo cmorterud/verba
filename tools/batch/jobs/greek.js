@@ -1,5 +1,5 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-// The `greek` job: is each word of the New Testament (or the wisdom books) read as the right word, with the right meaning first, judged
+// The `greek` job: is each word of the New Testament (or the Old Testament) read as the right word, with the right meaning first, judged
 // from the Greek it translates? Items come from items/greek.js.
 // Output: tools/greek-review.json { "<item id>": {h, uses, pick, wrong:[{ref, form}], suggest, ...} }, and beside it a
 // .txt to read. Proposals only: tools/corrections.json is changed by a person (or a later step) after reading them.
@@ -34,7 +34,7 @@ module.exports = {
   outFor: (r) => (/haiku/.test(r.params.model) ? 400 : /-5-6/.test(r.params.model) ? 300 : 900),
   load: (file) => JSON.parse(fs.readFileSync(file, "utf8")),
   prompt: (it) => (it.h ? `entry: ${it.h} (${it.pos})\nmeanings:\n${it.senses.map((s, j) => `  ${j + 1}) ${s}`).join("\n")}` : "entry: no entry") + "\nverses:\n" +
-    it.verses.map((v, j) => `  ${j + 1}) ${v.ref}: ${v.la}\n      Greek${v.heb ? " (Septuagint, not the source)" : ""}: ${v.gr}\n      Douay-Rheims: ${v.en || "(not available)"}\n      dictionary shows: ${v.shows || "(nothing)"}`).join("\n"),
+    it.verses.map((v, j) => `  ${j + 1}) ${v.ref}: ${v.la}\n      Greek${v.heb ? " (Septuagint, not the source)" : ""}: ${v.gr || "(none for this verse: judge from the Latin and the Douay-Rheims)"}\n      Douay-Rheims: ${v.en || "(not available)"}\n      dictionary shows: ${v.shows || "(nothing)"}`).join("\n"),
   validate(a, it) {
     if (!a || !Number.isInteger(a.pick) || a.pick < 0 || a.pick > it.senses.length || typeof a.sure !== "boolean") return "answer out of range";
     if (!Array.isArray(a.wrong) || a.wrong.some((n) => !Number.isInteger(n) || n < 1 || n > it.verses.length)) return "wrong: not a verse number";
