@@ -473,7 +473,7 @@ Articles whose title (UTRUM ...) was not read
 - 1, 75, 2, 10206
 - 3, 16, 12, 70273
 
-### ornament_dropped (2920)
+### ornament_dropped (2919)
 
 Words dropped as part of a big initial's ornament
 
@@ -877,7 +877,7 @@ Words dropped as part of a big initial's ornament
 - 10371, (à
 - 10391, w
 - 10392, Wstinus,
-- ... 2520 more
+- ... 2519 more
 
 ### repeated_article_heading (3)
 
