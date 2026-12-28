@@ -241,7 +241,8 @@ and a few places the readings could not settle were left as they were, so errors
 The First Part (Prima Pars) of the Summa Theologiae was then read the same way (December 2026): all
 57,166 printed lines, and about 1,260 words and numbers put right. The first half of the Second Part
 (Prima Secundae) followed: all 56,863 printed lines, and about 1,490 words and numbers put right.
-The other parts of the Summa have not been read this way.
+Then the second half of the Second Part (Secunda Secundae): all 82,593 printed lines, and about 4,100
+words and numbers put right. The Third Part and its Supplement have not been read this way.
 
 ## The prayers
 
