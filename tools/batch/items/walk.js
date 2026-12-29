@@ -58,6 +58,9 @@ function make(opt = {}) {
 // verses with no usable draft are left out: they can be made again later
 const checkItems = (items, drafts) => items.filter((x) => drafts.items[x.id]).map((x) => ({ ...x, draft: drafts.items[x.id].sentences }));
 
+// drafts of verses that are in no checked file: [[items, drafts, checked], ...] file names
+const missing = (sets) => sets.flatMap(([items, drafts, checked]) => { const done = read(checked, { items: {} }).items; return checkItems(read(items), read(drafts)).filter((x) => !done[x.id]); });
+
 // adds checked walk-throughs to bible/breakdown/; a verse that already has one keeps it
 function apply(files, root = H.ROOT) {
   const dir = path.join(root, "bible", "breakdown"), books = {};
@@ -72,10 +75,11 @@ function apply(files, root = H.ROOT) {
     for (const k of Object.keys(verses)) if (!old[k]) n++;
     const merged = { ...verses, ...old };
     const sorted = Object.fromEntries(Object.entries(merged).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true })));
-    fs.writeFileSync(f, JSON.stringify(sorted) + "\n");
+    // one verse to a line, so a change shows as that verse
+    fs.writeFileSync(f, "{" + Object.entries(sorted).map(([k, v]) => JSON.stringify(k) + ":" + JSON.stringify(v)).join(",\n") + "}\n");
   }
   const ids = fs.readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => f.slice(0, -5)).sort();
-  fs.writeFileSync(path.join(dir, "index.json"), JSON.stringify(ids) + "\n");
+  fs.writeFileSync(path.join(dir, "index.json"), JSON.stringify(ids));
   return n;
 }
 
@@ -93,7 +97,12 @@ if (require.main === module) {
     const out = checkItems(read(pos[0]), read(pos[1]));
     fs.writeFileSync(pos[2], JSON.stringify(out) + "\n");
     console.log(`${out.length} drafts to check -> ${pos[2]}`);
+  } else if (cmd === "missing" && pos.length === 2) {
+    const [w, out] = pos, at = (f) => path.join(w, f + ".json");
+    const list = missing(["trial", "jo", "lc", "mt", "mc"].filter((p) => fs.existsSync(at("again-" + p))).map((p) => [at(p), at("again-" + p), at("walk-" + p)]));
+    fs.writeFileSync(out, JSON.stringify(list) + "\n");
+    console.log(`${list.length} verses to check -> ${out}`);
   } else if (cmd === "apply" && pos.length) console.log(`${apply(pos)} walk-throughs added to bible/breakdown/`);
-  else { console.log("usage: node tools/batch/items/walk.js make OUTDIR | check ITEMS DRAFTS OUT | apply CHECKED..."); process.exit(1); }
+  else { console.log("usage: node tools/batch/items/walk.js make OUTDIR | check ITEMS DRAFTS OUT | missing WORKDIR OUT | apply CHECKED..."); process.exit(1); }
 }
-module.exports = { make, checkItems, apply, sentencesOf };
+module.exports = { make, checkItems, missing, apply, sentencesOf };

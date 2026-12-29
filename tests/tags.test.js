@@ -17,7 +17,7 @@ L.setEngine(en);
 
 const first = (res) => L.groupResults(res)[0].items.slice().sort((a, b) => b.score - a.score)[0];
 
-for (const name of ["scg", "summa", "confessions", "prayers"]) {
+for (const name of ["scg", "summa", "prayers"]) {
   const dir = path.join(T.ROOT, name, "tags");
   if (!fs.existsSync(dir)) continue;
   test(`tags: every ${name} tag names a reading of the word at its place`, () => {
@@ -44,9 +44,11 @@ for (const name of ["scg", "summa", "confessions", "prayers"]) {
   });
 }
 
-test("tags: every Bible book has a parse, which picks its words' readings instead", () => {
-  const parsed = JSON.parse(fs.readFileSync(path.join(T.ROOT, "bible", "parse", "index.json"), "utf8"));
-  assert.deepStrictEqual(parsed, T.load("bible").books.map((b) => b.id).sort());
+test("tags: every book of the Bible and the Confessions has a parse, which picks its words' readings instead", () => {
+  for (const text of ["bible", "confessions"]) {
+    const parsed = JSON.parse(fs.readFileSync(path.join(T.ROOT, text, "parse", "index.json"), "utf8"));
+    assert.deepStrictEqual(parsed, T.load(text).books.map((b) => String(b.id)).sort(), text);
+  }
 });
 
 test("tags: a sure tag stands alone in the popup, any other keeps the second word beside it", () => {
