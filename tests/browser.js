@@ -406,6 +406,33 @@ async function main() {
     assert(p.bottom <= p.sheet, `the popup grew over the word: it ends at ${p.bottom}, the popup starts at ${p.sheet}`);
   }, { phone: true });
 
+  for (const phone of [false, true]) {
+    await check(`Bible quotes${phone ? " on a phone" : ""}: a label after a quote opens the verse, words are still tappable, Close closes it`, async (pg) => {
+      await pg.goto(BASE + "confessions/1/");
+      await pg.waitForSelector("#cText .qref");
+      await ready(pg);
+      const label = pg.locator("#cText .qref", { hasText: "" }).first();
+      const words = await pg.locator("#cText .w").count();
+      await (phone ? label.tap() : label.click());
+      await pg.waitForSelector("#cText .qbox mark");
+      const text = await pg.innerText("#cText .qbox");
+      assert(/\w+ \d+.*:\d+/.test(text) && !BROKEN.test(text), `the verse reads ${JSON.stringify(text.slice(0, 300))}`);
+      assert(await label.getAttribute("aria-expanded") === "true", "the label doesn't say it is open");
+      assert(await pg.locator("#cText .w").count() === words, "the verse added tappable words to the text");
+      await noSideScroll(pg, "confessions with a quote open");
+      const popup = await popupOf(pg, pg.locator("#cText .w", { hasText: /^Magnus$/ }).first());
+      assert(/great/.test(popup), "the word popup no longer works beside a quote");
+      await pg.click("#pop [data-popclose]");
+      await pg.locator("#cText .qbox .qclose").click();
+      assert(!(await pg.locator("#cText .qbox").count()), "Close doesn't close the verse");
+      // and it leads to the chapter
+      await label.click();
+      await pg.locator("#cText .qbox a").click();
+      await pg.waitForFunction(() => /\/bible\/[0-9a-z]+\/\d+\/$/.test(location.pathname));
+      await pg.waitForSelector("#rText .v.hl");
+    }, { phone });
+  }
+
   await check("reader: English shows a verse's translation under it, and hides it again", async (pg) => {
     await pg.goto(BASE + "bible/ps/22/");
     await pg.waitForSelector("#rText .enb");
