@@ -29,6 +29,7 @@ Verba is a free website for learning and reading Latin. There is no server and n
 | **Prayers** | Thirteen prayers in Latin, such as the *Ave Maria* and the *Te Deum*, from old prayer books. Same tap-to-look-up. |
 | **Read other texts** | Augustine's *Confessions*, Aquinas's *Summa Theologiae* and *Summa contra Gentiles*. Same tap-to-look-up. |
 | **Bible quotes** | Augustine and Aquinas quote the Bible constantly. A label such as *Romans 10:14* marks a quote; tap it to see the verse beside it. |
+| **Another edition** | In 49 places of the *Confessions*, a later scholarly edition has words that change the meaning. A label there shows both wordings. |
 | **Sentence breakdown** | Walk through a sentence step by step. Tap a grammar term to see it explained in plain English. |
 | **Case colors** | An optional switch that colors words by case, with a small hint under each (like *abl sg · f · 1st*). |
 | **Word list** | Flashcards of the 500 most common Vulgate words, and of the words you save from the popup. |
@@ -112,6 +113,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | `sentence.js` | Decides what each word is in its sentence. The case colors and the popup both take their answer from it |
 | `popup.js` | What the word popup says |
 | `quotes.js`, `tools/quotes/` | The Bible quotations in the *Confessions* and the two Summas: the label after a quote and the verse it opens. The list of quotations is made at each build |
+| `variants.js`, `variants.json` | The "another edition" notes in the *Confessions*. The list is written by hand from the printed pages: add a place there |
 | `scanmap.js` | Packs and unpacks the files that place each word on its scan page |
 | `site.js` | Addresses and reader HTML, shared with the page generator |
 | `visits.js` | What the visit counter (GoatCounter) is told: the page, never a word someone looked up |

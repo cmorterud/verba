@@ -390,7 +390,7 @@ const readers = VerbaReader.TEXTS.map((t) => VerbaReader.create(t, {
     if (ENGLISH[r.text] && (r.text !== "summa" || VerbaSite.summaHasEnglish(r.b))) addEnglishButtons(r);
     if (r.text !== "bible") loadTags(r.text, r.key()); // (every book of the Bible has a parse instead: loadBreakdowns)
     const shown = r.key();
-    VerbaQuotes.show(r.box, r.text, shown, getJSON, () => r.key() === shown);
+    for (const labels of [VerbaQuotes, VerbaVariants]) labels.show(r.box, r.text, shown, getJSON, () => r.key() === shown);
     if (r.text === "bible") { loadBreakdowns("bible", r.b); VerbaStart.foot(r.key()); }
     if (r.text === "scg" || r.text === "prayers") loadBreakdowns(r.text, r.key());
   },
@@ -1004,9 +1004,9 @@ document.addEventListener("click", (ev) => {
   if (!$("tip").hidden && !ev.target.closest("#tip")) hideTip(true);
   const wd = ev.target.closest(".rtext .w");
   if (wd) { ev.stopPropagation(); if (selW === wd) return closePop(); return openPop(wd); }
-  // a Bible quote's label, and the Close under the verse it opens
+  // the label of a Bible quote or of another edition's words, and the Close in the box it opens
   const qref = ev.target.closest(".qref"), qclose = !qref && ev.target.closest(".qclose");
-  if (qref) { closePop(); return VerbaQuotes.toggle(VerbaSite, qref); }
+  if (qref) { closePop(); return (qref.classList.contains("vref") ? VerbaVariants : VerbaQuotes).toggle(VerbaSite, qref); }
   if (qclose) return VerbaQuotes.close(qclose.closest(".qbox")).focus();
   const enb = ev.target.closest(".enb");
   if (enb) return toggleEnglish(enb);

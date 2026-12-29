@@ -45,13 +45,28 @@
   }
 
   // after word `to` of the paragraph, and after the stop or comma that follows it
-  function place(doc, word, button) {
+  function place(word, button) {
     const tail = word.nextSibling, stop = tail && tail.nodeType === 3 && /^[.,;:?!»”"’)\]]+/.exec(tail.textContent);
     if (stop) { const rest = tail.splitText(stop[0].length); rest.parentNode.insertBefore(button, rest); }
     else word.after(button);
   }
+  // a label: text is what is drawn, name is what a screen reader says
+  function label(doc, text, name) {
+    const b = doc.createElement("button");
+    b.type = "button";
+    b.className = "qref";
+    b.dataset.l = text;
+    b.setAttribute("aria-label", name);
+    b.setAttribute("aria-expanded", "false");
+    return b;
+  }
+  // the labels may push the lines down: hold what is being read where it is
+  function hold(box, add) {
+    const at = [...box.children].find((el) => el.getBoundingClientRect().bottom > 0), top = at && at.getBoundingClientRect().top;
+    add();
+    if (at && box.offsetParent && top < 0) root.scrollBy(0, at.getBoundingClientRect().top - top);
+  }
   function add(box, d) {
-    const doc = box.ownerDocument;
     data.set(box, d);
     for (const [key, list] of Object.entries(d.q)) {
       const para = box.querySelector(`p[data-k="${key}"]`);
@@ -60,14 +75,9 @@
       // from the end, so that a label doesn't move the words before it
       for (const [, to, n] of [...list].sort((a, b) => b[1] - a[1])) {
         if (!words[to]) continue;
-        const b = doc.createElement("button");
-        b.type = "button";
-        b.className = "qref";
+        const b = label(box.ownerDocument, d.v[n][3], `Bible quote: ${d.v[n][3]}. Show the verse`);
         b.dataset.q = n;
-        b.dataset.l = d.v[n][3];
-        b.setAttribute("aria-label", `Bible quote: ${d.v[n][3]}. Show the verse`);
-        b.setAttribute("aria-expanded", "false");
-        place(doc, words[to], b);
+        place(words[to], b);
       }
     }
   }
@@ -77,11 +87,8 @@
     const list = await file(text + "/quotes/index.json", getJSON, []);
     if (!list.includes(key)) return;
     const d = await file(`${text}/quotes/${key}.json`, getJSON, null);
-    if (!d || !still() || box.querySelector(".qref")) return;
-    // the labels may push the lines down: hold what is being read where it is
-    const at = [...box.children].find((el) => el.getBoundingClientRect().bottom > 0), top = at && at.getBoundingClientRect().top;
-    add(box, d);
-    if (at && box.offsetParent && top < 0) root.scrollBy(0, at.getBoundingClientRect().top - top);
+    if (!d || !still() || box.querySelector(".qref[data-q]")) return;
+    hold(box, () => add(box, d));
   }
 
   // open the verse under its label, or close it
@@ -92,21 +99,26 @@
     if (button && button.classList.contains("qref")) button.setAttribute("aria-expanded", "false");
     return button;
   }
-  function toggle(S, button) {
-    const box = button.closest(".rtext"), open = button.nextElementSibling;
-    if (open && open.classList.contains("qbox")) return void close(open);
+  // html(): what the box under the label shows
+  function open(button, name, html) {
+    const box = button.closest(".rtext"), after = button.nextElementSibling;
+    if (after && after.classList.contains("qbox")) return void close(after);
     box.querySelectorAll(".qbox").forEach(close);
-    const d = data.get(box), panel = box.ownerDocument.createElement("span");
+    const panel = box.ownerDocument.createElement("span");
     panel.className = "qbox";
     panel.lang = "en";
     panel.setAttribute("role", "group");
-    panel.setAttribute("aria-label", d.v[button.dataset.q][3]);
-    panel.innerHTML = panelHTML(S, d.v[button.dataset.q]);
+    panel.setAttribute("aria-label", name);
+    panel.innerHTML = html();
     button.after(panel);
     button.setAttribute("aria-expanded", "true");
     panel.scrollIntoView({ block: "nearest" });
   }
+  function toggle(S, button) {
+    const verse = data.get(button.closest(".rtext")).v[button.dataset.q];
+    open(button, verse[3], () => panelHTML(S, verse));
+  }
 
-  root.VerbaQuotes = { show, toggle, close, panelHTML, marked };
+  root.VerbaQuotes = { show, toggle, close, panelHTML, marked, place, label, hold, open };
   if (typeof module !== "undefined") module.exports = root.VerbaQuotes;
 })(typeof window !== "undefined" ? window : globalThis);
