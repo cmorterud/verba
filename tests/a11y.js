@@ -59,6 +59,7 @@ const STATES = [
     await pg.click("#pop .pbd"); await pg.click(".bd .bdall"); await pg.waitForSelector(".bd .bdt");
   }],
   ["Confessions", "confessions/1/", null],
+  ["Confessions: another edition's words", "confessions/8/", async (pg) => { await pg.locator("#cText .vref").first().click(); await pg.click("#cText .qbox summary"); }],
   ["Prayers: a hymn, with its English", "prayers/veni-creator/", async (pg) => { for (const s of await pg.locator("#vPrayers summary").all()) await s.click(); }],
   ["Prayers: the list", "prayers/", null],
   ["Summa", "summa/ia/2/", null],

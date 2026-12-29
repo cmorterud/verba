@@ -433,6 +433,37 @@ async function main() {
     }, { phone });
   }
 
+  for (const phone of [false, true]) {
+    await check(`another edition${phone ? " on a phone" : ""}: a label shows both wordings, beside the Bible quotes' labels, and Close closes it`, async (pg) => {
+      await pg.goto(BASE + "confessions/8/");
+      await pg.waitForSelector("#cText .qref[data-q]");
+      await pg.waitForSelector("#cText .vref");
+      await ready(pg);
+      const label = pg.locator('#cText p[data-k="29"] .vref');
+      assert(await label.count() === 1, "8.12.29 doesn't have one label");
+      const words = await pg.locator("#cText .w").count();
+      await (phone ? label.tap() : label.click());
+      const text = await pg.innerText("#cText .qbox");
+      assert(/vicina[^]*house next door[^]*divina[^]*house of God/.test(text) && !BROKEN.test(text), `the box reads ${JSON.stringify(text.slice(0, 300))}`);
+      assert(await label.getAttribute("aria-expanded") === "true", "the label doesn't say it is open");
+      assert(await pg.locator("#cText .w").count() === words, "the box added tappable words to the text");
+      await pg.click("#cText .qbox summary");
+      assert(/copied it by hand/.test(await pg.innerText("#cText .qbox")), "the explanation doesn't unfold");
+      await noSideScroll(pg, "confessions with another edition's words open");
+      // a Bible quote's label still opens its verse, and only one box is open
+      const quote = pg.locator("#cText .qref[data-q]").first();
+      await quote.click();
+      await pg.waitForSelector("#cText .qbox mark");
+      assert(await pg.locator("#cText .qbox").count() === 1 && await label.getAttribute("aria-expanded") === "false", "two boxes are open");
+      await label.click();
+      await pg.locator("#cText .qbox .qclose").click();
+      assert(!(await pg.locator("#cText .qbox").count()), "Close doesn't close the box");
+      // the next book has its own
+      await pg.click("#cNext");
+      await pg.waitForSelector('#cText p[data-k="12"] .vref');
+    }, { phone });
+  }
+
   await check("reader: English shows a verse's translation under it, and hides it again", async (pg) => {
     await pg.goto(BASE + "bible/ps/22/");
     await pg.waitForSelector("#rText .enb");
