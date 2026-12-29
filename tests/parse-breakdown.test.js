@@ -8,10 +8,9 @@ const fs = require("fs");
 const path = require("path");
 const T = require("./lib/texts.js");
 const B = require(path.join(T.ROOT, "breakdown.js"));
-const dir = path.join(T.ROOT, "bible", "parse");
-
-test("parse breakdowns: every piece fits its verse and every word sits in one clause", { skip: !fs.existsSync(dir) }, () => {
-  const books = new Map(T.load("bible").books.map((b) => [b.id, b]));
+for (const text of ["bible", "confessions"]) test(`parse breakdowns: every ${text} piece fits its paragraph and every word sits in one clause`, () => {
+  const dir = path.join(T.ROOT, text, "parse");
+  const books = new Map(T.load(text).books.map((b) => [String(b.id), b]));
   const index = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
   const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "index.json");
   assert.deepStrictEqual(files.map((f) => f.slice(0, -5)).sort(), index.slice().sort(), "index.json lists every parse file");

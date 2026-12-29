@@ -388,9 +388,9 @@ const readers = VerbaReader.TEXTS.map((t) => VerbaReader.create(t, {
   prepare: (text) => (text === "bible" ? loadUnknown() : null),
   drawn: (r) => {
     if (ENGLISH[r.text] && (r.text !== "summa" || VerbaSite.summaHasEnglish(r.b))) addEnglishButtons(r);
-    if (r.text !== "bible") loadTags(r.text, r.key()); // (every book of the Bible has a parse instead: loadBreakdowns)
+    if (r.text !== "bible" && r.text !== "confessions") loadTags(r.text, r.key()); // (the Bible and the Confessions have a parse instead: loadBreakdowns)
     if (r.text === "bible") { loadBreakdowns("bible", r.b); VerbaStart.foot(r.key()); }
-    if (r.text === "scg" || r.text === "prayers") loadBreakdowns(r.text, r.key());
+    if (r.text === "confessions" || r.text === "scg" || r.text === "prayers") loadBreakdowns(r.text, r.key());
   },
 }));
 const readerOf = (v) => readers.find((r) => r.view === v); // undefined for the other views
@@ -503,7 +503,8 @@ function loadBreakdowns(text, book) {
   const k = text + "/" + book;
   if (bdFiles.has(k)) return;
   bdFiles.set(k, null);
-  if (!bdIndex.has(text)) bdIndex.set(text, getJSON(text + "/breakdown/index.json").catch(() => []));
+  // (the Confessions have no written ones)
+  if (!bdIndex.has(text)) bdIndex.set(text, text === "confessions" ? Promise.resolve([]) : getJSON(text + "/breakdown/index.json").catch(() => []));
   bdIndex.get(text).then((list) => { if (list.includes(book)) getJSON(text + "/breakdown/" + book + ".json").then((t) => bdFiles.set(k, t), () => {}); });
   // machine parses (<text>/parse/<book>.json, from tools/breakdown/export_parse.js), the fallback
   // between a written breakdown and the rules

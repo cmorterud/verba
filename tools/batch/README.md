@@ -568,7 +568,7 @@ sh tools/batch/confessions.sh          # the rest (about $28)
 
 Both are safe to run again, and nothing is sent that could take the two past $45 (`MAX_USD`). Each writes
 `~/verba-confessions/confessions-<part>.json.gz`; `node tools/breakdown/export_parse.js FILE...` turns those into
-`confessions/parse/`, which the reader then uses for breakdowns and popups.
+`confessions/parse/`, which the reader uses for breakdowns and popups (done December 2026).
 
 ### `walk` and `walkcheck`: walk-throughs for the Gospels
 
