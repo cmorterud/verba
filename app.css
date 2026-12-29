@@ -492,3 +492,10 @@ header .intro a{color:#fff;font-weight:600;white-space:nowrap}
 #vPage .lmore>summary{cursor:pointer;font-weight:600;color:var(--gold-t);min-height:40px;display:flex;align-items:center}
 #vPage .lnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:24px 0}
 #vPage .lnav a{display:inline-flex;align-items:center;min-height:40px}
+/* wide screens: the word popup is a panel beside the text, not over it (the same query as PANEL in app.js). The text keeps
+   room for it all the time, so nothing moves when a word is opened. --rw: the text's width; --rm: the space to its left */
+@media(min-width:1000px) and (min-height:501px){
+  main:has(.wrap>:not([hidden])>.rtext){--rw:min(880px,100vw - 452px);--rm:max(0px,min(50vw - 456px,100vw - 1332px))}
+  main:has(.wrap>:not([hidden])>.rtext)>.wrap{max-width:var(--rw);margin-left:var(--rm)}
+  #pop{position:fixed;left:calc(max(16px,env(safe-area-inset-left)) + var(--rm,0px) + var(--rw,100vw - 452px) + 20px);top:var(--ptop,16px);width:380px;max-height:calc(100vh - var(--ptop,16px) - 16px)}
+}

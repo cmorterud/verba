@@ -38,7 +38,7 @@ Verba is a free website for learning and reading Latin. There is no server and n
 | **Ending finder** | Type `-ibus` to see every case, number and declension it can be. |
 | **Bible check** | A report on how much of the Vulgate the dictionary recognizes (96.9% of words; nearly all the rest are proper names). |
 
-The word popup is meant to stay small. It shows the likeliest meaning for that word in that sentence, and "Full entry and tables" opens the long version.
+The word popup is meant to stay small. It shows the likeliest meaning for that word in that sentence, and "Full entry and tables" opens the long version. On a wide screen it is a panel beside the text; in a narrower window it opens above or below the line, never over it; on a phone it is a sheet over the foot of the screen.
 
 ---
 

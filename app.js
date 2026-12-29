@@ -829,7 +829,49 @@ function clearOfPop(span, pop) {
 // The sheet can grow after it opens (the scan's lines arrive, a part is unfolded): check the word again.
 // Not with a ResizeObserver: Safari reports "ResizeObserver loop" as a script error when something
 // changes the popup's size while it is being measured.
-const keepClear = () => { if (SHEET.matches && !$("pop").hidden && selW && selW.isConnected) clearOfPop(selW, $("pop")); };
+const keepClear = () => { if (!$("pop").hidden && selW && selW.isConnected) placePop(); };
+// On a wide screen the popup is a panel beside the text (the same query as #pop's in app.css), so it covers no Latin.
+const PANEL = window.matchMedia("(min-width:1000px) and (min-height:501px)");
+// The top and bottom of the line a word is in: its neighbors count, since a hint under one of them makes the line taller.
+function lineOf(span) {
+  const r = span.getBoundingClientRect();
+  let top = r.top, bottom = r.bottom;
+  for (const w of (span.closest("[data-k]:not(.w)") || span.parentElement).querySelectorAll(".w")) {
+    const q = w.getBoundingClientRect();
+    if (Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top) > Math.min(q.height, r.height) / 2) { top = Math.min(top, q.top); bottom = Math.max(bottom, q.bottom); }
+  }
+  return { top, bottom };
+}
+// Where the open popup goes: a sheet on a phone, a panel on a wide screen, and between the two, above
+// or below the word's line and never over it. popUp is the side it opened on, which it keeps while it
+// is open: { above, room }
+let popUp = null;
+function placePop() {
+  const pop = $("pop"), st = pop.style;
+  if (SHEET.matches || PANEL.matches) {
+    st.left = st.top = st.maxHeight = "";
+    popUp = null;
+    if (SHEET.matches) clearOfPop(selW, pop); else panelTop();
+    return;
+  }
+  const line = lineOf(selW), host = pop.offsetParent ? pop.offsetParent.getBoundingClientRect() : { left: 0, top: 0 };
+  if (!popUp) {
+    st.maxHeight = "";
+    const below = window.innerHeight - line.bottom - 16, over = line.top - 16;
+    const above = pop.offsetHeight > below && over > below;
+    popUp = { above, room: Math.max(160, above ? over : below) };
+    st.maxHeight = Math.min(520, popUp.room) + "px";
+  }
+  const maxLeft = (pop.offsetParent ? pop.offsetParent.clientWidth : document.documentElement.clientWidth) - pop.offsetWidth - 8;
+  st.left = Math.max(0, Math.min(selW.getBoundingClientRect().left - host.left, maxLeft)) + "px";
+  st.top = (popUp.above ? line.top - pop.offsetHeight - 8 : line.bottom + 8) - host.top + "px";
+}
+// The panel starts under the page's header, and moves up as the header scrolls away.
+function panelTop() {
+  const top = Math.max(16, Math.round(document.querySelector("header").getBoundingClientRect().bottom) + 12);
+  $("pop").style.setProperty("--ptop", top + "px");
+}
+window.addEventListener("scroll", () => { if (PANEL.matches && !$("pop").hidden) panelTop(); }, { passive: true });
 let popHeight = 0, popLooked = false;
 function popChanged() {
   if (popLooked) return;
@@ -846,7 +888,7 @@ new MutationObserver(popChanged).observe($("pop"), { attributes: true, childList
 // (a picture that arrives, a part that unfolds, a turned phone)
 $("pop").addEventListener("load", popChanged, true);
 $("pop").addEventListener("toggle", popChanged, true);
-window.addEventListener("resize", popChanged);
+window.addEventListener("resize", () => { popUp = null; keepClear(); });
 const versePlaces = (at) => (verseMeanings[at.text + "/" + at.book] || {})[at.k] || {};
 const placeMeaning = (at) => versePlaces(at)[at.i] || null;
 function openPop(span) {
@@ -871,17 +913,8 @@ function openPop(span) {
     det.addEventListener("toggle", () => { scanOpen = det.open; try { localStorage.setItem("verba-scan", scanOpen ? "1" : "0"); } catch (e) {} if (det.open) load(); });
     if (det.open) load();
   }
-  if (SHEET.matches) return clearOfPop(span, pop);
-  const r = span.getBoundingClientRect();
-  const host = pop.offsetParent ? pop.offsetParent.getBoundingClientRect() : { left: 0, top: 0 };
-  const w = pop.offsetWidth;
-  let left = r.left - host.left;
-  const maxLeft = (pop.offsetParent ? pop.offsetParent.clientWidth : window.innerWidth) - w - 8;
-  left = Math.max(0, Math.min(left, maxLeft));
-  let top = r.bottom - host.top + 8;
-  if (r.bottom + pop.offsetHeight + 16 > window.innerHeight && r.top - pop.offsetHeight - 16 > 0) top = r.top - host.top - pop.offsetHeight - 8;
-  pop.style.left = left + "px";
-  pop.style.top = top + "px";
+  popUp = null;
+  placePop();
 }
 
 function setMode(m) {
