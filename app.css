@@ -242,6 +242,18 @@ table.guide td,table.guide th{white-space:normal}
 .rtext .poem{padding-left:1.4em}
 .rtext .pb{display:block;height:10px}
 .rtext .lbl{font-family:"Source Sans 3",sans-serif;font-size:14px;font-weight:700;color:var(--gold-t);display:block;margin-top:6px}
+/* Bible quotes (quotes.js): a small label after the quoted words, and the verse it opens */
+.rtext .qref{display:inline-block;margin:0 2px 0 6px;padding:1px 8px;min-height:24px;vertical-align:baseline;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--gold-t);font:600 13px/1.4 "Source Sans 3",system-ui,sans-serif;white-space:nowrap}
+.rtext .qref::after{content:attr(data-l)}
+.rtext .qref[aria-expanded=true]{border-color:var(--gold-t)}
+.rtext .qbox{display:block;margin:8px 0 10px;padding:10px 14px;border-left:3px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font:16px/1.55 "Source Sans 3",system-ui,sans-serif;color:var(--ink);text-align:left}
+.qbox>span,.qbox>b{display:block}
+.qbox .qla{font:18px/1.6 "Source Serif 4",Georgia,serif;margin:2px 0 6px}
+.qbox mark{background:light-dark(#f8e3a8,#55420f);color:inherit;border-radius:3px}
+.qbox .qnote{font-size:14px;color:var(--mute);margin:6px 0}
+.qbox>.qfoot{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.qbox a{color:var(--gold-t);min-height:44px;display:inline-flex;align-items:center}
+.qbox .qclose{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-weight:600}
 .rtext .rsum{font-family:"Source Sans 3",sans-serif;font-size:15px;font-style:italic;color:var(--mute);margin:0 0 18px;line-height:1.5}
 .rtext .chhd{font-family:Cinzel,"Times New Roman",serif;font-size:18px;color:var(--red-t);margin:24px 0 4px;scroll-margin-top:80px}
 :root:not([data-theme=light]) .rtext .chhd{color:light-dark(var(--red),#f08a7e)}

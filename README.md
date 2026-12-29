@@ -28,6 +28,7 @@ Verba is a free website for learning and reading Latin. There is no server and n
 | **Start here** | Forty well-known Bible chapters in order, from the easiest Latin to the hardest, with a tick for each one read. Every other chapter is ranked too. |
 | **Prayers** | Thirteen prayers in Latin, such as the *Ave Maria* and the *Te Deum*, from old prayer books. Same tap-to-look-up. |
 | **Read other texts** | Augustine's *Confessions*, Aquinas's *Summa Theologiae* and *Summa contra Gentiles*. Same tap-to-look-up. |
+| **Bible quotes** | Augustine and Aquinas quote the Bible constantly. A label such as *Romans 10:14* marks a quote; tap it to see the verse beside it. |
 | **Sentence breakdown** | Walk through a sentence step by step. Tap a grammar term to see it explained in plain English. |
 | **Case colors** | An optional switch that colors words by case, with a small hint under each (like *abl sg · f · 1st*). |
 | **Word list** | Flashcards of the 500 most common Vulgate words, and of the words you save from the popup. |
@@ -110,6 +111,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | `reader.js` | The reader the texts share: menus, previous and next, drawing a chapter. `TEXTS` describes each text |
 | `sentence.js` | Decides what each word is in its sentence. The case colors and the popup both take their answer from it |
 | `popup.js` | What the word popup says |
+| `quotes.js`, `tools/quotes/` | The Bible quotations in the *Confessions* and the two Summas: the label after a quote and the verse it opens. The list of quotations is made at each build |
 | `scanmap.js` | Packs and unpacks the files that place each word on its scan page |
 | `site.js` | Addresses and reader HTML, shared with the page generator |
 | `visits.js` | What the visit counter (GoatCounter) is told: the page, never a word someone looked up |
