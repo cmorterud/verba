@@ -32,6 +32,13 @@ const RULES = [
 
 const EXAMPLE = 'Example, for "In principio erat Verbum, et Verbum erat apud Deum." one of the clauses is {"id":"b","kind":"main","parent":"","to":-1,"words":[4,5,6,7,8],"en":"and the Word was with God,","S":[5],"V":[6],"O":[],"C":[],"L":[4],"notes":["*apud* means “with” here. The word after it is always [[accusative]]: *Deum*, not *Deus*."]}';
 
+// A note that marks a word the page has no explanation for keeps the word, unmarked: not worth losing a verse over.
+const known = (note) => String(note).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, term, shown) => (Object.hasOwn(B.TERMS, term) ? m : shown || term));
+function clean(sentences) {
+  if (Array.isArray(sentences)) for (const s of sentences) for (const c of (s && s.clauses) || []) c.notes = (c.notes || []).map(known);
+  return sentences;
+}
+
 // what is wrong with the sentences of one verse, or null
 function check(sentences, it) {
   if (!Array.isArray(sentences) || sentences.length !== it.sentences.length) return `needs ${it.sentences.length} sentences`;
@@ -48,7 +55,6 @@ function check(sentences, it) {
       for (const i of c.words) { if (i < lo || i > hi || seen.has(i)) return `word ${i} is out of place`; seen.add(i); }
       for (const r of ROLES) for (const i of c[r] || []) if (!c.words.includes(i)) return `role ${r} on a word outside clause ${c.id}`;
       for (const m of c.en.matchAll(/\{(\w+)\}/g)) if (!byId.get(m[1]) || byId.get(m[1]).parent !== c.id) return `{${m[1]}} is not a clause of ${c.id}`;
-      for (const x of c.notes || []) for (const m of x.matchAll(/\[\[([\w-]+)/g)) if (!B.TERMS[m[1]]) return `no term ${m[1]}`;
       // a chain of parents must end
       for (let x = c, k = 0; x.parent; x = byId.get(x.parent)) if (++k > s.clauses.length || !byId.get(x.parent)) return "clauses hang in a circle";
     }
@@ -105,7 +111,7 @@ const walk = {
   outFor: (r) => 300 + 55 * wordsOf(r),
   prompt: describe,
   validate(a, it) {
-    const bad = check(a && a.sentences, it);
+    const bad = check(clean(a && a.sentences), it);
     return bad || { sentences: a.sentences, sure: true };
   },
   mock: (it) => ({ sentences: mockSentences(it) }),
@@ -122,11 +128,11 @@ const walkcheck = {
   validate(a, it) {
     if (!a || typeof a.ok !== "boolean") return "no ok";
     if (a.ok) return { ok: true, sentences: it.draft, sure: true };
-    const bad = check(a.sentences, it);
+    const bad = check(clean(a.sentences), it);
     return bad || { ok: false, why: String(a.why || "").slice(0, 600), sentences: a.sentences, sure: true };
   },
   mock: () => ({ ok: true, why: "", sentences: [] }),
   write: (final, opts) => writeOut(final, opts, (f) => toPage(f.ans.sentences, f.item)),
 };
 
-module.exports = { walk, walkcheck, check, toPage };
+module.exports = { walk, walkcheck, check, clean, toPage };

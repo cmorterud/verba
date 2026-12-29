@@ -46,6 +46,7 @@
     vocative: { name: "vocative", say: "The ending for someone you are talking to.", eg: [["<b>Domine</b>!", "<b>Lord</b>!"]], tip: "It usually looks the same as the nominative." },
     locative: { name: "locative", say: "The “at” ending, for a place. It is rare.", eg: [["<b>domi</b>", "<b>at home</b>"]] },
     // when it happens
+    future: { name: "future", say: "It has not happened yet. It will.", eg: [["dabit", "he will give"]] },
     perfect: { name: "perfect", say: "It happened, and it is finished.", eg: [["dedit", "he gave, he has given"]] },
     imperfect: { name: "imperfect", say: "It was going on in the past, or kept happening.", eg: [["dabat", "he was giving, he used to give"]] },
     pluperfect: { name: "pluperfect", say: "It had already happened before something else in the past.", eg: [["dederat", "he had given"]] },
