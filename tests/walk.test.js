@@ -14,7 +14,7 @@ const asAnswer = (list) => list.map((s) => ({ en: s.en, clauses: s.clauses.map((
 
 test("the check accepts the written walk-throughs, and they come back unchanged", () => {
   const items = I.make({ books: ["jo"], trial: 0 }).rest;
-  assert.ok(items.length > 500 && !items.some((x) => x.k === "1:1"), "verses with a walk-through are left out");
+  assert.ok(!items.some((x) => written[x.k]), "verses with a walk-through are left out");
   for (const [k, list] of Object.entries(written).slice(0, 40)) {
     const it = { sentences: list.map((s) => s.w) };
     assert.strictEqual(J.check(asAnswer(list), it), null, k);
@@ -47,4 +47,11 @@ test("a grammar word with no explanation is kept as plain text", () => {
   list[0].clauses[0].notes = ["[[aorist]], [[aorist|that tense]], [[ablative]] and [[perfect|had]]."];
   const a = J.walk.validate({ sentences: list }, it);
   assert.deepStrictEqual(a.sentences[0].clauses[0].notes, ["aorist, that tense, [[ablative]] and [[perfect|had]]."]);
+});
+
+test("a clause that names no word of its parent hangs on the parent's verb", () => {
+  const list = asAnswer(written["1:1"]), it = { sentences: written["1:1"].map((s) => s.w) }, [a, b] = list[0].clauses;
+  Object.assign(b, { parent: "a", to: -1 });
+  a.en += " {b}";
+  assert.strictEqual(J.walk.validate({ sentences: list }, it).sentences[0].clauses[1].to, a.V[0]);
 });

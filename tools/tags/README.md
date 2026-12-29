@@ -97,14 +97,12 @@ words that had lacked their reading were reviewed again (Opus); I 1–30 measure
 
 ## Confessions (2026-12-22)
 
-The *Confessions* (`confessions/tags/<book>.json`) are tagged with no model review. Part of the Old Testament was too, until
-every book of the Bible had a parse (`bible/parse/`, 2026-12-27), which is the better guide.
+The *Confessions* were tagged this way, and part of the Old Testament, until each got a parse
+(`confessions/parse/`, `bible/parse/`), which is the better guide. No text is tagged with `--careful` now.
 
 ```sh
 node tools/tags/site_training.js /tmp/own1.jsonl      # the reviewed Contra Gentiles Book I
 node tools/tags/tagger.js train /tmp/model.json.gz /tmp/UD_Latin-{LLCT,CIRCSE}/*.conllu --site /tmp/own1.jsonl --site-times 1 --epochs 5
-node tools/tags/tagger.js tag /tmp/model.json.gz confessions /tmp/conf.jsonl
-node tools/tags/write_tags.js /tmp/conf.jsonl confessions/tags --careful
 ```
 
 The tagger now also sees punctuation, the nearest verbs, whether the next word could agree, and what the sentence

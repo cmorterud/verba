@@ -275,14 +275,14 @@ async function main() {
     assert(/clean/.test(text.split("More")[0]), `mundo: the popup says ${JSON.stringify(text.slice(0, 300))}`);
   });
 
-  await check("reader: the Confessions pick a meaning by their tags (aliud genus: \"the kind\", not \"of the knee\")", async (pg) => {
-    for (const [url, file, box, form, want] of [["confessions/5/", "confessions/tags/5.json", "#cText", "genus", "the kind"]]) {
-      const tags = pg.waitForResponse((r) => r.url().endsWith("/" + file));
+  await check("reader: the Confessions pick a meaning by their parse (aliud genus: \"the kind\", not \"of the knee\")", async (pg) => {
+    for (const [url, file, box, form, want] of [["confessions/5/", "confessions/parse/5.json", "#cText", "genus", "the kind"]]) {
+      const parse = pg.waitForResponse((r) => r.url().endsWith("/" + file));
       await pg.goto(BASE + url);
       await pg.waitForSelector(box + " .w");
       await ready(pg);
-      await (await tags).finished();
-      await pg.waitForFunction(([b, f]) => { const w = [...document.querySelectorAll(b + " .w")].find((x) => x.textContent === f); return w && tagAt(wordPlace(w)); }, [box, form]);
+      await (await parse).finished();
+      await pg.waitForFunction(([b, f]) => { const w = [...document.querySelectorAll(b + " .w")].find((x) => x.textContent === f); const x = w && sentenceOf(w); return x && x.s.popup(x.at.i).pick.pos; }, [box, form]);
       const text = await popupOf(pg, word(pg, box, form));
       assert(text.split("“")[1].startsWith(want), `${form}: the popup says ${JSON.stringify(text.slice(0, 300))}`);
     }

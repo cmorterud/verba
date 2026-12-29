@@ -2,6 +2,8 @@
 # Written walk-throughs for the Gospels (README.md, `walk`): Sonnet 5.6 writes one per verse, then Opus 5.6 checks it.
 #   sh tools/batch/walk.sh trial        40 verses first
 #   sh tools/batch/walk.sh              the rest, one Gospel at a time: John, Luke, Matthew, Mark
+#   sh tools/batch/walk.sh missing      after a full run: verses whose stored answer was refused before the rules changed.
+#                                       Reading the answers again is free; only the check is paid for (at most $5)
 # Safe to run again: a batch already sent is collected, not sent twice. No batch is sent if what has been billed plus
 # 1.5 times its estimate passes MAX_USD (default 60), so a run that reaches the limit stops after a whole Gospel.
 # MOCK=1 uses the fake API: no cost.
@@ -12,7 +14,7 @@ M="${MOCK:+--mock}"
 MAX="${MAX_USD:-60}"
 O="node tools/batch/overnight.js"
 I="node tools/batch/items/walk.js"
-case "${1:-all}" in trial) PARTS=trial ;; all) PARTS="jo lc mt mc" ;; *) echo "usage: sh tools/batch/walk.sh [trial]"; exit 1 ;; esac
+case "${1:-all}" in trial) PARTS=trial ;; all) PARTS="jo lc mt mc" ;; missing) PARTS="" ;; *) echo "usage: sh tools/batch/walk.sh [trial|missing]"; exit 1 ;; esac
 mkdir -p "$W"
 [ -n "$M" ] || [ -d tools/batch/node_modules/@anthropic-ai/sdk ] || (cd tools/batch && npm install)
 [ -s "$W/trial.json" ] || $I make "$W"
@@ -30,9 +32,10 @@ left() {
 }
 # one pass of one part: $1 job, $2 items, $3 run directory, $4 model, $5 answers
 pass() {
+  [ ! -s "$5" ] || return 0   # finished: running again would pay to retry what was refused
   [ -f "$3/overnight.json" ] || $O plan "$1" "$2" --run "$3" --model "$4"
   # a batch already sent is not sent again
-  grep -q '"id": "msgbatch' "$3/chunk-01/run.json" || $O submit "$3" --pass 1 --max-cost "$(left)" --yes $M
+  grep -q '"id": "msgbatch' "$3/chunk-01/run.json" || $O submit "$3" --pass 1 --max-cost "${CAP:-$(left)}" --yes $M
   $O collect "$3" --pass 1 --wait $M
   $O retry "$3" --yes --wait $M
   node tools/batch/batch.js finish "$3/chunk-01" --out "$5" $M
@@ -48,4 +51,17 @@ for p in $PARTS; do
   gzip -kf "$W/walk-$p.json"
   echo "Send Claude this file: $W/walk-$p.json.gz"
 done
+if [ "${1:-all}" = missing ]; then
+  for p in trial jo lc mt mc; do
+    [ -f "$W/run-$p-write/chunk-01/run.json" ] || continue
+    [ -s "$W/again-$p.json" ] && continue
+    node tools/batch/batch.js collect "$W/run-$p-write/chunk-01" --pass 1 $M
+    node tools/batch/batch.js finish "$W/run-$p-write/chunk-01" --out "$W/again-$p.json" $M
+  done
+  [ -s "$W/check-missing.json" ] || $I missing "$W" "$W/check-missing.json"
+  CAP=5 pass walkcheck "$W/check-missing.json" "$W/run-missing-check" opus "$W/walk-missing.json"
+  gzip -kf "$W/walk-missing.json"
+  echo "Send Claude this file: $W/walk-missing.json.gz"
+  exit 0
+fi
 echo "Left of the limit: $(left) dollars"

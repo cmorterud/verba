@@ -35,7 +35,12 @@ const EXAMPLE = 'Example, for "In principio erat Verbum, et Verbum erat apud Deu
 // A note that marks a word the page has no explanation for keeps the word, unmarked: not worth losing a verse over.
 const known = (note) => String(note).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, term, shown) => (Object.hasOwn(B.TERMS, term) ? m : shown || term));
 function clean(sentences) {
-  if (Array.isArray(sentences)) for (const s of sentences) for (const c of (s && s.clauses) || []) c.notes = (c.notes || []).map(known);
+  if (Array.isArray(sentences)) for (const s of sentences) for (const c of (s && s.clauses) || []) {
+    c.notes = (c.notes || []).map(known);
+    // a clause that names no word of its parent hangs on the parent's verb
+    const p = c.parent && s.clauses.find((x) => x.id === c.parent);
+    if (p && p !== c && p.words.length && !p.words.concat(c.words).includes(c.to)) c.to = (p.V || []).find((i) => p.words.includes(i)) ?? p.words[0];
+  }
   return sentences;
 }
 
