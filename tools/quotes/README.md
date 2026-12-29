@@ -49,5 +49,8 @@ About 8,800 links: 330 in the *Confessions*, 7,300 in the *Summa*, 1,200 in the 
 - Augustine quotes far more than is linked: short echoes of a few words are skipped.
 - Claude then read all 2,401 links the program made where it saw no chapter named. 29 (1.2%) were wrong:
   6 were no quote, and 23 had the wrong verse. 27 more gave the same words from another book than the one
-  the text names. All are corrected in `checked.json`. The 6,400 links where the text names the chapter
-  have only been read in part.
+  the text names. All are corrected in `checked.json`.
+- Claude read the other 6,400 or so as well, where the text names the chapter. 21 (0.3%) needed
+  correcting: 16 pointed to the wrong verse, most often a near neighbor, and 5 gave the same words from
+  another place than the one meant. Long quotes were read against their reference, short and loose ones
+  against the verse's own words.
