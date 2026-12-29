@@ -6,7 +6,7 @@ Verba aims to be usable by everyone, including people who use a keyboard instead
 
 - **Keyboard only.** Tab to a text, press Enter to look up a word, use the left and right arrow keys to move word by word, Tab to go into the popup, Escape to close it (focus returns to the text).
 - **Screen readers.** Each lookup is announced (the word, its meaning and what form it is). Buttons, switches (Cases, Gender), tabs and tables have names and states.
-- **Colors.** Text meets the 4.5:1 contrast ratio in the light and the dark theme. The case colors are never the only cue: words are also underlined, verbs are bold and shaded, and "Colors + hints" writes the case under each word.
+- **Colors.** Text meets the 4.5:1 contrast ratio in the light and the dark theme. The case colors are never the only cue: words are also underlined, verbs are bold and shaded, participles are outlined, and "Colors + hints" writes the case under each word.
 - **Zoom and small screens.** The pages reflow down to a 320 px wide screen (400% zoom) without sideways scrolling, and survive larger text spacing.
 - **Motion.** Animation and smooth scrolling are turned off if your device asks for reduced motion.
 - **Language.** Latin text is marked `lang="la"` so screen readers pronounce it as Latin.

@@ -70,6 +70,25 @@ test("sentence: a word the parse calls a noun is not colored as a verb (Mark 7:1
   assert.ok(!m.verb && m.cases.join() === "ABL", JSON.stringify(m));
 });
 
+test("sentence: a participle is flagged for its outline and keeps its case; other words are not", () => {
+  const s = para("bible", "mt", "9:9");
+  for (const [w, c] of [["sedentem", "ACC"], ["surgens", "NOM"]]) {
+    const m = s.mark(at(s, w));
+    assert.ok(m.ptc && !m.verb && m.cases.includes(c), `${w}: ${JSON.stringify(m)}`);
+  }
+  for (const w of ["hominem", "vidit", "secutus", "est", "eum"]) assert.ok(!s.mark(at(s, w)).ptc, w);
+});
+test("sentence: a participle and its esse are one verb with words in between, in the colors and the popup", () => {
+  for (const [text, book, k, w, big] of [["bible", "mt", "7:25", "fundata", "had been established"], ["bible", "jo", "7:39", "datus", "had been given"], ["bible", "1cor", "6:20", "Empti", "were bought"]]) {
+    const s = para(text, book, k), i = at(s, w), m = s.mark(i);
+    assert.ok(m.verb && m.compound && !m.cases.length, `${w}: ${JSON.stringify(m)}`);
+    assert.ok(P.popHTML(w, s.popup(i), true).includes(big), w);
+  }
+  // "the first commandment is": a noun with its own "is", not "it was commanded"
+  const s = para("bible", "mc", "12:30");
+  assert.ok(!s.mark(at(s, "mandatum")).compound);
+});
+
 test("after cum (when, since) a subjunctive is a plain verb; after cum (with) it is not", () => {
   const big = (text, word) => {
     const words = [], punct = [];
