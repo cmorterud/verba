@@ -768,6 +768,41 @@ async function main() {
     pg.problems = pg.problems.filter((p) => !/^404 for no\/such\/page|status of 404/.test(p));
   });
 
+  // the word's own line stays readable: a panel beside the text on a wide screen, above or below the line on a narrower one
+  for (const [w, h, panel] of [[1280, 720, true], [1069, 649, true], [1920, 1000, true], [820, 700, false]]) {
+    await check(`reader: the popup leaves the tapped word's line readable at ${w}x${h}`, async (pg) => {
+      await pg.setViewportSize({ width: w, height: h });
+      await pg.goto(BASE + "bible/2thes/1/");
+      await pg.waitForSelector("#rText .w");
+      await ready(pg);
+      await noSideScroll(pg, `${w}px`);
+      // the words under the popup: in the whole text (all) and in the tapped word's own line
+      const covered = () => pg.evaluate(() => {
+        const s = document.querySelector("#rText .w.sel").getBoundingClientRect(), p = document.getElementById("pop").getBoundingClientRect();
+        const hit = [...document.querySelectorAll("#rText .w")].map((x) => [x.textContent, x.getBoundingClientRect()]).filter(([, r]) => r.right > p.left && r.left < p.right && r.bottom > p.top && r.top < p.bottom);
+        return { all: hit.length, line: hit.filter(([, r]) => Math.abs(r.top - s.top) < 8).map(([t]) => t), x: s.left, y: s.top + scrollY };
+      });
+      for (const mode of ["", "h"]) {
+        await pg.evaluate((m) => document.querySelector(`#vRead [data-mkmode="${m}"]`).click(), mode);
+        for (const i of [2, 30, 45, 80, 120]) {
+          const el = pg.locator("#rText .w").nth(i);
+          await el.scrollIntoViewIfNeeded();
+          const was = await el.evaluate((e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY }; });
+          await popupOf(pg, el);
+          for (const grown of [false, true]) {
+            // (what the scan's pictures do when they arrive: the open popup gets taller)
+            if (grown) await pg.evaluate(() => { document.getElementById("pop").insertAdjacentHTML("beforeend", '<div style="height:300px"></div>'); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); });
+            const c = await covered();
+            assert(!c.line.length, `word ${i}${grown ? ", after the popup grew" : ""}: its line is covered at ${c.line.join(", ")}`);
+            if (panel) assert(!c.all && Math.abs(c.x - was.x) < 1 && Math.abs(c.y - was.y) < 1, `word ${i}: the panel covers ${c.all} words, or the text moved`);
+          }
+          await popupOnScreen(pg);
+          await pg.click("#pop [data-popclose]");
+        }
+      }
+    });
+  }
+
   const version = browser.version();
   await browser.close();
   server.close();
