@@ -41,3 +41,10 @@ test("apply adds new verses and keeps the ones already written", () => {
   assert.strictEqual(I.apply([f], root), 1);
   assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(dir, "jo.json"), "utf8")), { "1:1": ["old"], "2:1": ["new"] });
 });
+
+test("a grammar word with no explanation is kept as plain text", () => {
+  const list = asAnswer(written["1:1"]), it = { sentences: written["1:1"].map((s) => s.w) };
+  list[0].clauses[0].notes = ["[[aorist]], [[aorist|that tense]], [[ablative]] and [[perfect|had]]."];
+  const a = J.walk.validate({ sentences: list }, it);
+  assert.deepStrictEqual(a.sentences[0].clauses[0].notes, ["aorist, that tense, [[ablative]] and [[perfect|had]]."]);
+});
