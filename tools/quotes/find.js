@@ -210,9 +210,36 @@ function aquinasIdf() {
   return (aquinas = (f) => Math.log(n / (df.get(f) || 1)));
 }
 
+// ---------- read and corrected ----------
+// Labels that were read beside their verse and were wrong (checked.json): { at: "<text>/<chapter>:<data-k>",
+// says: the quoted words, was: the verse found, verse: the right one, or null for no quote }.
+const CHECKED = new Map();
+for (const e of readJSON("tools/quotes/checked.json")) CHECKED.set(e.at, [...(CHECKED.get(e.at) || []), e]);
+// where an entry's words stand in a paragraph: [first, last], or null when the text has changed since
+function placeOf(q, says) {
+  const s = words(says).map((x) => x.f);
+  for (let i = 0; i + s.length <= q.length; i++) if (s.every((f, k) => q[i + k].f === f)) return [i, i + s.length - 1];
+  return null;
+}
+function corrected(bible, q, found, at) {
+  for (const e of CHECKED.get(at) || []) {
+    const span = placeOf(q, e.says);
+    if (!span) continue;
+    found = found.filter((f) => f.to < span[0] || f.from > span[1]);
+    if (!e.verse) continue;
+    const [, chapter, first, last] = e.verse.match(/^(\S+ \d+):(\d+)(?:-(\d+))?$/);
+    const ch = bible.chapters.get(chapter), vs = [...ch.text.keys()].filter((v) => v >= +first && v <= +(last || first));
+    const lo = ch.tok.findIndex((t) => t.v === vs[0]), hi = ch.tok.findLastIndex((t) => t.v === vs[vs.length - 1]) + 1;
+    const m = align(bible, q, span[0], span[1] + 1, ch, lo, hi) || { pairs: [], n: 0, exact: 0, density: 0 };
+    // (word for word only if the match is the whole of the quoted words)
+    found.push({ from: span[0], to: span[1], chapter, vs, m: { ...m, density: m.n === span[1] - span[0] + 1 ? m.density : 0 }, cited: false });
+  }
+  return found.sort((a, b) => a.from - b.from);
+}
+
 // ---------- one paragraph ----------
 // -> [{ from, to (word indexes), chapter, vs (verses), m, cited }], not overlapping
-function paragraph(bible, text, { hebrewPsalms = false, noCitations = false, ownIdf = null } = {}) {
+function paragraph(bible, text, { hebrewPsalms = false, noCitations = false, ownIdf = null, at = null } = {}) {
   const q = words(text), found = [];
   const cites = noCitations ? [] : citations(text, hebrewPsalms);
   // the words of the citations themselves are no part of a quote
@@ -274,9 +301,9 @@ function paragraph(bible, text, { hebrewPsalms = false, noCitations = false, own
   found.sort((a, b) => b.cited - a.cited || b.m.score - a.m.score);
   const kept = [];
   for (const f of found) if (!kept.some((k) => overlap(k, f))) kept.push(f);
-  return kept.sort((a, b) => a.m.from - b.m.from).map((f) => ({
+  return corrected(bible, q, kept.map((f) => ({
     from: f.m.from, to: f.m.to, chapter: f.chapter, vs: versesOf(bible.chapters.get(f.chapter), f.m), m: f.m, cited: f.cited,
-  }));
+  })), at);
 }
 
 // ---------- the texts ----------
@@ -298,10 +325,11 @@ const TEXTS = ["confessions", "summa", "scg"];
 // ---------- what the page is given ----------
 // One chapter's file: { q: { data-k: [[from, to, n]] }, v: [verse] }, n an index into v:
 // [book id, chapter, first verse, English name and place, Latin, English, matched word indexes, word for word]
-function chapterFile(bible, english, paras, opts) {
+// at: "<text>/<chapter>", for the corrections in checked.json
+function chapterFile(bible, english, paras, opts, at) {
   const q = {}, v = [], seen = new Map();
   for (const [k, text] of paras) {
-    for (const f of paragraph(bible, text, opts)) {
+    for (const f of paragraph(bible, text, { ...opts, at: `${at}:${k}` })) {
       const ch = bible.chapters.get(f.chapter);
       const hit = new Set(f.m.pairs.map((p) => ch.tok[p.j].v + " " + ch.tok[p.j].k)), matched = [];
       let n = 0;
@@ -336,7 +364,7 @@ function write(out, log = () => {}) {
     fs.mkdirSync(dir, { recursive: true });
     let links = 0;
     for (const ch of chapters(text)) {
-      const data = chapterFile(bible, english, ch.paras, optsFor(text));
+      const data = chapterFile(bible, english, ch.paras, optsFor(text), `${text}/${ch.file}`);
       if (!data) continue;
       links += Object.values(data.q).reduce((s, a) => s + a.length, 0);
       list.push(ch.file);
@@ -347,7 +375,7 @@ function write(out, log = () => {}) {
   }
 }
 
-module.exports = { fold, words, loadBible, citations, paragraph, chapters, chapterFile, english, optsFor, write, TEXTS };
+module.exports = { fold, words, loadBible, citations, paragraph, chapters, chapterFile, english, optsFor, placeOf, write, TEXTS };
 if (require.main === module) {
   if (!process.argv[2]) { console.error("usage: node tools/quotes/find.js <out dir>"); process.exit(2); }
   write(process.argv[2], console.error);
