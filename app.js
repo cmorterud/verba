@@ -93,6 +93,7 @@ function showView(v, sub) {
   $("status").hidden = v !== "dict";
   document.querySelectorAll(".tabs button").forEach((b) => (b.dataset.view === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
   showTab();
+  VerbaApp.update();
   // the readers need no dictionary until a word is tapped
   if (reader) return reader.draw(sub);
   if (v === "cards") return VerbaCardsView();
@@ -120,6 +121,7 @@ const routeOf = (u) => (u.origin === ROOT.origin && u.pathname.startsWith(ROOT.p
 const currentRoute = () => routeOf(location);
 const firstTitle = document.title;
 let lastRoute = currentRoute();
+const firstRoute = lastRoute;
 // Count a view opened inside the app (if GoatCounter loaded; blockers are fine). visits.js says what is
 // sent: never a word someone looked up.
 const visitPath = () => VerbaVisits.path(location.pathname.slice(ROOT.pathname.length), location.hash);
@@ -143,6 +145,7 @@ function setHash(name, push) {
   try {
     if (push) { saveScroll(); history.pushState({}, "", url); }
     else history.replaceState(history.state, "", url);
+    VerbaApp.update();
     countView(push && !fromTyping ? 0 : 1500);
   } catch (e) { try { location.href = url; } catch (_) {} }
 }
@@ -387,6 +390,7 @@ const readers = VerbaReader.TEXTS.map((t) => VerbaReader.create(t, {
   isOpen: (v) => view === v,
   prepare: (text) => (text === "bible" ? loadUnknown() : null),
   drawn: (r) => {
+    VerbaApp.update();
     if (ENGLISH[r.text] && (r.text !== "summa" || VerbaSite.summaHasEnglish(r.b))) addEnglishButtons(r);
     if (r.text !== "bible" && r.text !== "confessions") loadTags(r.text, r.key()); // (the Bible and the Confessions have a parse instead: loadBreakdowns)
     const shown = r.key();
@@ -823,7 +827,7 @@ function agreementShow(span, pop) {
 // sheet would cover the tapped word, and then it moves only far enough to show the word just above it.
 function clearOfPop(span, pop) {
   const r = span.getBoundingClientRect();
-  const by = Math.min(r.bottom + 12 - (window.innerHeight - pop.offsetHeight), r.top - 12);
+  const by = Math.min(r.bottom + 12 - (window.innerHeight - pop.offsetHeight), r.top - 12 - VerbaApp.barHeight());
   if (by > 0) window.scrollBy({ top: by, behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
 // The sheet can grow after it opens (the scan's lines arrive, a part is unfolded): check the word again.
@@ -857,7 +861,7 @@ function placePop() {
   const line = lineOf(selW), host = pop.offsetParent ? pop.offsetParent.getBoundingClientRect() : { left: 0, top: 0 };
   if (!popUp) {
     st.maxHeight = "";
-    const below = window.innerHeight - line.bottom - 16, over = line.top - 16;
+    const below = window.innerHeight - line.bottom - 16, over = line.top - 16 - VerbaApp.barHeight();
     const above = pop.offsetHeight > below && over > below;
     popUp = { above, room: Math.max(160, above ? over : below) };
     st.maxHeight = Math.min(520, popUp.room) + "px";
@@ -868,7 +872,7 @@ function placePop() {
 }
 // The panel starts under the page's header, and moves up as the header scrolls away.
 function panelTop() {
-  const top = Math.max(16, Math.round(document.querySelector("header").getBoundingClientRect().bottom) + 12);
+  const top = Math.max(16 + VerbaApp.barHeight(), Math.round(document.querySelector("header").getBoundingClientRect().bottom) + 12);
   $("pop").style.setProperty("--ptop", top + "px");
 }
 window.addEventListener("scroll", () => { if (PANEL.matches && !$("pop").hidden) panelTop(); }, { passive: true });
@@ -1028,7 +1032,10 @@ document.addEventListener("click", (ev) => {
     else if (v === "end") setHash($("eq").value ? "endings-" + slugWord($("eq").value) : "endings", true);
     const back = (reader && reader.sec) || undefined;
     Promise.resolve(showView(v, back)).then(() => { if (back === undefined) window.scrollTo({ top: 0 }); });
-    if (v === "dict") run($("q").value, true);
+    if (v === "dict") {
+      if (!$("q").value.trim()) setHash("", true); // an empty box has an address too, so that Back returns here
+      run($("q").value, true);
+    }
     if (tv.hasAttribute("data-focus")) { $("q").focus(); $("q").select(); }
     return;
   }
@@ -1091,11 +1098,13 @@ document.addEventListener("click", (ev) => {
       if (u.href === location.href) return fromHash(true);
       saveScroll();
       history.pushState({}, "", u.href);
+      VerbaApp.update();
       fromHash();
       if (!u.hash) window.scrollTo({ top: 0 }); // a new chapter opens at its top
       countView(0);
       return;
     }
+    if (u.origin === ROOT.origin) saveScroll(); // a page of its own (a lesson, a list): Back returns to this place
   }
   const e2 = ev.target.closest("[data-en]");
   if (e2) { setMode("en"); $("q").value = e2.dataset.en; return run(e2.dataset.en, true); }
@@ -1115,8 +1124,8 @@ function fromHash(force) {
   if (h === null) {
     // a generated page the app does not draw itself (e.g. the list of books): show it, or load it again
     // after Back from a view drawn here
-    if ($("vPage")) showView("page");
-    else location.reload();
+    if (!$("vPage")) location.reload();
+    else { showView("page"); if (history.state && typeof history.state.y === "number") window.scrollTo({ top: history.state.y }); }
     return true;
   }
   if (force !== true && h === lastRoute) return true;
@@ -1183,11 +1192,13 @@ async function load() {
       if (view === "dict") run(pending || $("q").value, true);
     } else if (!fromHash(true)) {
       if (pending) run(pending, true);
+      else if (firstRoute !== "") run($("q").value, true); // came to the empty box from another page
       else { $("q").value = "estis"; run("estis", false); document.title = firstTitle; }
     }
     $("q").focus({ preventScroll: true });
   } catch (err) {
-    $("status").textContent = "The dictionary could not load (" + err.message + "). Try reloading the page.";
+    $("status").innerHTML = `The dictionary could not load (${esc(err.message)}). <button type="button" class="more">Try again</button>`;
+    $("status").querySelector("button").addEventListener("click", () => location.reload());
   }
 }
 // The dictionary (4 MB) loads at once for the dictionary's views. A reading page, or a generated word

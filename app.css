@@ -501,3 +501,18 @@ header .intro a{color:#fff;font-weight:600;white-space:nowrap}
   main:has(.wrap>:not([hidden])>.rtext)>.wrap{max-width:var(--rw);margin-left:var(--rm)}
   #pop{position:fixed;left:calc(max(16px,env(safe-area-inset-left)) + var(--rm,0px) + var(--rw,100vw - 452px) + 20px);top:var(--ptop,16px);width:380px;max-height:calc(100vh - var(--ptop,16px) - 16px)}
 }
+/* opened from the Home Screen, as an app (homescreen.js): a bar that stays at the top, with Back and Share */
+.appbar{position:fixed;z-index:15;top:0;left:0;right:0;display:flex;align-items:center;gap:4px;height:calc(48px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));background:var(--red);color:#fff;border-bottom:1px solid #ffffff40}
+.appbar button,.appbar a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 6px;border:0;border-radius:10px;background:none;color:#fff;font-weight:600;text-decoration:none}
+.appbar .abback{padding:0 10px 0 2px}
+.appbar :focus-visible{outline-color:#fff;outline-offset:-3px}
+.appbar [hidden]{display:none}
+.appbar .abtitle{flex:1 1 0;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.app body{padding-top:calc(48px + env(safe-area-inset-top))}
+.app{scroll-padding-top:calc(56px + env(safe-area-inset-top))}
+/* the bar has the page's name and the search button, so the header is just the tabs */
+.app .tsearch,.app header:has(#dictCtl[hidden]) .tsearch{display:none}
+.app header:has(#dictCtl[hidden]){padding-top:0}
+.app header:has(#dictCtl[hidden]) .tabs{margin-top:0}
+.app header:has(#dictCtl[hidden]) :is(h1,.brand){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{.appbar{display:none}.app body{padding-top:0}}

@@ -58,6 +58,10 @@ const STATES = [
     await pg.locator("#rText .w").nth(5).click(); await pg.waitForSelector("#pop .pbd");
     await pg.click("#pop .pbd"); await pg.click(".bd .bdall"); await pg.waitForSelector(".bd .bdt");
   }],
+  ["Bible, opened from the Home Screen", "bible/jo/1/", async (pg) => {
+    await pg.addInitScript(() => { Object.defineProperty(navigator, "standalone", { get: () => true }); navigator.share = () => Promise.resolve(); });
+    await pg.reload(); await pg.waitForSelector(".appbar"); await pg.click("#rNext"); await pg.waitForSelector(".abback:not([hidden])");
+  }],
   ["Confessions", "confessions/1/", null],
   ["Confessions: another edition's words", "confessions/8/", async (pg) => { await pg.locator("#cText .vref").first().click(); await pg.click("#cText .qbox summary"); }],
   ["Prayers: a hymn, with its English", "prayers/veni-creator/", async (pg) => { for (const s of await pg.locator("#vPrayers summary").all()) await s.click(); }],

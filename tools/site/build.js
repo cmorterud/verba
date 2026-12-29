@@ -40,7 +40,7 @@ const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8
 // ---------- the app's files ----------
 // Everything the page loads. (bible/ and confessions/ also hold scan/, the maps from each word to
 // its place on the printed page.)
-const APP_FILES = ["app.css", "app.js", "site.js", "visits.js", "lookup.js", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "sentence.js", "popup.js", "scanmap.js", "quotes.js", "variants.js", "variants.json", "reader.js", "marks.js", "cards.js", "start.js", "engine.js", "english.js", "grammar.js", "verbcharts.js",
+const APP_FILES = ["app.css", "app.js", "site.js", "visits.js", "lookup.js", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "sentence.js", "popup.js", "scanmap.js", "quotes.js", "variants.js", "variants.json", "reader.js", "homescreen.js", "marks.js", "cards.js", "start.js", "engine.js", "english.js", "grammar.js", "verbcharts.js",
   "data.json", "vulgate-check.json", "wordlist.json", "readpath.json", "examples.json", "verse-meanings.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "prayers", "summa", "scg"];
 
 // ---------- the page template: index.html ----------
@@ -106,6 +106,9 @@ ${ld}
   if (a < 0 || b < a) throw new Error("index.html: no <!-- seo --> block");
   return html.slice(0, a) + block + html.slice(b + "<!-- /seo -->".length);
 }
+// index.html's script that takes the Home Screen app to its last page: the front page's alone
+const RESUME = /<script id="resume">[\s\S]*?<\/script>\n/;
+if (!RESUME.test(template)) throw new Error('index.html: no <script id="resume">');
 // show one view, as the app's showView would
 function showView(html, v) {
   html = swap(html, '<div id="vDict">', v === "dict" ? '<div id="vDict">' : '<div id="vDict" hidden>');
@@ -122,6 +125,7 @@ function showView(html, v) {
   html = swap(html, '<button type="button" data-view="dict" aria-current="page">', '<button type="button" data-view="dict">');
   if (tab) html = swap(html, `<button type="button" data-view="${tab}">`, `<button type="button" data-view="${tab}" aria-current="page">`);
   // the page's own heading is its h1; the site's name links home
+  html = html.replace(RESUME, "");
   html = swap(html, "<h1>Verba</h1>", '<p class="brand"><a href="./">Verba</a></p>');
   return emptyHidden(html);
 }
