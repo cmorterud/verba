@@ -40,7 +40,7 @@ const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8
 // ---------- the app's files ----------
 // Everything the page loads. (bible/ and confessions/ also hold scan/, the maps from each word to
 // its place on the printed page.)
-const APP_FILES = ["app.css", "app.js", "site.js", "visits.js", "lookup.js", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "sentence.js", "popup.js", "scanmap.js", "reader.js", "marks.js", "cards.js", "start.js", "engine.js", "english.js", "grammar.js", "verbcharts.js",
+const APP_FILES = ["app.css", "app.js", "site.js", "visits.js", "lookup.js", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "sentence.js", "popup.js", "scanmap.js", "quotes.js", "reader.js", "marks.js", "cards.js", "start.js", "engine.js", "english.js", "grammar.js", "verbcharts.js",
   "data.json", "vulgate-check.json", "wordlist.json", "readpath.json", "examples.json", "verse-meanings.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "prayers", "summa", "scg"];
 
 // ---------- the page template: index.html ----------
@@ -263,6 +263,8 @@ function main() {
   fs.mkdirSync(OUT, { recursive: true });
   for (const f of APP_FILES) fs.cpSync(path.join(ROOT, f), path.join(OUT, f), { recursive: true });
   packMaps();
+  // the Bible quotations in the Confessions and the Summas, found afresh from the texts as they are
+  require("../quotes/find.js").write(OUT, (m) => console.error(m));
   fs.writeFileSync(path.join(OUT, "views.js"), VIEWS_JS);
   fs.writeFileSync(path.join(OUT, "index.html"), page.home());
   fs.writeFileSync(path.join(OUT, "404.html"), notFound());

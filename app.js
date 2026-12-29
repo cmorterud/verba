@@ -389,6 +389,8 @@ const readers = VerbaReader.TEXTS.map((t) => VerbaReader.create(t, {
   drawn: (r) => {
     if (ENGLISH[r.text] && (r.text !== "summa" || VerbaSite.summaHasEnglish(r.b))) addEnglishButtons(r);
     if (r.text !== "bible") loadTags(r.text, r.key()); // (every book of the Bible has a parse instead: loadBreakdowns)
+    const shown = r.key();
+    VerbaQuotes.show(r.box, r.text, shown, getJSON, () => r.key() === shown);
     if (r.text === "bible") { loadBreakdowns("bible", r.b); VerbaStart.foot(r.key()); }
     if (r.text === "scg" || r.text === "prayers") loadBreakdowns(r.text, r.key());
   },
@@ -524,7 +526,7 @@ function paraWords(para) {
   let last = -1;
   for (let n; (n = walk.nextNode());) {
     const el = n.parentElement;
-    if (el.closest(".bd, .vn, .lbl, .enb")) { if (last >= 0) gap[last] = true; continue; }
+    if (el.closest(".bd, .vn, .lbl, .enb, .qbox")) { if (last >= 0) gap[last] = true; continue; }
     const w = el.closest(".w");
     if (w) last = ws.indexOf(w);
     else if (last >= 0) {
@@ -660,7 +662,7 @@ function contextOf(span) {
   const para = span.closest("[data-k]:not(.w)"), walk = document.createTreeWalker(para, NodeFilter.SHOW_TEXT);
   let t = "", a = 0, b = 0;
   for (let n; (n = walk.nextNode());) {
-    if (n.parentElement.closest(".bd, .vn, .lbl, .enb")) continue;
+    if (n.parentElement.closest(".bd, .vn, .lbl, .enb, .qbox")) continue;
     if (span.contains(n)) { if (!b) a = t.length; b = (t + n.textContent).length; }
     t += n.textContent;
   }
@@ -1002,6 +1004,10 @@ document.addEventListener("click", (ev) => {
   if (!$("tip").hidden && !ev.target.closest("#tip")) hideTip(true);
   const wd = ev.target.closest(".rtext .w");
   if (wd) { ev.stopPropagation(); if (selW === wd) return closePop(); return openPop(wd); }
+  // a Bible quote's label, and the Close under the verse it opens
+  const qref = ev.target.closest(".qref"), qclose = !qref && ev.target.closest(".qclose");
+  if (qref) { closePop(); return VerbaQuotes.toggle(VerbaSite, qref); }
+  if (qclose) return VerbaQuotes.close(qclose.closest(".qbox")).focus();
   const enb = ev.target.closest(".enb");
   if (enb) return toggleEnglish(enb);
   const sv = ev.target.closest("[data-save]");
