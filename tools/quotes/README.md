@@ -25,6 +25,15 @@ Words are compared with the spelling differences between the printed books taken
 
 A doubtful match is left out. A learner can't tell a wrong link from a right one.
 
+## Labels corrected by hand
+
+`checked.json` lists the labels that were read beside their verse and were wrong: where (`at`), the
+quoted words (`says`), the verse the program found (`was`), and the right verse (`verse`, or `null` for
+no quote). Where the text names a place and that verse does say it, the label goes there, even if
+another book has it in closer words (*Levit. xix, Sancti eritis*: Leviticus, not 1 Peter).
+
+If a correction to a text changes the quoted words, `tests/quotes.test.js` says which entry to copy again.
+
 ## How good it is (December 2026)
 
 About 8,800 links: 330 in the *Confessions*, 7,300 in the *Summa*, 1,200 in the *Contra Gentiles*.
@@ -38,3 +47,7 @@ About 8,800 links: 330 in the *Confessions*, 7,300 in the *Summa*, 1,200 in the 
 - The 1837 *Confessions* prints the editor's own references in the text. Of 170 of them, 133
   (78%) have a link. The rest are mostly loose allusions, or an older Latin translation.
 - Augustine quotes far more than is linked: short echoes of a few words are skipped.
+- Claude then read all 2,401 links the program made where it saw no chapter named. 29 (1.2%) were wrong:
+  6 were no quote, and 23 had the wrong verse. 27 more gave the same words from another book than the one
+  the text names. All are corrected in `checked.json`. The 6,400 links where the text names the chapter
+  have only been read in part.

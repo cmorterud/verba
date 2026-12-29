@@ -47,6 +47,20 @@ test("two verses with the same words: the Psalm", () => {
   assert.deepStrictEqual(places("habent et equus et mulus, quibus non est intellectus, quia est eadem vis"), ["ps 31:9"]);
 });
 
+test("labels read and found wrong are corrected (tools/quotes/checked.json)", () => {
+  const checked = require("../tools/quotes/checked.json"), paras = new Map();
+  for (const t of Q.TEXTS) for (const ch of Q.chapters(t)) for (const [k, x] of ch.paras) paras.set(`${t}/${ch.file}:${k}`, [t, x]);
+  const opts = Object.fromEntries(Q.TEXTS.map((t) => [t, Q.optsFor(t)]));
+  for (const e of checked) {
+    const [t, text] = paras.get(e.at) || [];
+    const span = text && Q.placeOf(Q.words(text), e.says);
+    assert.ok(span, `${e.at} no longer says "${e.says}": copy its words again, or remove the entry if the label is right now`);
+    const here = Q.paragraph(bible, text, { ...opts[t], at: e.at }).filter((f) => f.from <= span[1] && f.to >= span[0]);
+    const range = (f) => f.chapter + ":" + f.vs[0] + (f.vs.length > 1 ? "-" + f.vs[f.vs.length - 1] : "");
+    assert.deepStrictEqual(here.map(range), e.verse ? [e.verse] : [], e.at);
+  }
+});
+
 test("the words are counted as the reader counts them", () => {
   assert.deepStrictEqual(Q.words("<He> Dic (Ps. 35, 3.) sic").map((w) => w.w), ["Dic", "Ps", "sic"]);
 });
