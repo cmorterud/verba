@@ -4956,6 +4956,19 @@
   "by": "Claude Haiku 5.5 (read from the page image)"
  },
  {
+  "leaf": 53,
+  "bbox": [
+   1168,
+   2219,
+   1390,
+   2262
+  ],
+  "ocr": "memorimea,",
+  "reading": "memoria mea,",
+  "note": "the a ends the line and is printed faintly; mea begins the next page",
+  "by": "Claude (read from the page image)"
+ },
+ {
   "leaf": 54,
   "bbox": [
    626,
