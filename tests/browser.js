@@ -214,6 +214,10 @@ async function main() {
     // the underline color is set
     const kg = await pg.locator('#rText [data-k="1:1"] .w').nth(10).evaluate((el) => el.style.getPropertyValue("--kg"));
     assert(/var\(--k-NOM\)/.test(kg), `Deus has no nominative underline: ${kg}`);
+    // John 1:9 hominem venientem: the participle has an outline and its case color; a noun has no outline
+    const edge = (w) => pg.locator('#rText [data-k="1:9"] .w', { hasText: w }).first().evaluate((el) => [el.dataset.k, getComputedStyle(el.querySelector(".wt")).boxShadow]);
+    const [pk, pe] = await edge("venientem"), [, ne] = await edge("hominem");
+    assert(pk && pk !== "VERB" && pe !== "none" && ne === "none", `venientem: ${pk}, ${pe}; hominem: ${ne}`);
     await pg.click('#vRead [data-mkmode="h"]');
     assert(await pg.evaluate(() => document.documentElement.classList.contains("mk-h")), "hints don't switch on");
     const hints = await pg.$$eval("#rText .w[data-h]", (els) => els.map((e) => e.dataset.h));

@@ -1,7 +1,7 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // Grammar marks in the readers: a switch above each text (off by default) colors every noun,
 // adjective, pronoun and participle by its case, and can write a short hint under the word
-// ("abl sg f · 1st": case, number, gender, declension). Where a verse has a model's parse, or the rules
+// ("abl sg f · 1st": case, number, gender, declension). A participle also gets an outline in the verbs' color. Where a verse has a model's parse, or the rules
 // find the verb and its subject and object (casectx.js), the sentence settles the case; a form that
 // could still be several cases (rosae: gen/dat sg, nom pl) gets a striped underline of each case's
 // color and a hint naming them all. The marks come from the same lookup as the word popup.
@@ -74,7 +74,7 @@
     else if (pos === "NUM") d = "num";
     // ego, tu, nos, vos, se: personal pronouns name people, they do not take a noun's gender
     const pers = pos === "PRON" && e.a && /^(PERS|REFLEX)$/.test(e.a.kind);
-    return { c: a.case, n: a.num === "S" ? "sg" : a.num === "P" ? "pl" : "", g: genders, d, p: pos, pers: !!pers };
+    return { ...(pos === "VPAR" && !a.gerund ? { ptc: true } : {}), c: a.case, n: a.num === "S" ? "sg" : a.num === "P" ? "pl" : "", g: genders, d, p: pos, pers: !!pers };
   }
 
   // The sentence's answer (casectx.js) for this word, { c: ["DAT"], n: ["S"] }: drop the readings it rules out,
@@ -205,7 +205,8 @@
     // "\u00a0· ": a line of the hint may break after the dot, never before it
     if (sameG && gs[0]) hint += "\u00a0· " + gs[0];
     if (decls.length) hint += "\u00a0· " + decls.join(", ");
-    return { cases, hint, ...genderOf(rs) };
+    // a participle is a verb used as an adjective: it keeps its case color and gets the verbs' color as an outline
+    return { cases, hint, ...(rs.every((r) => r.ptc) ? { ptc: true } : {}), ...genderOf(rs) };
   }
   // Gender, for the optional Gender switch. g: the badge ("f", "f/n"), none when the word fits all
   // three; agr: true for an adjective, pronoun or participle, which takes the gender of a noun;
@@ -282,7 +283,7 @@
     return "linear-gradient(90deg," + cases.map((c, i) => `var(--k-${c}) ${(i * w).toFixed(1)}% ${((i + 1) * w).toFixed(1)}%`).join(",") + ")";
   }
   function unmark(el) {
-    delete el.dataset.mk; delete el.dataset.h; delete el.dataset.k; delete el.dataset.g; delete el.dataset.agr; const wt = el.querySelector(":scope>.wt"); if (wt) delete wt.dataset.g;
+    delete el.dataset.mk; delete el.dataset.h; delete el.dataset.k; delete el.dataset.g; delete el.dataset.agr; delete el.dataset.ptc; const wt = el.querySelector(":scope>.wt"); if (wt) delete wt.dataset.g;
     el.style.removeProperty("--kg");
   }
   function markOne(el) {
@@ -305,6 +306,7 @@
       if (el.childNodes.length === 1 && el.firstChild.nodeType === 3) { const t = document.createElement("span"); t.className = "wt"; t.textContent = w; el.replaceChildren(t); }
       el.dataset.k = d.cases.length === 1 ? d.cases[0] : "many";
       if (d.g && el.firstChild.className === "wt") el.firstChild.dataset.g = d.g; // (the CSS badge reads it from the inner span)
+      if (d.ptc) el.dataset.ptc = "1";
       el.style.setProperty("--kg", stripes(d.cases));
     }
   }
@@ -335,7 +337,7 @@
       [["", "Off"], ["1", "On"]].map(([m, t]) => `<button type="button" data-mkgender="${m}" aria-pressed="${(m === "1") === gmode}">${t}</button>`).join("") +
       `</span><button type="button" class="term mkwhat" data-term="cases" aria-expanded="false">What are these?</button><span class="mkbar" role="group" aria-label="Grammar marks"><span class="mklbl">Cases:</span>` +
       [["", "Off"], ["c", "Colors"], ["h", "Colors + hints"]].map(([m, t]) => `<button type="button" data-mkmode="${m}" aria-pressed="${m === mode}">${t}</button>`).join("") +
-      `</span><span class="mklegend">${legend}<span class="mkkey mkverb">verb</span><span class="mkkey mkmany">striped: could be any of these</span></span>`;
+      `</span><span class="mklegend">${legend}<span class="mkkey mkverb">verb</span><span class="mkkey mkptc" title="a verb used like an adjective: sedentem, “sitting”">participle</span><span class="mkkey mkmany">striped: could be any of these</span></span>`;
   }
   function setMode(m) {
     mode = m;

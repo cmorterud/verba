@@ -27,6 +27,7 @@ const Breakdown = need("VerbaBreakdown", "./breakdown.js");
 const Ctx = need("VerbaCaseCtx", "./casectx.js");
 const Job = need("VerbaJob", "./job.js");
 const Tags = need("VerbaTags", "./tags.js");
+const Lookup = need("VerbaLookup", "./lookup.js");
 
 // After "cum" meaning "when" or "since", Latin puts the verb in the subjunctive and English does not: cum
 // audisset is "when he had heard", not "he would have heard". A verb is after such a cum where the parse says
@@ -96,6 +97,17 @@ function read(en, { words, punct, gap = punct, pieces, tags, markTags }) {
     }
   }
 
+  // the form of esse the parse hangs on word i from further off, or "" (marks.js and popup.js then see
+  // if the two make a verb: a perfect participle, in the nominative, of the same number). Only "aux": the
+  // parse's "cop" is a noun or adjective with its own "is" (primum mandatum est, "it is the first commandment")
+  function splitEsse(i) {
+    const p = piece[i];
+    if (!p) return "";
+    const lo = p.w[0], me = i - lo, esse = (k) => Lookup.isEsse(words[lo + k]);
+    const mine = p.t.map((x, k) => k).filter((k) => p.t[k][0] === me && /^aux/.test(p.t[k][1]) && esse(k));
+    // (one beside it is the usual pair, found without the parse)
+    return mine.length === 1 && Math.abs(mine[0] - me) > 1 ? words[lo + mine[0]] : "";
+  }
   // the words just after and before, with nothing between them; .before: the one before that
   // ("facta sunt" is one verb; in "facta sunt intellecta" sunt goes with facta)
   function neighbors(i) {
@@ -103,6 +115,9 @@ function read(en, { words, punct, gap = punct, pieces, tags, markTags }) {
     if (Tags.isSure(tags[i]) && Tags.named(tags[i]).split("|")[1] !== "VPAR") return null;
     const nb = [i + 1 < n && !gap[i] ? words[i + 1] : "", i > 0 && !gap[i - 1] ? words[i - 1] : ""];
     nb.before = nb[1] && i > 1 && !gap[i - 2] ? words[i - 2] : "";
+    // "fundata enim erat": one verb with a word in between. The parse says which form of esse belongs to the participle
+    const far = splitEsse(i);
+    if (far) nb[0] = far;
     return nb;
   }
   const marks = new Array(n);
