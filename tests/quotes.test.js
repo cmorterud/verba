@@ -30,6 +30,23 @@ test("ordinary words are not a quote", () => {
   assert.deepStrictEqual(places("Domine Deus meus, quid sum ego?"), []);
 });
 
+test("Aquinas's own everyday phrases are not quotes, though a verse has the same words", () => {
+  const opts = Q.optsFor("summa");
+  assert.deepStrictEqual(places("actus voluntatis recipit bonitatem non solum ex obiecto, sed etiam ex fine.", opts), []);
+  assert.deepStrictEqual(places("puta ignem aut aerem aut aliquid huiusmodi.", opts), []);
+  assert.deepStrictEqual(places("Nulli autem dubium est quin pro aeterno peccato aeterna poena debeatur.", opts), []);
+  assert.deepStrictEqual(places("ita ille qui cadit: Sacrificium Deo spiritus contribulatus.", opts), ["ps 50:19"]);
+});
+
+test("Psalmi is a name, not Psalm 1", () => {
+  assert.deepStrictEqual(Q.citations("secundum illud Psalmi: Omnia quaecumque voluit Dominus, fecit."), []);
+  assert.strictEqual(Q.citations("ut dicitur Rom.v, et Marci XIV").length, 2);
+});
+
+test("two verses with the same words: the Psalm", () => {
+  assert.deepStrictEqual(places("habent et equus et mulus, quibus non est intellectus, quia est eadem vis"), ["ps 31:9"]);
+});
+
 test("the words are counted as the reader counts them", () => {
   assert.deepStrictEqual(Q.words("<He> Dic (Ps. 35, 3.) sic").map((w) => w.w), ["Dic", "Ps", "sic"]);
 });

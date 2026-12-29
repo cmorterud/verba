@@ -163,7 +163,8 @@ function roman(w) {
   if (!/^c{0,2}(xc|xl|l?x{0,4})(ix|iv|v?i{0,4})$/.test(s) || !s) return /^\d+$/.test(w) ? +w : 0;
   return [...s].reduce((n, c, i) => n + (ROMAN[s[i + 1]] > ROMAN[c] ? -ROMAN[c] : ROMAN[c]), 0);
 }
-const CITE = /(?<![\p{L}])(?:(IV|III|II|I|[1-4]) *\.? +)?(?:(?:ad|Ad) +)?(\p{Lu}\p{Ll}+)\.?,? *([ivxlcIVXLC]{1,8}|\d{1,3})(?![\p{L}\d])/gu;
+const CITE = /(?<![\p{L}])(?:(IV|III|II|I|[1-4]) *\.? +)?(?:(?:ad|Ad) +)?(\p{Lu}\p{Ll}+)(?:\.,? *|,? +)([ivxlcIVXLC]{1,8}|\d{1,3})(?![\p{L}\d])/gu;
+// (a stop or a space must part the two, or "Psalmi" is read as Psalm 1)
 // Every "name chapter" in a paragraph: { at, end (string offsets), chapters: ["mt 20", ...] }
 function citations(text, hebrewPsalms) {
   const out = [];
@@ -186,9 +187,32 @@ function citations(text, hebrewPsalms) {
   return out;
 }
 
+// ---------- ordinary words ----------
+// "non solum ... sed etiam ex" is rare in the Bible but Aquinas's own everyday phrase, not a quote of
+// Rom 9:24. So where a text names no place, its words must be rare in Aquinas too.
+const OWN = 14;
+// phrases that pass the count but were read and are no quotes, by the verse they would point to
+const NOT_QUOTES = new Set(["nm 32:23", "jdc 17:10", "ex 18:19", "mc 14:60", "tob 1:10", "tob 8:8", "1par 24:31", "1cor 3:11"]);
+function ordinary(bible, q, h, ownIdf) {
+  const ch = bible.chapters.get(h.chapter);
+  if (NOT_QUOTES.has(h.chapter + ":" + versesOf(ch, h.m)[0]) && h.m.n <= 8) return true;
+  return !!ownIdf && h.m.pairs.reduce((s, p) => s + Math.min(ownIdf(q[p.i].f), bible.idf(q[p.i].f)) * (p.exact ? 1 : 0.5), 0) < OWN;
+}
+let aquinas = null;
+function aquinasIdf() {
+  if (aquinas) return aquinas;
+  const df = new Map();
+  let n = 0;
+  for (const text of ["summa", "scg"]) for (const ch of chapters(text)) for (const [, t] of ch.paras) {
+    n++;
+    for (const f of new Set(words(t).map((x) => x.f))) df.set(f, (df.get(f) || 0) + 1);
+  }
+  return (aquinas = (f) => Math.log(n / (df.get(f) || 1)));
+}
+
 // ---------- one paragraph ----------
 // -> [{ from, to (word indexes), chapter, vs (verses), m, cited }], not overlapping
-function paragraph(bible, text, { hebrewPsalms = false, noCitations = false } = {}) {
+function paragraph(bible, text, { hebrewPsalms = false, noCitations = false, ownIdf = null } = {}) {
   const q = words(text), found = [];
   const cites = noCitations ? [] : citations(text, hebrewPsalms);
   // the words of the citations themselves are no part of a quote
@@ -212,7 +236,7 @@ function paragraph(bible, text, { hebrewPsalms = false, noCitations = false } = 
         const gap = a === after ? m.from - after : k - 1 - m.to;
         // (the text may leave out a clause of the verse: Matth. V "non iurare omnino ... neque per terram")
         const enough = m.run >= 2 && m.exact >= 2 && m.quoted >= 0.6 && m.spread >= 0.35
-          && (gap <= 4 ? m.rare >= 7 : gap <= 14 ? m.rare >= 11 && m.n >= 3 : m.rare >= 18 && m.n >= 4);
+          && (gap <= 14 ? m.rare >= 13 && (gap <= 4 || m.n >= 3) : m.rare >= 18 && m.n >= 4);
         if (!enough) continue;
         const worth = m.score - gap * 0.3;
         if (!best || worth > best.worth) best = { worth, chapter: key, m };
@@ -236,9 +260,11 @@ function paragraph(bible, text, { hebrewPsalms = false, noCitations = false } = 
     }
   }
   const overlap = (a, b) => a.m.from <= b.m.to && b.m.from <= a.m.to;
-  hits.sort((a, b) => b.m.score - a.m.score);
+  // two verses that fit alike (Ps 31:9 and Tob 6:17 "sicut equus et mulus"): the Psalm, which was known by heart
+  const psalm = (h) => (h.chapter.startsWith("ps ") ? 1 : 0);
+  hits.sort((a, b) => b.m.score - a.m.score || psalm(b) - psalm(a));
   for (const h of hits) {
-    if (found.some((f) => overlap(f, h))) continue;
+    if (found.some((f) => overlap(f, h)) || ordinary(bible, masked, h, ownIdf)) continue;
     // a stock phrase, found in many places alike, names none of them
     const alike = hits.filter((o) => o !== h && overlap(o, h) && o.m.score > h.m.score * 0.95);
     if (alike.length > 3 && h.m.rare < 35) continue;
@@ -300,7 +326,7 @@ function english(id) {
   if (!englishCache.has(id)) { let e = {}; try { e = readJSON(`bible/en/${id}.json`); } catch (x) {} englishCache.set(id, e); }
   return englishCache.get(id);
 }
-const optsFor = (text) => ({ hebrewPsalms: text === "confessions" }); // the 1837 editor's references
+const optsFor = (text) => (text === "confessions" ? { hebrewPsalms: true } : { ownIdf: aquinasIdf() }); // the 1837 editor's references
 
 // writes <out>/<text>/quotes/<chapter>.json and the list of those chapters, index.json
 function write(out, log = () => {}) {

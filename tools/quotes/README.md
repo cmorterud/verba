@@ -17,18 +17,24 @@ Words are compared with the spelling differences between the printed books taken
 (*coelum* / *caelum*, *charitas* / *caritas*). A quote may drop, add or change a word.
 
 - **The text names the place** (*dicitur Matth. xx, quod…*). The words near the name are matched
-  against that chapter only, so two or three words can be enough.
+  against that chapter only, so two or three words can be enough if they are rare ones.
 - **It names none.** At least four words must match exactly, three of them in a row, and they must
   be rare enough together not to be chance. A stock phrase found in many verses is left alone.
+  In Aquinas the words must also be rare in Aquinas: *non solum … sed etiam ex* is his own everyday
+  phrase, not Romans 9:24. A few such phrases that still passed are listed in `NOT_QUOTES`.
 
 A doubtful match is left out. A learner can't tell a wrong link from a right one.
 
 ## How good it is (December 2026)
 
-About 9,100 links: 340 in the *Confessions*, 7,600 in the *Summa*, 1,200 in the *Contra Gentiles*.
+About 8,800 links: 330 in the *Confessions*, 7,300 in the *Summa*, 1,200 in the *Contra Gentiles*.
 
-- Claude read 130 random links beside their verses. None pointed to an unrelated verse. A few
-  point to one of two Gospels or Psalms with the same words.
-- The 1837 *Confessions* prints the editor's own references in the text. Of 171 of them, 139
-  (81%) have a link. The rest are mostly loose allusions, or an older Latin translation.
+- Claude read about 140 random links in the *Confessions* and the *Summa* beside their verses, and
+  they looked right. A wider check then found wrong ones among the weakest matches: about 100
+  everyday phrases of Aquinas taken for quotes, and some two-word matches in a named chapter. The
+  rules above were tightened to leave those out.
+- After that, Claude read 48 of the weakest links left in the *Summa*. One pointed to the verse
+  next to the right one. Strong matches are safer than these.
+- The 1837 *Confessions* prints the editor's own references in the text. Of 170 of them, 133
+  (78%) have a link. The rest are mostly loose allusions, or an older Latin translation.
 - Augustine quotes far more than is linked: short echoes of a few words are skipped.
