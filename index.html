@@ -8,6 +8,23 @@
   // Every page names the site's root in <base href> (generated pages give it in full); fix it here,
   // so addresses keep meaning the same after the app changes the address bar.
   document.querySelector("base").href = document.baseURI;
+  // opened from the Home Screen, as an app (homescreen.js)
+  if (navigator.standalone || matchMedia("(display-mode:standalone)").matches) document.documentElement.className = "app";
+</script>
+<script id="resume">
+  // the app has just been opened: go to the page it was last on (only the front page has this script)
+  if (document.documentElement.className === "app" && !location.hash) try {
+    const last = localStorage.getItem("verba-last");
+    if (last && !sessionStorage.getItem("verba-app")) {
+      sessionStorage.setItem("verba-app", "resume");
+      if (last[0] !== "#") {
+        document.documentElement.className = ""; // this page isn't the app's: homescreen.js leaves it alone
+        document.documentElement.style.visibility = "hidden"; // no glimpse of it on the way
+        setTimeout(() => { document.documentElement.style.visibility = ""; }, 3000);
+      }
+      location.replace(last);
+    }
+  } catch (e) {}
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- seo: tools/site/build.js writes each generated page's own title, description, links and data here -->
@@ -21,9 +38,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Verba","alternateName":"Verba: Latin dictionary","url":"https://verbalatin.org/","inLanguage":"en","description":"A Latin-to-English dictionary that understands every form of a word, with the Latin Vulgate Bible, traditional prayers, St. Augustine's Confessions and St. Thomas Aquinas's Summa Theologiae and Summa contra Gentiles to read word by word."}</script>
 <!-- /seo -->
 <meta name="claude:search" content="A Latin to English dictionary that parses any inflected Latin word, such as estis or amavit, and explains its grammar in plain English with a rough literal translation. Type without macrons or a Latin keyboard; misspellings get did-you-mean suggestions, and an English-to-Latin search is included. A Declensions tab charts all five noun declensions and the adjective patterns with endings highlighted, an ending finder shows every case an ending like -ibus can be, a Bible reader shows the full Latin Vulgate where tapping any word opens an inline lookup, a Prayers tab has thirteen traditional prayers and hymns such as the Pater noster and Ave Maria in Latin and English, a Confessions reader presents St. Augustine's Confessiones with tap-to-look-up, Summa and Contra Gentiles readers present St. Thomas Aquinas's Summa Theologiae and Summa contra Gentiles the same way, and a Bible check reports which words of the Latin Vulgate the dictionary recognizes. Pompeian red header with Roman capitals over white cards, like a study grammar.">
-<meta name="theme-color" content="#9b1c1a">
+<meta name="theme-color" content="#9b1c1a" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#6e1513" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<meta name="apple-mobile-web-app-title" content="Verba">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:site_name" content="Verba">
@@ -269,6 +288,7 @@
 <script src="quotes.js"></script>
 <script src="variants.js"></script>
 <script src="reader.js"></script>
+<script src="homescreen.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

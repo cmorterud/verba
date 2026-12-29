@@ -721,6 +721,91 @@ async function main() {
     assert(hit || !(await pg.evaluate(() => matchMedia("(pointer:coarse)").matches)), "a tap just above the English button misses it");
   }, { phone: true });
 
+  // opened from an iPhone's Home Screen: no browser around the page, so Verba has a Back of its own (homescreen.js)
+  const asApp = (pg) => pg.addInitScript(() => { Object.defineProperty(navigator, "standalone", { get: () => true }); navigator.share = (x) => { window.shared = x; return Promise.resolve(); }; });
+  const barSays = (pg, t) => pg.waitForFunction((x) => document.querySelector(".abtitle").textContent.includes(x), t);
+  await check("in a browser there is no app bar", async (pg) => {
+    await pg.goto(BASE + "bible/jo/1/");
+    await pg.waitForSelector("#rText .w");
+    assert(!(await pg.locator(".appbar").count()), "the app bar is there");
+  }, { phone: true });
+  await check("home screen app: Back appears once there is somewhere to go, and goes there", async (pg) => {
+    await asApp(pg);
+    await pg.goto(BASE);
+    await ready(pg);
+    const back = pg.locator(".abback");
+    await barSays(pg, "Dictionary");
+    assert(await back.isHidden(), "Back shows on the first page");
+    await pg.click(".tabs [data-view=read]");
+    await pg.waitForSelector("#rText .w");
+    await barSays(pg, "Genesis 1");
+    await pg.click("#rNext");
+    await barSays(pg, "Genesis 2");
+    await pg.evaluate(() => window.scrollTo(0, 900));
+    // a page of its own, loaded afresh, then back to the place left
+    await pg.evaluate(() => document.querySelector("footer a[href='privacy/']").click());
+    await pg.waitForURL(BASE + "privacy/");
+    await barSays(pg, "Privacy");
+    const left = 900;
+    await back.tap();
+    await pg.waitForURL(BASE + "bible/gn/2/");
+    await barSays(pg, "Genesis 2");
+    await pg.waitForFunction((y) => Math.abs(scrollY - y) < 40, left);
+    // the bar stays at the top, however far down
+    assert((await pg.locator(".appbar").boundingBox()).y === 0, "the bar scrolled away");
+    await pg.click(".abshare");
+    assert((await pg.evaluate(() => window.shared.url)) === BASE + "bible/gn/2/", "Share gives another address");
+    await back.tap();
+    await barSays(pg, "Genesis 1");
+    await back.tap();
+    await barSays(pg, "Dictionary");
+    assert(await back.isHidden(), "Back still shows on the first page");
+    await noSideScroll(pg, "with the app bar");
+  }, { phone: true });
+  await check("home screen app: it opens on the page and the place it was closed on", async (pg) => {
+    await asApp(pg);
+    for (const [addr, says] of [["bible/jo/3/", "John 3"], ["lessons/who-does-it/", ""]]) {
+      await pg.goto(BASE + addr);
+      await pg.waitForSelector(".appbar");
+      await pg.waitForTimeout(300);
+      await pg.evaluate(() => { window.scrollTo(0, 700); window.dispatchEvent(new Event("pagehide")); });
+      const again = await pg.context().newPage(); // a new window: nothing in sessionStorage, as when the app is opened
+      await asApp(again);
+      await again.route((u) => !u.href.startsWith(BASE), (r) => r.abort());
+      await again.goto(BASE).catch(() => {}); // (the visit moves on at once)
+      await again.waitForURL(BASE + addr);
+      await barSays(again, says);
+      await again.waitForFunction(() => Math.abs(scrollY - 700) < 40);
+      assert(await again.locator(".abback").isHidden(), "Back shows, but there is nothing to go back to");
+      await again.click(".abfind");
+      await barSays(again, "Dictionary");
+      assert(await again.locator(".abback").isVisible(), "no Back after a lookup");
+      await again.close();
+    }
+  }, { phone: true });
+  await check("home screen app: the popup leaves the tapped word in sight, under the bar", async (pg) => {
+    await asApp(pg);
+    await pg.goto(BASE + "bible/jo/1/");
+    await ready(pg);
+    const w = pg.locator("#rText .w").nth(120);
+    await w.scrollIntoViewIfNeeded();
+    await popupOf(pg, w);
+    await pg.waitForTimeout(700);
+    const b = await w.boundingBox(), p = await pg.locator("#pop").boundingBox(), bar = await pg.locator(".appbar").boundingBox();
+    assert(b.y >= bar.height && b.y + b.height <= p.y, `the word is at ${Math.round(b.y)}, the bar ends at ${bar.height}, the popup starts at ${Math.round(p.y)}`);
+  }, { phone: true });
+  await check("a chapter that can't load offers to try again", async (pg) => {
+    await pg.goto(BASE + "bible/jo/1/");
+    await pg.waitForSelector("#rText .w");
+    await pg.route("**/bible/jo.json", (r) => r.abort());
+    await pg.click("#rNext");
+    await pg.waitForSelector("#rText button.more");
+    await pg.unroute("**/bible/jo.json");
+    await pg.click("#rText button.more");
+    await pg.waitForSelector("#rText .w");
+    pg.problems = pg.problems.filter((x) => !/Failed to load resource|jo\.json|access control/i.test(x)); // the load this check broke
+  });
+
   await check("dictionary: an entry reads from the left (the flashcards' centered style stays on the flashcards)", async (pg) => {
     await pg.goto(BASE + "word/amo/");
     const al = await pg.evaluate(() => { const c = getComputedStyle(document.querySelector("#out .card")); return [c.textAlign, c.display]; });

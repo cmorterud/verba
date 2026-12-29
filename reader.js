@@ -160,8 +160,14 @@
     r.key = () => (t.flat ? String(r.b) : r.b + "-" + r.c);
     r.keepPlace = (mark) => { if (t.keepsPlace && mark) { r.sec = String(mark); save(); } };
 
+    // (an app opened from the Home Screen has no reload button)
+    function failed(e, mark) {
+      box.innerHTML = `<p class="note">This ${t.noun} could not load (${esc(e.message)}).</p><p><button type="button" class="more" lang="en">Try again</button></p>`;
+      box.querySelector("button").addEventListener("click", () => r.draw(mark));
+    }
+
     r.draw = async (mark) => {
-      await load();
+      try { await load(); } catch (e) { if (!box.dataset[t.drawn]) failed(e, mark); return; }
       const at = settle(t, r.books, r.b, r.c), { book, c } = at;
       r.b = book.id; r.c = c;
       if (at.moved && host.isOpen(t.view)) host.setHash(r.name(mark));
@@ -185,7 +191,7 @@
         box.innerHTML = `<p class="note">Loading…</p>`;
         let data, extra;
         try { [data, extra] = await Promise.all([file(t.file(book.id, c)), host.prepare(t.text)]); }
-        catch (e) { box.innerHTML = `<p class="note">This ${t.noun} could not load (${esc(e.message)}).</p>`; return; }
+        catch (e) { if (r.b === book.id && r.c === c) failed(e, mark); return; }
         if (r.b !== book.id || r.c !== c) return; // moved on meanwhile
         if (t.headingWith) $(r.titleId).textContent = t.headingWith(book.entry, c, data);
         if (t.jump) {

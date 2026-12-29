@@ -117,6 +117,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | `scanmap.js` | Packs and unpacks the files that place each word on its scan page |
 | `site.js` | Addresses and reader HTML, shared with the page generator |
 | `visits.js` | What the visit counter (GoatCounter) is told: the page, never a word someone looked up |
+| `homescreen.js` | Verba opened from a phone's Home Screen, as an app: the bar with Back and Share, and opening where the reader left off |
 | `lookup.js` | Draws a dictionary lookup as HTML |
 | `engine.js` | Splits a word into stem and ending and checks it against the dictionary (ported from Whitaker's WORDS) |
 | `english.js` | Plain-English explanations and rough translations of each form |
