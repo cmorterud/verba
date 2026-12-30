@@ -17,6 +17,10 @@ L.setEngine(en);
 
 const first = (res) => L.groupResults(res)[0].items.slice().sort((a, b) => b.score - a.score)[0];
 
+// every reading's signature, worked out once per word
+const known = new Map();
+const sigs = (w) => { if (!known.has(w)) known.set(w, new Set(w ? en.analyze(w).map((r) => Tags.sig(en, r)) : [])); return known.get(w); };
+
 for (const name of ["scg", "summa", "prayers"]) {
   const dir = path.join(T.ROOT, name, "tags");
   if (!fs.existsSync(dir)) continue;
@@ -34,8 +38,7 @@ for (const name of ["scg", "summa", "prayers"]) {
         for (const [i, sig] of Object.entries(words)) {
           n++;
           const w = ws[i];
-          const res = w ? en.analyze(w) : [];
-          if (!res.some((r) => Tags.sig(en, r) === Tags.named(sig))) bad.push(`${id} ${k} word ${i} (${w || "none"}): no reading ${sig}`);
+          if (!sigs(w).has(Tags.named(sig))) bad.push(`${id} ${k} word ${i} (${w || "none"}): no reading ${sig}`);
         }
       }
     }
@@ -81,4 +84,24 @@ test("tags: the tagged reading comes first (in rebus, Contra Gentiles I 1, is ab
   const r = first(Tags.apply(en, en.analyze("rebus"), tag));
   assert.strictEqual(r.x.a.case, "ABL");
   assert.strictEqual(L.headword(r).text, "res, rei");
+});
+
+test("tags: the Summa's set phrases read right (Ad primum ergo dicendum quod, Respondeo dicendum quod)", () => {
+  const seen = { ad: 0, respondeo: 0 }, bad = [];
+  for (const b of T.load("summa").books) {
+    const tags = JSON.parse(fs.readFileSync(path.join(T.ROOT, "summa", "tags", b.id + ".json"), "utf8"));
+    for (const p of b.paras) {
+      const ws = T.words(p.t);
+      ws.forEach((w, i) => {
+        if (w !== "dicendum" || !i || ws[i + 1] !== "quod") return;
+        const tag = (tags[p.k] || {})[i] || "";
+        const after = ws[i - 1] === "Respondeo" ? "respondeo" : /^(ergo|primum|secundum|tertium)$/.test(ws[i - 1]) ? "ad" : null;
+        if (!after) return;
+        seen[after]++;
+        if (after === "ad" && !/\|NOM S N/.test(tag)) bad.push(`${b.id} ${p.k} word ${i}: ${tag || "no tag"}`);
+      });
+    }
+  }
+  assert.ok(seen.ad > 5000 && seen.respondeo > 2000, JSON.stringify(seen));
+  assert.deepStrictEqual(bad.slice(0, 10), []);
 });

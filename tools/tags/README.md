@@ -6,6 +6,40 @@ tags put the reading the word has *in its sentence* first: *in rebus* is ablativ
 Files: `tags.js` (signatures and `apply`, used by the page), `<text>/tags/<book>.json`
 (`{ "<paragraph key>": { "<word index>": "<signature>" } }`, only words whose first reading changes).
 
+## Now (2026-12-30): one tagger for both Summas
+
+Contra Gentiles II–IV and the whole Summa Theologiae have tags from the newer tagger (the one described under
+*Confessions* below), with no model review. Contra Gentiles Book I keeps its reviewed tags. To make them again:
+
+```sh
+node tools/tags/site_training.js /tmp/own1.jsonl      # the reviewed Contra Gentiles Book I
+node tools/tags/tagger.js train /tmp/m.json.gz /tmp/UD_Latin-{LLCT,CIRCSE}/*.conllu --site /tmp/own1.jsonl --site-times 3 --epochs 5
+node tools/tags/tagger.js tag /tmp/m.json.gz summa /tmp/summa.jsonl   # and scg, --books 2-1,2-2,... (never Book I)
+node tools/tags/write_tags.js /tmp/summa.jsonl summa/tags
+node tools/tags/fixups.js scg summa
+```
+
+First reading right, against the Index Thomisticus (`ittb_scg.js`, `ittb_summa.js`, then `measure.js`):
+
+| | Words judged | Dictionary alone | Older tagger | Now |
+|---|---|---|---|---|
+| Contra Gentiles II | 74,678 | 75.6% | 88.5% | 91.7% |
+| Contra Gentiles III | 106,468 | 76.1% | 86.3% | 91.4% |
+| Contra Gentiles IV | 80,661 | 78.0% | 87.3% | 91.3% |
+| Summa Theologiae | 16,044 | 76.4% | 90.1% | 93.5% |
+
+- The settings (Book I counted 1, 3 or 5 times; every tag or only the `--careful` ones) were compared on all three
+  books. Three times and every tag was best or within 0.1 points in each. `--careful` was 2 points worse: its limits
+  were set on the New Testament.
+- The Summa's words are 772 sentences about *forma*, nearly all from the First Part and the Supplement. Two of the
+  fix-ups (*dicendum*, *cuius*) were found partly in these same sentences; without them the Summa measures 92.9%.
+- In the parts of the Summa that have no treebank, 60 changed words picked at random were read in their sentences (one
+  reader, Claude): 35 were fixed, 7 broken, and the other 18 no better or worse.
+- The case marks go by these tags. Where a word is shown in one case, it is the right one 95.1% of the time in the Summa
+  (90.9% before) and 93.5% in Contra Gentiles II (90.2% before).
+
+The sections below tell how the earlier tags were made.
+
 ## Making them (Verba's own tags)
 
 ```sh
@@ -43,7 +77,7 @@ other than the tagger. The reviewer never sees the treebank.
 To redo a round's tags, retrain its tagger, `tag` the chapters and `write_tags.js` with the
 review file; the next round trains with `--site` on every reviewed chapter so far.
 
-## Books II–IV (tagger only)
+## Books II–IV (tagger only; replaced 2026-12-30)
 
 Books II–IV have no model review (Cody's choice, 2026-12-19: review all uncertain words by one
 launched run per 150 words was too costly for the remaining texts). The tagger was trained on
@@ -61,7 +95,7 @@ files for Book II were reviewed in a trial and not used). Measured against the I
 Most remaining misses: *quod* as conjunction (the reading is often missing from the dictionary's
 first six), *unus* as numeral vs adjective, *omnia* nominative vs accusative.
 
-## Summa Theologiae (tagger only)
+## Summa Theologiae (tagger only; replaced 2026-12-30)
 
 Same model as Books II–IV (LLCT + CIRCSE + reviewed Book I), no model review:
 `node tools/tags/tagger.js tag model scg|summa out.jsonl --books <ids>` then
@@ -106,8 +140,7 @@ node tools/tags/tagger.js train /tmp/model.json.gz /tmp/UD_Latin-{LLCT,CIRCSE}/*
 ```
 
 The tagger now also sees punctuation, the nearest verbs, whether the next word could agree, and what the sentence
-already has (a subject, a verb); and right after a preposition it only takes a case the preposition governs. The
-Summa's and Contra Gentiles' tags were made by the earlier version and are unchanged.
+already has (a subject, a verb); and right after a preposition it only takes a case the preposition governs.
 
 `--careful` (`careful.js`) writes a tag only where the tagger is worth more than the dictionary: a case or number
 needs a small lead, another word, gender or tense a larger one, a rare word the largest; names and words the
@@ -140,7 +173,8 @@ and CIRCSE are CC BY-SA 4.0, which may be used under GPLv3.
 `node tools/tags/fixups.js scg summa` applies deterministic corrections to existing tags where the
 tagger is wrong the same way every time (measured against the Index Thomisticus, never copied from it):
 *aliquid* is the pronoun, *quasi* the adverb, *cum* a preposition only before an ablative, *modo* the
-ablative of *modus* after *hoc, alio, uno*, *quod* the conjunction after verbs of saying and knowing, *agens*
+ablative of *modus* after *hoc, alio, uno*, *dicendum* the subject in *Ad primum ergo dicendum quod*, *cuius* and
+*quorum* "whose" and not "of anyone", *quod* the conjunction after verbs of saying and knowing, *agens*
 a noun unless an accusative follows, *esse* the noun "being" after a preposition, *ipsum/suum/divinum* and
 *et/sed*, *contra* the adverb in *Sed contra est*, *secundum* "the second" after *ad*. Re-run it after remaking tags; it is idempotent. Contra Gentiles, first reading right: 89.4% →
 89.7% of the words judged (the noun *esse*, which the dictionary lacked, adds 1,000 judged words, half of
