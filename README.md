@@ -87,7 +87,7 @@ Bible book ids are the Vulgate abbreviations in lower case (`gn`, `ps`, `mt`, `j
 
 ## Where the texts come from
 
-Short version: every Latin text is read by OCR from a scan of a public-domain printed edition, then checked against a second scan. Every correction is logged word by word. The long story is in [`PROVENANCE.md`](PROVENANCE.md). The short proof that each text is in the public domain is at [verbalatin.org/public-domain](https://verbalatin.org/public-domain/) (`tools/site/collections/public-domain.js`).
+Short version: every Latin text is read by OCR from a scan of a public-domain printed edition, then checked against a second scan. Every correction is logged word by word. How each text was made and checked, in plain words, is in [`PROVENANCE.md`](PROVENANCE.md). Every technical step is in [`PROVENANCE-DETAILS.md`](PROVENANCE-DETAILS.md). The short proof that each text is in the public domain is at [verbalatin.org/public-domain](https://verbalatin.org/public-domain/) (`tools/site/collections/public-domain.js`).
 
 | Text | Edition | Checked? |
 | --- | --- | --- |
@@ -182,7 +182,7 @@ python3 tools/rebuild.py                 # all of them, or name them: bible conf
 python3 tools/rebuild.py --check         # change nothing; fail if a rebuild would differ
 ```
 
-Each text is built from its OCR and its logged corrections, both under `sources/`. See `PROVENANCE.md`. To fix a word, log the reading in the source's `corrections.json` and rebuild; never edit the text files by hand. `rebuild.yml` checks on pull requests that a rebuild gives exactly the text in the repository.
+Each text is built from its OCR and its logged corrections, both under `sources/`. See `PROVENANCE-DETAILS.md`. To fix a word, log the reading in the source's `corrections.json` and rebuild; never edit the text files by hand. `rebuild.yml` checks on pull requests that a rebuild gives exactly the text in the repository.
 
 A rebuild also moves everything that finds a word by its number in the paragraph (context tags, parses, breakdowns, the other copies' scan maps) with `tools/carry.js`, and lists what it had to drop.
 

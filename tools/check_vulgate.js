@@ -1,7 +1,7 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 const fs = require("fs"), path = require("path");
 // Checks every word of the site's Vulgate (bible/*.json: the Clementine Vulgate as printed in
-// Hetzenauer's 1914 edition, read from its scan; see PROVENANCE.md) against the Verba dictionary engine.
+// Hetzenauer's 1914 edition, read from its scan; see PROVENANCE-DETAILS.md) against the Verba dictionary engine.
 // usage: node tools/check_vulgate.js [bible folder] [output.json] [engine.js] [data.json]
 const Engine = require(path.resolve(process.argv[4] || path.join(__dirname, "..", "engine.js")));
 const en = new Engine(JSON.parse(fs.readFileSync(process.argv[5] || path.join(__dirname, "..", "data.json"), "utf8")));
