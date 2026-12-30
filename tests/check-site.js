@@ -151,6 +151,26 @@ for (const [u, from] of linkTargets) {
   if (!exists(u) && !exists(u.replace(/\/?$/, "/"))) fail(`${from || "index.html"} links to ${u}, which isn't there`);
 }
 
+// ---------- the Bible's breakdowns and parses, a file per chapter ----------
+for (const kind of ["breakdown", "parse"]) {
+  const at = `bible/${kind}/index.json`;
+  if (!exists(at)) { fail(`missing ${at}`); continue; }
+  const ids = JSON.parse(read(at)), files = fs.readdirSync(path.join(DIR, "bible", kind)).filter((f) => f !== "index.json");
+  if (files.length !== ids.length || !ids.every((id) => files.includes(id + ".json"))) fail(`${at} doesn't list the folder's files`);
+  const joined = {};
+  for (const f of files) {
+    const [, book, ch] = /^(.+)-(\d+)\.json$/.exec(f) || [];
+    for (const [k, v] of Object.entries(JSON.parse(read(`bible/${kind}/${f}`)))) {
+      if (k.split(":")[0] !== ch) fail(`bible/${kind}/${f} holds ${k}`);
+      (joined[book] = joined[book] || {})[k] = v;
+    }
+  }
+  for (const book of T.readJSON(at)) {
+    try { require("assert").deepStrictEqual(joined[book], T.readJSON(`bible/${kind}/${book}.json`)); }
+    catch { fail(`bible/${kind}/: the chapters of ${book} aren't the repository's file`); }
+  }
+}
+
 // ---------- the scan maps, packed ----------
 const { unpack } = require(path.join(T.ROOT, "scanmap.js"));
 let mapFiles = 0;

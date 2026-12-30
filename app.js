@@ -395,7 +395,7 @@ const readers = VerbaReader.TEXTS.map((t) => VerbaReader.create(t, {
     if (r.text !== "bible" && r.text !== "confessions") loadTags(r.text, r.key()); // (the Bible and the Confessions have a parse instead: loadBreakdowns)
     const shown = r.key();
     for (const labels of [VerbaQuotes, VerbaVariants]) labels.show(r.box, r.text, shown, getJSON, () => r.key() === shown);
-    if (r.text === "bible") { loadBreakdowns("bible", r.b); VerbaStart.foot(r.key()); }
+    if (r.text === "bible") { loadBreakdowns("bible", r.b, r.key()); VerbaStart.foot(r.key()); }
     if (r.text === "confessions" || r.text === "scg" || r.text === "prayers") loadBreakdowns(r.text, r.key());
   },
 }));
@@ -504,23 +504,26 @@ function tagAt(at) {
 // Sentence breakdowns (breakdown.js). Where a text has written breakdowns (<text>/breakdown/,
 // listed in its index.json), the popup's "Break down this sentence" opens that; anywhere else
 // Verba works one out from the dictionary. The breakdown opens under its sentence.
-const bdIndex = new Map(), bdFiles = new Map();
-function loadBreakdowns(text, book) {
+// The Bible's two kinds of file hold a whole book in the repository. The published site has one per
+// chapter (splitChapters in tools/site/build.js), so a chapter's page loads only its own; index.json
+// says which there is. Either way what arrives joins the book's verses here.
+const bdIndex = new Map(), bdFiles = new Map(), parseIndex = new Map(), parseFiles = new Map(), bdAsked = new Set();
+function loadBreakdowns(text, book, chapter = book) {
   const k = text + "/" + book;
-  if (bdFiles.has(k)) return;
-  bdFiles.set(k, null);
-  // (the Confessions have no written ones)
-  if (!bdIndex.has(text)) bdIndex.set(text, text === "confessions" ? Promise.resolve([]) : getJSON(text + "/breakdown/index.json").catch(() => []));
-  bdIndex.get(text).then((list) => { if (list.includes(book)) getJSON(text + "/breakdown/" + book + ".json").then((t) => bdFiles.set(k, t), () => {}); });
+  const load = (kind, index, files, then) => {
+    if (!index.has(text)) index.set(text, getJSON(`${text}/${kind}/index.json`).catch(() => []));
+    index.get(text).then((list) => {
+      const id = [chapter, book].find((x) => list.includes(x)), f = `${text}/${kind}/${id}.json`;
+      if (!id || bdAsked.has(f)) return;
+      bdAsked.add(f);
+      getJSON(f).then((t) => { files.set(k, { ...files.get(k), ...t }); if (then) then(); }, () => {});
+    });
+  };
+  if (text !== "confessions") load("breakdown", bdIndex, bdFiles); // (the Confessions have no written ones)
   // machine parses (<text>/parse/<book>.json, from tools/breakdown/export_parse.js), the fallback
   // between a written breakdown and the rules
-  if (text === "prayers") return; // (the prayers have no machine parses)
-  if (!parseIndex.has(text)) parseIndex.set(text, getJSON(text + "/parse/index.json").catch(() => []));
-  parseIndex.get(text).then((list) => {
-    if (list.includes(book)) getJSON(text + "/parse/" + book + ".json").then((t) => { parseFiles.set(k, t); VerbaMarks.refresh(); }, () => {});
-  });
+  if (text !== "prayers") load("parse", parseIndex, parseFiles, () => VerbaMarks.refresh()); // (the prayers have no machine parses)
 }
-const parseIndex = new Map(), parseFiles = new Map();
 // a paragraph's words and what follows each: "." (a stop), "," or ""
 function paraWords(para) {
   // (a word's text may sit in its own inner span, as the case colors put it: marks.js)

@@ -258,7 +258,7 @@ async function main() {
   }, { phone: true });
 
   await check("reader: the popup picks a word's meaning from its sentence (Deo vivo et vero: \"true\", not \"but\")", async (pg) => {
-    const parse = pg.waitForResponse((r) => r.url().endsWith("/bible/parse/1thes.json"));
+    const parse = pg.waitForResponse((r) => r.url().endsWith("/bible/parse/1thes-1.json"));
     await pg.goto(BASE + "bible/1thes/1/");
     await pg.waitForSelector("#rText .w");
     await ready(pg);
@@ -269,7 +269,7 @@ async function main() {
   });
 
   await check("reader: a book of the prophets picks a meaning from its sentence (homo mundo obrizo: \"clean\", not \"the world\")", async (pg) => {
-    const parse = pg.waitForResponse((r) => r.url().endsWith("/bible/parse/is.json"));
+    const parse = pg.waitForResponse((r) => r.url().endsWith("/bible/parse/is-13.json"));
     await pg.goto(BASE + "bible/is/13/");
     await pg.waitForSelector("#rText .w");
     await ready(pg);
@@ -334,7 +334,7 @@ async function main() {
   });
 
   await check("reader: the popup says what a word is doing in its sentence, and marks the words it names", async (pg) => {
-    const parse = pg.waitForResponse((r) => r.url().endsWith("/bible/parse/jac.json"));
+    const parse = pg.waitForResponse((r) => r.url().endsWith("/bible/parse/jac-1.json"));
     await pg.goto(BASE + "bible/jac/1/");
     await pg.waitForSelector("#rText .w");
     await ready(pg);
@@ -362,7 +362,7 @@ async function main() {
   });
 
   await check("reader: a verse's own note shows in the popup and in the breakdown", async (pg) => {
-    const parse = pg.waitForResponse((r) => r.url().endsWith("/bible/parse/mt.json"));
+    const parse = pg.waitForResponse((r) => r.url().endsWith("/bible/parse/mt-28.json"));
     await pg.goto(BASE + "bible/mt/28/");
     await pg.waitForSelector("#rText .w");
     await ready(pg);
@@ -577,6 +577,24 @@ async function main() {
     await pg.locator("#startSteps [data-read]").first().uncheck();
     assert(/^0 of 40/.test(await pg.innerText("#startNext .note")), "unticking doesn't count");
   }, { phone });
+
+  await check("breakdown: a chapter loads its own walk-throughs, not the whole book's, and the next chapter's when it opens", async (pg) => {
+    const got = [];
+    pg.on("response", (r) => { const m = /\/bible\/(breakdown|parse)\/(?!index)(.+)\.json$/.exec(r.url()); if (m) got.push(m[1] + " " + m[2]); });
+    await pg.goto(BASE + "bible/mt/5/");
+    await pg.waitForSelector("#rText .w");
+    await ready(pg);
+    const until = async (n) => { for (let i = 0; i < 100 && got.length < n; i++) await pg.waitForTimeout(50); };
+    await until(2);
+    await pg.click("#rNext");
+    await pg.waitForSelector('#rText [data-k="6:9"] .w');
+    await until(4);
+    await pg.waitForLoadState("networkidle");
+    assert(got.sort().join() === "breakdown mt-5,breakdown mt-6,parse mt-5,parse mt-6", `loaded ${got}`);
+    await popupOf(pg, pg.locator('#rText [data-k="6:9"] .w').nth(2));
+    await pg.click("#pop [data-bdopen]");
+    assert(/Written by AI/.test(await pg.locator("#rText .bd").textContent()), "the written walk-through isn't the one shown");
+  });
 
   await check("breakdown: a sentence breaks down from the popup, with no gaps, and grammar terms open", async (pg) => {
     await pg.goto(BASE + "bible/jo/1/");
