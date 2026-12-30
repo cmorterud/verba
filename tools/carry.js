@@ -123,6 +123,7 @@ function carrySentence(s, from, n) {
     ...(typeof c.to === "number" ? { to: at(c.to) } : {}),
     w: [...new Set(c.w.map(at))],
     ...(c.roles ? { roles: Object.fromEntries(Object.entries(c.roles).map(([i, r]) => [at(i), r])) } : {}),
+    ...(c.units ? { units: Object.fromEntries(Object.entries(c.units).map(([i, u]) => [at(i), at(u)])) } : {}),
   }));
   return { ...s, w: [all[0], all[all.length - 1]], clauses };
 }
@@ -182,7 +183,9 @@ function edit(rel, change) {
   const raw = fs.readFileSync(p, "utf8"), data = JSON.parse(raw), was = JSON.stringify(data);
   change(data);
   if (JSON.stringify(data) === was) return;
-  fs.writeFileSync(p, (/^\{"[^"]*": /.test(raw) ? spaced(data) : JSON.stringify(data)) + (raw.endsWith("\n") ? "\n" : ""));
+  // (a file of written breakdowns has one paragraph to a line, so a change shows as that paragraph)
+  const lines = (d) => "{" + Object.entries(d).map(([k, v]) => JSON.stringify(k) + ":" + JSON.stringify(v)).join(",\n") + "}";
+  fs.writeFileSync(p, (/\],\n"/.test(raw) ? lines(data) : /^\{"[^"]*": /.test(raw) ? spaced(data) : JSON.stringify(data)) + (raw.endsWith("\n") ? "\n" : ""));
   files++;
 }
 const put = (data, k, v) => { if (v && (Array.isArray(v) ? v.length : Object.keys(v).length)) data[k] = v; else delete data[k]; };
