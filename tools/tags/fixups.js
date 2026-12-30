@@ -10,6 +10,8 @@
 //   modo           an ablative of modus after a word that describes it (hoc modo, alio modo)
 //   contra         "on the contrary" in Sed contra est, the Summa's heading (elsewhere the preposition)
 //   secundum       "the second" after ad (Ad secundum dicendum), not the preposition "according to"
+//   dicendum       the subject in Ad primum ergo dicendum quod ("it is to be said"), not the object; Respondeo dicendum is left alone
+//   cuius, quorum, quarum  "whose, of which", not "of anyone", unless si, nisi, ne, num or sive comes before
 // Run again after remaking tags: `node tools/tags/fixups.js scg [summa ...] [--dry]`. It is
 // idempotent, and prints how many tags each rule changed.
 "use strict";
@@ -45,6 +47,7 @@ function esseNoun(ws, i) {
   if (/^(ipsum|suum|eius|divinum|nostrum|habet|habent|habens|et|sed)$/.test(pw)) return true;
   return en.analyze(ws[i - 1]).some((r) => (r.e && r.e.pos === "PREP") && /^(in|de|ab|ex|ad|per|pro|propter|secundum|sine|cum|ante|post|super|supra|inter|circa|contra|praeter|ultra|infra)$/.test(pw));
 }
+const DICENDUM = Tags.sig(en, en.analyze("dicendum").find((r) => r.x && r.x.pos === "VPAR" && r.x.a.case === "NOM" && r.x.a.gender === "N"));
 const count = {};
 const bump = (k) => { count[k] = (count[k] || 0) + 1; };
 
@@ -82,6 +85,13 @@ for (const text of args.filter((a) => !a.startsWith("--"))) {
         else if (w === "esse" && i > 0 && (!tg || /\|V\|/.test(tg)) && esseNoun(ws, i)) { t[i] = ESSE_SIG; bump("esse"); changed = true; }
         else if (w === "contra" && !tg && i > 0 && /^se[dp]$/.test(low(ws[i - 1]))) { t[i] = "contra|ADV|POS"; bump("contra"); changed = true; }
         else if (w === "secundum" && !tg && i > 0 && low(ws[i - 1]) === "ad") { t[i] = "secundus, secunda, secundum|ADJ|ACC S N POS"; bump("secundum"); changed = true; }
+        else if (w === "dicendum" && i > 0 && low(ws[i - 1]) !== "respondeo" && /^(quod|est)$/.test(low(ws[i + 1] || "")) && (!tg || /^dico, .*\|VPAR\|ACC S/.test(tg))) { t[i] = DICENDUM; bump("dicendum"); changed = true; }
+        else if (/^(cuius|quorum|quarum)$/.test(w) && tg && /^qui, quae INDEF\|/.test(tg) && !(i > 0 && /^(si|nisi|ne|num|sive)$/.test(low(ws[i - 1])))) {
+          // the relative is often the dictionary's own first reading: then no tag is needed
+          const rel = tg.replace("INDEF", "REL"), res = en.analyze(ws[i]);
+          if (Tags.sig(en, res[0]) === rel) { delete t[i]; bump("cuius"); changed = true; }
+          else if (res.some((r) => Tags.sig(en, r) === rel)) { t[i] = rel; bump("cuius"); changed = true; }
+        }
         else if (w === "quasi" && tg === "quasi|CONJ|") { delete t[i]; bump("quasi"); changed = true; }
         else if (w === "cum" && tg === "cum|PREP|") {
           const nx = ws[i + 1] ? first(ws[i + 1], t[i + 1]) : null;

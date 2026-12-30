@@ -295,7 +295,7 @@ on Contra Gentiles I 1–30 the popup's first reading agrees with it for 94.7% o
 the dictionary alone). Where they still differ it is often the dictionary that lacks the right
 reading (the relative *quae* as a neuter plural, *aliqua* as a neuter plural).
 
-**Done so far:** Contra Gentiles Book I (four rounds, tagger plus model review; 93.8% agreement with the treebank) and Books II–IV (tagger only, no model review: 88.7%, 87.9% and 89.1% agreement, against about 73–76% from the dictionary alone), and the whole Summa Theologiae (`summa/tags/<part>-<question>.json`, tagger only, about 27% of its 1.8 million words tagged, not measured: the Index Thomisticus does not cover it). See `tools/tags/README.md`.
+**Done so far:** Contra Gentiles Book I (four rounds, tagger plus model review; 93.8% agreement with the treebank) and Books II–IV (tagger only, no model review: 91.7%, 91.4% and 91.3% agreement, against about 76–78% from the dictionary alone), and the whole Summa Theologiae (`summa/tags/<part>-<question>.json`, tagger only, about 24% of its 1.8 million words tagged: 93.5% agreement on the 16,044 words of it that the treebank has, nearly all in the First Part and the Supplement). See `tools/tags/README.md`.
 
 **In the Bible and the *Confessions*** there are no tags. Every book has a machine parse (`bible/parse/`, `confessions/parse/`; see "Machine parses" below), and the popup works the reading out from the parse when a word is tapped
 (`casectx.js`, `rescore`): readings of the wrong part of speech or case step back, so *Deo vivo et
