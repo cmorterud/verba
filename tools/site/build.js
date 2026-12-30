@@ -260,6 +260,26 @@ function packMaps() {
   }
 }
 
+// ---------- the Bible's breakdowns and parses, a file per chapter ----------
+// The repository keeps a book to a file, which is easier to correct. A chapter's page needs only its own
+// verses: Matthew's written breakdowns are 330 KB compressed, a chapter of them about 12 KB.
+function splitChapters() {
+  for (const kind of ["breakdown", "parse"]) {
+    const dir = path.join(OUT, "bible", kind), ids = [];
+    for (const book of JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"))) {
+      const file = path.join(dir, book + ".json"), chapters = new Map();
+      for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(file, "utf8")))) {
+        const id = book + "-" + k.split(":")[0];
+        if (!chapters.has(id)) chapters.set(id, {});
+        chapters.get(id)[k] = v;
+      }
+      fs.rmSync(file);
+      for (const [id, t] of chapters) { fs.writeFileSync(path.join(dir, id + ".json"), JSON.stringify(t)); ids.push(id); }
+    }
+    fs.writeFileSync(path.join(dir, "index.json"), JSON.stringify(ids));
+  }
+}
+
 // ---------- build ----------
 function main() {
   const t0 = Date.now();
@@ -267,6 +287,7 @@ function main() {
   fs.mkdirSync(OUT, { recursive: true });
   for (const f of APP_FILES) fs.cpSync(path.join(ROOT, f), path.join(OUT, f), { recursive: true });
   packMaps();
+  splitChapters();
   // the Bible quotations in the Confessions and the Summas, found afresh from the texts as they are
   require("../quotes/find.js").write(OUT, (m) => console.error(m));
   fs.writeFileSync(path.join(OUT, "views.js"), VIEWS_JS);
