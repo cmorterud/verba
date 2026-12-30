@@ -262879,5 +262879,131 @@
   "by": "Claude Opus 5.6 (read from the page image)",
   "note": "a speck, not a stop",
   "dispute": "Apc 2:10"
+ },
+ {
+  "leaf": 90,
+  "bbox": [
+   1467,
+   1511,
+   1608,
+   1551
+  ],
+  "ocr": "Terræ,.",
+  "reading": "Terræ,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the page has no full stop here",
+  "dispute": "Ex 23:31"
+ },
+ {
+  "leaf": 637,
+  "bbox": [
+   928,
+   2636,
+   1044,
+   2680
+  ],
+  "ocr": "illius,.",
+  "reading": "illius,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the page has no full stop here",
+  "dispute": "Sap 13:14"
+ },
+ {
+  "leaf": 713,
+  "bbox": [
+   1717,
+   748,
+   1841,
+   785
+  ],
+  "ocr": "terræ,.",
+  "reading": "terræ.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the page has a full stop, no comma",
+  "dispute": "Is 26:18"
+ },
+ {
+  "leaf": 719,
+  "bbox": [
+   469,
+   662,
+   683,
+   716
+  ],
+  "ocr": "opulentæ,.",
+  "reading": "opulentæ,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the page has no full stop here",
+  "dispute": "Is 32:11"
+ },
+ {
+  "leaf": 851,
+  "bbox": [
+   1886,
+   3390,
+   2006,
+   3419
+  ],
+  "ocr": "mare,.",
+  "reading": "mare,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the page has no full stop here",
+  "dispute": "Ez 41:12"
+ },
+ {
+  "leaf": 923,
+  "bbox": [
+   2054,
+   1854,
+   2235,
+   1920
+  ],
+  "ocr": ",.",
+  "reading": "",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the margin note, not a comma or stop",
+  "dispute": "Mal 1:4"
+ },
+ {
+  "leaf": 1085,
+  "bbox": [
+   1879,
+   1507,
+   2058,
+   1548
+  ],
+  "ocr": "invenio,.",
+  "reading": "invenio",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "nothing is printed after the word",
+  "dispute": "Jo 18:38"
+ },
+ {
+  "leaf": 1086,
+  "bbox": [
+   270,
+   2883,
+   366,
+   2923
+  ],
+  "ocr": "lesu.",
+  "reading": "Iesu.",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "printed with a capital",
+  "dispute": "Jo 19:38"
+ },
+ {
+  "leaf": 1111,
+  "bbox": [
+   1854,
+   3189,
+   2007,
+   3231
+  ],
+  "ocr": "Dianæ,.",
+  "reading": "Dianæ,",
+  "by": "Claude Opus 5.6 (read from the page image)",
+  "note": "the page has no full stop here",
+  "dispute": "Act 19:35"
  }
 ]
