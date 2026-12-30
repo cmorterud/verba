@@ -18,7 +18,7 @@
   const { displayForm, headword, formsHTML, cleanMean, groupResults, shownGroups, wordHref } = VerbaLookup;
   let en = null, names = null; // the engine; the proper names the dictionary lacks (a Set)
 
-  const TAGS_SOURCE = { url: "https://github.com/cmorterud/verba/blob/main/PROVENANCE.md#which-reading-a-word-has-in-its-sentence-context-tags" };
+  const TAGS_SOURCE = { url: "https://github.com/cmorterud/verba/blob/main/PROVENANCE.md#how-the-popup-picks-a-meaning" };
   // grammar words in the popup's top lines open an explanation
   const termLinks = VerbaBreakdown.linkTerms;
   // The popup's first lines: what the word means here and what it is doing, in one glance.
