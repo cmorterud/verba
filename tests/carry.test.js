@@ -44,8 +44,8 @@ test("parses: a scrap that goes leaves its words to its head; a new word or a lo
   assert.strictEqual(C.carryPiece(piece, [[0], [1]], 3), null);
 });
 test("breakdowns: clauses, roles and the word a clause hangs on move together", () => {
-  const s = { w: [1, 3], en: "x", clauses: [{ id: "a", w: [1, 3], roles: { 3: "V" } }, { id: "b", parent: "a", to: 1, w: [2], roles: { 2: "S" } }] };
-  assert.deepStrictEqual(C.carrySentence(s, [[1], [2], [3]], 4), { w: [0, 2], en: "x", clauses: [{ id: "a", w: [0, 2], roles: { 2: "V" } }, { id: "b", parent: "a", to: 0, w: [1], roles: { 1: "S" } }] });
+  const s = { w: [1, 3], en: "x", clauses: [{ id: "a", w: [1, 3], roles: { 3: "V" }, units: { 1: 3, 3: 3 } }, { id: "b", parent: "a", to: 1, w: [2], roles: { 2: "S" } }] };
+  assert.deepStrictEqual(C.carrySentence(s, [[1], [2], [3]], 4), { w: [0, 2], en: "x", clauses: [{ id: "a", w: [0, 2], roles: { 2: "V" }, units: { 0: 2, 2: 2 } }, { id: "b", parent: "a", to: 0, w: [1], roles: { 1: "S" } }] });
   assert.strictEqual(C.carrySentence(s, [[0], [1], [3]], 4), null);
 });
 test("scan places: a joined word is shown at its first half; one not found stays not found", () => {

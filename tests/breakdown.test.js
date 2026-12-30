@@ -49,6 +49,7 @@ for (const name of ["scg", "bible", "prayers"]) {
             if (c.parent && (!ids.has(c.parent) || !s.clauses.find((x) => x.id === c.parent).w.concat(c.w).includes(c.to))) bad.push(`${at} ${c.id}: hangs on nothing`);
             for (const i of c.w) { if (i < lo || i > hi || seen.has(i)) bad.push(`${at} ${c.id}: word ${i}`); seen.set(i, c.id); }
             for (const [i, r] of Object.entries(c.roles || {})) if (!ROLES.has(r) || !c.w.includes(+i)) bad.push(`${at} ${c.id}: role ${r} on word ${i}`);
+            if (c.units && (Object.keys(c.units).map(Number).sort((a, b) => a - b).join() !== c.w.slice().sort((a, b) => a - b).join() || !Object.values(c.units).every((i) => c.w.includes(i)))) bad.push(`${at} ${c.id}: units on other words`);
             for (const m of c.en.matchAll(/\{(\w+)\}/g)) if (!s.clauses.some((x) => x.id === m[1] && x.parent === c.id)) bad.push(`${at} ${c.id}: {${m[1]}} is not a clause of it`);
             for (const x of c.notes || []) for (const m of x.matchAll(/\[\[([\w-]+)/g)) if (!B.TERMS[m[1]]) bad.push(`${at} ${c.id}: no term ${m[1]}`);
           }
