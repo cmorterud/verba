@@ -12,6 +12,7 @@
   const VerbaBreakdown = root.VerbaBreakdown || require("./breakdown.js");
   const VerbaCaseCtx = root.VerbaCaseCtx || require("./casectx.js");
   const VerbaJob = root.VerbaJob || require("./job.js");
+  const VerbaAquinas = root.VerbaAquinas || require("./aquinas.js");
   const VerbaCards = root.VerbaCards || require("./cards.js");
   const norm = (root.LatinEngine || require("./engine.js")).norm;
   const { esc, routeURL } = S;
@@ -29,7 +30,7 @@
   // "facta sunt": the participle and the form of esse are one verb
   function compoundTopHTML(word, c) {
     const hw = en.dictionaryForm(c.r.e);
-    const mean = c.r.e.mean.split(/;/).map((x) => x.trim()).filter(Boolean).slice(0, 3).join("; ");
+    const mean = c.r.e.mean.split(/;/).map((x) => x.trim()).filter(Boolean).slice(0, c.r.e.own || 3).slice(0, 3).join("; ");
     return `<p class="pbig">“${esc(c.english)}”</p>` +
       `<p class="pkind"><b>verb</b>${kindLinks(esc((hw.note || "").split(",").slice(1).map((x) => "," + x).join("")))}</p>` +
       `<p class="pkind">${termLinks(esc(c.label))} <span class="pg">(${esc(word)} + ${esc(c.aux)}: two words, one verb)</span></p>` +
@@ -72,7 +73,7 @@
       if (job.j.kind === "prep") english = english.replace(/^(by\/with\/from|to\/for) /, "");
     }
     const caseNote = cas ? ` <span class="pg">(${esc({ subject: "the subject", object: "the object" }[cas] || "“" + cas + "”")})</span>` : "";
-    const mean = (g.fam ? g.fam.senses.map((x) => x.mean) : [it.u ? it.u.mean : it.e.mean]).join(";").split(/;/).map((x) => x.trim()).filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 3).join("; ");
+    const mean = (g.fam ? g.fam.senses.map((x) => x.mean) : [it.u ? it.u.mean : it.e.mean]).join(";").split(/;/).map((x) => x.trim()).filter((v, i, a) => v && a.indexOf(v) === i).slice(0, (it.e && it.e.own) || 3).slice(0, 3).join("; ");
     const from = norm(hw.text.split(/[ ,/]/)[0]) !== norm(word);
     const usual = here && mean.split(/[;,]/)[0];
     return `<p class="pbig">“${esc(english)}”</p>` +
@@ -149,6 +150,8 @@
   const noteLine = (p) => `<p class="pkind">Here: ${VerbaBreakdown.noteHTML(p.note)}</p>` +
     (p.more ? `<details class="pwhy"><summary>${esc(p.ask)}</summary>${[].concat(p.more).map((t) => `<p>${VerbaBreakdown.noteHTML(t)}</p>`).join("")}</details>` : "");
 
+  // the dictionary's readings of a word; in Aquinas's texts, with his meanings (aquinas.js)
+  const look = (word, here) => (here && here.own === "aquinas" ? VerbaAquinas.readings(en, word, en.analyze(word)) : en.analyze(word));
   // a word's readings (res) with the one that fits its sentence first; here: as popHTML takes it
   function readAs(res, here) {
     const { tag, pick, cum } = here || {};
@@ -162,7 +165,7 @@
   // dictionary lacks the word. aux: the form of esse beside it that makes one verb with it ("facta sunt"); prep: it is a preposition
   function meaning(word, here) {
     const { nb, job, place } = here || {};
-    const res = readAs(en.analyze(word), here);
+    const res = readAs(look(word, here), here);
     if (!res.length) return null;
     const cmp = nb && VerbaLookup.compound(res, nb);
     if (cmp) return { en: cmp.english, aux: cmp.aux };
@@ -176,12 +179,12 @@
   // canBreak: the word stands in a text, whose sentence can be broken down.
   // here: what the sentence says of the word, or null. It comes from sentence.js popup(): tag, its context tag (tags.js); nb, the words
   // beside it; cum, it is a verb after "cum" (when, since); pick, its part of speech and case by the parse and the cases the marks show; job, what it is doing;
-  // place, the meaning or the note this verse needs (verse-meanings.json; app.js adds it).
+  // own, "aquinas" in his texts; place, the meaning or the note this verse needs (verse-meanings.json; app.js adds it).
   function popHTML(word, here, canBreak) {
     const { tag, nb, pick, job: does, place } = here || {};
     // a verse's own note takes the place of the line made from the parse, which would say something else
     const job = place && place.note ? { j: does ? does.j : { kind: "other", parts: [] }, line: noteLine(place) } : does && { j: does.j, line: `<p class="pkind pjob">${VerbaBreakdown.termButton("job", "In this sentence")}${does.sure ? "" : ", probably"}: ${termLinks(does.html)}</p>` };
-    let res = en.analyze(word);
+    let res = look(word, here);
     const top0 = res[0], tagged = readAs(res, here);
     const moved = tagged !== res && !((VerbaTags.isAlone(tag) || (pick && !tag)) && VerbaTags.sig(en, tagged[0]) === VerbaTags.sig(en, top0));
     res = tagged;
@@ -215,7 +218,7 @@
           const fullMean = g.fam ? g.fam.senses.map((x) => x.mean).join("; ") : mean;
           const sm = L.summary(all[0]);
           const others = all.slice(1, 3);
-          return `<div class="pe">${sm && !opts ? `<div class="pc ps">${esc(sm)}</div>` : ""}<div class="pg"><b>All meanings:</b> ${esc(fullMean.length > 300 ? fullMean.slice(0, 300) + "…" : fullMean)}</div>` + exampleHTML(hw.text) +
+          return `<div class="pe">${sm && !opts ? `<div class="pc ps">${esc(sm)}</div>` : ""}<div class="pg"><b>All meanings:</b> ${esc(fullMean.length > 300 ? fullMean.slice(0, 300) + "…" : fullMean)}</div>` + (all[0].e && all[0].e.own ? `<p class="pn">The first of these is what the word usually means in Aquinas.</p>` : exampleHTML(hw.text)) +
             (opts ? [] : others).map((it) => { const d = L.describe(it, en); return `<div class="pt">or <b>${esc(word)}</b> = “${esc(d.english)}”</div><div class="pc">${esc(d.tags.map((t) => t.label).join(", "))}</div>`; }).join("") +
             (all[0].trick || all[0].enclitic ? `<p class="pn">${esc(L.describe(all[0], en).notes[0] || "")}</p>` : "") +
             (all.length > others.length + 1 ? `<p class="pn">+ ${all.length - others.length - 1} more possible ${all.length - others.length - 1 === 1 ? "form" : "forms"} (see full entry)</p>` : "") +

@@ -40,8 +40,8 @@ const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8
 // ---------- the app's files ----------
 // Everything the page loads. (bible/ and confessions/ also hold scan/, the maps from each word to
 // its place on the printed page.)
-const APP_FILES = ["app.css", "app.js", "site.js", "visits.js", "lookup.js", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "sentence.js", "popup.js", "scanmap.js", "quotes.js", "variants.js", "variants.json", "reader.js", "homescreen.js", "marks.js", "cards.js", "start.js", "engine.js", "english.js", "grammar.js", "verbcharts.js",
-  "data.json", "vulgate-check.json", "wordlist.json", "readpath.json", "examples.json", "verse-meanings.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "prayers", "summa", "scg"];
+const APP_FILES = ["app.css", "app.js", "site.js", "visits.js", "lookup.js", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "sentence.js", "aquinas.js", "popup.js", "scanmap.js", "quotes.js", "variants.js", "variants.json", "reader.js", "homescreen.js", "marks.js", "cards.js", "start.js", "engine.js", "english.js", "grammar.js", "verbcharts.js",
+  "data.json", "vulgate-check.json", "wordlist.json", "readpath.json", "examples.json", "verse-meanings.json", "aquinas.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "prayers", "summa", "scg"];
 
 // ---------- the page template: index.html ----------
 // The front page holds every view (the readers, the word list, the ending finder). A generated page
