@@ -238,3 +238,24 @@ test("breakdowns: the panel says who, the verb and what, with meanings, and fold
   assert.match(t, />factus est<\/span><span class="bg">he was made</);
   assert.match(t, /No word for “he” here/);
 });
+
+test("a note that leans on endings shows them: each word, its ending and what it tells", () => {
+  const words = ["voce", "magna", "clamavit", "Iesus"], c = { w: [0, 1, 2, 3] };
+  const F = { voce: { DAT: 0, ABL: 1 }, magna: { ABL: 1 } };
+  const form = (i, want) => {
+    const f = F[words[i]];
+    if (!f) return { end: "it", says: "he, she or it", cases: [], gender: "", verb: true, aux: "" };
+    const cases = want && want in f ? [want] : Object.keys(f);
+    return { end: words[i].slice(-1), says: cases.join(" or "), cases, gender: "F", noun: i === 0, aux: "" };
+  };
+  // magna can only be ablative, so voce, which it goes with, is too
+  assert.deepStrictEqual(B.noteForms("*magna* goes with *voce*.", c, words, form), [{ w: "magna", end: "a", says: "ABL" }, { w: "voce", end: "e", says: "ABL" }]);
+  // a case the note names wins
+  assert.strictEqual(B.noteForms("*voce* is [[dative]] here.", c, words, form)[0].says, "DAT");
+  // a note about the meaning alone shows none, and a word is shown once in a part
+  assert.deepStrictEqual(B.noteForms("*voce* means “voice”.", c, words, form), []);
+  const seen = new Set();
+  B.noteForms("The ending of *voce*.", c, words, form, seen);
+  assert.deepStrictEqual(B.noteForms("The ending of *voce*.", c, words, form, seen), []);
+  assert.match(B.formsHTML([{ w: "voce", end: "e", says: "x" }]), /voc<span class="end">e<\/span>/);
+});

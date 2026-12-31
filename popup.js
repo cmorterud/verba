@@ -161,6 +161,10 @@
     // after "cum" (when, since) a subjunctive is put into English as a plain statement (english.js)
     return cum ? out.map((r) => (r.x && (r.x.pos === "VPAR" || r.x.a.mood === "SUB") ? { ...r, x: { ...r.x, a: { ...r.x.a, cum: true } } } : r)) : out;
   }
+  // the one reading a word gets in a breakdown: the popup's first
+  function topItem(res) {
+    return res.length ? groupResults(res)[0].items.slice().sort((a, b) => b.score - a.score)[0] : null;
+  }
   // The meaning at the top of the popup, on its own, for the sentence breakdown: { en, aux, prep }, or null if the
   // dictionary lacks the word. aux: the form of esse beside it that makes one verb with it ("facta sunt"); prep: it is a preposition
   function meaning(word, here) {
@@ -169,13 +173,87 @@
     if (!res.length) return null;
     const cmp = nb && VerbaLookup.compound(res, nb);
     if (cmp) return { en: cmp.english, aux: cmp.aux };
-    const g = groupResults(res)[0], it = g.items.slice().sort((a, b) => b.score - a.score)[0];
+    const g = groupResults(res)[0], it = topItem(res);
     const hw = g.fam ? en.dictionaryForm(g.fam) : headword(it);
     const own = place && place.mean && !it.u && norm(hw.text.split(/[ ,/]/)[0]) === norm(place.head) ? place.mean : "";
     const english = L.describe(it, en, own).english.replace(/ \(as the (subject|object)\)$/, "");
     return { prep: !it.u && it.e.pos === "PREP", en: job && job.j.kind === "prep" ? english.replace(/^(by\/with\/from|to\/for) /, "") : english };
   }
 
+  // The form of a word where it stands, from the reading its popup shows: { end, says, cases, num, gender, family, noun, verb, aux }, or null for a
+  // word whose form never changes (et, ad, David). end: its ending as the text spells it, "" where the word has none added
+  // (pastor), null where the whole word is the form (me, est). says: what the form tells, in everyday words first.
+  // cases, gender: what it can be; where the sentence leaves two cases open, says names both.
+  // want: the case (or "IMP", a command) someone says it is here, and gender: that of the word it goes with; each taken where the word can be that.
+  const FORM_CASE = { NOM: "subject form (nominative)", GEN: "“of” form (genitive)", DAT: "“to, for” form (dative)", ACC: "object form (accusative)", ABL: "“by, with, from, in” form (ablative)", VOC: "form for calling someone (vocative)", LOC: "“at” form (locative)" };
+  const FORM_GENDER = { M: ["“he”", "masculine"], F: ["“she”", "feminine"], N: ["“it”", "neuter"] };
+  const FORM_WHO = { "1S": "I", "2S": "you (one person)", "3S": "he, she or it", "1P": "we", "2P": "you (several people)", "3P": "they" };
+  const FORM_TENSE = { PRES: ["now", "present"], IMPF: ["past, was going on", "imperfect"], PERF: ["past, finished", "perfect"], FUT: ["future, “will”", "future"], PLUP: ["past, “had”", "pluperfect"], FUTP: ["future, “will have”", "future perfect"] };
+  const GENDERS = { C: "MF", X: "MFN" };
+  // the declension whose endings a word takes: { n: 1-5, says }, or null where it has endings of its own (hic, unus, Iesus).
+  // A describing word like bonus takes the 1st's for a "she" word and the 2nd's for the others
+  const NTH = ["", "1st", "2nd", "3rd", "4th", "5th"];
+  function family(x, e, genders) {
+    const a = x.a || {}, k = e.a || {}, n = +k.which;
+    if (x.pos === "N") return n >= 1 && n <= 5 && +k.var <= (n === 4 ? 2 : n === 1 || n === 5 ? 1 : n === 2 ? 5 : 4) ? { n, says: `${NTH[n]} declension` } : null;
+    if (x.pos !== "ADJ" && x.pos !== "VPAR") return null;
+    const third = x.pos === "VPAR" ? a.tense === "PRES" : a.comp === "COMP" || (a.comp !== "SUPER" && n === 3);
+    if (!third && x.pos === "ADJ" && a.comp !== "SUPER" && (n !== 1 || +k.var > 2)) return null;
+    const m = third ? 3 : genders === "F" ? 1 : genders && !genders.includes("F") ? 2 : 0;
+    return { n: m, says: m ? `takes ${NTH[m]} declension endings` : "takes 1st and 2nd declension endings" };
+  }
+  function form(word, here, want, gender) {
+    const res = readAs(look(word, here), here), top = topItem(res), cmp = here && here.nb && res.length ? VerbaLookup.compound(res, here.nb) : null;
+    const group = top ? groupResults(res)[0].items : [], of = (x) => (x.x && x.x.a) || {};
+    const isCase = (x, c) => !!x.x && x.x.pos !== "V" && of(x).case === c, fits = (x) => (want === "IMP" ? of(x).mood === "IMP" : isCase(x, want));
+    let it = top;
+    // "vocati sunt": the participle agrees with the subject and with the number of sunt
+    if (cmp) it = group.find((x) => x.x && x.x.pos === "VPAR" && of(x).case === "NOM" && of(x).num === (/^(sum|es|est|erat|eram|eras|erit|ero|eris|sit|sim|sis|esset|essem|esses|fuit|fuerat|fuerit|fuisset)$/.test(norm(cmp.aux)) ? "S" : "P")) || top;
+    else if (want && top && !fits(top)) it = group.find(fits) || res.find(fits) || top;
+    if (!it || it.u || !it.x || !it.e) return null;
+    const x = it.x, a = of(it), says = [], pos = x.pos, dep = it.e.a && it.e.a.kind === "DEP";
+    let cases = [], genders = "";
+    if (!/^(N|PRON|ADJ|NUM|V|VPAR|SUPINE)$/.test(pos) || (it.e.a && it.e.a.which === "9")) return null;
+    if (pos === "V") {
+      if (a.mood === "INF") says.push(a.tense === "PERF" ? "“to have …” form (infinitive, perfect)" : "“to …” form (infinitive)");
+      else if (a.mood === "IMP") says.push("a command (imperative)", a.num === "P" ? "to several people" : "to one person");
+      else {
+        const t = FORM_TENSE[a.tense] || ["", ""];
+        says.push(FORM_WHO[a.person + a.num], a.mood === "SUB" ? `special “may, might” form (subjunctive, ${t[1]})` : `${t[0]} (${t[1]})`);
+      }
+      if (a.voice === "PASSIVE") says.push(dep ? "looks passive, but the subject does it (deponent)" : "done to the subject (passive)");
+    } else {
+      if (!FORM_CASE[a.case]) return null;
+      if (pos === "VPAR" && !cmp) says.push(a.tense === "PRES" ? "“-ing” word" : a.tense === "FUT" ? (a.voice === "PASSIVE" ? "“to be done” word (gerundive)" : "“about to” word") : dep ? "“having done” word" : "“done” word, like “sent”");
+      // the cases the sentence leaves open; a vocative looks like the nominative nearly everywhere
+      cases = want === "VOC" && a.case === "NOM" ? ["VOC"] : [a.case];
+      const open = !want && here && here.pick && Array.isArray(here.pick.cases) ? here.pick.cases : [];
+      if (open.includes(a.case)) cases = [a.case, ...open.filter((c) => c !== a.case && FORM_CASE[c])];
+      const same = group.filter((y) => cases.some((c) => isCase(y, c))), one = cases.length === 1 || new Set(same.map((y) => of(y).num)).size < 2;
+      // a noun has one gender of its own; a describing word takes its noun's, as far as its ending tells ("novum": "he" or "it")
+      if (pos === "N") genders = (it.e.a && FORM_GENDER[it.e.a.gender] && it.e.a.gender) || "";
+      else {
+        const can = same.concat(it).filter((y) => !one || of(y).num === a.num).map((y) => GENDERS[of(y).gender] || of(y).gender || "").join("");
+        genders = "MFN".split("").filter((g) => can.includes(g)).join("");
+        if (gender && genders.includes(gender)) genders = gender;
+        if (genders.length === 3) genders = "";
+      }
+      const g = genders.split("").map((k) => FORM_GENDER[k]).filter(Boolean);
+      says.push(cmp ? `goes with ${cmp.aux}: two words, one verb` : cases.map((c) => FORM_CASE[c]).join(" or "), !one && !cmp ? "" : a.num === "P" ? "several" : a.num === "S" ? "one" : "",
+        g.length ? `${pos === "N" ? "" : "for "}${/^“it/.test(g[0][0]) ? "an" : "a"} ${g.map((k) => k[0]).join(" or ")} word (${g.map((k) => k[1]).join(" or ")})` : "");
+    }
+    const whole = !it.stem || /^(sum|es|est|erat)$/.test(norm(word)) || (pos === "PRON" && (it.e.a.which === "5" || norm(word).length < 5 && /^(hic|haec|hoc|quis|quid|quod)$/.test(norm(word))));
+    let end = null;
+    // quæcumque, patrisfamilias change in the middle, so they have no ending to point at
+    if (!whole && !(it.enclitic && !/^(que|ve|ne|cum)$/.test(norm(it.enclitic.text)))) {
+      end = it.ending || "";
+      const w = it.enclitic ? word.slice(0, -it.enclitic.text.length) : word, e = norm(end), n = norm(w);
+      if (e && n.endsWith(e)) { for (let k = w.length; k >= 0; k--) if (norm(w.slice(k)) === e) { end = w.slice(k); break; } }
+      // a shortened form: ieiunasset for ieiunavisset. Its ending as it is written, "-asset"
+      else if (e) { let k = 0; while (k < e.length && e[e.length - 1 - k] === n[n.length - 1 - k]) k++; end = k ? w.slice(-k - 1) : null; }
+    }
+    return { end, says: says.filter(Boolean).join(" · "), cases: cmp ? [] : cases, num: a.num || "", gender: genders, family: cmp || pos === "V" ? null : family(x, it.e, genders), noun: pos === "N", verb: pos === "V" || !!cmp, aux: cmp ? cmp.aux : "" };
+  }
   // canBreak: the word stands in a text, whose sentence can be broken down.
   // here: what the sentence says of the word, or null. It comes from sentence.js popup(): tag, its context tag (tags.js); nb, the words
   // beside it; cum, it is a verb after "cum" (when, since); pick, its part of speech and case by the parse and the cases the marks show; job, what it is doing;
@@ -240,6 +318,6 @@
   const setEngine = (e) => { en = e; };
   const setNames = (set) => { names = set; };
   const setExamples = (x) => { EXAMPLES = x; };
-  root.VerbaPopup = { popHTML, meaning, readAs, couldBe, saveLabel, setEngine, setNames, setExamples };
+  root.VerbaPopup = { popHTML, meaning, form, readAs, couldBe, saveLabel, setEngine, setNames, setExamples };
   if (typeof module !== "undefined") module.exports = root.VerbaPopup;
 })(typeof window !== "undefined" ? window : globalThis);

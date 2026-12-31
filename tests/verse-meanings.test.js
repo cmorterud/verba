@@ -71,5 +71,5 @@ test("in quo in Romans 5:12: the popup and the breakdown give all three readings
     assert.match(h, /<a href="https:\/\/www\.vatican\.va\/[^"]+_lt\.html" target="_blank" rel="noopener">Nova Vulgata<\/a>/);
   }
   assert.doesNotMatch(bd, /(More about|goes with) <i lang="la">pertransiit/);
-  assert.match(steps.find((h) => /<mark>[^<]*sicut/.test(h)), /<p class="bdtip"><i>Sicut<\/i> \(just as\) starts a comparison/);
+  assert.match(steps.find((h) => /<mark>[^<]*sicut/.test(h)), /<div class="bdtip"><p><i>Sicut<\/i> \(just as\) starts a comparison/);
 });
