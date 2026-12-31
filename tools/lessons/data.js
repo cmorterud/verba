@@ -7,16 +7,19 @@
 // answer (check) against the verse's machine parse where there is one and the dictionary's readings of
 // the word.
 //
+// part, on the first lesson of a group, is the heading over that group in the list at lessons/.
 // A lesson: { id, title, gives (one line for the list), point, say: [paragraphs], table: { head, rows },
 //   eg: [[ref, latin, english]], more (folded), ask: [question] }
 // ref is <book>-<chapter>-<verse>. A question:
 //   { ref, la, word, q, options: [the right answer first], why, en (the piece in English), check }
-//   check: what the dictionary must allow for the word (case, num, person, tense, mood, voice), and rel,
+//   check: what the dictionary must allow for the word (case, num, person, tense, mood, voice; pos VPAR
+//   for a participle, kind DEP for a deponent), and rel,
 //   its job in the parse.
 "use strict";
 
 module.exports = [
   {
+    part: "The basics",
     id: "who-does-it",
     title: "The ending says who does it",
     gives: "One Latin word can be a whole English sentence.",
@@ -417,6 +420,481 @@ module.exports = [
       { ref: "ex-20-12", la: "ut sis longævus super terram", word: "sis", q: "What does <i>ut sis</i> mean?", options: ["so that you may be", "as you are", "because you were"], why: "<i>sis</i> is the subjunctive of “you are”.", en: "so that you may be long-lived in the land", check: { mood: "SUB", person: "2" } },
       { ref: "jo-3-16", la: "ut omnis, qui credit in eum, non pereat, sed habeat vitam æternam", word: "habeat", q: "Why is it <i>habeat</i> and not <i>habet</i>?", options: ["It follows ut: “may have”", "It is in the past", "It is a command to you"], why: "It is still part of the <i>ut</i> (so that) sentence.", en: "so that everyone who believes in him may not perish, but may have eternal life", check: { mood: "SUB", person: "3" } },
       { ref: "gn-1-3", la: "Fiat lux", word: "Fiat", q: "What does <i>Fiat lux</i> mean?", options: ["Let there be light", "There was light", "He makes light"], why: "<i>Fiat</i> is a subjunctive used for a wish or order: “let it be made”.", en: "Let there be light", check: { mood: "SUB" } },
+    ],
+  },
+  {
+    part: "Words you meet everywhere",
+    id: "he-him",
+    title: "Him, his, to him",
+    gives: "The little words that point back to someone.",
+    point: "eum is “him”. eius is “his”. ei is “to him”.",
+    say: [
+      "These words point back to someone already named. About 4 in every 10 Gospel verses have one.",
+      "Some of them fit more than one person. <i>eius</i> can be “his”, “her” or “its”. Look back to see who is meant.",
+    ],
+    table: {
+      head: ["Latin", "English"],
+      rows: [
+        ["eum", "him"],
+        ["eam", "her"],
+        ["eos, eas", "them"],
+        ["eius", "his, her, its"],
+        ["eorum, earum", "their"],
+        ["ei", "to him, to her"],
+        ["eis", "to them"],
+      ],
+    },
+    eg: [
+      ["jo-1-10", "mundus eum non cognovit", "the world did not know him"],
+      ["jo-1-14", "vidimus gloriam eius", "we saw his glory"],
+    ],
+    more: "After a small word you will also see <i>eo</i> and <i>ea</i>: <i>cum eo</i>, with him. There, <i>eis</i> is just “them”: <i>cum eis</i>, with them. Things have a gender in Latin, so <i>eum</i> and <i>eam</i> can also be “it”. There is a second word for “his”, “her” and “their”: <i>suus</i>. It usually means the subject’s own. <i>populum suum</i> is “his own people”.",
+    ask: [
+      { ref: "lc-2-7", la: "et pannis eum involvit", word: "eum", q: "What does <i>eum</i> mean?", options: ["him", "his", "to him"], why: "<i>eum</i> is “him”. It points back to the baby.", en: "and she wrapped him in cloths", check: { case: "ACC", num: "S" } },
+      { ref: "mt-1-25", la: "et vocavit nomen eius Iesum", word: "eius", q: "What does <i>nomen eius</i> mean?", options: ["his name", "a name for them", "he is the name"], why: "<i>eius</i> is “his”. It points back to the son.", en: "and he called his name Jesus", check: { case: "GEN", num: "S" } },
+      { ref: "jo-4-7", la: "Dicit ei Iesus: Da mihi bibere", word: "ei", q: "Jesus is talking with a woman. What does <i>ei</i> mean?", options: ["to her", "his", "them"], why: "<i>ei</i> can be “to him” or “to her”. The person here is a woman, so it is “to her”.", en: "Jesus says to her: Give me a drink", check: { case: "DAT", num: "S" } },
+      { ref: "lc-24-31", la: "Et aperti sunt oculi eorum", word: "eorum", q: "Whose eyes were opened?", options: ["their eyes", "his eyes", "my eyes"], why: "<i>eorum</i> is “their”. It points back to several people.", en: "And their eyes were opened", check: { case: "GEN", num: "P" } },
+      { ref: "jo-10-27", la: "et ego cognosco eas", word: "eas", q: "Jesus is talking about his sheep. What does <i>eas</i> mean?", options: ["them", "her", "their"], why: "<i>eas</i> is “them”. The word for sheep, <i>oves</i>, is feminine, so it is <i>eas</i> and not <i>eos</i>.", en: "and I know them", check: { case: "ACC", num: "P" } },
+    ],
+  },
+  {
+    id: "this-that",
+    title: "This and that",
+    gives: "hic, ille and ipse.",
+    point: "hic is “this”. ille is “that”. Either one can also just mean “he”.",
+    say: [
+      "Next to a noun, they point at it: <i>hic homo</i>, this man.",
+      "Alone, they stand for a person or thing: <i>ille</i>, that one, so “he”.",
+      "<i>ipse</i> adds weight: “he himself”.",
+    ],
+    table: {
+      head: ["Latin", "English"],
+      rows: [
+        ["hic, hæc, hoc", "this"],
+        ["hunc, hanc", "this (the object)"],
+        ["hæc, alone", "often “these things”"],
+        ["ille, illa, illud", "that; he, she, it"],
+        ["illum, illam", "that; him, her (the object)"],
+        ["illis", "often “to them”"],
+        ["ipse, ipsa", "he himself, she herself"],
+      ],
+    },
+    eg: [
+      ["mt-26-26", "hoc est corpus meum", "this is my body"],
+      ["mt-3-17", "Hic est filius meus dilectus", "This is my beloved son"],
+    ],
+    more: "<i>hic</i> can also be a different word that means “here”: <i>non est hic</i>, “he is not here”. A third pointing word, <i>iste</i>, means “this” or “that” too.",
+    ask: [
+      { ref: "mc-15-39", la: "Vere hic homo Filius Dei erat", word: "hic", q: "What does <i>hic homo</i> mean?", options: ["this man", "every man", "no man"], why: "<i>hic</i> stands next to <i>homo</i> (man) and points at him: “this man”.", en: "Truly this man was the Son of God", check: { case: "NOM", num: "S" } },
+      { ref: "jo-1-8", la: "non erat ille lux", word: "ille", q: "The verse is about John the Baptist. What does <i>ille</i> mean?", options: ["he", "them", "here"], why: "<i>ille</i> stands alone, so it means “that one”, or just “he”.", en: "he was not the light", check: { case: "NOM", num: "S" } },
+      { ref: "jo-13-17", la: "Si hæc scitis, beati eritis", word: "hæc", q: "<i>Si scitis</i> is “if you know”. What does <i>hæc</i> mean here?", options: ["these things", "this woman", "that man"], why: "<i>hæc</i> stands alone, and it is what they know: “these things”.", en: "If you know these things, you will be blessed", check: { case: "ACC", num: "P" } },
+      { ref: "jo-3-30", la: "Illum oportet crescere, me autem minui", word: "Illum", q: "John the Baptist is talking about Jesus. Who must grow?", options: ["Jesus: “him”", "John: “me”"], why: "<i>Illum</i> is “him”. After <i>oportet</i> (it must be), Latin says “him to grow”. English says “he must grow”.", en: "He must grow, and I must become less", check: { case: "ACC", num: "S" } },
+      { ref: "mt-1-21", la: "ipse enim salvum faciet populum suum", word: "ipse", q: "What does <i>ipse</i> mean?", options: ["he himself", "his own", "this people"], why: "<i>ipse</i> is “he himself”. It stresses who will do the saving.", en: "for he himself will save his people", check: { case: "NOM", num: "S" } },
+    ],
+  },
+  {
+    id: "joining-words",
+    title: "Joining words: but, for, so",
+    gives: "They tell you how two sentences fit together.",
+    point: "autem is “but” or “and”. enim is “for”. ergo is “so”.",
+    say: [
+      "Nearly half of all Gospel verses have a word like these. They are short, but they show how the thought moves.",
+      "<i>autem</i>, <i>enim</i> and <i>vero</i> do not come first. They usually stand second. In English, move them to the front.",
+    ],
+    table: {
+      head: ["Latin", "English"],
+      rows: [
+        ["autem", "but, and, now"],
+        ["sed, vero", "but"],
+        ["enim, nam", "for (here comes the reason)"],
+        ["ergo, igitur, itaque", "so, therefore"],
+        ["tunc", "then"],
+      ],
+    },
+    eg: [
+      ["mt-22-14", "Multi enim sunt vocati, pauci vero electi", "For many are called, but few are chosen"],
+      ["mt-5-22", "Ego autem dico vobis", "But I say to you"],
+    ],
+    more: "<i>autem</i> is often very light. In a story it may only mark the next step. Then you can say “and”, or leave it out. There is also a tiny “and” that is stuck on the end of a word: <b>-que</b>. <i>deditque</i> is “and he gave”.",
+    ask: [
+      { ref: "mt-6-21", la: "Ubi enim est thesaurus tuus, ibi est et cor tuum", word: "enim", q: "What does <i>enim</i> mean?", options: ["for", "but", "then"], why: "<i>enim</i> is “for”. This sentence gives the reason for what was said before.", en: "For where your treasure is, there your heart is too", check: {} },
+      { ref: "jo-18-37", la: "Ergo rex es tu?", word: "Ergo", q: "What does <i>Ergo</i> mean?", options: ["so", "but", "because"], why: "<i>Ergo</i> is “so”. Pilate draws it from what he just heard.", en: "So you are a king?", check: {} },
+      { ref: "jo-14-19", la: "Vos autem videtis me", word: "autem", q: "The words just before say that the world does not see Jesus. What does <i>autem</i> mean?", options: ["but", "because", "so"], why: "The world does not see him, <b>but</b> you do. <i>autem</i> marks the change.", en: "But you see me", check: {} },
+      { ref: "mt-5-17", la: "non veni solvere, sed adimplere", word: "sed", q: "What does <i>sed</i> mean?", options: ["but", "and", "for"], why: "<i>sed</i> is “but”. It often follows a “not”: not this, <b>but</b> that.", en: "I did not come to undo, but to fulfil", check: {} },
+      { ref: "lc-1-38", la: "Dixit autem Maria", word: "autem", q: "Where does <i>autem</i> go in English?", options: ["At the front: “And Mary said”", "At the end: “Mary said and”"], why: "In Latin it stands second. In English you say it first.", en: "And Mary said", check: {} },
+    ],
+  },
+  {
+    id: "asking",
+    title: "Asking a question",
+    gives: "Who, what, where, how.",
+    point: "quis is “who?”. quid is “what?” or “why?”. ubi is “where?”.",
+    say: [
+      "The question word usually comes near the front, as in English.",
+      "Two words hint at the answer. <i>nonne</i> expects “yes”. <i>numquid</i> usually expects “no”.",
+    ],
+    table: {
+      head: ["Latin", "English"],
+      rows: [
+        ["quis?", "who?"],
+        ["quem?", "whom?"],
+        ["quid?", "what? or why?"],
+        ["ubi?", "where?"],
+        ["unde?", "from where?"],
+        ["quomodo?", "how?"],
+        ["quare?", "why?"],
+      ],
+    },
+    eg: [
+      ["jo-1-19", "Tu quis es?", "Who are you?"],
+      ["jo-1-38", "ubi habitas?", "where do you live?"],
+    ],
+    more: "Sometimes there is no question word. Then only the question mark tells you: <i>rex es tu?</i>, “are you a king?”. And after <i>si</i> (if), <i>quis</i> means “anyone”: <i>si quis sitit</i>, “if anyone is thirsty”.",
+    ask: [
+      { ref: "lc-10-29", la: "Et quis est meus proximus?", word: "quis", q: "What does <i>quis</i> mean?", options: ["who", "where", "why"], why: "<i>quis</i> asks “who?”.", en: "And who is my neighbour?", check: { case: "NOM" } },
+      { ref: "jo-20-15", la: "Mulier, quid ploras?", word: "quid", q: "<i>ploras</i> is “you are crying”. What does <i>quid</i> mean here?", options: ["why", "who", "where"], why: "<i>quid</i> is often “what”. But “what are you crying?” makes no sense, so here it is “why”.", en: "Woman, why are you crying?", check: {} },
+      { ref: "jo-20-15", la: "quem quæris?", word: "quem", q: "What does <i>quem</i> ask?", options: ["whom are you looking for?", "who is looking for you?", "why are you looking?"], why: "<i>quem</i> ends in <b>-m</b>, like many objects. It asks about the one being looked for.", en: "Whom are you looking for?", check: { case: "ACC" } },
+      { ref: "lc-17-17", la: "et novem ubi sunt?", word: "ubi", q: "What does Jesus ask about the nine?", options: ["where they are", "who they are", "how they are"], why: "<i>ubi</i> asks “where?”.", en: "and where are the nine?", check: {} },
+      { ref: "lc-1-34", la: "Quomodo fiet istud", word: "Quomodo", q: "What does <i>Quomodo</i> mean?", options: ["how", "when", "who"], why: "<i>Quomodo</i> asks “how?”.", en: "How will this happen", check: {} },
+      { ref: "lc-17-17", la: "Nonne decem mundati sunt?", word: "Nonne", q: "What answer does Jesus expect?", options: ["yes", "no"], why: "<i>Nonne</i> expects “yes”: “Weren’t ten made clean?”", en: "Weren’t ten made clean?", check: {} },
+    ],
+  },
+  {
+    id: "said-that",
+    title: "“That” or “because”: quia",
+    gives: "One word, two jobs.",
+    point: "After a verb like “say”, “know” or “believe”, quia usually means “that”. In other places it usually means “because”.",
+    say: [
+      "So look at the verb just before it.",
+      "<i>quod</i> and <i>quoniam</i> can do both jobs too.",
+      "Before someone’s exact words, <i>quia</i> can work like an opening quotation mark. Then you leave it out.",
+    ],
+    table: {
+      head: ["What comes before", "It means", "Example"],
+      rows: [
+        ["say, know, see, hear, believe, think", "usually “that”", "<i>scis quia amo te</i>, you know that I love you"],
+        ["anything else", "usually “because”", "<i>quia ego vivo</i>, because I live"],
+      ],
+    },
+    eg: [
+      ["jo-4-19", "video quia Propheta es tu", "I see that you are a prophet"],
+      ["jo-14-19", "quia ego vivo, et vos vivetis", "because I live, you will live too"],
+    ],
+    more: "Latin has one more way to say “that”, and it uses no word for it. The person goes in the object form, and the verb becomes “to …”. <i>quem me esse dicitis?</i> is word for word “whom do you say me to be?”. In good English: “who do you say that I am?”. This is called the <b>accusative + infinitive</b>: the object form plus the “to …” form. Also, <i>quod</i> can mean “which”.",
+    ask: [
+      { ref: "jo-21-15", la: "tu scis quia amo te", word: "quia", q: "<i>scis</i> is “you know”. What does <i>quia</i> mean?", options: ["that", "because", "who"], why: "It comes after “you know”, so it is “that”.", en: "you know that I love you", check: {} },
+      { ref: "jo-20-29", la: "Quia vidisti me Thoma credidisti", word: "Quia", q: "<i>vidisti me</i> is “you have seen me”. What does <i>Quia</i> mean?", options: ["because", "that", "which"], why: "Jesus is speaking, but here <i>Quia</i> is part of what he says. It joins his two halves: <b>because</b> you have seen me, you have believed.", en: "Because you have seen me, Thomas, you have believed", check: {} },
+      { ref: "mc-14-18", la: "Amen dico vobis, quia unus ex vobis tradet me", word: "quia", q: "<i>dico vobis</i> is “I say to you”. What does <i>quia</i> mean?", options: ["that", "because", "until"], why: "It comes after “I say”, so it is “that”.", en: "Amen I say to you that one of you will betray me", check: {} },
+      { ref: "mt-5-3", la: "Beati pauperes spiritu: quoniam ipsorum est regnum cælorum", word: "quoniam", q: "What does <i>quoniam</i> mean here?", options: ["because", "that", "but"], why: "It tells you <b>why</b> they are blessed. You can also say “for”.", en: "Blessed are the poor in spirit, because the kingdom of heaven is theirs", check: {} },
+      { ref: "jo-20-18", la: "annuncians discipulis: Quia vidi Dominum", word: "Quia", q: "Mary Magdalene is telling the disciples something. What does <i>Quia</i> do?", options: ["It opens her words: “I have seen the Lord”", "It gives a reason: “because I saw the Lord”"], why: "It comes after “telling”, and her exact words follow. So it works like a quotation mark.", en: "telling the disciples: “I have seen the Lord”", check: {} },
+    ],
+  },
+  {
+    id: "if",
+    title: "“If” and “unless”",
+    gives: "si, nisi, and an odd-looking verb.",
+    point: "si is “if”. nisi is “unless” or “except”.",
+    say: [
+      "After <i>si</i> you often meet a verb with <b>-eri-</b> near the end, like <i>credideris</i>.",
+      "Word for word, that is “if you <b>will have</b> believed”. English just says “if you believe”.",
+    ],
+    table: {
+      head: ["Latin", "Word for word", "Say"],
+      rows: [
+        ["si credideris", "if you will have believed", "if you believe"],
+        ["si dimiseritis", "if you all will have forgiven", "if you all forgive"],
+      ],
+    },
+    eg: [
+      ["jo-14-15", "Si diligitis me: mandata mea servate", "If you love me, keep my commandments"],
+      ["jo-11-40", "si credideris, videbis gloriam Dei", "if you believe, you will see the glory of God"],
+    ],
+    more: "This verb form is called the <b>future perfect</b>. It comes after other words too: <i>cum venerit</i>, “when he comes”. With <i>-isses</i> or <i>-isset</i>, the “if” is about something that did not happen: <i>si fuisses hic</i>, “if you had been here”.",
+    ask: [
+      { ref: "mt-4-3", la: "Si filius Dei es", word: "Si", q: "What does <i>Si</i> mean?", options: ["if", "yes", "so"], why: "<i>Si</i> is “if”.", en: "If you are the Son of God", check: {} },
+      { ref: "mt-6-14", la: "Si enim dimiseritis hominibus peccata eorum", word: "dimiseritis", q: "How do you say <i>Si dimiseritis</i> in good English?", options: ["if you forgive", "if they forgave you", "if I forgive"], why: "Word for word it is “if you all will have forgiven”. English says “if you forgive”.", en: "For if you forgive people their sins", check: { tense: "FUTP", person: "2", num: "P" } },
+      { ref: "lc-13-3", la: "nisi pœnitentiam habueritis, omnes similiter peribitis", word: "nisi", q: "What does <i>nisi</i> mean?", options: ["unless", "because", "when"], why: "<i>nisi</i> is “if not”, so “unless”.", en: "unless you repent, you will all perish in the same way", check: {} },
+      { ref: "mc-2-7", la: "Quis potest dimittere peccata, nisi solus Deus?", word: "nisi", q: "What does <i>nisi</i> mean here?", options: ["except", "if", "and"], why: "No new verb follows <i>nisi</i>. Then it is “except”.", en: "Who can forgive sins, except God alone?", check: {} },
+      { ref: "jo-11-21", la: "si fuisses hic, frater meus non fuisset mortuus", word: "fuisses", q: "Was Jesus there?", options: ["No: “if you had been here”", "Yes: “because you were here”"], why: "<i>fuisses</i> is “you had been”. After <i>si</i>, it is about something that did not happen.", en: "if you had been here, my brother would not have died", check: { tense: "PLUP", mood: "SUB", person: "2" } },
+    ],
+  },
+  {
+    part: "More verbs and longer sentences",
+    id: "to-do",
+    title: "“To do” something",
+    gives: "The verb form in -re.",
+    point: "A verb that ends in -re usually means “to …”: videre is “to see”.",
+    say: [
+      "This form is called the <b>infinitive</b>. It usually leans on another verb, like “can” or “want”.",
+      "Find that other verb first. Then add the “to …” word.",
+    ],
+    table: {
+      head: ["The other verb", "Means"],
+      rows: [
+        ["potest", "he can"],
+        ["vult", "he wants to"],
+        ["debet", "he must, he ought to"],
+        ["licet", "it is allowed to"],
+        ["oportet", "it is necessary to"],
+        ["venit", "he comes to, he came to"],
+      ],
+    },
+    eg: [
+      ["mc-2-7", "Quis potest dimittere peccata", "Who can forgive sins"],
+      ["mt-5-17", "non veni solvere, sed adimplere", "I did not come to undo, but to fulfil"],
+    ],
+    more: "“To be” is <i>esse</i>. “To be done” ends in <i>-i</i>: <i>vocare</i> is “to call”, <i>vocari</i> is “to be called”. Watch out for <i>miserere</i>. It looks like a “to …” word, but it is a command: “have mercy!”",
+    ask: [
+      { ref: "mt-8-2", la: "Domine, si vis, potes me mundare", word: "mundare", q: "<i>potes</i> is “you can”. What can the Lord do?", options: ["make me clean", "be made clean", "find me clean"], why: "<i>mundare</i> is “to make clean”. With <i>potes</i>: “you can make me clean”.", en: "Lord, if you want to, you can make me clean", check: { mood: "INF", voice: "ACTIVE" } },
+      { ref: "mt-6-24", la: "Nemo potest duobus dominis servire", word: "servire", q: "What can no one do?", options: ["serve two masters", "be two masters", "have two servants"], why: "<i>servire</i> is “to serve”. <i>Nemo potest</i> is “no one can”.", en: "No one can serve two masters", check: { mood: "INF" } },
+      { ref: "jo-4-7", la: "Venit mulier de Samaria haurire aquam", word: "haurire", q: "What does <i>haurire</i> tell you?", options: ["Why she came: to draw water", "What she did before: she had drawn water", "An order: draw water!"], why: "After a verb of coming, the <b>-re</b> form can say what for.", en: "A woman from Samaria comes to draw water", check: { mood: "INF" } },
+      { ref: "jo-3-30", la: "Illum oportet crescere", word: "crescere", q: "What does <i>crescere</i> mean?", options: ["to grow", "he grew", "he will grow"], why: "The <b>-re</b> ending is “to”. <i>oportet</i> is “it is necessary”.", en: "He must grow", check: { mood: "INF" } },
+      { ref: "mt-2-2", la: "et venimus adorare eum", word: "adorare", q: "Why did the wise men come?", options: ["to worship him", "because he worshipped", "to be worshipped"], why: "<i>adorare</i> is “to worship”. It says what they came for.", en: "and we have come to worship him", check: { mood: "INF", voice: "ACTIVE" } },
+    ],
+  },
+  {
+    id: "doing",
+    title: "“-ing” words: dicens",
+    gives: "Saying, coming, sitting.",
+    point: "-ns at the end, or -nt- before the ending, often means “-ing”: dicens is “saying”.",
+    say: [
+      "It is made from a verb, but it <b>describes</b> someone. It is called a <b>participle</b>.",
+      "Its ending matches the person it describes. That tells you who is doing it.",
+    ],
+    table: {
+      head: ["Latin", "Who is saying it"],
+      rows: [
+        ["dicens", "one person, the subject"],
+        ["dicentem", "one person, the object"],
+        ["dicentes", "several people"],
+        ["dicentis", "“of” one person"],
+      ],
+    },
+    eg: [
+      ["mc-1-14", "venit Iesus in Galilæam, prædicans Evangelium", "Jesus came into Galilee, preaching the gospel"],
+      ["mt-9-9", "vidit hominem sedentem", "he saw a man sitting"],
+    ],
+    more: "If <i>-nt</i> is the very end of the word, it is a plain verb with “they”: <i>dicunt</i>, they say. <i>-ntur</i> is a plain verb too: <i>vocantur</i>, they are called. A participle can also stand alone. Then it means the person who does it: <i>clamantis</i>, “of someone crying out”. And with <i>erat</i> it makes “was …-ing”: <i>erat prædicans</i>, he was preaching.",
+    ask: [
+      { ref: "lc-15-5", la: "imponit in humeros suos gaudens", word: "gaudens", q: "A man puts his lost sheep on his shoulders. What does <i>gaudens</i> mean?", options: ["rejoicing", "he will rejoice", "to rejoice"], why: "<b>-ns</b> is “-ing”. It describes the man.", en: "he puts it on his shoulders, rejoicing", check: { pos: "VPAR", case: "NOM", tense: "PRES" } },
+      { ref: "jo-1-29", la: "vidit Ioannes Iesum venientem ad se", word: "venientem", q: "Who is coming?", options: ["Jesus", "John"], why: "<i>venientem</i> ends in <b>-em</b>, an object ending. So it goes with <i>Iesum</i>, the one who was seen.", en: "John saw Jesus coming to him", check: { pos: "VPAR", case: "ACC", num: "S" } },
+      { ref: "lc-2-20", la: "Et reversi sunt pastores glorificantes, et laudantes Deum", word: "laudantes", q: "Who is praising?", options: ["the shepherds", "God"], why: "<i>laudantes</i> ends in <b>-es</b>: several people. It goes with <i>pastores</i> (shepherds). <i>Deum</i> is the one they praise.", en: "And the shepherds went back, glorifying and praising God", check: { pos: "VPAR", case: "NOM", num: "P" } },
+      { ref: "mt-3-3", la: "Vox clamantis in deserto", word: "clamantis", q: "What does <i>Vox clamantis</i> mean?", options: ["the voice of someone crying out", "they cry out with a voice", "a voice that you hear"], why: "<b>-nt-</b> is “-ing”, and <b>-is</b> is “of”. So: “of someone crying out”.", en: "The voice of someone crying out in the desert", check: { pos: "VPAR", case: "GEN", num: "S" } },
+    ],
+  },
+  {
+    id: "already-done",
+    title: "“Sent”, “called”, “wrapped”",
+    gives: "Words in -tus and -sus.",
+    point: "A verb form in -tus or -sus usually means it was done to them: missus is “sent”.",
+    say: [
+      "This is a participle too. But <i>mittens</i> is “sending”, and <i>missus</i> is “sent”.",
+      "The ending changes to match who it was done to: <i>missus</i>, <i>missa</i>, <i>missum</i>.",
+    ],
+    table: {
+      head: ["Doing it", "Done to them"],
+      rows: [
+        ["<i>vocans</i>, calling", "<i>vocatus</i>, called"],
+        ["<i>mittens</i>, sending", "<i>missus</i>, sent"],
+        ["<i>ponens</i>, putting", "<i>positus</i>, put"],
+      ],
+    },
+    eg: [
+      ["jo-1-6", "Fuit homo missus a Deo", "There was a man sent by God"],
+      ["mt-5-14", "Non potest civitas abscondi supra montem posita", "A city set on a mountain cannot be hidden"],
+    ],
+    more: "Not every word in <i>-tus</i> is one of these. <i>fructus</i> is just “fruit”. And a few verbs use this form for the doer: <i>locutus</i> is “having spoken”. The lesson “Looks passive, but isn’t” has more of them.",
+    ask: [
+      { ref: "lc-2-12", la: "Invenietis infantem pannis involutum", word: "involutum", q: "What does <i>involutum</i> tell you about the baby?", options: ["He is wrapped", "He is wrapping something", "He will wrap something"], why: "<i>involutum</i> is “wrapped”. Someone did it to him. The <b>-um</b> matches <i>infantem</i>: both are the object.", en: "You will find a baby wrapped in cloths", check: { pos: "VPAR", case: "ACC", tense: "PERF" } },
+      { ref: "mc-16-6", la: "Iesum quæritis Nazarenum, crucifixum", word: "crucifixum", q: "What does <i>crucifixum</i> mean?", options: ["crucified", "crucifying", "to crucify"], why: "It was done to Jesus. <i>crucifixum</i> matches <i>Iesum</i>.", en: "You are looking for Jesus of Nazareth, who was crucified", check: { pos: "VPAR", case: "ACC", tense: "PERF" } },
+      { ref: "lc-1-42", la: "benedictus fructus ventris tui", word: "benedictus", q: "<i>fructus</i> is “fruit”. <i>ventris tui</i> is “of your womb”. What is blessed?", options: ["the fruit", "the womb"], why: "<i>benedictus</i> matches <i>fructus</i>. Both are the subject form.", en: "blessed is the fruit of your womb", check: { case: "NOM", num: "S" } },
+      { ref: "mt-27-26", la: "Iesum autem flagellatum tradidit eis", word: "flagellatum", q: "<i>flagellatum</i> is “whipped”. <i>tradidit</i> is “he handed over”. Which came first?", options: ["the whipping", "the handing over"], why: "The <b>-tus</b> form is for something already done. So Jesus was whipped first.", en: "but he handed Jesus over to them after having him whipped", check: { pos: "VPAR", case: "ACC", tense: "PERF" } },
+    ],
+  },
+  {
+    id: "two-word-past",
+    title: "A past in two words: missus est",
+    gives: "It says “is”, but it means “was”.",
+    point: "A word in -tus or -sus plus est is the past: missus est is “he was sent”.",
+    say: [
+      "<i>est</i> alone is “is”. But read <i>missus est</i> as one piece: “<b>was</b> sent”.",
+      "For several, it is <i>sunt</i>: <i>missi sunt</i>, they were sent.",
+      "The two words can be apart, or the other way round.",
+    ],
+    table: {
+      head: ["Latin", "English"],
+      rows: [
+        ["<i>missus est</i>", "he was sent"],
+        ["<i>natus est</i>", "he was born"],
+        ["<i>vocatum est</i>", "it was called"],
+        ["<i>factum est</i>", "it was made, it became, it happened"],
+        ["<i>facta sunt</i>", "they were made"],
+      ],
+    },
+    eg: [
+      ["lc-1-26", "missus est Angelus Gabriel a Deo", "the angel Gabriel was sent by God"],
+      ["lc-24-31", "aperti sunt oculi eorum", "their eyes were opened"],
+    ],
+    more: "Sometimes English sounds better with “are” or “is”: <i>multi sunt vocati</i>, “many are called”. With <i>erat</i> or <i>esset</i> in place of <i>est</i>, it usually means “had been”.",
+    ask: [
+      { ref: "lc-2-11", la: "natus est vobis hodie Salvator", word: "natus", q: "What does <i>natus est</i> mean?", options: ["was born", "will be born", "is giving birth"], why: "<i>natus</i> plus <i>est</i> is the past. You can also say “has been born”.", en: "today a Saviour was born for you", check: { pos: "VPAR", case: "NOM" } },
+      { ref: "jo-1-3", la: "Omnia per ipsum facta sunt", word: "facta", q: "What does <i>facta sunt</i> mean?", options: ["were made", "are making", "will be made"], why: "<i>facta</i> plus <i>sunt</i>: “they were made”. It is about <i>Omnia</i> (all things).", en: "All things were made through him", check: { pos: "VPAR", case: "NOM", num: "P" } },
+      { ref: "jo-1-14", la: "Et verbum caro factum est", word: "factum", q: "<i>caro</i> is “flesh”. What does <i>factum est</i> mean here?", options: ["became", "becomes", "will become"], why: "<i>factum est</i> is a past. “Was made flesh” and “became flesh” are both right.", en: "And the Word became flesh", check: { pos: "VPAR", case: "NOM", num: "S" } },
+      { ref: "lc-15-24", la: "perierat, et inventus est", word: "inventus", q: "What happened to the son?", options: ["He was found", "He found someone", "He is looking for someone"], why: "<i>inventus est</i> is “he was found”. It was done to him.", en: "he had been lost, and he was found", check: { pos: "VPAR", case: "NOM", num: "S" } },
+    ],
+  },
+  {
+    id: "looks-passive",
+    title: "Looks passive, but isn’t",
+    gives: "loquitur is “he speaks”.",
+    point: "A few common verbs have -r endings but are not passive. sequitur is “he follows”, not “he is followed”.",
+    say: [
+      "Most verbs in <i>-tur</i> mean it is done <b>to</b> someone. These do not. The subject does it.",
+      "They are called <b>deponent</b> verbs. You learn them one by one. Start with these.",
+    ],
+    table: {
+      head: ["Latin", "English"],
+      rows: [
+        ["loquor", "I speak"],
+        ["sequor", "I follow"],
+        ["morior", "I die"],
+        ["miror", "I am amazed, I wonder at"],
+        ["confiteor", "I confess, I praise"],
+        ["revertor", "I go back"],
+      ],
+    },
+    eg: [
+      ["jo-10-27", "sequuntur me", "they follow me"],
+      ["jo-3-11", "quod scimus loquimur", "we speak of what we know"],
+    ],
+    more: "How can you tell? In a dictionary, their first form ends in <i>-r</i>: <i>loquor</i>. Their finished past is two words, and it is not passive either: <i>secutus est</i>, “he followed”. Their “to …” form ends in <i>-i</i>: <i>loqui</i>, “to speak”. Their command to one person ends in <i>-re</i>: <i>sequere me</i>, “follow me”.",
+    ask: [
+      { ref: "jo-8-12", la: "qui sequitur me, non ambulat in tenebris", word: "sequitur", q: "Who is following?", options: ["The person follows Jesus", "Jesus follows the person"], why: "<i>sequitur</i> is “he follows”. <i>me</i> is the one he follows.", en: "whoever follows me does not walk in darkness", check: { kind: "DEP", person: "3", num: "S" } },
+      { ref: "jo-4-27", la: "cum muliere loquebatur", word: "loquebatur", q: "What does <i>loquebatur</i> mean?", options: ["he was speaking", "he was spoken about", "he will speak"], why: "<i>loquor</i> is “I speak”. The <b>-ba-</b> means it was going on.", en: "he was speaking with a woman", check: { kind: "DEP", tense: "IMPF" } },
+      { ref: "jo-21-23", la: "discipulus ille non moritur", word: "moritur", q: "What does <i>non moritur</i> mean?", options: ["does not die", "is not killed", "did not die"], why: "<i>morior</i> is “I die”. It is something you do, even with the <i>-tur</i> ending.", en: "that disciple does not die", check: { kind: "DEP", tense: "PRES" } },
+      { ref: "mt-9-9", la: "Et surgens, secutus est eum", word: "secutus", q: "Jesus has just called Matthew. What does <i>secutus est eum</i> mean?", options: ["he followed him", "he was followed by him"], why: "It has the two-word past, but <i>sequor</i> is deponent. So Matthew does the following.", en: "And he got up and followed him", check: { kind: "DEP", case: "NOM" } },
+    ],
+  },
+  {
+    id: "let-it",
+    title: "“Let it be”: wishes",
+    gives: "The verb form behind “Thy kingdom come”.",
+    point: "A special verb form means “may it happen” or “let it happen”: fiat is “let it be done”.",
+    say: [
+      "It is the same form you met after <i>ut</i>: the <b>subjunctive</b>. When it stands on its own, it is often a wish or a request.",
+      "You can often spot it by the vowel before the ending. It is not the usual one.",
+    ],
+    table: {
+      head: ["Plain", "Wish"],
+      rows: [
+        ["<i>venit</i>, he comes", "<i>veniat</i>, let him come"],
+        ["<i>audit</i>, he hears", "<i>audiat</i>, let him hear"],
+        ["<i>imus</i>, we go", "<i>eamus</i>, let us go"],
+        ["<i>turbatur</i>, it is troubled", "<i>turbetur</i>, let it be troubled"],
+      ],
+    },
+    eg: [
+      ["mt-6-10", "Fiat voluntas tua", "May your will be done"],
+      ["lc-2-15", "Transeamus usque Bethlehem", "Let us go over to Bethlehem"],
+    ],
+    more: "The trick is knowing the usual vowel. <i>-are</i> verbs change <b>a</b> to <b>e</b>. Most other verbs get an <b>a</b>. “To be” goes its own way: <i>sit</i>, let it be. The subjunctive has other jobs too, for example after <i>cum</i> or in a question inside a sentence. Then English often just uses a normal verb.",
+    ask: [
+      { ref: "mt-6-10", la: "Adveniat regnum tuum", word: "Adveniat", q: "What does <i>Adveniat</i> mean?", options: ["may it come", "it came", "it is coming"], why: "<i>advenit</i> is “it comes”. The <b>a</b> in <i>adveniat</i> makes it a wish.", en: "May your kingdom come", check: { mood: "SUB", person: "3" } },
+      { ref: "mt-6-9", la: "sanctificetur nomen tuum", word: "sanctificetur", q: "What does <i>sanctificetur</i> mean?", options: ["may it be made holy", "it was made holy", "he makes it holy"], why: "The <b>e</b> makes it a wish, and <b>-tur</b> means it is done to the name.", en: "may your name be made holy", check: { mood: "SUB", voice: "PASSIVE" } },
+      { ref: "mc-4-9", la: "Qui habet aures audiendi, audiat", word: "audiat", q: "What does <i>audiat</i> mean?", options: ["let him hear", "he hears", "he heard"], why: "<i>audit</i> is “he hears”. The <b>a</b> makes it “let him hear”.", en: "Whoever has ears to hear, let him hear", check: { mood: "SUB", person: "3" } },
+      { ref: "jo-11-16", la: "Eamus et nos", word: "Eamus", q: "What does <i>Eamus</i> mean?", options: ["let us go", "they went", "you are going"], why: "<b>-mus</b> is “we”. As a wish, that is “let us”.", en: "Let us go too", check: { mood: "SUB", person: "1", num: "P" } },
+      { ref: "jo-14-1", la: "Non turbetur cor vestrum", word: "turbetur", q: "Is Jesus stating a fact, or asking for something?", options: ["Asking: do not let your heart be troubled", "A fact: your heart is not troubled"], why: "The plain form is <i>turbatur</i>. The <b>e</b> in <i>turbetur</i> makes it a request.", en: "Do not let your heart be troubled", check: { mood: "SUB", voice: "PASSIVE" } },
+    ],
+  },
+  {
+    id: "by-with",
+    title: "“With”, “by” and “at” with no small word",
+    gives: "Sometimes the ending is all you get.",
+    point: "The ablative can stand alone. Then you add “with”, “by”, “in” or “at” yourself.",
+    say: [
+      "You have met the <b>ablative</b> after small words like <i>in</i> and <i>cum</i>. It does not always need one.",
+      "Is it a <b>thing</b>? Try “with”: it was done with that thing.",
+      "Is it a <b>time</b>? Try “at”, “on” or “for”.",
+    ],
+    table: {
+      head: ["What it tells you", "Example"],
+      rows: [
+        ["what it was done with", "<i>verbo</i>, with a word"],
+        ["how it was done", "<i>voce magna</i>, with a loud voice"],
+        ["when", "<i>nocte</i>, at night; <i>tertia die</i>, on the third day"],
+      ],
+    },
+    eg: [
+      ["mt-15-8", "Populus hic labiis me honorat", "This people honours me with their lips"],
+      ["jo-3-2", "Hic venit ad Iesum nocte", "He came to Jesus at night"],
+    ],
+    more: "Common endings are <i>-o, -a, -e</i> for one and <i>-is, -ibus</i> for several. <i>-o</i>, <i>-is</i> and <i>-ibus</i> can also be “to” or “for”. A person is more often “to”. A thing is more often “with”.",
+    ask: [
+      { ref: "mt-8-16", la: "et eiiciebat spiritus verbo", word: "verbo", q: "What does <i>verbo</i> mean here?", options: ["with a word", "of a word", "the word (doing something)"], why: "It is a thing, and there is no small word. It says what he did it <b>with</b>.", en: "and he was driving out the spirits with a word", check: { case: "ABL" } },
+      { ref: "mt-17-22", la: "et tertia die resurget", word: "die", q: "What does <i>tertia die</i> mean?", options: ["on the third day", "of the third day", "with three days"], why: "<i>die</i> (day) is a time word, so it says <b>when</b>.", en: "and on the third day he will rise again", check: { case: "ABL" } },
+      { ref: "lc-2-7", la: "et pannis eum involvit", word: "pannis", q: "What does <i>pannis</i> tell you?", options: ["What she wrapped him with: cloths", "Who she gave him to", "Who did the wrapping"], why: "<i>pannis</i> is “with cloths”. In English we say “in cloths”.", en: "and she wrapped him in cloths", check: { case: "ABL", num: "P" } },
+      { ref: "lc-7-38", la: "et unguento ungebat", word: "unguento", q: "<i>ungebat</i> is “she was anointing”. What does <i>unguento</i> mean?", options: ["with ointment", "of ointment", "to the ointment"], why: "It is the thing she did it <b>with</b>.", en: "and she was anointing them with ointment", check: { case: "ABL" } },
+      { ref: "mt-4-2", la: "cum ieiunasset quadraginta diebus", word: "diebus", q: "What does <i>quadraginta diebus</i> mean here?", options: ["for forty days", "to forty days", "of forty days"], why: "It is a time word. Here it says how long.", en: "when he had fasted for forty days", check: { case: "ABL", num: "P" } },
+    ],
+  },
+  {
+    id: "when-cum",
+    title: "“When”: the other cum",
+    gives: "And how Latin says “had done”.",
+    point: "cum can be “with”: cum eo, with him. But when it has its own verb, it is usually “when”.",
+    say: [
+      "Often that verb ends in <b>-isset</b> or <b>-asset</b>, which means “had”: <i>cum dixisset</i>, “when he had said”.",
+      "<i>cum</i> can also come second: <i>Hæc cum dixisset</i>, “when he had said these things”.",
+    ],
+    table: {
+      head: ["Latin", "English"],
+      rows: [
+        ["<i>cum eo</i>", "with him"],
+        ["<i>cum dixisset</i>", "when he had said"],
+        ["<i>cum oratis</i>", "when you pray"],
+      ],
+    },
+    eg: [
+      ["jo-20-20", "cum hoc dixisset, ostendit eis manus", "when he had said this, he showed them his hands"],
+      ["mt-6-5", "Et cum oratis", "And when you pray"],
+    ],
+    more: "Sometimes “since” or “although” fits better than “when”. Without <i>cum</i>, a plain “had” usually has <b>-era-</b>: <i>dixerat</i>, “he had said”. (But <i>erat</i> alone is just “was”.) This past is called the <b>pluperfect</b>.",
+    ask: [
+      { ref: "jo-9-6", la: "Hæc cum dixisset, expuit in terram", word: "cum", q: "What does <i>cum</i> mean here?", options: ["when", "with"], why: "It has a verb of its own, <i>dixisset</i> (he had said). So it is “when”.", en: "When he had said these things, he spat on the ground", check: {} },
+      { ref: "jo-4-27", la: "cum muliere loquebatur", word: "cum", q: "<i>muliere</i> is “woman”, in the ablative. What does <i>cum</i> mean here?", options: ["with", "when"], why: "<i>cum</i> goes with the noun <i>muliere</i>: “with a woman”.", en: "he was speaking with a woman", check: {} },
+      { ref: "mt-4-2", la: "Et cum ieiunasset quadraginta diebus", word: "ieiunasset", q: "What does <i>cum ieiunasset</i> mean?", options: ["when he had fasted", "when he fasts", "when he will fast"], why: "<b>-asset</b> is “had”.", en: "And when he had fasted for forty days", check: { tense: "PLUP", mood: "SUB" } },
+      { ref: "mt-6-6", la: "cum oraveris, intra in cubiculum tuum", word: "cum", q: "<i>oraveris</i> is a verb, from “pray”. What does <i>cum</i> mean?", options: ["when", "with"], why: "A verb goes with it, not a noun. So it is “when”.", en: "when you pray, go into your room", check: {} },
+      { ref: "mt-2-9", la: "stella, quam viderant in oriente", word: "viderant", q: "When did they see the star?", options: ["Before this moment: they had seen it", "Later: they will see it", "Now: they see it"], why: "<b>-era-</b> is “had”, and <b>-nt</b> is “they”.", en: "the star, which they had seen in the east", check: { tense: "PLUP", num: "P" } },
+    ],
+  },
+  {
+    id: "with-this-done",
+    title: "“With this done”",
+    gives: "Two words that set the scene.",
+    point: "Two ablative words together can set the scene: ianuis clausis is “with the doors shut”.",
+    say: [
+      "The first word is often a thing. The second says what was done to it, like “shut” or “opened”.",
+      "Say it with “with” first. Then make it sound like English: “after”, “when”, “while” or “though”.",
+    ],
+    table: {
+      head: ["Latin", "Word for word", "Better English"],
+      rows: [
+        ["<i>hymno dicto</i>", "with a hymn said", "after they sang a hymn"],
+        ["<i>dimissis turbis</i>", "with the crowds sent away", "after he sent the crowds away"],
+        ["<i>vespere facto</i>", "with evening come", "when evening came"],
+      ],
+    },
+    eg: [
+      ["mt-13-36", "dimissis turbis, venit in domum", "after he sent the crowds away, he came into the house"],
+      ["mt-8-16", "Vespere autem facto", "And when evening came"],
+    ],
+    more: "This is called the <b>ablative absolute</b>. The second word can also be an “-ing” word: <i>eo loquente</i>, “while he was speaking”. The two words can swap places, and a small word like <i>autem</i> can stand between them.",
+    ask: [
+      { ref: "mt-26-30", la: "Et hymno dicto, exierunt in Montem oliveti", word: "dicto", q: "When did they go out?", options: ["after the hymn", "before the hymn"], why: "<i>hymno dicto</i> is “with the hymn said”. It was already done.", en: "And after they sang a hymn, they went out to the Mount of Olives", check: { pos: "VPAR", case: "ABL" } },
+      { ref: "jo-20-26", la: "Venit Iesus ianuis clausis", word: "clausis", q: "What does <i>ianuis clausis</i> mean?", options: ["with the doors shut", "to the shut doors", "he shuts the doors"], why: "Both words are ablative. They set the scene: the doors were shut.", en: "Jesus came, though the doors were shut", check: { pos: "VPAR", case: "ABL", num: "P" } },
+      { ref: "mt-2-11", la: "apertis thesauris suis obtulerunt ei munera", word: "apertis", q: "<i>apertis</i> is “opened”. <i>obtulerunt</i> is “they offered”. What did they do first?", options: ["opened their treasures", "offered him gifts"], why: "<i>apertis thesauris</i> is “with their treasures opened”. That came first.", en: "after they opened their treasures, they offered him gifts", check: { case: "ABL", num: "P" } },
+      { ref: "lc-24-50", la: "elevatis manibus suis benedixit eis", word: "elevatis", q: "What does <i>elevatis manibus suis</i> mean?", options: ["with his hands raised", "to his raised hands", "he will raise his hands"], why: "<i>elevatis</i> (raised) matches <i>manibus</i> (hands). It shows how he stood as he blessed them.", en: "with his hands raised, he blessed them", check: { pos: "VPAR", case: "ABL", num: "P" } },
+      { ref: "mt-6-6", la: "et clauso ostio, ora patrem tuum", word: "clauso", q: "<i>ostio</i> is “door”. What should you do before you pray?", options: ["shut the door", "open the door"], why: "<i>clauso ostio</i> is “with the door shut”.", en: "and with the door shut, pray to your Father", check: { pos: "VPAR", case: "ABL" } },
     ],
   },
 ];
