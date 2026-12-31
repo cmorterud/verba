@@ -206,7 +206,7 @@
     const third = x.pos === "VPAR" ? a.tense === "PRES" : a.comp === "COMP" || (a.comp !== "SUPER" && n === 3);
     if (!third && x.pos === "ADJ" && a.comp !== "SUPER" && (n !== 1 || +k.var > 2)) return null;
     const m = third ? 3 : genders === "F" ? 1 : genders && !genders.includes("F") ? 2 : 0;
-    return { n: m, fits: true, says: "describing word: " + (m === 3 ? "it uses 3rd declension endings with every noun"
+    return { n: m, fits: true, says: "describing word: " + (m === 3 ? "it always uses 3rd declension endings, whatever the noun"
       : m ? `with ${genders === "N" ? "an" : "a"} ${genders.split("").map((g) => FORM_GENDER[g][0]).join(" or ")} word, it uses ${NTH[m]} declension endings`
       : genders ? "it uses 1st or 2nd declension endings, to fit its noun" : "the 1st and 2nd declension share this ending") };
   }

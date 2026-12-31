@@ -54,10 +54,11 @@
     }
     if (e.pos === "ADJ") {
       const w = e.a.which, v = e.a.var;
-      if (w === "1") return { name: "1st/2nd declension adjective", text: "It changes its ending to match the noun it describes. Masculine: like dominus. Feminine: like rosa. Neuter: like bellum.", link: "declensions-adj" };
+      if (w === "1") return { name: "1st/2nd declension adjective", text: "It changes its ending to match the noun it describes. With a “he” word it uses 2nd declension endings, like dominus. With a “she” word it uses 1st declension endings, like rosa. With an “it” word it uses 2nd declension endings, like bellum.", link: "declensions-adj" };
       if (w === "3") {
-        const n = { 1: "one form", 2: "two forms", 3: "three forms" }[v];
-        return { name: "3rd declension adjective" + (n ? " (" + n + " in the nominative)" : ""), text: "It changes its ending to match the noun it describes. " + (v === "1" ? "Its first form is the same for all three genders (ingēns)." : v === "2" ? "Masculine and feminine share one form (fortis). Neuter has its own (forte)." : v === "3" ? "It has a form for each gender: masculine ācer, feminine ācris, neuter ācre." : "") + " Its endings have an extra i: -ī (ablative singular), -ium (genitive plural), -ia (neuter plural).", link: "declensions-adj" };
+        // how many subject forms it has for one: ingēns; fortis, forte; ācer, ācris, ācre
+        const forms = { 1: "Its subject form (nominative) is the same with “he”, “she” and “it” words: ingēns (huge). ", 2: "It has two subject forms (nominative). One is for “he” and “she” words: fortis (strong). The other is for “it” words: forte. ", 3: "It has three subject forms (nominative): ācer (sharp) with a “he” word, ācris with a “she” word, ācre with an “it” word. " }[v] || "";
+        return { name: "3rd declension adjective", text: "It always uses 3rd declension endings, whatever noun it describes. " + forms + "Some of its endings have an extra i: -ī for “by, with, from, in” (ablative singular), -ium for “of” several (genitive plural), and -ia for several “it” words (neuter plural).", link: "declensions-adj" };
       }
       if (w === "0") return { name: "Comparative or superlative form", text: "-ior and -ius mean \"more ___\", with 3rd declension endings. -issimus means \"most ___\", with the same endings as bonus.", link: "declensions-adj" };
       return { name: "Adjective (Greek type)", text: "This adjective is borrowed from Greek and keeps some Greek endings.", link: "declensions-adj" };
