@@ -18,6 +18,16 @@ function mark(esc, la, word) {
   return esc(shown.slice(0, at)) + `<mark>${esc(word)}</mark>` + esc(shown.slice(at + word.length));
 }
 
+// the list in its groups: a lesson with a part opens a new one
+function groups() {
+  const out = [];
+  LESSONS.forEach((l, i) => {
+    if (l.part) out.push({ part: l.part, first: i + 1, lessons: [] });
+    out[out.length - 1].lessons.push(l);
+  });
+  return out;
+}
+
 function body(ctx, l, n, books) {
   const { esc, S } = ctx;
   // "jo-3-16" -> a link to that verse, "John 3:16"
@@ -69,7 +79,7 @@ module.exports = {
         body: `<div class="prose lesson">
 <p class="lead"><b>${LESSONS.length} short lessons. Each one teaches one thing.</b></p>
 <p>You need no Latin to start. Read the point, look at the examples, then answer a few questions about real verses.</p>
-<ol class="llist">${LESSONS.map((l) => `<li><a href="lessons/${l.id}/">${esc(l.title)}</a><br><span class="note">${esc(l.gives)}</span></li>`).join("")}</ol>
+${groups().map((g) => `<h2 class="lh">${esc(g.part)}</h2>\n<ol class="llist" start="${g.first}">${g.lessons.map((l) => `<li><a href="lessons/${l.id}/">${esc(l.title)}</a><br><span class="note">${esc(l.gives)}</span></li>`).join("")}</ol>`).join("\n")}
 <p class="note">An AI model (Claude) wrote these lessons. No Latin teacher has checked them.</p>
 </div>`,
         jsonld: [breadcrumb(crumbs)],

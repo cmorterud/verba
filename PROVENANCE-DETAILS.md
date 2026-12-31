@@ -472,7 +472,7 @@ second halves of split words, whose first halves were flagged.
 
 ## Grammar lessons
 
-The lessons at `lessons/` (`tools/lessons/data.js`) were written by an AI model (Claude Sonnet 5.6), and read through by a second (Claude Opus), whose corrections were made. No Latin teacher has checked them, and each page says so. The Latin is quoted from the Vulgate as this site has it. The English in the lessons is the model's own, not the Douay-Rheims. `tests/lessons.test.js` checks that each quotation is in its verse and that each answer is one the dictionary (and, where a question asks a word's job, the verse's machine parse) allows.
+The lessons at `lessons/` (`tools/lessons/data.js`) were written by an AI model (Claude Sonnet 5.6), and read through by a second (Claude Opus), whose corrections were made. The 15 from “Him, his, to him” on were written by Claude Opus 5.6 and read through by Claude Sonnet 5.6. Their topics are the ones the machine parses (`bible/parse/`) and the dictionary find most often in the four Gospels among those the first 14 lessons left out. No Latin teacher has checked them, and each page says so. The Latin is quoted from the Vulgate as this site has it. The English in the lessons is the model's own, not the Douay-Rheims. `tests/lessons.test.js` checks that each quotation is in its verse and that each answer is one the dictionary (and, where a question asks a word's job, the verse's machine parse) allows.
 
 ## The English beside the Bible
 
