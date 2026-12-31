@@ -45,6 +45,7 @@
     ablative: { name: "ablative", say: "The “by, with, from, in” ending.", eg: [["in <b>principio</b>", "in <b>the beginning</b>"]], tip: "It often comes after a small word, like <i>in</i>, <i>cum</i> (with) or <i>de</i> (about, from)." },
     vocative: { name: "vocative", say: "The ending for someone you are talking to.", eg: [["<b>Domine</b>!", "<b>Lord</b>!"]], tip: "It usually looks the same as the nominative." },
     locative: { name: "locative", say: "The “at” ending, for a place. It is rare.", eg: [["<b>domi</b>", "<b>at home</b>"]] },
+    matching: { name: "matching words", say: "A describing word takes the same form as the word it describes. That is how you see which words belong together.", eg: [["voce magna", "with a great voice"]], tip: "They match in three ways: the same job in the sentence, the same number (one or several) and the same gender. The letters can still differ. <i>voce</i> and <i>magna</i> are both in the “with” form, but they use different sets of endings.", more: "Latin treats every noun as a “he”, “she” or “it” word. That is its gender. <i>vox</i> (voice) is a “she” word, so “great” is <i>magna</i> here, not <i>magno</i>." },
     // when it happens
     future: { name: "future", say: "It has not happened yet. It will.", eg: [["dabit", "he will give"]] },
     perfect: { name: "perfect", say: "It happened, and it is finished.", eg: [["dedit", "he gave, he has given"]] },
