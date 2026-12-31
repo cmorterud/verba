@@ -39,6 +39,18 @@ test("lessons: every question has one right answer among different ones", () => 
   }
 });
 
+test("lessons: every word a reader may not know is explained", () => {
+  const bad = [], wordsOf = (t) => H.paraWords(verseText(t)).words.map((w) => w.toLowerCase());
+  for (const { l, q } of all) {
+    const la = wordsOf(q.la), help = q.words.flatMap(([w]) => wordsOf(w));
+    const quoted = [...q.q.matchAll(/<i>(.*?)<\/i>/g)].flatMap((m) => wordsOf(m[1]));
+    for (const w of la) if (w !== q.word.toLowerCase() && !help.includes(w) && !quoted.includes(w)) bad.push(`${l.id} ${q.ref}: ${w} isn't explained`);
+    for (const w of help) if (!la.includes(w)) bad.push(`${l.id} ${q.ref}: ${w} isn't in the Latin`);
+    if (help.includes(q.word.toLowerCase())) bad.push(`${l.id} ${q.ref}: the help gives away ${q.word}`);
+  }
+  assert.ok(!bad.length, bad.join("\n"));
+});
+
 test("lessons: the dictionary allows each answer", () => {
   const bad = [];
   for (const { l, q } of all) {
