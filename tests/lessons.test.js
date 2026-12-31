@@ -81,3 +81,19 @@ test("lessons: the verse's parse gives each word the same job", () => {
   assert.ok(!bad.length, bad.join("\n"));
   assert.ok(checked >= 5, `only ${checked} questions checked against a parse`);
 });
+
+test("lessons: the endings shown are the word's own, and fit what the question says of it", () => {
+  const F = require("../tools/lessons/forms.js"), bad = [];
+  const CASE = { NOM: "nominative", GEN: "genitive", DAT: "dative", ACC: "accusative", ABL: "ablative", VOC: "vocative" };
+  for (const l of LESSONS) for (const [rows, at] of [...l.eg.map((e) => [F.example(e), e[0]]), ...l.ask.map((q) => [F.answer(l, q), q.ref, q])].map(([r, a, q]) => [r, { ref: a, q }])) {
+    for (const r of rows) {
+      if (r.end && !r.w.endsWith(r.end)) bad.push(`${l.id} ${at.ref}: ${r.w} doesn't end in -${r.end}`);
+      if (/tive\) or /.test(r.says)) bad.push(`${l.id} ${at.ref}: ${r.w} is left open (${r.says}); say which in data.js (is)`);
+      if (at.q && r.w === at.q.word && at.q.check && at.q.check.case && /tive\)/.test(r.says) && !r.says.includes(`(${CASE[at.q.check.case]})`)) bad.push(`${l.id} ${at.ref}: ${r.w} is ${at.q.check.case} in the question, but its row says ${r.says}`);
+    }
+  }
+  assert.ok(!bad.length, bad.join("\n"));
+  const voce = F.answer(LESSONS.find((l) => l.id === "matching"), LESSONS.find((l) => l.id === "matching").ask[1]);
+  assert.deepStrictEqual(voce.map((r) => [r.w, r.end]), [["voce", "e"], ["magna", "a"]]);
+  assert.ok(voce.every((r) => r.says.includes("ablative") && r.says.includes("“she”")));
+});

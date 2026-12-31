@@ -609,7 +609,8 @@ function breakdownOptions(span, at, para) {
     if (!memo.has(i)) memo.set(i, x && en ? VerbaPopup.meaning(x.s.words[i], { ...x.s.popup(i), place: versePlaces(at)[i] || null }) : null);
     return memo.get(i);
   };
-  return { meaning, askEnglish: at.text !== "bible" && !!para.querySelector(".enb") };
+  const form = (i, want, gender) => (x && en ? VerbaPopup.form(x.s.words[i], { ...x.s.popup(i), place: null }, want, gender) : null);
+  return { meaning, form, askEnglish: at.text !== "bible" && !!para.querySelector(".enb") };
 }
 async function breakdownEnglish(open, at) {
   try {

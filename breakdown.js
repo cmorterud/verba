@@ -128,12 +128,62 @@
   const CASE_W = { NOM: "nominative", GEN: "genitive", DAT: "dative", ACC: "accusative", ABL: "ablative", VOC: "vocative", LOC: "locative" };
   const quote = (e) => `“${esc(e)}”`;
 
+  // The words whose endings a note leans on, each with its form: [{ w, end, says }]. A reader who knows no Latin can't
+  // see that "magna" and "voce" are the same form, so wherever a note talks of endings, cases or words that belong
+  // together, the forms are shown under it. c: the note's clause; form(i, want, gender): popup.js form(); seen: words shown already.
+  const LEANS = /\bending|\bmatch|\bagree|\bgo(?:es)? (?:together|with\b)|belongs?\b|\bdescrib|points? back|\bforms?\b|\bsingular|\bplural|masculine|feminine|neuter|\bcase\b|“-ing”|looks (?:like|passive)|\[\[(?:nominative|genitive|dative|accusative|ablative|vocative|locative|future|perfect|imperfect|pluperfect|future perfect|subjunctive|imperative|infinitive|passive|deponent|participle|gerundive|gerund|supine|subject|object|matching|acc-inf|abl-abs|forms-gender)\b/i;
+  function noteForms(note, c, words, form, seen) {
+    if (!form || !LEANS.test(note)) return [];
+    const chunks = [...note.matchAll(/\*([^*]+)\*/g)].map((m) => ({ t: m[1], a: m.index, b: m.index + m[0].length, want: "" }));
+    // a case the note names is about the Latin nearest to it, in the same sentence if there is any: the note knows the sentence better
+    // than the dictionary does ("with fire", not "to fire")
+    for (const m of note.matchAll(/\b(nominative|genitive|dative|accusative|ablative|vocative|locative)\b/gi)) {
+      const far = (x) => { const gap = x.b <= m.index ? note.slice(x.b, m.index) : note.slice(m.index, x.a); return gap.length + (/[.;?!]\s/.test(gap) ? 300 : 0); };
+      const near = chunks.slice().sort((x, y) => far(x) - far(y))[0];
+      if (near && !near.want) near.want = Object.keys(CASE_W).find((k) => CASE_W[k] === m[1].toLowerCase());
+    }
+    const rows = [], fixed = /\b(?:never|not|n[’']t) changes?\b/.test(note), at = new Set();
+    for (const x of chunks) for (const w of x.t.match(/\p{L}+/gu) || []) {
+      const i = c.w.find((k) => low(words[k]) === low(w) && !at.has(k)), old = rows.find((r) => low(r.w) === low(w));
+      if (i === undefined) { if (old && x.want) Object.assign(old, form(old.i, x.want)); continue; }
+      at.add(i);
+      const f = form(i, x.want);
+      if (f && !(fixed && f.end === "")) rows.push({ i, w: words[i], from: x, ...f });
+    }
+    // words that belong together have the same case: where one of them leaves two open, the other settles it
+    const cased = rows.filter((x) => x.cases.length);
+    const together = /\bmatch|\bagree|\bdescrib|\bgo(?:es)? (?:with|together)|belong/i.test(note);
+    for (const x of cased) {
+      const one = together && x.cases.length > 1 && cased.find((y) => y.cases.length === 1 && x.cases.includes(y.cases[0]));
+      if (one) Object.assign(x, form(x.i, one.cases[0]));
+      // and "novum" beside "mandatum" is an "it" word, as mandatum is
+      const noun = !x.noun && x.gender.length > 1 && cased.find((y) => (together || y.from === x.from) && y.noun && y.gender && x.gender.includes(y.gender) && y.cases[0] === x.cases[0]);
+      if (noun) Object.assign(x, form(x.i, x.cases.length === 1 ? x.cases[0] : "", noun.gender));
+    }
+    if (/\bmatch/i.test(note) && cased.length > 1 && new Set(cased.map((x) => x.cases.join())).size > 1) {
+      const both = ["ABL", "ACC", "GEN", "NOM", "DAT", "VOC"].map((k) => cased.map((x) => form(x.i, k))).find((l) => l.every((f, n) => f && f.cases.length === 1 && f.cases[0] === l[0].cases[0]));
+      if (both) cased.forEach((x, k) => Object.assign(x, both[k]));
+    }
+    // "missus est": the row of missus says that est belongs to it
+    return rows.filter((x) => !rows.some((y) => y.aux && low(y.aux) === low(x.w)))
+      .filter((x) => !(seen && seen.has(x.i)) && (!seen || seen.add(x.i))).map(({ w, end, says }) => ({ w, end, says }));
+  }
+  const endOf = (x) => x.end === null ? "learn it whole" : x.end ? "ends in -" + x.end : "no added ending";
+  // the forms as a small table: the word with its ending marked and named under it, and what it tells
+  function formsHTML(rows) {
+    if (!rows.length) return "";
+    return `<table class="wforms"><thead><tr><th scope="col">Word and ending</th><th scope="col">What it tells you</th></tr></thead><tbody>` + rows.map((x) => {
+      const cut = x.end && x.w.endsWith(x.end) ? x.w.length - x.end.length : x.w.length;
+      return `<tr><th scope="row" lang="la">${esc(x.w.slice(0, cut))}${cut < x.w.length ? `<span class="end">${esc(x.w.slice(cut))}</span>` : ""}<small lang="en">${esc(endOf(x))}</small></th><td>${esc(x.says)}</td></tr>`;
+    }).join("") + `</tbody></table>`;
+  }
+
   // The breakdown panel for sentence s. words: the paragraph's words; step: which part to show (0 = a list of
   // them all). opts.meaning(i): what word i means here, { en, aux, prep } or null (popup.js meaning()), so the panel
-  // and the popup say the same. opts.english: { text, from } a translation, where s has none of its own;
+  // and the popup say the same. opts.form(i, want, gender): its ending and what that tells (popup.js form()). opts.english: { text, from } a translation, where s has none of its own;
   // opts.askEnglish: the page has a translation the reader can open, too long to repeat here.
   function html(s, words, step, opts) {
-    const { meaning = () => null, english, askEnglish } = opts || {};
+    const { meaning = () => null, form, english, askEnglish } = opts || {};
     const seq = order(s), many = seq.length > 1;
     const n = step ? Math.min(step, seq.length) : 0;
     const bad = new Map(((s.verify || {}).bad || []).map((f) => [f.i, f]));
@@ -216,16 +266,19 @@
     function part(x, k) {
       const { c } = x, notes = c.notes || [], seen = new Set();
       // one tip shows, the rest are folded: a written note, or one that matters most here (c.key), before the general one
-      const all = notes.map((t) => noteHTML(t, seen)), gap = missing(c);
+      const shown = new Set(), all = notes.map((t) => [noteHTML(t, seen), formsHTML(noteForms(t, c, words, form, shown))]);
+      let gap = missing(c);
+      // "the verb's ending already says it": show that ending
+      if (gap) gap = [gap, /ending/.test(gap) && form ? formsHTML(roleWords(c, "V").filter((i) => !shown.has(i)).map((i) => ({ w: words[i], ...form(i) })).filter((x) => x.verb && x.says)) : ""];
       if (gap) all.splice(all.length && (c.key || !(s.auto || s.parsed)) ? 1 : 0, 0, gap);
       const flags = c.w.filter((i) => bad.has(i)).map((i) => bad.get(i));
       const goes = c.parent && c.to !== undefined ? ` It goes with ${la(c.to)}.` : "";
       return `<div class="bdc">${many ? `<p class="bdk">${lead(x, k)}</p>` : ""}` +
         (c.en ? `<p class="bden">${quote(eng(c))}</p>` : "") + rows(c) +
-        (all.length ? `<p class="bdtip">${all[0]}</p>` : "") +
+        (all.length ? `<div class="bdtip"><p>${all[0][0]}</p>${all[0][1]}</div>` : "") +
         (flags.length ? `<p class="bdwarn"><b>⚠ This part may be wrong.</b> It seems to break a grammar rule.</p>` : "") +
         `<details class="bdmore"><summary>More about the grammar</summary><p>This part is called a ${termButton(KIND_TERM[c.kind] || "clause", KIND[c.kind] || "clause")}.${goes}</p>` +
-        all.slice(1).map((t) => `<p>${t}</p>`).join("") +
+        all.slice(1).map(([t, f]) => `<p>${t}</p>${f}`).join("") +
         (flags.length ? `<p>Why it may be wrong: ${flags.map((f) => linkTerms(esc(f.msg.replace(/\b(NOM|GEN|DAT|ACC|ABL|VOC|LOC)\b/g, (x) => CASE_W[x]).replace(/(\w+ive)\/(?=\w)/g, "$1 or ")))).join("; ")}.</p>` : "") + `<p>${termButton("parts", "What do the labels mean?")}</p></details></div>`;
     }
 
@@ -762,7 +815,7 @@
     }
     return s;
   }
-  const api = { fromParse, addNotes, verify, TERMS, termHTML, termButton, linkTerms, noteHTML, sentenceAt, order, html, readings, auto, sentenceSpan };
+  const api = { fromParse, addNotes, verify, TERMS, termHTML, termButton, linkTerms, noteHTML, sentenceAt, order, noteForms, formsHTML, html, readings, auto, sentenceSpan };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.VerbaBreakdown = api;
 })(typeof window !== "undefined" ? window : this);

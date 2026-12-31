@@ -3,6 +3,7 @@
 // The practice questions need no script: each answer is a <details> that opens to say if it was right.
 "use strict";
 const LESSONS = require("../../lessons/data.js");
+const Forms = require("../../lessons/forms.js"), { formsHTML } = require("../../../breakdown.js");
 
 // a verse without the reader's markup, as a lesson quotes it
 const verseText = (t) => t.replace(/<[^>]*>/g, " ").replace(/[\/\[\]]/g, "").replace(/\s+/g, " ").trim();
@@ -28,6 +29,10 @@ function groups() {
   return out;
 }
 
+// the words' endings and what each tells: open in an answer, one tap away under an example
+const endings = (rows) => (rows.length ? `<div class="lends">${formsHTML(rows)}</div>` : "");
+const shown = (rows) => (rows.length ? `<details class="lmore"><summary>Show the endings</summary>${endings(rows)}</details>` : "");
+
 function body(ctx, l, n, books) {
   const { esc, S } = ctx;
   // "jo-3-16" -> a link to that verse, "John 3:16"
@@ -41,7 +46,7 @@ function body(ctx, l, n, books) {
 <p class="lla" lang="la">${mark(esc, q.la, q.word)}</p>
 <p class="note lwords">${q.words.map(([la, en]) => `<span><i lang="la">${esc(la)}</i>: ${esc(en)}</span>`).join(" · ")}</p>
 <p class="lask"><b>${q.q}</b></p>
-${mixed(q).map((o) => `<details class="lans"><summary>${o.text}</summary><p class="${o.right ? "lyes" : "lno"}">${o.right ? `<b>✓ Yes.</b> ${q.why}<br><span class="note">In English: “${esc(q.en)}”</span>` : "<b>✗ Not this one.</b> Try another answer."}</p></details>`).join("\n")}
+${mixed(q).map((o) => `<details class="lans"><summary>${o.text}</summary>${o.right ? `<p class="lyes"><b>✓ Yes.</b> ${q.why}<br><span class="note">In English: “${esc(q.en)}”</span></p>${endings(Forms.answer(l, q))}` : `<p class="lno"><b>✗ Not this one.</b> Try another answer.</p>`}</details>`).join("\n")}
 <p class="note">From ${cite(q.ref)}.</p>
 </li>`).join("\n");
   return `<div class="prose lesson">
@@ -50,7 +55,7 @@ ${mixed(q).map((o) => `<details class="lans"><summary>${o.text}</summary><p clas
 ${l.say.map((p) => `<p>${p}</p>`).join("\n")}
 ${table}
 <h2 class="lh">See it in real verses</h2>
-<ul>${l.eg.map(([ref, la, en]) => `<li><i lang="la">${esc(letters(la))}</i><br>“${esc(en)}” <span class="note">${cite(ref)}</span></li>`).join("")}</ul>
+<ul>${l.eg.map(([ref, la, en, is]) => `<li><i lang="la">${esc(letters(la))}</i><br>“${esc(en)}” <span class="note">${cite(ref)}</span>${shown(Forms.example([ref, la, en, is]))}</li>`).join("")}</ul>
 ${l.more ? `<details class="lmore"><summary>More, if you want it</summary><p>${l.more}</p></details>` : ""}
 <h2 class="lh">Try it</h2>
 <p>Look at the marked word. The small line under the Latin tells you what the other words mean. Tap an answer to check it. A wrong answer costs nothing.</p>

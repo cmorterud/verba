@@ -9,9 +9,11 @@
 //
 // part, on the first lesson of a group, is the heading over that group in the list at lessons/.
 // A lesson: { id, title, gives (one line for the list), point, say: [paragraphs], table: { head, rows },
-//   eg: [[ref, latin, english]], more (folded), ask: [question] }
+//   eg: [[ref, latin, english, is]], forms, more (folded), ask: [question] }
+// forms: the endings of the words after a small word matter in this lesson, so its answers show them too (forms.js).
+// is, there and in a question: the form of a word where the verse alone leaves two open, { "<word>": "ABL" } (a case, or IMP).
 // ref is <book>-<chapter>-<verse>. A question:
-//   { ref, la, word, words, q, options: [the right answer first], why, en (the piece in English), check }
+//   { ref, la, word, is, words, q, options: [the right answer first], why, en (the piece in English), check }
 //   words: [[latin, english]], the help under the question. It has every word of la but the one asked about
 //     and those the question itself quotes. The reader is taken to know no Latin.
 //   check: what the dictionary must allow for the word (case, num, person, tense, mood, voice; pos VPAR
@@ -143,7 +145,7 @@ module.exports = [
       { ref: "mt-16-16", la: "es Christus, filius Dei vivi", word: "es", words: [["Christus", "the Christ"], ["filius Dei vivi", "the Son of the living God"]], q: "What does <i>es</i> mean?", options: ["you are", "he is", "I am"], why: "<i>es</i> is “you are”, said to one person.", en: "You are the Christ, the Son of the living God", check: { person: "2", num: "S" } },
       { ref: "jo-18-38", la: "Quid est veritas?", word: "est", words: [["Quid", "what"], ["veritas", "truth"]], q: "What does <i>est</i> mean?", options: ["is", "are", "was"], why: "<i>est</i> is “is”.", en: "What is truth?", check: { person: "3", num: "S", tense: "PRES" } },
       { ref: "jo-1-1", la: "In principio erat verbum", word: "erat", words: [["In principio", "in the beginning"], ["verbum", "the Word"]], q: "What does <i>erat</i> mean?", options: ["was", "is", "will be"], why: "<i>erat</i> is the past: “was”.", en: "In the beginning was the Word", check: { tense: "IMPF" } },
-      { ref: "mt-5-3", la: "quoniam ipsorum est regnum cælorum", word: "regnum", words: [["quoniam", "for"], ["ipsorum", "theirs"], ["est", "is"], ["cælorum", "of the heavens"]], q: "<i>regnum</i> is “kingdom”. What is it doing here?", options: ["The subject: the kingdom is theirs", "The object: they take the kingdom"], why: "“Is” has no object. <i>regnum</i> (kingdom) is the subject.", en: "for theirs is the kingdom of heaven", check: { case: "NOM" } },
+      { ref: "mt-5-3", la: "quoniam ipsorum est regnum cælorum", word: "regnum", is: { regnum: "NOM" }, words: [["quoniam", "for"], ["ipsorum", "theirs"], ["est", "is"], ["cælorum", "of the heavens"]], q: "<i>regnum</i> is “kingdom”. What is it doing here?", options: ["The subject: the kingdom is theirs", "The object: they take the kingdom"], why: "“Is” has no object. <i>regnum</i> (kingdom) is the subject.", en: "for theirs is the kingdom of heaven", check: { case: "NOM" } },
     ],
   },
   {
@@ -165,15 +167,15 @@ module.exports = [
     },
     eg: [
       ["ps-18-2", "gloriam Dei", "the glory of God"],
-      ["jo-6-35", "panis vitæ", "the bread of life"],
+      ["jo-6-35", "panis vitæ", "the bread of life", { vitæ: "GEN" }],
     ],
     more: "These endings have other jobs too. <i>-i</i> and <i>-æ</i> can also be several subjects: <i>cæli</i>, the heavens. <i>-is</i> can be a plain subject: <i>panis</i>, bread. <i>-um</i> is often an object. Look for the word it belongs with.",
     ask: [
-      { ref: "mt-5-14", la: "Vos estis lux mundi", word: "mundi", words: [["Vos estis", "you are"], ["lux", "the light"]], q: "What does <i>mundi</i> mean?", options: ["of the world", "to the world", "the world (doing something)"], why: "<i>mundi</i> ends in <b>-i</b>: “of the world”. So, “the light of the world”.", en: "You are the light of the world", check: { case: "GEN" } },
-      { ref: "jo-6-35", la: "Ego sum panis vitæ", word: "vitæ", words: [["Ego sum", "I am"], ["panis", "bread"]], q: "Which is right?", options: ["bread of life", "life of bread"], why: "<i>vitæ</i> is the “of” word: “of life”. <i>panis</i> also ends in -is, but here it is the plain subject form: “bread”.", en: "I am the bread of life", check: { case: "GEN" } },
+      { ref: "mt-5-14", la: "Vos estis lux mundi", word: "mundi", is: { mundi: "GEN" }, words: [["Vos estis", "you are"], ["lux", "the light"]], q: "What does <i>mundi</i> mean?", options: ["of the world", "to the world", "the world (doing something)"], why: "<i>mundi</i> ends in <b>-i</b>: “of the world”. So, “the light of the world”.", en: "You are the light of the world", check: { case: "GEN" } },
+      { ref: "jo-6-35", la: "Ego sum panis vitæ", word: "vitæ", is: { vitæ: "GEN" }, words: [["Ego sum", "I am"], ["panis", "bread"]], q: "Which is right?", options: ["bread of life", "life of bread"], why: "<i>vitæ</i> is the “of” word: “of life”. <i>panis</i> also ends in -is, but here it is the plain subject form: “bread”.", en: "I am the bread of life", check: { case: "GEN" } },
       { ref: "ps-18-2", la: "Cæli enarrant gloriam Dei", word: "Dei", words: [["Cæli", "the heavens"], ["enarrant", "tell"], ["gloriam", "the glory"]], q: "Whose glory?", options: ["God’s", "the heavens’"], why: "<i>Dei</i> is “of God”. It stands next to <i>gloriam</i>. <i>Cæli</i> also ends in -i, but here it is who does the telling: the heavens.", en: "The heavens tell the glory of God", check: { case: "GEN" } },
       { ref: "mt-5-3", la: "regnum cælorum", word: "cælorum", words: [["regnum", "the kingdom"]], q: "What does <i>cælorum</i> mean?", options: ["of the heavens", "the heavens (as the object)", "in heaven"], why: "<i>-orum</i> is “of” with several. So “of the heavens”.", en: "the kingdom of the heavens", check: { case: "GEN", num: "P" } },
-      { ref: "gn-4-9", la: "Num custos fratris mei sum ego?", word: "fratris", words: [["Num", "a word that opens a question"], ["custos", "keeper, guard"], ["mei", "my"], ["sum ego", "am I"]], q: "What does <i>fratris</i> mean?", options: ["of the brother", "the brother (who does something)", "to the brother"], why: "<i>fratris</i> ends in <b>-is</b>: “of my brother”. So, “my brother’s keeper”.", en: "Am I my brother’s keeper?", check: { case: "GEN" } },
+      { ref: "gn-4-9", la: "Num custos fratris mei sum ego?", word: "fratris", is: { fratris: "GEN" }, words: [["Num", "a word that opens a question"], ["custos", "keeper, guard"], ["mei", "my"], ["sum ego", "am I"]], q: "What does <i>fratris</i> mean?", options: ["of the brother", "the brother (who does something)", "to the brother"], why: "<i>fratris</i> ends in <b>-is</b>: “of my brother”. So, “my brother’s keeper”.", en: "Am I my brother’s keeper?", check: { case: "GEN" } },
     ],
   },
   {
@@ -209,6 +211,7 @@ module.exports = [
   },
   {
     id: "small-words",
+    forms: true,
     title: "Small words: in, to, with, from",
     gives: "They change the ending of the next word.",
     point: "Read the small word and the word after it together, as one piece.",
@@ -231,7 +234,7 @@ module.exports = [
     },
     eg: [
       ["mt-6-9", "in cælis", "in the heavens"],
-      ["act-9-4", "cadens in terram", "falling onto the ground"],
+      ["act-9-4", "cadens in terram", "falling onto the ground", { cadens: "NOM" }],
     ],
     more: "The form used for “by, with, from” is called the <b>ablative</b>. <i>in</i> with this form means “in”. <i>in</i> with the object form (the <b>accusative</b>) is usually “into”, but not always: <i>credit in eum</i> is “believes in him”. <i>cum</i> can also start a part of the sentence that has its own verb. Then it means “when” or “since”: <i>cum vidisset</i>, “when he had seen”.",
     ask: [
@@ -259,7 +262,7 @@ module.exports = [
     ],
     ask: [
       { ref: "ps-50-3", la: "secundum magnam misericordiam tuam", word: "magnam", words: [["secundum", "according to"], ["misericordiam", "mercy"], ["tuam", "your"]], q: "Which word does <i>magnam</i> (great) describe?", options: ["misericordiam (mercy)", "tuam (your)", "secundum (according to)"], why: "<i>magnam</i> and <i>misericordiam</i> (mercy) are in the same form. Here you can see it: both end in <b>-am</b>. So they belong together: “great mercy”. <i>tuam</i> (your) ends in <b>-am</b> too, because it also describes the mercy.", en: "according to your great mercy", check: { case: "ACC" } },
-      { ref: "jo-11-43", la: "voce magna clamavit", word: "magna", words: [["voce", "with a voice"], ["clamavit", "he cried out"]], q: "What is great here?", options: ["the voice", "the crowd", "Lazarus"], why: "<i>voce</i> means “with a voice”: its ending puts it in the “with” form. <i>magna</i> (great) is in the “with” form too. Both are for one thing, and both are “she” words. So <i>magna</i> describes the voice: “with a great voice”. The endings <b>-e</b> and <b>-a</b> look different only because the two words use different sets of endings.", en: "he cried with a loud voice", check: { case: "ABL" } },
+      { ref: "jo-11-43", la: "voce magna clamavit", word: "magna", is: { voce: "ABL" }, words: [["voce", "with a voice"], ["clamavit", "he cried out"]], q: "What is great here?", options: ["the voice", "the crowd", "Lazarus"], why: "<i>voce</i> means “with a voice”: its ending puts it in the “with” form. <i>magna</i> (great) is in the “with” form too. Both are for one thing, and both are “she” words. So <i>magna</i> describes the voice: “with a great voice”. The endings <b>-e</b> and <b>-a</b> look different only because the two words use different sets of endings.", en: "he cried with a loud voice", check: { case: "ABL" } },
       { ref: "jo-13-34", la: "Mandatum novum do vobis", word: "novum", words: [["Mandatum", "commandment"], ["do", "I give"], ["vobis", "to you"]], q: "What is new?", options: ["the commandment", "you", "the giver"], why: "<i>novum</i> (new) and <i>Mandatum</i> (commandment) are in the same form: both end in <b>-um</b>. So the commandment is what is new.", en: "I give you a new commandment", check: { case: "ACC" } },
       { ref: "lc-2-10", la: "evangelizo vobis gaudium magnum", word: "magnum", words: [["evangelizo", "I bring good news of"], ["vobis", "to you"], ["gaudium", "joy"]], q: "What is great?", options: ["the joy", "the people", "the angel"], why: "<i>magnum</i> (great) and <i>gaudium</i> (joy) are in the same form: both end in <b>-um</b>. So the joy is what is great.", en: "I bring you good news, a great joy", check: { case: "ACC" } },
       { ref: "jo-15-5", la: "hic fert fructum multum", word: "multum", words: [["hic", "this one"], ["fert", "bears"], ["fructum", "fruit"]], q: "What is there much of?", options: ["fruit", "this man", "nothing"], why: "<i>multum</i> (much) and <i>fructum</i> (fruit) are in the same form: both end in <b>-um</b>. So it is “much fruit”.", en: "this one bears much fruit", check: { case: "ACC" } },
@@ -337,14 +340,14 @@ module.exports = [
     ],
     eg: [
       ["mt-8-25", "Domine, salva nos", "Lord, save us"],
-      ["mt-11-28", "Venite ad me omnes", "Come to me, all of you"],
+      ["mt-11-28", "Venite ad me omnes", "Come to me, all of you", { omnes: "VOC" }],
     ],
     more: "Some commands end in <i>-mini</i>: <i>confitemini</i>, give praise. A few are extra short: <i>dic</i>, say; <i>fac</i>, do. Some names change differently: <i>Deus</i> stays <i>Deus</i>, <i>filius</i> becomes <i>fili</i>, and <i>Iesus</i> becomes <i>Iesu</i>.",
     ask: [
       { ref: "mt-8-25", la: "Domine, salva nos, perimus", word: "salva", words: [["Domine", "Lord"], ["nos", "us"], ["perimus", "we are perishing"]], q: "What is <i>salva</i>?", options: ["a command: save!", "a fact: he saves"], why: "<i>salva</i> is the short command form, said to one person.", en: "Lord, save us, we are perishing", check: { mood: "IMP", num: "S" } },
       { ref: "mt-8-25", la: "Domine, salva nos, perimus", word: "Domine", words: [["salva", "save!"], ["nos", "us"], ["perimus", "we are perishing"]], q: "Why does it end in <b>-e</b>?", options: ["Someone is speaking to the Lord", "The Lord is the object", "It means “of the Lord”"], why: "<i>Domine</i> is the form for calling out to <i>Dominus</i>, the Lord.", en: "Lord, save us, we are perishing", check: { case: "VOC" } },
       { ref: "mt-7-7", la: "pulsate, et aperietur vobis", word: "pulsate", words: [["et", "and"], ["aperietur", "it will be opened"], ["vobis", "to you"]], q: "Who is told to knock?", options: ["several people", "one person"], why: "A command ending in <b>-te</b> is for several.", en: "knock, and it will be opened to you", check: { mood: "IMP", num: "P" } },
-      { ref: "jo-11-43", la: "Lazare veni foras", word: "veni", words: [["Lazare", "Lazarus"], ["foras", "out"]], q: "What does <i>veni foras</i> mean?", options: ["come out!", "I came out", "he comes out"], why: "<i>veni</i> here is a command: “come!”. It is spoken to Lazarus. (<i>veni</i> can also mean “I came”.)", en: "Lazarus, come out", check: { mood: "IMP" } },
+      { ref: "jo-11-43", la: "Lazare veni foras", word: "veni", is: { veni: "IMP" }, words: [["Lazare", "Lazarus"], ["foras", "out"]], q: "What does <i>veni foras</i> mean?", options: ["come out!", "I came out", "he comes out"], why: "<i>veni</i> here is a command: “come!”. It is spoken to Lazarus. (<i>veni</i> can also mean “I came”.)", en: "Lazarus, come out", check: { mood: "IMP" } },
       { ref: "lc-2-10", la: "Nolite timere", word: "Nolite", words: [["timere", "to be afraid"]], q: "What does <i>Nolite timere</i> mean?", options: ["Do not be afraid", "You are afraid", "Be very afraid"], why: "<i>Nolite</i> + a verb means “do not”.", en: "Do not be afraid", check: { mood: "IMP", num: "P" } },
     ],
   },
@@ -365,7 +368,7 @@ module.exports = [
       ],
     },
     eg: [
-      ["mt-5-9", "filii Dei vocabuntur", "they will be called children of God"],
+      ["mt-5-9", "filii Dei vocabuntur", "they will be called children of God", { filii: "NOM", Dei: "GEN" }],
     ],
     more: "Some verbs only have these endings but the subject does the action. They are called <b>deponent</b>. <i>loquor</i> means “I speak”, not “I am spoken”. The past passive is two words: <i>vocatus est</i>, “he was called”. Deponent verbs do this too, but the subject still does it: <i>lacrymatus est</i>, “he wept”. <i>factum est</i> can also mean “it happened”.",
     ask: [
@@ -416,7 +419,7 @@ module.exports = [
       "The same form can stand alone, for a wish. Then say “let” or “may”.",
     ],
     eg: [
-      ["jo-16-33", "ut in me pacem habeatis", "so that in me you may have peace"],
+      ["jo-16-33", "ut in me pacem habeatis", "so that in me you may have peace", { me: "ABL" }],
       ["jo-3-16", "ut omnis, qui credit in eum, non pereat", "so that everyone who believes in him may not perish"],
     ],
     more: "If the verb after <i>ut</i> is a plain form, <i>ut</i> means “as” or “when”.",
@@ -517,7 +520,7 @@ module.exports = [
       ],
     },
     eg: [
-      ["mt-22-14", "Multi enim sunt vocati, pauci vero electi", "For many are called, but few are chosen"],
+      ["mt-22-14", "Multi enim sunt vocati, pauci vero electi", "For many are called, but few are chosen", { electi: "NOM" }],
       ["mt-5-22", "Ego autem dico vobis", "But I say to you"],
     ],
     more: "<i>autem</i> is often very light. In a story it may only mark the next step. Then you can say “and”, or leave it out. There is also a tiny “and” that is stuck on the end of a word: <b>-que</b>. <i>deditque</i> is “and he gave”.",
@@ -677,12 +680,12 @@ module.exports = [
       ],
     },
     eg: [
-      ["mc-1-14", "venit Iesus in Galilæam, prædicans Evangelium", "Jesus came into Galilee, preaching the gospel"],
+      ["mc-1-14", "venit Iesus in Galilæam, prædicans Evangelium", "Jesus came into Galilee, preaching the gospel", { prædicans: "NOM" }],
       ["mt-9-9", "vidit hominem sedentem", "he saw a man sitting"],
     ],
     more: "If <i>-nt</i> is the very end of the word, it is a plain verb with “they”: <i>dicunt</i>, they say. <i>-ntur</i> is a plain verb too: <i>vocantur</i>, they are called. A participle can also stand alone. Then it means the person who does it: <i>clamantis</i>, “of someone crying out”. And with <i>erat</i> it makes “was …-ing”: <i>erat prædicans</i>, he was preaching.",
     ask: [
-      { ref: "lc-15-5", la: "imponit in humeros suos gaudens", word: "gaudens", words: [["imponit", "he puts it"], ["in humeros suos", "on his shoulders"]], q: "A man puts his lost sheep on his shoulders. What does <i>gaudens</i> mean?", options: ["rejoicing", "he will rejoice", "to rejoice"], why: "<b>-ns</b> is “-ing”. It describes the man.", en: "he puts it on his shoulders, rejoicing", check: { pos: "VPAR", case: "NOM", tense: "PRES" } },
+      { ref: "lc-15-5", la: "imponit in humeros suos gaudens", word: "gaudens", is: { gaudens: "NOM" }, words: [["imponit", "he puts it"], ["in humeros suos", "on his shoulders"]], q: "A man puts his lost sheep on his shoulders. What does <i>gaudens</i> mean?", options: ["rejoicing", "he will rejoice", "to rejoice"], why: "<b>-ns</b> is “-ing”. It describes the man.", en: "he puts it on his shoulders, rejoicing", check: { pos: "VPAR", case: "NOM", tense: "PRES" } },
       { ref: "jo-1-29", la: "vidit Ioannes Iesum venientem ad se", word: "venientem", words: [["vidit", "saw"], ["Ioannes", "John"], ["Iesum", "Jesus"], ["ad se", "to him"]], q: "Who is coming?", options: ["Jesus", "John"], why: "<i>venientem</i> ends in <b>-em</b>, an object ending. So it goes with <i>Iesum</i>, the one who was seen.", en: "John saw Jesus coming to him", check: { pos: "VPAR", case: "ACC", num: "S" } },
       { ref: "lc-2-20", la: "Et reversi sunt pastores glorificantes, et laudantes Deum", word: "laudantes", words: [["Et", "and"], ["reversi sunt", "went back"], ["pastores", "the shepherds"], ["glorificantes", "glorifying"], ["et", "and"], ["Deum", "God"]], q: "Who is praising?", options: ["the shepherds", "God"], why: "<i>laudantes</i> ends in <b>-es</b>: several people. It goes with <i>pastores</i> (shepherds). <i>Deum</i> is the one they praise.", en: "And the shepherds went back, glorifying and praising God", check: { pos: "VPAR", case: "NOM", num: "P" } },
       { ref: "mt-3-3", la: "Vox clamantis in deserto", word: "clamantis", words: [["Vox", "a voice"], ["in deserto", "in the desert"]], q: "What does <i>Vox clamantis</i> mean?", options: ["the voice of someone crying out", "they cry out with a voice", "a voice that you hear"], why: "<b>-nt-</b> is “-ing”, and <b>-is</b> is “of”. So: “of someone crying out”.", en: "The voice of someone crying out in the desert", check: { pos: "VPAR", case: "GEN", num: "S" } },
@@ -713,7 +716,7 @@ module.exports = [
     ask: [
       { ref: "lc-2-12", la: "Invenietis infantem pannis involutum", word: "involutum", words: [["Invenietis", "you will find"], ["infantem", "a baby"], ["pannis", "in cloths"]], q: "What does <i>involutum</i> tell you about the baby?", options: ["He is wrapped", "He is wrapping something", "He will wrap something"], why: "<i>involutum</i> is “wrapped”. Someone did it to him. How do you know it is the baby? <i>infantem</i> (baby) is the object: the one they will find. <i>involutum</i> is in the object form too, so it describes him. The endings <b>-em</b> and <b>-um</b> look different, but they do the same job.", en: "You will find a baby wrapped in cloths", check: { pos: "VPAR", case: "ACC", tense: "PERF" } },
       { ref: "mc-16-6", la: "Iesum quæritis Nazarenum, crucifixum", word: "crucifixum", words: [["Iesum Nazarenum", "Jesus of Nazareth"], ["quæritis", "you are looking for"]], q: "What does <i>crucifixum</i> mean?", options: ["crucified", "crucifying", "to crucify"], why: "It was done to Jesus. <i>Iesum</i> and <i>crucifixum</i> both end in <b>-um</b>, the object form here, because he is the one they are looking for. The same form shows that they belong together.", en: "You are looking for Jesus of Nazareth, who was crucified", check: { pos: "VPAR", case: "ACC", tense: "PERF" } },
-      { ref: "lc-1-42", la: "benedictus fructus ventris tui", word: "benedictus", words: [["fructus", "the fruit"], ["ventris tui", "of your womb"]], q: "What is blessed?", options: ["the fruit", "the womb"], why: "<i>benedictus</i> (blessed) and <i>fructus</i> (fruit) both end in <b>-us</b>. Here that is the subject form, for one thing. The same form shows that they belong together, so the fruit is what is blessed.", en: "blessed is the fruit of your womb", check: { case: "NOM", num: "S" } },
+      { ref: "lc-1-42", la: "benedictus fructus ventris tui", word: "benedictus", is: { fructus: "NOM" }, words: [["fructus", "the fruit"], ["ventris tui", "of your womb"]], q: "What is blessed?", options: ["the fruit", "the womb"], why: "<i>benedictus</i> (blessed) and <i>fructus</i> (fruit) both end in <b>-us</b>. Here that is the subject form, for one thing. The same form shows that they belong together, so the fruit is what is blessed.", en: "blessed is the fruit of your womb", check: { case: "NOM", num: "S" } },
       { ref: "mt-27-26", la: "Iesum autem flagellatum tradidit eis", word: "flagellatum", words: [["Iesum", "Jesus"], ["autem", "but"], ["tradidit", "he handed over"], ["eis", "to them"]], q: "<i>flagellatum</i> is “whipped”. <i>tradidit</i> is “he handed over”. Which came first?", options: ["the whipping", "the handing over"], why: "This form (<i>-tus</i>, here <i>-tum</i>) is for something already done. So Jesus was whipped first.", en: "but he handed Jesus over to them after having him whipped", check: { pos: "VPAR", case: "ACC", tense: "PERF" } },
     ],
   },
@@ -831,20 +834,21 @@ module.exports = [
       ],
     },
     eg: [
-      ["mt-15-8", "Populus hic labiis me honorat", "This people honours me with their lips"],
-      ["jo-3-2", "Hic venit ad Iesum nocte", "He came to Jesus at night"],
+      ["mt-15-8", "Populus hic labiis me honorat", "This people honours me with their lips", { labiis: "ABL" }],
+      ["jo-3-2", "Hic venit ad Iesum nocte", "He came to Jesus at night", { nocte: "ABL" }],
     ],
     more: "Common endings are <i>-o, -a, -e</i> for one and <i>-is, -ibus</i> for several. <i>-o</i>, <i>-is</i> and <i>-ibus</i> can also be “to” or “for”. A person is more often “to”. A thing is more often “with”.",
     ask: [
-      { ref: "mt-8-16", la: "et eiiciebat spiritus verbo", word: "verbo", words: [["et", "and"], ["eiiciebat", "he was driving out"], ["spiritus", "the spirits"]], q: "What does <i>verbo</i> mean here?", options: ["with a word", "of a word", "the word (doing something)"], why: "It is a thing, and there is no small word. It says what he did it <b>with</b>.", en: "and he was driving out the spirits with a word", check: { case: "ABL" } },
-      { ref: "mt-17-22", la: "et tertia die resurget", word: "die", words: [["et", "and"], ["tertia", "third"], ["resurget", "he will rise again"]], q: "What does <i>tertia die</i> mean?", options: ["on the third day", "of the third day", "with three days"], why: "<i>die</i> (day) is a time word, so it says <b>when</b>.", en: "and on the third day he will rise again", check: { case: "ABL" } },
-      { ref: "lc-2-7", la: "et pannis eum involvit", word: "pannis", words: [["et", "and"], ["eum", "him"], ["involvit", "she wrapped"]], q: "What does <i>pannis</i> tell you?", options: ["What she wrapped him with: cloths", "Who she gave him to", "Who did the wrapping"], why: "<i>pannis</i> is “with cloths”. In English we say “in cloths”.", en: "and she wrapped him in cloths", check: { case: "ABL", num: "P" } },
-      { ref: "lc-7-38", la: "et unguento ungebat", word: "unguento", words: [["et", "and"], ["ungebat", "she was anointing"]], q: "What does <i>unguento</i> mean?", options: ["with ointment", "of ointment", "to the ointment"], why: "It is the thing she did it <b>with</b>.", en: "and she was anointing them with ointment", check: { case: "ABL" } },
-      { ref: "mt-4-2", la: "cum ieiunasset quadraginta diebus", word: "diebus", words: [["cum ieiunasset", "when he had fasted"], ["quadraginta", "forty"]], q: "What does <i>quadraginta diebus</i> mean here?", options: ["for forty days", "to forty days", "of forty days"], why: "It is a time word. Here it says how long.", en: "when he had fasted for forty days", check: { case: "ABL", num: "P" } },
+      { ref: "mt-8-16", la: "et eiiciebat spiritus verbo", word: "verbo", is: { verbo: "ABL" }, words: [["et", "and"], ["eiiciebat", "he was driving out"], ["spiritus", "the spirits"]], q: "What does <i>verbo</i> mean here?", options: ["with a word", "of a word", "the word (doing something)"], why: "It is a thing, and there is no small word. It says what he did it <b>with</b>.", en: "and he was driving out the spirits with a word", check: { case: "ABL" } },
+      { ref: "mt-17-22", la: "et tertia die resurget", word: "die", is: { die: "ABL" }, words: [["et", "and"], ["tertia", "third"], ["resurget", "he will rise again"]], q: "What does <i>tertia die</i> mean?", options: ["on the third day", "of the third day", "with three days"], why: "<i>die</i> (day) is a time word, so it says <b>when</b>.", en: "and on the third day he will rise again", check: { case: "ABL" } },
+      { ref: "lc-2-7", la: "et pannis eum involvit", word: "pannis", is: { pannis: "ABL" }, words: [["et", "and"], ["eum", "him"], ["involvit", "she wrapped"]], q: "What does <i>pannis</i> tell you?", options: ["What she wrapped him with: cloths", "Who she gave him to", "Who did the wrapping"], why: "<i>pannis</i> is “with cloths”. In English we say “in cloths”.", en: "and she wrapped him in cloths", check: { case: "ABL", num: "P" } },
+      { ref: "lc-7-38", la: "et unguento ungebat", word: "unguento", is: { unguento: "ABL" }, words: [["et", "and"], ["ungebat", "she was anointing"]], q: "What does <i>unguento</i> mean?", options: ["with ointment", "of ointment", "to the ointment"], why: "It is the thing she did it <b>with</b>.", en: "and she was anointing them with ointment", check: { case: "ABL" } },
+      { ref: "mt-4-2", la: "cum ieiunasset quadraginta diebus", word: "diebus", is: { diebus: "ABL" }, words: [["cum ieiunasset", "when he had fasted"], ["quadraginta", "forty"]], q: "What does <i>quadraginta diebus</i> mean here?", options: ["for forty days", "to forty days", "of forty days"], why: "It is a time word. Here it says how long.", en: "when he had fasted for forty days", check: { case: "ABL", num: "P" } },
     ],
   },
   {
     id: "when-cum",
+    forms: true,
     title: "“When”: the other cum",
     gives: "And how Latin says “had done”.",
     point: "cum can be “with”: cum eo, with him. When it starts a part with its own verb, it is usually “when”.",
@@ -892,16 +896,16 @@ module.exports = [
       ],
     },
     eg: [
-      ["mt-13-36", "dimissis turbis, venit in domum", "after he sent the crowds away, he came into the house"],
-      ["mt-8-16", "Vespere autem facto", "And when evening came"],
+      ["mt-13-36", "dimissis turbis, venit in domum", "after he sent the crowds away, he came into the house", { dimissis: "ABL" }],
+      ["mt-8-16", "Vespere autem facto", "And when evening came", { facto: "ABL" }],
     ],
     more: "This is called the <b>ablative absolute</b>. The second word can also be an “-ing” word: <i>eo loquente</i>, “while he was speaking”. The two words can swap places, and a small word like <i>autem</i> can stand between them.",
     ask: [
-      { ref: "mt-26-30", la: "Et hymno dicto, exierunt in Montem oliveti", word: "dicto", words: [["Et", "and"], ["hymno", "hymn"], ["exierunt", "they went out"], ["in Montem oliveti", "to the Mount of Olives"]], q: "When did they go out?", options: ["after the hymn", "before the hymn"], why: "<i>hymno dicto</i> is “with the hymn said”. It was already done.", en: "And after they sang a hymn, they went out to the Mount of Olives", check: { pos: "VPAR", case: "ABL" } },
-      { ref: "jo-20-26", la: "Venit Iesus ianuis clausis", word: "clausis", words: [["Venit", "came"], ["Iesus", "Jesus"], ["ianuis", "doors"]], q: "What does <i>ianuis clausis</i> mean?", options: ["with the doors shut", "to the shut doors", "he shuts the doors"], why: "Both words are in the “by, with” form. They set the scene: the doors were shut.", en: "Jesus came, though the doors were shut", check: { pos: "VPAR", case: "ABL", num: "P" } },
-      { ref: "mt-2-11", la: "apertis thesauris suis obtulerunt ei munera", word: "apertis", words: [["thesauris suis", "their treasures"], ["obtulerunt", "they offered"], ["ei", "to him"], ["munera", "gifts"]], q: "<i>apertis</i> is “opened”. What did they do first?", options: ["opened their treasures", "offered him gifts"], why: "<i>apertis thesauris</i> is “with their treasures opened”. That came first.", en: "after they opened their treasures, they offered him gifts", check: { case: "ABL", num: "P" } },
-      { ref: "lc-24-50", la: "elevatis manibus suis benedixit eis", word: "elevatis", words: [["manibus suis", "his hands"], ["benedixit eis", "he blessed them"]], q: "What does <i>elevatis manibus suis</i> mean?", options: ["with his hands raised", "to his raised hands", "he will raise his hands"], why: "<i>manibus</i> (hands) is in the “by, with” form, for several. <i>elevatis</i> (raised) is in the same form, so the hands are what was raised. It shows how he stood as he blessed them.", en: "with his hands raised, he blessed them", check: { pos: "VPAR", case: "ABL", num: "P" } },
-      { ref: "mt-6-6", la: "et clauso ostio, ora patrem tuum", word: "clauso", words: [["et", "and"], ["ostio", "door"], ["ora", "pray!"], ["patrem tuum", "to your Father"]], q: "What should you do before you pray?", options: ["shut the door", "open the door"], why: "<i>clauso ostio</i> is “with the door shut”.", en: "and with the door shut, pray to your Father", check: { pos: "VPAR", case: "ABL" } },
+      { ref: "mt-26-30", la: "Et hymno dicto, exierunt in Montem oliveti", word: "dicto", is: { dicto: "ABL" }, words: [["Et", "and"], ["hymno", "hymn"], ["exierunt", "they went out"], ["in Montem oliveti", "to the Mount of Olives"]], q: "When did they go out?", options: ["after the hymn", "before the hymn"], why: "<i>hymno dicto</i> is “with the hymn said”. It was already done.", en: "And after they sang a hymn, they went out to the Mount of Olives", check: { pos: "VPAR", case: "ABL" } },
+      { ref: "jo-20-26", la: "Venit Iesus ianuis clausis", word: "clausis", is: { ianuis: "ABL", clausis: "ABL" }, words: [["Venit", "came"], ["Iesus", "Jesus"], ["ianuis", "doors"]], q: "What does <i>ianuis clausis</i> mean?", options: ["with the doors shut", "to the shut doors", "he shuts the doors"], why: "Both words are in the “by, with” form. They set the scene: the doors were shut.", en: "Jesus came, though the doors were shut", check: { pos: "VPAR", case: "ABL", num: "P" } },
+      { ref: "mt-2-11", la: "apertis thesauris suis obtulerunt ei munera", word: "apertis", is: { apertis: "ABL", thesauris: "ABL" }, words: [["thesauris suis", "their treasures"], ["obtulerunt", "they offered"], ["ei", "to him"], ["munera", "gifts"]], q: "<i>apertis</i> is “opened”. What did they do first?", options: ["opened their treasures", "offered him gifts"], why: "<i>apertis thesauris</i> is “with their treasures opened”. That came first.", en: "after they opened their treasures, they offered him gifts", check: { case: "ABL", num: "P" } },
+      { ref: "lc-24-50", la: "elevatis manibus suis benedixit eis", word: "elevatis", is: { elevatis: "ABL" }, words: [["manibus suis", "his hands"], ["benedixit eis", "he blessed them"]], q: "What does <i>elevatis manibus suis</i> mean?", options: ["with his hands raised", "to his raised hands", "he will raise his hands"], why: "<i>manibus</i> (hands) is in the “by, with” form, for several. <i>elevatis</i> (raised) is in the same form, so the hands are what was raised. It shows how he stood as he blessed them.", en: "with his hands raised, he blessed them", check: { pos: "VPAR", case: "ABL", num: "P" } },
+      { ref: "mt-6-6", la: "et clauso ostio, ora patrem tuum", word: "clauso", is: { clauso: "ABL" }, words: [["et", "and"], ["ostio", "door"], ["ora", "pray!"], ["patrem tuum", "to your Father"]], q: "What should you do before you pray?", options: ["shut the door", "open the door"], why: "<i>clauso ostio</i> is “with the door shut”.", en: "and with the door shut, pray to your Father", check: { pos: "VPAR", case: "ABL" } },
     ],
   },
 ];

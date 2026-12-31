@@ -396,6 +396,14 @@ footer .fsrc dd{margin:0}
 .bt .bw{font-family:Georgia,"Source Serif 4",serif;font-size:18px}
 .bg{display:block;font-size:14.5px;line-height:1.35;color:var(--ink)}
 .bdtip{margin:8px 0;padding:8px 10px;background:var(--soft);border-radius:8px}
+.bdtip>p{margin:0}
+/* the endings a note or a lesson leans on */
+.wforms{border-collapse:collapse;width:100%;margin:8px 0 4px;font-size:15px;line-height:1.35}
+.wforms th,.wforms td{text-align:left;vertical-align:top;padding:5px 14px 5px 0;border-top:1px solid var(--line);font-weight:400;overflow-wrap:normal}
+.wforms thead th{font-size:13.5px;color:var(--mute);border-top:0;padding-bottom:2px}
+.wforms th[lang]{font-family:Georgia,"Source Serif 4",serif;font-size:17px;color:var(--ink)}
+.wforms th small{display:block;font:13.5px/1.35 "Source Sans 3",system-ui,sans-serif;color:var(--mute);white-space:nowrap}
+.wforms td{width:100%}
 .bd summary{cursor:pointer;min-height:28px}
 .bdmore{font-size:14.5px}
 .bdmore summary,.bdsrc summary{color:var(--mute)}
@@ -492,6 +500,7 @@ header .intro a{color:#fff;font-weight:600;white-space:nowrap}
 #vPage .lans>summary::before{content:"○";color:var(--mute)}
 #vPage .lans[open]>summary::before{content:"●"}
 #vPage .lans>p{margin:0;padding:0 12px 10px}
+#vPage .lans>.lends{padding:0 12px 10px}
 #vPage .lmore>summary{cursor:pointer;font-weight:600;color:var(--gold-t);min-height:40px;display:flex;align-items:center}
 #vPage .lnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:24px 0}
 #vPage .lnav a{display:inline-flex;align-items:center;min-height:40px}
