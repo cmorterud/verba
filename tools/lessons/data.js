@@ -254,7 +254,9 @@ module.exports = [
       "A family like this is called a <b>declension</b>. They are just numbered: 1st, 2nd, 3rd, 4th and 5th.",
       "So one job can have different endings. <i>terram</i> (land) and <i>vocem</i> (voice) are both the object. One ends in <i>-am</i> and the other in <i>-em</i>, because they are in different families.",
       "You don’t have to learn this table. Come back to it when an ending puzzles you.",
-      "Describing words borrow these endings. <i>bonus</i> (good) takes the 2nd family’s endings beside a “he” or “it” word, and the 1st family’s beside a “she” word. <i>omnis</i> (every) takes the 3rd’s.",
+      "A noun always stays in its own family. A describing word is different: it changes its endings to fit the noun it describes.",
+      "Look at <i>bonus</i> (good). With a “he” word it uses the 2nd family’s endings: <i>servus bonus</i> (good servant). With a “she” word it uses the 1st family’s: <i>terra bona</i> (good land). With an “it” word it uses the 2nd’s again.",
+      "Some describing words, like <i>omnis</i> (every), use the 3rd family’s endings with every noun.",
     ],
     table: {
       head: ["Family", "Subject", "Object", "“Of”"],
@@ -273,10 +275,10 @@ module.exports = [
     ],
     ask: [
       { ref: "jo-20-1", la: "vidit lapidem", word: "lapidem", words: [["vidit", "she saw"]], q: "<i>lapidem</i> (stone) is in the 3rd family. What job does its ending show?", options: ["the object: she saw the stone", "the subject: the stone saw her", "“of”: she saw something of the stone"], why: "In the 3rd family, <b>-em</b> is the object ending. So the stone is what she saw.", en: "she saw the stone", check: { case: "ACC" } },
-      { ref: "lc-1-42", la: "fructus ventris tui", word: "ventris", is: { ventris: "GEN", tui: "GEN" }, words: [["fructus", "the fruit"], ["tui", "your"]], q: "<i>ventris</i> (womb) is in the 3rd family too. What does <b>-is</b> tell you?", options: ["“of”: the fruit of your womb", "the object: something happens to the womb", "the subject: the womb does something"], why: "In the 3rd family, <b>-is</b> is the “of” ending. <i>tui</i> (your) is an “of” form too. It ends in <b>-i</b> because it takes the 2nd family’s endings.", en: "the fruit of your womb", check: { case: "GEN" } },
+      { ref: "lc-1-42", la: "fructus ventris tui", word: "ventris", is: { ventris: "GEN", tui: "GEN" }, words: [["fructus", "the fruit"], ["tui", "your"]], q: "<i>ventris</i> (womb) is in the 3rd family too. What does <b>-is</b> tell you?", options: ["“of”: the fruit of your womb", "the object: something happens to the womb", "the subject: the womb does something"], why: "In the 3rd family, <b>-is</b> is the “of” ending. <i>tui</i> (your) is an “of” form too. It is a describing word, and a womb is a “he” word in Latin. With a “he” word it uses the 2nd family’s endings, so it ends in <b>-i</b>.", en: "the fruit of your womb", check: { case: "GEN" } },
       { ref: "jo-1-9", la: "Erat lux vera", word: "lux", words: [["Erat", "it was"], ["vera", "true"]], q: "The dictionary says <i>lux, lucis</i> (light). The second word is its “of” form. Which family is it in?", options: ["the 3rd", "the 1st", "the 2nd"], why: "Its “of” form, <i>lucis</i>, ends in <b>-is</b>. Only the 3rd family does that.", en: "it was the true light", check: { case: "NOM" } },
-      { ref: "ps-37-3", la: "confirmasti super me manum tuam", word: "tuam", words: [["confirmasti", "you have laid firmly"], ["super me", "on me"], ["manum", "hand"]], q: "<i>tuam</i> (your) goes with <i>manum</i> (hand). Why does it end in <b>-am</b>, not <b>-um</b>?", options: ["It takes another family’s endings", "It is a different job in the sentence", "It describes “me”"], why: "Both words are the object. <i>manum</i> is in the 4th family, so it ends in <b>-um</b>. But a hand is a “she” word in Latin, and beside a “she” word <i>tuam</i> takes the 1st family’s ending: <b>-am</b>.", en: "you have laid your hand firmly on me", check: { case: "ACC" } },
-      { ref: "jo-8-56", la: "ut videret diem meum", word: "diem", words: [["ut", "that"], ["videret", "he might see"], ["meum", "my"]], q: "<i>diem</i> (day) and <i>meum</i> (my) go together. Why do they end differently?", options: ["They take different families’ endings", "One is the subject, the other the object", "One is for several days"], why: "Both are the object. <i>diem</i> is in the 5th family, where the object ends in <b>-em</b>. <i>meum</i> takes the 2nd family’s ending, <b>-um</b>.", en: "that he might see my day", check: { case: "ACC" } },
+      { ref: "ps-37-3", la: "confirmasti super me manum tuam", word: "tuam", words: [["confirmasti", "you have laid firmly"], ["super me", "on me"], ["manum", "hand"]], q: "<i>tuam</i> (your) goes with <i>manum</i> (hand). Why does it end in <b>-am</b>, not <b>-um</b>?", options: ["It uses another family’s endings", "It is a different job in the sentence", "It describes “me”"], why: "Both words are the object. <i>manum</i> is in the 4th family, so it ends in <b>-um</b>. <i>tuam</i> is a describing word, so it changes to fit its noun. A hand is a “she” word in Latin. With a “she” word, <i>tuam</i> uses the 1st family’s ending: <b>-am</b>.", en: "you have laid your hand firmly on me", check: { case: "ACC" } },
+      { ref: "jo-8-56", la: "ut videret diem meum", word: "diem", words: [["ut", "that"], ["videret", "he might see"], ["meum", "my"]], q: "<i>diem</i> (day) and <i>meum</i> (my) go together. Why do they end differently?", options: ["They use different families’ endings", "One is the subject, the other the object", "One is for several days"], why: "Both are the object. <i>diem</i> is in the 5th family, where the object ends in <b>-em</b>. <i>meum</i> is a describing word, and those never use the 5th family’s endings. They change to fit the noun. A day is a “he” word here. With a “he” word, <i>meum</i> uses the 2nd family’s ending: <b>-um</b>.", en: "that he might see my day", check: { case: "ACC" } },
     ],
   },
   {
@@ -288,7 +290,7 @@ module.exports = [
       "A <b>noun</b> names a person or thing. An <b>adjective</b> describes it, like “good” or “new”.",
       "They match in three ways: the same form (subject, object, “of”…), one or several, and the same <b>gender</b>. (Latin treats every noun as a “he”, “she” or “it” word.)",
       "The endings often look alike: <i>magnam misericordiam</i> (great mercy).",
-      "But they don’t have to. Each <b>declension</b> (family of words) has its own endings. In <i>pastor bonus</i> (good shepherd), <i>pastor</i> is in the 3rd declension, and <i>bonus</i> takes the 2nd declension’s endings. So they look different. But both words are in the subject form, both are for one, and both are “he” words. So they match.",
+      "But they don’t have to. Each <b>declension</b> (family of words) has its own endings. In <i>pastor bonus</i> (good shepherd), <i>pastor</i> is in the 3rd declension, and <i>bonus</i> is a describing word: with a “he” word, it uses the 2nd declension’s endings. So they look different. But both words are in the subject form, both are for one, and both are “he” words. So they match.",
     ],
     eg: [
       ["jo-10-11", "pastor bonus", "the good shepherd"],
@@ -296,7 +298,7 @@ module.exports = [
     ],
     ask: [
       { ref: "ps-50-3", la: "secundum magnam misericordiam tuam", word: "magnam", words: [["secundum", "according to"], ["misericordiam", "mercy"], ["tuam", "your"]], q: "Which word does <i>magnam</i> (great) describe?", options: ["misericordiam (mercy)", "tuam (your)", "secundum (according to)"], why: "<i>magnam</i> and <i>misericordiam</i> (mercy) are in the same form. Here you can see it: both end in <b>-am</b>. So they belong together: “great mercy”. <i>tuam</i> (your) ends in <b>-am</b> too, because it also describes the mercy.", en: "according to your great mercy", check: { case: "ACC" } },
-      { ref: "jo-11-43", la: "voce magna clamavit", word: "magna", is: { voce: "ABL" }, words: [["voce", "with a voice"], ["clamavit", "he cried out"]], q: "What is great here?", options: ["the voice", "the crowd", "Lazarus"], why: "<i>voce</i> means “with a voice”: its ending puts it in the “with” form. <i>magna</i> (great) is in the “with” form too. Both are for one thing, and both are “she” words. So <i>magna</i> describes the voice: “with a great voice”. The endings <b>-e</b> and <b>-a</b> look different only because <i>voce</i> is in the 3rd declension and <i>magna</i> takes the 1st declension’s endings.", en: "he cried with a loud voice", check: { case: "ABL" } },
+      { ref: "jo-11-43", la: "voce magna clamavit", word: "magna", is: { voce: "ABL" }, words: [["voce", "with a voice"], ["clamavit", "he cried out"]], q: "What is great here?", options: ["the voice", "the crowd", "Lazarus"], why: "<i>voce</i> means “with a voice”: its ending puts it in the “with” form. <i>magna</i> (great) is in the “with” form too. Both are for one thing, and both are “she” words. So <i>magna</i> describes the voice: “with a great voice”. The endings <b>-e</b> and <b>-a</b> look different only because <i>voce</i> is in the 3rd declension and <i>magna</i> is a describing word: with a “she” word, it uses the 1st declension’s endings.", en: "he cried with a loud voice", check: { case: "ABL" } },
       { ref: "jo-13-34", la: "Mandatum novum do vobis", word: "novum", words: [["Mandatum", "commandment"], ["do", "I give"], ["vobis", "to you"]], q: "What is new?", options: ["the commandment", "you", "the giver"], why: "<i>novum</i> (new) and <i>Mandatum</i> (commandment) are in the same form: both end in <b>-um</b>. So the commandment is what is new.", en: "I give you a new commandment", check: { case: "ACC" } },
       { ref: "lc-2-10", la: "evangelizo vobis gaudium magnum", word: "magnum", words: [["evangelizo", "I bring good news of"], ["vobis", "to you"], ["gaudium", "joy"]], q: "What is great?", options: ["the joy", "the people", "the angel"], why: "<i>magnum</i> (great) and <i>gaudium</i> (joy) are in the same form: both end in <b>-um</b>. So the joy is what is great.", en: "I bring you good news, a great joy", check: { case: "ACC" } },
       { ref: "jo-15-5", la: "hic fert fructum multum", word: "multum", words: [["hic", "this one"], ["fert", "bears"], ["fructum", "fruit"]], q: "What is there much of?", options: ["fruit", "this man", "nothing"], why: "<i>multum</i> (much) and <i>fructum</i> (fruit) are in the same form: both end in <b>-um</b>. So it is “much fruit”.", en: "this one bears much fruit", check: { case: "ACC" } },
@@ -309,7 +311,7 @@ module.exports = [
     point: "-ba- means it was going on. The other past means it happened, done.",
     say: [
       "The <b>imperfect</b> is for something that was going on, or kept happening. Look for <b>-ba-</b>.",
-      "The <b>perfect</b> is for something finished. It often changes the middle of the word, and takes these endings: <i>-i</i> (I), <i>-isti</i> (you), <i>-it</i> (he, she), <i>-imus</i> (we), <i>-istis</i> (you all), <i>-erunt</i> (they).",
+      "The <b>perfect</b> is for something finished. It often changes the middle of the word, and has these endings: <i>-i</i> (I), <i>-isti</i> (you), <i>-it</i> (he, she), <i>-imus</i> (we), <i>-istis</i> (you all), <i>-erunt</i> (they).",
       "<i>erat</i> (was) is an imperfect too, though it has no -ba-.",
     ],
     table: {
@@ -337,7 +339,7 @@ module.exports = [
     id: "conjugations",
     title: "Families of verbs: conjugations",
     gives: "Verbs come in four families, each with its own endings.",
-    point: "Latin verbs come in four families. The family decides which endings a verb takes.",
+    point: "Latin verbs come in four families. The family decides which endings a verb uses.",
     say: [
       "A family like this is called a <b>conjugation</b>. It is the same idea as a declension, but for verbs.",
       "The “to …” form shows the family. <i>amare</i> (to love) ends in <i>-are</i>, so it is in the 1st.",
@@ -481,7 +483,7 @@ module.exports = [
     gives: "Purpose, and the verb form that goes with it.",
     point: "ut usually means “so that” or “that”. ne means “so that not”.",
     say: [
-      "After <i>ut</i> and <i>ne</i>, the verb usually takes a different form, called the <b>subjunctive</b>. In English you often say “may” or “might”.",
+      "After <i>ut</i> and <i>ne</i>, the verb usually has a different form, called the <b>subjunctive</b>. In English you often say “may” or “might”.",
       "For example, <i>habet</i> is “he has”. <i>ut habeat</i> is “that he may have”.",
       "The same form can stand alone, for a wish. Then say “let” or “may”.",
     ],

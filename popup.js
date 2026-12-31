@@ -191,7 +191,8 @@
   const FORM_TENSE = { PRES: ["now", "present"], IMPF: ["past, was going on", "imperfect"], PERF: ["past, finished", "perfect"], FUT: ["future, “will”", "future"], PLUP: ["past, “had”", "pluperfect"], FUTP: ["future, “will have”", "future perfect"] };
   const GENDERS = { C: "MF", X: "MFN" };
   // the declension whose endings a word takes: { n: 1-5, says, verb }, or null where it has endings of its own (hic, unus, Iesus).
-  // A describing word like bonus takes the 1st's for a "she" word and the 2nd's for the others
+  // A describing word has no declension of its own, so says gives the reason: bonus uses the 1st's endings with a "she" word and
+  // the 2nd's with the others
   const NTH = ["", "1st", "2nd", "3rd", "4th", "5th"];
   // A verb's is its conjugation, where the ending depends on it: the finished past ends the same in all four (amavit, dixit)
   function family(x, e, genders) {
@@ -205,7 +206,9 @@
     const third = x.pos === "VPAR" ? a.tense === "PRES" : a.comp === "COMP" || (a.comp !== "SUPER" && n === 3);
     if (!third && x.pos === "ADJ" && a.comp !== "SUPER" && (n !== 1 || +k.var > 2)) return null;
     const m = third ? 3 : genders === "F" ? 1 : genders && !genders.includes("F") ? 2 : 0;
-    return { n: m, says: m ? `takes ${NTH[m]} declension endings` : "takes 1st and 2nd declension endings" };
+    return { n: m, says: "describing word: " + (m === 3 ? "it uses 3rd declension endings with every noun"
+      : m ? `with ${genders === "N" ? "an" : "a"} ${genders.split("").map((g) => FORM_GENDER[g][0]).join(" or ")} word, it uses ${NTH[m]} declension endings`
+      : genders ? "it uses 1st or 2nd declension endings, to fit its noun" : "the 1st and 2nd declension share this ending") };
   }
   function form(word, here, want, gender) {
     const res = readAs(look(word, here), here), top = topItem(res), cmp = here && here.nb && res.length ? VerbaLookup.compound(res, here.nb) : null;
@@ -236,7 +239,9 @@
       if (open.includes(a.case)) cases = [a.case, ...open.filter((c) => c !== a.case && FORM_CASE[c])];
       const same = group.filter((y) => cases.some((c) => isCase(y, c))), one = cases.length === 1 || new Set(same.map((y) => of(y).num)).size < 2;
       // a noun has one gender of its own; a describing word takes its noun's, as far as its ending tells ("novum": "he" or "it")
-      if (pos === "N") genders = (it.e.a && FORM_GENDER[it.e.a.gender] && it.e.a.gender) || "";
+      // (dies is a "he" or a "she" word: the word beside it can say which)
+      const own = pos === "N" && it.e.a ? it.e.a.gender : "";
+      if (pos === "N") genders = FORM_GENDER[own] ? own : own === "C" && gender && "MF".includes(gender) ? gender : "";
       else {
         const can = same.concat(it).filter((y) => !one || of(y).num === a.num).map((y) => GENDERS[of(y).gender] || of(y).gender || "").join("");
         genders = "MFN".split("").filter((g) => can.includes(g)).join("");
@@ -257,7 +262,7 @@
       // a shortened form: ieiunasset for ieiunavisset. Its ending as it is written, "-asset"
       else if (e) { let k = 0; while (k < e.length && e[e.length - 1 - k] === n[n.length - 1 - k]) k++; end = k ? w.slice(-k - 1) : null; }
     }
-    return { end, says: says.filter(Boolean).join(" · "), cases: cmp ? [] : cases, num: a.num || "", gender: genders, family: cmp ? null : family(x, it.e, genders), noun: pos === "N", verb: pos === "V" || !!cmp, aux: cmp ? cmp.aux : "" };
+    return { end, says: says.filter(Boolean).join(" · "), cases: cmp ? [] : cases, num: a.num || "", gender: genders, family: cmp ? null : family(x, it.e, genders), noun: pos === "N", either: pos === "N" && !genders && !!it.e.a && it.e.a.gender === "C", verb: pos === "V" || !!cmp, aux: cmp ? cmp.aux : "" };
   }
   // canBreak: the word stands in a text, whose sentence can be broken down.
   // here: what the sentence says of the word, or null. It comes from sentence.js popup(): tag, its context tag (tags.js); nb, the words
