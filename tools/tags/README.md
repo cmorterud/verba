@@ -17,6 +17,7 @@ node tools/tags/tagger.js train /tmp/m.json.gz /tmp/UD_Latin-{LLCT,CIRCSE}/*.con
 node tools/tags/tagger.js tag /tmp/m.json.gz summa /tmp/summa.jsonl   # and scg, --books 2-1,2-2,... (never Book I)
 node tools/tags/write_tags.js /tmp/summa.jsonl summa/tags
 node tools/tags/fixups.js scg summa
+node tools/tags/alone.js /tmp/m.json.gz scg summa     # last: where one answer is enough (all of Contra Gentiles, Book I too)
 ```
 
 First reading right, against the Index Thomisticus (`ittb_scg.js`, `ittb_summa.js`, then `measure.js`):
@@ -39,6 +40,31 @@ First reading right, against the Index Thomisticus (`ittb_scg.js`, `ittb_summa.j
   (90.9% before) and 93.5% in Contra Gentiles II (90.2% before).
 
 The sections below tell how the earlier tags were made.
+
+### One answer or "X or Y" (`alone.js`, 2026-12-31)
+
+The popup says "X or Y" where two dictionary words are close. `alone.js` puts `~` at the end of a word's tag (or `~` alone,
+where the dictionary's first word is the one) if the tagger is sure of the *word*; the popup then gives one answer. The case
+may still be wrong, so the case marks don't use it. Sure means: a lead of 40 over the other words offered; or 30, if the
+tagger takes the form for that word at least 95% of the time in both texts; or 20, if 98%. A few words are left out by name.
+The limits were chosen on all the measured books together, so the table is not a held-out test; the four books and the Summa agree.
+
+| | One answer: words | Right word | Still "X or Y": the first is right |
+|---|---|---|---|
+| Contra Gentiles I | 3,988 | 96.0% | 75.6% |
+| Contra Gentiles II | 5,769 | 97.5% | 73.6% |
+| Contra Gentiles III | 7,065 | 97.0% | 75.0% |
+| Contra Gentiles IV | 4,465 | 95.9% | 73.3% |
+| Summa Theologiae | 1,147 | 97.9% | 78.2% |
+
+Many of the misses are two names for nearly the same thing (*praedictis* the adjective or the participle, *numero* "by number").
+On a sample of chapters, "X or Y" fell from 18.6% to 8.8% of the words in Contra Gentiles and from 17.8% to 9.3% in the Summa.
+
+*in, sub, super* need no tag: `sentence.js` takes the case of the next word that can be accusative or ablative (*in mundum*
+"into", *in mundo* "in"). On a tenth of Contra Gentiles II-IV, 1,334 of 1,344 such *in* were right.
+
+Four fix-ups were added: *quintum, sextum* are numbers, not names (*Ad quintum dicendum*); *unus* is "one", never "alone" (the treebank's lemma can't tell these, so `measure.js` counts
+every "one" as wrong and its totals fall by about 0.1 points); *quod* the relative, not the adverb; *agens* the noun also where it had no tag.
 
 ## Making them (Verba's own tags)
 

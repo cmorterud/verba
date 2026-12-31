@@ -14,6 +14,36 @@
     },
     {
       "match": {
+        "stem": "quamvis",
+        "pos": "CONJ"
+      },
+      "set": {
+        "mean": "although; however much;"
+      },
+      "why": "'although' is the usual sense in Aquinas and the Vulgate; Whitaker puts 'however much' first"
+    },
+    {
+      "match": {
+        "stem": "quamvis",
+        "pos": "ADV"
+      },
+      "set": {
+        "mean": "although; however much;"
+      },
+      "why": "as the conjunction"
+    },
+    {
+      "match": {
+        "stem": "supra",
+        "pos": "ADV"
+      },
+      "set": {
+        "mean": "above; before, earlier (supra dictum est = it was said above); on top; more;"
+      },
+      "why": "Aquinas's usual sense, a place earlier in the text (some 560 times in the Contra Gentiles alone); Whitaker puts 'on top' first"
+    },
+    {
+      "match": {
         "stem": "tantum",
         "pos": "ADV"
       },

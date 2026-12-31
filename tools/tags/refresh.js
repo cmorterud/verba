@@ -27,6 +27,7 @@ for (const name of ["scg", "summa", "confessions", "bible"]) {
       const ws = T.words(book.paras.find((p) => p.k === k).t);
       for (const i in tags[k]) {
         const res = en.analyze(ws[i]), tag = Tags.named(tags[k][i]);
+        if (!tag) continue; // "~": no reading named
         const named = res.filter((r) => Tags.sig(en, r) === tag);
         if (named.length && !(words.has(Engine.norm(ws[i])) && named.every((r) => r.back))) continue;
         changed = true;

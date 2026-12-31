@@ -135,6 +135,8 @@ How the choice is made depends on the text:
 
 We test by comparing with sentences that language experts marked by hand.
 
+**Sometimes the popup gives two answers**, like "that" or "which". It does this when it can't tell. In the two Summas it gives one answer only when the program is very sure. In our tests that one answer was the right word 96 to 98 times in 100.
+
 **So the popup is sometimes wrong.** If a meaning looks odd, open "More" to see the others.
 
 The meanings themselves come from a dictionary, [Whitaker's *Words*](WHITAKER-LICENCE.txt). We have changed some of them.
