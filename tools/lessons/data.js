@@ -254,10 +254,7 @@ module.exports = [
       "A family like this is called a <b>declension</b>. They are just numbered: 1st, 2nd, 3rd, 4th and 5th.",
       "So one job can have different endings. <i>terram</i> (land) and <i>vocem</i> (voice) are both the object. One ends in <i>-am</i> and the other in <i>-em</i>, because they are in different families.",
       "You don’t have to learn this table. Come back to it when an ending puzzles you.",
-      "A noun always stays in its own family. A describing word is different: it changes its endings to fit the noun it describes.",
-      "Look at <i>bonus</i> (good). With a “he” word it uses the 2nd family’s endings: <i>servus bonus</i> (good servant). With a “she” word it uses the 1st family’s: <i>terra bona</i> (good land). With an “it” word it uses the 2nd’s again.",
-      "It never copies the noun’s family. <i>fides</i> (faith) is in the 5th family, but it is a “she” word. So “your faith” is <i>fides tua</i>, with the 1st family’s <i>-a</i>.",
-      "Some describing words, like <i>omnis</i> (every), use the 3rd family’s endings with every noun. None uses the 4th’s or the 5th’s.",
+      "A noun always stays in its own family. A describing word, like “good” or “your”, can use another family’s endings. <i>fides</i> (faith) is in the 5th, but “your faith” is <i>fides tua</i>, with the 1st family’s <i>-a</i>. The next lesson shows how that works.",
     ],
     table: {
       head: ["Family", "Subject", "Object", "“Of”"],
@@ -281,6 +278,38 @@ module.exports = [
       { ref: "jo-1-9", la: "Erat lux vera", word: "lux", words: [["Erat", "it was"], ["vera", "true"]], q: "The dictionary says <i>lux, lucis</i> (light). The second word is its “of” form. Which family is it in?", options: ["the 3rd", "the 1st", "the 2nd"], why: "Its “of” form, <i>lucis</i>, ends in <b>-is</b>. Only the 3rd family does that.", en: "it was the true light", check: { case: "NOM" } },
       { ref: "ps-37-3", la: "confirmasti super me manum tuam", word: "tuam", words: [["confirmasti", "you have laid firmly"], ["super me", "on me"], ["manum", "hand"]], q: "<i>tuam</i> (your) goes with <i>manum</i> (hand). Why does it end in <b>-am</b>, not <b>-um</b>?", options: ["It uses another family’s endings", "It is a different job in the sentence", "It describes “me”"], why: "Both words are the object. <i>manum</i> is in the 4th family, so it ends in <b>-um</b>. <i>tuam</i> is a describing word, so it changes to fit its noun. A hand is a “she” word in Latin. With a “she” word, <i>tuam</i> uses the 1st family’s ending: <b>-am</b>.", en: "you have laid your hand firmly on me", check: { case: "ACC" } },
       { ref: "jo-8-56", la: "ut videret diem meum", word: "diem", words: [["ut", "that"], ["videret", "he might see"], ["meum", "my"]], q: "<i>diem</i> (day) and <i>meum</i> (my) go together. Why do they end differently?", options: ["They use different families’ endings", "One is the subject, the other the object", "One is for several days"], why: "Both are the object. <i>diem</i> is in the 5th family, where the object ends in <b>-em</b>. <i>meum</i> is a describing word, and those never use the 5th family’s endings. They change to fit the noun. A day is a “he” word here. With a “he” word, <i>meum</i> uses the 2nd family’s ending: <b>-um</b>.", en: "that he might see my day", check: { case: "ACC" } },
+    ],
+  },
+  {
+    id: "describing-words",
+    title: "Describing words: two kinds",
+    gives: "One kind switches between two declensions. The other always uses the 3rd.",
+    point: "Describing words come in two kinds. Each word stays in its own kind, whatever noun it describes.",
+    say: [
+      "A describing word is a word like “good” or “every”. Its grammar name is <b>adjective</b>. Its ending changes to match its noun. But it never copies the noun’s declension.",
+      "<b>The first kind is like <i>bonus</i> (good).</b> With a “he” or “it” word it uses 2nd declension endings. With a “she” word it uses 1st declension endings.",
+      "<b>The second kind is like <i>omnis</i> (every, all).</b> It always uses 3rd declension endings, with “he”, “she” and “it” words.",
+      "The dictionary entry shows you the kind. <i>bonus, bona, bonum</i> ends in <i>-us, -a, -um</i>, so it is the first kind. <i>omnis, omne</i> ends in <i>-is, -e</i>, so it is the second.",
+    ],
+    table: {
+      head: ["With", "First kind", "Second kind"],
+      rows: [
+        ["a “he” word", "<i>bonus</i>", "<i>omnis</i>"],
+        ["a “she” word", "<i>bona</i>", "<i>omnis</i>"],
+        ["an “it” word", "<i>bonum</i>", "<i>omne</i>"],
+      ],
+    },
+    more: "Both kinds are common. The first has <i>magnus</i> (great), <i>sanctus</i> (holy), <i>meus</i> (my) and <i>tuus</i> (your). The second has <i>fortis</i> (strong), <i>dulcis</i> (sweet), <i>similis</i> (like) and <i>fidelis</i> (faithful). A few of the second kind look different in the dictionary, like <i>felix</i> (happy). “-ing” words, like <i>dicens</i> (saying), use 3rd declension endings too. Small words like <i>hic</i> (this) and <i>ille</i> (that) have some endings of their own. No describing word uses 4th or 5th declension endings. The table shows the subject form for one. The other forms stay in the same declensions: <i>bonum</i> and <i>omnem</i> are object forms for a “he” word.",
+    eg: [
+      ["ps-105-48", "omnis populus", "all the people"],
+      ["lc-1-49", "sanctum nomen", "holy name"],
+    ],
+    ask: [
+      { ref: "mt-15-28", la: "magna est fides tua", word: "magna", words: [["est", "is"], ["fides", "faith"], ["tua", "your"]], q: "The dictionary says <i>magnus, magna, magnum</i> (great). Which kind is it?", options: ["the first kind, like <i>bonus</i>", "the second kind, like <i>omnis</i>"], why: "It has <b>-us, -a, -um</b>, like <i>bonus, bona, bonum</i>. <i>fides</i> (faith) is a “she” word in Latin, so here it is <i>magna</i>.", en: "your faith is great", check: { case: "NOM" } },
+      { ref: "ps-65-4", la: "Omnis terra adoret te", word: "Omnis", words: [["terra", "the earth"], ["adoret", "let it adore"], ["te", "you"]], q: "<i>terra</i> (earth) is in the 1st declension. Why does <i>Omnis</i> (all) end in <b>-is</b>, not <b>-a</b>?", options: ["It always uses 3rd declension endings", "It describes “you”, not the earth", "It means “of all”"], why: "<i>omnis</i> is the second kind. It uses 3rd declension endings with every noun, even one in the 1st, like <i>terra</i>.", en: "let all the earth adore you", check: { case: "NOM" } },
+      { ref: "mt-7-17", la: "omnis arbor bona", word: "bona", words: [["omnis", "every"], ["arbor", "tree"]], q: "<i>omnis</i> (every) and <i>bona</i> (good) both describe the tree. Why do they end differently?", options: ["They are different kinds of describing word", "Only one of them matches the tree", "One is for several trees"], why: "<i>arbor</i> (tree) is a “she” word in Latin. <i>bona</i> is the first kind, so with a “she” word it uses the 1st declension’s <b>-a</b>. <i>omnis</i> is the second kind, so it uses the 3rd declension’s <b>-is</b>. Both match the tree.", en: "every good tree", check: { case: "NOM" } },
+      { ref: "jo-1-9", la: "illuminat omnem hominem", word: "omnem", words: [["illuminat", "it lights up"], ["hominem", "person"]], q: "<i>omnis</i> has become <i>omnem</i>. What does the <b>-em</b> tell you?", options: ["“every person” is the object", "“every person” is the subject", "it means “of every person”"], why: "<b>-em</b> is the 3rd declension’s object ending. The describing word changes with its noun’s job, but stays in the 3rd.", en: "it lights up every person", check: { case: "ACC" } },
+      { ref: "ps-116-1", la: "Laudate Dominum omnes Gentes", word: "omnes", is: { omnes: "VOC", Gentes: "VOC" }, words: [["Laudate", "praise"], ["Dominum", "the Lord"], ["Gentes", "nations"]], q: "Is <i>omnes</i> for one nation or several?", options: ["several: all nations", "one: every nation"], why: "For one it would be <i>omnis</i>. <b>-es</b> is a 3rd declension ending for several, and <i>Gentes</i> has it too.", en: "Praise the Lord, all nations", check: { num: "P" } },
     ],
   },
   {
