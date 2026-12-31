@@ -39,6 +39,7 @@ function body(ctx, l, n, books) {
   const table = l.table ? `<table class="ltab"><thead><tr>${l.table.head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${l.table.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "";
   const questions = l.ask.map((q, i) => `<li class="lq">
 <p class="lla" lang="la">${mark(esc, q.la, q.word)}</p>
+<p class="note lwords">${q.words.map(([la, en]) => `<span><i lang="la">${esc(la)}</i>: ${esc(en)}</span>`).join(" · ")}</p>
 <p class="lask"><b>${q.q}</b></p>
 ${mixed(q).map((o) => `<details class="lans"><summary>${o.text}</summary><p class="${o.right ? "lyes" : "lno"}">${o.right ? `<b>✓ Yes.</b> ${q.why}<br><span class="note">In English: “${esc(q.en)}”</span>` : "<b>✗ Not this one.</b> Try another answer."}</p></details>`).join("\n")}
 <p class="note">From ${cite(q.ref)}.</p>
@@ -52,7 +53,7 @@ ${table}
 <ul>${l.eg.map(([ref, la, en]) => `<li><i lang="la">${esc(letters(la))}</i><br>“${esc(en)}” <span class="note">${cite(ref)}</span></li>`).join("")}</ul>
 ${l.more ? `<details class="lmore"><summary>More, if you want it</summary><p>${l.more}</p></details>` : ""}
 <h2 class="lh">Try it</h2>
-<p>Look at the marked word. Tap an answer to check it.</p>
+<p>Look at the marked word. The small line under the Latin tells you what the other words mean. Tap an answer to check it. A wrong answer costs nothing.</p>
 <ol class="lqs">${questions}</ol>
 <p class="lnav">${prev ? `<a href="lessons/${prev.id}/">‹ ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="lessons/${next.id}/">Next: ${esc(next.title)} ›</a>` : `<a href="lessons/">Back to all lessons</a>`}</p>
 <p class="note">An AI model (Claude) wrote this lesson. No Latin teacher has checked it, so it can be wrong. The Latin is from the Bible on this site, and the English here is the lesson’s own.</p>
@@ -78,7 +79,7 @@ module.exports = {
         h1: "Grammar lessons",
         body: `<div class="prose lesson">
 <p class="lead"><b>${LESSONS.length} short lessons. Each one teaches one thing.</b></p>
-<p>You need no Latin to start. Read the point, look at the examples, then answer a few questions about real verses.</p>
+<p>You need no Latin to start. Begin with lesson 1 and go in order. You don’t have to learn the words by heart. Read the point, look at the examples, then answer a few questions about real verses.</p>
 ${groups().map((g) => `<h2 class="lh">${esc(g.part)}</h2>\n<ol class="llist" start="${g.first}">${g.lessons.map((l) => `<li><a href="lessons/${l.id}/">${esc(l.title)}</a><br><span class="note">${esc(l.gives)}</span></li>`).join("")}</ol>`).join("\n")}
 <p class="note">An AI model (Claude) wrote these lessons. No Latin teacher has checked them.</p>
 </div>`,
