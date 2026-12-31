@@ -105,7 +105,10 @@ test("lessons: an endings table says why words that match look the same or not",
   const why = (rows) => B.endsWhy(rows);
   assert.match(why(F.example(l.eg[0])), /look different/, "pastor bonus: 3rd and 2nd");
   assert.match(why(F.example(l.eg[1])), /look the same/, "Mandatum novum: both 2nd");
-  assert.match(why(F.answer(l, l.ask[4])), /share this ending/, "fructum multum: 4th and 2nd");
+  assert.match(why(F.answer(l, l.ask[4])), /^The 2nd and 4th declensions are different families, but they have the same ending here: -\u2060um\.$/, "fructum multum: 4th and 2nd");
+  assert.match(why(F.example(l.eg[2])), /more than one ending/, "Omnis homo: both 3rd");
+  assert.match(why(F.example(l.eg[3])), /more than one ending/, "omni carne: both 3rd");
+  assert.strictEqual(why(F.rows("gn-1-5", "lucem Diem")), "", "two nouns in one form need not go together");
   assert.strictEqual(why(F.rows("lc-1-42", "fructus ventris tui", ["fructus", "ventris"], { ventris: "GEN" })), "", "two cases don't match");
 });
 
