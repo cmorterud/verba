@@ -30,8 +30,9 @@ function groups() {
 }
 
 // the words' endings and what each tells: open in an answer, one tap away under an example
-const endings = (rows) => (rows.length ? `<div class="lends">${formsHTML(rows)}</div>` : "");
-const shown = (rows) => (rows.length ? `<details class="lmore"><summary>Show the endings</summary>${endings(rows)}</details>` : "");
+// the first "3rd declension" links to the lesson on that word, except there
+const endings = (rows, l) => (rows.length ? `<div class="lends">${formsHTML(rows, (t) => (l.id === "declensions" ? t : `<a href="lessons/declensions/">${t}</a>`))}</div>` : "");
+const shown = (rows, l) => (rows.length ? `<details class="lmore"><summary>Show the endings</summary>${endings(rows, l)}</details>` : "");
 
 function body(ctx, l, n, books) {
   const { esc, S } = ctx;
@@ -46,16 +47,16 @@ function body(ctx, l, n, books) {
 <p class="lla" lang="la">${mark(esc, q.la, q.word)}</p>
 <p class="note lwords">${q.words.map(([la, en]) => `<span><i lang="la">${esc(la)}</i>: ${esc(en)}</span>`).join(" · ")}</p>
 <p class="lask"><b>${q.q}</b></p>
-${mixed(q).map((o) => `<details class="lans"><summary>${o.text}</summary>${o.right ? `<p class="lyes"><b>✓ Yes.</b> ${q.why}<br><span class="note">In English: “${esc(q.en)}”</span></p>${endings(Forms.answer(l, q))}` : `<p class="lno"><b>✗ Not this one.</b> Try another answer.</p>`}</details>`).join("\n")}
+${mixed(q).map((o) => `<details class="lans"><summary>${o.text}</summary>${o.right ? `<p class="lyes"><b>✓ Yes.</b> ${q.why}<br><span class="note">In English: “${esc(q.en)}”</span></p>${endings(Forms.answer(l, q), l)}` : `<p class="lno"><b>✗ Not this one.</b> Try another answer.</p>`}</details>`).join("\n")}
 <p class="note">From ${cite(q.ref)}.</p>
 </li>`).join("\n");
-  return `<div class="prose lesson">
+  const html = `<div class="prose lesson">
 <p class="note"><a href="lessons/">All lessons</a> · Lesson ${n + 1} of ${LESSONS.length}</p>
 <p class="lead"><b>${l.point}</b></p>
 ${l.say.map((p) => `<p>${p}</p>`).join("\n")}
 ${table}
 <h2 class="lh">See it in real verses</h2>
-<ul>${l.eg.map(([ref, la, en, is]) => `<li><i lang="la">${esc(letters(la))}</i><br>“${esc(en)}” <span class="note">${cite(ref)}</span>${shown(Forms.example([ref, la, en, is]))}</li>`).join("")}</ul>
+<ul>${l.eg.map(([ref, la, en, is]) => `<li><i lang="la">${esc(letters(la))}</i><br>“${esc(en)}” <span class="note">${cite(ref)}</span>${shown(Forms.example([ref, la, en, is]), l)}</li>`).join("")}</ul>
 ${l.more ? `<details class="lmore"><summary>More, if you want it</summary><p>${l.more}</p></details>` : ""}
 <h2 class="lh">Try it</h2>
 <p>Look at the marked word. The small line under the Latin tells you what the other words mean. Tap an answer to check it. A wrong answer costs nothing.</p>
@@ -63,6 +64,8 @@ ${l.more ? `<details class="lmore"><summary>More, if you want it</summary><p>${l
 <p class="lnav">${prev ? `<a href="lessons/${prev.id}/">‹ ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="lessons/${next.id}/">Next: ${esc(next.title)} ›</a>` : `<a href="lessons/">Back to all lessons</a>`}</p>
 <p class="note">An AI model (Claude) wrote this lesson. No Latin teacher has checked it, so it can be wrong. The Latin is from the Bible on this site, and the English here is the lesson’s own.</p>
 </div>`;
+  // an ending, -um, never breaks after its hyphen
+  return html.replace(/<(b|i)>(-\p{L}+)<\/\1>/gu, '<$1 class="nb">$2</$1>');
 }
 
 module.exports = {

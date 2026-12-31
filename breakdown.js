@@ -45,7 +45,8 @@
     ablative: { name: "ablative", say: "The “by, with, from, in” ending.", eg: [["in <b>principio</b>", "in <b>the beginning</b>"]], tip: "It often comes after a small word, like <i>in</i>, <i>cum</i> (with) or <i>de</i> (about, from)." },
     vocative: { name: "vocative", say: "The ending for someone you are talking to.", eg: [["<b>Domine</b>!", "<b>Lord</b>!"]], tip: "It usually looks the same as the nominative." },
     locative: { name: "locative", say: "The “at” ending, for a place. It is rare.", eg: [["<b>domi</b>", "<b>at home</b>"]] },
-    matching: { name: "matching words", say: "A describing word takes the same form as the word it describes. That is how you see which words belong together.", eg: [["voce magna", "with a great voice"]], tip: "They match in three ways: the same job in the sentence, the same number (one or several) and the same gender. The letters can still differ. <i>voce</i> and <i>magna</i> are both in the “with” form, but they use different sets of endings.", more: "Latin treats every noun as a “he”, “she” or “it” word. That is its gender. <i>vox</i> (voice) is a “she” word, so “great” is <i>magna</i> here, not <i>magno</i>." },
+    declension: { name: "declension", say: "A family of words that share one set of endings. Latin has five.", eg: [["terr<b>am</b>, voc<b>em</b>", "land, voice"]], tip: "Both words are the object here. The endings differ because <i>terra</i> is in the 1st declension and <i>vox</i> is in the 3rd.", more: "To find a noun’s family, look at its “of” form in the dictionary: <i>-æ</i> is the 1st, <i>-i</i> the 2nd, <i>-is</i> the 3rd, <i>-us</i> the 4th, <i>-ei</i> the 5th. Describing words, like “good”, borrow the endings of the first three." },
+    matching: { name: "matching words", say: "A describing word takes the same form as the word it describes. That is how you see which words belong together.", eg: [["voce magna", "with a great voice"]], tip: "They match in three ways: the same job in the sentence, the same number (one or several) and the same gender. The letters can still differ. <i>voce</i> and <i>magna</i> are both in the “with” form, but they take the endings of different declensions (families of words).", more: "Latin treats every noun as a “he”, “she” or “it” word. That is its gender. <i>vox</i> (voice) is a “she” word, so “great” is <i>magna</i> here, not <i>magno</i>." },
     // when it happens
     future: { name: "future", say: "It has not happened yet. It will.", eg: [["dabit", "he will give"]] },
     perfect: { name: "perfect", say: "It happened, and it is finished.", eg: [["dedit", "he gave, he has given"]] },
@@ -166,16 +167,33 @@
     }
     // "missus est": the row of missus says that est belongs to it
     return rows.filter((x) => !rows.some((y) => y.aux && low(y.aux) === low(x.w)))
-      .filter((x) => !(seen && seen.has(x.i)) && (!seen || seen.add(x.i))).map(({ w, end, says }) => ({ w, end, says }));
+      .filter((x) => !(seen && seen.has(x.i)) && (!seen || seen.add(x.i))).map(({ w, end, says, family, cases, num, gender }) => ({ w, end, says, ...(family ? { family } : {}), ...(together && family && cases.length === 1 ? { slot: cases[0] + num, gender } : {}) }));
   }
   const endOf = (x) => x.end === null ? "learn it whole" : x.end ? "ends in -" + x.end : "no added ending";
-  // the forms as a small table: the word with its ending marked and named under it, and what it tells
-  function formsHTML(rows) {
+  // Why the endings of words that match look the same, or don't: in plain words, or "" where there is nothing to say
+  function endsWhy(rows) {
+    const by = new Map();
+    for (const r of rows) if (r.slot && r.end !== null && r.family.n) by.set(r.slot, [...(by.get(r.slot) || []), r]);
+    const set = [...by.values()].sort((a, b) => b.length - a.length)[0];
+    if (!set || set.length < 2) return "";
+    // a "he" word and an "it" word don't go together, whatever their case
+    if (!"MFN".split("").some((g) => set.every((r) => !r.gender || r.gender.includes(g)))) return "";
+    const ends = new Set(set.map((r) => low(r.end))).size, fams = new Set(set.map((r) => r.family.n)).size;
+    if (ends === 1 && !set[0].end) return "";
+    if (ends === 1) return fams === 1 ? "The endings look the same because the words use the same declension’s endings." : "The declensions are different, but they share this ending.";
+    return fams > 1 ? "The endings look different because they come from different declensions. The words still match." : "";
+  }
+  // the forms as a small table: the word with its ending marked and named under it, and what it tells.
+  // term(label): how the first "3rd declension" is made tappable
+  function formsHTML(rows, term = (label) => termButton("declension", label)) {
     if (!rows.length) return "";
+    const why = endsWhy(rows);
+    let told = false;
+    const fam = (r) => { if (!r.family) return ""; const t = r.family.says, m = /1st and 2nd declension|\d.. declension/.exec(t)[0], s = told ? esc(t) : esc(t).replace(m, () => term(m)); told = true; return `<small>${s}</small>`; };
     return `<table class="wforms"><thead><tr><th scope="col">Word and ending</th><th scope="col">What it tells you</th></tr></thead><tbody>` + rows.map((x) => {
       const cut = x.end && x.w.endsWith(x.end) ? x.w.length - x.end.length : x.w.length;
-      return `<tr><th scope="row" lang="la">${esc(x.w.slice(0, cut))}${cut < x.w.length ? `<span class="end">${esc(x.w.slice(cut))}</span>` : ""}<small lang="en">${esc(endOf(x))}</small></th><td>${esc(x.says)}</td></tr>`;
-    }).join("") + `</tbody></table>`;
+      return `<tr><th scope="row" lang="la">${esc(x.w.slice(0, cut))}${cut < x.w.length ? `<span class="end">${esc(x.w.slice(cut))}</span>` : ""}<small lang="en">${esc(endOf(x))}</small></th><td>${esc(x.says)}${fam(x)}</td></tr>`;
+    }).join("") + `</tbody></table>` + (why ? `<p class="wwhy">${why}</p>` : "");
   }
 
   // The breakdown panel for sentence s. words: the paragraph's words; step: which part to show (0 = a list of
@@ -815,7 +833,7 @@
     }
     return s;
   }
-  const api = { fromParse, addNotes, verify, TERMS, termHTML, termButton, linkTerms, noteHTML, sentenceAt, order, noteForms, formsHTML, html, readings, auto, sentenceSpan };
+  const api = { fromParse, addNotes, verify, TERMS, termHTML, termButton, linkTerms, noteHTML, sentenceAt, order, noteForms, endsWhy, formsHTML, html, readings, auto, sentenceSpan };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.VerbaBreakdown = api;
 })(typeof window !== "undefined" ? window : this);

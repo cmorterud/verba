@@ -404,6 +404,9 @@ footer .fsrc dd{margin:0}
 .wforms th[lang]{font-family:Georgia,"Source Serif 4",serif;font-size:17px;color:var(--ink)}
 .wforms th small{display:block;font:13.5px/1.35 "Source Sans 3",system-ui,sans-serif;color:var(--mute);white-space:nowrap}
 .wforms td{width:100%}
+.wforms td small{display:block;font-size:13.5px;color:var(--mute)}
+.nb{white-space:nowrap}
+.wwhy{margin:6px 0 0;font-size:15px}
 .bd summary{cursor:pointer;min-height:28px}
 .bdmore{font-size:14.5px}
 .bdmore summary,.bdsrc summary{color:var(--mute)}

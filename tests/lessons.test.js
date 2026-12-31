@@ -95,5 +95,16 @@ test("lessons: the endings shown are the word's own, and fit what the question s
   assert.ok(!bad.length, bad.join("\n"));
   const voce = F.answer(LESSONS.find((l) => l.id === "matching"), LESSONS.find((l) => l.id === "matching").ask[1]);
   assert.deepStrictEqual(voce.map((r) => [r.w, r.end]), [["voce", "e"], ["magna", "a"]]);
+  assert.deepStrictEqual(voce.map((r) => r.family.says), ["3rd declension", "takes 1st declension endings"]);
+  assert.match(B.endsWhy(voce), /look different because they come from different declensions/);
   assert.ok(voce.every((r) => r.says.includes("ablative") && r.says.includes("“she”")));
+});
+
+test("lessons: an endings table says why words that match look the same or not", () => {
+  const F = require("../tools/lessons/forms.js"), l = LESSONS.find((x) => x.id === "matching");
+  const why = (rows) => B.endsWhy(rows);
+  assert.match(why(F.example(l.eg[0])), /look different/, "pastor bonus: 3rd and 2nd");
+  assert.match(why(F.example(l.eg[1])), /look the same/, "Mandatum novum: both 2nd");
+  assert.match(why(F.answer(l, l.ask[4])), /share this ending/, "fructum multum: 4th and 2nd");
+  assert.strictEqual(why(F.rows("lc-1-42", "fructus ventris tui", ["fructus", "ventris"], { ventris: "GEN" })), "", "two cases don't match");
 });
