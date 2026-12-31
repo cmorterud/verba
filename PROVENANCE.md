@@ -143,7 +143,7 @@ The meanings themselves come from a dictionary, [Whitaker's *Words*](WHITAKER-LI
 
 AI wrote these parts of the site. No Latin teacher has checked them.
 
-- **Sentence walk-throughs** ("Break down this sentence") with an English translation. The "Start here" chapters, the prayers, nearly all of the four Gospels, many of the Psalms and the first few sentences of the *Summa contra Gentiles* have them. One AI model wrote most of them, and a second one corrected them. For the Psalms, one model did both: it wrote them, then read each one again against the Latin.
+- **Sentence walk-throughs** ("Break down this sentence") with an English translation. The "Start here" chapters, the prayers, nearly all of the four Gospels, all 150 Psalms and the first few sentences of the *Summa contra Gentiles* have them. One AI model wrote most of them, and a second one corrected them. For the Psalms, one model did both: it wrote them, then read each one again against the Latin.
 - **Sentence grammar** for the rest of the Bible and the *Confessions*: which word is the subject, the object and so on. Tested on the Gospels and Acts, it found 95% of verbs, 92% of objects and 86% of subjects correctly. We couldn't test it on the *Confessions*.
 - **The line that says what a word is doing**, such as "the object of *existimate*". It uses the same sentence grammar.
 - **The grammar lessons.** One AI model wrote them, and a second one corrected them.
