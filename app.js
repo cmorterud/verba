@@ -373,6 +373,7 @@ let readReturn = null; // where a lookup was opened from, for "Back to ..."
 async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
 getJSON("examples.json").then(VerbaPopup.setExamples).catch(() => {});
 let verseMeanings = {}; // the places where a word needs another meaning than its usual one, or a note
+getJSON("aquinas.json").then(VerbaAquinas.setData).catch(() => {}); // what words mean in Aquinas
 getJSON("verse-meanings.json").then((x) => { verseMeanings = x.places; }).catch(() => {});
 // Words the dictionary does not know (dotted in the text) and proper names, from the Bible check
 let unknownSet = null;
@@ -491,7 +492,7 @@ function sentenceOf(el) {
   let c = sentences.get(para);
   if (!c || c.pieces !== pieces || c.tags !== tags) {
     const { words, punct, gap } = paraWords(para);
-    c = { pieces, tags, s: VerbaSentence.read(en, { words, punct, gap, pieces, tags, markTags: ["summa", "scg", "prayers"].includes(at.text) }) };
+    c = { pieces, tags, s: VerbaSentence.read(en, { words, punct, gap, pieces, tags, markTags: ["summa", "scg", "prayers"].includes(at.text), own: ["summa", "scg"].includes(at.text) ? "aquinas" : undefined }) };
     sentences.set(para, c);
   }
   return { s: c.s, at, words: [...para.querySelectorAll(".w")] };

@@ -182,7 +182,7 @@
     return "";
   }
 
-  const IRR_PL = { man: "men", woman: "women", child: "children", foot: "feet", tooth: "teeth", mouse: "mice", person: "people", ox: "oxen", goose: "geese", wife: "wives", life: "lives", knife: "knives", wolf: "wolves", leaf: "leaves", thief: "thieves", half: "halves", sheep: "sheep", deer: "deer", fish: "fish" };
+  const IRR_PL = { man: "men", woman: "women", child: "children", foot: "feet", tooth: "teeth", mouse: "mice", person: "people", ox: "oxen", goose: "geese", wife: "wives", life: "lives", knife: "knives", wolf: "wolves", leaf: "leaves", thief: "thieves", half: "halves", genus: "genera", sheep: "sheep", deer: "deer", fish: "fish" };
   // The head noun is the last word before a phrase that follows it ("wise man" -> "wise men",
   // "teacher of wisdom" -> "teachers of wisdom"); it used to be the first ("wises man").
   const AFTER_HEAD = /^(of|in|on|at|to|for|from|with|by|who|which|that|as|or|and|between|among|into|under|without|near)$/;
@@ -400,7 +400,7 @@
     if (mean) return describeOne(r, engine, mean);
     const d = describeOne(r, engine);
     const e = r.e;
-    if (!e || !e.also || r.u || e.derived) return d;
+    if (!e || !e.also || r.u || (e.derived && !e.own) || special(r)) return d;
     const d2 = describeOne(r, engine, e.also);
     const merge = (x, y) => {
       const A = x.split(" "), B = y.split(" ");
@@ -419,15 +419,17 @@
     return d;
   }
 
+  // a passive or a superlative that English says with another word (aquinas.js): videtur, "it seems"; ultimus, "last"
+  const special = (r) => (r.e && r.x && ((r.x.pos === "V" && r.x.a.voice === "PASSIVE" && r.e.passive) || (r.x.a.comp === "SUPER" && r.e.superl))) || "";
   function describeOne(r, engine, alt) {
     // returns {tags:[{label,help}], english: string, note: string}
     const tags = [];
     let english = "";
     const notes = [];
     const e = r.e;
-    const meanSrc = alt || (r.u ? r.u.mean : e.mean);
+    const meanSrc = alt || special(r) || (r.u ? r.u.mean : e.mean);
     let gloss = firstGloss(meanSrc);
-    if (e && e.derived) {
+    if (e && e.derived && !e.own) { // e.own: aquinas.js gives it a meaning of its own
       const bg = firstGloss(e.derived.from.mean);
       const { verb, rest } = splitVerb(bg);
       const sm = e.derived.suffix.mean.toLowerCase();
@@ -466,7 +468,7 @@
         notes.push("It looks passive, but translate it as a normal verb. Verbs like this are called deponent.");
       }
       if (kind === "IMPERS") notes.push("Its subject is usually just \"it\", as in \"it rains\". Verbs like this are called impersonal.");
-      english = verbPhrase(gloss, a, deponent);
+      english = verbPhrase(gloss, a, deponent || !!(e && e.passive && a.voice === "PASSIVE"));
       if ((a.mood === "IND" || a.mood === "SUB") && a.tense === "PERF") {
         const { verb, rest } = splitVerb(gloss);
         const subj = /^it /.test(english) ? "it" : SUBJ[a.person + a.num] || "";
@@ -524,9 +526,11 @@
         english = nounPhrase(gloss, a, proper);
       } else if (pos === "ADJ") {
         const adj = gloss;
-        const IC = { good: ["better", "best"], bad: ["worse", "worst"], great: ["greater", "greatest"], big: ["bigger", "biggest"], large: ["larger", "largest"], small: ["smaller", "smallest"], little: ["less", "least"], early: ["earlier", "earliest"], previous: ["earlier", "first"], many: ["more", "most"], few: ["fewer", "fewest"], much: ["more", "most"] };
+        const IC = { good: ["better", "best"], bad: ["worse", "worst"], great: ["greater", "greatest"], big: ["bigger", "biggest"], large: ["larger", "largest"], small: ["smaller", "smallest"], little: ["less", "least"], early: ["earlier", "earliest"], previous: ["earlier", "first"], many: ["more", "most"], few: ["fewer", "fewest"], much: ["more", "most"], high: ["higher", "highest"], low: ["lower", "lowest"], near: ["nearer", "nearest"], outer: ["outer", "outermost"], inner: ["inner", "innermost"], better: ["better", "best"] };
         const ic = IC[adj.toLowerCase()];
-        english = a.comp === "COMP" ? (ic ? ic[0] : "more " + adj) + " / rather " + adj : a.comp === "SUPER" ? (ic ? ic[1] : "most " + adj) + " / very " + adj : adj;
+        // the gloss is a superlative already: "nearest", not "most nearest"
+        if (a.comp === "SUPER" && /^(nearest|highest|greatest|lowest|worst|best|inmost|last)$/.test(adj)) english = adj;
+        else english = a.comp === "COMP" ? (ic ? ic[0] : "more " + adj) + " / rather " + adj : a.comp === "SUPER" ? (ic ? ic[1] : "most " + adj) + " / very " + adj : adj;
         const caseLbl = (term(a.case) || {}).label;
         if (caseLbl) notes.push("A describing word matches its noun. This one goes with a " + [(term(a.gender) || {}).label, (term(a.num) || {}).label, "noun"].filter(Boolean).join(" ") + " in the " + caseLbl + ".");
       } else {

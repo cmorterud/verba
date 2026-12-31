@@ -21208,6 +21208,106 @@
     {
       "dictline": "Chaldae            Chaldae                                                  N      1 1 F T          E E X D E Chaldea, the land of the Chaldeans;",
       "why": "Checked against the Greek and Hebrew of the other Old Testament books (tools/batch greek_ot, Dec 2026): Jr 50:10"
+    },
+    {
+      "dictline": "Ambrosi            Ambrosi                                                  N      2 1 M P          E E X C E Ambrose; (St., bishop of Milan, 340-397, teacher of Augustine);",
+      "why": "Ambrosius in Aquinas and Augustine, read as the adjective 'immortal'"
+    },
+    {
+      "dictline": "Gregori            Gregori                                                  N      2 1 M P          E E X C E Gregory; (St. Gregory the Great, pope, 540-604);",
+      "why": "Gregorius, whose forms Gregorium, Gregorii were read as a word made from grex 'flock'"
+    },
+    {
+      "dictline": "Faust              Faust                                                    N      2 1 M P          E E X C E Faustus; (a teacher of the Manichees, whom Augustine wrote against);",
+      "why": "Contra Faustum, read as the adjective 'favorable'"
+    },
+    {
+      "dictline": "Averroes           Averro                                                   N      3 1 M P          E E X C E Averroes; (philosopher, 1126-1198, who explained Aristotle);",
+      "why": "read as 'you will sweep away'"
+    },
+    {
+      "dictline": "praelat            praelat                                                  N      2 1 M P          E E X C E prelate; one set over others in the Church; superior;",
+      "why": "praelatus as a noun in Aquinas, read as 'preferred'"
+    },
+    {
+      "dictline": "supposit           supposit                                                 N      2 2 N T          E E X D E suppositum; a complete individual thing, such as a person;",
+      "why": "Aquinas's word for the individual that has a nature, read as 'placed under'"
+    },
+    {
+      "dictline": "latri              latri                                                    N      1 1 F T          E E X C E latria; the worship owed to God alone;",
+      "why": "Greek latreia; read as a word made from latro 'bark'"
+    },
+    {
+      "dictline": "immediate                                                                   ADV    POS              E E X C E immediately; directly, with nothing in between;",
+      "why": "an adverb in Aquinas, read as a form of the adjective"
+    },
+    {
+      "dictline": "diversimode                                                                 ADV    POS              E E X C E in different ways;",
+      "why": "an adverb in Aquinas, read as a noun 'diverse-mode'"
+    },
+    {
+      "dictline": "metaphorice                                                                 ADV    POS              E E X C E metaphorically; as a figure of speech;",
+      "why": "an adverb in Aquinas, read as a form of the adjective"
+    },
+    {
+      "dictline": "univoce                                                                     ADV    POS              E E X C E univocally; in one and the same meaning;",
+      "why": "an adverb in Aquinas, read as a form of the adjective"
+    },
+    {
+      "dictline": "aequivoce                                                                   ADV    POS              E E X C E equivocally; in different meanings;",
+      "why": "an adverb in Aquinas, read as a form of the adjective"
+    },
+    {
+      "dictline": "indirecte                                                                   ADV    POS              E E X C E indirectly;",
+      "why": "an adverb in Aquinas, read as a form of the adjective"
+    },
+    {
+      "dictline": "simoniace                                                                   ADV    POS              E E X C E by simony; (buying or selling holy things);",
+      "why": "an adverb in Aquinas, read as a form of the adjective"
+    },
+    {
+      "dictline": "praelatio          praelation                                               N      3 1 F T          E E X C E authority; being set over others; preference;",
+      "why": "Aquinas's word for the authority of one set over others, read as prae- + latio, 'bringing'"
+    },
+    {
+      "dictline": "illicite                                                                    ADV    POS              E E X C E unlawfully; wrongly;",
+      "why": "an adverb in Aquinas, read as a form of the adjective or of illicio"
+    },
+    {
+      "dictline": "indeterminate                                                               ADV    POS              E E X C E indeterminately; without a set limit;",
+      "why": "an adverb in Aquinas, read as a form of determino"
+    },
+    {
+      "dictline": "comprehensor       comprehensor                                             N      3 1 M P          E E X C E comprehensor; (one who has reached the goal and sees God in heaven);",
+      "why": "only its other cases were worked out from its parts, so the plain form opened on another word"
+    },
+    {
+      "dictline": "motor              motor                                                    N      3 1 M T          E E X C E mover; what moves something else;",
+      "why": "only its other cases were worked out from its parts, so the plain form opened on another word"
+    },
+    {
+      "dictline": "superfluitas       superfluitat                                             N      3 1 F T          E E X C E excess; superfluity;",
+      "why": "only its other cases were worked out from its parts, so the plain form opened on another word"
+    },
+    {
+      "dictline": "incontinenti       incontinenti                                             N      1 1 F T          E E X C E lack of self-control; incontinence;",
+      "why": "only its other cases were worked out from its parts, so the plain form opened on another word"
+    },
+    {
+      "dictline": "observanti         observanti                                               N      1 1 F T          E E X C E observance; keeping of a rule; respect;",
+      "why": "only its other cases were worked out from its parts, so the plain form opened on another word"
+    },
+    {
+      "dictline": "vehementi          vehementi                                                N      1 1 F T          E E X C E vehemence; force;",
+      "why": "only its other cases were worked out from its parts, so the plain form opened on another word"
+    },
+    {
+      "dictline": "simoniac           simoniac                                                 ADJ    1 1 POS          E E X C E simoniacal; of buying or selling holy things;",
+      "why": "simoniacus is not in the dictionary"
+    },
+    {
+      "dictline": "indeterminat       indeterminat                                             ADJ    1 1 POS          E E X C E indeterminate; without a set limit;",
+      "why": "indeterminatus is not in the dictionary, and was read as in- + determino, without its not"
     }
   ],
   "names_why": "Bible names whose forms the popup read as an unrelated common word (Abner: \"I may be swum\"), found by matching capitalized Vulgate words with the names in the Douay-Rheims verse (tools/audit/names.js, Dec 2026). Keyed by Whitaker's declension, variant, gender and kind (P person, L place, G people); 9 9 is a name with one form. Name=English where the English differs, Nom/stem for the third declension. A name already in the dictionary is only marked. engine.js puts a marked name first when the word is written with a capital, last when it is not. Dec 2026, second batch: the names the dictionary did not know at all, used twice or more in the Vulgate (Aaron, Ioseph, Ieremias), each with the English its verses most often have in the Douay-Rheims. A name that is mostly one form but also takes endings (Samuel, Samuelem) is under both 9 9 and 3 1, and yields to the first.",

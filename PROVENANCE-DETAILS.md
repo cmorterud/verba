@@ -496,6 +496,15 @@ The site's *Confessions* are the 1837 Tauchnitz printing, and stay as that book 
 
 The "English" button under a paragraph shows the translation by the Fathers of the English Dominican Province (`summa/en/`), for Parts I, I-II, II-II and III. The Supplement has none yet. The text comes from Project Gutenberg's etexts [17611](https://archive.org/details/summatheologicap17611gut), [17897](https://archive.org/details/summatheologicap17897gut), [18755](https://archive.org/details/summatheologicap18755gut) and [19950](https://archive.org/details/summatheologicap19950gut). Those follow a later printing, so the text was compared word by word with scans of the printings dated 1913 to 1929, and put back to their wording and their references in about 10,000 places. Every reference was found in a dated scan, 236 of them by reading the page image. 952 words could not be found in the scans' text, and are listed: they are spelling, Greek, or misread by the scans' OCR. It is in the public domain in the United States because those printings are older than 1931. The files' hashes, the dated page of every volume, and every change are in [tools/english/README.md](tools/english/README.md#the-english-beside-the-summa).
 
+## What words mean in Aquinas
+
+`aquinas.json` holds the meanings the popup puts first in the *Summa Theologiae* and the *Summa contra Gentiles*. Claude went
+through the dictionary words used most in the two books and picked those whose first meaning (the Bible's) doesn't fit Aquinas.
+Each choice was then compared with the English *Summa* beside the Latin: how often the paragraphs with the Latin word have the
+new meaning's English, against the old one's. Nearly all matched more often than before (*patet*: "clear" in 27% of its paragraphs,
+"stand" or "open" in 4%). The dictionary's own meanings are still shown after his. No other text on the site uses the list.
+The words and names of his that the dictionary lacked (*praelatus*, *metaphorice*, *Averroes*) are in `tools/corrections.json`.
+
 ## What a word is doing in its sentence
 
 The line in the popup such as "the object of existimate" (`job.js`) is worded by rule from the same AI-made parses that pick the word's reading (`bible/parse/`, `confessions/parse/`). No person has checked them. The line is left out where the word's form can't do that job. Texts without a parse show no line.

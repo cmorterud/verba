@@ -3,7 +3,7 @@
 // (marks.js), the popup's reading (popup.js) and its "In this sentence" line (job.js) all take their answer
 // from here, so they cannot tell a reader different things about the same word.
 //
-//   VerbaSentence.read(en, { words, punct, gap, pieces, tags, markTags }) -> para
+//   VerbaSentence.read(en, { words, punct, gap, pieces, tags, markTags, own }) -> para
 //     words, punct  the paragraph's words, and what follows each: "." (a stop), "," or ""
 //     gap           what else stands between a word and the next (true: they are not neighbors); punct if left out
 //     pieces        the paragraph's parses, bible/parse/<book>.json: [{ w: [first, last], t: [[head, rel, pos], ...] }]
@@ -11,8 +11,9 @@
 //     markTags      the case marks always go by the tags (the Summas and the prayers, whose tags were reviewed). Elsewhere the marks
 //                   alone are right more often (tools/parsecheck/cases.js --tags), and a tag counts only where
 //                   nothing else in the sentence speaks
+//     own           whose own meanings the popup uses: "aquinas" in the two Summas (aquinas.js), else left out
 //   para.mark(i)    what the marks show: describe()'s answer (marks.js)
-//   para.popup(i)   what popHTML (popup.js) needs: { tag, nb, pick, job }
+//   para.popup(i)   what popHTML (popup.js) needs: { tag, nb, own, pick, job }
 //   para.job(i)     what the word is doing (job.js), with the words it names: { j, at: [indices], sure } or null
 //
 // The evidence, strongest first: the parse, where the verse has one; the subjects and objects the rules find
@@ -67,7 +68,7 @@ function parsedCum(piece, words, i) {
   return false;
 }
 
-function read(en, { words, punct, gap = punct, pieces, tags, markTags }) {
+function read(en, { words, punct, gap = punct, pieces, tags, markTags, own }) {
   const given = tags || {};
   // for everything but the popup, a tag that is sure only of the word ("~", tags.js) is a tag like any other
   tags = {};
@@ -163,7 +164,7 @@ function read(en, { words, punct, gap = punct, pieces, tags, markTags }) {
   function popup(i) {
     const m = mark(i), two = twoWant(i);
     // cases: what the marks say the word can be here, or "verb"; the popup's first reading is one of them (settle)
-    return { tag: given[i] || null, nb: neighbors(i), cum: cum(i), pick: { pos: two ? "ADP" : pos[i], want: two || prep[i] || want[i], cases: m && (m.verb && !m.compound ? "verb" : m.cases) }, job: job(i) };
+    return { tag: given[i] || null, nb: neighbors(i), cum: cum(i), own, pick: { pos: two ? "ADP" : pos[i], want: two || prep[i] || want[i], cases: m && (m.verb && !m.compound ? "verb" : m.cases) }, job: job(i) };
   }
   return { words, readings, mark, popup, job };
 }
