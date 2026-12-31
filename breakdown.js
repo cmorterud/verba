@@ -181,12 +181,18 @@
     for (const r of rows) if (r.slot && r.end !== null && r.family.n) by.set(r.slot, [...(by.get(r.slot) || []), r]);
     const set = [...by.values()].sort((a, b) => b.length - a.length)[0];
     if (!set || set.length < 2) return "";
+    // two nouns in the same form need not go together (nemo, Filius): one of the words must be a describing word
+    if (!set.some((r) => r.family.fits)) return "";
     // a "he" word and an "it" word don't go together, whatever their case
     if (!"MFN".split("").some((g) => set.every((r) => !r.gender || r.gender.includes(g)))) return "";
-    const ends = new Set(set.map((r) => low(r.end))).size, fams = new Set(set.map((r) => r.family.n)).size;
+    const ends = new Set(set.map((r) => low(r.end))).size, ns = [...new Set(set.map((r) => r.family.n))].sort(), fams = ns.length;
+    const nth = (n) => ["", "1st", "2nd", "3rd", "4th", "5th"][n];
     if (ends === 1 && !set[0].end) return "";
-    if (ends === 1) return fams === 1 ? "The endings look the same because the words use the same declension’s endings." : "The declensions are different, but they share this ending.";
-    return fams > 1 ? "The endings look different because they come from different declensions. The words still match." : "";
+    if (ends === 1) return fams === 1 ? "The endings look the same because the words use the same declension’s endings." : `The ${ns.slice(0, -1).map(nth).join(", ")} and ${nth(ns[fams - 1])} declensions are different families, but they have the same ending here: -\u2060${esc(low(set[0].end))}.`;
+    if (fams > 1) return "The endings look different because they come from different declensions. The words still match.";
+    // omnis homo, omni carne; puer bonus
+    if (ns[0] === 3) return "Both use 3rd declension endings, but that family has more than one ending for this form. The words still match.".replace("Both", set.length > 2 ? "All" : "Both");
+    return ns[0] === 2 && set.some((r) => !r.end) ? "The endings look different because some 2nd declension words have no added ending in this form. The words still match." : "";
   }
   // the forms as a small table: the word with its ending marked and named under it, and what it tells.
   // term(label, key): how the first "3rd declension" and the first "3rd conjugation" are made tappable

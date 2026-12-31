@@ -256,7 +256,8 @@ module.exports = [
       "You don’t have to learn this table. Come back to it when an ending puzzles you.",
       "A noun always stays in its own family. A describing word is different: it changes its endings to fit the noun it describes.",
       "Look at <i>bonus</i> (good). With a “he” word it uses the 2nd family’s endings: <i>servus bonus</i> (good servant). With a “she” word it uses the 1st family’s: <i>terra bona</i> (good land). With an “it” word it uses the 2nd’s again.",
-      "Some describing words, like <i>omnis</i> (every), use the 3rd family’s endings with every noun.",
+      "It never copies the noun’s family. <i>fides</i> (faith) is in the 5th family, but it is a “she” word. So “your faith” is <i>fides tua</i>, with the 1st family’s <i>-a</i>.",
+      "Some describing words, like <i>omnis</i> (every), use the 3rd family’s endings with every noun. None uses the 4th’s or the 5th’s.",
     ],
     table: {
       head: ["Family", "Subject", "Object", "“Of”"],
@@ -268,10 +269,11 @@ module.exports = [
         ["<b>5th</b><br><i>dies</i>, day", "-es", "-em", "-ei"],
       ],
     },
-    more: "The table is for one person or thing. For several, the endings change again: see <a href=\"./#declensions-nouns\">every ending of the five families</a>. To find a noun’s family, look at its “of” form, the second word in its dictionary entry. <i>vox, vocis</i> has <i>-is</i>, so it is 3rd. “It” words have one more rule: their subject and object forms are always the same. <i>nomen</i> (name) is both.",
+    more: "Look down the “Object” column: every ending there has <i>-m</i>. The 2nd and 4th even share the same one, <i>-um</i>. The table is for one person or thing. For several, the endings change again: see <a href=\"./#declensions-nouns\">every ending of the five families</a>. To find a noun’s family, look at its “of” form, the second word in its dictionary entry. <i>vox, vocis</i> has <i>-is</i>, so it is 3rd. “It” words have one more rule: their subject and object forms are always the same. <i>nomen</i> (name) is both.",
     eg: [
       ["mc-11-22", "Habete fidem", "Have faith"],
       ["mt-6-11", "Panem nostrum", "our bread"],
+      ["mc-5-34", "fides tua", "your faith"],
     ],
     ask: [
       { ref: "jo-20-1", la: "vidit lapidem", word: "lapidem", words: [["vidit", "she saw"]], q: "<i>lapidem</i> (stone) is in the 3rd family. What job does its ending show?", options: ["the object: she saw the stone", "the subject: the stone saw her", "“of”: she saw something of the stone"], why: "In the 3rd family, <b>-em</b> is the object ending. So the stone is what she saw.", en: "she saw the stone", check: { case: "ACC" } },
@@ -291,17 +293,22 @@ module.exports = [
       "They match in three ways: the same form (subject, object, “of”…), one or several, and the same <b>gender</b>. (Latin treats every noun as a “he”, “she” or “it” word.)",
       "The endings often look alike: <i>magnam misericordiam</i> (great mercy).",
       "But they don’t have to. Each <b>declension</b> (family of words) has its own endings. In <i>pastor bonus</i> (good shepherd), <i>pastor</i> is in the 3rd declension, and <i>bonus</i> is a describing word: with a “he” word, it uses the 2nd declension’s endings. So they look different. But both words are in the subject form, both are for one, and both are “he” words. So they match.",
+      "What if both words use the same declension’s endings? In the 1st and 2nd, they nearly always look alike: <i>terra bona</i> (good land). In the 3rd, they often don’t: <i>omnis homo</i> (every person).",
+      "So endings that look alike are a good clue. Endings that look different don’t rule a match out.",
     ],
+    more: "The 3rd declension has more than one ending for some forms. In the subject form its nouns come in many shapes: <i>homo</i>, <i>vox</i>, <i>pastor</i>. In the “by, with, from, in” form most of its nouns end in <i>-e</i>, but words like <i>omnis</i> end in <i>-i</i>: <i>omni carne</i>. The 2nd has a few words with no added ending in the subject form, like <i>puer</i> (boy): <i>puer bonus</i>, good boy.",
     eg: [
       ["jo-10-11", "pastor bonus", "the good shepherd"],
       ["jo-13-34", "Mandatum novum", "a new commandment"],
+      ["jo-2-10", "Omnis homo", "every person"],
+      ["gn-7-15", "ex omni carne", "from all flesh"],
     ],
     ask: [
       { ref: "ps-50-3", la: "secundum magnam misericordiam tuam", word: "magnam", words: [["secundum", "according to"], ["misericordiam", "mercy"], ["tuam", "your"]], q: "Which word does <i>magnam</i> (great) describe?", options: ["misericordiam (mercy)", "tuam (your)", "secundum (according to)"], why: "<i>magnam</i> and <i>misericordiam</i> (mercy) are in the same form. Here you can see it: both end in <b>-am</b>. So they belong together: “great mercy”. <i>tuam</i> (your) ends in <b>-am</b> too, because it also describes the mercy.", en: "according to your great mercy", check: { case: "ACC" } },
       { ref: "jo-11-43", la: "voce magna clamavit", word: "magna", is: { voce: "ABL" }, words: [["voce", "with a voice"], ["clamavit", "he cried out"]], q: "What is great here?", options: ["the voice", "the crowd", "Lazarus"], why: "<i>voce</i> means “with a voice”: its ending puts it in the “with” form. <i>magna</i> (great) is in the “with” form too. Both are for one thing, and both are “she” words. So <i>magna</i> describes the voice: “with a great voice”. The endings <b>-e</b> and <b>-a</b> look different only because <i>voce</i> is in the 3rd declension and <i>magna</i> is a describing word: with a “she” word, it uses the 1st declension’s endings.", en: "he cried with a loud voice", check: { case: "ABL" } },
       { ref: "jo-13-34", la: "Mandatum novum do vobis", word: "novum", words: [["Mandatum", "commandment"], ["do", "I give"], ["vobis", "to you"]], q: "What is new?", options: ["the commandment", "you", "the giver"], why: "<i>novum</i> (new) and <i>Mandatum</i> (commandment) are in the same form: both end in <b>-um</b>. So the commandment is what is new.", en: "I give you a new commandment", check: { case: "ACC" } },
       { ref: "lc-2-10", la: "evangelizo vobis gaudium magnum", word: "magnum", words: [["evangelizo", "I bring good news of"], ["vobis", "to you"], ["gaudium", "joy"]], q: "What is great?", options: ["the joy", "the people", "the angel"], why: "<i>magnum</i> (great) and <i>gaudium</i> (joy) are in the same form: both end in <b>-um</b>. So the joy is what is great.", en: "I bring you good news, a great joy", check: { case: "ACC" } },
-      { ref: "jo-15-5", la: "hic fert fructum multum", word: "multum", words: [["hic", "this one"], ["fert", "bears"], ["fructum", "fruit"]], q: "What is there much of?", options: ["fruit", "this man", "nothing"], why: "<i>multum</i> (much) and <i>fructum</i> (fruit) are in the same form: both end in <b>-um</b>. So it is “much fruit”.", en: "this one bears much fruit", check: { case: "ACC" } },
+      { ref: "jo-15-5", la: "hic fert fructum multum", word: "multum", words: [["hic", "this one"], ["fert", "bears"], ["fructum", "fruit"]], q: "What is there much of?", options: ["fruit", "this man", "nothing"], why: "<i>multum</i> (much) and <i>fructum</i> (fruit) are both the object, both for one, and both “he” words. So it is “much fruit”. They are in different families: <i>fructum</i> is in the 4th declension, and <i>multum</i> uses the 2nd’s endings. But those two families have the same object ending, <b>-um</b>.", en: "this one bears much fruit", check: { case: "ACC" } },
     ],
   },
   {
