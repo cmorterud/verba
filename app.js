@@ -349,7 +349,7 @@ async function renderBible() {
     <div class="filters" role="group" aria-label="Which words">
       <button type="button" data-bcat="word" aria-pressed="${bCat === "word"}">Ordinary words (${nf(S.word.unique + S.spelling.unique)})</button>
       <button type="button" data-bcat="name" aria-pressed="${bCat === "name"}">Proper names (${nf(S.name.unique)})</button>
-      <input id="bq" type="search" placeholder="Filter the list" aria-label="Filter the list">
+      <input id="bq" type="search" placeholder="Filter the list" aria-label="Filter the list" spellcheck="false" autocorrect="off" autocapitalize="off">
     </div>
     <div id="blist"></div>
     <p class="note" style="margin-top:18px">Text: the Clementine Vulgate, Hetzenauer's edition of 1914, as on this site.</p>`;
