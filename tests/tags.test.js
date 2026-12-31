@@ -38,7 +38,7 @@ for (const name of ["scg", "summa", "prayers"]) {
         for (const [i, sig] of Object.entries(words)) {
           n++;
           const w = ws[i];
-          if (!sigs(w).has(Tags.named(sig))) bad.push(`${id} ${k} word ${i} (${w || "none"}): no reading ${sig}`);
+          if (sig !== "~" && !sigs(w).has(Tags.named(sig))) bad.push(`${id} ${k} word ${i} (${w || "none"}): no reading ${sig}`);
         }
       }
     }
@@ -64,6 +64,43 @@ test("tags: a sure tag stands alone in the popup, any other keeps the second wor
   assert.match(top(tag + "!"), /for the bird/);
   assert.doesNotMatch(top(tag + "!"), /grandfather/);
   assert.match(top(tag), /for the bird.*grandfather/s);
+});
+
+test("tags: \"~\" gives one answer in the popup and leaves the case marks as they are", () => {
+  const P = require(path.join(T.ROOT, "popup.js")), S = require(path.join(T.ROOT, "sentence.js"));
+  P.setEngine(en);
+  const read = (tag) => S.read(en, { words: ["avi"], punct: ["."], tags: tag ? { 0: tag } : {}, markTags: true });
+  const top = (tag) => P.popHTML("avi", read(tag).popup(0), true).split("<details")[0];
+  const dat = "avis, avis|N|DAT S X";
+  assert.match(top(dat), /for the bird.*grandfather/s);
+  assert.match(top(dat + "~"), /for the bird/);
+  assert.doesNotMatch(top(dat + "~"), /grandfather/);
+  // on its own: the dictionary's first word, as it would be shown first with no tag
+  assert.match(top(null), /grandfather.*bird/s);
+  assert.match(top("~"), /grandfather/);
+  assert.doesNotMatch(top("~"), /bird/);
+  for (const t of [dat, ""]) assert.deepStrictEqual(read(t + "~").mark(0), read(t || null).mark(0));
+});
+
+test("tags: in is \"in\" before an ablative and \"into\" before an accusative (Summas)", () => {
+  const P = require(path.join(T.ROOT, "popup.js")), S = require(path.join(T.ROOT, "sentence.js"));
+  P.setEngine(en);
+  const top = (words, gap) => P.popHTML("in", S.read(en, { words, punct: words.map(() => ""), gap, tags: {}, markTags: true }).popup(0), true).match(/<p class="pbig">(.*?)<\/p>/)[1];
+  assert.strictEqual(top(["in", "homine"]), "“in”");
+  assert.strictEqual(top(["in", "mundum"]), "“into”");
+  assert.strictEqual(top(["in", "hominis", "corpore"]), "“in”"); // the genitive between is passed over
+  assert.match(top(["in", "homine"], [true, false]), /or/); // a comma between: nothing says which
+});
+
+test("tags: Ad quintum, Ad sextum are the fifth and the sixth, not the names", () => {
+  const bad = [];
+  let n = 0;
+  for (const b of T.load("summa").books) {
+    const tags = JSON.parse(fs.readFileSync(path.join(T.ROOT, "summa", "tags", b.id + ".json"), "utf8"));
+    for (const p of b.paras) T.words(p.t).forEach((w, i) => { if (/^(quintum|sextum)$/.test(w)) { n++; const t = (tags[p.k] || {})[i] || ""; if (/^[A-Z]/.test(t)) bad.push(`${b.id} ${p.k} word ${i}: ${t}`); } });
+  }
+  assert.ok(n > 500, String(n));
+  assert.deepStrictEqual(bad.slice(0, 10), []);
 });
 
 test("careful tags: cases need little, another word or a rare one needs a sure tagger", () => {

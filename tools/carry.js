@@ -194,7 +194,7 @@ let engine = null;
 function hasReading(w, sig) {
   if (!engine) { const E = require("../engine.js"), L = require("../lookup.js"); engine = new E(T.readJSON("data.json")); L.setEngine(engine); }
   const Tags = require("../tags.js");
-  return engine.analyze(w).some((r) => Tags.sig(engine, r) === Tags.named(sig));
+  return !Tags.named(sig) || engine.analyze(w).some((r) => Tags.sig(engine, r) === Tags.named(sig));
 }
 const scans = fs.readdirSync(path.join(T.ROOT, text, "scan"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 const main = T.readJSON(`${text}/scan/index.json`).scans[0].id;

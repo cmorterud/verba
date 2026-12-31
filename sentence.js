@@ -68,7 +68,10 @@ function parsedCum(piece, words, i) {
 }
 
 function read(en, { words, punct, gap = punct, pieces, tags, markTags }) {
-  tags = tags || {};
+  const given = tags || {};
+  // for everything but the popup, a tag that is sure only of the word ("~", tags.js) is a tag like any other
+  tags = {};
+  for (const i in given) { const t = Tags.isSure(given[i]) ? given[i] : Tags.named(given[i]); if (t) tags[i] = t; }
   const n = words.length;
   // every reading the dictionary gives each word, no tag applied
   const readings = words.map((w) => { try { return Breakdown.readings(en, L, en.analyze(w)); } catch (e) { return []; } });
@@ -147,10 +150,20 @@ function read(en, { words, punct, gap = punct, pieces, tags, markTags }) {
     const p = piece[i] || (pieces || []).find((x) => i >= x.w[0] && i <= x.w[1]);
     return afterCum(words, punct, readings, i) || (!!p && parsedCum(p, words, i));
   }
+  // "in" is "into" before an accusative and "in" before an ablative (sub, super too). Where only tags speak: the case
+  // the marks show for the first word after it that can be either. Genitives between are passed over ("in eius mente")
+  function twoWant(i) {
+    if (!markTags || given[i] || prep[i] || !/^(in|sub|super|subter)$/.test(plain(words[i]))) return null;
+    for (let j = i + 1; j < n && j < i + 5 && !gap[j - 1]; j++) {
+      const m = mark(j), cs = ((m && m.cases) || []).filter((c) => c === "ACC" || c === "ABL");
+      if (cs.length) return cs.length === 1 ? { c: cs, n: null } : null;
+    }
+    return null;
+  }
   function popup(i) {
-    const m = mark(i);
+    const m = mark(i), two = twoWant(i);
     // cases: what the marks say the word can be here, or "verb"; the popup's first reading is one of them (settle)
-    return { tag: tags[i] || null, nb: neighbors(i), cum: cum(i), pick: { pos: pos[i], want: prep[i] || want[i], cases: m && (m.verb && !m.compound ? "verb" : m.cases) }, job: job(i) };
+    return { tag: given[i] || null, nb: neighbors(i), cum: cum(i), pick: { pos: two ? "ADP" : pos[i], want: two || prep[i] || want[i], cases: m && (m.verb && !m.compound ? "verb" : m.cases) }, job: job(i) };
   }
   return { words, readings, mark, popup, job };
 }

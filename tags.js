@@ -9,6 +9,8 @@
 // { "<paragraph key>": { "<word index>": "<signature>" } }.
 // In the Confessions and the Bible (tools/tags/careful.js) a signature may end in "!": the sentence
 // leaves no doubt, so the popup does not offer the other words beside it ("X or Y").
+// In the Summas (tools/tags/alone.js) it may end in "~" instead: the word is sure but its case may not be. The popup
+// drops its "X or Y" all the same; the case marks take the tag as any other. "~" on its own: the dictionary's first word is the one.
 (function (root) {
   "use strict";
   const GRAM = ["case", "num", "gender", "tense", "voice", "mood", "person", "comp"];
@@ -30,19 +32,23 @@
   // that names no reading (the dictionary changed since it was made) changes nothing.
   const SURE_LEAD = 23; // more than the lead under which popup.js offers a second word
   const isSure = (tag) => !!tag && tag.endsWith("!");
-  const named = (tag) => (isSure(tag) ? tag.slice(0, -1) : tag); // the signature without its "!"
+  const isAlone = (tag) => isSure(tag) || (!!tag && tag.endsWith("~")); // the popup offers no other word beside it
+  const named = (tag) => (isAlone(tag) ? tag.slice(0, -1) : tag); // the signature without its "!" or "~" ("" if that is all)
   function apply(en, res, tag) {
     if (!tag || !res.length) return res;
-    const want = named(tag), hit = res.filter((r) => sig(en, r) === want);
+    const want = named(tag);
+    // the dictionary's own first word, ahead of the others by more: its readings keep their order
+    if (!want) return res.map((r) => (r.e === res[0].e && r.u === res[0].u ? Object.assign({}, r, { score: r.score + SURE_LEAD }) : r)).sort((a, b) => b.score - a.score);
+    const hit = res.filter((r) => sig(en, r) === want);
     if (!hit.length) return res;
     const top = Math.max(...res.map((r) => r.score));
     // two words can share a signature (saeculum "age" and the rare saeculum "worldliness"): a sure tag keeps the commoner ahead
     const best = Math.max(...hit.map((r) => r.score));
-    for (const r of hit) r.score = isSure(tag) ? top + SURE_LEAD - (best - r.score) : top + 1;
+    for (const r of hit) r.score = isAlone(tag) ? top + SURE_LEAD - (best - r.score) : top + 1;
     return hit.concat(res.filter((r) => !hit.includes(r)));
   }
 
-  const api = { sig, apply, named, isSure };
+  const api = { sig, apply, named, isSure, isAlone };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.VerbaTags = api;
 })(typeof window !== "undefined" ? window : this);

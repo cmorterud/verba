@@ -12,6 +12,10 @@
 //   secundum       "the second" after ad (Ad secundum dicendum), not the preposition "according to"
 //   dicendum       the subject in Ad primum ergo dicendum quod ("it is to be said"), not the object; Respondeo dicendum is left alone
 //   cuius, quorum, quarum  "whose, of which", not "of anyone", unless si, nisi, ne, num or sive comes before
+//   unus, una      "one", not "alone" (the adjective)
+//   quintum, sextum…  "the fifth", "the sixth" (Ad quintum dicendum), not the names Quintus and Sextus, unless it has a capital
+//   quod           the relative "which", not the adverb "with respect to which"
+// It takes off the "~" of tools/tags/alone.js, so run that again after it.
 // Run again after remaking tags: `node tools/tags/fixups.js scg [summa ...] [--dry]`. It is
 // idempotent, and prints how many tags each rule changed.
 "use strict";
@@ -60,6 +64,7 @@ for (const text of args.filter((a) => !a.startsWith("--"))) {
     for (const p of b.paras) {
       const ws = T.words(p.t);
       const t = tags[p.k] || (tags[p.k] = {});
+      for (const i in t) if (t[i].endsWith("~")) { if (Tags.named(t[i])) t[i] = Tags.named(t[i]); else delete t[i]; changed = true; }
       for (let i = 0; i < ws.length; i++) {
         const w = low(ws[i]);
         let tg = t[i];
@@ -76,8 +81,8 @@ for (const text of args.filter((a) => !a.startsWith("--"))) {
           if (alt) { t[i] = Tags.sig(en, alt); bump("aliquid"); changed = true; }
         }
         else if (w === "quod" && i > 0 && tg !== "quod|CONJ|" && thatQuod(ws, i)) { t[i] = "quod|CONJ|"; bump("quod"); changed = true; }
-        else if (/^agen(s|tis|ti|tem|te|tes|tium|tibus)$/.test(w) && tg && /^ago, agere[^|]*\|VPAR\|/.test(tg)) {
-          const [, cs, nm] = tg.split("|")[2].match(/^(\w+) (\w)/) || [];
+        else if (/^agen(s|tis|ti|tem|te|tes|tium|tibus)$/.test(w) && /^ago, agere[^|]*\|VPAR\|/.test(tg || Tags.sig(en, en.analyze(ws[i])[0]))) {
+          const [, cs, nm] = (tg || Tags.sig(en, en.analyze(ws[i])[0])).split("|")[2].match(/^(\w+) (\w)/) || [];
           const noun = en.analyze(ws[i]).find((r) => r.x && r.x.pos === "N" && /^agens/.test(en.dictionaryForm(r.e).text) && r.x.a.case === cs && r.x.a.num === nm);
           const nx = ws[i + 1] && !/[.,;:]/.test((p.t.split(ws[i])[1] || "").slice(0, 2)) ? en.analyze(ws[i + 1]).find((r) => r.x && /^(N|PRON|ADJ)$/.test(r.x.pos) && r.x.a.case === "ACC") : null;
           if (noun && !nx) { t[i] = Tags.sig(en, noun); bump("agens"); changed = true; }
@@ -92,6 +97,13 @@ for (const text of args.filter((a) => !a.startsWith("--"))) {
           if (Tags.sig(en, res[0]) === rel) { delete t[i]; bump("cuius"); changed = true; }
           else if (res.some((r) => Tags.sig(en, r) === rel)) { t[i] = rel; bump("cuius"); changed = true; }
         }
+        else if (tg && /^unus, una, unum\|ADJ\|\w+ S /.test(tg)) {
+          const one = tg.replace("unus, una, unum|ADJ", "unus|NUM").replace(/ POS$/, ""), res = en.analyze(ws[i]);
+          if (Tags.sig(en, res[0]) === one) { delete t[i]; bump("unus"); changed = true; }
+          else if (res.some((r) => Tags.sig(en, r) === one)) { t[i] = one; bump("unus"); changed = true; }
+        }
+        else if (tg && /^(Quintus|Sextus), /.test(tg) && /^[a-z]/.test(ws[i])) { delete t[i]; bump("quintum"); changed = true; }
+        else if (w === "quod" && tg && /^quod\|ADV\|/.test(tg)) { delete t[i]; bump("quod adverb"); changed = true; }
         else if (w === "quasi" && tg === "quasi|CONJ|") { delete t[i]; bump("quasi"); changed = true; }
         else if (w === "cum" && tg === "cum|PREP|") {
           const nx = ws[i + 1] ? first(ws[i + 1], t[i + 1]) : null;

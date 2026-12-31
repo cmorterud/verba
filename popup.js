@@ -183,7 +183,7 @@
     const job = place && place.note ? { j: does ? does.j : { kind: "other", parts: [] }, line: noteLine(place) } : does && { j: does.j, line: `<p class="pkind pjob">${VerbaBreakdown.termButton("job", "In this sentence")}${does.sure ? "" : ", probably"}: ${termLinks(does.html)}</p>` };
     let res = en.analyze(word);
     const top0 = res[0], tagged = readAs(res, here);
-    const moved = tagged !== res && !((VerbaTags.isSure(tag) || (pick && !tag)) && VerbaTags.sig(en, tagged[0]) === VerbaTags.sig(en, top0));
+    const moved = tagged !== res && !((VerbaTags.isAlone(tag) || (pick && !tag)) && VerbaTags.sig(en, tagged[0]) === VerbaTags.sig(en, top0));
     res = tagged;
     const n = norm(word);
     const close = `<button type="button" class="px" data-popclose aria-label="Close">×</button>`;
@@ -237,6 +237,6 @@
   const setEngine = (e) => { en = e; };
   const setNames = (set) => { names = set; };
   const setExamples = (x) => { EXAMPLES = x; };
-  root.VerbaPopup = { popHTML, meaning, saveLabel, setEngine, setNames, setExamples };
+  root.VerbaPopup = { popHTML, meaning, readAs, couldBe, saveLabel, setEngine, setNames, setExamples };
   if (typeof module !== "undefined") module.exports = root.VerbaPopup;
 })(typeof window !== "undefined" ? window : globalThis);
