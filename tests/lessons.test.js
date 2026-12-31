@@ -108,3 +108,16 @@ test("lessons: an endings table says why words that match look the same or not",
   assert.match(why(F.answer(l, l.ask[4])), /share this ending/, "fructum multum: 4th and 2nd");
   assert.strictEqual(why(F.rows("lc-1-42", "fructus ventris tui", ["fructus", "ventris"], { ventris: "GEN" })), "", "two cases don't match");
 });
+
+test("lessons: a verb's row names its conjugation, where the ending depends on it", () => {
+  const F = require("../tools/lessons/forms.js"), fam = (ref, la) => F.rows(ref, la).map((r) => (r.family ? r.family.says : ""));
+  assert.deepStrictEqual(fam("ps-36-28", "amat"), ["1st conjugation"]);
+  assert.deepStrictEqual(fam("mt-6-6", "videt"), ["2nd conjugation"]);
+  assert.deepStrictEqual(fam("mt-21-26", "dicet"), ["3rd conjugation"]);
+  assert.deepStrictEqual(fam("ps-54-18", "exaudiet"), ["4th conjugation"]);
+  assert.deepStrictEqual(fam("gn-1-1", "creavit"), [""], "the finished past ends the same in all four");
+  assert.deepStrictEqual(fam("jo-1-1", "erat"), [""], "esse follows none");
+  const html = B.formsHTML(F.rows("ps-36-28", "Dominus amat iudicium"));
+  assert.match(html, /data-term="conjugation"/);
+  assert.match(html, /data-term="declension"/);
+});

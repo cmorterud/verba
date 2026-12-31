@@ -190,11 +190,16 @@
   const FORM_WHO = { "1S": "I", "2S": "you (one person)", "3S": "he, she or it", "1P": "we", "2P": "you (several people)", "3P": "they" };
   const FORM_TENSE = { PRES: ["now", "present"], IMPF: ["past, was going on", "imperfect"], PERF: ["past, finished", "perfect"], FUT: ["future, “will”", "future"], PLUP: ["past, “had”", "pluperfect"], FUTP: ["future, “will have”", "future perfect"] };
   const GENDERS = { C: "MF", X: "MFN" };
-  // the declension whose endings a word takes: { n: 1-5, says }, or null where it has endings of its own (hic, unus, Iesus).
+  // the declension whose endings a word takes: { n: 1-5, says, verb }, or null where it has endings of its own (hic, unus, Iesus).
   // A describing word like bonus takes the 1st's for a "she" word and the 2nd's for the others
   const NTH = ["", "1st", "2nd", "3rd", "4th", "5th"];
+  // A verb's is its conjugation, where the ending depends on it: the finished past ends the same in all four (amavit, dixit)
   function family(x, e, genders) {
     const a = x.a || {}, k = e.a || {}, n = +k.which;
+    if (x.pos === "V") {
+      const c = n === 3 && +k.var === 4 ? 4 : (n === 1 || n === 2 || n === 3) && +k.var === 1 ? n : 0;
+      return c && /^(PRES|IMPF|FUT)$/.test(a.tense) && k.kind !== "PERFDEF" ? { n: c, says: `${NTH[c]} conjugation`, verb: true } : null;
+    }
     if (x.pos === "N") return n >= 1 && n <= 5 && +k.var <= (n === 4 ? 2 : n === 1 || n === 5 ? 1 : n === 2 ? 5 : 4) ? { n, says: `${NTH[n]} declension` } : null;
     if (x.pos !== "ADJ" && x.pos !== "VPAR") return null;
     const third = x.pos === "VPAR" ? a.tense === "PRES" : a.comp === "COMP" || (a.comp !== "SUPER" && n === 3);
@@ -252,7 +257,7 @@
       // a shortened form: ieiunasset for ieiunavisset. Its ending as it is written, "-asset"
       else if (e) { let k = 0; while (k < e.length && e[e.length - 1 - k] === n[n.length - 1 - k]) k++; end = k ? w.slice(-k - 1) : null; }
     }
-    return { end, says: says.filter(Boolean).join(" · "), cases: cmp ? [] : cases, num: a.num || "", gender: genders, family: cmp || pos === "V" ? null : family(x, it.e, genders), noun: pos === "N", verb: pos === "V" || !!cmp, aux: cmp ? cmp.aux : "" };
+    return { end, says: says.filter(Boolean).join(" · "), cases: cmp ? [] : cases, num: a.num || "", gender: genders, family: cmp ? null : family(x, it.e, genders), noun: pos === "N", verb: pos === "V" || !!cmp, aux: cmp ? cmp.aux : "" };
   }
   // canBreak: the word stands in a text, whose sentence can be broken down.
   // here: what the sentence says of the word, or null. It comes from sentence.js popup(): tag, its context tag (tags.js); nb, the words

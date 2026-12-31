@@ -30,8 +30,8 @@ function groups() {
 }
 
 // the words' endings and what each tells: open in an answer, one tap away under an example
-// the first "3rd declension" links to the lesson on that word, except there
-const endings = (rows, l) => (rows.length ? `<div class="lends">${formsHTML(rows, (t) => (l.id === "declensions" ? t : `<a href="lessons/declensions/">${t}</a>`))}</div>` : "");
+// the first "3rd declension" or "3rd conjugation" links to the lesson on that word, except there
+const endings = (rows, l) => (rows.length ? `<div class="lends">${formsHTML(rows, (t, key) => (l.id === key + "s" ? t : `<a href="lessons/${key}s/">${t}</a>`))}</div>` : "");
 const shown = (rows, l) => (rows.length ? `<details class="lmore"><summary>Show the endings</summary>${endings(rows, l)}</details>` : "");
 
 function body(ctx, l, n, books) {

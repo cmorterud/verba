@@ -334,13 +334,46 @@ module.exports = [
     ],
   },
   {
+    id: "conjugations",
+    title: "Families of verbs: conjugations",
+    gives: "Verbs come in four families, each with its own endings.",
+    point: "Latin verbs come in four families. The family decides which endings a verb takes.",
+    say: [
+      "A family like this is called a <b>conjugation</b>. It is the same idea as a declension, but for verbs.",
+      "The “to …” form shows the family. <i>amare</i> (to love) ends in <i>-are</i>, so it is in the 1st.",
+      "Here is why it matters. <i>videt</i> means “he sees”. But <i>dicet</i> means “he <b>will</b> say”. Both end in <i>-et</i>. They are in different families, so the same ending means different things.",
+      "You don’t have to learn this table. Come back to it when an ending puzzles you.",
+    ],
+    table: {
+      head: ["Family", "“To …”", "He … now", "He will …"],
+      rows: [
+        ["<b>1st</b><br>love", "<i>amare</i>", "<i>amat</i>", "<i>amabit</i>"],
+        ["<b>2nd</b><br>see", "<i>videre</i>", "<i>videt</i>", "<i>videbit</i>"],
+        ["<b>3rd</b><br>say", "<i>dicere</i>", "<i>dicit</i>", "<i>dicet</i>"],
+        ["<b>4th</b><br>hear", "<i>audire</i>", "<i>audit</i>", "<i>audiet</i>"],
+      ],
+    },
+    more: "The 2nd and 3rd look alike in the “to …” form: <i>videre</i>, <i>dicere</i>. The difference is in the sound. The first e of <i>-ere</i> is long in the 2nd and short in the 3rd. The “I” form helps too: in the 2nd it ends in <i>-eo</i>, as in <i>video</i> (I see). Or tap the verb on Verba, and the popup names its family. The finished past ends the same way in all four: <i>amavit</i> (he loved), <i>dixit</i> (he said). A few common verbs follow no family, like <i>est</i> (is) and <i>potest</i> (can). See <a href=\"./#declensions-charts\">every form in the verb charts</a>.",
+    eg: [
+      ["mt-4-10", "dicit ei Iesus", "Jesus says to him"],
+      ["ps-36-40", "liberabit eos", "he will set them free"],
+    ],
+    ask: [
+      { ref: "ps-36-28", la: "Dominus amat iudicium", word: "amat", words: [["Dominus", "the Lord"], ["iudicium", "justice"]], q: "The “to …” form of <i>amat</i> (loves) is <i>amare</i>. Which family is it in?", options: ["the 1st", "the 2nd", "the 4th"], why: "<i>amare</i> ends in <b>-are</b>. Only the 1st family does that.", en: "the Lord loves justice", check: { tense: "PRES", person: "3" } },
+      { ref: "mt-6-6", la: "pater tuus qui videt in abscondito", word: "videt", words: [["pater", "father"], ["tuus", "your"], ["qui", "who"], ["in abscondito", "in secret"]], q: "<i>videt</i> is from <i>videre</i> (to see), in the 2nd family. What does it mean?", options: ["he sees", "he will see", "he saw"], why: "In the 2nd family, <b>-et</b> means “now”. “He will see” is <i>videbit</i>.", en: "your father, who sees in secret", check: { tense: "PRES", person: "3" } },
+      { ref: "mt-21-26", la: "dicet nobis", word: "dicet", words: [["nobis", "to us"]], q: "<i>dicet</i> is from <i>dicere</i> (to say), in the 3rd family. What does it mean?", options: ["he will say", "he says", "he said"], why: "In the 3rd family, <b>-et</b> means “will”. “He says” is <i>dicit</i>.", en: "he will say to us", check: { tense: "FUT", person: "3" } },
+      { ref: "jo-18-37", la: "audit vocem meam", word: "audit", words: [["vocem", "voice"], ["meam", "my"]], q: "<i>audit</i> is from <i>audire</i> (to hear), in the 4th family. Is it now, or “will”?", options: ["now: he hears", "“will”: he will hear"], why: "In the 4th family, <b>-it</b> means “now”.", en: "he hears my voice", check: { tense: "PRES", person: "3" } },
+      { ref: "ps-54-18", la: "exaudiet vocem meam", word: "exaudiet", words: [["vocem", "voice"], ["meam", "my"]], q: "<i>exaudiet</i> is from <i>exaudire</i> (to hear, to listen to), in the 4th family too. Is it now, or “will”?", options: ["“will”: he will hear", "now: he hears"], why: "In the 4th family, <b>-et</b> means “will”, as it does in the 3rd. “He hears” is <i>exaudit</i>.", en: "he will hear my voice", check: { tense: "FUT", person: "3" } },
+    ],
+  },
+  {
     id: "future",
     title: "What will happen: the future",
     gives: "Two spellings to know.",
     point: "For “will”, look for -bo, -bis, -bit, -bunt. Some verbs use -am, -es, -et, -emus, -etis, -ent instead.",
     say: [
-      "Latin puts “will” inside the verb. There are two spellings, and each verb uses only one of them. You learn which one along with the verb.",
-      "Be careful with <i>-es</i> and <i>-et</i>. <i>dicet</i> is “he will say”, but <i>habet</i> is “he has”. You have to know the verb.",
+      "Latin puts “will” inside the verb. There are two spellings, and each verb uses only one of them. Its <b>conjugation</b> (family) decides which. The 1st and 2nd use <i>-bo, -bis, -bit</i>. The 3rd and 4th use <i>-am, -es, -et</i>.",
+      "Be careful with <i>-es</i> and <i>-et</i>. <i>dicet</i> is “he will say”, but <i>habet</i> is “he has”. The family tells you: <i>dicere</i> is in the 3rd, and <i>habere</i> is in the 2nd.",
     ],
     table: {
       head: ["Spelling", "Examples"],
@@ -353,7 +386,7 @@ module.exports = [
       ["mt-7-7", "quærite, et invenietis", "seek, and you will find"],
       ["jo-8-32", "veritas liberabit vos", "the truth will set you free"],
     ],
-    more: "Is there a rule? Mostly. Verbs whose “to …” form ends in <i>-are</i> or a long <i>-ēre</i> take the first spelling. Verbs in a short <i>-ere</i> or <i>-ire</i> take the second. <i>ire</i> (to go) breaks the rule: <i>ibo</i>, I will go. A verb ending in <i>-am</i> can also mean “let me” or “may I”. The sentence decides. <i>ero, eris, erit</i> mean “I will be, you will be, he will be”.",
+    more: "One common verb breaks the rule. <i>ire</i> (to go) looks like the 4th family, but “I will go” is <i>ibo</i>. A verb ending in <i>-am</i> can also mean “let me” or “may I”. The sentence decides. <i>ero, eris, erit</i> mean “I will be, you will be, he will be”.",
     ask: [
       { ref: "mt-11-28", la: "et ego reficiam vos", word: "reficiam", words: [["et", "and"], ["ego", "I"], ["vos", "you"]], q: "What does <i>reficiam</i> mean?", options: ["I will refresh", "I refreshed", "he refreshes"], why: "<b>-am</b> here means “I will”. It is a promise.", en: "and I will refresh you", check: { tense: "FUT", person: "1" } },
       { ref: "jo-8-32", la: "et cognoscetis veritatem", word: "cognoscetis", words: [["et", "and"], ["veritatem", "the truth"]], q: "When is this?", options: ["in the future: you will know", "in the past: you knew", "now: you know"], why: "<i>-etis</i> here is the future: “you all will know”.", en: "and you will know the truth", check: { tense: "FUT", num: "P" } },
