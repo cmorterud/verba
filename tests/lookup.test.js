@@ -507,3 +507,22 @@ test("the dictionary line names a verb's conjugation: audio is 4th, though Whita
     assert.match(en.dictionaryForm(r.e).note, new RegExp(`^verb, ${n} conjugation`), w);
   }
 });
+
+// A word page says the meaning once where only the case differs (peccantes: "sinning", three times over)
+test("readings that differ only in case are one entry", () => {
+  const entries = (word) => {
+    const g = L.groupResults(en.analyze(word))[0];
+    return L.byCase(g.items.slice().sort((a, b) => b.score - a.score)).map((rs) => {
+      const d = rs.length > 1 ? EN.describeCases(rs, en) : EN.describe(rs[0], en);
+      return [[].concat(d.english).join(" | "), rs.map((r) => (r.x.a.case)).join(" ")];
+    });
+  };
+  assert.deepEqual(entries("peccantes"), [["sinning", "NOM ACC VOC"]]);
+  // the same number only: "of the rose" and "the roses" stay apart
+  assert.deepEqual(entries("rosae"), [["of the rose | to/for the rose", "GEN DAT"], ["the roses", "NOM VOC"]]);
+  const html = L.wordHTML("peccantes", false);
+  assert.equal(html.split('<div class="parse">').length - 1, 1);
+  assert.equal(html.split("sinning").length - 1, 1);
+  for (const c of ["nominative", "accusative", "vocative"]) assert.ok(html.includes(`>${c} case</button>`), c);
+  assert.ok(L.wordHTML("rosae", false).includes("someone being spoken to: <q>O roses!</q>"));
+});
