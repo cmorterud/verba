@@ -164,6 +164,14 @@ td.hit .cellw{font-weight:700}
 .edition{margin:-8px 0 10px;font-size:14px;line-height:1.4;color:var(--mute)}
 :root:not([data-theme=light]) .vh{color:light-dark(var(--red),#f08a7e)}
 .lead{max-width:68ch;margin:0 0 16px}
+/* a word page's verses: its Latin words are links, marked as lightly as a link may be */
+.wverses{margin:0 0 20px;padding:0 4px}
+.wverses h2{font-size:20px;margin:0 0 10px;color:var(--red-t)}
+.wverses p{margin:0 0 2px;max-width:68ch}
+.wverses [lang=la]{font-size:20px;line-height:1.7}
+.wverses [lang=la] a{color:inherit;text-decoration:underline dotted var(--mute);text-underline-offset:4px}
+.wverses .wven{margin:0 0 14px}
+.wverses .wven a{color:var(--gold-t)}
 .genrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 22px}
 .genrow a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .genrow a:hover{border-color:var(--red)}

@@ -235,6 +235,17 @@ const page = {
     h = swap(h, '<div id="out" aria-live="polite"></div>', `<div id="out" aria-live="polite">${ctx.lookup().wordHTML("estis", false)}</div>`);
     return h;
   },
+  // an old address whose page has a new one. GitHub Pages can't redirect, so the page does; search engines
+  // take a refresh after 0 seconds for a permanent move
+  moved(to, name) {
+    return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(name)} | Verba</title>
+<link rel="canonical" href="${esc(abs(to))}">
+<meta http-equiv="refresh" content="0; url=${esc(abs(to))}">
+</head><body><p>This page has moved to <a href="${esc(abs(to))}">${esc(name)}</a>.</p></body></html>
+`;
+  },
   // any other page of plain HTML (lists of chapters or words): { path, title, description, h1, body, tab, jsonld }
   list(p) {
     let h = head(template, Object.assign({ ogType: "website" }, p));
@@ -321,7 +332,7 @@ function main() {
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, p.html);
       bytes += Buffer.byteLength(p.html);
-      urls.push({ loc: abs(p.path), priority: p.priority });
+      if (!p.moved) urls.push({ loc: abs(p.path), priority: p.priority });
     }
     total += urls.length;
     maps.push({ name: c.name, urls });

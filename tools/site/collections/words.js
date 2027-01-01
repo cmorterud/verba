@@ -2,7 +2,10 @@
 // Dictionary pages at word/<slug>/: the same lookup the Dictionary view shows, written out in HTML
 // (lookup.js), with every table of forms filled in. One page per dictionary headword that is at
 // least somewhat common, plus the inflected forms that occur most in the Bible and the Confessions
-// (estis, amavit), which people look up as they read. Lists A to Z at words/ and words/<letter>/.
+// (estis, amavit), which people look up as they read. Each shows the word in a verse or two of the
+// Vulgate (tools/site/verses.js). Lists A to Z at words/ and words/<letter>/.
+// A page is named as the texts spell the word: word/venit/. The engine reads v as u and j as i, and the
+// pages were once named that way (word/uenit/): those addresses lead on to the right ones.
 "use strict";
 
 // Whitaker's frequency codes: A very common, B common, C average, D lesser; E-F uncommon/rare,
@@ -18,6 +21,7 @@ module.exports = {
     const { S, esc, norm, readJSON, abs, clip, page, breadcrumb } = ctx;
     const en = ctx.engine(), Lk = ctx.lookup();
     const L = require("../../../english.js");
+    const V = require("../verses.js");
     const words = new Map(); // slug -> { w, kind, freq }
     const add = (w, kind, freq) => { const s = S.slugWord(w); if (s && !words.has(s)) words.set(s, { w, kind, freq }); };
 
@@ -27,27 +31,57 @@ module.exports = {
       if (/^[A-Za-z]+$/.test(lemma)) add(lemma, "head", e.f.freq);
     }
     // forms as they occur in the texts, most frequent first
-    const count = new Map();
-    const tally = (t) => { for (const w of t.match(/\p{L}+/gu) || []) { if (/^\p{Lu}/u.test(w)) continue; const n = norm(w); count.set(n, (count.get(n) || 0) + 1); } };
+    const count = new Map(), spelled = new Map(); // norm -> times; norm -> { spelling: times }
+    const tally = (t) => {
+      for (const w of t.match(/\p{L}+/gu) || []) {
+        if (/^\p{Lu}/u.test(w)) continue;
+        const n = norm(w), s = S.slugWord(w);
+        count.set(n, (count.get(n) || 0) + 1);
+        if (!spelled.has(n)) spelled.set(n, {});
+        spelled.get(n)[s] = (spelled.get(n)[s] || 0) + 1;
+      }
+    };
     for (const b of readJSON("bible/books.json")) for (const ch of readJSON(`bible/${b.id}.json`).ch) for (const [, t] of ch) tally(t.replace(/<[^>]*>/g, " "));
     for (const b of readJSON("confessions/books.json")) for (const cap of readJSON(`confessions/${b.id}.json`).caps) for (const [, t] of cap.secs) tally(t);
     for (const w of EXTRA) add(w, "form");
+    const named = new Map(); // norm -> the slug of its page
+    for (const slug of words.keys()) if (!named.has(norm(slug))) named.set(norm(slug), slug);
+    const moved = new Map(); // the address a page had when v was written u -> its slug now
     let forms = 0;
-    for (const [w] of [...count].sort((a, b) => b[1] - a[1])) {
+    for (const [n] of [...count].sort((a, b) => b[1] - a[1])) {
       if (forms >= FORM_PAGES) break;
-      if (words.has(S.slugWord(w))) continue;
-      add(w, "form");
-      forms++;
+      if (!named.has(n)) {
+        const s = Object.entries(spelled.get(n)).sort((a, b) => b[1] - a[1])[0][0];
+        add(s, "form");
+        named.set(n, s);
+        forms++;
+      }
+      if (!words.has(n)) moved.set(n, named.get(n));
     }
 
     const listed = [];
     // a page exists for a word only where its lookup is confident (the same test as in the loop below)
-    const hasPage = (slug) => { const x = words.get(slug); if (!x) return false; const r = en.analyze(x.w); return r.length && Math.max(...r.map((q) => q.score)) >= 62 && !r.every((q) => q.enclitic); };
+    const sure = (res) => res.length > 0 && Math.max(...res.map((r) => r.score)) >= 62 && !res.every((r) => r.enclitic);
+    const pages = new Map();
+    const hasPage = (slug) => { if (!pages.has(slug)) pages.set(slug, words.has(slug) && sure(en.analyze(words.get(slug).w))); return pages.get(slug); };
+    // the page of a word as it stands in a text or a table, if it has one
+    const pageOf = (w) => { const s = S.slugWord(w); return hasPage(s) ? s : hasPage(named.get(norm(w))) ? named.get(norm(w)) : null; };
+    // In a table of forms, the forms that have a page link to it; the app looks a word up at ./#word
+    const linkForms = (h) => h.replace(/<a class="cellw" href="[^"]*" data-w="([^"]*)">/g, (m, w) => { const s = pageOf(w); return s ? `<a class="cellw" href="word/${s}/" data-w="${w}">` : m; });
+    // The verses, each word of them a link to its page: the word looked up in bold
+    const versesHTML = (w, vs) => `<section class="wverses"><h2>“${esc(w)}” in the Bible</h2>${vs.map((v) => {
+      const la = v.la.replace(/(\p{L}+)|([^\p{L}]+)/gu, (m, x) => {
+        if (!x) return esc(m);
+        const t = norm(x) === v.n ? `<b>${esc(x)}</b>` : esc(x), s = pageOf(x);
+        return s ? `<a href="word/${s}/" data-w="${esc(x)}">${t}</a>` : t;
+      });
+      return `<p lang="la">${la}</p><p class="wven">“${esc(v.en)}” <a href="bible/${v.b.id}/${v.c}/#v${v.v}">${esc(S.chapterTitle(v.b, v.c))}:${v.v}</a></p>`;
+    }).join("")}<p class="note">Tap a Latin word to look it up. The English is the Douay-Rheims, an old translation, so it may not match word for word.</p></section>`;
     for (const [slug, x] of words) {
       const res = en.analyze(x.w);
       // only confident lookups: a weak one would also offer "did you mean" suggestions, which the
       // dictionary looks for against a time limit, so the page and the app could differ
-      if (!res.length || Math.max(...res.map((r) => r.score)) < 62 || res.every((r) => r.enclitic)) continue;
+      if (!sure(res)) continue;
       Lk.resetChips();
       // the lookup as the Dictionary view draws it, with the tables of forms filled in (closed), so
       // a search engine sees every form; the page draws the same once its script runs
@@ -74,6 +108,10 @@ module.exports = {
       const lead = isHead
         ? `<p class="lead">${esc(x.w)} is a Latin word meaning “${esc(gloss)}”.</p>`
         : `<p class="lead">${esc(x.w)} is a Latin word${english ? ` meaning “${esc(english)}”` : ""}. It is ${parse ? `the ${esc(parse)}` : "a form"} of ${hasPage(S.slugWord(lemma)) ? `<a href="word/${S.slugWord(lemma)}/">${esc(lemma)}</a>` : esc(lemma)} (${esc(clip(mean.split(";")[0], 60))}).</p>`;
+      const forms = x.kind === "head" ? [...out.matchAll(/<a class="cellw" href="[^"]*" data-w="([^"]*)">/g)].map((m) => m[1]) : [];
+      const verses = V.find([x.w, ...forms], hw.text, english);
+      out = linkForms(out).replace('<article class="card">', () => '<article class="card">' + lead);
+      if (verses.length) out = out.replace("</article>", () => "</article>" + versesHTML(x.w, verses));
       const p = `word/${slug}/`;
       const letter = slug[0];
       listed.push({ slug, w: x.w, gloss: clip(mean.split(";")[0], 40), letter, head: isHead });
@@ -87,7 +125,7 @@ module.exports = {
           word: x.w,
           slug,
           h1: `“${x.w}” in Latin`,
-          out: out.replace('<article class="card">', () => '<article class="card">' + lead),
+          out,
           jsonld: [
             {
               "@context": "https://schema.org", "@type": "DefinedTerm",
@@ -99,6 +137,8 @@ module.exports = {
         }),
       };
     }
+
+    for (const [from, to] of moved) if (hasPage(to)) yield { path: `word/${from}/`, moved: true, html: page.moved(`word/${to}/`, to) };
 
     // lists A to Z
     const letters = [...new Set(listed.map((x) => x.letter))].sort();

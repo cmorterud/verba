@@ -935,6 +935,7 @@ function setMode(m) {
   $("q").placeholder = m === "la" ? "Type a Latin word, e.g. estis" : "Type an English word, e.g. love";
 }
 
+let asBuilt = !!$("dTitle"); // the lookup in the page is still the one it came with
 function run(q, push, noHash) {
   q = (q || "").trim();
   if (!en) { pending = q; return; }
@@ -947,12 +948,17 @@ function run(q, push, noHash) {
   const samePage = dt && slugWord(q) === dt.dataset.w; // the generated page keeps its own, fuller title
   if (dt && !samePage) dt.remove();
   document.title = samePage && mode === "la" ? firstTitle : q && mode === "la" ? VerbaSite.title.word(q) : VerbaSite.title.home;
+  if (mode === "en" || !samePage) asBuilt = false;
   if (!q) { out.innerHTML = ""; $("status").textContent = "Type a word above to begin."; return; }
   $("status").textContent = "";
   if (mode === "en") out.innerHTML = englishHTML(q);
   else {
     const words = q.split(/[\s,.;:!?]+/).filter(Boolean).slice(0, 10);
-    out.innerHTML = words.map((w) => wordHTML(w, words.length > 1)).join("");
+    const html = words.map((w) => wordHTML(w, words.length > 1)).join("");
+    // A word page has its word drawn already, with more than the app draws (its verses, links to other word pages): it
+    // stays as it is. Drawing it again above only counted its labels, which their explanations need (lookup.js chips).
+    if (samePage && asBuilt && !readReturn) return;
+    out.innerHTML = html;
   }
   if (readReturn) out.insertAdjacentHTML("afterbegin", readReturn.r.backHTML(readReturn));
   if (!noHash) setHash((mode === "en" ? "en-" : "") + slugWord(q), push);

@@ -500,3 +500,10 @@ test("a word page says in plain words what the word looked up can be", () => {
   assert.strictEqual(line("rosae"), "rosae can be, for one, the “of” form (genitive) or the “to, for” form (dative); for several, the subject form (nominative) or the form for calling someone (vocative).");
   assert.match(line("civis"), /^civis can be, for one, the subject form/, "spelled as the reader typed it");
 });
+
+test("the dictionary line names a verb's conjugation: audio is 4th, though Whitaker files it under the 3rd", () => {
+  for (const [w, n] of [["amat", "1st"], ["videt", "2nd"], ["dicit", "3rd"], ["capit", "3rd"], ["audit", "4th"], ["dormit", "4th"], ["venit", "4th"]]) {
+    const r = en.analyze(w).find((x) => x.e && x.e.pos === "V");
+    assert.match(en.dictionaryForm(r.e).note, new RegExp(`^verb, ${n} conjugation`), w);
+  }
+});

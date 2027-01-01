@@ -158,6 +158,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 - About 12,000 pages, 480 MB. They are not stored in git (`_site/` is ignored).
 - GitHub Pages publishes at most 1 GB. To save room, the build packs the scan maps (`<text>/scan/`, by `scanmap.js`), and a page carries only its own view: `views.js`, made by the build, fills in the others. `check-site.js` prints the size, warns past 800 MB and fails past 950 MB.
 - To add a new kind of page, add a file to `tools/site/collections/`. `build.js` explains the interface.
+- Each word page shows its word in a verse or two of the Vulgate, with the Douay-Rheims. `tools/site/verses.js` picks them when the site is built.
 
 ---
 
