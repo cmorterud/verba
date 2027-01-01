@@ -180,7 +180,7 @@
     return { prep: !it.u && it.e.pos === "PREP", en: job && job.j.kind === "prep" ? english.replace(/^(by\/with\/from|to\/for) /, "") : english };
   }
 
-  // The form of a word where it stands, from the reading its popup shows: { end, says, cases, num, gender, family, noun, verb, aux }, or null for a
+  // The form of a word where it stands, from the reading its popup shows: { end, says, cases, num, gender, family, noun, verb, other, aux }, or null for a
   // word whose form never changes (et, ad, David). end: its ending as the text spells it, "" where the word has none added
   // (pastor), null where the whole word is the form (me, est). says: what the form tells, in everyday words first.
   // cases, gender: what it can be; where the sentence leaves two cases open, says names both.
@@ -192,7 +192,7 @@
   const GENDERS = { C: "MF", X: "MFN" };
   // the declension whose endings a word takes: { n: 1-5, says, verb, fits: a describing word's }, or null where it has endings of its own (hic, unus, Iesus).
   // A describing word has no declension of its own, so says gives the reason: bonus uses the 1st's endings with a "she" word and
-  // the 2nd's with the others
+  // the 2nd's with the others. A name that came from Greek (Iesus, Andreas) has n 0: it follows none all the way
   const NTH = ["", "1st", "2nd", "3rd", "4th", "5th"];
   // A verb's is its conjugation, where the ending depends on it: the finished past ends the same in all four (amavit, dixit)
   function family(x, e, genders) {
@@ -201,8 +201,10 @@
       const c = n === 3 && +k.var === 4 ? 4 : (n === 1 || n === 2 || n === 3) && +k.var === 1 ? n : 0;
       return c && /^(PRES|IMPF|FUT)$/.test(a.tense) && k.kind !== "PERFDEF" ? { n: c, says: `${NTH[c]} conjugation`, verb: true } : null;
     }
+    if (x.pos === "N" && ((n >= 1 && n <= 3 && +k.var >= 6) || (n === 4 && +k.var === 3))) return { n: 0, says: "from Greek, with some endings of its own" };
     if (x.pos === "N") return n >= 1 && n <= 5 && +k.var <= (n === 4 ? 2 : n === 1 || n === 5 ? 1 : n === 2 ? 5 : 4) ? { n, says: `${NTH[n]} declension` } : null;
-    if (x.pos !== "ADJ" && x.pos !== "VPAR") return null;
+    const nth = x.pos === "NUM" && a.sort === "ORD"; // tertius, tertia, tertium changes as bonus does
+    if (x.pos !== "ADJ" && x.pos !== "VPAR" && !nth) return null;
     const third = x.pos === "VPAR" ? a.tense === "PRES" : a.comp === "COMP" || (a.comp !== "SUPER" && n === 3);
     if (!third && x.pos === "ADJ" && a.comp !== "SUPER" && (n !== 1 || +k.var > 2)) return null;
     const m = third ? 3 : genders === "F" ? 1 : genders && !genders.includes("F") ? 2 : 0;
@@ -227,7 +229,7 @@
       else if (a.mood === "IMP") says.push("a command (imperative)", a.num === "P" ? "to several people" : "to one person");
       else {
         const t = FORM_TENSE[a.tense] || ["", ""];
-        says.push(FORM_WHO[a.person + a.num], a.mood === "SUB" ? `special “may, might” form (subjunctive, ${t[1]})` : `${t[0]} (${t[1]})`);
+        says.push(FORM_WHO[a.person + a.num], a.mood === "SUB" ? `${a.tense === "PLUP" ? "past, “had”, in the " : ""}special “may, might” form (subjunctive, ${t[1]})` : `${t[0]} (${t[1]})`);
       }
       if (a.voice === "PASSIVE") says.push(dep ? "looks passive, but the subject does it (deponent)" : "done to the subject (passive)");
     } else {
@@ -262,7 +264,7 @@
       // a shortened form: ieiunasset for ieiunavisset. Its ending as it is written, "-asset"
       else if (e) { let k = 0; while (k < e.length && e[e.length - 1 - k] === n[n.length - 1 - k]) k++; end = k ? w.slice(-k - 1) : null; }
     }
-    return { end, says: says.filter(Boolean).join(" · "), cases: cmp ? [] : cases, num: a.num || "", gender: genders, family: cmp ? null : family(x, it.e, genders), noun: pos === "N", either: pos === "N" && !genders && !!it.e.a && it.e.a.gender === "C", verb: pos === "V" || !!cmp, aux: cmp ? cmp.aux : "" };
+    return { end, says: says.filter(Boolean).join(" · "), cases: cmp ? [] : cases, num: a.num || "", gender: genders, family: cmp ? null : family(x, it.e, genders), noun: pos === "N", either: pos === "N" && !genders && !!it.e.a && it.e.a.gender === "C", verb: pos === "V" || !!cmp, other: !group.includes(it), aux: cmp ? cmp.aux : "" };
   }
   // canBreak: the word stands in a text, whose sentence can be broken down.
   // here: what the sentence says of the word, or null. It comes from sentence.js popup(): tag, its context tag (tags.js); nb, the words
