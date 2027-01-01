@@ -75,6 +75,86 @@
      8
     ]
    ]
+  },
+  {
+   "id": "creed",
+   "la": "In symbolum apostolorum",
+   "en": "the Creed",
+   "prayer": "apostles-creed",
+   "chs": [
+    [
+     1,
+     "Articulus I.",
+     "Credo in unum Deum Patrem omnipotentem, Creatorem caeli et terrae.",
+     51
+    ],
+    [
+     2,
+     "Articulus II.",
+     "Et in Jesum Christum, Filium ejus unicum, Dominum nostrum.",
+     21
+    ],
+    [
+     3,
+     "Articulus III.",
+     "Qui conceptus est de Spiritu sancto, natus ex Maria Virgine.",
+     18
+    ],
+    [
+     4,
+     "Articulus IV.",
+     "Passus sub Pontio Pilato, crucifixus, mortuus et sepultus.",
+     18
+    ],
+    [
+     5,
+     "Articulus V.",
+     "Descendit ad inferos, tertia die resurrexit a mortuis.",
+     24
+    ],
+    [
+     6,
+     "Articulus VI.",
+     "Ascendit ad caelos, sedet ad dexteram Dei Patris Omnipotentis.",
+     14
+    ],
+    [
+     7,
+     "Articulus VII.",
+     "Inde venturus est judicare vivos et mortuos.",
+     20
+    ],
+    [
+     8,
+     "Articulus VIII.",
+     "Credo in Spiritum sanctum.",
+     15
+    ],
+    [
+     9,
+     "Articulus IX.",
+     "Sanctam Ecclesiam catholicam.",
+     17
+    ],
+    [
+     10,
+     "Articulus X.",
+     "Sanctorum communionem, remissionem peccatorum.",
+     15
+    ],
+    [
+     11,
+     "Articulus XI.",
+     "Carnis resurrectionem.",
+     18
+    ],
+    [
+     12,
+     "Articulus XII.",
+     "Vitam aeternam. Amen.",
+     15
+    ]
+   ]
   }
  ]
 }
