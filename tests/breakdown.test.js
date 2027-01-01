@@ -259,3 +259,30 @@ test("a note that leans on endings shows them: each word, its ending and what it
   assert.deepStrictEqual(B.noteForms("The ending of *voce*.", c, words, form, seen), []);
   assert.match(B.formsHTML([{ w: "voce", end: "e", says: "x" }]), /voc<span class="end">e<\/span>/);
 });
+
+// A note and the endings table under it must say the same. Each of these once named a case its table did not show:
+// [book, verse, the word, the case the note names]
+const CASES = [
+  ["lc", "3:8", "Abrahæ", "dative"], ["lc", "12:19", "Anima", "vocative"], ["lc", "14:6", "illi", "dative"], ["lc", "17:13", "Iesu", "vocative"], ["lc", "23:54", "parasceves", "genitive"],
+  ["mc", "3:27", "fortis", "genitive"], ["mc", "10:24", "Filioli", "vocative"], ["mc", "10:25", "acus", "genitive"],
+  ["mt", "1:20", "fili", "vocative"], ["mt", "7:5", "Hypocrita", "vocative"], ["mt", "11:16", "pueris", "dative"], ["mt", "20:8", "vineæ", "genitive"], ["mt", "22:19", "census", "genitive"], ["mt", "26:42", "Pater", "vocative"], ["mt", "26:42", "mi", "vocative"],
+];
+test("a Gospel note that names a case has it in its endings table", () => {
+  const H = require("../tools/breakdown/harness.js"), P = require("../popup.js"), S = require("../sentence.js"), M = require("../marks.js");
+  M.setEngine(H.en); P.setEngine(H.en);
+  const json = (f) => JSON.parse(fs.readFileSync(path.join(T.ROOT, f), "utf8"));
+  const rowsOf = (book, k) => {
+    const [c, v] = k.split(":"), { words, punct } = H.paraWords(json(`bible/${book}.json`).ch[c - 1].find((x) => String(x[0]) === v)[1]);
+    const s = S.read(H.en, { words, punct, pieces: json(`bible/parse/${book}.json`)[k], tags: H.tagsFor("bible", book)[k] });
+    const form = (i, want, gender) => P.form(words[i], s.popup(i), want, gender);
+    return json(`bible/breakdown/${book}.json`)[k].flatMap((x) => x.clauses).flatMap((c) => { const seen = new Set(); return (c.notes || []).flatMap((t) => B.noteForms(t, c, words, form, seen)); });
+  };
+  const bad = [];
+  for (const [book, k, w, name] of CASES) {
+    const rows = rowsOf(book, k).filter((r) => r.w === w);
+    if (!rows.some((r) => r.says.includes(`(${name})`))) bad.push(`${book} ${k} ${w}: the note says ${name}, the table ${rows.map((r) => r.says).join(" | ") || "nothing"}`);
+  }
+  // "of the household": the dictionary has no such form of familia, so the table leaves the word out
+  if (rowsOf("mt", "10:25").some((r) => r.w === "familias")) bad.push("mt 10:25 familias: a row that says another case than the note");
+  assert.ok(!bad.length, bad.join("\n"));
+});

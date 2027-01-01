@@ -478,3 +478,25 @@ for (const [form, english] of [
     assert.strictEqual(first(form).english, english);
   });
 }
+
+// The note on a word's endings is for a reader who knows no grammar words (grammar.js declInfo): what it looks like
+// first, and a grammar name only after what it means
+test("a word page's note on the endings is in plain words", () => {
+  const G = require(path.join(ROOT, "grammar.js"));
+  const note = (w) => { const r = L.groupResults(en.analyze(w))[0].items.slice().sort((a, b) => b.score - a.score)[0]; return G.declInfo(en, r.e, r.x); };
+  const says = { civis: /^3rd declension: .*its “of” form, civis\. .*-ium instead of -um/, templum: /“it” word \(neuter\)/, mari: /“it” word/, omnibus: /^Describing word, 3rd declension: It always uses 3rd declension endings/, bonam: /^Describing word, 1st and 2nd declension: Its ending changes to match/, sanctissimus: /^The “most …” or “very …” form \(superlative\)/, Andreas: /^1st declension, from Greek/, Abraham: /^It never changes/ };
+  for (const [w, re] of Object.entries(says)) {
+    const d = note(w), all = `${d.name}: ${d.text}`;
+    assert.match(all, re, w);
+    assert.doesNotMatch(all, /consonant stem|genitive plural|ablative singular|-er type|Greek type/, w);
+    // "i-stem" is what grammar books say: it never stands without the explanation before it
+    if (/i-stem/.test(all)) assert.match(all, /extra i.*i-stem|i-stem”, because of the extra i/, w);
+  }
+});
+
+test("a word page says in plain words what the word looked up can be", () => {
+  const line = (w) => { const r = L.groupResults(en.analyze(w))[0].items.slice().sort((a, b) => b.score - a.score)[0]; return /<p class="hitsum">.*?<\/p>/.exec(L.tableHTML(r.e, Engine.norm(w), w))[0].replace(/<[^>]+>/g, ""); };
+  assert.strictEqual(line("eum"), "eum is the object form (accusative) with a “he” word, for one.");
+  assert.strictEqual(line("rosae"), "rosae can be, for one, the “of” form (genitive) or the “to, for” form (dative); for several, the subject form (nominative) or the form for calling someone (vocative).");
+  assert.match(line("civis"), /^civis can be, for one, the subject form/, "spelled as the reader typed it");
+});
