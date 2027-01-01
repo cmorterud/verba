@@ -827,7 +827,8 @@
         if (e.a.kind === "TO_BE" || (!ppp && e.stems[3] && e.stems[3] !== "zzz")) ppp = gx({ pos: "VPAR", tense: "FUT", voice: "ACTIVE", case: "NOM", num: "S", gender: "M" }) || ppp;
         [p1, inf, perf, dep && ppp ? { text: ppp.text + " sum", x: ppp.x } : ppp].forEach((f) => f && parts.push(f));
         if (e.a.kind === "TO_BE" && e.stems[0] === "s") return { text: "sum, esse, fui, futurus", forms: parts, note: "irregular verb" };
-        const conj = { 1: "1st conjugation", 2: "2nd conjugation", 3: "3rd conjugation", 4: "4th conjugation", 5: "irregular", 6: "irregular", 7: "irregular", 8: "irregular", 9: "" }[e.a.which] || "";
+        // Whitaker files the 4th conjugation (audio, audire) under the 3rd, as its variant 4
+        const conj = e.a.which === "3" && e.a.var === "4" ? "4th conjugation" : { 1: "1st conjugation", 2: "2nd conjugation", 3: "3rd conjugation", 4: "4th conjugation", 5: "irregular", 6: "irregular", 7: "irregular", 8: "irregular", 9: "" }[e.a.which] || "";
         const kind = { DEP: "deponent", SEMIDEP: "semi-deponent", IMPERS: "impersonal", INTRANS: "intransitive", TRANS: "transitive", TO_BEING: "compound of esse", PERFDEF: "perfect forms only" }[e.a.kind];
         return { text: joined(parts) || e.stems[0], forms: parts, note: ["verb", conj, kind].filter(Boolean).join(", ") };
       }

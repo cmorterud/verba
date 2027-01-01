@@ -132,7 +132,7 @@ for (const [rel, paras, marker] of expected) {
 const known = new Set(expected.map((e) => SITE + e[0]));
 
 // ---------- every other page in the sitemap: word pages and lists ----------
-let words = 0;
+let words = 0, withVerses = 0;
 for (const u of locs) {
   if (known.has(u)) continue;
   const rel = u.slice(SITE.length);
@@ -141,11 +141,16 @@ for (const u of locs) {
   checkPage(rel, html);
   if (/^word\/[a-z0-9-]+\/$/.test(rel)) {
     words++;
+    if (html.includes('<section class="wverses">')) withVerses++;
     if (!/<div id="out"[^>]*><section class="word"><article class="card">/.test(html)) fail(`${rel}: the lookup isn't drawn`);
   } else if (!/^(bible|confessions|prayers|talks|summa|scg|words)\/([a-z0-9-]+\/)?$/.test(rel)) fail(`the sitemap lists ${rel}, which is no kind of page the site has`);
 }
 if (words < MIN_WORD_PAGES) fail(`only ${words} word pages (at least ${MIN_WORD_PAGES} expected)`);
-for (const w of ["deus", "gratia", "sum", "amo", "verbum"]) if (!inMap(`word/${w}/`)) fail(`no page for the word ${w}`);
+for (const w of ["deus", "gratia", "sum", "amo", "verbum", "venit", "vobis", "auditis"]) if (!inMap(`word/${w}/`)) fail(`no page for the word ${w}`);
+// named as people write them: the address with u for v, which a page once had, only leads on
+if (inMap("word/uenit/") || !exists("word/uenit/") || !read("word/uenit/").includes(`http-equiv="refresh" content="0; url=${SITE}word/venit/"`)) fail("word/uenit/ doesn't lead on to word/venit/");
+if (!read("word/audio/").includes('href="word/auditis/"')) fail("the forms of audio don't link to their own pages");
+if (withVerses < words / 2) fail(`only ${withVerses} of ${words} word pages show a verse`);
 
 // ---------- links inside the site ----------
 for (const [u, from] of linkTargets) {

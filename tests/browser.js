@@ -682,6 +682,18 @@ async function main() {
     assert(await pg.locator("#out table").count() >= 1, "no table of forms");
   });
 
+  await check("word page: word/auditis/ keeps its verses and links once the app has loaded, until another word is looked up", async (pg) => {
+    await pg.goto(BASE + "word/auditis/");
+    await pg.waitForFunction(() => document.getElementById("status").textContent.trim() === "");
+    await pg.click("#out .chip");
+    await pg.waitForSelector(".topts"); // the labels' explanations work, so the dictionary is in
+    await pg.keyboard.press("Escape");
+    assert(await pg.locator("#out .wverses .wven").count() > 0, "no verses");
+    assert(await pg.locator('#out .lead a[href="word/audio/"]').count() === 1, "no link to audio");
+    await pg.click('#out .wverses [lang="la"] a >> nth=0');
+    await pg.waitForFunction(() => !document.querySelector("#out .wverses") && document.querySelector("#out .card"));
+  });
+
   await check("word list: a card shows, flips to its meaning and moves on", async (pg) => {
     await pg.goto(BASE);
     await pg.click('.tabs [data-view="cards"]');
