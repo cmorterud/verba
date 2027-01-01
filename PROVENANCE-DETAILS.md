@@ -544,6 +544,11 @@ wrote the list from what the two Summas print; no edition's index was copied. Ab
 - **Checks.** In about 4,900 places a writer is named just before the title. All agree with the list but six, and those six were read: in five Aquinas names
   the writer he believed in, and in one the name belongs to another point. The Bible references were compared with those `tools/quotes/find.js` reads by
   its own rules: the 6,000 and more that both find all agree (`tests/references.test.js`). Claude also read 490 places, two or three for every book, and found none wrong.
+- **The talks.** Their print (Parma, 1865) spells with J and uses ordinary numbers: "Jac. 1, 6" is James, chapter 1, verse 6. So `find()` reads them in a mode of
+  its own, and what it says of the Summas is the same with or without it. 530 references are matched, those with the name in full before a number included ("Oseae 2, 20").
+  Each was compared with the Bible verse whose words stand beside it, by program, and Claude read those the program could not settle. 31 name the wrong place ("Joan. 1" for 1 John 2:1), and Claude
+  checked each of these on the page image: the book prints it so. They are listed in `SLIPS`, and the popup gives what is printed and where the words are. The text itself is left as
+  printed. In four more the verse is right but has another number in our Bible (Psalm 115), so the popup names only the chapter.
 - **Left out.** A title the scan misread (*Efhic.*, *Melaphys.*) is not matched. The cure is to correct the text.
 
 ## What a word is doing in its sentence

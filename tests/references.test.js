@@ -13,15 +13,15 @@ const memo = new Map();
 const known = (w) => { if (!memo.has(w)) memo.set(w, en.analyze(w).length > 0); return memo.get(w); };
 
 // "book by writer, part": what find() says of the shortened word `w`
-function said(text, w) {
-  const r = R.find(text, known).find((x) => text.slice(x.at, x.end) === w);
-  return r ? [r.title, r.by || (r.maybe && r.maybe.join("/")) || "-", r.chapter || (r.part && r.part.join(" ")) || "-"].join(" | ") : null;
+function said(text, w, talks) {
+  const r = R.find(text, known, talks).find((x) => text.slice(x.at, x.end) === w);
+  return r ? [r.title, r.by || (r.maybe && r.maybe.join("/")) || "-", (r.chapter && r.verse ? r.chapter + ":" + r.verse : r.chapter) || (r.part && r.part.join(" ")) || "-"].join(" | ") : null;
 }
 // the popup of a word as the reader of `text` ("summa", else a text without Aquinas's books) gets it
-function popup(text, w, own = "aquinas") {
+function popup(text, w, own = "aquinas", talks = false) {
   const m = [...text.matchAll(/(\p{L}+)([^\p{L}]*)/gu)], words = m.map((x) => x[1]), after = m.map((x) => x[2]);
   const punct = after.map((a) => (/[.;:?!]/.test(a) ? "." : /,/.test(a) ? "," : ""));
-  const s = Sentence.read(en, { words, punct, after, markTags: true, own }), i = words.indexOf(w);
+  const s = Sentence.read(en, { words, punct, after, markTags: true, own, talks }), i = words.indexOf(w);
   return { html: Popup.popHTML(w, s.popup(i), true), mark: s.mark(i), meaning: Popup.meaning(w, s.popup(i)), form: Popup.form(w, s.popup(i)) };
 }
 const plain = (h) => h.replace(/<[^>]+>/g, " ").replace(/&#39;/g, "'").replace(/\s+/g, " ");
@@ -92,7 +92,7 @@ test("the popup names the book in Aquinas, and only there", () => {
 
 test("the list of the Bible's books is the site's", () => {
   const books = new Map(require("../bible/books.json").map((b) => [b.id, b]));
-  for (const [ids] of R.BIBLE) for (const [id, chapters] of Object.entries(ids)) assert.deepStrictEqual([R.NAMES[id], chapters], [books.get(id).en, books.get(id).chapters], id);
+  for (const [ids] of [...R.BIBLE, ...R.TALKS_BOOKS]) for (const [id, chapters] of Object.entries(ids)) assert.deepStrictEqual([R.NAMES[id], chapters], [books.get(id).en, books.get(id).chapters], id);
   for (const [, title, by] of R.WORKS) for (const k of [].concat(by ? (by.usual ? [by.usual, ...by.or] : by) : [])) assert.ok(R.PEOPLE[k], `${title}: ${k}`);
 });
 
@@ -121,4 +121,59 @@ test("the two Summas: nearly every short title is known, and each agrees with wh
   assert.ok(missed < 20, `${missed} missed`);
   assert.ok(cited > 6000, `${cited} compared`);
   assert.deepStrictEqual(differ, []);
+});
+
+test("the talks print J and ordinary numbers", () => {
+  for (const [text, w, want] of [
+    ["dicitur enim Jac. 1, 6: “Postulet autem in fide", "Jac", "James | - | 1:6"],
+    ["ideo dicitur Jacob. 1, 2: “Omne gaudium", "Jacob", "James | - | 1:2"],
+    ["Joan. 6, 55: “Qui manducat", "Joan", "John | - | 6:55"],
+    ["assimilamur Deo. 1 Joan. 3, 2: “Cum apparuerit", "Joan", "1 John | - | 3:2"],
+    ["dicit Apostolus 1 Corinth. 7, virgines", "Corinth", "1 Corinthians | - | 7"],
+    ["sicut dicit Apostolus 1 ad Tim. 6, 4: “Superbus est", "Tim", "1 Timothy | - | 6:4"],
+    ["Ps. 117, 26: “Benedictus", "Ps", "Psalms | - | 117:26"],
+    ["Marc. ult., 16: “Qui crediderit", "Marc", "Mark | - | 16:16"],
+    ["Primo honorem. Mal. 1, 6: “Si ego", "Mal", "Malachi | - | 1:6"],
+    ["Apostolus Phil. 3, 19: “Quorum", "Phil", "Philippians | - | 3:19"],
+    ["dixerunt Angeli Actor. 1, 11: “Hic Jesus", "Actor", "Acts | - | 1:11"],
+    // names in full, which the dictionary alone would take for other words
+    ["matrimonium cum Deo: Oseae 2, 20: “Sponsabo", "Oseae", "Hosea | - | 2:20"],
+    ["Job 25, 3: “Numquid", "Job", "Job | - | 25:3"],
+    ["Augustinus in 22 de Civit. Dei: “Videbimus", "Civit", "The City of God | augustine | book 22"],
+  ]) assert.strictEqual(said(text, w, true), want, text);
+  // a name with no number after it is a word like any other
+  for (const [text, w] of [["tentavit Deus Abraham, et Job. Et ideo", "Job"], ["benedixit Jacob. Et", "Jacob"]]) assert.strictEqual(said(text, w, true), null, text);
+  const p = plain(popup("dicitur enim Jac. 1, 6: “Postulet autem in fide", "Jac", "aquinas", true).html);
+  assert.match(p, /“James, chapter 1, verse 6” A letter in the Bible\. Jac\. is short for Jacobi , “James”.*Read James 1 /);
+  assert.doesNotMatch(p, /throw|printed page/);
+  assert.match(plain(popup("Psalm. 103, 4: “Qui facit", "Psalm", "aquinas", true).html), /“Psalm 103, verse 4”.*Read Psalm 103 /);
+  assert.match(plain(popup("de quo dicitur Joan. 1: “Advocatum habemus", "Joan", "aquinas", true).html), /“1 John, chapter 2, verse 1” .*The printed page says Joan\. 1 \. But these words are in 1 John 2:1\./);
+  assert.match(plain(popup("Ideo 3 Paral. 29, 14: “Omnia tua sunt", "Paral", "aquinas", true).html), /The printed page says 3 Paral\. 29, 14 \. But these words are in 1 Chronicles 29:14\./);
+});
+
+test("the talks: every short title is known, and the words beside it are in the verse it names", () => {
+  const SHORT = /(?<!\p{L})(\p{Lu}\p{L}{1,9})\.(?= (?:\d|ult\b))/gu;
+  const stems = (t) => (t.toLowerCase().replace(/j/g, "i").replace(/[æ]/g, "ae").replace(/[œ]/g, "oe").match(/\p{L}{3,}/gu) || []).map((w) => w.slice(0, 4));
+  const bible = new Map(), chapter = (id, c) => { if (!bible.has(id)) bible.set(id, require(`../bible/${id}.json`).ch); return new Map(bible.get(id)[c - 1]); };
+  const missed = [], off = [], used = new Set();
+  let n = 0, compared = 0;
+  for (const b of T.load("talks").books) for (const p of b.paras) {
+    const refs = R.find(p.t, known, true), at = new Set(refs.map((r) => r.at));
+    n += refs.length;
+    for (const m of p.t.matchAll(SHORT)) if (!at.has(m.index) && !["Deo", "Epist"].includes(m[1])) missed.push(`${b.id} ${p.k}: ${m[0]}`);
+    for (const r of refs) {
+      const slip = R.SLIPS.find(([s]) => p.t.startsWith(s, r.at));
+      if (slip) used.add(slip[0]);
+      const q = /^[.,\d\sa-z)]*: “([^”]+)/u.exec(p.t.slice(r.end));
+      if (!r.book || !r.verse || !q) continue;
+      const ch = chapter(r.book, r.chapter), want = stems(q[1]).slice(0, 12), have = new Set(stems([0, 1, 2].map((k) => ch.get(r.verse + k) || "").join(" ")));
+      compared++;
+      if (want.filter((w) => have.has(w)).length < want.length * 0.34) off.push(`${b.id} ${p.k}: ${p.t.slice(r.at, r.end + 50)} -> ${r.book} ${r.chapter}:${r.verse}`);
+    }
+  }
+  assert.deepStrictEqual(missed, []);
+  assert.deepStrictEqual(R.SLIPS.filter(([s]) => !used.has(s)), []);
+  assert.deepStrictEqual(off, []);
+  assert.ok(n > 500, `${n} found`);
+  assert.ok(compared > 380, `${compared} compared`);
 });

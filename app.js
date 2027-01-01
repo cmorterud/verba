@@ -493,7 +493,7 @@ function sentenceOf(el) {
   let c = sentences.get(para);
   if (!c || c.pieces !== pieces || c.tags !== tags) {
     const { words, punct, gap, after } = paraWords(para);
-    c = { pieces, tags, s: VerbaSentence.read(en, { words, punct, gap, after, pieces, tags, markTags: ["summa", "scg", "prayers", "talks"].includes(at.text), own: ["summa", "scg", "talks"].includes(at.text) ? "aquinas" : undefined }) };
+    c = { pieces, tags, s: VerbaSentence.read(en, { words, punct, gap, after, pieces, tags, markTags: ["summa", "scg", "prayers", "talks"].includes(at.text), own: ["summa", "scg", "talks"].includes(at.text) ? "aquinas" : undefined, talks: at.text === "talks" }) };
     sentences.set(para, c);
   }
   return { s: c.s, at, words: [...para.querySelectorAll(".w")] };
