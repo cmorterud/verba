@@ -11,7 +11,8 @@
 //     never     dictionary words Aquinas doesn't use, left out where another word has the same form ("malus" is
 //               "bad", never "a mast")
 //     forms     { "<form>": "<dictionary form>|<part of speech>" }: a form that is always this word in Aquinas
-//     short     { "<form>": meaning }: abbreviations in his references ("Sap." is the book of Wisdom)
+//     short     { "<form>": meaning }: the other short forms in his references ("dist.", "ult."). Shortened
+//               titles of books are references.js's; those here are for where the scan spoiled what stands around one
 (function (root) {
   "use strict";
   const norm = (root.LatinEngine || require("./engine.js")).norm;

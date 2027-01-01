@@ -137,20 +137,33 @@
   function noteForms(note, c, words, form, seen) {
     if (!form || !LEANS.test(note)) return [];
     const chunks = [...note.matchAll(/\*([^*]+)\*/g)].map((m) => ({ t: m[1], a: m.index, b: m.index + m[0].length, want: "" }));
-    // a case the note names is about the Latin nearest to it, in the same sentence if there is any: the note knows the sentence better
-    // than the dictionary does ("with fire", not "to fire")
+    // a case the note names is about the Latin nearest to it that can be that case, in the same sentence if there is any: the note knows
+    // the sentence better than the dictionary does ("with fire", not "to fire"). "*fortis* … is genitive and goes with *vasa*": vasa can't be, so fortis is
+    const place = (w) => c.w.filter((k) => low(words[k]) === low(w)), can = (w, k, any) => place(w).some((i) => { const f = form(i, k); return f && (any || !f.other) && f.cases.includes(k); });
+    const wordsIn = (x) => x.t.match(/\p{L}+/gu) || [], isEnd = (x) => x.t[0] === "-", wrong = new Set();
     for (const m of note.matchAll(/\b(nominative|genitive|dative|accusative|ablative|vocative|locative)\b/gi)) {
+      const from = Math.max(...[...note.slice(0, m.index).matchAll(/[.;?!]\s/g)].map((x) => x.index), 0), here = note.slice(from, m.index), all = here + note.slice(m.index).split(/[.;?!]\s/)[0];
+      // a case the word is not in: "not the usual accusative", "with the ablative it would mean"
+      if (/\b(?:no|not|isn[’']t)\b(?: \w+){0,3} (?:\[\[)?$/.test(here) || /\b(?:would|could|might) /.test(all)) continue;
+      const k = Object.keys(CASE_W).find((k) => CASE_W[k] === m[1].toLowerCase());
       const far = (x) => { const gap = x.b <= m.index ? note.slice(x.b, m.index) : note.slice(m.index, x.a); return gap.length + (/[.;?!]\s/.test(gap) ? 300 : 0); };
-      const near = chunks.slice().sort((x, y) => far(x) - far(y))[0];
-      if (near && !near.want) near.want = Object.keys(CASE_W).find((k) => CASE_W[k] === m[1].toLowerCase());
+      // (an ending, *-es*, is the ending of the word before it, and only that word is meant)
+      const owner = (x) => { const y = chunks.filter((y) => y.a < x.a && !isEnd(y) && wordsIn(y).some((w) => low(w).endsWith(low(x.t.slice(1))))).pop(); if (y && wordsIn(y).length > 1) y.only = low(x.t.slice(1)); return y || x; };
+      const near = [...new Set(chunks.slice().sort((x, y) => far(x) - far(y)).map((x) => (isEnd(x) ? owner(x) : x)))].filter((x) => wordsIn(x).some((w) => place(w).some((i) => form(i) || form(i, k))));
+      if (!near.length || near[0].want) continue;
+      const x = near.find((y) => y.want || wordsIn(y).some((w) => can(w, k))) || near.find((y) => wordsIn(y).some((w) => can(w, k, true)));
+      // (who is called, is called by every word of the name: "*Pater mi* … *mi* is the form of …")
+      if (x && !x.want) { for (const y of chunks) if (!y.want && (y === x || (k === "VOC" && wordsIn(x).every((w) => wordsIn(y).includes(w))))) y.want = k; }
+      // the dictionary doesn't know this form as that case (pater familias): better no row than one that says something else
+      else if (!x && far(near[0]) < 300) for (const w of wordsIn(near[0])) wrong.add(low(w));
     }
     const rows = [], fixed = /\b(?:never|not|n[’']t) changes?\b/.test(note), at = new Set();
     for (const x of chunks) for (const w of x.t.match(/\p{L}+/gu) || []) {
       const i = c.w.find((k) => low(words[k]) === low(w) && !at.has(k)), old = rows.find((r) => low(r.w) === low(w));
       if (i === undefined) { if (old && x.want) Object.assign(old, form(old.i, x.want)); continue; }
       at.add(i);
-      const f = form(i, x.want);
-      if (f && !(fixed && f.end === "")) rows.push({ i, w: words[i], from: x, ...f });
+      const f = form(i, x.only && !low(w).endsWith(x.only) ? "" : x.want);
+      if (f && !(wrong.has(low(w)) && f.cases.length) && !(fixed && f.end === "")) rows.push({ i, w: words[i], from: x, ...f });
     }
     // words that belong together have the same case: where one of them leaves two open, the other settles it
     const cased = rows.filter((x) => x.cases.length);
@@ -167,8 +180,11 @@
       if (g.length === 1) for (const y of [x, day]) Object.assign(y, form(y.i, y.cases.length === 1 ? y.cases[0] : "", g));
     }
     if (/\bmatch/i.test(note) && cased.length > 1 && new Set(cased.map((x) => x.cases.join())).size > 1) {
-      const both = ["ABL", "ACC", "GEN", "NOM", "DAT", "VOC"].map((k) => cased.map((x) => form(x.i, k))).find((l) => l.every((f, n) => f && f.cases.length === 1 && f.cases[0] === l[0].cases[0]));
+      // the case the note names is the one they share; where it names none, the first one they all can have
+      const said = [...new Set(cased.filter((x) => x.from.want && x.cases.join() === x.from.want).map((x) => x.from.want))];
+      const both = said.length ? null : ["ABL", "ACC", "GEN", "NOM", "DAT", "VOC"].map((k) => cased.map((x) => form(x.i, k))).find((l) => l.every((f) => f && f.cases.length === 1 && f.cases[0] === l[0].cases[0]));
       if (both) cased.forEach((x, k) => Object.assign(x, both[k]));
+      else if (said.length === 1) for (const x of cased) { const f = form(x.i, said[0]); if (!x.from.want && f && !(f.other && f.noun) && f.cases.join() === said[0]) Object.assign(x, f); }
     }
     // "missus est": the row of missus says that est belongs to it
     return rows.filter((x) => !rows.some((y) => y.aux && low(y.aux) === low(x.w)))
@@ -188,6 +204,9 @@
     const ends = new Set(set.map((r) => low(r.end))).size, ns = [...new Set(set.map((r) => r.family.n))].sort(), fams = ns.length;
     const nth = (n) => ["", "1st", "2nd", "3rd", "4th", "5th"][n];
     if (ends === 1 && !set[0].end) return "";
+    // pastor-es, laud-antes: the table cuts an "-ing" word before its -ant-, but both end in -es
+    const tails = set.map((r) => low(r.end).replace(/^[aeu]nt(?=[aeiu])/, "")), short = tails.slice().sort((a, b) => a.length - b.length)[0];
+    if (ends > 1 && fams === 1 && ns[0] === 3 && short && tails.every((t) => t.endsWith(short))) return `${set.length > 2 ? "All" : "Both"} end in -\u2060${esc(short)}, because ${set.length > 2 ? "all" : "both"} use 3rd declension endings.`;
     if (ends === 1) return fams === 1 ? "The endings look the same because the words use the same declension’s endings." : `The ${ns.slice(0, -1).map(nth).join(", ")} and ${nth(ns[fams - 1])} declensions are different families, but they have the same ending here: -\u2060${esc(low(set[0].end))}.`;
     if (fams > 1) return "The endings look different because they come from different declensions. The words still match.";
     // omnis homo, omni carne; puer bonus
@@ -200,7 +219,7 @@
     if (!rows.length) return "";
     const why = endsWhy(rows);
     const told = new Set();
-    const fam = (r) => { if (!r.family) return ""; const t = r.family.says, key = r.family.verb ? "conjugation" : "declension", m = /(1st and 2nd|\d..) (declension|conjugation)/.exec(t)[0], s = told.has(key) ? esc(t) : esc(t).replace(m, () => term(m, key)); told.add(key); return `<small>${s}</small>`; };
+    const fam = (r) => { if (!r.family) return ""; const t = r.family.says, key = r.family.verb ? "conjugation" : "declension", m = (/(1st and 2nd|\d..) (declension|conjugation)/.exec(t) || [""])[0], s = !m || told.has(key) ? esc(t) : esc(t).replace(m, () => term(m, key)); if (m) told.add(key); return `<small>${s}</small>`; };
     return `<table class="wforms"><thead><tr><th scope="col">Word and ending</th><th scope="col">What it tells you</th></tr></thead><tbody>` + rows.map((x) => {
       const cut = x.end && x.w.endsWith(x.end) ? x.w.length - x.end.length : x.w.length;
       return `<tr><th scope="row" lang="la">${esc(x.w.slice(0, cut))}${cut < x.w.length ? `<span class="end">${esc(x.w.slice(cut))}</span>` : ""}<small lang="en">${esc(endOf(x))}</small></th><td>${esc(x.says)}${fam(x)}</td></tr>`;

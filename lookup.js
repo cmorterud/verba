@@ -129,13 +129,13 @@
     // the heading is the first form; the line under it says what each of the forms means
     const several = !r.u && L.headForms(hw, E, en).length > 1;
     const formsLine = several ? `<p class="hforms">Dictionary forms: ${formsHTML(hw, E, true)}</p>` : "";
-    const declLine = di ? `<p class="decl"><b>${esc(di.name)}.</b> ${esc(di.text)}${di.link ? ` <a href="${routeURL(di.link)}">See the chart</a>` : ""}</p>` : "";
+    const declLine = di ? `<p class="decl"><b>${esc(di.name)}.</b> ${esc(di.text).replace(/(^|[\s“(])-(?=\p{L})/gu, "$1-\u2060")}${di.link ? ` <a href="${routeURL(di.link)}">See the chart</a>` : ""}${di.lesson ? ` · <a href="lessons/${di.lesson}/">${di.lesson === "declensions" ? "What is a declension?" : "Lesson: two kinds of describing word"}</a>` : ""}</p>` : "";
     return `<article class="card">
       <div class="top">${norm(hw.text.split(/[ ,/]/)[0]) !== norm(word) ? `<span class="posn">from</span>` : ""}<h2 class="hw" lang="la">${esc(several ? hw.forms[0].text : hw.text)}</h2>${hw.note ? `<span class="posn">${esc(hw.note)}</span>` : ""}${badges(f)}</div>
       ${formsLine}
       ${g.fam ? sensesHTML(g.fam) : `<p class="mean">${esc(cleanMean(mean))}</p>`}
       ${declLine}
-      ${openChart ? `<details class="forms" open data-done="1" data-e="${E.id}"><summary>All forms of ${esc(hw.text.split(",")[0])}</summary><div>${tableHTML(E, hitForms)}</div></details>` : ""}
+      ${openChart ? `<details class="forms" open data-done="1" data-e="${E.id}"><summary>All forms of ${esc(hw.text.split(",")[0])}</summary><div>${tableHTML(E, hitForms, word)}</div></details>` : ""}
       ${items.map((it, i) => parseHTML(word, it, i === 0 && gi < 2)).join("")}
       ${canTable && !openChart ? `<details class="forms" data-e="${E.id}" data-w="${esc(hitForms)}"><summary>Show all forms</summary><div></div></details>` : ""}
     </article>`;
@@ -153,13 +153,32 @@
   }
 
   const COLNAME = { "Masc.": "masculine", "Fem.": "feminine", "Neut.": "neuter", Singular: "singular", Plural: "plural" };
+  const FORM_NAME = { NOM: "the subject form (nominative)", GEN: "the “of” form (genitive)", DAT: "the “to, for” form (dative)", ACC: "the object form (accusative)", ABL: "the “by, with, from, in” form (ablative)", VOC: "the form for calling someone (vocative)", LOC: "the “at” form, for a place (locative)" };
+  const WITH = { "Masc.": "“he”", "Fem.": "“she”", "Neut.": "“it”" };
+  const orList = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " or " + a[a.length - 1] : a[0] || "");
+  // What the highlighted word can be, in plain words: "can be, for one, the “of” form (genitive); for several, the subject form (nominative)"
+  function hitsSay(hits) {
+    const can = hits.length > 1 ? "can be" : "is";
+    if (!hits.every((h) => h.c && h.num)) return `${can} ${esc(orList(hits.map((h) => (h.c || / form$/.test(h.label) ? "the " : "") + h.label)))}`;
+    let n = 0;
+    const nums = [["singular", "for one"], ["plural", "for several"]].map(([k, name]) => {
+      const by = new Map();
+      for (const h of hits) if (h.num === k) by.set(h.c, [...(by.get(h.c) || []), h.g]);
+      const list = [...by].map(([c, g]) => FORM_NAME[c] + (g[0] && g.length < 3 ? ` with ${g[0] === "“it”" ? "an" : "a"} ${orList(g)} word` : ""));
+      n += list.length;
+      return list.length ? [name, esc(orList(list))] : null;
+    }).filter(Boolean);
+    return n === 1 ? `is ${nums[0][1]}, ${nums[0][0]}` : "can be, " + nums.map((x) => x.join(", ")).join("; ");
+  }
   // w: the form to highlight (normalized); may be a "|"-separated list of forms
-  function tableHTML(e, w) {
+  // word: the word as the reader typed it, if it is one of those forms
+  function tableHTML(e, w, word) {
     const secs = en.table(e);
     if (!secs.length) return `<p class="note">No table available for this word.</p>`;
     const targets = new Set(String(w || "").split("|").filter(Boolean));
     const nominal = ["N", "ADJ", "PRON", "PACK", "NUM"].includes(e.pos);
     const hits = [];
+    let as = ""; // the word as the table spells it
     const html = secs.map((s) => {
       const sec = /^(Singular|Plural)$/.test(s.title) ? s.title.toLowerCase() : "";
       return `<h4>${esc(s.title)}</h4><div class="scroll"><table class="ftab"><thead><tr>${s.cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.rows.map((row) => {
@@ -170,16 +189,13 @@
             ? [rowName.toLowerCase(), sec || (COLNAME[colName] || colName.toLowerCase()), sec ? COLNAME[colName] || colName.toLowerCase() : ""].filter(Boolean).join(" ")
             : [s.title.trim(), rowName, colName].filter(Boolean).join(", ");
           const hit = (vs || []).some((v) => targets.has(norm(v.s + v.e + (v.t || ""))) || targets.has(norm(v.s + v.e)));
-          if (hit) hits.push(label);
+          if (hit) { hits.push({ label, c: FORM_NAME[row[0]] ? row[0] : "", num: sec || (COLNAME[colName] || ""), g: sec ? WITH[colName] || "" : "" }); as = as || vs.map((v) => v.s + v.e + (v.t || "")).find((t) => targets.has(norm(t))) || ""; }
           const inner = vs && vs.length ? vs.map((v) => `<a class="cellw" href="${wordHref(v.s + v.e + (v.t || ""))}" data-w="${esc(v.s + v.e + (v.t || ""))}">${esc(v.s)}${v.e ? `<span class="end">${esc(v.e)}</span>` : ""}${esc(v.t || "")}</a>`).join(" / ") : "—";
           return `<td${hit ? ' class="hit"' : ""} title="${esc(label)}">${inner}</td>`;
         }).join("")}</tr>`;
       }).join("")}</tbody></table></div>`;
     }).join("");
-    const shown = [...targets][0] || "";
-    const sumLine = hits.length
-      ? `<p class="hitsum"><span class="hitkey"></span><b>${esc(shown)}</b> ${hits.length === 1 ? "is" : "can be"} ${esc(hits.length > 1 ? hits.slice(0, -1).join(", ") + " or " + hits[hits.length - 1] : hits[0])}.</p>`
-      : "";
+    const sumLine = hits.length ? `<p class="hitsum"><span class="hitkey"></span><b>${esc(word && targets.has(norm(word)) ? word : as || [...targets][0] || "")}</b> ${hitsSay(hits)}.</p>` : "";
     const key = `<p class="note">Your word is highlighted. The <span class="end">colored letters</span> are the endings. Tap any form to look it up.</p>`;
     return sumLine + html + key;
   }

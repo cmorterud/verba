@@ -489,7 +489,7 @@ second halves of split words, whose first halves were flagged.
 
 "Break down this sentence" in a word's popup takes a sentence apart into its clauses (breakdown.js).
 
-- **Written breakdowns** (`bible/breakdown/`, `scg/breakdown/`, `prayers/breakdown/`, listed in each folder's `index.json`), in the format described at the top of breakdown.js (the site's build cuts the Bible's into one file per chapter), each with a translation and teaching notes. No person has checked them. Those of the Psalms (from December 2026) were written by Claude Opus 5.6, which then read each verse again, clause by clause, against the Latin and compared its subjects, verbs and objects with the machine parse below; no second model read them. `tests/breakdown.test.js` checks that each still fits its sentence.
+- **Written breakdowns** (`bible/breakdown/`, `scg/breakdown/`, `prayers/breakdown/`, listed in each folder's `index.json`), in the format described at the top of breakdown.js (the site's build cuts the Bible's into one file per chapter), each with a translation and teaching notes. No person has checked them. Those of the Psalms (December 2026) and of Genesis outside the Start here chapters (January 2027) were written by Claude Opus 5.6, which then read each verse again, clause by clause, against the Latin and compared its subjects, verbs and objects with the machine parse below; no second model read them. `tests/breakdown.test.js` checks that each still fits its sentence.
   - All 40 chapters of the [Start here](https://verbalatin.org/#start) path and all 13 prayers: written by Claude Sonnet 5.6 from the site's Latin (December 2026). Claude Opus then read every clause against the Latin and listed mistakes, mostly role marks, clause kinds and the order of the English, which were fixed. Claude Sonnet 5.6 then read the whole-sentence translations over. Both readers are AI, so mistakes may remain.
   - The rest of the four Gospels, except Mark 12:25: written verse by verse by Claude Sonnet 5.6, then each read against the Latin and corrected by Claude Opus 5.6 (`tools/batch/walk.sh`, December 2026).
   - John 1:1–18 was written earlier by Claude Haiku, then read through and corrected; the first three sentences of Contra Gentiles I, 1 were written by Claude.
@@ -530,6 +530,21 @@ Each choice was then compared with the English *Summa* beside the Latin: how oft
 new meaning's English, against the old one's. Nearly all matched more often than before (*patet*: "clear" in 27% of its paragraphs,
 "stand" or "open" in 4%). The dictionary's own meanings are still shown after his. No other text on the site uses the list.
 The words and names of his that the dictionary lacked (*praelatus*, *metaphorice*, *Averroes*) are in `tools/corrections.json`.
+
+## The books Aquinas names in short
+
+`references.js` holds the titles he shortens (*Ethic.*, *de Div. Nom.*, *I ad Cor.*), what each stands for and who wrote it. Claude
+wrote the list from what the two Summas print; no edition's index was copied. About 14,200 shortened words are matched (December 2026).
+
+- **Who wrote it.** Several writers have an *On the Trinity* or an *On Duties*. There the popup names the one the sentence names. Where it
+  names none, the popup lists those it could be. The one exception is the *Rhetoric* and the *Topics*: with no name they are taken for Aristotle's.
+  Claude read the fifteen places where the *Rhetoric* has no name and recognized each as his (not looked up in an edition).
+- **Books believed to be someone else's.** The note says who Aquinas thought wrote it, and who is thought to have written it now.
+- **Chapters.** A chapter or book number is shown only if the book has that many. It is the number the text prints, or what the scan read there.
+- **Checks.** In about 4,900 places a writer is named just before the title. All agree with the list but six, and those six were read: in five Aquinas names
+  the writer he believed in, and in one the name belongs to another point. The Bible references were compared with those `tools/quotes/find.js` reads by
+  its own rules: the 6,000 and more that both find all agree (`tests/references.test.js`). Claude also read 490 places, two or three for every book, and found none wrong.
+- **Left out.** A title the scan misread (*Efhic.*, *Melaphys.*) is not matched. The cure is to correct the text.
 
 ## What a word is doing in its sentence
 

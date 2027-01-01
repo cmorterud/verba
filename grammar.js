@@ -11,57 +11,51 @@
     4: "Usually masculine. Nouns ending in -ū are neuter; manus (hand) and domus (house) are feminine.",
     5: "Usually feminine. diēs (day) is usually masculine.",
   };
-  const VAR_NAME = {
-    "2 2": "neuter", "2 3": "-er type", "2 4": "-ius/-ium type", "2 5": "-ius type, like fīlius",
-    "3 1": "consonant stem", "3 2": "consonant stem, neuter", "3 3": "i-stem", "3 4": "i-stem, neuter",
-    "4 2": "neuter",
-  };
+  // What is special about a kind of noun, for a reader who knows no grammar words: what it looks like first, its grammar name last
+  const IT_WORD = "It is an “it” word (neuter). So its subject form and its object form are always the same. ";
   const VAR_NOTE = {
-    "2 1": "When you speak to someone (the vocative), it ends in -e: domine! (master!).",
-    "2 2": "It is neuter, so it looks the same as subject (nominative) and object (accusative). In the plural both end in -a.",
-    "2 3": "Its first form has no -us (puer, ager). Some of these words, like ager, drop the e in the other forms (agrī).",
-    "2 4": "The \"of\" form (genitive singular) is often spelled with one i (-ī) instead of two (-iī).",
-    "2 5": "Two forms end in a single -ī: fīlī! (son!) and fīlī (of the son).",
-    "3 2": "It is neuter, so it looks the same as subject (nominative) and object (accusative). In the plural both end in -a.",
-    "3 3": "It is an \"i-stem\": its \"of\" form in the plural (genitive) ends in -ium instead of -um.",
-    "3 4": "It is a neuter \"i-stem\", so it has an extra i in three places: -ī (ablative singular), -ia (nominative and accusative plural) and -ium (genitive plural).",
-    "4 2": "It is neuter, so it looks the same as subject (nominative) and object (accusative): -ū for one, -ua for several.",
+    "2 1": "When you speak to someone, -us becomes -e: domine! (master!). That form is called the vocative.",
+    "2 2": IT_WORD + "For several, both end in -a.",
+    "2 3": "Its first form has no -us, like puer (boy). Some of these words lose their e in the other forms: ager (field), but agrī (of the field).",
+    "2 4": "Its “of” form for one is often written with one i (-ī) instead of two (-iī).",
+    "2 5": "Two of its forms end in a single -ī: fīlī! (son!) and fīlī (of the son).",
+    "3 2": IT_WORD + "For several, both end in -a.",
+    "3 3": "For several, its “of” form ends in -ium instead of -um, like cīvium (of the citizens). Grammar books call this an “i-stem”, because of the extra i.",
+    "3 4": IT_WORD + "It also has an extra i in some endings: -ī for “by, with, from, in”, -ia for several (subject and object), and -ium for “of” several. Grammar books call this an “i-stem”.",
+    "4 2": IT_WORD + "They end in -ū for one and -ua for several.",
   };
   const CASE_SHORT = { NOM: "subject", GEN: "of", DAT: "to, for", ACC: "object", ABL: "by, with, from", VOC: "speaking to", LOC: "at, in (place)" };
   const CASE_NAME = { NOM: "Nominative", GEN: "Genitive", DAT: "Dative", ACC: "Accusative", ABL: "Ablative", VOC: "Vocative", LOC: "Locative" };
 
   const isGreek = (e) => (e.a.which === "1" && +e.a.var >= 6) || (e.a.which === "2" && +e.a.var >= 6) || (e.a.which === "3" && +e.a.var >= 6);
 
+  // The note on a noun's or an adjective's endings: { name, text, link (its chart), lesson (the lesson on it) }. In plain words, as the
+  // lessons put it: subject form, “of” form, “he” word. A grammar name comes after what it means
   function declInfo(en, e, x) {
     if (e.pos === "ADJ" && x && x.a && (x.a.comp === "COMP" || x.a.comp === "SUPER")) {
       return x.a.comp === "COMP"
-        ? { name: "Comparative adjective (3rd declension)", text: "This is the \"more ___\" form. Masculine and feminine end in -ior (melior). Neuter ends in -ius (melius). Its other endings are 3rd declension.", link: "declensions-adj" }
-        : { name: "Superlative adjective (1st/2nd declension)", text: "This is the \"most ___\" or \"very ___\" form (-issimus, -errimus, -illimus). It takes the same endings as bonus, bona, bonum.", link: "declensions-adj" };
+        ? { name: "The “more …” form (comparative)", text: "With a “he” or “she” word it ends in -ior: melior (better). With an “it” word it ends in -ius: melius. Its other endings are 3rd declension endings.", link: "declensions-adj" }
+        : { name: "The “most …” or “very …” form (superlative)", text: "It often ends in -issimus, -errimus or -illimus. Its endings change the way those of bonus, bona, bonum (good) do.", link: "declensions-adj" };
     }
     if (e.pos === "N") {
       const w = e.a.which;
-      if (!ORD[w]) return { name: "Indeclinable", text: "This word never changes its ending.", link: "" };
-      const key = w + " " + e.a.var;
-      const label = ORD[w] + " declension" + (isGreek(e) ? " (Greek type)" : VAR_NAME[key] ? " (" + VAR_NAME[key] + ")" : "");
+      if (!ORD[w]) return { name: "It never changes", text: "This word has only one form, whatever its job in the sentence. Grammar books call it “indeclinable”.", link: "" };
       const gen = en.formsSplit(e, (x) => x.pos === "N" && x.a.case === "GEN" && x.a.num === "S", 1)[0];
-      let how = "";
-      if (gen) {
-        const genForm = gen.s + gen.e;
-        how = "How to tell: look at the second word of its dictionary form, " + genForm + ". The ending " + GEN_SHOW[w] + " there means " + ORD[w] + " declension.";
-      }
-      const parts = [how, VAR_NOTE[key] || "", isGreek(e) ? "Borrowed from Greek, so some singular forms keep Greek endings. The plural is regular." : ""].filter(Boolean);
-      return { name: label, text: parts.join(" "), link: "declensions-" + w };
+      const genForm = gen ? gen.s + gen.e : "", end = LatinEngine.norm(GEN_SHOW[w]).replace(/^-/, "");
+      const how = genForm && LatinEngine.norm(genForm).endsWith(end) ? `How to tell: look at its “of” form, ${genForm}. It ends in ${GEN_SHOW[w]}, as in every ${ORD[w]} declension word.` : "";
+      const parts = [how, VAR_NOTE[w + " " + e.a.var] || "", isGreek(e) ? "Some of its forms for one keep their Greek endings. Its forms for several are the usual ones." : ""].filter(Boolean);
+      return { name: ORD[w] + " declension" + (isGreek(e) ? ", from Greek" : ""), text: parts.join(" "), link: "declensions-" + w, lesson: "declensions" };
     }
     if (e.pos === "ADJ") {
       const w = e.a.which, v = e.a.var;
-      if (w === "1") return { name: "1st/2nd declension adjective", text: "It changes its ending to match the noun it describes. With a “he” word it uses 2nd declension endings, like dominus. With a “she” word it uses 1st declension endings, like rosa. With an “it” word it uses 2nd declension endings, like bellum.", link: "declensions-adj" };
+      if (w === "1") return { name: "Describing word, 1st and 2nd declension", text: "Its ending changes to match the noun it describes, like bonus (good). With a “he” word it uses 2nd declension endings: bonus. With a “she” word it uses 1st declension endings: bona. With an “it” word it uses 2nd declension endings again: bonum." + (v === "3" || v === "4" ? " Two of its forms for one are different: “of” ends in -īus, and “to, for” ends in -ī." : ""), link: "declensions-adj", lesson: "describing-words" };
       if (w === "3") {
         // how many subject forms it has for one: ingēns; fortis, forte; ācer, ācris, ācre
-        const forms = { 1: "Its subject form (nominative) is the same with “he”, “she” and “it” words: ingēns (huge). ", 2: "It has two subject forms (nominative). One is for “he” and “she” words: fortis (strong). The other is for “it” words: forte. ", 3: "It has three subject forms (nominative): ācer (sharp) with a “he” word, ācris with a “she” word, ācre with an “it” word. " }[v] || "";
-        return { name: "3rd declension adjective", text: "It always uses 3rd declension endings, whatever noun it describes. " + forms + "Some of its endings have an extra i: -ī for “by, with, from, in” (ablative singular), -ium for “of” several (genitive plural), and -ia for several “it” words (neuter plural).", link: "declensions-adj" };
+        const forms = { 1: "It has one subject form for “he”, “she” and “it” words, like ingēns (huge). ", 2: "It has two subject forms. One is for “he” and “she” words, like fortis (strong). The other is for “it” words, like forte. ", 3: "It has three subject forms, like ācer (sharp): ācer with a “he” word, ācris with a “she” word and ācre with an “it” word. " }[v] || "";
+        return { name: "Describing word, 3rd declension", text: "It always uses 3rd declension endings, whatever noun it describes. " + forms + "Some of its endings have an extra i: -ī for “by, with, from, in”, -ium for “of” several, and -ia for several “it” words.", link: "declensions-adj", lesson: "describing-words" };
       }
-      if (w === "0") return { name: "Comparative or superlative form", text: "-ior and -ius mean \"more ___\", with 3rd declension endings. -issimus means \"most ___\", with the same endings as bonus.", link: "declensions-adj" };
-      return { name: "Adjective (Greek type)", text: "This adjective is borrowed from Greek and keeps some Greek endings.", link: "declensions-adj" };
+      if (w === "0") return { name: "A “more …” or “most …” form", text: "-ior and -ius mean “more …”, with 3rd declension endings. -issimus means “most …”, and its endings change the way those of bonus (good) do.", link: "declensions-adj" };
+      return { name: "Describing word, from Greek", text: "Some of its forms keep their Greek endings.", link: "declensions-adj" };
     }
     return null;
   }

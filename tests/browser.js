@@ -381,6 +381,17 @@ async function main() {
     assert(/stands for “day”/.test(bd) && !/(about|goes with) Vespere/.test(bd), `breakdown: ${JSON.stringify(bd.slice(0, 600))}`);
   }, { phone: true });
 
+  await check("popup: a shortened book title in Aquinas says which book it is, and its link opens there", async (pg) => {
+    await pg.goto(BASE + "summa/ia/2/");
+    await ready(pg);
+    const cor = pg.locator("#sText .w").filter({ hasText: /^(Rom|Exod|Ioan)$/ }).first();
+    await pg.waitForSelector("#sText .w");
+    await cor.click();
+    const t = await pg.locator("#pop").innerText();
+    assert(/(Romans|Exodus|John), chapter \d+/.test(t) && /is short for/.test(t) && !/Probably a name/.test(t), `popup: ${t.slice(0, 200)}`);
+    await pg.click('#pop a.btnlink[href*="bible/"]');
+    await pg.waitForSelector("#rText .w");
+  });
   await check("reader: on a phone a tap leaves the page where it is, and moves it only to uncover the word", async (pg) => {
     await pg.goto(BASE + "bible/jac/1/");
     await pg.waitForSelector("#rText .w");

@@ -131,6 +131,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | `breakdown.js` | Sentence breakdowns and tap-to-explain grammar terms |
 | `verse-meanings.json` | The few verses where a word needs another meaning than its usual one, or a note of its own, shown in the popup |
 | `aquinas.js`, `aquinas.json` | What about 420 words mean in Aquinas, shown first in the two Summas only (*intellectus* is "the intellect" there, "the comprehension" elsewhere). The list is written by hand: add a word there |
+| `references.js` | The books Aquinas names in short: tapping *Ethic.* in "in VI *Ethic.*" says "Ethics, book 6", by Aristotle. Two lists, written by hand, of about 120 books and the Bible's |
 | `tags.js` | Picks a word's reading from its sentence |
 | `cards.js`, `wordlist.json` | The Word list and flashcards, and the words a reader saves |
 | `start.js`, `readpath.json` | "Start here": the reading path, and the ranking behind it (`tools/readpath.js` says how it is measured) |
