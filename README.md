@@ -27,6 +27,7 @@ Verba is a free website for learning and reading Latin. There is no server and n
 | **Read the Bible** | The whole Latin Vulgate. Tap any word to see what it means and what it is doing in its sentence. "English" under a verse checks your reading. |
 | **Start here** | Forty well-known Bible chapters in order, from the easiest Latin to the hardest, with a tick for each one read. Every other chapter is ranked too. |
 | **Prayers** | Thirteen prayers in Latin, such as the *Ave Maria* and the *Te Deum*, from old prayer books. Same tap-to-look-up. |
+| **Aquinas on the prayers** | St. Thomas Aquinas's talks on the Hail Mary and the Our Father, in Latin. Find them under Prayers. |
 | **Read other texts** | Augustine's *Confessions*, Aquinas's *Summa Theologiae* and *Summa contra Gentiles*. Same tap-to-look-up. |
 | **Bible quotes** | Augustine and Aquinas quote the Bible constantly. A label such as *Romans 10:14* marks a quote; tap it to see the verse beside it. |
 | **Another edition** | In 49 places of the *Confessions*, a later scholarly edition has words that change the meaning. A label there shows both wordings. |
@@ -76,6 +77,7 @@ Every view has its own address, so other sites can link straight to it.
 | `https://verbalatin.org/bible/lc/1/#v28` | Luke 1:28, highlighted |
 | `https://verbalatin.org/confessions/1/#s1` | *Confessions*, Book 1 §1 |
 | `https://verbalatin.org/prayers/ave-maria/#l2` | The *Ave Maria*, line 2 |
+| `https://verbalatin.org/talks/pater/2/#p3` | Aquinas's talk on the Our Father, part 2, paragraph 3 |
 | `https://verbalatin.org/summa/ia/2/#a3` | *Summa Theologiae*, I q.2 a.3 |
 | `https://verbalatin.org/scg/1/13/#p4` | *Summa contra Gentiles*, I.13 paragraph 4 |
 | `https://verbalatin.org/#declensions-3` | 3rd declension chart |
@@ -94,6 +96,7 @@ Short version: every Latin text is read by OCR from a scan of a public-domain pr
 | Vulgate | Hetzenauer, Pustet, 1914 | Word by word against a second scan |
 | *Confessions* | Tauchnitz, Leipzig, 1837 | Against the page images |
 | Prayers | *A Manual of Prayers*, New York, 1896 (Latin and English) | Against the page images, and the Latin against a second book (1878–1889) |
+| Aquinas's talks on the prayers | *Opera omnia*, volume 16, Parma, 1865 | Against the page images, and compared with a second edition (Paris, 1875) |
 | *Summa Theologiae* | Leonine edition, tomes IV–XII (1888–1906) | **Not yet** word by word |
 | *Summa contra Gentiles* | Leonine edition, tomes XIII–XV | **Not yet** word by word |
 
@@ -139,7 +142,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 | Folder or file | Holds |
 | --- | --- |
 | `data.json` | The dictionary, built from Whitaker's WORDS |
-| `bible/`, `confessions/`, `prayers/`, `summa/`, `scg/` | The texts, one JSON file per book or part |
+| `bible/`, `confessions/`, `prayers/`, `talks/`, `summa/`, `scg/` | The texts, one JSON file per book or part |
 | `vulgate-check.json` | Output of the Bible check |
 | `sources/`, `ocr/` | Scan manifests, OCR results, correction logs |
 
@@ -150,7 +153,7 @@ Scan links and fuller credits are in [Licences](#licences) below.
 `.github/workflows/pages.yml` builds the site on every push to `main` and publishes it with GitHub Pages. (Settings > Pages > Source must be "GitHub Actions".)
 
 - The build is `node tools/site/build.js _site` and takes about 15 seconds.
-- It writes one page per Bible chapter, *Confessions* book, prayer, Summa question, SCG chapter and common dictionary word, plus index lists, `sitemap.xml` and `404.html`. Each page has its own title, description and structured data, and the text is already drawn, so it shows before any script runs.
+- It writes one page per Bible chapter, *Confessions* book, prayer, part of a talk, Summa question, SCG chapter and common dictionary word, plus index lists, `sitemap.xml` and `404.html`. Each page has its own title, description and structured data, and the text is already drawn, so it shows before any script runs.
 - About 12,000 pages, 480 MB. They are not stored in git (`_site/` is ignored).
 - GitHub Pages publishes at most 1 GB. To save room, the build packs the scan maps (`<text>/scan/`, by `scanmap.js`), and a page carries only its own view: `views.js`, made by the build, fills in the others. `check-site.js` prints the size, warns past 800 MB and fails past 950 MB.
 - To add a new kind of page, add a file to `tools/site/collections/`. `build.js` explains the interface.
@@ -179,7 +182,7 @@ It downloads the pinned version of Whitaker's WORDS, then rebuilds whatever depe
 <summary><b>The texts</b></summary>
 
 ```sh
-python3 tools/rebuild.py                 # all of them, or name them: bible confessions prayers summa scg
+python3 tools/rebuild.py                 # all of them, or name them: bible confessions prayers talks summa scg
 python3 tools/rebuild.py --check         # change nothing; fail if a rebuild would differ
 ```
 
@@ -214,7 +217,7 @@ python3 tools/ocr/crosscheck.py sources/confessions-1837/manifest.json ocr/confe
 
 The same checks run on every pull request and again before every deploy: the unit tests (`tests.yml`, which `pages.yml` also calls) and the built site in three browsers (`pages.yml`). The unit tests need nothing installed; the browser checks need Playwright.
 
-The checks that can be required on `main` are `test`, `generated`, `build`, `firefox` and `webkit`: they run on every pull request. Those of `rebuild.yml` (`bible`, `confessions`, `prayers`, `summa`, `scg`) can't be, because they run only when a text or its tools change.
+The checks that can be required on `main` are `test`, `generated`, `build`, `firefox` and `webkit`: they run on every pull request. Those of `rebuild.yml` (`bible`, `confessions`, `prayers`, `talks`, `summa`, `scg`) can't be, because they run only when a text or its tools change.
 
 ```sh
 node --test "tests/*.test.js"                                    # about 40 seconds
@@ -267,6 +270,7 @@ Then raise the `?v=` number on `og:image` in `index.html`, so apps that kept the
 - **Bible**: Clementine Vulgate as printed in *Biblia sacra vulgatae editionis*, ed. Michael Hetzenauer (Ratisbon and Rome: Pustet, 1914). Read from the University of Toronto copy: https://archive.org/details/bibliasacravulga00helzuoft. Cross-checked word by word against a second scan. Every change is logged (`sources/vulgate/corrections.json`, `ocr/vulgate/words.json`). The editor's section titles, margin summaries and footnotes are left out. The Clementine Vulgate Project's text (https://vulsearch.sourceforge.net/), which the site showed before, was used only to find where chapters and verses start and to compare.
 - **Confessions**: *S. Aurelii Augustini Confessiones, ad fidem codicum Lipsiensium et editionum antiquiorum recognitae* (Leipzig: Tauchnitz, 1837). Read from the Wellesley College Library copy: https://archive.org/details/saureliiaugustin00augu and checked against the page images. Every change is logged (`sources/confessions-1837/corrections.json`, `ocr/confessions-1837/words.json`). Only the section numbers come from elsewhere: the Maurist numbering, as in Migne's *Patrologia Latina* vol. 32.
 - **Prayers**: *A Manual of Prayers for the Use of the Catholic Laity* (New York: Christian Press Association, 1896), Latin and English. Read from Harvard's copy: https://archive.org/details/AManualOfPrayersCatholicLaity. The Latin was compared with a Roman Breviary (1888), a Roman Missal (1889) and *The Raccolta* (1878). See [`PROVENANCE.md`](PROVENANCE.md#the-prayers).
+- **Aquinas's talks on the prayers**: *Sancti Thomae Aquinatis Opera omnia*, tome XVI (Parma: Fiaccadori, 1865), opuscula V and VI. Read from the University of Toronto (PIMS) copy: https://archive.org/details/sanctithomaeaqui16thom. Compared with volume XXVII of the Vivès edition (Paris, 1875). See [`PROVENANCE.md`](PROVENANCE.md#aquinass-talks-on-the-prayers).
 - **Summa Theologiae**: Leonine edition, *Opera omnia iussu impensaque Leonis XIII P. M. edita*, tomes IV–XII (Rome, 1888–1906). Read from the University of Toronto (Robarts) copy: https://archive.org/details/operaomniaiussui04thom and the other tomes. Only Thomas's text is kept, without Cajetan's commentary or the editors' notes. Not yet checked word by word.
 - **Summa contra Gentiles**: Leonine edition, tomes XIII–XV, read the same way. Not yet checked word by word.
 

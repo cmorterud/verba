@@ -91,7 +91,8 @@ function showView(v, sub) {
   else if (v !== "read" && v !== "conf" && v !== "dict") document.title = VerbaSite.title.home;
   $("dictCtl").hidden = v !== "dict";
   $("status").hidden = v !== "dict";
-  document.querySelectorAll(".tabs button").forEach((b) => (b.dataset.view === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+  const tab = (reader && reader.t.tab) || v;
+  document.querySelectorAll(".tabs button").forEach((b) => (b.dataset.view === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
   showTab();
   VerbaApp.update();
   // the readers need no dictionary until a word is tapped
@@ -492,7 +493,7 @@ function sentenceOf(el) {
   let c = sentences.get(para);
   if (!c || c.pieces !== pieces || c.tags !== tags) {
     const { words, punct, gap } = paraWords(para);
-    c = { pieces, tags, s: VerbaSentence.read(en, { words, punct, gap, pieces, tags, markTags: ["summa", "scg", "prayers"].includes(at.text), own: ["summa", "scg"].includes(at.text) ? "aquinas" : undefined }) };
+    c = { pieces, tags, s: VerbaSentence.read(en, { words, punct, gap, pieces, tags, markTags: ["summa", "scg", "prayers", "talks"].includes(at.text), own: ["summa", "scg", "talks"].includes(at.text) ? "aquinas" : undefined }) };
     sentences.set(para, c);
   }
   return { s: c.s, at, words: [...para.querySelectorAll(".w")] };
@@ -693,7 +694,7 @@ function toggleSave(btn) {
   btn.textContent = saveLabel(on);
 }
 // ---------- Where a word was read: the printed page ----------
-// confessions/scan/ and bible/scan/ (tools/ocr/scan_map.py), prayers/scan/ (tools/prayers/build.py), summa/scan/ and scg/scan/ (summa.py,
+// confessions/scan/ and bible/scan/ (tools/ocr/scan_map.py), prayers/scan/ (tools/prayers/build.py), talks/scan/ (tools/talks/build.py), summa/scan/ and scg/scan/ (summa.py,
 // scg.py, and tools/aquinas/copy_maps.py for the other copies) place every word of the text on each
 // scan of the printed edition; the page images are web copies in the R2 bucket
 // (tools/mirror/web_pages.py). The popup shows a crop of the primary scan around the word,
@@ -1191,7 +1192,7 @@ async function load() {
       return;
     }
     const r = currentRoute();
-    if (r === null || /^(bible|conf|prayer|summa|scg)-/.test(r)) {
+    if (r === null || /^(bible|conf|prayer|summa|scg|talk)-/.test(r)) {
       // left a reading page for the Dictionary before the dictionary loaded: draw it now
       showView(view);
       if (view === "dict") run(pending || $("q").value, true);
@@ -1211,7 +1212,7 @@ async function load() {
 let loading = null;
 const ensureLoaded = () => loading || (loading = load());
 const wordPage = /^word\//.test(location.pathname.slice(ROOT.pathname.length));
-if (/^(bible|conf|prayer|summa|scg)(-|$)|^(confessions|prayers|start)$/.test(lastRoute) || lastRoute === null || wordPage) {
+if (/^(bible|conf|prayer|summa|scg|talk)(-|$)|^(confessions|prayers|talks|start)$/.test(lastRoute) || lastRoute === null || wordPage) {
   fromHash(true);
   const soon = () => ("requestIdleCallback" in window ? requestIdleCallback(ensureLoaded, { timeout: 3000 }) : setTimeout(ensureLoaded, 1500));
   if (document.readyState === "complete") soon(); else window.addEventListener("load", soon, { once: true });

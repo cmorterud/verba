@@ -21,7 +21,7 @@ const first = (res) => L.groupResults(res)[0].items.slice().sort((a, b) => b.sco
 const known = new Map();
 const sigs = (w) => { if (!known.has(w)) known.set(w, new Set(w ? en.analyze(w).map((r) => Tags.sig(en, r)) : [])); return known.get(w); };
 
-for (const name of ["scg", "summa", "prayers"]) {
+for (const name of ["scg", "summa", "prayers", "talks"]) {
   const dir = path.join(T.ROOT, name, "tags");
   if (!fs.existsSync(dir)) continue;
   test(`tags: every ${name} tag names a reading of the word at its place`, () => {

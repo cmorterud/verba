@@ -13,8 +13,9 @@ ocr/*/[0-9][0-9][0-9][0-9][0-9].json
 ocr/*/[0-9][0-9][0-9][0-9][0-9][0-9].json
 ocr/*/[0-9][0-9][0-9][0-9][0-9][0-9][0-9].json
 ocr/*/words.json
-# (the prayers' few pages are small enough to keep here)
+# (the few pages of the prayers and of Aquinas's talks on them are small enough to keep here)
 !ocr/prayers*/words.json
+!ocr/talks*/words.json
 ocr/*/words-raw.json
 ocr/*/grammar.json
 ocr/*/crosscheck*.json

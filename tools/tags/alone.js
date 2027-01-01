@@ -3,7 +3,7 @@
 // tagger is sure which word it is, puts "~" at the end of the word's tag (tags.js), so that the popup gives one answer.
 // "~" is about the word, not its case. Run it last, after write_tags.js and fixups.js:
 //
-//   node tools/tags/alone.js model.json.gz scg summa          (the model that made the tags; it is idempotent)
+//   node tools/tags/alone.js model.json.gz scg summa [talks]  (the model that made the tags; it is idempotent)
 //   node tools/tags/alone.js model.json.gz --measure gold.jsonl scg   (nothing written: how often the one answer is right,
 //        by the tagger's lead, against the lines of ittb_scg.js / ittb_summa.js. The treebank is only read, never copied)
 //
@@ -69,7 +69,8 @@ if (require.main === module) {
   if (!names.length) throw new Error("usage: alone.js model.json.gz [--measure gold.jsonl] scg|summa ...");
   MODEL = G.load(file);
   const texts = new Map(["scg", "summa"].map((n) => [n, G.siteSequences(n)]));
-  share = shares([...texts.values()].flat());
+  share = shares([...texts.values()].flat()); // (from the two Summas only, so another text's tags don't change theirs)
+  for (const n of names) if (!texts.has(n)) texts.set(n, G.siteSequences(n));
   if (gold) measure(gold, texts.get(names[0]), names[0]);
   else for (const name of names) {
     let words = 0, was = 0, now = 0;

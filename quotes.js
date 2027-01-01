@@ -1,13 +1,13 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 //
-// The Bible quotations in the Confessions and the two Summas: a small label after the quoted words
+// The Bible quotations in the Confessions, Aquinas's talks on the prayers and the two Summas: a small label after the quoted words
 // ("Romans 10:14"). Tapping it shows the verse beside them. The list of quotations is made when
 // the site is built (tools/quotes/find.js), in <text>/quotes/.
 //
 // The label and the verse hold no tappable words and the label holds no text (CSS draws it), so
 // the words of the paragraph are counted as before (scan maps, tags, sentence breakdowns).
 (function (root) {
-  const TEXTS = ["confessions", "summa", "scg"];
+  const TEXTS = ["confessions", "talks", "summa", "scg"];
   const files = new Map(), data = new WeakMap();
   const file = (url, getJSON, none) => {
     if (!files.has(url)) files.set(url, getJSON(url).catch(() => { files.delete(url); return none; }));

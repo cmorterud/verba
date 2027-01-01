@@ -1,5 +1,5 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-// The site's five texts as the readers draw them: every paragraph (verse, section, article part,
+// The site's six texts as the readers draw them: every paragraph (verse, section, article part,
 // paragraph) with the key the reader gives it (data-k) and the number of tappable words in it,
 // counted by site.js itself, so the tests and the scan maps count words the way the page does.
 "use strict";
@@ -18,7 +18,7 @@ function words(t) {
 
 // Each text: { name, books: [{ id, paras: [{ k, t }], ... }] }. `book` is the name the scan maps
 // use for the file (bible/scan/<source>/<book>.json): a Bible book, a Confessions book, a prayer, a Summa
-// question (<part>-<q>), a Contra Gentiles chapter (<book>-<ch>).
+// question (<part>-<q>), a Contra Gentiles chapter (<book>-<ch>), a part of a talk (<talk>-<n>).
 function bible(readJSON) {
   const index = readJSON("bible/books.json");
   const books = index.map((b) => {
@@ -78,7 +78,20 @@ function scg(readJSON) {
   return { name: "scg", index, books };
 }
 
-const LOADERS = { bible, confessions, prayers, summa, scg };
+// Aquinas's talks on the prayers; the words of the prayer over a part are tappable too ("t")
+function talks(readJSON) {
+  const index = readJSON("talks/index.json");
+  const books = [];
+  for (const talk of index.talks) {
+    for (const entry of talk.chs) {
+      const d = readJSON(`talks/${talk.id}/${entry[0]}.json`);
+      books.push({ id: `${talk.id}-${entry[0]}`, talk, entry, data: d, paras: [{ k: "t", t: d.title, title: true }, ...d.paras.map((t, i) => ({ k: "p" + (i + 1), t }))] });
+    }
+  }
+  return { name: "talks", index, books };
+}
+
+const LOADERS = { bible, confessions, prayers, talks, summa, scg };
 const cache = new Map();
 function load(name) {
   if (!cache.has(name)) cache.set(name, LOADERS[name](readJSON));

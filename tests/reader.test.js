@@ -11,7 +11,7 @@ const R = require(path.join(T.ROOT, "reader.js"));
 const S = require(path.join(T.ROOT, "site.js"));
 
 const readJSON = (f) => JSON.parse(fs.readFileSync(path.join(T.ROOT, f), "utf8"));
-const COUNT = { bible: 1334, confessions: 13, prayers: 13, summa: 615, scg: 455 };
+const COUNT = { bible: 1334, confessions: 13, prayers: 13, talks: 10, summa: 615, scg: 455 };
 const text = (name) => { const t = R.TEXTS.find((x) => x.text === name); return { t, books: t.books(readJSON(t.index)) }; };
 
 for (const name of Object.keys(COUNT)) {

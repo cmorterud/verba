@@ -25,7 +25,7 @@ const read = (rel) => fs.readFileSync(file(rel), "utf8");
 // ---------- the files every visit needs ----------
 for (const f of ["index.html", "404.html", "sitemap.xml", "robots.txt", "app.js", "app.css", "site.js", "homescreen.js", "visits.js", "lookup.js", "engine.js",
   "english.js", "grammar.js", "verbcharts.js", "marks.js", "cards.js", "start.js", "wordlist.json", "readpath.json", "examples.json", "verse-meanings.json", "aquinas.json", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "sentence.js", "aquinas.js", "popup.js", "scanmap.js", "quotes.js", "variants.js", "variants.json", "reader.js", "views.js", "bible/en/index.json", "bible/en/jo.json", "confessions/en/1.json", "prayers/en/ave-maria.json", "summa/en/ia-1.json", "data.json", "bible/books.json", "confessions/books.json", "prayers/index.json", "summa/index.json", "scg/index.json",
-  "bible/scan/index.json", "confessions/scan/index.json", "prayers/scan/index.json", "summa/scan/index.json", "scg/scan/index.json"]) {
+  "bible/scan/index.json", "confessions/scan/index.json", "prayers/scan/index.json", "talks/scan/index.json", "summa/scan/index.json", "scg/scan/index.json"]) {
   if (!exists(f)) fail(`missing ${f}`);
 }
 if (new URL(SITE).pathname === "/" && (!exists("CNAME") || read("CNAME").trim() !== new URL(SITE).hostname)) fail("CNAME doesn't name the site's domain");
@@ -54,19 +54,20 @@ const inMap = (rel) => locs.has(SITE + rel);
 
 // ---------- the pages the texts call for ----------
 // [path, the number of paragraphs the reader draws, the marker of the drawn text]
-const expected = [["", 0, null], ["bible/", 0, null], ["confessions/", 0, null], ["prayers/", 0, null], ["summa/", 0, null], ["scg/", 0, null], ["words/", 0, null], ["privacy/", 0, null], ["public-domain/", 0, null], ["lessons/", 0, null]];
+const expected = [["", 0, null], ["bible/", 0, null], ["confessions/", 0, null], ["prayers/", 0, null], ["talks/", 0, null], ["summa/", 0, null], ["scg/", 0, null], ["words/", 0, null], ["privacy/", 0, null], ["public-domain/", 0, null], ["lessons/", 0, null]];
 for (const l of require("../tools/lessons/data.js")) expected.push([`lessons/${l.id}/`, 0, null]);
 for (const b of T.load("bible").books) b.data.ch.forEach((vs, i) => expected.push([`bible/${b.id}/${i + 1}/`, vs.length, `data-ch="${b.id}-${i + 1}"`]));
 for (const b of T.load("confessions").books) expected.push([`confessions/${b.id}/`, b.paras.length, `data-book="${b.id}"`]);
 for (const p of T.load("prayers").books) expected.push([`prayers/${p.id}/`, p.paras.length, `data-prayer="${p.id}"`]);
 for (const q of T.load("summa").books) expected.push([`summa/${q.part.id}/${q.entry[0]}/`, q.paras.length, `data-q="${q.id}"`]);
+for (const c of T.load("talks").books) expected.push([`talks/${c.id.replace("-", "/")}/`, c.data.paras.length, `data-t="${c.id}"`]);
 for (const c of T.load("scg").books) expected.push([`scg/${c.book.n}/${c.entry[0]}/`, c.paras.length, `data-g="${c.id}"`]);
 
 const KNOWN_EMPTY = (require("./known-issues.js").read().texts || {})["empty-paragraph"] || {};
 // bible/gn/1/ -> bible/gn, summa/ia/2/ -> summa/ia-2, scg/1/13/ -> scg/1-13: the buckets of tests/lib/checks.js
 function bucket(rel) {
   const p = rel.split("/").filter(Boolean);
-  return p[0] === "summa" || p[0] === "scg" ? `${p[0]}/${p[1]}-${p[2]}` : `${p[0]}/${p[1]}`;
+  return p[0] === "summa" || p[0] === "scg" || p[0] === "talks" ? `${p[0]}/${p[1]}-${p[2]}` : `${p[0]}/${p[1]}`;
 }
 
 let checked = 0;
@@ -104,7 +105,7 @@ function checkReader(rel, html, paras, marker) {
 const englishFiles = new Map();
 function englishOf(rel) {
   const [text, b, c] = rel.split("/");
-  if (text === "scg" || b === "suppl") return null; // no English yet
+  if (text === "scg" || text === "talks" || b === "suppl") return null; // no English yet
   const f = text === "summa" ? `${text}/en/${b}-${c}.json` : `${text}/en/${b}.json`;
   if (!englishFiles.has(f)) englishFiles.set(f, T.readJSON(f));
   const all = Object.entries(englishFiles.get(f));
@@ -141,7 +142,7 @@ for (const u of locs) {
   if (/^word\/[a-z0-9-]+\/$/.test(rel)) {
     words++;
     if (!/<div id="out"[^>]*><section class="word"><article class="card">/.test(html)) fail(`${rel}: the lookup isn't drawn`);
-  } else if (!/^(bible|confessions|prayers|summa|scg|words)\/([a-z0-9-]+\/)?$/.test(rel)) fail(`the sitemap lists ${rel}, which is no kind of page the site has`);
+  } else if (!/^(bible|confessions|prayers|talks|summa|scg|words)\/([a-z0-9-]+\/)?$/.test(rel)) fail(`the sitemap lists ${rel}, which is no kind of page the site has`);
 }
 if (words < MIN_WORD_PAGES) fail(`only ${words} word pages (at least ${MIN_WORD_PAGES} expected)`);
 for (const w of ["deus", "gratia", "sum", "amo", "verbum"]) if (!inMap(`word/${w}/`)) fail(`no page for the word ${w}`);

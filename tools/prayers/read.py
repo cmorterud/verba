@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-"""Read the prayers off their scans: OCR of each prayer's own part of each page.
+"""Read the prayers, and Aquinas's talks on them, off their scans: OCR of each one's own part of
+each page.
 
 sources/<source>/regions.json names, for each prayer, the boxes on the pages that hold it, in
 reading order: "la" (Latin) and, in the book the site's text comes from, "en" (its English
@@ -12,7 +13,7 @@ The page images are fetched first (they are not kept in git):
 usage: python3 tools/prayers/read.py <source> <scan-dir> <tessdata-dir>
 Writes ocr/<source>/words.json: for each prayer and language, every word with its place:
 [word, leaf, x0, y0, x1, y1]; a word broken at a line end is two entries, the first ending
-in a hyphen. tools/prayers/build.py makes the site's files from it.
+in a hyphen. tools/prayers/build.py or tools/talks/build.py makes the site's files from it.
 """
 import csv
 import io
@@ -51,7 +52,9 @@ def main(source, scans, tessdata):
     with open(os.path.join(src, "manifest.json"), encoding="utf-8") as f:
         files = {p["leaf"]: p["file"] for p in json.load(f)["pages"]}
     with open(os.path.join(src, "regions.json"), encoding="utf-8") as f:
-        regions = json.load(f)["prayers"]
+        regions = json.load(f)
+    kind = "talks" if "talks" in regions else "prayers"
+    regions = regions[kind]
     pages = {leaf: Image.open(os.path.join(scans, files[leaf])).convert("L")
              for leaf in sorted({b[0] for p in regions.values() for boxes in p.values() for b in boxes})}
     jobs = [(pid, lang, b) for pid, p in regions.items() for lang, boxes in p.items() for b in boxes]
@@ -62,7 +65,7 @@ def main(source, scans, tessdata):
         out.setdefault(pid, {}).setdefault(lang, []).extend(words)
     os.makedirs(os.path.join(ROOT, "ocr", source), exist_ok=True)
     with open(os.path.join(ROOT, "ocr", source, "words.json"), "w", encoding="utf-8") as f:
-        f.write('{\n"about": "Made by tools/prayers/read.py: [word, leaf, x0, y0, x1, y1]",\n"sizes": ' + json.dumps({k: list(v.size) for k, v in pages.items()}) + ',\n"prayers": {\n')
+        f.write('{\n"about": "Made by tools/prayers/read.py: [word, leaf, x0, y0, x1, y1]",\n"sizes": ' + json.dumps({k: list(v.size) for k, v in pages.items()}) + f',\n"{kind}": {{\n')
         f.write(",\n".join(f'"{pid}": {{\n' + ",\n".join(f'"{lang}": {json.dumps(w, ensure_ascii=False)}' for lang, w in p.items()) + "}" for pid, p in out.items()))
         f.write("\n}}\n")
     print(f"{source}: {len(jobs)} boxes, {sum(len(w) for w in read)} words")

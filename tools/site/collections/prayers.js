@@ -62,6 +62,8 @@ module.exports = {
         h1: "Prayers in Latin and English",
         body: `<p class="lead">Short texts that many people already know in English. That makes them a good way into Latin. Pick one, then tap any word to see what it means.</p><p class="note">The Latin and the English are from a Catholic prayer book printed in 1896.</p>` +
           S.PRAYER_KINDS.map(([kind, label]) => `<h2 class="lh">${label}</h2>` + items(list.filter((x) => x.kind === kind).map((x) => [`prayer-${x.id}`, x.la, x.en]))).join("") +
+          `<h2 class="lh">What the prayers mean</h2><p class="note">St. Thomas Aquinas gave talks on some of them, in the 1200s. The talks are here in Latin.</p>` +
+          `<ul class="lbooks">${readJSON("talks/index.json").talks.map((t) => `<li><a href="${S.routeURL(`talk-${t.id}-1`)}">Aquinas on ${esc(t.en)}</a></li>`).join("")}</ul>` +
           `<h2 class="lh">Prayers in the Bible</h2><p class="note">These three songs are in Luke’s Gospel. The links open them there.</p>` + items(IN_BIBLE),
         jsonld: [Object.assign({ "@context": "https://schema.org" }, BOOK), breadcrumb([["Verba", "./"], ["Prayers", "prayers/"]])],
       }),

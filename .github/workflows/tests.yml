@@ -38,6 +38,7 @@ jobs:
             bible
             confessions
             prayers
+            talks
             summa
             scg
             sources/vulgate
@@ -46,6 +47,8 @@ jobs:
             sources/prayers-breviary
             sources/prayers-missal
             sources/prayers-raccolta
+            sources/talks
+            sources/talks-vives
             sources/aquinas-st
             sources/aquinas-scg
             tests
@@ -71,6 +74,7 @@ jobs:
             bible
             confessions
             prayers
+            talks
             summa
             scg
             tests

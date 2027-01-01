@@ -318,9 +318,14 @@ function* chapters(text) {
     }
   } else if (text === "scg") {
     for (const b of readJSON("scg/index.json").books) for (const [c] of b.chs) yield { file: `${b.n}-${c}`, paras: readJSON(`scg/${b.n}/${c}.json`).paras.map((t, k) => ["p" + (k + 1), t]) };
+  } else if (text === "talks") {
+    for (const t of readJSON("talks/index.json").talks) for (const [n] of t.chs) {
+      const d = readJSON(`talks/${t.id}/${n}.json`);
+      yield { file: `${t.id}-${n}`, paras: d.paras.map((x, k) => ["p" + (k + 1), x]) };
+    }
   }
 }
-const TEXTS = ["confessions", "summa", "scg"];
+const TEXTS = ["confessions", "talks", "summa", "scg"];
 
 // ---------- what the page is given ----------
 // One chapter's file: { q: { data-k: [[from, to, n]] }, v: [verse] }, n an index into v:

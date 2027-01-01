@@ -41,7 +41,7 @@ const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8
 // Everything the page loads. (bible/ and confessions/ also hold scan/, the maps from each word to
 // its place on the printed page.)
 const APP_FILES = ["app.css", "app.js", "site.js", "visits.js", "lookup.js", "tags.js", "breakdown.js", "parsecheck.js", "casectx.js", "job.js", "sentence.js", "aquinas.js", "popup.js", "scanmap.js", "quotes.js", "variants.js", "variants.json", "reader.js", "homescreen.js", "marks.js", "cards.js", "start.js", "engine.js", "english.js", "grammar.js", "verbcharts.js",
-  "data.json", "vulgate-check.json", "wordlist.json", "readpath.json", "examples.json", "verse-meanings.json", "aquinas.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "prayers", "summa", "scg"];
+  "data.json", "vulgate-check.json", "wordlist.json", "readpath.json", "examples.json", "verse-meanings.json", "aquinas.json", "favicon.ico", "site.webmanifest", "assets", "bible", "confessions", "prayers", "talks", "summa", "scg"];
 
 // ---------- the page template: index.html ----------
 // The front page holds every view (the readers, the word list, the ending finder). A generated page
@@ -57,7 +57,7 @@ const template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8")
   .replace(/(<script src="|<link rel="stylesheet" href=")([\w.-]+\.(?:js|css))"/g, (m, pre, f) => `${pre}${f}?v=${version(f)}"`);
 if (!template.includes(`<base href="${BASE}">`)) throw new Error("index.html: no <base href=\"./\">");
 
-const FILLED = ["vRead", "vConf", "vPrayers", "vSumma", "vScg", "vStart", "vCards", "vEnd"];
+const FILLED = ["vRead", "vConf", "vPrayers", "vTalks", "vSumma", "vScg", "vStart", "vCards", "vEnd"];
 const VIEWS = Object.fromEntries(FILLED.map((id) => {
   // a view ends at the first line that closes a <div> at its own indent
   const m = new RegExp(`\\n( *)<div id="${id}" hidden>([\\s\\S]*?\\n)\\1</div>`).exec(template);
@@ -115,13 +115,14 @@ function showView(html, v) {
   html = swap(html, '<div id="vRead" hidden>', v === "read" ? '<div id="vRead">' : '<div id="vRead" hidden>');
   html = swap(html, '<div id="vConf" hidden>', v === "conf" ? '<div id="vConf">' : '<div id="vConf" hidden>');
   html = swap(html, '<div id="vPrayers" hidden>', v === "prayers" ? '<div id="vPrayers">' : '<div id="vPrayers" hidden>');
+  html = swap(html, '<div id="vTalks" hidden>', v === "talks" ? '<div id="vTalks">' : '<div id="vTalks" hidden>');
   html = swap(html, '<div id="vSumma" hidden>', v === "summa" ? '<div id="vSumma">' : '<div id="vSumma" hidden>');
   html = swap(html, '<div id="vScg" hidden>', v === "scg" ? '<div id="vScg">' : '<div id="vScg" hidden>');
   if (v !== "dict") {
     html = swap(html, '<div id="dictCtl">', '<div id="dictCtl" hidden>');
     html = swap(html, '<p id="status">', '<p id="status" hidden>');
   }
-  const tab = { dict: "dict", read: "read", conf: "conf", prayers: "prayers", summa: "summa", scg: "scg" }[v];
+  const tab = { dict: "dict", read: "read", conf: "conf", prayers: "prayers", talks: "prayers", summa: "summa", scg: "scg" }[v];
   html = swap(html, '<button type="button" data-view="dict" aria-current="page">', '<button type="button" data-view="dict">');
   if (tab) html = swap(html, `<button type="button" data-view="${tab}">`, `<button type="button" data-view="${tab}" aria-current="page">`);
   // the page's own heading is its h1; the site's name links home
@@ -202,6 +203,19 @@ const page = {
     h = navLink(h, "gNext2", p.next);
     return h;
   },
+  // a part of one of Aquinas's talks: { path, title, description, h1, text, key "<talk>-<part>", talks, parts (menu html), prev, next, jsonld }
+  talk(p) {
+    let h = head(template, p);
+    h = showView(h, "talks");
+    const [talk, n] = p.key.split("-");
+    h = swap(h, '<select id="tBook"></select>', `<select id="tBook">${p.talks.replace(`value="${talk}"`, "$& selected")}</select>`);
+    h = swap(h, '<select id="tCh"></select>', `<select id="tCh" data-b="${esc(talk)}">${p.parts.replace(`value="${n}"`, "$& selected")}</select>`);
+    h = swap(h, '<h2 class="vh" id="tTitle"></h2>', `<h1 class="vh" id="tTitle">${esc(p.h1)}</h1>`);
+    h = swap(h, '<div id="tText" class="rtext" lang="la" aria-live="polite"></div>', `<div id="tText" class="rtext" lang="la" aria-live="polite" data-t="${esc(p.key)}">${p.text}</div>`);
+    h = navLink(h, "tPrev2", p.prev);
+    h = navLink(h, "tNext2", p.next);
+    return h;
+  },
   // a dictionary lookup: { path, title, description, word, slug, out (html of the lookup), jsonld }
   word(p) {
     let h = head(template, p);
@@ -246,7 +260,7 @@ const ctx = {
 // Each word's place on the printed page, packed (scanmap.js): plain, they were a quarter of the site.
 function packMaps() {
   const { pack } = require(path.join(ROOT, "scanmap.js")), zlib = require("zlib");
-  for (const text of ["bible", "confessions", "prayers", "summa", "scg"]) {
+  for (const text of ["bible", "confessions", "prayers", "talks", "summa", "scg"]) {
     const dir = path.join(OUT, text, "scan"), index = path.join(dir, "index.json");
     const read = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
     for (const { id } of read(index).scans) {
@@ -288,7 +302,7 @@ function main() {
   for (const f of APP_FILES) fs.cpSync(path.join(ROOT, f), path.join(OUT, f), { recursive: true });
   packMaps();
   splitChapters();
-  // the Bible quotations in the Confessions and the Summas, found afresh from the texts as they are
+  // the Bible quotations in the Confessions, the talks and the Summas, found afresh from the texts as they are
   require("../quotes/find.js").write(OUT, (m) => console.error(m));
   fs.writeFileSync(path.join(OUT, "views.js"), VIEWS_JS);
   fs.writeFileSync(path.join(OUT, "index.html"), page.home());
@@ -351,6 +365,7 @@ function notFound() {
   else if ((m = /^prayers\\/([a-z-]+)\\/?$/.exec(rel))) to = "#prayer-" + m[1] + (/^#l\\d+$/.test(location.hash) ? "-" + location.hash.slice(2) : "");
   else if ((m = /^summa\\/([a-z]+)\\/(\\d+)\\/?$/.exec(rel))) to = "#summa-" + m[1] + "-" + m[2];
   else if ((m = /^scg\\/([1-4])\\/(\\d+)\\/?$/.exec(rel))) to = "#scg-" + m[1] + "-" + m[2] + (/^#p\\d+$/.test(location.hash) ? "-" + location.hash.slice(2) : "");
+  else if ((m = /^talks\\/([a-z]+)\\/(\\d+)\\/?$/.exec(rel))) to = "#talk-" + m[1] + "-" + m[2] + (/^#p\\d+$/.test(location.hash) ? "-" + location.hash.slice(2) : "");
   else if ((m = /^words?\\/([^\\/]+)\\/?$/.exec(rel))) to = "#" + m[1];
   if (to) location.replace(base + to);
 })();

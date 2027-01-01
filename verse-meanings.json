@@ -451,6 +451,32 @@
           "why": "The Manual of Prayers' own English: Rest in blissful vision"
         }
       }
+    },
+    "talks/ave-1": {
+      "p1": {
+        "29": {
+          "word": "ventris",
+          "head": "venter",
+          "mean": "womb",
+          "why": "The Hail Mary's words; the Manual of Prayers (1896) has: the fruit of thy womb"
+        }
+      },
+      "p24": {
+        "2": {
+          "word": "ventris",
+          "head": "venter",
+          "mean": "womb",
+          "why": "The Hail Mary's words; the Manual of Prayers (1896) has: the fruit of thy womb"
+        }
+      },
+      "p25": {
+        "76": {
+          "word": "ventris",
+          "head": "venter",
+          "mean": "womb",
+          "why": "The Hail Mary's words; the Manual of Prayers (1896) has: the fruit of thy womb"
+        }
+      }
     }
   }
 }

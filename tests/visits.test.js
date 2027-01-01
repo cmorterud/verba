@@ -18,7 +18,7 @@ test("visits: a lookup counts as the main page", () => {
   assert.strictEqual(V.title("/#endings", "secret: Latin word", "Home"), "Home");
 });
 test("visits: pages, views and places in a text keep their address", () => {
-  for (const h of ["#start", "#flashcards", "#bible-check", "#declensions", "#declensions-3", "#bible-1cor-13-4", "#conf-10-38", "#summa-ia-2-3", "#scg-1-13"]) assert.strictEqual(V.path("", h), "/" + h);
+  for (const h of ["#start", "#flashcards", "#bible-check", "#declensions", "#declensions-3", "#bible-1cor-13-4", "#conf-10-38", "#summa-ia-2-3", "#scg-1-13", "#talk-ave-1-3"]) assert.strictEqual(V.path("", h), "/" + h);
   assert.strictEqual(V.path("bible/jo/1/", "#v3"), "/bible/jo/1/#v3");
   assert.strictEqual(V.path("word/amo/", ""), "/word/amo/");
   assert.strictEqual(V.title("/bible/jo/1/", "John 1", "Home"), "John 1");

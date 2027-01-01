@@ -1,0 +1,80 @@
+{
+ "talks": [
+  {
+   "id": "ave",
+   "la": "In salutationem angelicam",
+   "en": "the Hail Mary",
+   "prayer": "ave-maria",
+   "chs": [
+    [
+     1,
+     "",
+     "Ave Maria gratia plena, Dominus tecum.",
+     30
+    ]
+   ]
+  },
+  {
+   "id": "pater",
+   "la": "In orationem dominicam",
+   "en": "the Our Father",
+   "prayer": "pater-noster",
+   "chs": [
+    [
+     1,
+     "",
+     "Pater noster qui es in caelis.",
+     37
+    ],
+    [
+     2,
+     "Petitio I.",
+     "Sanctificetur nomen tuum.",
+     10
+    ],
+    [
+     3,
+     "Petitio II.",
+     "Adveniat regnum tuum.",
+     18
+    ],
+    [
+     4,
+     "Petitio III.",
+     "Fiat voluntas tua sicut in caelo, et in terra.",
+     22
+    ],
+    [
+     5,
+     "Petitio IV.",
+     "Panem nostrum quotidianum da nobis hodie.",
+     15
+    ],
+    [
+     6,
+     "Petitio V.",
+     "Et dimitte nobis debita nostra, sicut et nos dimittimus debitoribus nostris.",
+     17
+    ],
+    [
+     7,
+     "Petitio VI.",
+     "Et ne nos inducas in tentationem.",
+     20
+    ],
+    [
+     8,
+     "Petitio VII.",
+     "Sed libera nos a malo. Amen.",
+     7
+    ],
+    [
+     9,
+     "Compendiosa expositio totius orationis",
+     "Pater noster.",
+     8
+    ]
+   ]
+  }
+ ]
+}

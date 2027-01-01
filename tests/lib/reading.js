@@ -21,6 +21,8 @@ const CHECKS = {
 // Roman numerals (cap. xiv, art. iv) and the abbreviations of the references (Ethic., dist.) are
 // not words to look up.
 const ROMAN = /^(?=[mdclxvi]+$)m{0,4}(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$/i;
+// two abbreviations Aquinas's talks use in a reference: vers. 48 (verse), Luc. 18 (Luke)
+const ABBR = /^(vers|luc)$/i;
 
 let engine = null;
 const known = new Map();
@@ -50,6 +52,7 @@ function readingIssues(names = T.NAMES) {
         const w = T.words(p.t);
         for (let i = 0; i < w.length; i++) {
           const a = w[i], z = w[i + 1];
+          if (ABBR.test(a) && p.t.includes(a + ".")) continue;
           if (/^\p{Ll}{4,}$/u.test(a) && !ROMAN.test(a) && !isWord(a)) add("unknown-word", at, `${p.k} ${a}`);
           // the second piece starts in lower case and is not a numeral; one piece at least isn't a
           // word by itself (or is a lower-case scrap of three letters or less), and joined they are one
