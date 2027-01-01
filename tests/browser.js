@@ -392,6 +392,21 @@ async function main() {
     await pg.click('#pop a.btnlink[href*="bible/"]');
     await pg.waitForSelector("#rText .w");
   });
+  await check("popup: a shortened book title in the talks says which book it is (Jac. is no verb)", async (pg) => {
+    await pg.goto(BASE + "talks/pater/1/");
+    await pg.waitForSelector("#tText .w");
+    await ready(pg);
+    const at = (t) => pg.locator('#tText [data-k="' + t[0] + '"] .w').filter({ hasText: t[1] }).first();
+    await at(["p2", /^Jac$/]).click();
+    const t = await pg.locator("#pop").innerText();
+    assert(/James, chapter 1, verse 6/.test(t) && /is short for Jacobi/.test(t) && !/throw/.test(t), `popup: ${t.slice(0, 200)}`);
+    // the book prints "Joan. 1" for words that are in 1 John 2:1
+    await at(["p3", /^Joan$/]).click();
+    const j = await pg.locator("#pop").innerText();
+    assert(/1 John, chapter 2, verse 1/.test(j) && /printed page says Joan\. 1\./.test(j), `popup: ${j.slice(0, 300)}`);
+    await pg.click('#pop a.btnlink[href*="bible/1jo/2"]');
+    await pg.waitForSelector("#rText .w");
+  });
   await check("reader: on a phone a tap leaves the page where it is, and moves it only to uncover the word", async (pg) => {
     await pg.goto(BASE + "bible/jac/1/");
     await pg.waitForSelector("#rText .w");

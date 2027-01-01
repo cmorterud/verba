@@ -154,17 +154,19 @@
   // ---------- a book named in short ----------
   // "Ethic" in "in VI Ethic.": the book Aquinas is pointing to, and not a word to look up (references.js)
   const orList = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " or " + a[a.length - 1]);
-  const refName = (r) => r.title + (r.chapter && !r.last ? `, chapter ${r.chapter}` : r.last ? ", the last chapter" : r.part ? `, ${r.part[0]} ${r.part[1]}` : "");
+  const refPlace = (r) => (r.book === "ps" ? "Psalm" : r.title) + " " + (r.chapter || r.part[1]);
+  const refName = (r) => (r.book === "ps" && r.chapter && !r.last ? refPlace(r) : r.title + (r.chapter && !r.last ? `, chapter ${r.chapter}` : r.last ? ", the last chapter" : r.part ? `, ${r.part[0]} ${r.part[1]}` : "")) + (r.verse ? `, verse ${r.verse}` : "");
   function refHTML(word, r, buttons) {
     const who = r.by && PEOPLE[r.by];
     const what = who ? `A book by <b>${esc(who[0])}</b>.` : r.maybe ? `A book by ${esc(orList(r.maybe.map((k) => PEOPLE[k][0])))}. Each of them wrote one with this name, and the sentence doesn’t say which is meant.` : r.bible || /^It is (a|the main) collection/.test(r.note) ? "" : "A book.";
     return `<p class="pbig">“${esc(refName(r))}”</p>` +
       `<p class="pkind">${[what, esc(r.note)].filter(Boolean).join(" ")}</p>` +
       (r.bible && !r.book ? `<p class="pkind">The Bible has more than one of these. The text here doesn’t say which is meant.</p>` : "") +
+      (r.printed ? `<p class="pkind">The printed page says <i lang="la">${esc(r.printed)}</i>. But these words are in ${esc(refPlace(r) + ":" + r.verse)}.</p>` : "") +
       (r.on ? `<p class="pkind"><i lang="la">Super</i> means “on”. So this is someone’s comments on that book.</p>` : "") +
-      `<p class="pg"><i lang="la">${esc(word)}${r.short ? "." : ""}</i> ${r.short ? `is short for <i lang="la">${esc(r.word)}</i>, ` : "means "}“${esc(r.en)}”.${r.last ? ` <i lang="la">Ult.</i> means “the last”: here, chapter ${r.chapter}.` : ""}</p>` +
+      (!r.short && r.word === r.en ? "" : `<p class="pg"><i lang="la">${esc(word)}${r.short ? "." : ""}</i> ${r.short ? `is short for <i lang="la">${esc(r.word)}</i>, ` : "means "}“${esc(r.en)}”.${r.last ? ` <i lang="la">Ult.</i> means “the last”: here, chapter ${r.chapter}.` : ""}</p>`) +
       (who && r.by !== "aquinas" ? `<details class="pwhy"><summary>Who was ${esc(who[0])}?</summary><p>${esc(who[1])}</p></details>` : "") +
-      `<div class="pa">${buttons}${r.url ? `<a class="btnlink" href="${routeURL(r.url)}">Read ${esc(r.title + " " + (r.chapter || r.part[1]))}</a>` : ""}</div>`;
+      `<div class="pa">${buttons}${r.url ? `<a class="btnlink" href="${routeURL(r.url)}">Read ${esc(refPlace(r))}</a>` : ""}</div>`;
   }
 
   // the dictionary's readings of a word; in Aquinas's texts, with his meanings (aquinas.js)

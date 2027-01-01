@@ -1,13 +1,14 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // The books Aquinas cites by a shortened name: "in VI Ethic." is book 6 of Aristotle's Ethics, "I ad Cor. XIII" is
-// 1 Corinthians 13. Used in the two Summas only. sentence.js asks find() once per paragraph, and the popup shows
+// 1 Corinthians 13. Used in his two Summas and his talks on the prayers only. sentence.js asks find() once per paragraph, and the popup shows
 // what it says of a word instead of looking it up ("cor" is also "heart", and "Ethic" is no word at all).
 //
-//   find(text, known) -> [{ at, end, ... }], one for each shortened word (at, end: its place in the text)
+//   find(text, known, talks) -> [{ at, end, ... }], one for each shortened word (at, end: its place in the text)
 //     word     the Latin word it is short for ("Ethicorum") and its English ("of the Ethics"); short: false where it stands in full
 //     title    the book ("Ethics"), by: who wrote it (a key of PEOPLE), or null where there is none to name
 //     maybe    where several people wrote a book of that name and the sentence doesn't say which: their keys
-//     book     a book of the Bible (an id of bible/books.json); chapter, last ("ult.", the last chapter)
+//     book     a book of the Bible (an id of bible/books.json); chapter, verse (the talks), last ("ult.", the last chapter);
+//              printed: what the page says, where it names the wrong place (SLIPS)
 //     part     the part of the book, where a number says it: ["book", 6]; on: a comment on the book ("super Ioan.")
 //     note     what else a reader should know; url: where the book can be read on Verba
 //
@@ -221,12 +222,26 @@
     [{ jac: 5 }, "Iacobi|Iacobus", "James", 3, LETTER], [{ "1ptr": 5, "2ptr": 3 }, "Petri|Petrus", "Peter", 3, LETTER], [{ apc: 22 }, "Apocalypsis|Apocalypsi", "the unveiling", 4, "The last book of the Bible."],
   ];
   const NAMES = { gn: "Genesis", ex: "Exodus", lv: "Leviticus", nm: "Numbers", dt: "Deuteronomy", jos: "Joshua", jdc: "Judges", "1rg": "1 Samuel", "2rg": "2 Samuel", "3rg": "1 Kings", "4rg": "2 Kings", "1par": "1 Chronicles", "2par": "2 Chronicles",
-    esr: "Ezra", neh: "Nehemiah", tob: "Tobit", est: "Esther", ps: "Psalms", pr: "Proverbs", ecl: "Ecclesiastes", sir: "Sirach", ct: "Song of Songs", sap: "Wisdom", is: "Isaiah", jr: "Jeremiah", lam: "Lamentations", bar: "Baruch", ez: "Ezekiel",
+    esr: "Ezra", neh: "Nehemiah", tob: "Tobit", jdt: "Judith", job: "Job", os: "Hosea", joel: "Joel", est: "Esther", ps: "Psalms", pr: "Proverbs", ecl: "Ecclesiastes", sir: "Sirach", ct: "Song of Songs", sap: "Wisdom", is: "Isaiah", jr: "Jeremiah", lam: "Lamentations", bar: "Baruch", ez: "Ezekiel",
     dn: "Daniel", am: "Amos", mch: "Micah", hab: "Habakkuk", soph: "Zephaniah", zach: "Zechariah", mal: "Malachi", "1mcc": "1 Maccabees", "2mcc": "2 Maccabees", mt: "Matthew", mc: "Mark", lc: "Luke", jo: "John", act: "Acts", rom: "Romans",
     "1cor": "1 Corinthians", "2cor": "2 Corinthians", gal: "Galatians", eph: "Ephesians", phlp: "Philippians", col: "Colossians", "1thes": "1 Thessalonians", "2thes": "2 Thessalonians", "1tim": "1 Timothy", "2tim": "2 Timothy", tit: "Titus", phlm: "Philemon",
     hbr: "Hebrews", jac: "James", "1ptr": "1 Peter", "2ptr": "2 Peter", "1jo": "1 John", "2jo": "2 John", "3jo": "3 John", apc: "Revelation" };
   // a name that is counted in the text but has no number there ("Et ad Cor. ...")
   const UNCOUNTED = { "1cor": "Corinthians", "1rg": "Kings", "1par": "Chronicles", "1thes": "Thessalonians", "1tim": "Timothy", "1ptr": "Peter", "1mcc": "Maccabees", esr: "Ezra" };
+
+  // Places in the talks where the print names the wrong place, or one this Bible counts otherwise: how the line goes on, and
+  // where the words are. Each was read beside the Bible's own text (tests/references.test.js compares them again).
+  // One with no verse: the verse is right, but has another number here (Psalm 115 begins at 10 in some Bibles), so none is named
+  const SLIPS = [
+    ["Joan. 1: “Advocatum", "1jo 2:1"], ["Joan. 10, 18: “Potestatem", "jo 10:18"], ["Joan. 11, 27: “Unctio", "1jo 2:27"], ["Joan. 15, 1; et hoc in cruce", "jo 15:13"],
+    ["Eccl. 29, 28: “Initium", "sir 29:28"], ["Eccl. 5, 8: “Ne tardes", "sir 5:8"], ["Eccle. 19, 1: “Operarius", "sir 19:1"], ["Eccl. 4, 6: “Est et aliud", "ecl 6:1"],
+    ["Isa. 46, 17: “Ego Dominus", "is 48:17"], ["Isa. 7, 7: “Sion", "is 52:7"], ["Isai. 1, 4: “Audiam", "is 50:4"], ["Isa. 33, 10: “Regem", "is 33:17"],
+    ["Paral. 29, 14: “Omnia tua", "1par 29:14"], ["Paralip. 21, 14: “Tua sunt", "1par 29:14"], ["Zach. 2, 3: “Convertimini", "zach 1:3"], ["Ezech. 11, 2: “Ingressus", "ez 3:24"],
+    ["Psalm. 115, 5: “Omnes dii", "ps 95:5"], ["Psalm. 78, 5: “Aestimatus", "ps 87:5"], ["Psal. 15, 12. Augustinus", "ps 68:22"], ["Psalm. 98, 3: “Honor", "ps 98:4"], ["Psalm. 96, 2: “Lux", "ps 96:11"],
+    ["Ephes. 4, 16: “In omnibus", "eph 6:16"], ["Ephes. 4, 10: “Unus", "eph 4:5"], ["Hebr. 2, 1: “Fides", "hbr 11:1"], ["Philip. 2, 2: “Omnis", "phlp 2:11"], ["Apoc. 5, 16: “Fecisti", "apc 5:10"],
+    ["Matth. 28, 52: “Multa", "mt 27:52"], ["Matth. 16, 19: “Et portae", "mt 16:18"], ["Luc. 2, 35; secundo", "lc 1:35"], ["Lucae 1, 33: “Quod enim", "lc 1:35"], ["Gen. 18, 26): “Loquar", "gn 18:27"], ["Job. 11, 10: “Si bona", "job 2:10"], ["Proverb. 12: Superbi", "pr 11:2"],
+    ["Ps. 113, 3, dicitur: “Omnia", "ps 113"], ["Psalm. 115, 12: “Quid", "ps 115"], ["Psalm. 15, 11: “Delectationes", "ps 15"], ["Thessal. 4, 12: “Nolumus", "1thes 4"],
+  ];
 
   const VALUE = { i: 1, v: 5, x: 10, l: 50, c: 100 };
   function roman(w) {
@@ -239,7 +254,7 @@
   // between two words of a title: a stop, a space, and the small marks the scans leave there
   const SEP = "[^\\p{L};:?!]{1,6}", NUM = "[ivxlcIVXLC]{1,8}(?!\\p{L})";
   // the start of one word that is another whole word: never a shortened one
-  const WHOLE = new Set(["Ecclesia", "Roma", "Levi", "Ioanne", "Luca", "Matthae", "Genesi", "Iacob", "Sermone", "Natura", "Somno", "Vita", "Gratia"]);
+  const WHOLE = new Set(["Ecclesia", "Roma", "Levi", "Ioanne", "Joanne", "Luca", "Matthae", "Genesi", "Iacob", "Jacob", "Sermone", "Natura", "Somno", "Vita", "Gratia"]);
   // one word of a title: in full, or its start with a stop after it (or, for read() to judge, without one)
   function wordPattern(fulls, min, name) {
     const starts = new Set();
@@ -263,12 +278,21 @@
     }
     return { re: new RegExp(`(?<!\\p{L})${out}(?!\\p{L})`, "gu"), words };
   }
-  let works = null, bible = null;
+  let works = null, bible = null, talksBible = null;
+  // The talks are from another print (Parma): J where the Summas have I (Joan., Jac.), and a few shorter starts
+  const TALKS = { ps: [2], phlp: [4], mal: [3], ecl: [4], sir: [99, /Eccli/], jac: [3, /Jacob/], hbr: [3, null, "Hebraeorum"], act: [3, null, "Actorum"] };
+  // and books it names in full before a number, which the dictionary alone would take for other words ("Oseae" for "of bone")
+  const TALKS_BOOKS = [[{ job: 42 }, "Job", "Job", 9, OLD], [{ jdt: 16 }, "Judith", "Judith", 9, OLD], [{ os: 14 }, "Osee|Oseae", "Hosea", 9, OLD], [{ joel: 3 }, "Joel", "Joel", 9, OLD]];
   function build() {
     works = WORKS.map(([title, name, by, parts, note, book]) => ({ title: name, by: !by ? [] : typeof by === "string" ? [by] : by.usual ? [by.usual, ...by.or] : by, usual: (by && by.usual) || null, parts, note, book, ...compile(title) }));
-    bible = BIBLE.map(([ids, full, en, min, note, extra]) => {
+    const book = ([ids, full, en, min, note, extra]) => {
       const fulls = full.split("|"), pat = wordPattern(fulls, min, "w0");
       return { ids: Object.entries(ids), fulls, en, note, re: new RegExp(`(?<!\\p{L})${extra ? `(?:${pat}|(?<x>${extra.source})(?!\\p{L}))` : pat}`, "gu") };
+    };
+    bible = BIBLE.map(book);
+    talksBible = [...BIBLE, ...TALKS_BOOKS].map(([ids, full, en, min, note, extra]) => {
+      const own = TALKS[Object.keys(ids)[0]] || [];
+      return book([ids, full.replace(/(?<!\p{L})I(?=[aeou])/gu, "J") + (own[2] ? "|" + own[2] : ""), en, own[0] || min, note, own[1] || (own.length ? undefined : extra)]);
     });
   }
 
@@ -290,8 +314,10 @@
     return cut ? s.slice(cut.index + cut[0].length) : s;
   }
 
-  function find(text, known = () => false) {
+  // talks: the text is one of Aquinas's talks on the prayers, whose print has ordinary numbers ("Jac. 1, 6": chapter 1, verse 6)
+  function find(text, known = () => false, talks = false) {
     if (!works) build();
+    const value = (w) => (/^\d/.test(w) ? +w : roman(w));
     const out = [], taken = [];
     const free = (a, b) => !taken.some(([x, y]) => a < y && b > x);
     const stop = (end) => text[end] === ".";
@@ -324,8 +350,8 @@
           const [kind, most] = k.parts;
           const x = kind === "chapter"
             ? /(?:^|[^\p{L}])([ivxlcIVXLC]+)[^\p{L}]{1,3}cap[^\p{L}]{1,3}(?:[Dd]e[^\p{L}]{1,3})?$/u.exec(before) || /cap[^\p{L}]{1,3}([ivxlcIVXLC]+)[^\p{L}]{1,3}(?:[Dd]e[^\p{L}]{1,3})?$/u.exec(before)
-            : /(?:^|[^\p{L}])([ivxlcIVXLC]+)[^\p{L}]{1,3}(?:lib(?:ro|ri|er)?[^\p{L}]{1,3})?$/u.exec(before);
-          n = x ? roman(x[1]) : 0;
+            : (talks && /(?:^|[^\p{L}\d])(\d{1,2}) $/u.exec(before)) || /(?:^|[^\p{L}])([ivxlcIVXLC]+)[^\p{L}]{1,3}(?:lib(?:ro|ri|er)?[^\p{L}]{1,3})?$/u.exec(before);
+          n = x ? value(x[1]) : 0;
           // (a number the book doesn't reach is a slip of the scan, or belongs to something else)
           if (n > most) n = 0;
         }
@@ -338,17 +364,20 @@
         for (const w of words) out.push({ ...w, ...ref });
       }
     }
-    for (const k of bible) {
+    for (const k of talks ? talksBible : bible) {
       k.re.lastIndex = 0;
       for (let m; (m = k.re.exec(text));) {
         const s = m.groups.w0 || m.groups.x, at = m.index, end = at + s.length;
-        if (!free(at, end) || k.fulls.includes(s)) continue;
+        if (!free(at, end)) continue;
         const after = text.slice(end, end + 24), before = text.slice(Math.max(0, at - 14), at);
-        const ch = new RegExp(`^[.,]{0,2}[^\\p{L}\\d(]{0,3}(?:cap[.,]? )?(${NUM}|ult\\b)`, "u").exec(after);
-        if (!stop(end) && !ch && known(s)) continue;
+        const ch = talks ? /^[.,]{0,2} ?(\d{1,3}|ult\b)(?:[.,]{0,2} (\d{1,3}|ult\b))?/u.exec(after) : new RegExp(`^[.,]{0,2}[^\\p{L}\\d(]{0,3}(?:cap[.,]? )?(${NUM}|ult\\b)`, "u").exec(after);
+        // (a whole name is left to the dictionary; but in the talks, one with a chapter after it is the book: "Job 25, 3", "Daniel. 7, 10")
+        const full = k.fulls.includes(s), longer = k.fulls.find((f) => f.startsWith(s) && f !== s);
+        if (full && !(talks && ch)) continue;
+        if ((talks || !stop(end)) && !ch && (known(s) || m.groups.x)) continue;
         taken.push([at, end]);
-        const n = /(?:^|[^\p{L}])(IV|III|II|I)[^\p{L}]{1,3}(?:[Aa]d?[^\p{L}]{1,4})?$/u.exec(before), count = n ? roman(n[1]) : 0;
-        let ids = k.ids, title = "", note = k.note;
+        const n = (talks ? /(?:^|[^\p{L}\d])([1-4]) (?:ad )?$/u : /(?:^|[^\p{L}])(IV|III|II|I)[^\p{L}]{1,3}(?:[Aa]d?[^\p{L}]{1,4})?$/u).exec(before), count = n ? value(n[1]) : 0;
+        let ids = k.ids, title = "", note = k.note, word = null;
         if (k.ids.length > 1) { if (count && k.ids[count - 1]) ids = [k.ids[count - 1]]; else title = UNCOUNTED[k.ids[0][0]]; }
         // "I Ioan." is the first letter of John
         else if (k.ids[0][0] === "jo" && count && count < 4 && !/(?:libro|lib\.) *(?:IV|III|II|I)[^\p{L}]*$/u.test(before)) { ids = [[count + "jo", [5, 1, 1][count - 1]]]; note = LETTER; }
@@ -357,18 +386,30 @@
           const [id, chapters] = ids[0];
           ref.book = id;
           if (ch && ch[1] === "ult") { ref.last = true; ref.chapter = chapters; }
-          else if (ch && roman(ch[1]) && roman(ch[1]) <= chapters) ref.chapter = roman(ch[1]);
+          else if (ch && value(ch[1]) && value(ch[1]) <= chapters) ref.chapter = value(ch[1]);
+          if (talks && ref.chapter && +ch[2]) ref.verse = +ch[2];
           if (ref.chapter) ref.url = `bible-${id}-${ref.chapter}`;
         }
+        const slip = talks && SLIPS.find(([t]) => text.startsWith(t, at));
+        if (slip) {
+          const [, id, c, v] = /^(\S+) (\d+)(?::(\d+))?$/.exec(slip[1]), was = [ref.book, ref.chapter, ref.verse];
+          Object.assign(ref, { title: NAMES[id], book: id, chapter: +c, verse: +v || undefined, url: `bible-${id}-${c}` });
+          if (id === "sir") word = ["Ecclesiasticus", "the Church’s book"], ref.note = BIBLE.find(([ids]) => ids.sir)[4];
+          if (/^\djo$/.test(id)) ref.note = LETTER;
+          else if (id === "jo") ref.note = GOSPEL;
+          // ("Eccl." is short for both books, so it isn't wrong for either)
+          if ((id !== was[0] && s !== "Eccl") || +c !== was[1] && !(s === "Eccl" && id === "sir") || (v && +v !== was[2] && s !== "Eccl")) ref.printed = (n ? n[1] + " " : "") + s + ch[0];
+        }
         if (/super[^\p{L}]{1,3}$/u.test(before)) ref.on = true;
-        const word = m.groups.x ? k.fulls[0] : k.fulls.find((f) => f.startsWith(s));
-        out.push({ at, end, word, en: k.en, short: true, ...ref });
+        const short = !full || (stop(end) && !!longer);
+        word = word || [m.groups.x ? k.fulls[0] : short ? longer : s, k.en];
+        out.push({ at, end, word: word[0], en: word[1], short, ...ref });
       }
     }
     return out.sort((a, b) => a.at - b.at);
   }
 
-  const api = { find, PEOPLE, WORKS, BIBLE, NAMES };
+  const api = { find, PEOPLE, WORKS, BIBLE, NAMES, SLIPS, TALKS_BOOKS };
   root.VerbaReferences = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
