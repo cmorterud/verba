@@ -88,20 +88,43 @@
     return [...merged.values()].sort((a, b) => b.best - a.best);
   }
 
-  function parseHTML(word, r, open) {
-    const d = L.describe(r, en);
-    const sum = L.summary(r);
+  // A word's readings, with those that differ only in case put together: [[nominative, accusative], [ablative]...].
+  // Alike means every label the reader sees is the same. Each list stands where its first reading stood.
+  const caseOf = (r) => (r.u ? r.u.a : r.x ? r.x.a : {}).case;
+  function byCase(items) {
+    const lists = [];
+    for (const r of items) {
+      const c = caseOf(r), d = L.describe(r, en);
+      const key = L.hasJob(c) ? JSON.stringify([r.u ? r.u.mean : r.e.id, d.tags.map((t) => t.key).filter((k) => k !== c), r.enclitic && r.enclitic.text, r.trick && [r.trick.kind, r.trick.form], !!r.genComp]) : null;
+      const same = lists.filter((l) => key && l.key === key);
+      // the very same line again (two rules of the grammar can give one form): once is enough
+      if (same.some((l) => l.rs.some((o, i) => caseOf(o) === c && l.english[i] === d.english))) continue;
+      const to = same.find((l) => !l.rs.some((o) => caseOf(o) === c));
+      if (to) { to.rs.push(r); to.english.push(d.english); } else lists.push({ key, rs: [r], english: [d.english] });
+    }
+    return lists.map((l) => l.rs);
+  }
+
+  // rs: one reading, or several that differ only in case
+  function parseHTML(word, rs, open) {
+    const r = rs[0], many = rs.length > 1;
+    const d = many ? L.describeCases(rs, en) : L.describe(r, en);
+    const sum = many ? d.summary : L.summary(r);
+    const english = many ? d.english : d.english ? [d.english] : [];
     const isVerb = r.x ? ["V", "VPAR", "SUPINE"].includes(r.x.pos) : r.u ? r.u.pos === "V" : false;
-    const tags = d.tags.map((t) => { chips.push({ r, key: t.key }); return `<button type="button" class="chip" data-chip="${chips.length - 1}" aria-haspopup="dialog">${esc(t.label)}</button>`; }).join("");
+    const chip = (r, t) => { chips.push({ r, key: t.key }); return `<button type="button" class="chip" data-chip="${chips.length - 1}" aria-haspopup="dialog">${esc(t.label)}</button>`; };
+    const tags = d.tags.map((t) => chip(r, t)).join("");
+    const jobs = many ? `<ul class="jobs">${d.jobs.map((j) => `<li>${chip(j.r, j.tag)} <span>${esc(j.say)}${j.english ? `: <q>${esc(j.english)}</q>` : ""}</span></li>`).join("")}</ul>` : "";
     const learn = `<p class="note" style="margin:6px 0 2px">Tap any label above to see the other choices. <a class="learn" href="${routeURL("declensions-" + (isVerb ? "verbs" : "nouns"))}">How to read these labels</a></p>`;
     const dl = d.tags.length ? `<dl class="terms">${d.tags.map((t) => `<dt>${esc(t.cat)}</dt><dd><b>${esc(t.label)}</b>: ${esc(t.help)}</dd>`).join("")}</dl>${learn}` : "";
     const cmp = L.compare(r, en);
     const cmpHTML = cmp ? `<details class="ex2"><summary>Compare with the other tenses</summary><div class="scroll"><table class="cmp"><tbody>${cmp.rows.map((x) => `<tr${x.current ? ' class="cur"' : ""}><th>${esc(x.tense)}</th><td>${esc(x.s)}<span class="end">${esc(x.e)}</span></td><td><q>${esc(x.english)}</q></td></tr>`).join("")}</tbody></table></div>${cmp.other ? `<p class="note">Same tense, ${esc(cmp.other.voice)}: ${esc(cmp.other.s)}<span class="end">${esc(cmp.other.e)}</span> = <q>${esc(cmp.other.english)}</q></p>` : ""}</details>` : "";
     const expl = dl ? (open ? `<div class="terms-box">${dl}</div>` : `<details class="ex2"><summary>What do these labels mean?</summary>${dl}</details>`) : "";
     return `<div class="parse">
-      <div class="tr"><b>${esc(word)}</b>${d.english ? ` = <q>${esc(d.english)}</q>` : ""}</div>
+      <div class="tr"><b>${esc(word)}</b>${english.length ? " = " + english.map((t) => `<q>${esc(t)}</q>`).join(" or ") : ""}</div>
       ${tags ? `<div class="chips">${tags}</div>` : ""}
       ${sum ? `<p class="plain"><span>In plain English:</span> ${esc(sum)}</p>` : ""}
+      ${jobs}
       ${expl}
       ${cmpHTML}
       ${d.notes.map((n) => `<p class="note">${esc(n)}</p>`).join("")}
@@ -136,7 +159,7 @@
       ${g.fam ? sensesHTML(g.fam) : `<p class="mean">${esc(cleanMean(mean))}</p>`}
       ${declLine}
       ${openChart ? `<details class="forms" open data-done="1" data-e="${E.id}"><summary>All forms of ${esc(hw.text.split(",")[0])}</summary><div>${tableHTML(E, hitForms, word)}</div></details>` : ""}
-      ${items.map((it, i) => parseHTML(word, it, i === 0 && gi < 2)).join("")}
+      ${byCase(items).map((rs, i) => parseHTML(word, rs, i === 0 && gi < 2)).join("")}
       ${canTable && !openChart ? `<details class="forms" data-e="${E.id}" data-w="${esc(hitForms)}"><summary>Show all forms</summary><div></div></details>` : ""}
     </article>`;
   }
@@ -286,7 +309,7 @@
     resetChips() { chips.length = 0; },
     chip: (i) => chips[i],
     wordHref, displayForm, headword, formsHTML, cleanMean, groupResults, shownGroups, entryById,
-    wordHTML, englishHTML, tableHTML, tipHTML,
+    byCase, wordHTML, englishHTML, tableHTML, tipHTML,
   };
   if (typeof module !== "undefined") module.exports = root.VerbaLookup;
 })(typeof window !== "undefined" ? window : globalThis);

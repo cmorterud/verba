@@ -294,7 +294,8 @@
   const GEN_S = { M: "masculine", F: "feminine", N: "neuter", C: "masculine or feminine" };
   const CUM_S = "This form is called a \"subjunctive\". Latin uses it after cum when cum means \"when\", \"since\" or \"although\". English then says it the normal way.";
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-  function summary(r) {
+  // jobless: leave out what its case says (one entry for several cases lists those itself: describeCases)
+  function summary(r, jobless) {
     const pos = r.u ? r.u.pos : r.x ? r.x.pos : r.e && r.e.pos;
     const a = r.u ? r.u.a : r.x ? r.x.a : {};
     const kind = r.u ? r.u.a.kind : r.e && r.e.a.kind;
@@ -308,19 +309,19 @@
       if (a.mood === "IMP") return (a.voice === "PASSIVE" && !dep ? "A command to be ___ed" : "A command") + ", given to " + (a.person === "3" ? "someone else (\"let him/her/them ___\")" : a.num === "P" ? "more than one person" : "one person") + ".";
       return say("The subject is " + (WHO_S[a.person + a.num] || "not named") + ".", voice, (a.mood === "SUB" ? TENSE_SUB : TENSE_S)[a.tense], plainSub(a) ? (a.cum ? CUM_S : PERF_SUB_S) : MOOD_S[a.mood]);
     }
-    if (pos === "VPAR" && a.gerund) return "A verb used as a thing (\"___ing\"). Its job: " + (CASE_S[a.case] || "") + ".";
+    if (pos === "VPAR" && a.gerund) return "A verb used as a thing (\"___ing\")." + (jobless ? "" : " Its job: " + (CASE_S[a.case] || "") + ".");
     if (pos === "VPAR") {
       const what = a.tense === "FUT" && a.voice === "PASSIVE" ? "A verb used to describe something: \"to be ___ed\" or \"must be ___ed\"" : "A verb used to describe someone or something (" + ({ PRES: "\"___ing\"", PERF: dep ? "\"having ___ed\"" : "\"having been ___ed\"", FUT: "\"about to ___\"" }[a.tense] || "") + ")";
-      return what + ". It describes " + (a.gender && GEN_S[a.gender] ? "a " + GEN_S[a.gender] + " " : "a ") + (a.num === "P" ? "plural" : "singular") + " noun. That noun's job: " + (CASE_S[a.case] || "") + ".";
+      return what + ". It describes " + (a.gender && GEN_S[a.gender] ? "a " + GEN_S[a.gender] + " " : "a ") + (a.num === "P" ? "plural" : "singular") + " noun." + (jobless ? "" : " That noun's job: " + (CASE_S[a.case] || "") + ".");
     }
     if (pos === "ADJ") {
       const deg = a.comp === "COMP" ? "The \"more ___\" form. " : a.comp === "SUPER" ? "The \"most ___\" or \"very ___\" form. " : "";
       if (a.case === "X") return deg + "It never changes its ending.";
-      return deg + "It describes " + (a.gender && GEN_S[a.gender] ? "a " + GEN_S[a.gender] + " " : "a ") + (a.num === "P" ? "plural" : "singular") + " noun. That noun's job: " + (CASE_S[a.case] || "") + ".";
+      return deg + "It describes " + (a.gender && GEN_S[a.gender] ? "a " + GEN_S[a.gender] + " " : "a ") + (a.num === "P" ? "plural" : "singular") + " noun." + (jobless ? "" : " That noun's job: " + (CASE_S[a.case] || "") + ".");
     }
     if (pos === "N" || pos === "PRON" || pos === "NUM") {
       if (!a.case || a.case === "X") return "It never changes its ending.";
-      return "Its job in the sentence: " + (CASE_S[a.case] || "") + ". " + (a.num === "P" ? "There is more than one." : a.num === "S" ? "There is just one." : "It can be one or more than one.");
+      return (jobless ? "" : "Its job in the sentence: " + (CASE_S[a.case] || "") + ". ") + (a.num === "P" ? "There is more than one." : a.num === "S" ? "There is just one." : "It can be one or more than one.");
     }
     return "";
   }
@@ -421,6 +422,26 @@
 
   // a passive or a superlative that English says with another word (aquinas.js): videtur, "it seems"; ultimus, "last"
   const special = (r) => (r.e && r.x && ((r.x.pos === "V" && r.x.a.voice === "PASSIVE" && r.e.passive) || (r.x.a.comp === "SUPER" && r.e.superl))) || "";
+  // One spelling in several cases, alike in everything else (peccantes: nominative, accusative, vocative),
+  // as one entry: what describe and summary say, with the meaning once and a job for each case.
+  const caseOf = (r) => (r.u ? r.u.a : r.x ? r.x.a : {}).case;
+  function describeCases(rs, engine) {
+    const ds = rs.map((r) => describe(r, engine));
+    // "the sins (as the subject)" and "the sins (as the object)" are both "the sins": the jobs say the rest
+    const means = ds.map((d) => d.english.replace(/ \((?:as the subject|as the object|speaking to)\)/, ""));
+    // the vocative's "O sins!" goes with its job, not beside the meaning at the top
+    const ownLine = (i) => caseOf(rs[i]) === "VOC" && !means.some((m, j) => j !== i && m === means[i]);
+    const english = [...new Set(means.filter((m, i) => !ownLine(i)))];
+    const notes = [...new Set(ds.flatMap((d) => d.notes.map((n) => n.replace(/( noun) in the \w+ case\.$/, "$1."))))];
+    const pos = rs[0].u ? rs[0].u.pos : rs[0].x.pos;
+    const who = pos === "ADJ" || (pos === "VPAR" && !rs[0].x.a.gerund) ? "That noun" : "It";
+    return {
+      english, notes,
+      tags: ds[0].tags.filter((t) => t.key !== caseOf(rs[0])),
+      summary: [summary(rs[0], true), who + " can do " + (rs.length > 2 ? "any" : "either") + " of these jobs. The rest of the sentence shows which one:"].filter(Boolean).join(" "),
+      jobs: rs.map((r, i) => ({ r, tag: term(caseOf(r)), say: CASE_S[caseOf(r)], english: ownLine(i) ? means[i] : "" })),
+    };
+  }
   function describeOne(r, engine, alt) {
     // returns {tags:[{label,help}], english: string, note: string}
     const tags = [];
@@ -697,6 +718,6 @@
     return { title: GROUPS[g].title, label: t.label, help: t.help, items, note };
   }
 
-  root.LatinEnglish = { headForms, options, describe, summary, compare, verbPhrase, firstGloss, AGE, FREQ, term, T, CAT, _v: { past, pp, ing, s3, plural } };
+  root.LatinEnglish = { headForms, options, describe, describeCases, hasJob: (c) => !!CASE_S[c], summary, compare, verbPhrase, firstGloss, AGE, FREQ, term, T, CAT, _v: { past, pp, ing, s3, plural } };
   if (typeof module !== "undefined") module.exports = root.LatinEnglish;
 })(typeof window !== "undefined" ? window : globalThis);
