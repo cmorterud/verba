@@ -59,6 +59,20 @@ def pair(ours, theirs):
     return out
 
 
+def blocks(sm):
+    """The stretches that agree and differ (difflib's opcodes), with one repair. Where the OCR cut a word
+    in two, a small word further on ("est") can be taken for the one before ("cst"). That leaves words of
+    the page over, then one word that agrees, then words of ours over: those three are one difference."""
+    out = []
+    for op in sm.get_opcodes():
+        out.append(list(op))
+        if len(out) > 2 and [o[0] for o in out[-3:]] == ["insert", "equal", "replace"]:
+            (_, a, _, c, d), (_, a2, b2, _, _), (_, a3, b3, c3, d3) = out[-3:]
+            if d - c > 1 and b2 - a2 == 1 and b3 - a3 > d3 - c3:
+                out[-3:] = [["replace", a, b3, c, d3]]
+    return out
+
+
 class Source:
     def __init__(self, sid):
         self.id = sid
@@ -74,7 +88,7 @@ class Source:
         flat, ocr = flatten(talk), join(self.ocr["talks"][talk["id"]]["la"])
         out = {}
         sm = difflib.SequenceMatcher(None, [spelled(w) for *_, w in flat], [spelled(t) for t, _ in ocr], autojunk=False)
-        for op, a, b, c, d in sm.get_opcodes():
+        for op, a, b, c, d in blocks(sm):
             if op == "equal":
                 got = [at for _, at in ocr[c:d]]
             else:
@@ -98,6 +112,8 @@ class Source:
                               "places": [at for _, at in ocr]})
             return [0] * len(ours)
         self.used.add(key)
+        if "at" in fix:  # the OCR saw nothing here: where the word stands, found by eye
+            return [[*fix["at"], 0, ["", "review", fix["by"]]]]
         out = []
         for w, (was, at), book in zip(ours, align(ours, ocr), pair(ours, words(fix["reading"]))):
             if not at or book is None:

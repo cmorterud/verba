@@ -32,7 +32,9 @@ quoted words (`says`), the verse the program found (`was`), and the right verse 
 no quote). Where the text names a place and that verse does say it, the label goes there, even if
 another book has it in closer words (*Levit. xix, Sancti eritis*: Leviticus, not 1 Peter).
 
-The talks on the Hail Mary and the Our Father have 246 labels. Claude read them all (2027-01-01): one was wrong.
+Where a text is printed with quotation marks (the talks), the label stands at the closing one.
+
+The talks on the Hail Mary, the Our Father and the Creed have 547 labels. Claude read them all (2027-01-01): six were wrong.
 
 If a correction to a text changes the quoted words, `tests/quotes.test.js` says which entry to copy again.
 

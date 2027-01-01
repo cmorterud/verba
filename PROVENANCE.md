@@ -110,7 +110,7 @@ The titles, the line numbers and the sentence about each prayer are ours.
 
 St. Thomas Aquinas preached to ordinary people, too. In these talks he takes a prayer one phrase at a time and explains it. People who heard him wrote the talks down.
 
-You can read two of them here: the **Hail Mary** and the **Our Father**.
+You can read three of them here: the **Hail Mary**, the **Our Father** and the **Creed** (the Apostles' Creed).
 
 **The book is from 1865.** It is volume 16 of Thomas's complete works, printed in Parma, Italy. Here is [its title page](https://iiif.archive.org/iiif/sanctithomaeaqui16thom$7/full/1200,/0/default.jpg). The year is at the bottom: MDCCCLXV.
 
@@ -123,7 +123,7 @@ You can read two of them here: the **Hail Mary** and the **Our Father**.
 <summary>The second book, misprints and newer editions</summary>
 
 - **The second book** is [volume 27 of another edition](https://archive.org/details/doctorisangelici27thom), printed in Paris in 1875 ([title page](https://iiif.archive.org/iiif/doctorisangelici27thom$7/full/1200,/0/default.jpg)). Its editor used other handwritten copies. So it often says the same thing in other words. About 9 words in 10 are the same and in the same place. We keep the words of the 1865 book.
-- **Misprints.** The 1865 book has a few plain ones, such as *ventri* for *ventris*. We fixed eight. The popup shows what the book printed.
+- **Misprints.** The 1865 book has a few plain ones, such as *ventri* for *ventris*. We fixed thirteen. The popup shows what the book printed.
 - **Newer editions.** Scholars have since compared many more handwritten copies. Their editions can read differently. They are newer, so we can't be sure they are free to copy.
 - **The Internet Archive gives the wrong year** for both books, 1852 and 1871. Those are the years the two sets began. We went by the title pages.
 - **The paragraph numbers** are ours.

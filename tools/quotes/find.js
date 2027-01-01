@@ -237,6 +237,20 @@ function corrected(bible, q, found, at) {
   return found.sort((a, b) => a.from - b.from);
 }
 
+// ---------- quotation marks ----------
+// Where the text is printed with quotation marks (the talks), a quote ends at its closing mark: the match
+// may run a word past it (“… mihi in fide.” Et inde), or stop short where Aquinas words the end his own way.
+function toQuoteMarks(text, q, found) {
+  for (const m of text.matchAll(/“[^“”]*”/g)) {
+    const first = q.findIndex((x) => x.at > m.index), last = q.findLastIndex((x) => x.end < m.index + m[0].length);
+    const inside = found.filter((f) => f.from <= last && f.to >= first);
+    if (inside.length !== 1 || inside[0].from < first) continue;
+    const [f] = inside, past = f.to - last;
+    if (past && Math.abs(past) <= 4 && !found.some((o) => o !== f && o.from > f.from && o.from <= last)) f.to = last;
+  }
+  return found;
+}
+
 // ---------- one paragraph ----------
 // -> [{ from, to (word indexes), chapter, vs (verses), m, cited }], not overlapping
 function paragraph(bible, text, { hebrewPsalms = false, noCitations = false, ownIdf = null, at = null } = {}) {
@@ -301,9 +315,9 @@ function paragraph(bible, text, { hebrewPsalms = false, noCitations = false, own
   found.sort((a, b) => b.cited - a.cited || b.m.score - a.m.score);
   const kept = [];
   for (const f of found) if (!kept.some((k) => overlap(k, f))) kept.push(f);
-  return corrected(bible, q, kept.map((f) => ({
+  return toQuoteMarks(text, q, corrected(bible, q, kept.map((f) => ({
     from: f.m.from, to: f.m.to, chapter: f.chapter, vs: versesOf(bible.chapters.get(f.chapter), f.m), m: f.m, cited: f.cited,
-  })), at);
+  })), at));
 }
 
 // ---------- the texts ----------

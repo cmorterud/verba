@@ -75,5 +75,11 @@
 {"at":"scg/4-7:p19","says":"Adorate eum omnes angeli eius","was":"hbr 1:6","verse":"ps 96:7"},
 {"at":"scg/4-83:p16","says":"Ecce, ego creabo caelum novum, et terram novam","was":"apc 21:1","verse":"is 65:17"},
 {"at":"scg/4-9:p6","says":"Audi, Israel, Dominus Deus tuus Deus unus est","was":"mc 12:29","verse":"dt 6:4"},
-{"at":"talks/ave-1:p24","says":"Benedictus fructus ventris tui","was":"dt 28:4","verse":"lc 1:42"}
+{"at":"talks/ave-1:p24","says":"Benedictus fructus ventris tui","was":"dt 28:4","verse":"lc 1:42"},
+{"at":"talks/creed-1:p4","says":"Justus meus ex fide vivit","was":"hbr 10:38","verse":"hab 2:4"},
+{"at":"talks/creed-1:p15","says":"solem et lunam et stellas","was":"gn 37:9","verse":null},
+{"at":"talks/creed-2:p2","says":"Hic est Filius meus dilectus in quo mihi complacui ipsum audite","was":"mt 17:5","verse":"2ptr 1:17"},
+{"at":"talks/creed-5:p23","says":"Christus resurgens ex mortuis jam non moritur mors illi ultra non dominabitur","was":"rom 6:11","verse":"rom 6:9"},
+{"at":"talks/creed-5:p23","says":"Ita et vos existimate vos mortuos quidem esse peccato viventes autem Deo in Christo Jesu Non ergo regnet peccatum in vestro mortali corpore ut obediatis concupiscentiis ejus sed neque exhibeatis membra vestra arma iniquitatis peccato","was":"rom 6:11","verse":"rom 6:11-13"},
+{"at":"talks/creed-7:p1","says":"est judicare vivos et mortuos","was":"1ptr 4:5","verse":null}
 ]

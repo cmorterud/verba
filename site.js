@@ -21,7 +21,7 @@
   const PRAYERS = ["sign-of-the-cross", "gloria-patri", "pater-noster", "ave-maria", "angelus", "salve-regina", "apostles-creed", "confiteor", "nicene-creed", "te-deum", "veni-creator", "pange-lingua", "adoro-te"];
   const PRAYER_ROUTE = new RegExp(`^prayer-(${PRAYERS.join("|")})(?:-(\\d+))?$`);
   // Aquinas's talks on the prayers: each talk, and the prayer it is about
-  const TALKS = { ave: "ave-maria", pater: "pater-noster" };
+  const TALKS = { ave: "ave-maria", pater: "pater-noster", creed: "apostles-creed" };
   const TALK_ROUTE = new RegExp(`^talk-(${Object.keys(TALKS).join("|")})-(\\d+)(?:-(\\d+))?$`);
 
   function routeURL(name) {

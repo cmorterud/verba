@@ -61,6 +61,12 @@ test("labels read and found wrong are corrected (tools/quotes/checked.json)", ()
   }
 });
 
+test("where the text has quotation marks, the label stands at the closing one", () => {
+  const end = (t) => Q.paragraph(bible, t, Q.optsFor("talks")).map((f) => Q.words(t)[f.to].w);
+  assert.deepStrictEqual(end("quasi matrimonium cum Deo: Oseae 2, 20: “Sponsabo te mihi in fide.” Et inde est quod homo confitetur fidem."), ["fide"]);
+  assert.deepStrictEqual(end("unde dicit Dominus, Joan. 17, 3: “Haec est vita aeterna, ut cognoscant te solum verum Deum.” Haec autem cognitio Dei"), ["Deum"]);
+});
+
 test("the words are counted as the reader counts them", () => {
   assert.deepStrictEqual(Q.words("<He> Dic (Ps. 35, 3.) sic").map((w) => w.w), ["Dic", "Ps", "sic"]);
 });

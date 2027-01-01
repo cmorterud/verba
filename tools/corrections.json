@@ -21316,6 +21316,46 @@
     {
       "dictline": "praeservatio       praeservation                                            N      3 1 F T          E E X C E protection, keeping safe from harm;",
       "why": "praeservatio is not in the dictionary; Aquinas's talk on the Our Father asks for it"
+    },
+    {
+      "dictline": "aliqualiter                                                                 ADV    POS              E E X C E in some way, to some extent;",
+      "why": "aliqualiter is not in the dictionary; 187 uses in Aquinas"
+    },
+    {
+      "dictline": "vilific            vilific            vilificav          vilificat          V      1 1 TRANS        E E X D E cheapen, treat as worth little, degrade;",
+      "why": "Aquinas's talk on the Creed has it"
+    },
+    {
+      "dictline": "Photin             Photin                                                   N      2 1 M P          E E X D E Photinus; (a bishop in the 300s, who taught that Christ was only a man);",
+      "why": "Aquinas's talk on the Creed has it, and so do the Summas"
+    },
+    {
+      "dictline": "Sabelli            Sabelli                                                  N      2 1 M P          E E X D E Sabellius; (a teacher in the 200s, who said the Father and the Son are one person);",
+      "why": "Aquinas's talk on the Creed has it, and so do the Summas"
+    },
+    {
+      "dictline": "Manichae           Manichae                                                 N      2 1 M P          E E X D E Manichaeus (Mani), or one of his followers, a Manichee; (they taught that an evil power made the world we see);",
+      "why": "Aquinas's talk on the Creed has it, and so do the Summas"
+    },
+    {
+      "dictline": "Nestori            Nestori                                                  N      2 1 M P          E E X D E Nestorius; (bishop of Constantinople around 430, who kept the man Jesus and the Son of God apart);",
+      "why": "Aquinas's talk on the Creed has it, and so do the Summas"
+    },
+    {
+      "dictline": "Origenes           Origen                                                   N      3 1 M P          E E X D E Origen; (a Greek Bible scholar in the 200s);",
+      "why": "Aquinas's talk on the Creed has it, and so do the Summas"
+    },
+    {
+      "dictline": "Ebion                                                                       N      9 9 M P          E E X D E Ebion; (said to have taught, in the first century, that Christ was only a man);",
+      "why": "Aquinas's talk on the Creed has it, and so do the Summas"
+    },
+    {
+      "dictline": "Nicaen             Nicaen                                                   ADJ    1 1 POS          E E X D E of Nicaea; (the city where the council of 325 wrote its creed);",
+      "why": "Aquinas's talk on the Creed has it, and so do the Summas"
+    },
+    {
+      "dictline": "Saracen            Saracen                                                  N      2 1 M N          E E X D E Saracen; (a medieval word for an Arab or a Muslim);",
+      "why": "Aquinas's talk on the Creed has it, and so do the Summas"
     }
   ],
   "names_why": "Bible names whose forms the popup read as an unrelated common word (Abner: \"I may be swum\"), found by matching capitalized Vulgate words with the names in the Douay-Rheims verse (tools/audit/names.js, Dec 2026). Keyed by Whitaker's declension, variant, gender and kind (P person, L place, G people); 9 9 is a name with one form. Name=English where the English differs, Nom/stem for the third declension. A name already in the dictionary is only marked. engine.js puts a marked name first when the word is written with a capital, last when it is not. Dec 2026, second batch: the names the dictionary did not know at all, used twice or more in the Vulgate (Aaron, Ioseph, Ieremias), each with the English its verses most often have in the Douay-Rheims. A name that is mostly one form but also takes endings (Samuel, Samuelem) is under both 9 9 and 3 1, and yields to the first.",
