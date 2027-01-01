@@ -149,6 +149,7 @@ AI wrote these parts of the site. No Latin teacher has checked them.
 - **Sentence grammar** for the rest of the Bible and the *Confessions*: which word is the subject, the object and so on. Tested on the Gospels and Acts, it found 95% of verbs, 92% of objects and 86% of subjects correctly. We couldn't test it on the *Confessions*.
 - **The line that says what a word is doing**, such as "the object of *existimate*". It uses the same sentence grammar.
 - **What some words mean in Aquinas.** Claude chose about 420 meanings for his two books. *Intellectus*, for example, opens as "the intellect". A program compared the choices with the English *Summa*. No person has checked them all.
+- **Which book Aquinas is citing.** Tap *Ethic.* and the popup says "Ethics", by Aristotle. Claude wrote the list of books and the line about each one. Where the sentence doesn't say who wrote a book, the popup says so. No person has checked the list.
 - **The grammar lessons.** One AI model wrote them, and a second one corrected them.
 
 Everywhere else, "Break down this sentence" uses fixed grammar rules, with no AI. It is wrong more often: about 1 in 5 subjects in our test.

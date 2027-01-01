@@ -3,9 +3,10 @@
 // (marks.js), the popup's reading (popup.js) and its "In this sentence" line (job.js) all take their answer
 // from here, so they cannot tell a reader different things about the same word.
 //
-//   VerbaSentence.read(en, { words, punct, gap, pieces, tags, markTags, own }) -> para
+//   VerbaSentence.read(en, { words, punct, gap, after, pieces, tags, markTags, own }) -> para
 //     words, punct  the paragraph's words, and what follows each: "." (a stop), "," or ""
 //     gap           what else stands between a word and the next (true: they are not neighbors); punct if left out
+//     after         the text itself between a word and the next, for the shortened book titles; punct if left out
 //     pieces        the paragraph's parses, bible/parse/<book>.json: [{ w: [first, last], t: [[head, rel, pos], ...] }]
 //     tags          its context tags { "<word index>": signature } (tags.js)
 //     markTags      the case marks always go by the tags (the Summas and the prayers, whose tags were reviewed). Elsewhere the marks
@@ -13,7 +14,7 @@
 //                   nothing else in the sentence speaks
 //     own           whose own meanings the popup uses: "aquinas" in the two Summas (aquinas.js), else left out
 //   para.mark(i)    what the marks show: describe()'s answer (marks.js)
-//   para.popup(i)   what popHTML (popup.js) needs: { tag, nb, own, pick, job }
+//   para.popup(i)   what popHTML (popup.js) needs: { tag, nb, own, pick, job, ref }; ref: the book a shortened title names (references.js)
 //   para.job(i)     what the word is doing (job.js), with the words it names: { j, at: [indices], sure } or null
 //
 // The evidence, strongest first: the parse, where the verse has one; the subjects and objects the rules find
@@ -29,6 +30,7 @@ const Ctx = need("VerbaCaseCtx", "./casectx.js");
 const Job = need("VerbaJob", "./job.js");
 const Tags = need("VerbaTags", "./tags.js");
 const Lookup = need("VerbaLookup", "./lookup.js");
+const References = need("VerbaReferences", "./references.js");
 
 // After "cum" meaning "when" or "since", Latin puts the verb in the subjunctive and English does not: cum
 // audisset is "when he had heard", not "he would have heard". A verb is after such a cum where the parse says
@@ -68,14 +70,26 @@ function parsedCum(piece, words, i) {
   return false;
 }
 
-function read(en, { words, punct, gap = punct, pieces, tags, markTags, own }) {
+// The books Aquinas names in short ("in VI Ethic."), by the place of each word of the title
+function titles(en, words, punct, after) {
+  const out = [], starts = [];
+  let text = "";
+  words.forEach((w, i) => { starts.push(text.length); text += w + (after ? after[i] || " " : (punct[i] || "") + " "); });
+  const known = (w) => { try { return en.analyze(w).length > 0; } catch (e) { return false; } };
+  for (const r of References.find(text, known)) { const i = starts.indexOf(r.at); if (i >= 0) out[i] = r; }
+  return out;
+}
+
+function read(en, { words, punct, gap = punct, after, pieces, tags, markTags, own }) {
   const given = tags || {};
   // for everything but the popup, a tag that is sure only of the word ("~", tags.js) is a tag like any other
   tags = {};
   for (const i in given) { const t = Tags.isSure(given[i]) ? given[i] : Tags.named(given[i]); if (t) tags[i] = t; }
   const n = words.length;
   // every reading the dictionary gives each word, no tag applied
-  const readings = words.map((w) => { try { return Breakdown.readings(en, L, en.analyze(w)); } catch (e) { return []; } });
+  // (a shortened title is a name for a book, not a word of the sentence: "Cor." is no heart)
+  const refs = own === "aquinas" ? titles(en, words, punct, after) : [];
+  const readings = words.map((w, i) => { if (refs[i]) return []; try { return Breakdown.readings(en, L, en.analyze(w)); } catch (e) { return []; } });
   const want = new Array(n).fill(null), pos = new Array(n).fill(null), prep = new Array(n).fill(null), piece = new Array(n).fill(null);
   try {
     for (const p of pieces || []) {
@@ -126,6 +140,7 @@ function read(en, { words, punct, gap = punct, pieces, tags, markTags, own }) {
   }
   const marks = new Array(n);
   function mark(i) {
+    if (refs[i]) return null;
     if (marks[i] === undefined) {
       const ctx = { nb: neighbors(i), tag: (markTags && tags[i]) || null, want: want[i], parsed: !!piece[i], pos: pos[i] };
       try {
@@ -164,7 +179,7 @@ function read(en, { words, punct, gap = punct, pieces, tags, markTags, own }) {
   function popup(i) {
     const m = mark(i), two = twoWant(i);
     // cases: what the marks say the word can be here, or "verb"; the popup's first reading is one of them (settle)
-    return { tag: given[i] || null, nb: neighbors(i), cum: cum(i), own, pick: { pos: two ? "ADP" : pos[i], want: two || prep[i] || want[i], cases: m && (m.verb && !m.compound ? "verb" : m.cases) }, job: job(i) };
+    return { tag: given[i] || null, nb: neighbors(i), cum: cum(i), own, pick: { pos: two ? "ADP" : pos[i], want: two || prep[i] || want[i], cases: m && (m.verb && !m.compound ? "verb" : m.cases) }, job: job(i), ref: refs[i] || null };
   }
   return { words, readings, mark, popup, job };
 }

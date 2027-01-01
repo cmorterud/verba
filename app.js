@@ -491,8 +491,8 @@ function sentenceOf(el) {
   const pieces = (parseFiles.get(key) || {})[at.k], tags = (tagFiles.get(key) || {})[at.k];
   let c = sentences.get(para);
   if (!c || c.pieces !== pieces || c.tags !== tags) {
-    const { words, punct, gap } = paraWords(para);
-    c = { pieces, tags, s: VerbaSentence.read(en, { words, punct, gap, pieces, tags, markTags: ["summa", "scg", "prayers"].includes(at.text), own: ["summa", "scg"].includes(at.text) ? "aquinas" : undefined }) };
+    const { words, punct, gap, after } = paraWords(para);
+    c = { pieces, tags, s: VerbaSentence.read(en, { words, punct, gap, after, pieces, tags, markTags: ["summa", "scg", "prayers"].includes(at.text), own: ["summa", "scg"].includes(at.text) ? "aquinas" : undefined }) };
     sentences.set(para, c);
   }
   return { s: c.s, at, words: [...para.querySelectorAll(".w")] };
@@ -525,12 +525,12 @@ function loadBreakdowns(text, book, chapter = book) {
   // between a written breakdown and the rules
   if (text !== "prayers") load("parse", parseIndex, parseFiles, () => VerbaMarks.refresh()); // (the prayers have no machine parses)
 }
-// a paragraph's words and what follows each: "." (a stop), "," or ""
+// a paragraph's words and what follows each: "." (a stop), "," or ""; after: the text itself
 function paraWords(para) {
   // (a word's text may sit in its own inner span, as the case colors put it: marks.js)
   const ws = [...para.querySelectorAll(".w")];
   // gap: anything but a space before the next word (a comma, a bracket, a verse number): not neighbors
-  const words = ws.map((w) => w.textContent), punct = ws.map(() => ""), gap = ws.map(() => false);
+  const words = ws.map((w) => w.textContent), punct = ws.map(() => ""), gap = ws.map(() => false), after = ws.map(() => "");
   const walk = document.createTreeWalker(para, NodeFilter.SHOW_TEXT);
   let last = -1;
   for (let n; (n = walk.nextNode());) {
@@ -540,11 +540,12 @@ function paraWords(para) {
     if (w) last = ws.indexOf(w);
     else if (last >= 0) {
       punct[last] += /[.;:?!]/.test(n.textContent) ? "." : /,/.test(n.textContent) ? "," : "";
+      after[last] += n.textContent;
       if (n.textContent.trim()) gap[last] = true;
     }
   }
   if (punct.length) punct[punct.length - 1] = ".";
-  return { words, punct, gap };
+  return { words, punct, gap, after };
 }
 function breakdownAt(at, para) {
   if (!at) return null;

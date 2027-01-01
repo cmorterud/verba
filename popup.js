@@ -13,6 +13,7 @@
   const VerbaCaseCtx = root.VerbaCaseCtx || require("./casectx.js");
   const VerbaJob = root.VerbaJob || require("./job.js");
   const VerbaAquinas = root.VerbaAquinas || require("./aquinas.js");
+  const { PEOPLE } = root.VerbaReferences || require("./references.js");
   const VerbaCards = root.VerbaCards || require("./cards.js");
   const norm = (root.LatinEngine || require("./engine.js")).norm;
   const { esc, routeURL } = S;
@@ -150,6 +151,22 @@
   const noteLine = (p) => `<p class="pkind">Here: ${VerbaBreakdown.noteHTML(p.note)}</p>` +
     (p.more ? `<details class="pwhy"><summary>${esc(p.ask)}</summary>${[].concat(p.more).map((t) => `<p>${VerbaBreakdown.noteHTML(t)}</p>`).join("")}</details>` : "");
 
+  // ---------- a book named in short ----------
+  // "Ethic" in "in VI Ethic.": the book Aquinas is pointing to, and not a word to look up (references.js)
+  const orList = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " or " + a[a.length - 1]);
+  const refName = (r) => r.title + (r.chapter && !r.last ? `, chapter ${r.chapter}` : r.last ? ", the last chapter" : r.part ? `, ${r.part[0]} ${r.part[1]}` : "");
+  function refHTML(word, r, buttons) {
+    const who = r.by && PEOPLE[r.by];
+    const what = who ? `A book by <b>${esc(who[0])}</b>.` : r.maybe ? `A book by ${esc(orList(r.maybe.map((k) => PEOPLE[k][0])))}. Each of them wrote one with this name, and the sentence doesn’t say which is meant.` : r.bible || /^It is (a|the main) collection/.test(r.note) ? "" : "A book.";
+    return `<p class="pbig">“${esc(refName(r))}”</p>` +
+      `<p class="pkind">${[what, esc(r.note)].filter(Boolean).join(" ")}</p>` +
+      (r.bible && !r.book ? `<p class="pkind">The Bible has more than one of these. The text here doesn’t say which is meant.</p>` : "") +
+      (r.on ? `<p class="pkind"><i lang="la">Super</i> means “on”. So this is someone’s comments on that book.</p>` : "") +
+      `<p class="pg"><i lang="la">${esc(word)}${r.short ? "." : ""}</i> ${r.short ? `is short for <i lang="la">${esc(r.word)}</i>, ` : "means "}“${esc(r.en)}”.${r.last ? ` <i lang="la">Ult.</i> means “the last”: here, chapter ${r.chapter}.` : ""}</p>` +
+      (who && r.by !== "aquinas" ? `<details class="pwhy"><summary>Who was ${esc(who[0])}?</summary><p>${esc(who[1])}</p></details>` : "") +
+      `<div class="pa">${buttons}${r.url ? `<a class="btnlink" href="${routeURL(r.url)}">Read ${esc(r.title + " " + (r.chapter || r.part[1]))}</a>` : ""}</div>`;
+  }
+
   // the dictionary's readings of a word; in Aquinas's texts, with his meanings (aquinas.js)
   const look = (word, here) => (here && here.own === "aquinas" ? VerbaAquinas.readings(en, word, en.analyze(word)) : en.analyze(word));
   // a word's readings (res) with the one that fits its sentence first; here: as popHTML takes it
@@ -168,7 +185,8 @@
   // The meaning at the top of the popup, on its own, for the sentence breakdown: { en, aux, prep }, or null if the
   // dictionary lacks the word. aux: the form of esse beside it that makes one verb with it ("facta sunt"); prep: it is a preposition
   function meaning(word, here) {
-    const { nb, job, place } = here || {};
+    const { nb, job, place, ref } = here || {};
+    if (ref) return { en: refName(ref) };
     const res = readAs(look(word, here), here);
     if (!res.length) return null;
     const cmp = nb && VerbaLookup.compound(res, nb);
@@ -213,6 +231,7 @@
       : genders ? "it uses 1st or 2nd declension endings, to fit its noun" : "the 1st and 2nd declension share this ending") };
   }
   function form(word, here, want, gender) {
+    if (here && here.ref) return null;
     const res = readAs(look(word, here), here), top = topItem(res), cmp = here && here.nb && res.length ? VerbaLookup.compound(res, here.nb) : null;
     const group = top ? groupResults(res)[0].items : [], of = (x) => (x.x && x.x.a) || {};
     const isCase = (x, c) => !!x.x && x.x.pos !== "V" && of(x).case === c, fits = (x) => (want === "IMP" ? of(x).mood === "IMP" : isCase(x, want));
@@ -269,9 +288,12 @@
   // canBreak: the word stands in a text, whose sentence can be broken down.
   // here: what the sentence says of the word, or null. It comes from sentence.js popup(): tag, its context tag (tags.js); nb, the words
   // beside it; cum, it is a verb after "cum" (when, since); pick, its part of speech and case by the parse and the cases the marks show; job, what it is doing;
-  // own, "aquinas" in his texts; place, the meaning or the note this verse needs (verse-meanings.json; app.js adds it).
+  // own, "aquinas" in his texts; ref, the book a shortened title names there (references.js); place, the meaning or the note this verse needs (verse-meanings.json; app.js adds it).
   function popHTML(word, here, canBreak) {
-    const { tag, nb, pick, job: does, place } = here || {};
+    const { tag, nb, pick, job: does, place, ref } = here || {};
+    const close = `<button type="button" class="px" data-popclose aria-label="Close">×</button>`;
+    const breakButton = canBreak ? `<button type="button" class="pbd" data-bdopen>Break down this sentence</button>` : "";
+    if (ref) return close + `<h3 lang="la">${esc(word)}</h3>` + refHTML(word, ref, breakButton);
     // a verse's own note takes the place of the line made from the parse, which would say something else
     const job = place && place.note ? { j: does ? does.j : { kind: "other", parts: [] }, line: noteLine(place) } : does && { j: does.j, line: `<p class="pkind pjob">${VerbaBreakdown.termButton("job", "In this sentence")}${does.sure ? "" : ", probably"}: ${termLinks(does.html)}</p>` };
     let res = look(word, here);
@@ -279,7 +301,6 @@
     const moved = tagged !== res && !((VerbaTags.isAlone(tag) || (pick && !tag)) && VerbaTags.sig(en, tagged[0]) === VerbaTags.sig(en, top0));
     res = tagged;
     const n = norm(word);
-    const close = `<button type="button" class="px" data-popclose aria-label="Close">×</button>`;
     let h = close + `<h3 lang="la">${esc(word)}</h3>`;
     if (!res.length) {
       h += names && names.has(n) || /^[A-Z]/.test(word) ? `<p class="pg">Probably a name. It is not in the dictionary.</p>` : `<p class="pg">Not in the dictionary.</p>`;
@@ -323,7 +344,7 @@
       if (groups.length > show.length) h += `<p class="pn">${groups.length - show.length} other possible ${groups.length - show.length === 1 ? "word" : "words"}</p>`;
       h += `</details>`;
     }
-    h += `<div class="pa">${canBreak ? `<button type="button" class="pbd" data-bdopen>Break down this sentence</button>` : ""}<a class="btnlink" href="${wordHref(word)}" data-full="${esc(word)}">Full entry and tables</a></div>`;
+    h += `<div class="pa">${breakButton}<a class="btnlink" href="${wordHref(word)}" data-full="${esc(word)}">Full entry and tables</a></div>`;
     return h;
   }
 
