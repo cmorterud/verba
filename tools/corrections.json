@@ -21308,6 +21308,14 @@
     {
       "dictline": "indeterminat       indeterminat                                             ADJ    1 1 POS          E E X C E indeterminate; without a set limit;",
       "why": "indeterminatus is not in the dictionary, and was read as in- + determino, without its not"
+    },
+    {
+      "dictline": "ingratitudo        ingratitudin                                             N      3 1 F T          E E X C E ingratitude, thanklessness;",
+      "why": "ingratitudo is not in the dictionary; the Summa and Aquinas's talk on the Our Father have it"
+    },
+    {
+      "dictline": "praeservatio       praeservation                                            N      3 1 F T          E E X C E protection, keeping safe from harm;",
+      "why": "praeservatio is not in the dictionary; Aquinas's talk on the Our Father asks for it"
     }
   ],
   "names_why": "Bible names whose forms the popup read as an unrelated common word (Abner: \"I may be swum\"), found by matching capitalized Vulgate words with the names in the Douay-Rheims verse (tools/audit/names.js, Dec 2026). Keyed by Whitaker's declension, variant, gender and kind (P person, L place, G people); 9 9 is a name with one form. Name=English where the English differs, Nom/stem for the third declension. A name already in the dictionary is only marked. engine.js puts a marked name first when the word is written with a capital, last when it is not. Dec 2026, second batch: the names the dictionary did not know at all, used twice or more in the Vulgate (Aaron, Ioseph, Ieremias), each with the English its verses most often have in the Douay-Rheims. A name that is mostly one form but also takes endings (Samuel, Samuelem) is under both 9 9 and 3 1, and yields to the first.",

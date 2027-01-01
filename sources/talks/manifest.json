@@ -1,0 +1,129 @@
+{
+ "id": "talks",
+ "edition": {
+  "work": "Aquinas's talks on the prayers (Latin): opuscula V, VI and VII",
+  "title": "Sancti Thomae Aquinatis Doctoris Angelici ordinis praedicatorum Opera omnia, tomus XVI (Opuscula theologica et philosophica, volumen primum)",
+  "place": "Parma: Pietro Fiaccadori",
+  "year": 1865,
+  "note": "The title page reads \"PARMAE, TYPIS PETRI FIACCADORI, MDCCCLXV\". The title page of the part inside it says MDCCCLXIV (1864). The Internet Archive's record says 1852, the year the whole series began.",
+  "public_domain": "Printed in 1865, so out of copyright in the United States (published before 1931)"
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "identifier": "sanctithomaeaqui16thom",
+  "item_url": "https://archive.org/details/sanctithomaeaqui16thom",
+  "title": "Sancti Thomae Aquinatis Doctoris Angelici ordinis praedicatorum Opera omnia",
+  "volume": "16",
+  "digitized_by": "University of Toronto (the PIMS library's copy)",
+  "page_images": {
+   "file": "sanctithomaeaqui16thom_jp2.zip",
+   "md5": "b62ff3916a5bfa6d7e343b594fa60d91",
+   "sha1": "0d151286a07f0c8235e9fcb9b02eb9938102faf7",
+   "size": 502441187
+  }
+ },
+ "mirror_base": null,
+ "find": {
+  "note": "Opusculum V, on the Our Father: leaves 143 to 152 (pages 123 to 132). Opusculum VI, on the Hail Mary: leaves 153 and 154 (pages 133 and 134). Opusculum VII, on the Creed: leaves 155 to 171 (pages 135 to 151)."
+ },
+ "pages": [
+  {
+   "leaf": 7,
+   "role": "title",
+   "file": "sanctithomaeaqui16thom_0007.jp2",
+   "url": "https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_jp2.zip/sanctithomaeaqui16thom_jp2/sanctithomaeaqui16thom_0007.jp2",
+   "sha256": "5bcd6465573f0f873556dc3ec7f6ed9fe5c114a652a85c2e7f2a9dc01155ca2e"
+  },
+  {
+   "leaf": 11,
+   "role": "part title",
+   "file": "sanctithomaeaqui16thom_0011.jp2",
+   "url": "https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_jp2.zip/sanctithomaeaqui16thom_jp2/sanctithomaeaqui16thom_0011.jp2",
+   "sha256": "fa0ad4ad533aadd96373593ffbf07f05ebb9b095b9a5131fbf635ded9bfbf66b"
+  },
+  {
+   "leaf": 143,
+   "role": "text",
+   "file": "sanctithomaeaqui16thom_0143.jp2",
+   "url": "https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_jp2.zip/sanctithomaeaqui16thom_jp2/sanctithomaeaqui16thom_0143.jp2",
+   "sha256": "0704cb04ae273322a9d6ce540ed1fe547b4d9a133a2b321829b82e03a8087f0c"
+  },
+  {
+   "leaf": 144,
+   "role": "text",
+   "file": "sanctithomaeaqui16thom_0144.jp2",
+   "url": "https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_jp2.zip/sanctithomaeaqui16thom_jp2/sanctithomaeaqui16thom_0144.jp2",
+   "sha256": "5300ae032a4f6ff43bda368da39f288d9a0f4114667310c368a50c7f617d5c60"
+  },
+  {
+   "leaf": 145,
+   "role": "text",
+   "file": "sanctithomaeaqui16thom_0145.jp2",
+   "url": "https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_jp2.zip/sanctithomaeaqui16thom_jp2/sanctithomaeaqui16thom_0145.jp2",
+   "sha256": "630f003ba0dc5cacc5aaa72ef93ccca8119acde3942af9d2d5c5e0fb98b33301"
+  },
+  {
+   "leaf": 146,
+   "role": "text",
+   "file": "sanctithomaeaqui16thom_0146.jp2",
+   "url": "https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_jp2.zip/sanctithomaeaqui16thom_jp2/sanctithomaeaqui16thom_0146.jp2",
+   "sha256": "f9235fb2533bc4546b2ca12e8bf82e9de3239812843613d668ecf906847202f4"
+  },
+  {
+   "leaf": 147,
+   "role": "text",
+   "file": "sanctithomaeaqui16thom_0147.jp2",
+   "url": "https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_jp2.zip/sanctithomaeaqui16thom_jp2/sanctithomaeaqui16thom_0147.jp2",
+   "sha256": "8c0fcc59a08ce3bc521727697c311b5c11d83130327715493480d155d609d516"
+  },
+  {
+   "leaf": 148,
+   "role": "text",
+   "file": "sanctithomaeaqui16thom_0148.jp2",
+   "url": "https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_jp2.zip/sanctithomaeaqui16thom_jp2/sanctithomaeaqui16thom_0148.jp2",
+   "sha256": "e16048e9b53dab3c5f71285d5da1923be81ee777449b42c253133b9e6e014304"
+  },
+  {
+   "leaf": 149,
+   "role": "text",
+   "file": "sanctithomaeaqui16thom_0149.jp2",
+   "url": "https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_jp2.zip/sanctithomaeaqui16thom_jp2/sanctithomaeaqui16thom_0149.jp2",
+   "sha256": "d41b4e68939fe0a7cf5af2e79f4817c74f695739fe6a6cf48d6f1708dc88b9dc"
+  },
+  {
+   "leaf": 150,
+   "role": "text",
+   "file": "sanctithomaeaqui16thom_0150.jp2",
+   "url": "https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_jp2.zip/sanctithomaeaqui16thom_jp2/sanctithomaeaqui16thom_0150.jp2",
+   "sha256": "a6b2135a7fe1585f242557c245f6a27488b93e3eb2f4d34f1d295ba64d4f1c22"
+  },
+  {
+   "leaf": 151,
+   "role": "text",
+   "file": "sanctithomaeaqui16thom_0151.jp2",
+   "url": "https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_jp2.zip/sanctithomaeaqui16thom_jp2/sanctithomaeaqui16thom_0151.jp2",
+   "sha256": "b7b2cff0be5b7ac62ffe9f54c120718bea0f07e8b4046f13abd519756ffd7a76"
+  },
+  {
+   "leaf": 152,
+   "role": "text",
+   "file": "sanctithomaeaqui16thom_0152.jp2",
+   "url": "https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_jp2.zip/sanctithomaeaqui16thom_jp2/sanctithomaeaqui16thom_0152.jp2",
+   "sha256": "10cd5ea98c349ff54cbbb8b6c50b2808cad5ee6d4719a204afe221c4b398cc75"
+  },
+  {
+   "leaf": 153,
+   "role": "text",
+   "file": "sanctithomaeaqui16thom_0153.jp2",
+   "url": "https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_jp2.zip/sanctithomaeaqui16thom_jp2/sanctithomaeaqui16thom_0153.jp2",
+   "sha256": "ae56debb6882db45e7b096afb2f4a53f28299c8b7d4af1508642dd95dae77679"
+  },
+  {
+   "leaf": 154,
+   "role": "text",
+   "file": "sanctithomaeaqui16thom_0154.jp2",
+   "url": "https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_jp2.zip/sanctithomaeaqui16thom_jp2/sanctithomaeaqui16thom_0154.jp2",
+   "sha256": "3362f733a66f8035fe2f7bded16f96f0ada6e0eec426617a5266eb9613e5deac"
+  }
+ ]
+}

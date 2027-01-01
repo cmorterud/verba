@@ -1,7 +1,7 @@
 # Bible quotes
 
 Augustine and Aquinas quote the Bible all the time. `find.js` finds those quotations in the
-*Confessions*, the *Summa Theologiae* and the *Summa contra Gentiles* and matches each to its
+*Confessions*, Aquinas's talks on the prayers, the *Summa Theologiae* and the *Summa contra Gentiles* and matches each to its
 Vulgate verse. `quotes.js` (top folder) draws the label after a quote and the verse it opens.
 
 Nothing it finds is kept in git: `tools/site/build.js` runs it at each build (about 80 seconds),
@@ -31,6 +31,8 @@ A doubtful match is left out. A learner can't tell a wrong link from a right one
 quoted words (`says`), the verse the program found (`was`), and the right verse (`verse`, or `null` for
 no quote). Where the text names a place and that verse does say it, the label goes there, even if
 another book has it in closer words (*Levit. xix, Sancti eritis*: Leviticus, not 1 Peter).
+
+The talks on the Hail Mary and the Our Father have 246 labels. Claude read them all (2027-01-01): one was wrong.
 
 If a correction to a text changes the quoted words, `tests/quotes.test.js` says which entry to copy again.
 

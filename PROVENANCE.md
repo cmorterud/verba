@@ -8,7 +8,7 @@ Three things to know:
 - **Computers did nearly all the reading and checking.** Much of that was Claude, an AI model. A person checked only a small part.
 - **Some mistakes remain.** If you find one, [tell us](https://github.com/cmorterud/verba/issues) or email <contact@verbalatin.org>.
 
-**On this page:** [The books](#the-books) · [From photo to website](#from-photo-to-website) · [How well each text was checked](#how-well-each-text-was-checked) · [The prayers](#the-prayers) · [The English](#the-english) · [How the popup picks a meaning](#how-the-popup-picks-a-meaning) · [What AI wrote](#what-ai-wrote) · [Check it yourself](#check-it-yourself)
+**On this page:** [The books](#the-books) · [From photo to website](#from-photo-to-website) · [How well each text was checked](#how-well-each-text-was-checked) · [The prayers](#the-prayers) · [Aquinas's talks on the prayers](#aquinass-talks-on-the-prayers) · [The English](#the-english) · [How the popup picks a meaning](#how-the-popup-picks-a-meaning) · [What AI wrote](#what-ai-wrote) · [Check it yourself](#check-it-yourself)
 
 ## The books
 
@@ -17,6 +17,7 @@ Three things to know:
 | Bible (the Vulgate) | Edited by Hetzenauer, printed by Pustet, 1914 | [See the book](https://archive.org/details/bibliasacravulga00helzuoft) |
 | Augustine's *Confessions* | Printed by Tauchnitz in Leipzig, 1837 | [See the book](https://archive.org/details/saureliiaugustin00augu) |
 | 13 prayers | *A Manual of Prayers*, New York, 1896 | [See the book](https://archive.org/details/AManualOfPrayersCatholicLaity) |
+| Aquinas's talks on the prayers | His complete works, volume 16, Parma, 1865 | [See the book](https://archive.org/details/sanctithomaeaqui16thom) |
 | Aquinas's *Summa Theologiae* | The Leonine edition, 9 volumes, Rome, 1888 to 1906 | [See the first volume](https://archive.org/details/operaomniaiussui04thom) |
 | Aquinas's *Summa contra Gentiles* | The Leonine edition, 3 volumes, Rome, 1918 to 1930 | [See the first volume](https://archive.org/details/operaomniaiussui13thom) |
 
@@ -27,7 +28,7 @@ The photos are at the Internet Archive, a free online library. The [public domai
 ## From photo to website
 
 1. **We start with photos** of every page we use.
-2. **A program reads the photos** and types out the words. This is called OCR. The program is Tesseract. (For the prayers, Claude read the photos first.)
+2. **A program reads the photos** and types out the words. This is called OCR. The program is Tesseract. (For the prayers and Aquinas's talks on them, Claude read the photos first.)
 3. **We look for mistakes.** OCR mixes up letters that look alike. It once read *invocabunt* ("they will call upon") as *invocahunt*, which isn't a word.
 4. **We fix them.** A program fixes the obvious ones. For the others, AI (or sometimes a person) looks at the photo again. Every fix goes in a list.
 5. **The website is built** from what the program read and that list.
@@ -43,6 +44,7 @@ We leave out what isn't part of the text, such as page numbers, footnotes and ot
 | Bible | Compared with a second copy of the same book. Then AI read every page again. | Few mistakes |
 | *Confessions* | Compared with an 1886 printing of the same book. Every doubtful word was looked at again. | Few mistakes |
 | Prayers | Read twice, by two different programs. Then compared with a second old book. | Very few mistakes |
+| Aquinas's talks on the prayers | Read twice, by two different programs. Then compared with a second old book. | Very few mistakes |
 | *Summa Theologiae* | AI read every line again. | Some mistakes |
 | *Summa contra Gentiles* | AI read every line again. | Some mistakes |
 
@@ -104,6 +106,31 @@ The titles, the line numbers and the sentence about each prayer are ours.
 
 </details>
 
+## Aquinas's talks on the prayers
+
+St. Thomas Aquinas preached to ordinary people, too. In these talks he takes a prayer one phrase at a time and explains it. People who heard him wrote the talks down.
+
+You can read two of them here: the **Hail Mary** and the **Our Father**.
+
+**The book is from 1865.** It is volume 16 of Thomas's complete works, printed in Parma, Italy. Here is [its title page](https://iiif.archive.org/iiif/sanctithomaeaqui16thom$7/full/1200,/0/default.jpg). The year is at the bottom: MDCCCLXV.
+
+1. Claude read each talk from the photos.
+2. Tesseract read the same pages.
+3. Where the two differed, Claude looked at the photo again.
+4. The Latin was then compared with a second old book.
+
+<details>
+<summary>The second book, misprints and newer editions</summary>
+
+- **The second book** is [volume 27 of another edition](https://archive.org/details/doctorisangelici27thom), printed in Paris in 1875 ([title page](https://iiif.archive.org/iiif/doctorisangelici27thom$7/full/1200,/0/default.jpg)). Its editor used other handwritten copies. So it often says the same thing in other words. About 9 words in 10 are the same and in the same place. We keep the words of the 1865 book.
+- **Misprints.** The 1865 book has a few plain ones, such as *ventri* for *ventris*. We fixed eight. The popup shows what the book printed.
+- **Newer editions.** Scholars have since compared many more handwritten copies. Their editions can read differently. They are newer, so we can't be sure they are free to copy.
+- **The Internet Archive gives the wrong year** for both books, 1852 and 1871. Those are the years the two sets began. We went by the title pages.
+- **The paragraph numbers** are ours.
+- **No person has checked every word yet.**
+
+</details>
+
 ## The English
 
 **The English is by real translators, from old books.** Tap "English" while you read to see it.
@@ -132,6 +159,7 @@ How the choice is made depends on the text:
 | Bible, *Confessions* | AI worked out the grammar of each sentence. The popup uses that. | About 94 times in 100, tested on the New Testament only |
 | Both Summas | A small program looks at the words nearby. AI also checked the doubtful words in Book 1 of the *Summa contra Gentiles*. | About 91 to 94 times in 100, where we could test it |
 | Prayers | Claude chose, word by word. | Not tested |
+| Aquinas's talks on the prayers | The same small program as for the Summas. Claude then checked its choices in the talk on the Hail Mary. | Not tested |
 
 We test by comparing with sentences that language experts marked by hand.
 

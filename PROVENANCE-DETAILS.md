@@ -12,6 +12,7 @@
   - [The Summa Theologiae](#the-summa-theologiae)
   - [The Summa contra Gentiles](#the-summa-contra-gentiles)
 - [The prayers](#the-prayers)
+- [Aquinas's talks on the prayers](#aquinass-talks-on-the-prayers)
 - [Which reading a word has in its sentence (context tags)](#which-reading-a-word-has-in-its-sentence-context-tags)
 - [Mirroring scans to Cloudflare R2 (optional)](#mirroring-scans-to-cloudflare-r2-optional)
 - [Seeing the printed word in the reader](#seeing-the-printed-word-in-the-reader)
@@ -112,7 +113,7 @@ reports and the reader's scan maps stay in git. Files committed before this (up 
 
 The years of the Leonine tomes were read on their title pages. The Internet Archive's own records say 1882 for many of them, the year the series began.
 
-All five texts on the site are built from their scans (below). The prayers have their own section, [The prayers](#the-prayers).
+All six texts on the site are built from their scans (below). The prayers and Aquinas's talks on them have their own sections, [The prayers](#the-prayers) and [Aquinas's talks on the prayers](#aquinass-talks-on-the-prayers).
 
 ## The site's text, built from the scan
 
@@ -304,6 +305,31 @@ Left out: crosses, the choir's asterisks, and stage directions. Printed capitals
 **Which reading each word has** (`prayers/tags/`) was set word by word by Claude, not by the tagger below, so every tag is a sure one. Where a word means something else in a prayer than it usually does (*ventris*: womb, not stomach), `verse-meanings.json` gives the meaning and the 1896 book's English that shows it.
 
 Page images are fetched with `tools/ocr/fetch_scans.py` and checked against the SHA-256 in each `manifest.json`.
+
+## Aquinas's talks on the prayers
+
+`talks/` holds two of Aquinas's sermon-commentaries (*collationes*): on the Hail Mary (`ave`, one part) and on the Our Father (`pater`, nine parts, divided as the book divides it). They survive as reports by listeners, in Latin. Benedict XVI's [general audience of 23 June 2010](https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100623.html) places the preaching on the prayers in Lent 1273, at San Domenico Maggiore in Naples. There is no English beside them.
+
+**The book.** *Sancti Thomae Aquinatis Doctoris Angelici ordinis praedicatorum Opera omnia*, tomus XVI (Parma: Fiaccadori, 1865), in the [University of Toronto's copy](https://archive.org/details/sanctithomaeaqui16thom) (the PIMS library).
+
+- Its [title page](https://iiif.archive.org/iiif/sanctithomaeaqui16thom$7/full/1200,/0/default.jpg) (leaf 7) reads *Parmae, typis Petri Fiaccadori, MDCCCLXV*. The title page of the part inside it, *Opuscula theologica et philosophica, volumen primum* ([leaf 11](https://iiif.archive.org/iiif/sanctithomaeaqui16thom$11/full/1200,/0/default.jpg)), says MDCCCLXIV. The Archive's record says 1852, when the series began; the title pages are trusted.
+- Published before 1931, so in the public domain in the United States. The title page names no editor.
+- Opusculum V, *In orationem dominicam, videlicet Pater noster, expositio*: leaves 143 to 152, pages 123 to 132. Opusculum VI, *In salutationem angelicam, vulgo Ave Maria, expositio*: leaves 153 and 154, pages 133 and 134.
+
+**The second book.** *Doctoris Angelici divi Thomae Aquinatis ... Opera omnia*, volume XXVII, ed. Stanislas Édouard Fretté (Paris: Vivès, 1875), also [Toronto's copy](https://archive.org/details/doctorisangelici27thom). Its [title page](https://iiif.archive.org/iiif/doctorisangelici27thom$7/full/1200,/0/default.jpg) says M DCCC LXXV (the Archive's record: 1871). The Our Father is at leaves 191 to 206, the Hail Mary at 207 to 210. It isn't a reprint of Parma: it follows manuscripts that its footnotes name, and says there where "Parm." reads otherwise. So where the two agree, they agree independently.
+
+**How they were read.**
+
+1. Claude (an AI model) read each talk from the page images into `sources/talks/text.json`. No text was taken from memory or another edition.
+2. `tools/prayers/read.py` read the same parts of the pages with Tesseract: `ocr/talks*/words.json`, every word with its place. The parts are in `sources/talks*/regions.json`, without running heads and footnotes.
+3. `tools/talks/build.py` lines the two readings up. In the 1865 book, a word the OCR read differently must be in `sources/talks/corrections.json`, looked at again on the page image; otherwise the build fails. So every one of the 10,025 words is on its page. The numbers in the references were checked on the page images too.
+4. The second book goes through the same alignment, but a difference there doesn't stop the build, because it words many passages in its own way. 9,126 of the words are in the same place in it. For the Hail Mary, every difference was read on the page image; for the Our Father, a difference is logged only where Tesseract and the Internet Archive's own OCR agree, or where the Archive's OCR has our word. Any other word is shown as not found there.
+
+**Misprints put right**, each logged with what the book prints: *ventri* (ventris), *ad eamus* (adeamus), *pedem* (pedum), *feceret* (faceret), *Quiamdiu* (Quamdiu), *pena* (poena), *adversa* (adversus), *petionum* (petitionum). The second book has the right word in all of them but the first, which it misprints the same way, and *petitionum*, where it has another sentence. *Qui sunt caelo* for *qui sunt in caelo* is left as printed.
+
+**Left out:** footnotes, running heads, and the title lines over each talk. The Vulgate labels beside the quotations are matched by program (`tools/quotes/`); Claude read all of them.
+
+**Which reading each word has** (`talks/tags/`) comes from the tagger below. Claude then read every word's tag in the Hail Mary in its sentence. The corrections are in `sources/tags/talks-review.json`.
 
 ## Which reading a word has in its sentence (context tags)
 

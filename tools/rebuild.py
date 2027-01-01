@@ -2,7 +2,7 @@
 # Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 """Build the site's texts again from the scan data in this repository.
 
-  python3 tools/rebuild.py [bible|confessions|prayers|summa|scg ...]
+  python3 tools/rebuild.py [bible|confessions|prayers|talks|summa|scg ...]
         builds the texts named (all of them if none) and says which files changed
   python3 tools/rebuild.py --check [text ...]
         builds them, compares with the files here, puts the files back, and fails if any
@@ -40,6 +40,7 @@ TEXTS = {
     "confessions": ("confessions-1837", words_of("confessions-1837", "manifest.json")
                     + [["python3", "tools/ocr/site_text.py", "build", "confessions"]]),
     "prayers": ("prayers", [["python3", "tools/prayers/build.py"]]),
+    "talks": ("talks", [["python3", "tools/talks/build.py"]]),
     "summa": ("aquinas-st", [["python3", "tools/ocr/bulk.py", "fetch", "ocr/aquinas-st"],
                              ["python3", "tools/aquinas/summa.py", "build"]]),
     "scg": ("aquinas-scg", [["python3", "tools/ocr/bulk.py", "fetch", "ocr/aquinas-scg"],

@@ -127,7 +127,7 @@ table.cmp{width:auto;min-width:min(100%,520px)}
 table.cmp th{white-space:nowrap;padding-right:16px}
 table.cmp tr.cur td,table.cmp tr.cur th{background:var(--soft);font-weight:700}
 .note{font-size:15px;color:var(--mute);margin:6px 0}
-#vPrayers .note a{color:var(--gold-t)}
+#vPrayers .note a,#vTalks .note a,#vPage .note a,.rtext .pabout a{color:var(--gold-t)}
 .more{background:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;color:var(--ink)}
 details.forms{margin:8px 0 4px}
 details.forms>summary{cursor:pointer;font-weight:600;color:var(--gold-t);min-height:40px;display:flex;align-items:center}

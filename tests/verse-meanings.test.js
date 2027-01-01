@@ -22,8 +22,8 @@ const big = (html) => /<p class="pbig">(.*?)<\/p>/.exec(html)[1];
 test("each place holds the word it names, and its popup shows the note", () => {
   for (const [file, verses] of Object.entries(places)) {
     const [name, id] = file.split("/"), book = T.load(name).books.find((b) => b.id === id);
-    // the prayers' tags say which reading each word has (prayers/tags/); the popup needs them to find the word's meaning
-    const tags = name === "prayers" ? require(path.join(ROOT, "prayers/tags", id + ".json")) : {};
+    // the prayers' tags say which reading each word has (prayers/tags/, talks/tags/); the popup needs them to find the word's meaning
+    const tags = name === "prayers" || name === "talks" ? require(path.join(ROOT, name, "tags", id + ".json")) : {};
     for (const [k, words] of Object.entries(verses)) {
       const text = book.paras.find((p) => p.k === k).t;
       for (const [i, m] of Object.entries(words)) {

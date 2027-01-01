@@ -356024,5 +356024,17 @@
   "ocr": "ritatis",
   "reading": "caritatis",
   "by": "Claude Opus 5.6: the line read blind from the page image, then the difference checked against it"
+ },
+ {
+  "leaf": 50436,
+  "bbox": [
+   1218,
+   2640,
+   1254,
+   2664
+  ],
+  "ocr": "u1",
+  "reading": "III",
+  "by": "Claude Opus 5.6, from the page image"
  }
 ]

@@ -9,6 +9,7 @@
 //   summa-ia-2, summa-ia-2-3    -> summa/ia/2/, summa/ia/2/#a3 (question 0 is a part's prologue)
 //   prayer-ave-maria-3          -> prayers/ave-maria/#l3 (its third line)
 //   scg-1-13, scg-1-13-4        -> scg/1/13/, scg/1/13/#p4 (Contra Gentiles book, chapter, paragraph)
+//   talk-pater-2-3              -> talks/pater/2/#p3 (Aquinas's talk on a prayer, its part, paragraph)
 //   word/<slug>/                -> the dictionary lookup of <slug> (a generated word page)
 //   anything else (gratia, declensions-3, endings-ibus, bible-check) -> ./#name
 // Addresses are relative to the site's root, which every page names in <base href>.
@@ -19,6 +20,9 @@
   // The prayers by name: a lookup ("prayer book") must not be taken for one. tests/reader.test.js keeps this the list in prayers/index.json.
   const PRAYERS = ["sign-of-the-cross", "gloria-patri", "pater-noster", "ave-maria", "angelus", "salve-regina", "apostles-creed", "confiteor", "nicene-creed", "te-deum", "veni-creator", "pange-lingua", "adoro-te"];
   const PRAYER_ROUTE = new RegExp(`^prayer-(${PRAYERS.join("|")})(?:-(\\d+))?$`);
+  // Aquinas's talks on the prayers: each talk, and the prayer it is about
+  const TALKS = { ave: "ave-maria", pater: "pater-noster" };
+  const TALK_ROUTE = new RegExp(`^talk-(${Object.keys(TALKS).join("|")})-(\\d+)(?:-(\\d+))?$`);
 
   function routeURL(name) {
     let m;
@@ -27,6 +31,7 @@
     if ((m = /^summa-([a-z]+)-(\d+)(?:-(\d+))?$/.exec(name))) return `summa/${m[1]}/${m[2]}/` + (m[3] ? "#a" + m[3] : "");
     if ((m = PRAYER_ROUTE.exec(name))) return `prayers/${m[1]}/` + (m[2] ? "#l" + m[2] : "");
     if ((m = /^scg-([1-4])-(\d+)(?:-(\d+))?$/.exec(name))) return `scg/${m[1]}/${m[2]}/` + (m[3] ? "#p" + m[3] : "");
+    if ((m = TALK_ROUTE.exec(name))) return `talks/${m[1]}/${m[2]}/` + (m[3] ? "#p" + m[3] : "");
     return name ? "./#" + name : "./";
   }
   // rel: the path below the site root ("", "index.html", "bible/lc/1/"); hash: location.hash.
@@ -57,6 +62,10 @@
     if ((m = /^prayers\/([a-z-]+)\/(?:index\.html)?$/.exec(rel)) && PRAYERS.includes(m[1])) {
       const l = /^l(\d+)$/.exec(h);
       return `prayer-${m[1]}` + (l ? "-" + l[1] : "");
+    }
+    if ((m = /^talks\/([a-z]+)\/(\d+)\/(?:index\.html)?$/.exec(rel)) && TALKS[m[1]]) {
+      const p = /^p(\d+)$/.exec(h);
+      return `talk-${m[1]}-${m[2]}` + (p ? "-" + p[1] : "");
     }
     if ((m = /^word\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(rel))) return m[1];
     return null;
@@ -128,9 +137,11 @@
   const prayerOptions = (list) => PRAYER_KINDS.map(([kind, label]) =>
     `<optgroup label="${label}">${list.filter((p) => p.kind === kind).map((p) => `<option value="${p.id}">${esc(prayerHeading(p))}</option>`).join("")}</optgroup>`).join("");
   function prayerHTML(norm, d, en = {}) {
+    const talk = Object.keys(TALKS).find((t) => TALKS[t] === d.id);
     return `<p class="pabout" lang="en">${esc(d.about)}</p>` + d.lines.map(([n, t]) =>
       `<p class="v${/\[/.test(t) ? " poem" : ""}" id="l${n}" data-k="${n}"><a class="vn" href="${routeURL(`prayer-${d.id}-${n}`)}" title="Link to this line">${n}</a>${verseHTML(norm, t, false)[0]}</p>` + englishHTML(en[n])).join("") +
-      (d.english ? `<p class="pabout" lang="en"><b>About the English.</b> ${esc(d.english)}</p>` : "");
+      (d.english ? `<p class="pabout" lang="en"><b>About the English.</b> ${esc(d.english)}</p>` : "") +
+      (talk ? `<p class="pabout" lang="en"><a href="${routeURL(`talk-${talk}-1`)}">Read what Thomas Aquinas said about this prayer</a>. He explains it phrase by phrase, in Latin.</p>` : "");
   }
 
   // ---------- Summa Theologiae ----------
@@ -175,6 +186,19 @@
     return motto + d.paras.map((t, k) => `<p class="v" data-k="p${k + 1}" id="p${k + 1}"><a class="vn" href="${routeURL(`scg-${bookN}-${ch}-${k + 1}`)}" title="Link to this paragraph">${k + 1}</a>${verseHTML(norm, t, false)[0]}</p>`).join("");
   }
 
+  // ---------- Aquinas's talks on the prayers ----------
+  // talks/index.json lists the talks (en: "the Hail Mary"; prayer: its page under prayers/) and their
+  // parts ([n, label, title, paragraphs]); talks/<talk>/<n>.json holds a part: label (the heading the
+  // book prints), title (the words of the prayer it explains) and paragraphs. tools/talks/build.py makes them.
+  const talkHeading = (talk, [n, label]) => `Aquinas on ${talk.en}` + (talk.chs.length > 1 ? ": " + (label ? label.replace(/\.$/, "") : "the opening") : "");
+  const talkOptions = (idx) => idx.talks.map((t) => `<option value="${t.id}">${esc(t.en[0].toUpperCase() + t.en.slice(1))} (${esc(t.la)})</option>`).join("");
+  const talkPartOptions = (talk) => talk.chs.map(([n, label, title]) => `<option value="${n}">${esc(label ? label.replace(/\.$/, "") + " — " + short(title, 48) : short(title, 60))}</option>`).join("");
+  function talkHTML(norm, talkId, n, d) {
+    return `<p class="chsub" data-k="t">${verseHTML(norm, d.title, false)[0]}</p>` +
+      d.paras.map((t, k) => `<p class="v" data-k="p${k + 1}" id="p${k + 1}"><a class="vn" href="${routeURL(`talk-${talkId}-${n}-${k + 1}`)}" title="Link to this paragraph">${k + 1}</a>${verseHTML(norm, t, false)[0]}</p>`).join("") +
+      `<p class="pabout" lang="en"><a href="${routeURL("prayer-" + TALKS[talkId])}">Read the prayer itself</a>, in Latin and English.</p>`;
+  }
+
   const confTitle = (b) => "Confessions, " + b.en + " (" + b.la + ")";
   // the browser tab title of each kind of page (the generator writes the same ones)
   const title = {
@@ -185,6 +209,7 @@
     word: (q) => q + ": Latin meaning and grammar | Verba",
     summa: (part, q, title) => "Summa Theologiae " + summaHeading(part, q) + (summaHasEnglish(part.id) ? " in Latin and English" : " in Latin") + (q && title ? ": " + title : "") + " | Verba",
     scg: (book, entry, title) => "Summa contra Gentiles " + scgHeading(book, entry, title) + " | Verba",
+    talk: (talk, part) => talkHeading(talk, part) + ", in Latin | Verba",
   };
   // the readers' menus
   const bookOptions = (books) => [["OT", "Old Testament"], ["NT", "New Testament"]].map(([t, label]) =>
@@ -201,6 +226,7 @@
   root.VerbaSite = { esc, slugWord, routeURL, parseRoute, psalmHebrew, chapterTitle, verseHTML, englishHTML, chapterHTML, confHTML, bookOptions, chapterOptions, confBookOptions, confCapOptions, confTitle, title,
     PRAYERS, PRAYER_ROUTE, PRAYER_KINDS, prayerHeading, prayerOptions, prayerHTML,
     SUMMA_AB, summaLabel, summaHasEnglish, summaHeading, summaPartOptions, summaQOptions, summaArtOptions, summaHTML,
-    ROMAN4, scgChLabel, scgHeading, scgBookOptions, scgChOptions, scgHTML };
+    ROMAN4, scgChLabel, scgHeading, scgBookOptions, scgChOptions, scgHTML,
+    TALKS, talkHeading, talkOptions, talkPartOptions, talkHTML };
   if (typeof module !== "undefined") module.exports = root.VerbaSite;
 })(typeof window !== "undefined" ? window : globalThis);

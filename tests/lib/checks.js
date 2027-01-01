@@ -36,7 +36,7 @@ const CHECKS = {
 };
 // characters any text may use besides letters and spaces; the reader's markup is < > / \ [ ]
 const ALLOWED = ".,;:?!'\"()-–—«»“”‘’*&†<>/\\[]";
-const PROSE = new Set(["confessions", "summa", "scg"]);
+const PROSE = new Set(["confessions", "talks", "summa", "scg"]);
 
 function textIssues(names = T.NAMES) {
   const { out, add } = collector();
@@ -70,6 +70,7 @@ function textIssues(names = T.NAMES) {
       if (name === "bible") bibleBook(b, at, add);
       if (name === "confessions") confBook(b, at, add);
       if (name === "prayers") prayer(b, at, add);
+      if (name === "talks") talkPart(b, at, add);
       if (name === "summa") summaQuestion(b, at, add);
       if (name === "scg") scgChapter(b, at, add);
     }
@@ -113,6 +114,12 @@ function prayer(b, at, add) {
   d.lines.forEach(([n], i) => { if (n !== i + 1) add("numbering", at, `line ${n} is line ${i + 1} of the prayer`); });
   for (const t of [b.entry.la, b.entry.en, d.about]) if (!t || !LETTERS.test(t)) add("title", at, JSON.stringify(t));
 }
+function talkPart(b, at, add) {
+  const [n, label, title, nParas] = b.entry, d = b.data;
+  if (d.paras.length !== nParas) add("count", at, `${d.paras.length} paragraphs, talks/index.json says ${nParas}`);
+  if (d.talk !== b.talk.id || d.n !== n || d.label !== label || d.title !== title) add("count", at, `the file says it is ${d.talk} ${d.n}, ${d.label} ${d.title}`);
+  if (!LETTERS.test(title)) add("title", at, JSON.stringify(title));
+}
 function badTitle(t) {
   return !t || !LETTERS.test(t) || /\p{L}[.,;:]\p{L}/u.test(t) || /\d/.test(t);
 }
@@ -140,6 +147,7 @@ function orphans(text, add) {
   if (text.name === "bible") { dirs = ["bible"]; text.books.forEach((b) => listed.add(`bible/${b.id}.json`)); listed.add("bible/books.json"); }
   if (text.name === "confessions") { dirs = ["confessions"]; text.books.forEach((b) => listed.add(`confessions/${b.id}.json`)); listed.add("confessions/books.json"); }
   if (text.name === "prayers") { dirs = ["prayers"]; text.books.forEach((b) => listed.add(`prayers/${b.id}.json`)); listed.add("prayers/index.json"); }
+  if (text.name === "talks") { dirs = ["talks", ...text.index.talks.map((x) => `talks/${x.id}`)]; text.books.forEach((b) => listed.add(`talks/${b.talk.id}/${b.entry[0]}.json`)); listed.add("talks/index.json"); }
   if (text.name === "summa") { dirs = text.index.parts.map((p) => `summa/${p.id}`); text.books.forEach((b) => listed.add(`summa/${b.part.id}/${b.entry[0]}.json`)); }
   if (text.name === "scg") { dirs = text.index.books.map((x) => `scg/${x.n}`); text.books.forEach((b) => listed.add(`scg/${b.book.n}/${b.entry[0]}.json`)); }
   for (const dir of dirs) {
@@ -192,7 +200,7 @@ function scanIssues(names = T.NAMES) {
         const bookId = f.slice(0, -5), at = `${sat}/${bookId}`;
         const m = T.readJSON(`${name}/scan/${scan.id}/${f}`);
         const book = byId.get(bookId);
-        if (!book) { add("map-file", sat, `${f}: no such ${name === "bible" ? "book" : name === "summa" ? "question" : name === "scg" ? "chapter" : name === "prayers" ? "prayer" : "book"}`); continue; }
+        if (!book) { add("map-file", sat, `${f}: no such ${name === "bible" ? "book" : name === "summa" ? "question" : name === "scg" ? "chapter" : name === "prayers" ? "prayer" : name === "talks" ? "part" : "book"}`); continue; }
         if (m.book !== bookId || m.source !== scan.id) add("map-file", at, `the file says ${m.source}/${m.book}`);
         mapped.add(bookId);
         const cnt = counts.get(bookId);

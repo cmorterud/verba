@@ -1,6 +1,6 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // The scan maps behind the word popup's "See it on the printed page" (<text>/scan/, made by
-// tools/ocr/scan_map.py, tools/prayers/build.py, tools/aquinas/summa.py, scg.py and copy_maps.py): every word they place
+// tools/ocr/scan_map.py, tools/prayers/build.py, tools/talks/build.py, tools/aquinas/summa.py, scg.py and copy_maps.py): every word they place
 // lands on a page the scan has, inside it, and the primary scan places every word of the text.
 // Rebuilding a text without rerunning its maps shows up here as words placed off by one.
 "use strict";
@@ -25,7 +25,7 @@ test("scan maps: fixed problems are taken off tests/known-issues.json", (t) => {
 
 test("scan maps: each text's primary scan is the edition its text is read from", () => {
   const primary = Object.fromEntries(T.NAMES.map((n) => [n, T.readJSON(`${n}/scan/index.json`).scans[0].id]));
-  assert.deepStrictEqual(primary, { bible: "vulgate", confessions: "confessions-1837", prayers: "prayers", summa: "aquinas-st", scg: "aquinas-scg" });
+  assert.deepStrictEqual(primary, { bible: "vulgate", confessions: "confessions-1837", prayers: "prayers", talks: "talks", summa: "aquinas-st", scg: "aquinas-scg" });
 });
 
 test("scan maps: John 1:1 is placed word by word on one line of the 1914 Vulgate", () => {

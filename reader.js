@@ -1,11 +1,12 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-// The reader behind the five texts: which book and chapter is open, its menus, Previous and Next,
+// The reader behind the six texts: which book and chapter is open, its menus, Previous and Next,
 // its address, drawing it, and going back to it. There is one reader (create); what differs between
 // the texts is described in TEXTS. To add a text, describe it there and give index.html its view.
 //
 // "book" and "chapter" stand for whatever a text is divided into: a Summa part and question, a
 // Contra Gentiles book and chapter. The Confessions have books only (flat), read as chapter 0,
 // and so do the prayers: each is a book.
+// view is the text's place in index.html, tab the tab it belongs to (left out: the one named like the view).
 // A "mark" is a place inside the chapter: a verse, a section, an article, a paragraph.
 //
 // The pages tools/site/build.js generates arrive with their text drawn and named in a data attribute
@@ -85,6 +86,20 @@
       html: (book, c, data) => S.scgHTML(norm, book.id, c, data),
       markId: "p", validBook: /^[1-4]$/,
       backTo: (book, c) => `Contra Gentiles ${S.ROMAN4[book.id]}, cap. ${c}`,
+    },
+    {
+      // Aquinas's talks on the prayers have no tab of their own: they are under the Prayers
+      view: "talks", tab: "prayers", text: "talks", route: "talk", p: "t", noun: "part", store: ["verba-talks", "b", "c"], first: ["ave", 1],
+      selects: ["tBook", "tCh"], drawn: "t", menuOf: "b",
+      index: "talks/index.json",
+      books: (idx) => idx.talks.map((t) => ({ id: t.id, entry: t, chs: t.chs.map((c) => c[0]) })),
+      bookMenu: S.talkOptions, chapterMenu: S.talkPartOptions,
+      heading: (talk, c) => S.talkHeading(talk, talk.chs.find((x) => x[0] === c)),
+      docTitle: (talk, c) => S.title.talk(talk, talk.chs.find((x) => x[0] === c)),
+      file: (b, c) => "talks/" + b + "/" + c + ".json",
+      html: (book, c, data) => S.talkHTML(norm, book.id, c, data),
+      markId: "p", highlight: true, returnsToMark: true, validBook: new RegExp(`^(${Object.keys(S.TALKS).join("|")})$`),
+      backTo: (book, c, mark) => S.talkHeading(book.entry, book.entry.chs.find((x) => x[0] === c)) + (mark ? ", paragraph " + mark : ""),
     },
   ];
 

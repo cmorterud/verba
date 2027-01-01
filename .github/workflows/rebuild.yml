@@ -16,6 +16,8 @@ on:
       - "confessions/**"
       - "prayers/**"
       - "!prayers/tags/**"
+      - "talks/**"
+      - "!talks/tags/**"
       - "summa/**"
       - "!summa/tags/**"
       - "scg/**"
@@ -25,6 +27,7 @@ on:
       - "tools/ocr/**"
       - "tools/aquinas/**"
       - "tools/prayers/**"
+      - "tools/talks/**"
       - "tools/rebuild.py"
       - ".github/workflows/rebuild.yml"
   workflow_dispatch:
@@ -48,6 +51,8 @@ jobs:
           - { text: confessions, ocr: confessions-1837 }
           # four books: one gives the text, three confirm it
           - { text: prayers, ocr: prayers, words: "ocr/prayers-breviary\nocr/prayers-missal\nocr/prayers-raccolta" }
+          # two books: one gives the text, the other is compared with it
+          - { text: talks, ocr: talks, words: ocr/talks-vives }
           - { text: summa, ocr: aquinas-st }
           # its titles are checked against the words the Summa's volumes print
           - { text: scg, ocr: aquinas-scg, words: ocr/aquinas-st/text }

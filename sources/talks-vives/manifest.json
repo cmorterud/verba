@@ -1,0 +1,178 @@
+{
+ "id": "talks-vives",
+ "edition": {
+  "work": "Aquinas's talks on the prayers (Latin), a second printing that follows other manuscripts",
+  "title": "Doctoris Angelici divi Thomae Aquinatis ... Opera omnia, volumen XXVII, ed. Stanislas Édouard Fretté",
+  "place": "Paris: Louis Vivès",
+  "year": 1875,
+  "note": "The title page reads \"M DCCC LXXV\". The Internet Archive's record says 1871, the year the series began. Its footnotes name the manuscripts it follows and say where the Parma edition reads otherwise.",
+  "public_domain": "Printed in 1875, so out of copyright in the United States (published before 1931)"
+ },
+ "scan": {
+  "repository": "Internet Archive",
+  "identifier": "doctorisangelici27thom",
+  "item_url": "https://archive.org/details/doctorisangelici27thom",
+  "title": "Doctoris angelici divi Thomae Aquinatis ... opera omnia",
+  "volume": "27",
+  "digitized_by": "University of Toronto (the PIMS library's copy)",
+  "page_images": {
+   "file": "doctorisangelici27thom_jp2.zip",
+   "md5": "14f62adb6856f5bb0454f75a6c59dfab",
+   "sha1": "940ac2d20943a8c9f14d30077c9f55ff34b10e3f",
+   "size": 475633491
+  }
+ },
+ "mirror_base": null,
+ "find": {
+  "note": "The Our Father: leaves 191 to 206. The Hail Mary: leaves 207 to 210. The Creed: leaves 211 to 237. The printed page number is the leaf less 8."
+ },
+ "pages": [
+  {
+   "leaf": 7,
+   "role": "title",
+   "file": "doctorisangelici27thom_0007.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0007.jp2",
+   "sha256": "b28cea33a33909f66e140d115a06c9bfcce661288c51861858a40b67a334d2e8"
+  },
+  {
+   "leaf": 191,
+   "role": "text",
+   "file": "doctorisangelici27thom_0191.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0191.jp2",
+   "sha256": "1652f2f463fab60436b5e4ebcda0259cc0f7b3ea4fa43da6737f1da283c9a3f4"
+  },
+  {
+   "leaf": 192,
+   "role": "text",
+   "file": "doctorisangelici27thom_0192.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0192.jp2",
+   "sha256": "1bd1c837d93f62268796fc115242be1dd5997fe0c32749d4aca9e4edabac8273"
+  },
+  {
+   "leaf": 193,
+   "role": "text",
+   "file": "doctorisangelici27thom_0193.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0193.jp2",
+   "sha256": "d0672ba04f0bb2cc89ca004b7be4f7639505d17f2417b7a90ae62c0b4942fe99"
+  },
+  {
+   "leaf": 194,
+   "role": "text",
+   "file": "doctorisangelici27thom_0194.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0194.jp2",
+   "sha256": "350023eee6f9dcf5ea6f08373ca7d2ce55e51f2f8bcae1775ea8c145013b177a"
+  },
+  {
+   "leaf": 195,
+   "role": "text",
+   "file": "doctorisangelici27thom_0195.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0195.jp2",
+   "sha256": "82e44a1cf85abc79c09b79d7ae0c6cd56ae50605b6a9f2e62ca13d9117488823"
+  },
+  {
+   "leaf": 196,
+   "role": "text",
+   "file": "doctorisangelici27thom_0196.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0196.jp2",
+   "sha256": "4fb561395f786b23193874b95129c6ba26d118e47ca59d5b0d3f4533380bbdee"
+  },
+  {
+   "leaf": 197,
+   "role": "text",
+   "file": "doctorisangelici27thom_0197.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0197.jp2",
+   "sha256": "edd3cd3d23bbf616c862b8ebda9036c1d4e65b7e93b0feae7b31c58a41a7d035"
+  },
+  {
+   "leaf": 198,
+   "role": "text",
+   "file": "doctorisangelici27thom_0198.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0198.jp2",
+   "sha256": "9ff5bad6b8a06b75c46372428014c28687b8692b377542fb38eabf6e9d3da185"
+  },
+  {
+   "leaf": 199,
+   "role": "text",
+   "file": "doctorisangelici27thom_0199.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0199.jp2",
+   "sha256": "b6841585b6f5b819d6c2a29ccadf527412f7e86c724e6577782652108f45bcfc"
+  },
+  {
+   "leaf": 200,
+   "role": "text",
+   "file": "doctorisangelici27thom_0200.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0200.jp2",
+   "sha256": "c278589ca147e9980ecc74c73432b1f4a09535b97cdcf7a9fd431818d2663f09"
+  },
+  {
+   "leaf": 201,
+   "role": "text",
+   "file": "doctorisangelici27thom_0201.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0201.jp2",
+   "sha256": "dc8ef385f949c36e1d27e2b5cf038382ff05fdf480880962767f2f22284d0070"
+  },
+  {
+   "leaf": 202,
+   "role": "text",
+   "file": "doctorisangelici27thom_0202.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0202.jp2",
+   "sha256": "ba7bf9abe8a89637e977881898001a9a821dfe44ab39c70230d54e1c283c2b1f"
+  },
+  {
+   "leaf": 203,
+   "role": "text",
+   "file": "doctorisangelici27thom_0203.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0203.jp2",
+   "sha256": "e67bec8de11cebf4befa8f91b1b6e40d39c14657ab7ee3b92f74fa33c3b18fc7"
+  },
+  {
+   "leaf": 204,
+   "role": "text",
+   "file": "doctorisangelici27thom_0204.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0204.jp2",
+   "sha256": "5b51a22df601d184c777a612d845f761493412f5fced687863d8080fcdcdf38a"
+  },
+  {
+   "leaf": 205,
+   "role": "text",
+   "file": "doctorisangelici27thom_0205.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0205.jp2",
+   "sha256": "ef3775e1c2200e5ca23a8074b79c94d9070199b07084a63f15e63e11e1d70c7e"
+  },
+  {
+   "leaf": 206,
+   "role": "text",
+   "file": "doctorisangelici27thom_0206.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0206.jp2",
+   "sha256": "1d8f1d03a2bc3e6486baf42cefadd0918078a78c8142a4e3a23d04db93fd8062"
+  },
+  {
+   "leaf": 207,
+   "role": "text",
+   "file": "doctorisangelici27thom_0207.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0207.jp2",
+   "sha256": "414fd1792c55c225818c90ffe08be0697ab24f1516e82ab7329a20af6c1a83c2"
+  },
+  {
+   "leaf": 208,
+   "role": "text",
+   "file": "doctorisangelici27thom_0208.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0208.jp2",
+   "sha256": "84eaa1dcbaf40bf215ccd0480b4bf51c1d1f3968148fca5d6b0e1fe5c362761e"
+  },
+  {
+   "leaf": 209,
+   "role": "text",
+   "file": "doctorisangelici27thom_0209.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0209.jp2",
+   "sha256": "8aeca77c58a20827f4e59e9ce31f7ef80199751be837f52022ab8e3549918983"
+  },
+  {
+   "leaf": 210,
+   "role": "text",
+   "file": "doctorisangelici27thom_0210.jp2",
+   "url": "https://archive.org/download/doctorisangelici27thom/doctorisangelici27thom_jp2.zip/doctorisangelici27thom_jp2/doctorisangelici27thom_0210.jp2",
+   "sha256": "baf78af6787493f1ab158c636a9978198c01594f9456bcd92bc8ff13fe73c1a7"
+  }
+ ]
+}

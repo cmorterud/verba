@@ -67,6 +67,8 @@ const STATES = [
   ["Prayers: a hymn, with its English", "prayers/veni-creator/", async (pg) => { for (const s of await pg.locator("#vPrayers summary").all()) await s.click(); }],
   ["Prayers: the list", "prayers/", null],
   ["Summa", "summa/ia/2/", null],
+  ["Aquinas on a prayer", "talks/pater/2/", async (pg) => { for (const s of await pg.locator("#vTalks summary").all()) await s.click(); }],
+  ["Aquinas on the prayers: the list", "talks/", null],
   ["Contra Gentiles", "scg/1/1/", null],
   ["Word list: card shown", "#cards", async (pg) => { await pg.click("[data-view=cards]"); await pg.waitForSelector("#cardShow"); await pg.click("#cardShow"); }],
   ["Start here", "#start", async (pg) => { await pg.waitForSelector("#startSteps li"); await pg.click("#startAllBox summary"); await pg.waitForSelector("#startAll a"); }],
@@ -160,7 +162,7 @@ async function keyboard(browser, BASE) {
 // Zoom and text size: at 320 px wide (what 400% zoom leaves) and with the larger text spacing WCAG 1.4.12 asks
 // pages to survive, nothing scrolls sideways; touch controls are at least 24 px; Latin is marked as Latin.
 async function reflow(browser, BASE) {
-  const PAGES = ["", "bible/jo/1/", "confessions/1/", "prayers/", "prayers/pange-lingua/", "summa/ia/2/", "scg/1/1/", "#cards", "#start", "#declensions", "#endings", "#bible-check", "word/est/"];
+  const PAGES = ["", "bible/jo/1/", "confessions/1/", "prayers/", "prayers/pange-lingua/", "talks/pater/2/", "summa/ia/2/", "scg/1/1/", "#cards", "#start", "#declensions", "#endings", "#bible-check", "word/est/"];
   let bad = 0;
   const fail = (m) => { bad++; console.log("FAIL " + m); };
   for (const [label, w, h, spacing] of [["at 320 px wide", 320, 256, false], ["with larger text spacing", 1000, 800, true]]) {
