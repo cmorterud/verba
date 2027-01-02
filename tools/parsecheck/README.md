@@ -50,7 +50,8 @@ tuned by looking at its train and dev parts; its test part was held out and gave
   (under 1%). Most mistakes are attachments grammar allows (which noun a phrase hangs on, which verb a clause
   belongs to), and no grammar rule can tell those apart.
 - John 1:1-18 (the hand-written breakdowns): one verse flagged, 1:14, where the model made *caro* the subject
-  of *Verbum caro factum est* and hung *plenum* on *gloriam*: both real errors.
+  of *Verbum caro factum est* and hung *plenum* on *gloriam*: both real errors, corrected in `bible/parse/jo.json`
+  in January 2027 (see "Machine parses" in `PROVENANCE-DETAILS.md`).
 
 So the checker finds a short list of near-certain errors to fix (by hand or by a second read), but a parse it
 passes is not confirmed: it is as good as any other parse, about 84% of heads right.

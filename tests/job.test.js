@@ -34,6 +34,14 @@ test("job: the second of a pair, and a verb of two words", () => {
   assert.equal(jobs("ps 22:4").baculus, "joined to Virga; also the subject of consolata sunt");
   assert.equal(jobs("lc 15:13").omnibus, "makes a phrase of its own with congregatis (ablative absolute)");
 });
+test("job: John 1:14, Et verbum caro factum est: the Word is the subject, not the flesh (corrected by hand)", () => {
+  const j = jobs("jo 1:14");
+  assert.equal(j.verbum, "the subject of factum est");
+  assert.equal(j.factum, "its subject is verbum");
+  assert.equal(j.caro, "");
+  assert.equal(j.plenum, "goes with verbum");
+  assert.notEqual(P["jo 1:14"][0].s, 0);   // no "probably"
+});
 test("job: silent where the word's ending cannot do the job", () => {
   const words = ["filius", "amo"], rs = words.map(L.allReadings);
   assert.equal(J.job([[1, "obj", "NOUN"], [-1, "root", "VERB"]], words, rs, 0), null);

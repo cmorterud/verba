@@ -1423,7 +1423,7 @@ and Pillow. The browser tests use Playwright and axe-core. The commands are in [
 To trust something, you need to know where it fails.
 
 - **About 1 word in 16** in the New Testament still gets a wrong first reading, mostly the wrong case of the right word. In Aquinas it is about 1 in 11 to 1 in 19, by the book.
-- **Parses can be wrong in a way that is good grammar.** In John 1:14, *Verbum caro factum est*, "the Word was made flesh", the stored parse takes *caro*, "flesh", as the subject, and the popup repeats it. Nothing in the grammar forbids it. The data marks that verse as unsure, so the popup says "probably".
+- **Parses can be wrong in a way that is good grammar.** In John 1:14, *Verbum caro factum est*, "the Word was made flesh", the AI's parse took *caro*, "flesh", as the subject, and the popup repeated it until it was corrected in January 2027. Nothing in the grammar checks forbids such a mistake, so others like it surely remain. Where the AI marked a verse as unsure, the popup says "probably".
 - **Breakdowns by rules** miss about one subject in five. Long sentences with words far apart are worst.
 - **Only the New Testament could be measured.** No scholars' markup was at hand for the Old Testament or the *Confessions*, so how right they are is a guess from the New.
 - **Misread words remain** in the texts, mostly in the *Summas*. Rare words that look like other real words are the hardest to find.
