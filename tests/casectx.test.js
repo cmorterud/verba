@@ -13,7 +13,7 @@ M.setEngine(H.en);
 function want(spec) {
   const rows = spec.trim().split("\n").map((l) => l.trim().split(/\s+/));
   const words = rows.map((r) => r[0]);
-  return { words, w: CC.resolveParse(rows.map((r) => [+r[1], r[2], r[3]]), words, words.map(L.allReadings)) };
+  return { words, w: CC.resolveParse(rows.map((r) => [+r[1], r[2], r[3], ...r.slice(4)]), words, words.map(L.allReadings)) };
 }
 const cases = (words, w, i) => M.describe(words[i], H.en, { nb: ["", ""], want: w[i] }).cases;
 
@@ -116,4 +116,27 @@ test("cælum is heaven, with no offer of \"the chisel\" (Gn 1:1)", () => {
   const LK = require("../lookup.js"); LK.setEngine(H.en);
   const g = LK.groupResults(H.en.analyze("cælum")), near = g.filter((x) => x.best >= g[0].best - 22);
   assert.ok(near.every((x) => x.items.every((r) => /^heaven/.test(r.e.mean))), near.map((x) => x.items[0].e.mean).join(" / "));
+});
+test("casectx: what someone is, or is called, is nominative; a sentence with no verb has a nominative", () => {
+  let x = want(`
+    cum 1 mark SCONJ
+    Gentes -1 advcl NOUN
+    essetis 1 cop AUX`);
+  assert.deepStrictEqual(M.describe("Gentes", H.en).cases.length > 1, true);
+  assert.ok(!cases(x.words, x.w, 1).includes("ACC"));
+  x = want(`
+    filii 1 xcomp NOUN
+    vocabuntur -1 root VERB`);
+  assert.deepStrictEqual(cases(x.words, x.w, 0), ["NOM"]);
+  x = want(`
+    Initium -1 root NOUN
+    nomen 0 nsubj NOUN`);
+  assert.ok(!cases(x.words, x.w, 0).includes("ACC"));
+  assert.ok(!cases(x.words, x.w, 1).includes("ACC"));
+});
+test("casectx: a corrected parse can name a word's case", () => {
+  const { words, w } = want(`
+    Sagittæ 1 parataxis NOUN NOM
+    cadent -1 root VERB`);
+  assert.deepStrictEqual(cases(words, w, 0), ["NOM"]);
 });
