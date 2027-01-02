@@ -12,6 +12,7 @@ Verba is a free website for learning and reading Latin. There is no server and n
 - [Run it on your computer](#run-it-on-your-computer) (2 minutes)
 - [Link to a word or verse](#link-to-a-word-or-verse)
 - [Where the texts come from](#where-the-texts-come-from)
+- [How it all works](DESIGN.md): every part explained in plain English, enough to build the site again
 - [Which file does what](#which-file-does-what)
 - [Rebuild the data](#rebuild-the-data)
 - [Tests](#tests)
@@ -34,7 +35,7 @@ Verba is a free website for learning and reading Latin. There is no server and n
 | **Sentence breakdown** | Walk through a sentence step by step. Tap a grammar term to see it explained in plain English. |
 | **Case colors** | An optional switch that colors words by case, with a small hint under each (like *abl sg · f · 1st*). |
 | **Word list** | Flashcards of the 500 most common Vulgate words, and of the words you save from the popup. |
-| **Grammar lessons** | 29 short lessons, each with practice questions from real verses. Written by an AI model. |
+| **Grammar lessons** | 32 short lessons, each with practice questions from real verses. Written by an AI model. |
 | **Declension charts** | All five noun declensions and the adjective patterns. |
 | **Ending finder** | Type `-ibus` to see every case, number and declension it can be. |
 | **Bible check** | A report on how much of the Vulgate the dictionary recognizes (96.9% of words; nearly all the rest are proper names). |
@@ -153,9 +154,9 @@ Scan links and fuller credits are in [Licences](#licences) below.
 
 `.github/workflows/pages.yml` builds the site on every push to `main` and publishes it with GitHub Pages. (Settings > Pages > Source must be "GitHub Actions".)
 
-- The build is `node tools/site/build.js _site` and takes about 15 seconds.
+- The build is `node tools/site/build.js _site` and takes about 2 minutes.
 - It writes one page per Bible chapter, *Confessions* book, prayer, part of a talk, Summa question, SCG chapter and common dictionary word, plus index lists, `sitemap.xml` and `404.html`. Each page has its own title, description and structured data, and the text is already drawn, so it shows before any script runs.
-- About 12,000 pages, 480 MB. They are not stored in git (`_site/` is ignored).
+- About 12,000 pages, 550 MB. They are not stored in git (`_site/` is ignored).
 - GitHub Pages publishes at most 1 GB. To save room, the build packs the scan maps (`<text>/scan/`, by `scanmap.js`), and a page carries only its own view: `views.js`, made by the build, fills in the others. `check-site.js` prints the size, warns past 800 MB and fails past 950 MB.
 - To add a new kind of page, add a file to `tools/site/collections/`. `build.js` explains the interface.
 - Each word page shows its word in a verse or two of the Vulgate, with the Douay-Rheims. `tools/site/verses.js` picks them when the site is built.

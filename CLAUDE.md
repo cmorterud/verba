@@ -1,6 +1,6 @@
 # Working on Verba
 
-Verba (verbalatin.org) helps people learn Latin by reading: the Vulgate, the Confessions, 13 prayers, Aquinas's talks on the prayers and his two Summas, with a popup for every word. `README.md` describes each part. These are the rules that aren't obvious from the code.
+Verba (verbalatin.org) helps people learn Latin by reading: the Vulgate, the Confessions, 13 prayers, Aquinas's talks on the prayers and his two Summas, with a popup for every word. `README.md` describes each part, and `DESIGN.md` explains how each works. These are the rules that aren't obvious from the code.
 
 ## Never edit these by hand
 
@@ -32,6 +32,7 @@ node tests/browser.js /tmp/site && node tests/a11y.js /tmp/site  # if anything a
 - One subject to a pull request, squash-merged. Merging to `main` publishes the site, in about ten minutes.
 - What readers see meets WCAG 2.1 AA (`ACCESSIBILITY.md`) and works on a phone.
 - **Explanations are written for someone who knows almost no Latin and has ADHD.** The main point comes first, in everyday words. Short sentences, one idea each. An example beats a definition. Say what a grammar word means where it is used, or make it tappable (`TERMS` in `breakdown.js`). Fold away what only some readers want (`<details>`): editions, methods, exceptions.
+- `DESIGN.md` explains the mechanics to people, in plain English. A change to how something works changes its part there, in the same pull request.
 - A new source or license is recorded in `PROVENANCE.md`, in plain words. Files, methods and measurements go in `PROVENANCE-DETAILS.md`.
 - A workflow that uses the scan bucket (`environment: r2-mirror`) runs only on `main`.
 - A workflow that commits what it made (`ocr.yml`, `ocr-train.yml`, the two `probe` ones) is started by hand on a branch and merged by pull request, never on `main`. Its commit doesn't start the checks; your next push does.
