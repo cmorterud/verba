@@ -3,6 +3,7 @@
 // into the site's per-book files: bible/parse/<book>.json = { "<chapter>:<verse>": [{ w, t, s }] }
 // (t = [[head, rel, pos], ...], s = 0 if the model marked the piece unsure) and bible/parse/index.json.
 //   node tools/breakdown/export_parse.js FILE.json[.gz] [FILE2 ...]
+// The corrections in sources/parse/bible.json are put in again (parse_fixes.js).
 // Books already in bible/parse/ and not in the given files are kept.
 "use strict";
 const fs = require("fs"), path = require("path"), zlib = require("zlib");
@@ -28,6 +29,12 @@ for (const [text, books] of Object.entries(texts)) {
   for (const [b, v] of Object.entries(books)) {
     // two files can hold different sections of one book (the trial and the rest)
     const f = path.join(dir, b + ".json"), old = text === "confessions" && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {};
+    // what was corrected by hand after the last time stays corrected
+    if (text === "bible") {
+      const { verseWords } = require("../parsecheck/lib.js");
+      const r = require("./parse_fixes.js").apply(b, v, (k) => (verseWords(k) || {}).words);
+      if (r.moved.length) console.log(`${b}: corrections that no longer fit (read these verses again): ${r.moved.join(", ")}`);
+    }
     fs.writeFileSync(f, JSON.stringify({ ...old, ...v }));
   }
   const ids = fs.readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => f.slice(0, -5)).sort();

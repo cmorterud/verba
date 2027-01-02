@@ -107,7 +107,7 @@ function carryPiece(piece, from, n) {
     if (k === undefined) return null;
     let h = head(k);
     while (h >= 0 && groupOf(h) < 0) h = head(h); // its head was a scrap that is gone: that one's head
-    t.push([h < 0 ? -1 : groupOf(h) - js[0], piece.t[k][1], piece.t[k][2]]);
+    t.push([h < 0 ? -1 : groupOf(h) - js[0], ...piece.t[k].slice(1)]);
   }
   if (t.filter((x) => x[0] < 0).length !== piece.t.filter((x) => x[0] < 0).length) return null;
   return { ...piece, w: [js[0], js[js.length - 1]], t };

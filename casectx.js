@@ -76,6 +76,8 @@ function resolveParse(tokens, words, readings) {
     const r = rel(i), b = base(r), h = head(i), p = pos(i);
     if (!isNom(i) || /^(ADP|SCONJ|CCONJ)$/.test(p)) continue;
     const pc = prepCases(i);
+    // a corrected parse can name the case of a word whose job does not show it: [head, rel, pos, case] (sources/parse/)
+    if (tokens[i][3]) { keep(i, inCases([tokens[i][3]])); continue; }
     const hasConj = kids[i].some((k) => rel(k) === "conj");
     if (/^nsubj/.test(r) || r === "csubj") {
       const hr = h >= 0 ? R(h) : [];
@@ -86,6 +88,8 @@ function resolveParse(tokens, words, readings) {
       else if (inf && !fin && !hr.some(finiteR)) ok = ["ACC"];
       else if (inf) ok = ["NOM", "ACC"];
       else if (hr.length && partic(hr) && !hr.some(finiteR)) ok = ["NOM", "ACC", "ABL"];
+      // no verb at all: what a nominative says something about is nominative too ("Ignitum eloquium tuum")
+      else if (!inf && st[h] && st[h].every((x) => /^(NOM|VOC)$/.test(x.c))) ok = ["NOM"];
       else ok = ["NOM", "ACC"];
       keep(i, inCases(ok));
       // a subject and its verb agree in number (two subjects joined by et make a plural)
@@ -127,6 +131,17 @@ function resolveParse(tokens, words, readings) {
           if (hs.every((y) => y.c === "VOC") && st[i].some((x) => x.c === "NOM")) st[i] = st[i].filter((x) => x.c === "NOM" || x.c === "VOC").map((x) => ({ ...x, c: "VOC" }));
         }
       }
+    }
+    if (!pc && /^(NOUN|PROPN|PRON|ADJ|DET|NUM)$/.test(p)) {
+      const be = kids[i].filter((k) => /^(cop|aux)/.test(rel(k)));
+      // what has a finite "is" of its own is nominative, whatever the clause hangs on ("cum gentes essetis")
+      // (left alone in "quæ legis sunt", "what belongs to the law": a genitive can stand there too)
+      if (/^(advcl|ccomp|csubj|conj|parataxis|dep)$/.test(b) && be.some((k) => rel(k) === "cop" && R(k).some(finiteR) && !anyInf(R(k)))) keep(i, inCases(["NOM", "VOC"]));
+      // a sentence with no verb: "Fons turbatus pede"
+      if (b === "root" && !be.length) keep(i, inCases(["NOM", "VOC"]));
+      // what someone is called, made or born stands in the subject's case: "filii Dei vocabuntur", "cæcus natus est"
+      const passive = (x) => (x.pos === "VPAR" || finiteR(x)) && (/^(fio|nascor|morior)$/.test(x.head) || (x.voice === "PASSIVE" && x.kind !== "DEP"));
+      if (b === "xcomp" && h >= 0 && R(h).length && R(h).every(passive) && verbOf(h) != null) keep(i, inCases(["NOM"]));
     }
     // a word with a copula ("est") and no case of its own to take: the predicate of a nominative subject
     if (kids[i].some((k) => rel(k) === "cop") && (b === "root" || b === "ccomp" || b === "conj" || b === "parataxis" || b === "advcl")) {

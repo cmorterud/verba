@@ -42,6 +42,29 @@ test("job: John 1:14, Et verbum caro factum est: the Word is the subject, not th
   assert.equal(j.plenum, "goes with verbum");
   assert.notEqual(P["jo 1:14"][0].s, 0);   // no "probably"
 });
+test("job: who does it and what is said of them, in verses corrected after they were read again", () => {
+  const acts = jobs("act 7:33");   // locus enim in quo stas terra sancta est
+  assert.equal(acts.locus, "the subject of est");
+  assert.equal(acts.terra, "says what locus is");
+  const john = jobs("jo 1:1");     // et Deus erat Verbum
+  assert.equal(john.Deus, "says what Verbum is");
+  const ps = jobs("ps 63:8");      // Sagittæ parvulorum factæ sunt plagæ eorum
+  assert.equal(ps["plagæ"], "the subject of factæ sunt");
+  const ask = jobs("act 9:5");     // Quis es Domine
+  assert.ok(!/subject/.test(ask.Quis || ""));
+});
+test("job: the corrections in sources/parse/ are in the parses", () => {
+  const X = require("../tools/breakdown/parse_fixes.js"), all = X.fixes(), byBook = {};
+  for (const k in all) { const [b, cv] = k.split(" "); (byBook[b] = byBook[b] || {})[cv] = JSON.parse(JSON.stringify(P[k])); }
+  const words = (k) => (L.verseWords(k) || {}).words;
+  // a verse whose text was corrected since is left out: tools/carry.js moved its parse along
+  for (const b in byBook) assert.deepEqual(X.apply(b, byBook[b], words, all).set, [], "run node tools/breakdown/parse_fixes.js");
+  // and they are what puts a verse right again after the parses are made anew
+  const bad = { "7:33": JSON.parse(JSON.stringify(P["act 7:33"])) };
+  bad["7:33"][0].t[13] = [15, "nsubj", "NOUN"];
+  assert.deepEqual(X.apply("act", bad, words, { "act 7:33": all["act 7:33"] }).set, ["act 7:33"]);
+  assert.deepEqual(bad["7:33"], P["act 7:33"]);
+});
 test("job: silent where the word's ending cannot do the job", () => {
   const words = ["filius", "amo"], rs = words.map(L.allReadings);
   assert.equal(J.job([[1, "obj", "NOUN"], [-1, "root", "VERB"]], words, rs, 0), null);

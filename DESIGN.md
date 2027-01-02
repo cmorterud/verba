@@ -598,8 +598,14 @@ go down the tree from the main word, so that a word's head is settled before the
     adjective, "this", "joined to", "another name for"
                        keep what agrees with the head   (case; for adjectives also number and gender)
     "X is Y"           Y keeps nominative
+    called, made, born keep nominative                 ("they will be called sons")
+    a sentence with no verb
+                       its main word keeps nominative, and so does what it speaks of
 if a step would leave nothing, skip that step
 ```
+
+A parse that was corrected by hand can also name a word's case outright. Some words need it: a noun that stands alone in
+front of its sentence has no job that would tell.
 
 The last line matters. It is a rule of the whole design that evidence may *narrow* but never *empty*. If the parse is
 wrong, the word goes back to what the dictionary says.
@@ -1423,7 +1429,7 @@ and Pillow. The browser tests use Playwright and axe-core. The commands are in [
 To trust something, you need to know where it fails.
 
 - **About 1 word in 16** in the New Testament still gets a wrong first reading, mostly the wrong case of the right word. In Aquinas it is about 1 in 11 to 1 in 19, by the book.
-- **Parses can be wrong in a way that is good grammar.** In John 1:14, *Verbum caro factum est*, "the Word was made flesh", the AI's parse took *caro*, "flesh", as the subject, and the popup repeated it until it was corrected in January 2027. Nothing in the grammar checks forbids such a mistake, so others like it surely remain. Where the AI marked a verse as unsure, the popup says "probably".
+- **Parses can be wrong in a way that is good grammar.** In John 1:14, *Verbum caro factum est*, "the Word was made flesh", the AI's parse took *caro*, "flesh", as the subject, and the popup repeated it until it was corrected in January 2027. In January 2027 every verse that looked as if it had such a mistake, about 1,100 of them, was read again, and 460 more were corrected (`sources/parse/bible.json`). Nothing in the grammar checks forbids such a mistake, so others that showed no sign surely remain. Where the AI marked a verse as unsure, the popup says "probably".
 - **Breakdowns by rules** miss about one subject in five. Long sentences with words far apart are worst.
 - **Only the New Testament could be measured.** No scholars' markup was at hand for the Old Testament or the *Confessions*, so how right they are is a guess from the New.
 - **Misread words remain** in the texts, mostly in the *Summas*. Rare words that look like other real words are the hardest to find.

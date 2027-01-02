@@ -49,6 +49,7 @@ jobs:
             sources/prayers-raccolta
             sources/talks
             sources/talks-vives
+            sources/parse
             sources/aquinas-st
             sources/aquinas-scg
             tests
