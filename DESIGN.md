@@ -93,7 +93,7 @@ Here is what a visitor can do:
   *Summa contra Gentiles*. Most have an old English translation that opens beside each paragraph.
 - **Tap a word** for its meaning in that sentence, and **break down the sentence** into parts, one at a time.
 - **Turn on color**, so that each noun shows its job by its color.
-- **Learn**: a list of the 500 commonest words, flashcards, a reading path from easy chapters to hard ones, and 32 short grammar lessons.
+- **Learn**: a list of the 500 commonest words, flashcards, a reading path from easy chapters to hard ones, and 38 short grammar lessons.
 
 And here is how it is built, in six sentences:
 
@@ -1178,7 +1178,7 @@ chosen by hand, and the ranking puts them in order, in five steps of eight. The 
 
 *Files: `tools/lessons/data.js`, built into pages by `tools/site/collections/lessons.js`.*
 
-There are 32 short lessons in a fixed order, from "Who does it" to "With this done". Each has one point, said first in
+There are 38 short lessons in a fixed order, from "Who does it" to "With this done". Each has one point, said first in
 everyday words; examples taken word for word from the Bible; a small table; and a few questions whose answers open with a
 tap. AI wrote them, and the pages say so.
 
