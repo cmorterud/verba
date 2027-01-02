@@ -35,7 +35,7 @@ Verba is a free website for learning and reading Latin. There is no server and n
 | **Sentence breakdown** | Walk through a sentence step by step. Tap a grammar term to see it explained in plain English. |
 | **Case colors** | An optional switch that colors words by case, with a small hint under each (like *abl sg · f · 1st*). |
 | **Word list** | Flashcards of the 500 most common Vulgate words, and of the words you save from the popup. |
-| **Grammar lessons** | 32 short lessons, each with practice questions from real verses. Written by an AI model. |
+| **Grammar lessons** | 38 short lessons, each with practice questions from real verses. Written by an AI model. |
 | **Declension charts** | All five noun declensions and the adjective patterns. |
 | **Ending finder** | Type `-ibus` to see every case, number and declension it can be. |
 | **Bible check** | A report on how much of the Vulgate the dictionary recognizes (96.9% of words; nearly all the rest are proper names). |
