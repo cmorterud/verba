@@ -55,7 +55,7 @@ tuned by looking at its train and dev parts; its test part was held out and gave
 
 The numbers above are from December 2026, before the corrections. In January 2027 every
 subject that looked wrong in the whole Bible was read again (`two-subj`, `subj-case`, `agree-verb`, `agree-pred`, a noun as
-the subject of an *I* or *you* verb, and verses where a written walk-through disagreed), and 451 verses were corrected.
+the subject of an *I* or *you* verb, and verses where a written walk-through disagreed), and 460 verses were corrected.
 They are in `sources/parse/bible.json`, and `node tools/breakdown/parse_fixes.js` puts them back. Flagged verses went
 from 848 to 622 of 35,757, and no verb has two subjects any more. Correct a parse there, not only in `bible/parse/`.
 
