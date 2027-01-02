@@ -1,6 +1,6 @@
 # Working on Verba
 
-Verba (verbalatin.org) helps people learn Latin by reading: the Vulgate, the Confessions, 13 prayers, Aquinas's talks on the prayers and his two Summas, with a popup for every word. `README.md` describes each part, and `DESIGN.md` explains how each works. These are the rules that aren't obvious from the code.
+Verba (verbalatin.org) helps people learn Latin by reading: the Vulgate, the Confessions, 13 prayers, Aquinas's talks (on the prayers and the Ten Commandments) and his two Summas, with a popup for every word. `README.md` describes each part, and `DESIGN.md` explains how each works. These are the rules that aren't obvious from the code.
 
 ## Never edit these by hand
 

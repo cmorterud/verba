@@ -118,7 +118,7 @@ function talkPart(b, at, add) {
   const [n, label, title, nParas] = b.entry, d = b.data;
   if (d.paras.length !== nParas) add("count", at, `${d.paras.length} paragraphs, talks/index.json says ${nParas}`);
   if (d.talk !== b.talk.id || d.n !== n || d.label !== label || d.title !== title) add("count", at, `the file says it is ${d.talk} ${d.n}, ${d.label} ${d.title}`);
-  if (!LETTERS.test(title)) add("title", at, JSON.stringify(title));
+  if (!LETTERS.test(title) && !(title === "" && (label || n === 1))) add("title", at, JSON.stringify(title)); // (a heading alone, and an opening, have none)
 }
 function badTitle(t) {
   return !t || !LETTERS.test(t) || /\p{L}[.,;:]\p{L}/u.test(t) || /\d/.test(t);

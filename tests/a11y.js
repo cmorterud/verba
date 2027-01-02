@@ -68,7 +68,7 @@ const STATES = [
   ["Prayers: the list", "prayers/", null],
   ["Summa", "summa/ia/2/", null],
   ["Aquinas on a prayer", "talks/pater/2/", async (pg) => { for (const s of await pg.locator("#vTalks summary").all()) await s.click(); }],
-  ["Aquinas on the prayers: the list", "talks/", null],
+  ["Aquinas's talks: the list", "talks/", null],
   ["Contra Gentiles", "scg/1/1/", null],
   ["Word list: card shown", "#cards", async (pg) => { await pg.click("[data-view=cards]"); await pg.waitForSelector("#cardShow"); await pg.click("#cardShow"); }],
   ["Start here", "#start", async (pg) => { await pg.waitForSelector("#startSteps li"); await pg.click("#startAllBox summary"); await pg.waitForSelector("#startAll a"); }],

@@ -88,7 +88,7 @@
       backTo: (book, c) => `Contra Gentiles ${S.ROMAN4[book.id]}, cap. ${c}`,
     },
     {
-      // Aquinas's talks on the prayers have no tab of their own: they are under the Prayers
+      // Aquinas's talks have no tab of their own: they are under the Prayers
       view: "talks", tab: "prayers", text: "talks", route: "talk", p: "t", noun: "part", store: ["verba-talks", "b", "c"], first: ["ave", 1],
       selects: ["tBook", "tCh"], drawn: "t", menuOf: "b",
       index: "talks/index.json",
