@@ -20,8 +20,8 @@
   // The prayers by name: a lookup ("prayer book") must not be taken for one. tests/reader.test.js keeps this the list in prayers/index.json.
   const PRAYERS = ["sign-of-the-cross", "gloria-patri", "pater-noster", "ave-maria", "angelus", "salve-regina", "apostles-creed", "confiteor", "nicene-creed", "te-deum", "veni-creator", "pange-lingua", "adoro-te"];
   const PRAYER_ROUTE = new RegExp(`^prayer-(${PRAYERS.join("|")})(?:-(\\d+))?$`);
-  // Aquinas's talks on the prayers: each talk, and the prayer it is about
-  const TALKS = { ave: "ave-maria", pater: "pater-noster", creed: "apostles-creed" };
+  // Aquinas's talks: each talk, and the prayer it is about (null: it isn't about a prayer)
+  const TALKS = { ave: "ave-maria", pater: "pater-noster", creed: "apostles-creed", precepts: null };
   const TALK_ROUTE = new RegExp(`^talk-(${Object.keys(TALKS).join("|")})-(\\d+)(?:-(\\d+))?$`);
 
   function routeURL(name) {
@@ -63,7 +63,7 @@
       const l = /^l(\d+)$/.exec(h);
       return `prayer-${m[1]}` + (l ? "-" + l[1] : "");
     }
-    if ((m = /^talks\/([a-z]+)\/(\d+)\/(?:index\.html)?$/.exec(rel)) && TALKS[m[1]]) {
+    if ((m = /^talks\/([a-z]+)\/(\d+)\/(?:index\.html)?$/.exec(rel)) && Object.keys(TALKS).includes(m[1])) {
       const p = /^p(\d+)$/.exec(h);
       return `talk-${m[1]}-${m[2]}` + (p ? "-" + p[1] : "");
     }
@@ -186,17 +186,17 @@
     return motto + d.paras.map((t, k) => `<p class="v" data-k="p${k + 1}" id="p${k + 1}"><a class="vn" href="${routeURL(`scg-${bookN}-${ch}-${k + 1}`)}" title="Link to this paragraph">${k + 1}</a>${verseHTML(norm, t, false)[0]}</p>`).join("");
   }
 
-  // ---------- Aquinas's talks on the prayers ----------
-  // talks/index.json lists the talks (en: "the Hail Mary"; prayer: its page under prayers/) and their
+  // ---------- Aquinas's talks on the prayers and the Ten Commandments ----------
+  // talks/index.json lists the talks (en: "the Hail Mary"; prayer: its page under prayers/, if it is about one) and their
   // parts ([n, label, title, paragraphs]); talks/<talk>/<n>.json holds a part: label (the heading the
-  // book prints), title (the words of the prayer it explains) and paragraphs. tools/talks/build.py makes them.
+  // book prints), title (the words it explains) and paragraphs. An opening can have neither. tools/talks/build.py makes them.
   const talkHeading = (talk, [n, label]) => `Aquinas on ${talk.en}` + (talk.chs.length > 1 ? ": " + (label ? label.replace(/\.$/, "") : "the opening") : "");
   const talkOptions = (idx) => idx.talks.map((t) => `<option value="${t.id}">${esc(t.en[0].toUpperCase() + t.en.slice(1))} (${esc(t.la)})</option>`).join("");
-  const talkPartOptions = (talk) => talk.chs.map(([n, label, title]) => `<option value="${n}">${esc(label ? label.replace(/\.$/, "") + " — " + short(title, 48) : short(title, 60))}</option>`).join("");
+  const talkPartOptions = (talk) => talk.chs.map(([n, label, title]) => `<option value="${n}">${esc(label && title ? label.replace(/\.$/, "") + " — " + short(title, 48) : label.replace(/\.$/, "") || short(title, 60) || "The opening")}</option>`).join("");
   function talkHTML(norm, talkId, n, d) {
-    return `<p class="chsub" data-k="t">${verseHTML(norm, d.title, false)[0]}</p>` +
+    return (d.title ? `<p class="chsub" data-k="t">${verseHTML(norm, d.title, false)[0]}</p>` : "") +
       d.paras.map((t, k) => `<p class="v" data-k="p${k + 1}" id="p${k + 1}"><a class="vn" href="${routeURL(`talk-${talkId}-${n}-${k + 1}`)}" title="Link to this paragraph">${k + 1}</a>${verseHTML(norm, t, false)[0]}</p>`).join("") +
-      `<p class="pabout" lang="en"><a href="${routeURL("prayer-" + TALKS[talkId])}">Read the prayer itself</a>, in Latin and English.</p>`;
+      (TALKS[talkId] ? `<p class="pabout" lang="en"><a href="${routeURL("prayer-" + TALKS[talkId])}">Read the prayer itself</a>, in Latin and English.</p>` : "");
   }
 
   const confTitle = (b) => "Confessions, " + b.en + " (" + b.la + ")";

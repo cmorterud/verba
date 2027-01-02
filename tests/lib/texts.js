@@ -78,14 +78,14 @@ function scg(readJSON) {
   return { name: "scg", index, books };
 }
 
-// Aquinas's talks on the prayers; the words of the prayer over a part are tappable too ("t")
+// Aquinas's talks; the words over a part are tappable too ("t"), where it has any
 function talks(readJSON) {
   const index = readJSON("talks/index.json");
   const books = [];
   for (const talk of index.talks) {
     for (const entry of talk.chs) {
       const d = readJSON(`talks/${talk.id}/${entry[0]}.json`);
-      books.push({ id: `${talk.id}-${entry[0]}`, talk, entry, data: d, paras: [{ k: "t", t: d.title, title: true }, ...d.paras.map((t, i) => ({ k: "p" + (i + 1), t }))] });
+      books.push({ id: `${talk.id}-${entry[0]}`, talk, entry, data: d, paras: [...(d.title ? [{ k: "t", t: d.title, title: true }] : []), ...d.paras.map((t, i) => ({ k: "p" + (i + 1), t }))] });
     }
   }
   return { name: "talks", index, books };

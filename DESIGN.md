@@ -89,7 +89,7 @@ Here is what a visitor can do:
 
 - **Look up any Latin word**, in any of its forms, and see how every form of it is made. Or type an English word and get Latin ones.
 - **Read** six collections: the Vulgate (the Latin Bible, 73 books), Augustine's *Confessions*, 13 prayers, Aquinas's
-  talks on the Creed, the Our Father and the Hail Mary, and his two big works, the *Summa Theologiae* and the
+  talks on the Creed, the Our Father, the Hail Mary and the Ten Commandments, and his two big works, the *Summa Theologiae* and the
   *Summa contra Gentiles*. Most have an old English translation that opens beside each paragraph.
 - **Tap a word** for its meaning in that sentence, and **break down the sentence** into parts, one at a time.
 - **Turn on color**, so that each noun shows its job by its color.
@@ -900,7 +900,7 @@ aligned. Now much more is asked: at least four words exactly the same, three of 
 matching, and enough rare words. Phrases that stand in many verses ("the Lord God said") are dropped.
 
 An AI model then read every match beside its verse. It found mistakes in 1.2% of those without a named place and in 0.3% of the
-others, and they are corrected in `checked.json`. The labels: 332 in the *Confessions*, 547 in the talks, 7,320 in the *Summa Theologiae*, 1,164 in the *Contra Gentiles*.
+others, and they are corrected in `checked.json`. The labels: 332 in the *Confessions*, 999 in the talks, 7,320 in the *Summa Theologiae*, 1,164 in the *Contra Gentiles*.
 
 ## 18. Places where editions differ
 
@@ -1275,7 +1275,7 @@ and keep it.
 | *Summa Theologiae* questions | 616 |
 | *Contra Gentiles* chapters | 456 |
 | Lessons | 33 |
-| Talks, *Confessions*, prayers | 23, 14, 14 |
+| Talks, *Confessions*, prayers | 36, 14, 14 |
 | Privacy, and the public-domain page | 2 |
 
 ```text

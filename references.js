@@ -1,6 +1,6 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 // The books Aquinas cites by a shortened name: "in VI Ethic." is book 6 of Aristotle's Ethics, "I ad Cor. XIII" is
-// 1 Corinthians 13. Used in his two Summas and his talks on the prayers only. sentence.js asks find() once per paragraph, and the popup shows
+// 1 Corinthians 13. Used in his two Summas and his talks only. sentence.js asks find() once per paragraph, and the popup shows
 // what it says of a word instead of looking it up ("cor" is also "heart", and "Ethic" is no word at all).
 //
 //   find(text, known, talks) -> [{ at, end, ... }], one for each shortened word (at, end: its place in the text)
@@ -241,6 +241,13 @@
     ["Ephes. 4, 16: “In omnibus", "eph 6:16"], ["Ephes. 4, 10: “Unus", "eph 4:5"], ["Hebr. 2, 1: “Fides", "hbr 11:1"], ["Philip. 2, 2: “Omnis", "phlp 2:11"], ["Apoc. 5, 16: “Fecisti", "apc 5:10"],
     ["Matth. 28, 52: “Multa", "mt 27:52"], ["Matth. 16, 19: “Et portae", "mt 16:18"], ["Luc. 2, 35; secundo", "lc 1:35"], ["Lucae 1, 33: “Quod enim", "lc 1:35"], ["Gen. 18, 26): “Loquar", "gn 18:27"], ["Job. 11, 10: “Si bona", "job 2:10"], ["Proverb. 12: Superbi", "pr 11:2"],
     ["Ps. 113, 3, dicitur: “Omnia", "ps 113"], ["Psalm. 115, 12: “Quid", "ps 115"], ["Psalm. 15, 11: “Delectationes", "ps 15"], ["Thessal. 4, 12: “Nolumus", "1thes 4"],
+    // the talk on the Ten Commandments
+    ["Psalm. 46: “Multi", "ps 4:6"], ["Joan. 2, 14, “Qui non", "1jo 3:14"], ["Joan. 15, 25: “Jam", "jo 15:15"], ["Psalm. 104, 20: “Eloquium", "ps 104:19"], ["Joan. 2, 2: “Qui odit", "1jo 2:11"], ["Psalm. 128, 176", "ps 118:176"],
+    ["Joan. 8, 24; ideo", "jo 8:34"], ["Isa. 6, 1: “Tantummodo", "is 4:1"], ["Mach. ult., 17: “In nomine", "mc 16:17"], ["Corinth. 6, 15: “Sed abluti", "1cor 6:11"], ["Hebr. 13, 10: “Beneficentiae", "hbr 13:16"], ["Eccli. 7, 2: “Filii", "sir 7:25"],
+    ["Proverb. 24, 12: “Time", "pr 24:21"], ["Roman. 6, 13: “Stipendia", "rom 6:23"], ["Proverb. 24, 2: “Erue", "pr 24:11"], ["Psalm. 10, 3: “Laudatur", "ps 9:24"], ["Eccl. 2, 10: “Qui timetis", "sir 2:10"], ["Eccl. 23, 9: “Jurationi", "sir 23:9"],
+    ["Eccl. 51, 35: “Modicum", "sir 51:35"], ["Eccl. 33, 29: “Multam", "sir 33:29"], ["Eccl. 23, 32: “Mulier", "sir 23:32"], ["Eccl. 28, 28: “Sepi", "sir 28:28"], ["Eccl. 23, 15: “Susurro", "sir 28:15"], ["Eccl. 7, 14: “Noli", "sir 7:14"],
+    ["Eccl. 34, 4: “Ab immundo", "sir 34:4"], ["Eccl. 19, 23: “Est qui", "sir 19:23"], ["Eccl. 4, 30: “Non", "sir 4:30"], ["Eccl. 4, 26: “Non", "sir 4:26"], ["Eccl. 14, 3: “Viro", "sir 14:3"], ["Eccl. 31, 5: “Qui", "sir 31:5"],
+    ["Eccl. 7, 20: “Neque", "sir 7:20"],
   ];
 
   const VALUE = { i: 1, v: 5, x: 10, l: 50, c: 100 };
@@ -280,9 +287,9 @@
   }
   let works = null, bible = null, talksBible = null;
   // The talks are from another print (Parma): J where the Summas have I (Joan., Jac.), and a few shorter starts
-  const TALKS = { ps: [2], phlp: [4], mal: [3], ecl: [4], sir: [99, /Eccli/], jac: [3, /Jacob/], hbr: [3, null, "Hebraeorum"], act: [3, null, "Actorum"] };
+  const TALKS = { ps: [2], phlp: [2], mal: [3], ecl: [4], sir: [99, /Eccli/], jac: [3, /Jacob/], hbr: [3, null, "Hebraeorum"], act: [3, null, "Actorum"] };
   // and books it names in full before a number, which the dictionary alone would take for other words ("Oseae" for "of bone")
-  const TALKS_BOOKS = [[{ job: 42 }, "Job", "Job", 9, OLD], [{ jdt: 16 }, "Judith", "Judith", 9, OLD], [{ os: 14 }, "Osee|Oseae", "Hosea", 9, OLD], [{ joel: 3 }, "Joel", "Joel", 9, OLD]];
+  const TALKS_BOOKS = [[{ job: 42 }, "Job", "Job", 9, OLD], [{ jdt: 16 }, "Judith", "Judith", 9, OLD], [{ os: 14 }, "Osee|Oseae", "Hosea", 9, OLD], [{ joel: 3 }, "Joel|Joelis", "Joel", 9, OLD], [{ neh: 13 }, "Nehemiae", "Nehemiah", 5, OLD]];
   function build() {
     works = WORKS.map(([title, name, by, parts, note, book]) => ({ title: name, by: !by ? [] : typeof by === "string" ? [by] : by.usual ? [by.usual, ...by.or] : by, usual: (by && by.usual) || null, parts, note, book, ...compile(title) }));
     const book = ([ids, full, en, min, note, extra]) => {
@@ -314,7 +321,7 @@
     return cut ? s.slice(cut.index + cut[0].length) : s;
   }
 
-  // talks: the text is one of Aquinas's talks on the prayers, whose print has ordinary numbers ("Jac. 1, 6": chapter 1, verse 6)
+  // talks: the text is one of Aquinas's talks, whose print has ordinary numbers ("Jac. 1, 6": chapter 1, verse 6)
   function find(text, known = () => false, talks = false) {
     if (!works) build();
     const value = (w) => (/^\d/.test(w) ? +w : roman(w));
@@ -396,7 +403,7 @@
           Object.assign(ref, { title: NAMES[id], book: id, chapter: +c, verse: +v || undefined, url: `bible-${id}-${c}` });
           if (id === "sir") word = ["Ecclesiasticus", "the Church’s book"], ref.note = BIBLE.find(([ids]) => ids.sir)[4];
           if (/^\djo$/.test(id)) ref.note = LETTER;
-          else if (id === "jo") ref.note = GOSPEL;
+          else if (id === "jo" || id === "mc") ref.note = GOSPEL;
           // ("Eccl." is short for both books, so it isn't wrong for either)
           if ((id !== was[0] && s !== "Eccl") || +c !== was[1] && !(s === "Eccl" && id === "sir") || (v && +v !== was[2] && s !== "Eccl")) ref.printed = (n ? n[1] + " " : "") + s + ch[0];
         }

@@ -81,5 +81,15 @@
 {"at":"talks/creed-2:p2","says":"Hic est Filius meus dilectus in quo mihi complacui ipsum audite","was":"mt 17:5","verse":"2ptr 1:17"},
 {"at":"talks/creed-5:p23","says":"Christus resurgens ex mortuis jam non moritur mors illi ultra non dominabitur","was":"rom 6:11","verse":"rom 6:9"},
 {"at":"talks/creed-5:p23","says":"Ita et vos existimate vos mortuos quidem esse peccato viventes autem Deo in Christo Jesu Non ergo regnet peccatum in vestro mortali corpore ut obediatis concupiscentiis ejus sed neque exhibeatis membra vestra arma iniquitatis peccato","was":"rom 6:11","verse":"rom 6:11-13"},
-{"at":"talks/creed-7:p1","says":"est judicare vivos et mortuos","was":"1ptr 4:5","verse":null}
+{"at":"talks/creed-7:p1","says":"est judicare vivos et mortuos","was":"1ptr 4:5","verse":null},
+{"at":"talks/precepts-3:p6","says":"Diliges proximum tuum sicut teipsum","was":"mt 19:19","verse":"mt 22:39"},
+{"at":"talks/precepts-3:p13","says":"Diliges proximum tuum sicut teipsum","was":"mt 19:19","verse":"mt 22:39"},
+{"at":"talks/precepts-3:p20","says":"Diliges proximum tuum sicut te ipsum","was":"gal 5:14","verse":"mt 22:39"},
+{"at":"talks/precepts-4:p3","says":"solem et lunam et stellas","was":"gn 37:9","verse":null},
+{"at":"talks/precepts-7:p4","says":"ab omni peccato et","was":"tob 4:11","verse":null},
+{"at":"talks/precepts-7:p8","says":"Honora patrem tuum et matrem tuam","was":"mt 19:19","verse":"ex 20:12"},
+{"at":"talks/precepts-7:p13","says":"Honora patrem tuum et matrem tuam","was":"eph 6:2","verse":"ex 20:12"},
+{"at":"talks/precepts-9:p8","says":"tam viris quam mulieribus","was":"dt 31:12","verse":null},
+{"at":"talks/precepts-9:p12","says":"secundum legem debet mori","was":"jo 19:7","verse":null},
+{"at":"talks/precepts-11:p3","says":"diligentissime perscrutantes invenerint falsum testem dixisse contra fratrem suum mendacium reddent ei sicut fratri suo facere cogitavit Non misereberis ejus sed animam idest vitam pro anima oculum pro oculo dentem pro dente manum pro manu pedem pro pede exiges","was":"dt 19:21","verse":"dt 19:18-21"}
 ]

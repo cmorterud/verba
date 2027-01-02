@@ -160,7 +160,7 @@ test("the talks: every short title is known, and the words beside it are in the 
   for (const b of T.load("talks").books) for (const p of b.paras) {
     const refs = R.find(p.t, known, true), at = new Set(refs.map((r) => r.at));
     n += refs.length;
-    for (const m of p.t.matchAll(SHORT)) if (!at.has(m.index) && !["Deo", "Epist"].includes(m[1])) missed.push(`${b.id} ${p.k}: ${m[0]}`);
+    for (const m of p.t.matchAll(SHORT)) if (!at.has(m.index) && !["Deo", "Epist", "Christo"].includes(m[1])) missed.push(`${b.id} ${p.k}: ${m[0]}`);
     for (const r of refs) {
       const slip = R.SLIPS.find(([s]) => p.t.startsWith(s, r.at));
       if (slip) used.add(slip[0]);

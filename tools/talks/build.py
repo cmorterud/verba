@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
-"""Build the site's text of Aquinas's talks on the prayers, and check every word against the page.
+"""Build the site's text of Aquinas's talks, and check every word against the page.
 
 sources/talks/text.json has the talks as read from the page images of the Parma edition. This lines
 them up, word by word, with the OCR of the same pages (ocr/talks/words.json, made by

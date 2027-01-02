@@ -12,7 +12,7 @@
   - [The Summa Theologiae](#the-summa-theologiae)
   - [The Summa contra Gentiles](#the-summa-contra-gentiles)
 - [The prayers](#the-prayers)
-- [Aquinas's talks on the prayers](#aquinass-talks-on-the-prayers)
+- [Aquinas's talks](#aquinass-talks)
 - [Which reading a word has in its sentence (context tags)](#which-reading-a-word-has-in-its-sentence-context-tags)
 - [Mirroring scans to Cloudflare R2 (optional)](#mirroring-scans-to-cloudflare-r2-optional)
 - [Seeing the printed word in the reader](#seeing-the-printed-word-in-the-reader)
@@ -113,7 +113,7 @@ reports and the reader's scan maps stay in git. Files committed before this (up 
 
 The years of the Leonine tomes were read on their title pages. The Internet Archive's own records say 1882 for many of them, the year the series began.
 
-All six texts on the site are built from their scans (below). The prayers and Aquinas's talks on them have their own sections, [The prayers](#the-prayers) and [Aquinas's talks on the prayers](#aquinass-talks-on-the-prayers).
+All six texts on the site are built from their scans (below). The prayers and Aquinas's talks have their own sections, [The prayers](#the-prayers) and [Aquinas's talks](#aquinass-talks).
 
 ## The site's text, built from the scan
 
@@ -306,26 +306,29 @@ Left out: crosses, the choir's asterisks, and stage directions. Printed capitals
 
 Page images are fetched with `tools/ocr/fetch_scans.py` and checked against the SHA-256 in each `manifest.json`.
 
-## Aquinas's talks on the prayers
+## Aquinas's talks
 
-`talks/` holds three of Aquinas's sermon-commentaries (*collationes*): on the Hail Mary (`ave`, one part), on the Our Father (`pater`, nine parts) and on the Apostles' Creed (`creed`, twelve parts). The parts are the book's own. They survive as reports by listeners, in Latin. Benedict XVI's [general audience of 23 June 2010](https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100623.html) places the preaching on the prayers in Lent 1273, at San Domenico Maggiore in Naples. There is no English beside them.
+`talks/` holds four of Aquinas's sermon-commentaries (*collationes*): on the Hail Mary (`ave`, one part), on the Our Father (`pater`, nine parts), on the Apostles' Creed (`creed`, twelve parts) and on the two precepts of charity and the Ten Commandments (`precepts`, thirteen parts). The parts are the book's own; the first part of `precepts` is the opening, which has no heading there. They survive as reports by listeners, in Latin. Benedict XVI's [general audience of 23 June 2010](https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100623.html) places the preaching on the prayers and the Ten Commandments in Lent 1273, at San Domenico Maggiore in Naples. There is no English beside them.
 
 **The book.** *Sancti Thomae Aquinatis Doctoris Angelici ordinis praedicatorum Opera omnia*, tomus XVI (Parma: Fiaccadori, 1865), in the [University of Toronto's copy](https://archive.org/details/sanctithomaeaqui16thom) (the PIMS library).
 
 - Its [title page](https://iiif.archive.org/iiif/sanctithomaeaqui16thom$7/full/1200,/0/default.jpg) (leaf 7) reads *Parmae, typis Petri Fiaccadori, MDCCCLXV*. The title page of the part inside it, *Opuscula theologica et philosophica, volumen primum* ([leaf 11](https://iiif.archive.org/iiif/sanctithomaeaqui16thom$11/full/1200,/0/default.jpg)), says MDCCCLXIV. The Archive's record says 1852, when the series began; the title pages are trusted.
 - Published before 1931, so in the public domain in the United States. The title page names no editor.
+- Opusculum III, *In duo praecepta caritatis et in decem legis praecepta, expositio*: leaves 117 to 134, pages 97 to 114.
 - Opusculum V, *In orationem dominicam, videlicet Pater noster, expositio*: leaves 143 to 152, pages 123 to 132. Opusculum VI, *In salutationem angelicam, vulgo Ave Maria, expositio*: leaves 153 and 154, pages 133 and 134. Opusculum VII, *In symbolum apostolorum, scilicet Credo in Deum, expositio*: leaves 155 to 171, pages 135 to 151.
 
-**The second book.** *Doctoris Angelici divi Thomae Aquinatis ... Opera omnia*, volume XXVII, ed. Stanislas Édouard Fretté (Paris: Vivès, 1875), also [Toronto's copy](https://archive.org/details/doctorisangelici27thom). Its [title page](https://iiif.archive.org/iiif/doctorisangelici27thom$7/full/1200,/0/default.jpg) says M DCCC LXXV (the Archive's record: 1871). The Our Father is at leaves 191 to 206, the Hail Mary at 207 to 210, the Creed at 211 to 237. It isn't a reprint of Parma: it follows manuscripts that its footnotes name, and says there where "Parm." reads otherwise. So where the two agree, they agree independently.
+**The second book.** *Doctoris Angelici divi Thomae Aquinatis ... Opera omnia*, volume XXVII, ed. Stanislas Édouard Fretté (Paris: Vivès, 1875), also [Toronto's copy](https://archive.org/details/doctorisangelici27thom). Its [title page](https://iiif.archive.org/iiif/doctorisangelici27thom$7/full/1200,/0/default.jpg) says M DCCC LXXV (the Archive's record: 1871). The Ten Commandments are at leaves 152 to 178, the Our Father at 191 to 206, the Hail Mary at 207 to 210, the Creed at 211 to 237. It isn't a reprint of Parma: it follows manuscripts that its footnotes name, and says there where "Parm." reads otherwise. So where the two agree, they agree independently. The Ten Commandments are the exception. There it follows the 1865 text closely, even in some of its misprints, and takes only the division into chapters and their titles from a manuscript, as its footnote says. Its agreement proves less there; what proves those words is the 1865 page itself.
 
 **How they were read.**
 
 1. Claude (an AI model) read each talk from the page images into `sources/talks/text.json`. No text was taken from memory or another edition.
 2. `tools/prayers/read.py` read the same parts of the pages with Tesseract: `ocr/talks*/words.json`, every word with its place. The parts are in `sources/talks*/regions.json`, without running heads and footnotes.
-3. `tools/talks/build.py` lines the two readings up. In the 1865 book, a word the OCR read differently must be in `sources/talks/corrections.json`, looked at again on the page image; otherwise the build fails. So every one of the 24,994 words is on its page. One word, an *o* the OCR didn't see, was placed by eye (`at` in the log). The numbers in the references were checked on the page images too.
-4. The second book goes through the same alignment, but a difference there doesn't stop the build, because it words many passages in its own way. 23,316 of the words are in the same place in it. For the Hail Mary, every difference was read on the page image; for the Our Father and the Creed, a difference is logged only where Tesseract and the Internet Archive's own OCR agree, or where the Archive's OCR has our word. In the Creed, the 43 where both programs read another word than ours were read on the page image as well. Any other word is shown as not found there.
+3. `tools/talks/build.py` lines the two readings up. In the 1865 book, a word the OCR read differently must be in `sources/talks/corrections.json`, looked at again on the page image; otherwise the build fails. So every one of the 40,482 words is on its page. One word, an *o* the OCR didn't see, was placed by eye (`at` in the log). The numbers in the references were checked on the page images too.
+4. The second book goes through the same alignment, but a difference there doesn't stop the build, because it words many passages in its own way. 23,316 of the words of the three talks on the prayers are in the same place in it, and 14,792 of the 15,488 on the Ten Commandments. For the Hail Mary, every difference was read on the page image; for the Our Father and the Creed, a difference is logged only where Tesseract and the Internet Archive's own OCR agree, or where the Archive's OCR has our word. In the Creed, the 43 where both programs read another word than ours were read on the page image as well; so were the 39 such places in the Ten Commandments. Any other word is shown as not found there.
 
-**Misprints put right**, each logged with what the book prints: *ventri* (ventris), *ad eamus* (adeamus), *pedem* (pedum), *feceret* (faceret), *Quiamdiu* (Quamdiu), *pena* (poena), *adversa* (adversus), *petionum* (petitionum); in the Creed *vitutem* (virtutem), *Chsistus* (Christus), *erat* (erant), *effectnm* (effectum) and *totius* printed twice. The second book has the right word in all of them but the first, which it misprints the same way, and *petitionum*, where it has another sentence. (*Ad eamus* is a wrong space, so it needs no entry in the log.) *Qui sunt caelo* for *qui sunt in caelo* is left as printed. So are *in judicii*, which the second book has too, and a reference to Proverbs 10:24 in the last part of the Creed with no quotation after it.
+**Misprints put right**, each logged with what the book prints: *ventri* (ventris), *ad eamus* (adeamus), *pedem* (pedum), *feceret* (faceret), *Quiamdiu* (Quamdiu), *pena* (poena), *adversa* (adversus), *petionum* (petitionum); in the Creed *vitutem* (virtutem), *Chsistus* (Christus), *erat* (erant), *effectnm* (effectum) and *totius* printed twice. The second book has the right word in all of them but the first, which it misprints the same way, and *petitionum*, where it has another sentence. (*Ad eamus* is a wrong space, so it needs no entry in the log.) In the Ten Commandments: *amautem* (amantem), *dum* (cum), *Prime* (Primo), *contendis* (condendis), *jnstitia* (justitia), *occupationis* (occupationibus), *disiderabile* (desiderabile), *tamem* (tamen), *Domiuum* (Dominum), *pracepto* (praecepto), *nntrimentum* (nutrimentum), *Omnes* (Omnis), *effundat* (effundant), *adnlterium* (adulterium), *eum* (cum), *sieut* (sicut), *di-dilatastis* (dilatastis), *armatoria* (amatoria), *Hunc* (Hanc), and *ad* and *dicitur* each printed twice. *Zach. 8, 17: Ibidem 13, 3* is left as printed, though the verse of Zach. 8 is missing after it.
+
+*Qui sunt caelo* for *qui sunt in caelo* is left as printed. So are *in judicii*, which the second book has too, and a reference to Proverbs 10:24 in the last part of the Creed with no quotation after it.
 
 **Left out:** footnotes, running heads, and the title lines over each talk. The Vulgate labels beside the quotations are matched by program (`tools/quotes/`); Claude read all of them.
 
@@ -545,8 +548,8 @@ wrote the list from what the two Summas print; no edition's index was copied. Ab
   the writer he believed in, and in one the name belongs to another point. The Bible references were compared with those `tools/quotes/find.js` reads by
   its own rules: the 6,000 and more that both find all agree (`tests/references.test.js`). Claude also read 490 places, two or three for every book, and found none wrong.
 - **The talks.** Their print (Parma, 1865) spells with J and uses ordinary numbers: "Jac. 1, 6" is James, chapter 1, verse 6. So `find()` reads them in a mode of
-  its own, and what it says of the Summas is the same with or without it. 530 references are matched, those with the name in full before a number included ("Oseae 2, 20").
-  Each was compared with the Bible verse whose words stand beside it, by program, and Claude read those the program could not settle. 31 name the wrong place ("Joan. 1" for 1 John 2:1), and Claude
+  its own, and what it says of the Summas is the same with or without it. 984 references are matched, those with the name in full before a number included ("Oseae 2, 20").
+  Each was compared with the Bible verse whose words stand beside it, by program, and Claude read those the program could not settle. 48 name the wrong place ("Joan. 1" for 1 John 2:1), and Claude
   checked each of these on the page image: the book prints it so. They are listed in `SLIPS`, and the popup gives what is printed and where the words are. The text itself is left as
   printed. In four more the verse is right but has another number in our Bible (Psalm 115), so the popup names only the chapter.
 - **Left out.** A title the scan misread (*Efhic.*, *Melaphys.*) is not matched. The cure is to correct the text.

@@ -1,6 +1,6 @@
 // Verba. Copyright (C) 2026 cmorterud. SPDX-License-Identifier: GPL-3.0-or-later
 //
-// The Bible quotations in the Confessions, Aquinas's talks on the prayers and the two Summas: a small label after the quoted words
+// The Bible quotations in the Confessions, Aquinas's talks and the two Summas: a small label after the quoted words
 // ("Romans 10:14"). Tapping it shows the verse beside them. The list of quotations is made when
 // the site is built (tools/quotes/find.js), in <text>/quotes/.
 //

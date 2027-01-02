@@ -13,7 +13,7 @@ const BOOKS = {
   prayersBreviary: [["A Roman Breviary, for 8 of the prayers", 1888, "p2breviariumroma00cathuoft", 9, "MDCCCLXXXVIII"]],
   prayersMissal: [["A Roman Missal, for 3 of them", 1889, "missaleromanumex1889cath", 7, "MDCCCLXXXIX"]],
   prayersRaccolta: [["The Raccolta, an official prayer collection, for 2 of them", 1878, "TheRaccolta1878", 7]],
-  talks: [["Aquinas’s talks on the prayers", 1865, "sanctithomaeaqui16thom", 7, "MDCCCLXV"]],
+  talks: [["Aquinas’s talks", 1865, "sanctithomaeaqui16thom", 7, "MDCCCLXV"]],
   talksVives: [["Another edition of the talks, to check them against", 1875, "doctorisangelici27thom", 7, "MDCCCLXXV"]],
   summa: [
     ["Part I, questions 1 to 49", 1888, "operaomniaiussui04thom", 7, "MDCCCLXXXVIII"],
@@ -81,12 +81,12 @@ const BODY = `<div class="prose">
 <p>So you only need to know one thing: what year was the book printed?</p>
 <h2 class="lh">Check the years yourself</h2>
 <p>Tap a link. You see a photo of a page in the old book, with its year near the bottom. Some books write the year in Roman numerals, like MCMXIV for 1914.</p>
-${table("Latin", [row("Bible", "bible"), row("Confessions", "confessions"), row("Prayers", "prayers"), row("Aquinas on the prayers", "talks"), row("Summa", "summa"), row("Contra Gentiles", "scg")])}
+${table("Latin", [row("Bible", "bible"), row("Confessions", "confessions"), row("Prayers", "prayers"), row("Aquinas’s talks", "talks"), row("Summa", "summa"), row("Contra Gentiles", "scg")])}
 ${table("English", [row("Bible", "bibleEn"), row("Confessions", "confessionsEn"), row("Prayers", "prayersEn"), row("Summa", "summaEn")])}
 <p>Some texts have several books. The table shows the newest one. If that one is old enough, they all are.</p>
 <p>To see every book, tap a line below. Its list opens.</p>
 ${volumes("Prayers", "prayers", "prayersBreviary", "prayersMissal", "prayersRaccolta")}
-${volumes("Aquinas on the prayers", "talks", "talksVives")}
+${volumes("Aquinas’s talks", "talks", "talksVives")}
 ${volumes("Summa in Latin", "summa")}
 ${volumes("Contra Gentiles in Latin", "scg")}
 ${volumes("Bible in English", "bibleEn")}
@@ -111,7 +111,7 @@ ${volumes("Summa in English", "summaEn")}
 <li><b>Bible in English:</b> the same. The translation was finished by 1610, and Richard Challoner, who revised it, died in 1781.</li>
 <li><b>Prayers in Latin:</b> the words are centuries old.</li>
 <li><b>Prayers in English: we haven't settled this.</b> The book doesn't name the translators.</li>
-<li><b>Aquinas on the prayers:</b> the words are Thomas’s, as his listeners wrote them down. The book is from 1865. Its title page doesn’t name an editor.</li>
+<li><b>Aquinas’s talks:</b> the words are Thomas’s, as his listeners wrote them down. The book is from 1865. Its title page doesn’t name an editor.</li>
 <li><b>Bible in Latin:</b> the same. The editor, Michael Hetzenauer, died in 1928.</li>
 <li><b>Confessions in Latin:</b> the book is from 1837. We haven't looked up when its editor died.</li>
 <li><b>Summa in English: we haven't settled this.</b> The books don't name the translators. They only say “Fathers of the English Dominican Province”.</li>
